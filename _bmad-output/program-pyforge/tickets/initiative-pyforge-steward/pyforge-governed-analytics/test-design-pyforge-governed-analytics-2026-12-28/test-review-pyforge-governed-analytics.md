@@ -7,7 +7,7 @@ date: 2026-12-28
 
 # Test review — acceptance specifications of pyforge-governed-analytics
 
-Review set: the 21 feature files (140 scenarios) and 13 Playwright spec files under the test design. Context: the 31 Story files and the test design. No executable test exists yet, so the criteria that read code (fixtures, network interception, imports, try/catch, shared state) are carried into the framework's rules (`test-framework.md`) and re-checked when Story 227.1 lands; this run checks what a specification can show.
+Review set: the 21 feature files (155 scenarios) and 13 Playwright spec files under the test design. Context: the 42 Story files and the test design. No executable test exists yet, so the criteria that read code (fixtures, network interception, imports, try/catch, shared state) are carried into the framework's rules (`test-framework.md`) and re-checked when Story 227.1 lands; this run checks what a specification can show.
 
 ## Criteria checked
 
@@ -28,7 +28,7 @@ Review set: the 21 feature files (140 scenarios) and 13 Playwright spec files un
 
 No finding.
 
-Unique scenario ids: 140 of 140.
+Unique scenario ids: 155 of 155.
 
 ## Carried to Story 227.1
 

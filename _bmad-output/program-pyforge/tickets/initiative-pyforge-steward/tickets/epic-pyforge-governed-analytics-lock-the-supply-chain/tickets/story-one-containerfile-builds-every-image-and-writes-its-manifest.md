@@ -6,7 +6,7 @@ parent: epic-pyforge-governed-analytics-lock-the-supply-chain
 covers: [GOVANL-CAP-1, GOVANL-REQ-4, GOVANL-REQ-5]
 invariants: [INV-3, INV-8, INV-9]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md]
-after: [1, 2]
+after: [1, 2, 6]
 surface: ["src/domains/pyforge-governed-analytics/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json"]
 refined: false
 hitl: false
@@ -112,4 +112,4 @@ $RUN admission -- --target microshift
 
 ## Notes
 
-- Nothing is open. The Story waits for the operator’s approval of its wording and for the Stories named in `after`.
+- This Story waits on 226.1, 226.2 and 226.6, and on the operator’s approval of its wording. The scans of 226.6 land before the first image.

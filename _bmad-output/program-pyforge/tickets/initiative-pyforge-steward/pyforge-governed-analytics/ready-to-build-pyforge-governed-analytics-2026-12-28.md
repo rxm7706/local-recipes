@@ -9,19 +9,19 @@ producing-skill: "bmad-agent-po (implementation readiness, sprint and wave plan,
 The bar is on the shared page, [How to plan and build a pyforge product](../../../../../docs/how-to/plan-and-build-a-pyforge-product.md),
 in its section *When building may start*. This file holds what a session needs to carry release v1 from here, in any harness.
 
-**Today the plan is written and has had one closing review, and it is not approved.** The operator's brief of 2026-12-28 asks for
+**Today the plan is written, has had one closing review and one independent review, and is not yet buildable.** The operator's brief of 2026-12-28 asks for
 "planning only", ending in one draft pull request; nothing is built, no image is made and no recipe is written by this plan.
 
 ## Release v1 and the follow-ons
 
-Release v1 is Waves 0 to 2: Epics 226 to 236 and 239, 37 Stories, in steward's `tickets.toml` in the order 226 to 236, then 239,
+Release v1 is Waves 0 to 2: Epics 226 to 236 and 239, 40 Stories, in steward's `tickets.toml` in the order 226 to 236, then 239,
 whose eight Stories (the desktop developer profile, operator steer 5) start once the harness and each service's first Story are in. The
 follow-ons are Wave 3: Epics 237 and 238, one outline Story each, revisited before their first Story. Something new goes to a later
 release unless the operator says otherwise.
 
 | Wave | Epics | Stories | Waits on | Gate it must pass |
 |---|---|---|---|---|
-| 0 Supply chain and test harness | 226, 227 | 226.1–226.5, 227.1–227.5 | the companion recipes PR [#61](https://github.com/rxm7706/local-recipes/pull/61) (226.1) | G1 on every PR; `make verify` |
+| 0 Supply chain and test harness | 226, 227 | 226.1–226.6, 227.1–227.5 | the companion recipes PR [#61](https://github.com/rxm7706/local-recipes/pull/61) (226.1) | G1 on every PR; `make verify` including the scans of 226.6 |
 | 1A Channel and zot | 228 | 228.1, 228.2 | 226.5, 227.3, 227.5 | G1, G2 |
 | 1B Gateway and nebi | 229 | 229.1, 229.2 | 227.2, 227.5, 228.2 | G1, G2 |
 | 1C skillsctl | 230 | 230.1 | 227.2, 227.5 | G1, G2 |
@@ -30,7 +30,7 @@ release unless the operator says otherwise.
 | 2A Notebooks and apps | 233 | 233.1–233.4 | 229.1, 229.2, 227.5 | G1, G2, G3 |
 | 2B Pipelines | 234 | 234.1–234.4 | 228.1, 229.1, 227.5, 231.1 | G1, G2, G3 |
 | 2C AutoSys proxy (optional) | 235 | 235.1 | 234.4, 231.1 | G1, G2 |
-| 2D Dashboards | 236 | 236.1 | 226.3, 229.1 | G1, G2, G3 |
+| 2D Dashboards, rehearsal, publication | 236, 227 | 236.1, 227.6, 236.2 | 226.3, 229.1 (236.1); 236.1 and 227.5 (227.6); 227.6 and 236.1 (236.2) | G1, G2, G3; G4 before publication |
 | 1A–2D Desktop developer profile | 239 | 239.1–239.8 | 227.1 (239.1); 226.2 (239.2); then the service each Story runs locally: 228.1, 231.1, 233.1, 234.1, 234.3, 236.1, 227.2 | G1; the `local` target on Linux and macOS (OKR-8, OKR-9) |
 | 3A Agent frames (follow-on) | 237 | 237.1 | 230.1 | revisit first |
 | 3B Provenance (follow-on) | 238 | 238.1 | 231.3, 234.2 | revisit first |
@@ -42,34 +42,34 @@ design's (*Gates*); G4 is the release trace and G5 the run after a deploy to the
 
 | Level 1, line | Today |
 |---|---|
-| 1 Scope frozen | Listed above; frozen by the approval |
-| 2 Documents and their reviews | Written: brief, press release, PRD, design system, spine, threat model, package inventory, test design, framework, NFR assessment, trace, test review, 39 Stories (31 from the brief, 8 from operator steer 5). One closing review stands in `reviews/`, with an outcome for each finding. **No naming study** (exception, below) |
-| 3 Gates, rehearsal, publication | Gates: 227.1 (harness) and 226.5 (`make verify` runs every check). **Open: no Story holds the rehearsal by hand or the publication** (finding F-01 of the closing review) |
+| 1 Scope frozen | Listed above; frozen by the approval. The three Stories minted on 2026-12-28 (226.6, 227.6, 236.2) cite the operator's F-01 and F-02 |
+| 2 Documents and their reviews | Written: brief, press release, PRD, design system, spine, threat model, package inventory, test design, framework, NFR assessment, trace, test review, 42 Stories. One same-session closing review and one independent review stand in `reviews/`. **Open as a named exception the operator must confirm:** the shared check asks for a review file for each of the PRD, press release, naming study, spine, design system, test design and Stories. This package uses the single-review form. **No naming study** (exception, below) |
+| 3 Gates, rehearsal, publication | Gates: 227.1 (harness) and 226.5 (`make verify` runs every check, including the scans 226.6 lands). Rehearsal: 227.6. Publication: 236.2, which prepares the tag, image promotion and the `oc apply -k` runbook; publishing stays the operator's act. Stories 227.6 and 236.2 stay `refined: false` until the operator approves their wording |
 | 4 Every Story names its check | Yes: a command with exit 0, red first, and its scenarios |
 | 5 Nothing blocked, every `unknown` has its answerer | Yes for the Stories; the open questions are listed below with their answerers |
-| 6 The operator approved every Story | **Open.** All 39 read `refined: false` |
+| 6 The operator approved every Story | **Open in part.** The 37 v1 Stories that stood at commit `5722db13c` are approved. Wording changes on 227.1, 226.3, 226.5, 231.1 and 236.1, and the three new Stories 226.6, 227.6 and 236.2, stay `refined: false` until the operator approves them. Follow-on Stories 237.1 and 238.1 stay unapproved |
 | 7 The shared rules are followed | The exceptions are named below |
-| 8 What every first release carries | **Open in part**: a security report address and a dependency licence and vulnerability scan Story (finding F-02) |
-| 9 Compared with the other products, and the operator chose what to fix | **Open.** To do before the approval, by a reader who wrote none of it |
+| 8 What every first release carries | Written: security report address GitHub private vulnerability reporting on `rxm7706/local-recipes`; Story 226.6 for the licence rule, the dependency vulnerability scan and the static scan, wired into `make verify` by 226.5; CSRF rule, CSRF test and 12-hour sign-in session on Story 231.1. Story 226.6 stays `refined: false` until the operator approves its wording |
+| 9 Compared with the other products, and the operator chose what to fix | **Compared.** Independent review `reviews/review-independent-2026-12-28.md` compared this plan with the shared page and with pyforge-knowledge-packs, pyforge-pipeline-workbench and pyforge-machine-setup. The operator chose the fixes of 2026-12-28: add rehearsal, publication and scan Stories; name the report address; add CSRF, its test and session lifetime; keep the product a Spec unit under steward; keep the infographic on the Pages gallery; install Superset from the local recipe. Line 2's single-review form still needs the operator's confirmation |
 
 ## What the operator is asked, before the first Story
 
-1. Is the product a Spec unit of steward, as written, or an initiative of its own? The plan follows the three products before it; a new
-   initiative would move Epics 226 to 239 and is the operator's call.
+1. **Answered 2026-12-28:** the product stays a Spec unit of steward, as written.
 2. Is the name `pyforge-governed-analytics`, with prefix `GOVANL`?
-3. The version: the brief says `2026.12.28.0`; the repository's rule is unpadded `YYYY.M.D` with the tag equal to the version. The plan
-   writes the tag `pyforge-governed-analytics-2026.12.28` and keeps `.0` out of tags until the operator rules.
+3. **Answered 2026-12-28:** tag form unpadded `YYYY.M.D`; the plan writes the tag `pyforge-governed-analytics-2026.12.28`.
 4. Two namespaces, with the single-namespace fallback (ruling 4): confirmed for the estate?
 5. TB-1: may a CI runner start a privileged container, so that `microshift` admission runs in CI? If not, admission runs in a client
    test namespace.
 6. TB-2: test users and a client-credentials client from IAM for `deployed`.
 7. Each feedstock bump where conda-forge lags a pinned floor (package inventory, *Feedstock bumps*). Until then the companion PR
    carries a local recipe at the pin (operator ruling of 2026-12-28).
-8. Rehearsal and publication (F-01): add a Story for each to Epic 227 or 236, or name the exception.
-9. Are the 37 Stories of release v1 approved as they stand at the commit that is named then?
+8. **Answered 2026-12-28:** add a rehearsal Story (227.6) and a publication Story (236.2). The new Stories still need wording approval.
+9. **Answered 2026-12-28:** the 37 v1 Stories that stood at `5722db13c` are approved. Stories whose wording later changed, and the three new Stories, need approval.
 10. The one yes for the release, and the harness that builds it.
 11. The desktop profile (operator steer 5, Epic 239): is option B, the portal as a local OIDC provider behind
     `enable_portal_local_oidc_provider`, wanted beside option A (dummy sign-in), and is WSL2 the only Windows path (NFR-14)?
+12. Confirm the single-review form of Level 1 line 2 as a named exception.
+13. Approve the wording of Stories 226.6, 227.6 and 236.2, and re-approve 227.1, 226.3, 226.5, 231.1 and 236.1.
 
 ## The first Story
 
@@ -88,7 +88,7 @@ Wave 0 as one chain, in the order of `tickets.toml` with the harness first:
 
 ```bash
 pixi run -e pyforge-guild marshal factory dispatch pyforge-steward \
-  --stories 227.1,226.2,226.3,226.4,226.5,227.2,227.3,227.4,227.5 --hold-landing
+  --stories 227.1,226.2,226.4,226.6,226.3,226.5,227.2,227.3,227.4,227.5 --hold-landing
 ```
 
 `--hold-landing` opens a draft pull request, on which the product's own jobs run; whoever merges reads with `gh pr checks` that
@@ -109,7 +109,6 @@ names `docs/governance/ci-surfaces.yaml`, `docs/reference/github-workflows.md`, 
 | When | Act | Who |
 |---|---|---|
 | Before 226.2 | The companion recipes PR [#61](https://github.com/rxm7706/local-recipes/pull/61) merged | The operator |
-| Before 236.1 | Superset's source: the hybrid lock (pyforge-governed-analytics:AD-8) or the conda recipe `superset` 6.1.0 | The operator |
 | Before 227.4 | TB-1: a CI runner that may run a privileged container, or a client test namespace | The operator, CI admins |
 | Before 227.2 on `deployed` | TB-2: IAM test users and a client-credentials client | The operator, IAM |
 | Before 228.1 | A StorageGRID test bucket; the S3 calls `rattler-index s3` needs (spine, open question 2) | Storage |
@@ -117,22 +116,35 @@ names `docs/governance/ci-surfaces.yaml`, `docs/reference/github-workflows.md`, 
 | Before 233.1 | An RWX storage class, or nebi bundles by zot pull (BRD OQ-03) | Storage |
 | Before 234.4 | An AutoSys client registered for client credentials | Scheduler team |
 | Each deploy | `oc apply -k deploy/overlays/estate` in the test namespace, then G5 | The operator |
+| Before 227.6 | An estate window for the hand rehearsal and, if it can run, the NFR-9 DR rehearsal | The operator |
+| Before 236.2 completes | Publishing the tag, promoting images and applying the overlay | The operator |
 | Before 239.2 | A macOS runner (or a macOS computer by hand) for the desktop job beside the Linux one (NFR-14, OKR-8) | The operator, CI admins |
+
+## Security
+
+The product's security report address is GitHub private vulnerability reporting on `rxm7706/local-recipes`
+(operator F-02, 2026-12-28; GOVANL-REQ-88). Story 226.6 names it in the tree before the first image. The threat model carries the same address.
+A state-changing portal request without a CSRF token is refused, a CSRF test fails when the token is omitted, and a signed-in portal
+session expires after 12 hours (GOVANL-REQ-80 to GOVANL-REQ-82; Story 231.1; PRT-09 to PRT-12). Story 226.6 lands the licence rule,
+the dependency vulnerability scan and the static scan; Story 226.5 wires them into `make verify` (GOVANL-REQ-83).
 
 ## Open questions
 
 | Question | Who answers | Does it stop a Story of release v1? |
 |---|---|---|
-| Spec unit or initiative (above, 1) | The operator, with the approval | No; a move is a `tickets.py move` |
-| CalVer tag form (above, 3) | The operator | No; only the first tag |
+| Spec unit or initiative (above, 1) | Answered 2026-12-28: Spec unit of steward | No |
+| CalVer tag form (above, 3) | Answered 2026-12-28: `pyforge-governed-analytics-2026.12.28` | No |
 | Privileged containers on CI (TB-1) | The operator, CI admins | No; the client test namespace is the fallback |
 | StorageGRID S3 calls for `rattler-index s3` | Storage, at Story 228.1 | Only 228.1 |
 | nebi `linux-64` on conda-forge (BRD OQ-04) | Answered by PR #61: yes | No; consumed from conda-forge |
 | Superset in Phase 1 (BRD OQ-05) | The operator | Only 236.1 |
+| Superset install source | Answered 2026-12-28: local recipe `superset` 6.1.0; hybrid lock if withdrawn | No |
 | `pyarrow` row of the inventory | Answered by PR #61: conda-forge, from pyarrow-feedstock | No |
 | The feedstock bumps PR #61 names (django-waffle, providers-amazon, superset) and the new-package submissions | The operator | No; the local recipes build |
 | Do skillsctl and nebi run on the desktop without an OIDC issuer, or only with option B? (spine, open questions) | Story 239.5 | Only 239.5 |
 | jhub-apps under the local spawner: which features work, which gaps are recorded | Story 239.4 | Only 239.4 |
+| Level 1 line 2 single-review form | The operator (ask 12) | Yes, before building starts |
+| Wording of the three new Stories and the five reworded Stories | The operator (ask 13) | Yes, before those Stories dispatch |
 
 ## Course correction: risks to the plan
 
@@ -156,13 +168,14 @@ The product's risks are the test design's register (R-01 to R-17) and the PRD's 
 ## Exceptions to the shared page
 
 - **No naming study.** The working name came with the brief; the operator rules on it (above, 2).
-- **Rehearsal and publication** (Level 1, line 3) are open until the operator answers question 8.
+- **Single-review form** (Level 1, line 2): one closing review and one independent review, not a review file per named document. The operator must confirm this exception.
 - A capability line states its outcome and names the PRD's epic, as the three products before it do.
 - Story 226.1 is built outside this tree, by the companion PR, and shows no failing test here.
 - Epic 239's Stories fill the gate with a profile exemption (the desktop is chosen by `GA_PROFILE`, never a runtime flag), except
   239.5, whose option B is the flag `enable_portal_local_oidc_provider`, FALSE by default and refused ON by the estate settings.
 - Each Story carries the operator's Feature Flag Pre-Build Gate in its body and `flag-exempt: standalone-product` in its frontmatter:
   the first governs the product's own switches, the second the estate's flagd tree.
+- Publishing the release tag stays the operator's act; Story 236.2 only prepares the tag, the promotion list and the runbook.
 
 ## Where this product waits on others
 

@@ -20,7 +20,7 @@ operator call (operator ruling; pyforge-governed-analytics:AD-22).
 
 **Source keys.** `cf` — conda-forge at or above the floor. `local-pin` — local recipe at the pinned version because the feedstock lags
 (feedstock bump = operator call). `local-new` — no conda-forge package; a new local recipe. `local-src` — built from vendored source
-(pyforge-governed-analytics:AD-23). `hybrid` — PyPI through JFrog in the image's lock (pyforge-governed-analytics:AD-8). `verify` — the lookup failed; recheck before Wave 0 closes.
+(pyforge-governed-analytics:AD-23). `hybrid` — PyPI through JFrog in the image's lock, fallback if the local `superset` recipe is withdrawn (pyforge-governed-analytics:AD-8). `verify` — the lookup failed; recheck before Wave 0 closes.
 
 ## The 48 packages
 
@@ -65,7 +65,7 @@ operator call (operator ruling; pyforge-governed-analytics:AD-22).
 | 37 | `apache-airflow-providers-openlineage` | 2B | 2.21.2 | 2.21.2 | ≥2.21.2 | cf | 2.20.0 (below floor) | |
 | 38 | `apache-airflow-providers-amazon` | 2B | 9.23.0 | 9.43.0 | ==9.43.0 (≥9.34.0) | local-pin | 9.43.0 in PR #61 (19 outputs) | 9.23.0 carries CVE-2026-42526 and CVE-2026-68872; `S3ArchiveDagBundle` and remote logs; needs `sagemaker-studio` 1.0.x |
 | 39 | `apache-airflow-providers-postgres` | 2B | 7.1.2 | 7.1.2 | — | cf | 7.1.2 | |
-| 40 | `apache-superset` | 2D | 4.1.2 (conda name `superset`, 8 CVEs) | 6.1.0 | ==6.1.0 | hybrid (pyforge-governed-analytics:AD-8); conda path ready: local-pin `superset` | 6.1.0 in PR #61 | needs `apache-superset-core` and `wtforms-json`; its own image lock (redis-py, cryptography, pyarrow, pillow caps) |
+| 40 | `apache-superset` | 2D | 4.1.2 (conda name `superset`, 8 CVEs) | 6.1.0 | ==6.1.0 | local-pin `superset` (pyforge-governed-analytics:AD-8); hybrid lock if that recipe is withdrawn | 6.1.0 in PR #61 | needs `apache-superset-core` and `wtforms-json`; its own image lock (redis-py, cryptography, pyarrow, pillow caps) |
 | 41 | `authlib` | 2D | 1.10.0 | 1.10.0 | — | cf | 1.9.11 (stale) | |
 | 42 | `gunicorn` | 2D | 27.0.1 | 27.0.1 | — | cf | 27.0.1 | |
 | 43 | `gevent` | 2D | 26.9.0 | 26.9.0 | — | cf | 26.9.0 | |
@@ -78,8 +78,8 @@ operator call (operator ruling; pyforge-governed-analytics:AD-22).
 **Counts, as the companion recipes PR measured them** ([#61](https://github.com/rxm7706/local-recipes/pull/61), read
 2026-12-28). `cf` 40; `local-pin` 3 (django-waffle 6.0.0, providers-amazon 9.43.0, superset 6.1.0); `local-new` 5 (zot 2.1.24,
 skillsctl 0.3.2, jupyterlab-jhub-apps 0.3.1, nebari-jupyterhub-theme 2024.7.1, provenance-collector 0.1.5). 40 + 3 + 5 = 48. Every
-local recipe builds for `linux-64` with exit 0. Superset's row keeps the `hybrid` source of pyforge-governed-analytics:AD-8 until the operator
-picks between it and the conda recipe; either way the `ga-superset` image has its own lock, because Superset 6.1 caps `redis-py <6`,
+local recipe builds for `linux-64` with exit 0. Superset's row is the local-pin recipe `superset` 6.1.0 of pyforge-governed-analytics:AD-8; the hybrid lock stays the fallback if that
+recipe is withdrawn. Either way the `ga-superset` image has its own lock, because Superset 6.1 caps `redis-py <6`,
 `cryptography <47`, `pyarrow <19` and `pillow <13`, which the other images exceed.
 
 **Supporting recipes outside the 48** (pulled in by the pins above, all in PR #61): `sagemaker-studio` 1.0.28 (local-pin; providers-amazon
@@ -155,7 +155,7 @@ tests: `--help`, and a dry run that reads a fixture namespace. The upstream repo
 **nebi 0.16 (`cf`).** The feedstock publishes `linux-64` (BRD OQ-04 answered by PR #61), so no local recipe is written; the vendored
 source stays for patches only.
 
-**apache-superset 6.1.0 (`hybrid`, or the conda recipe `superset`).** By pyforge-governed-analytics:AD-8 the `ga-superset` image's `pixi.toml` lists the
-compiled dependencies from conda-forge and `apache-superset = "==6.1.0"` under `[pypi-dependencies]`; the JFrog PyPI remote serves it.
-PR #61 also builds a conda recipe, `superset` 6.1.0 with `apache-superset-core` and `wtforms-json`, whose test runs `superset db upgrade`
-and `superset init`. Which path the image takes is an operator call; conda-forge's 4.1.2 is never used by this product.
+**apache-superset 6.1.0 (the local recipe `superset`; hybrid lock if withdrawn).** By pyforge-governed-analytics:AD-8 the `ga-superset`
+image installs the local recipe `superset` 6.1.0 with `apache-superset-core` and `wtforms-json`, whose test runs `superset db upgrade`
+and `superset init`. IF that recipe is withdrawn, THEN the hybrid lock is the fallback: compiled dependencies from conda-forge and
+`apache-superset = "==6.1.0"` under `[pypi-dependencies]` through the JFrog PyPI remote. conda-forge's 4.1.2 is never used by this product.

@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: d026a5bea137f4d9
-story_count: 1144
+source_fingerprint: fdf4a2df13b75dbc
+story_count: 1147
 test_file_count: 218
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 1144
+- **Stories parsed:** 1147
 - **Epics parsed:** 239
 - **Test files inventoried:** 218 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `d026a5bea137f4d9`
+- **Source fingerprint:** `fdf4a2df13b75dbc`
 
 ## Risk Assessment
 
@@ -1614,11 +1614,13 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 226.3 | One Containerfile builds every image and writes its manifest | none observed |
 | 226.4 | Upstreams are vendored at pinned commits and kept pristine | none observed |
 | 226.5 | The Makefile builds each wave and verifies the tree | none observed |
+| 226.6 | Licence, vulnerability and static scans run before the first image | none observed |
 | 227.1 | The acceptance harness runs every feature against a target | none observed |
 | 227.2 | Test identities and sign-in helpers stand in for the IdP | none observed |
 | 227.3 | The admission tier proves every manifest under restricted-v2 | none observed |
 | 227.4 | The overlay contract refuses a broken overlay | none observed |
 | 227.5 | The base creates the isolation every workload needs | none observed |
+| 227.6 | The operator rehearses the deployed estate by hand once | none observed |
 | 228.1 | The local channel is published to S3 and solvable | none observed |
 | 228.2 | zot stores environment bundles inside the namespace | none observed |
 | 229.1 | The gateway admits browsers and API clients by group | none observed |
@@ -1638,6 +1640,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 234.4 | AutoSys starts DAG runs with a client-credentials token | none observed |
 | 235.1 | The AutoSys proxy starts one run per idempotency key | none observed |
 | 236.1 | Superset 6.1 serves dashboards with roles from groups | none observed |
+| 236.2 | Publication prepares the tag, image promotion and the apply runbook | none observed |
 | 237.1 | nebari-frames serves skills over read-only MCP | none observed |
 | 238.1 | The provenance collector reports from the namespace alone | none observed |
 | 239.1 | Every service reads its backing services from settings | none observed |

@@ -54,7 +54,7 @@ artifacts below through the same skills, in the same order; the rows marked *ste
 | — | `bmad-tea` | routes to the workflows below |
 | `test-design-pyforge-governed-analytics-2026-12-28/test-framework.md` | `bmad-tea-framework` (Murat) | headless; framework decision and layout, no code |
 | `test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md` | `bmad-tea-test-design` (Murat) | headless |
-| `test-design-pyforge-governed-analytics-2026-12-28/features/` (21 files, 140 scenarios; *steer 5* added `desktop_profile.feature` and tagged 38 scenarios `@estate_only`) | `bmad-tea-automate` (Murat) | spec output only |
+| `test-design-pyforge-governed-analytics-2026-12-28/features/` (21 files, 155 scenarios; *steer 5* added `desktop_profile.feature` and tagged 38 scenarios `@estate_only`; review fixes added HAR-10 to HAR-13, SUP-16 to SUP-20, PRT-09 to PRT-12, SST-06 and SST-07) | `bmad-tea-automate` (Murat) | spec output only |
 | `test-design-pyforge-governed-analytics-2026-12-28/playwright-specs/` (13 files; *steer 5* added `desktop_profile.spec.md` and the `local` target) | `bmad-tea-automate` (Murat) | spec output only |
 | `test-design-pyforge-governed-analytics-2026-12-28/nfr-assessment.md` | `bmad-tea-nfr` (Murat) | headless; a planning-stage assessment, no evidence yet |
 | `test-design-pyforge-governed-analytics-2026-12-28/traceability-matrix-pyforge-governed-analytics.md`, `gate-decision-pyforge-governed-analytics.json` | `bmad-tea-trace` | Create mode, planning run; gate NOT EVALUATED |
@@ -67,10 +67,11 @@ artifacts below through the same skills, in the same order; the rows marked *ste
 |---|---|---|
 | steward's `.memlog.md` decisions, capability lines and Constraints line in `initiative-pyforge-steward.md`, `capabilities-pyforge-steward.md` | `bmad-agent-po` | headless; memlog first |
 | `docs/foundry/capability-id-map.yaml`, `docs/foundry/capability-ledger.yaml` (14 rows each, prefix `GOVANL`; GOVANL-CAP-14 from steer 5) | `bmad-agent-po` | rows in the form of the products before; `steward cutover plan --check` exits 0 |
-| Epics 226 to 239 in steward's `tickets/tickets.toml`, 14 epic folders, 39 Story files (Epic 239 and Stories 239.1 to 239.8 from steer 5) | `bmad-agent-po` with `_bmad/method/scripts/tickets.py add` and `pull` | headless |
+| Epics 226 to 239 in steward's `tickets/tickets.toml`, 14 epic folders, 42 Story files (Epic 239 and Stories 239.1 to 239.8 from steer 5; Stories 226.6, 227.6 and 236.2 from the 2026-12-28 review fixes) | `bmad-agent-po` with `_bmad/method/scripts/tickets.py add` and `pull` | headless |
 | `[epic_surfaces]` 226 to 239 in steward's `marshal-policy.toml` | `bmad-agent-po` | — |
 | `ready-to-build-pyforge-governed-analytics-2026-12-28.md` | `bmad-agent-po` | implementation readiness, wave and sprint plan, course correction |
 | `reviews/review-closing-2026-12-28.md` | `bmad-review` | lenses run sequentially in the same session; not the independent review the rules ask for |
+| `reviews/review-independent-2026-12-28.md` | independent reader | compared the plan with the shared page and the other products; findings GA-01 to GA-19 |
 | `docs/reference/roadmap.md`, `docs/governance/flag-inventory/pyforge-steward.md`, steward's `test-architecture.md` | generators: `scripts/docs_roadmap.py`, `flag-inventory`, `scripts/bmad_tea_playwright.py` | derived |
 
 ## Decks

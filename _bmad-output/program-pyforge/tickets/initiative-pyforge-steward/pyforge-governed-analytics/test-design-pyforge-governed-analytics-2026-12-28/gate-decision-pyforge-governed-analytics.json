@@ -1,5 +1,5 @@
 {
-  "run_key": "release-pyforge-governed-analytics-2026.12.28.0",
+  "run_key": "release-pyforge-governed-analytics-2026.12.28",
   "mode": "planning",
   "decision": "NOT_EVALUATED",
   "planned_decision": "PASS",
@@ -19,7 +19,7 @@
     "p0": 100,
     "p1": 100,
     "overall": 100,
-    "lines": 79
+    "lines": 88
   },
   "rows": [
     {
@@ -39,7 +39,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "WHEN Wave 0 starts, every inventory package that conda-forge lacks or carries below its pinned floor shall have a CEP-13 recipe that builds for `linux-64`.",
+      "text": "WHEN Wave 0 starts, every inventory package conda-forge lacks or holds below its floor shall have a CEP-13 recipe for linux-64.",
       "prd_line": "E01-L01"
     },
     {
@@ -100,7 +100,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "Every image shall build from one `Containerfile.pixi-ubi9` and a `pixi.lock`, and write `/etc/pkg-manifest.json`.",
+      "text": "Every image shall build from Containerfile.pixi-ubi9 and a pixi.lock, and write the package-manifest JSON.",
       "prd_line": "E01-L04"
     },
     {
@@ -141,7 +141,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "WHEN `bootstrap-vendor.sh` runs, each upstream in `UPSTREAM.lock.yaml` shall be vendored at its pinned commit, and `sync-upstream.sh --verify` shall fail on any direct edit under `src/`.",
+      "text": "WHEN bootstrap-vendor.sh runs, each upstream in UPSTREAM.lock.yaml shall vendor at its pinned commit.",
       "prd_line": "E01-L06"
     },
     {
@@ -161,7 +161,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "WHEN `bootstrap-vendor.sh` runs, each upstream in `UPSTREAM.lock.yaml` shall be vendored at its pinned commit, and `sync-upstream.sh --verify` shall fail on any direct edit under `src/`.",
+      "text": "sync-upstream.sh --verify shall fail on any direct edit under src/.",
       "prd_line": "E01-L06"
     },
     {
@@ -172,7 +172,8 @@
       ],
       "scenarios": [
         "SUP-12",
-        "SUP-13"
+        "SUP-13",
+        "SUP-19"
       ],
       "levels": [
         "integration",
@@ -180,7 +181,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "The Makefile shall offer one target per wave image and `make verify` for boundary, lint and render checks.",
+      "text": "The Makefile shall offer one target per wave image and make verify for boundary, lint and render checks.",
       "prd_line": "E01-L07"
     },
     {
@@ -193,14 +194,15 @@
         "HAR-01",
         "HAR-02",
         "HAR-03",
-        "HAR-04"
+        "HAR-04",
+        "HAR-10"
       ],
       "levels": [
         "unit"
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "The harness shall run every `.feature` file against a `--target` of `ci`, `microshift` or `deployed`.",
+      "text": "The harness shall run every .feature file against a --target of ci, microshift, deployed-test, deployed or local.",
       "prd_line": "E02-L01"
     },
     {
@@ -213,7 +215,8 @@
         "HAR-01",
         "HAR-02",
         "HAR-03",
-        "HAR-04"
+        "HAR-04",
+        "HAR-10"
       ],
       "levels": [
         "unit"
@@ -261,7 +264,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "Every rendered manifest of the base and each overlay shall be admitted under `restricted-v2` on MicroShift.",
+      "text": "Every rendered manifest of the base and each overlay shall be admitted under restricted-v2 on MicroShift.",
       "prd_line": "E02-L04"
     },
     {
@@ -301,7 +304,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "A schema shall list every overlay key; the pre-apply check shall refuse a missing or malformed key by name.",
+      "text": "A schema shall list every overlay key.",
       "prd_line": "E02-L06"
     },
     {
@@ -321,7 +324,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "A schema shall list every overlay key; the pre-apply check shall refuse a missing or malformed key by name.",
+      "text": "The pre-apply check shall refuse a missing or malformed overlay key by name.",
       "prd_line": "E02-L06"
     },
     {
@@ -341,7 +344,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "IF an estate-specific value appears outside `deploy/overlays/estate/`, THEN the boundary check shall fail with file and line.",
+      "text": "IF an estate-specific value appears outside deploy/overlays/estate/, THEN the boundary check shall fail with file and line.",
       "prd_line": "E02-L07"
     },
     {
@@ -361,7 +364,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "The single-namespace overlay shall render the same `workload-runner` account and NetworkPolicies as the two-namespace base.",
+      "text": "The single-namespace overlay shall render the same workload-runner account and NetworkPolicies as the two-namespace base.",
       "prd_line": "E02-L08"
     },
     {
@@ -381,7 +384,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "The base shall create `workload-runner` without a token mount, default-deny NetworkPolicies and the CA bundle.",
+      "text": "The base shall create workload-runner without a token mount, default-deny NetworkPolicies and the CA bundle.",
       "prd_line": "E02-L09"
     },
     {
@@ -400,7 +403,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "WHEN CI publishes, `rattler-index s3` shall write repodata, its zst form and sharded index to the channel prefix.",
+      "text": "WHEN CI publishes, rattler-index s3 shall write repodata, its zst form and sharded index to the channel prefix.",
       "prd_line": "E03-L01"
     },
     {
@@ -461,7 +464,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "IF a client outside `platform-core` connects to zot, THEN NetworkPolicy shall refuse it.",
+      "text": "IF a client outside platform-core connects to zot, THEN NetworkPolicy shall refuse it.",
       "prd_line": "E03-L04"
     },
     {
@@ -651,15 +654,20 @@
         "PRT-01",
         "PRT-02",
         "PRT-03",
-        "PRT-04"
+        "PRT-04",
+        "PRT-09",
+        "PRT-10",
+        "PRT-11",
+        "PRT-12"
       ],
       "levels": [
         "e2e",
+        "security",
         "a11y"
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "WHEN `enable_nebari_oidc_sso` is ON, Django shall sign users in through the IdP; WHEN OFF, the legacy login shall work unchanged.",
+      "text": "WHEN enable_nebari_oidc_sso is ON, Django shall sign users in through the IdP.",
       "prd_line": "E06-L01"
     },
     {
@@ -672,15 +680,20 @@
         "PRT-01",
         "PRT-02",
         "PRT-03",
-        "PRT-04"
+        "PRT-04",
+        "PRT-09",
+        "PRT-10",
+        "PRT-11",
+        "PRT-12"
       ],
       "levels": [
         "e2e",
+        "security",
         "a11y"
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "WHEN `enable_nebari_oidc_sso` is ON, Django shall sign users in through the IdP; WHEN OFF, the legacy login shall work unchanged.",
+      "text": "WHEN enable_nebari_oidc_sso is OFF, the legacy login shall work unchanged.",
       "prd_line": "E06-L01"
     },
     {
@@ -701,7 +714,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "WHEN `enable_nebari_portal_nav` is ON, the portal shall show only tiles the user's groups allow; WHEN OFF, the existing navigation.",
+      "text": "WHEN enable_nebari_portal_nav is ON, the portal shall show only tiles the user's groups allow; WHEN OFF, the existing navigation.",
       "prd_line": "E06-L02"
     },
     {
@@ -726,7 +739,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "WHEN `enable_nebi_pkg_inventory` is ON, the inventory shall list per pod the packages of its manifest, read through a read-only API role.",
+      "text": "WHEN enable_nebi_pkg_inventory is ON, the inventory shall list per pod the packages of its manifest, read through a read-only API role.",
       "prd_line": "E06-L03"
     },
     {
@@ -798,7 +811,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "WHEN `enable_pg_git_remote` is ON, clone and push over smart HTTP shall work against the `gitstore` schema.",
+      "text": "WHEN enable_pg_git_remote is ON, clone and push over smart HTTP shall work against the gitstore schema.",
       "prd_line": "E07-L01"
     },
     {
@@ -820,7 +833,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "WHEN it is OFF, the git endpoints shall return 404 and no `gitstore` object shall be created.",
+      "text": "WHEN enable_pg_git_remote is OFF, the git endpoints shall return 404.",
       "prd_line": "E07-L02"
     },
     {
@@ -842,7 +855,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "WHEN it is OFF, the git endpoints shall return 404 and no `gitstore` object shall be created.",
+      "text": "WHEN enable_pg_git_remote is OFF, the product shall leave no gitstore object.",
       "prd_line": "E07-L02"
     },
     {
@@ -887,7 +900,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "JupyterHub shall sign users in with GenericOAuthenticator, admit by group, and never take email as identity without `email_verified`.",
+      "text": "JupyterHub shall sign users in with GenericOAuthenticator, admit by group, and never take email as identity without email_verified.",
       "prd_line": "E08-L01"
     },
     {
@@ -933,7 +946,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "Spawned pods shall run in `platform-compute` as `workload-runner` and fail to reach the Kubernetes API.",
+      "text": "Spawned pods shall run in platform-compute as workload-runner and fail to reach the Kubernetes API.",
       "prd_line": "E08-L03"
     },
     {
@@ -998,7 +1011,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "Every user image shall include jupyterlab-git, nbdime and nbstripout, and a commit shall carry no cell output.",
+      "text": "Every user image shall include jupyterlab-git, nbdime and nbstripout.",
       "prd_line": "E08-L06"
     },
     {
@@ -1019,7 +1032,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "Every user image shall include jupyterlab-git, nbdime and nbstripout, and a commit shall carry no cell output.",
+      "text": "A commit from a notebook shall carry no cell output.",
       "prd_line": "E08-L06"
     },
     {
@@ -1039,7 +1052,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "WHEN `ENABLE_NEBI_DYNAMIC_ENVS` is ON, the spawner shall list nebi environments; WHEN OFF, the static image list.",
+      "text": "WHEN ENABLE_NEBI_DYNAMIC_ENVS is ON, the spawner shall list nebi environments; WHEN OFF, the static image list.",
       "prd_line": "E08-L07"
     },
     {
@@ -1063,7 +1076,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "The Airflow control plane shall run in `platform-core` and every task pod in `platform-compute` as `workload-runner`.",
+      "text": "The Airflow control plane shall run in platform-core and every task pod in platform-compute as workload-runner.",
       "prd_line": "E09-L01"
     },
     {
@@ -1087,7 +1100,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "DAGs shall load from `S3ArchiveDagBundle` with credentials only in a Connection.",
+      "text": "DAGs shall load from S3ArchiveDagBundle with credentials only in a Connection.",
       "prd_line": "E09-L02"
     },
     {
@@ -1111,7 +1124,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "Every DAG shall declare `schedule=None`; a DAG that does not shall fail the bundle lint.",
+      "text": "Every DAG shall declare schedule=None.",
       "prd_line": "E09-L03"
     },
     {
@@ -1135,7 +1148,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "Every DAG shall declare `schedule=None`; a DAG that does not shall fail the bundle lint.",
+      "text": "A DAG that does not declare schedule=None shall fail the bundle lint.",
       "prd_line": "E09-L03"
     },
     {
@@ -1155,7 +1168,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "Each task run shall write one OpenLineage event object to the `openlineage/` prefix.",
+      "text": "Each task run shall write one OpenLineage event object to the openlineage/ prefix.",
       "prd_line": "E09-L04"
     },
     {
@@ -1174,7 +1187,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "WHEN `enable_openlineage_receiver` is ON, events shall also land in a partitioned JSONB table whose partitions older than 90 days are dropped.",
+      "text": "WHEN enable_openlineage_receiver is ON, events shall also land in a partitioned JSONB table whose partitions older than 90 days drop.",
       "prd_line": "E09-L05"
     },
     {
@@ -1238,7 +1251,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "WHEN ON, a POST with an `Idempotency-Key` shall start one DAG run and return its id.",
+      "text": "WHEN the AutoSys proxy is ON, a POST with an Idempotency-Key shall start one DAG run and return its id.",
       "prd_line": "E10-L01"
     },
     {
@@ -1282,7 +1295,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "A status call shall return the run's end state in the form AutoSys's `success_criteria_json` reads.",
+      "text": "A status call shall return the run's end state in the form AutoSys's success_criteria_json reads.",
       "prd_line": "E10-L03"
     },
     {
@@ -1304,7 +1317,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "WHEN OFF, the proxy routes shall return 404.",
+      "text": "WHEN the AutoSys proxy is OFF, the proxy routes shall return 404.",
       "prd_line": "E10-L04"
     },
     {
@@ -1328,7 +1341,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "Superset 6.1 shall build from the hybrid lock: compiled dependencies from conda-forge, `apache-superset==6.1.0` from the JFrog PyPI remote.",
+      "text": "Superset 6.1 shall install from the local recipe superset 6.1.0, or from the hybrid lock if that recipe is withdrawn.",
       "prd_line": "E11-L01"
     },
     {
@@ -1376,7 +1389,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "IF `SUPERSET_SECRET_KEY` is unset or the default, THEN Superset shall refuse to start.",
+      "text": "IF SUPERSET_SECRET_KEY is unset or the default, THEN Superset shall refuse to start.",
       "prd_line": "E11-L03"
     },
     {
@@ -1433,7 +1446,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "IF it is given a cluster-scoped permission, THEN the admission tier shall fail.",
+      "text": "IF the collector is given a cluster-scoped permission, THEN the admission tier shall fail.",
       "prd_line": "E13-L02"
     },
     {
@@ -1452,7 +1465,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "Every service shall read its database, cache, storage, lineage transport and sign-in mode from settings, and the core shall hold no profile-specific branch outside its settings modules.",
+      "text": "Every service shall read its database, cache, storage, lineage transport and sign-in mode from settings.",
       "prd_line": "E14-L01"
     },
     {
@@ -1471,7 +1484,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "Every service shall read its database, cache, storage, lineage transport and sign-in mode from settings, and the core shall hold no profile-specific branch outside its settings modules.",
+      "text": "The core shall hold no profile-specific branch outside its settings modules.",
       "prd_line": "E14-L01"
     },
     {
@@ -1490,7 +1503,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "IF the profile is not `desktop` and a setting selects dummy sign-in, SQLite, a local cache or a file store, THEN the service shall refuse to start and name the setting.",
+      "text": "IF a non-desktop profile selects dummy sign-in, SQLite, local cache or a file store, THEN the service shall refuse to start and name it.",
       "prd_line": "E14-L02"
     },
     {
@@ -1513,7 +1526,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "WHEN a developer with only pixi runs `pixi run dev-init` and `pixi run dev-up` on Linux, macOS or WSL2, every desktop service shall be ready on `localhost`, from conda-forge and the local channel only, within OKR-8.",
+      "text": "WHEN a developer with only pixi runs dev-init and dev-up, every desktop service shall start on localhost within OKR-8.",
       "prd_line": "E14-L03"
     },
     {
@@ -1532,7 +1545,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "The desktop profile shall serve the local channel from a folder indexed by `rattler-index` and every store from a local folder through fsspec; OCI bundles shall be stubbed.",
+      "text": "The desktop profile shall serve the local channel from a folder indexed by rattler-index and every store from a local folder through fsspec.",
       "prd_line": "E14-L04"
     },
     {
@@ -1551,7 +1564,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "The desktop profile shall serve the local channel from a folder indexed by `rattler-index` and every store from a local folder through fsspec; OCI bundles shall be stubbed.",
+      "text": "The desktop profile shall stub OCI bundles.",
       "prd_line": "E14-L04"
     },
     {
@@ -1572,7 +1585,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "Django, JupyterHub, Airflow 3 and Superset shall each migrate an empty SQLite file and pass a smoke scenario, and each limit that research Q9 records shall be stated in the developer guide.",
+      "text": "Django, JupyterHub, Airflow 3 and Superset shall each migrate an empty SQLite file and pass a smoke scenario.",
       "prd_line": "E14-L05"
     },
     {
@@ -1593,7 +1606,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "Django, JupyterHub, Airflow 3 and Superset shall each migrate an empty SQLite file and pass a smoke scenario, and each limit that research Q9 records shall be stated in the developer guide.",
+      "text": "The developer guide shall state each SQLite limit that research Q9 records.",
       "prd_line": "E14-L05"
     },
     {
@@ -1614,7 +1627,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "A developer shall sign in by dummy sign-in (option A), or, WHEN `enable_portal_local_oidc_provider` is on, through the portal as an OIDC provider to the hub, Airflow and Superset (option B).",
+      "text": "A developer shall sign in by dummy sign-in, or through the portal as a local OIDC provider when enable_portal_local_oidc_provider is on.",
       "prd_line": "E14-L06"
     },
     {
@@ -1634,7 +1647,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "WHEN a DAG is triggered by the airflow CLI or by the AutoSys proxy pointed at local Airflow, it shall run on LocalExecutor from a LocalDagBundle and write one lineage event per task to a local folder.",
+      "text": "WHEN a DAG is triggered by the airflow CLI or the AutoSys proxy on local Airflow, it shall run on LocalExecutor from a LocalDagBundle.",
       "prd_line": "E14-L07"
     },
     {
@@ -1655,7 +1668,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "The acceptance suites shall run against a `local` target that deselects every `@estate_only` scenario and lists what it deselected, and the profile shall hold NFR-13.",
+      "text": "The acceptance suites shall run against a local target that deselects every estate_only scenario and lists what it deselected.",
       "prd_line": "E14-L08"
     },
     {
@@ -1676,7 +1689,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "The acceptance suites shall run against a `local` target that deselects every `@estate_only` scenario and lists what it deselected, and the profile shall hold NFR-13.",
+      "text": "The desktop profile shall hold NFR-13.",
       "prd_line": "E14-L08"
     },
     {
@@ -1694,8 +1707,171 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "A developer guide shall take a new developer from a fresh clone to a passing `pixi run dev-test` and say why Windows runs through WSL2.",
+      "text": "A developer guide shall take a new developer from a fresh clone to passing pixi run dev-test and say why Windows uses WSL2.",
       "prd_line": "E14-L09"
+    },
+    {
+      "line": "GOVANL-REQ-80",
+      "priority": "P0",
+      "stories": [
+        "231.1"
+      ],
+      "scenarios": [
+        "PRT-09",
+        "PRT-10"
+      ],
+      "levels": [
+        "security"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "IF a state-changing portal request lacks a CSRF token, THEN the portal shall refuse it.",
+      "prd_line": "E06-L06"
+    },
+    {
+      "line": "GOVANL-REQ-81",
+      "priority": "P0",
+      "stories": [
+        "231.1"
+      ],
+      "scenarios": [
+        "PRT-09",
+        "PRT-10"
+      ],
+      "levels": [
+        "security"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "The portal CSRF test shall fail when a state-changing request omits the token.",
+      "prd_line": "E06-L07"
+    },
+    {
+      "line": "GOVANL-REQ-82",
+      "priority": "P1",
+      "stories": [
+        "231.1"
+      ],
+      "scenarios": [
+        "PRT-11",
+        "PRT-12"
+      ],
+      "levels": [
+        "security"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "A signed-in portal session shall expire after 12 hours.",
+      "prd_line": "E06-L08"
+    },
+    {
+      "line": "GOVANL-REQ-83",
+      "priority": "P0",
+      "stories": [
+        "226.6",
+        "226.5"
+      ],
+      "scenarios": [
+        "SUP-16",
+        "SUP-17",
+        "SUP-18",
+        "SUP-19"
+      ],
+      "levels": [
+        "contract"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "make verify shall run a dependency licence rule, a vulnerability scan and a static scan.",
+      "prd_line": "E01-L08"
+    },
+    {
+      "line": "GOVANL-REQ-84",
+      "priority": "P0",
+      "stories": [
+        "227.6"
+      ],
+      "scenarios": [
+        "HAR-11",
+        "HAR-12"
+      ],
+      "levels": [
+        "integration",
+        "e2e"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "WHEN release v1 is gated, the operator shall run the acceptance suite on the deployed estate and walk each journey by hand once.",
+      "prd_line": "E02-L10"
+    },
+    {
+      "line": "GOVANL-REQ-85",
+      "priority": "P1",
+      "stories": [
+        "227.6"
+      ],
+      "scenarios": [
+        "HAR-13"
+      ],
+      "levels": [
+        "contract"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "The rehearsal shall include an NFR-9 disaster-recovery rehearsal.",
+      "prd_line": "E02-L11"
+    },
+    {
+      "line": "GOVANL-REQ-86",
+      "priority": "P1",
+      "stories": [
+        "227.6"
+      ],
+      "scenarios": [
+        "HAR-13"
+      ],
+      "levels": [
+        "contract"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "WHEN the NFR-9 rehearsal cannot run, the rehearsal record shall say why it waits.",
+      "prd_line": "E02-L12"
+    },
+    {
+      "line": "GOVANL-REQ-87",
+      "priority": "P0",
+      "stories": [
+        "236.2"
+      ],
+      "scenarios": [
+        "SST-06",
+        "SST-07"
+      ],
+      "levels": [
+        "contract"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "The publication Story shall prepare tag pyforge-governed-analytics-2026.12.28, image promotion and the oc apply -k runbook.",
+      "prd_line": "E11-L04"
+    },
+    {
+      "line": "GOVANL-REQ-88",
+      "priority": "P1",
+      "stories": [
+        "226.6"
+      ],
+      "scenarios": [
+        "SUP-20"
+      ],
+      "levels": [
+        "contract"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "The product shall name GitHub private vulnerability reporting on rxm7706/local-recipes as its security report address.",
+      "prd_line": "E01-L09"
     }
   ],
   "findings": []

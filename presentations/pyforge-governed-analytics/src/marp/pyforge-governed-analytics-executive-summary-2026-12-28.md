@@ -72,7 +72,7 @@ Governed notebooks, pipelines and dashboards on the estate's own OpenShift, buil
 | 6 | GitHub Enterprise for notebooks; an optional PostgreSQL git remote |
 | 7 | Airflow assets and an S3 lineage sink; an optional bounded receiver |
 | 8 | skillsctl first; agent frames later |
-| 9 | Superset 6.1 from a hybrid lock |
+| 9 | Superset 6.1 from the local `superset` 6.1.0 recipe; hybrid lock if that recipe is withdrawn |
 | 10 | A desktop developer profile for Waves 1–2: Linux, macOS, Windows through WSL2 |
 
 ---
@@ -87,14 +87,14 @@ Governed notebooks, pipelines and dashboards on the estate's own OpenShift, buil
 | 1A–2D | The desktop profile, beside each service as it lands |
 | 3A–3B | Agent frames; provenance (follow-ons) |
 
-Twelve epics and thirty-seven Stories make the first release; two outline Stories follow it.
+Twelve epics and forty Stories make the first release; two outline Stories follow it.
 
 ---
 
 ## Proved by its users' journeys
 
-- Every journey is written as Gherkin scenarios and runs against **CI**, a **MicroShift** container with real admission, and the **deployed** estate.
-- A **local** target runs every scenario the desktop can prove, and lists each estate-only one it skips.
+- Every journey is written as Gherkin scenarios and runs against `--target` of `ci`, `microshift`, `deployed-test`, `deployed` or `local`.
+- `local` runs every scenario the desktop can prove, and lists each estate-only one it skips.
 - Each runtime switch is tested **on and off**; production defaults are off with the legacy path intact.
 - After every deploy, the same suite runs read-only against the estate: the automated user and functional tests the operator asked for.
 

@@ -1,21 +1,21 @@
 ---
 type: traceability-matrix
 producing-skill: bmad-tea-trace (Create mode, planning run, headless)
-run_key: release-pyforge-governed-analytics-2026.12.28.0
+run_key: release-pyforge-governed-analytics-2026.12.28
 date: 2026-12-28
 ---
 
 # Traceability matrix — pyforge-governed-analytics (planning run)
 
-Oracle: the formal requirements, GOVANL-REQ-1 … GOVANL-REQ-79 (FR-99 … FR-177), each bound to its PRD epic line and to its Story by the Story's `covers` and to scenarios by the Story's tag `@story_<epic>_<id>`. No test code exists yet, so coverage here is **planned** coverage: a line is FULL when its Stories own scenarios and every tag that the PRD's check names (such as `@negative` or `@admission`) appears on one of them; PARTIAL when a named tag is missing; NONE when no Story covers it.
+Oracle: the formal requirements, GOVANL-REQ-1 … GOVANL-REQ-88 (FR-99 … FR-186), each bound to its PRD epic line and to its Story by the Story's `covers` and to scenarios by the Story's tag `@story_<epic>_<id>`. No test code exists yet, so coverage here is **planned** coverage: a line is FULL when its Stories own scenarios and every tag that the PRD's check names (such as `@negative` or `@admission`) appears on one of them; PARTIAL when a named tag is missing; NONE when no Story covers it.
 
 ## Gate
 
 | Threshold | Policy (skill defaults) | Planned | Met |
 | --- | --- | --- | --- |
-| P0 FULL | 100% | 100% (64 lines) | yes |
-| P1 FULL | target 90%, minimum 80% | 100% (11 lines) | yes |
-| Overall FULL | 80% | 100% (79 lines) | yes |
+| P0 FULL | 100% | 100% (69 lines) | yes |
+| P1 FULL | target 90%, minimum 80% | 100% (15 lines) | yes |
+| Overall FULL | 80% | 100% (88 lines) | yes |
 
 **Planned gate: PASS.** This is not a release gate: the skill's gate reads executed results, and none exist before Story 227.1. The release decision is taken by re-running this workflow in Create mode with `run_key: release-pyforge-governed-analytics-<version>` against the JUnit reports of G3 and G5 (test design, Gates). Until then the gate decision is **NOT EVALUATED**.
 
@@ -23,8 +23,8 @@ Oracle: the formal requirements, GOVANL-REQ-1 … GOVANL-REQ-79 (FR-99 … FR-17
 
 | Priority | Lines | FULL | PARTIAL | NONE |
 | --- | --- | --- | --- | --- |
-| P0 | 64 | 64 | 0 | 0 |
-| P1 | 11 | 11 | 0 | 0 |
+| P0 | 69 | 69 | 0 | 0 |
+| P1 | 15 | 15 | 0 | 0 |
 | P2 | 4 | 4 | 0 | 0 |
 | P3 | 0 | 0 | 0 | 0 |
 
@@ -39,9 +39,9 @@ Oracle: the formal requirements, GOVANL-REQ-1 … GOVANL-REQ-79 (FR-99 … FR-17
 | GOVANL-REQ-5 | E01-L05 | P0 | 226.3 | SUP-06, SUP-07, SUP-08, SUP-15 | contract, admission | FULL | — |
 | GOVANL-REQ-6 | E01-L06 | P0 | 226.4 | SUP-09, SUP-10, SUP-11 | integration, contract | FULL | — |
 | GOVANL-REQ-7 | E01-L06 | P0 | 226.4 | SUP-09, SUP-10, SUP-11 | integration, contract | FULL | — |
-| GOVANL-REQ-8 | E01-L07 | P1 | 226.5 | SUP-12, SUP-13 | integration, contract | FULL | — |
-| GOVANL-REQ-9 | E02-L01 | P0 | 227.1 | HAR-01, HAR-02, HAR-03, HAR-04 | unit | FULL | — |
-| GOVANL-REQ-10 | E02-L02 | P0 | 227.1 | HAR-01, HAR-02, HAR-03, HAR-04 | unit | FULL | — |
+| GOVANL-REQ-8 | E01-L07 | P1 | 226.5 | SUP-12, SUP-13, SUP-19 | integration, contract | FULL | — |
+| GOVANL-REQ-9 | E02-L01 | P0 | 227.1 | HAR-01, HAR-02, HAR-03, HAR-04, HAR-10 | unit | FULL | — |
+| GOVANL-REQ-10 | E02-L02 | P0 | 227.1 | HAR-01, HAR-02, HAR-03, HAR-04, HAR-10 | unit | FULL | — |
 | GOVANL-REQ-11 | E02-L03 | P0 | 227.2 | HAR-05, HAR-06, HAR-07, HAR-08, HAR-09 | integration | FULL | — |
 | GOVANL-REQ-12 | E02-L04 | P0 | 227.3 | ADM-01, ADM-02, ADM-03, ADM-04 | admission | FULL | — |
 | GOVANL-REQ-13 | E02-L05 | P0 | 227.3 | ADM-01, ADM-02, ADM-03, ADM-04 | admission | FULL | — |
@@ -62,8 +62,8 @@ Oracle: the formal requirements, GOVANL-REQ-1 … GOVANL-REQ-79 (FR-99 … FR-17
 | GOVANL-REQ-28 | E05-L01 | P0 | 230.1 | SKL-01, SKL-02, SKL-03, SKL-04 | integration, contract, e2e, chaos | FULL | — |
 | GOVANL-REQ-29 | E05-L02 | P0 | 230.1 | SKL-01, SKL-02, SKL-03, SKL-04 | integration, contract, e2e, chaos | FULL | — |
 | GOVANL-REQ-30 | E05-L03 | P0 | 230.1 | SKL-01, SKL-02, SKL-03, SKL-04 | integration, contract, e2e, chaos | FULL | — |
-| GOVANL-REQ-31 | E06-L01 | P0 | 231.1 | PRT-01, PRT-02, PRT-03, PRT-04 | e2e, a11y | FULL | — |
-| GOVANL-REQ-32 | E06-L01 | P0 | 231.1 | PRT-01, PRT-02, PRT-03, PRT-04 | e2e, a11y | FULL | — |
+| GOVANL-REQ-31 | E06-L01 | P0 | 231.1 | PRT-01, PRT-02, PRT-03, PRT-04, PRT-09, PRT-10, PRT-11, PRT-12 | e2e, security, a11y | FULL | — |
+| GOVANL-REQ-32 | E06-L01 | P0 | 231.1 | PRT-01, PRT-02, PRT-03, PRT-04, PRT-09, PRT-10, PRT-11, PRT-12 | e2e, security, a11y | FULL | — |
 | GOVANL-REQ-33 | E06-L02 | P0 | 231.2 | PRT-05, PRT-06, PRT-07, PRT-08 | e2e, a11y | FULL | — |
 | GOVANL-REQ-34 | E06-L03 | P0 | 231.3 | INV-01, INV-02, INV-03, INV-04, INV-05, INV-06 | integration, e2e, perf, security | FULL | — |
 | GOVANL-REQ-35 | E06-L04 | P0 | 231.3 | INV-01, INV-02, INV-03, INV-04, INV-05, INV-06 | integration, e2e, perf, security | FULL | — |
@@ -111,17 +111,26 @@ Oracle: the formal requirements, GOVANL-REQ-1 … GOVANL-REQ-79 (FR-99 … FR-17
 | GOVANL-REQ-77 | E14-L08 | P0 | 239.7 | DSK-23, DSK-24, DSK-25 | unit, integration, perf | FULL | — |
 | GOVANL-REQ-78 | E14-L08 | P0 | 239.7 | DSK-23, DSK-24, DSK-25 | unit, integration, perf | FULL | — |
 | GOVANL-REQ-79 | E14-L09 | P1 | 239.8 | DSK-26, DSK-27 | contract | FULL | — |
+| GOVANL-REQ-80 | E06-L06 | P0 | 231.1 | PRT-09, PRT-10 | security | FULL | — |
+| GOVANL-REQ-81 | E06-L07 | P0 | 231.1 | PRT-09, PRT-10 | security | FULL | — |
+| GOVANL-REQ-82 | E06-L08 | P1 | 231.1 | PRT-11, PRT-12 | security | FULL | — |
+| GOVANL-REQ-83 | E01-L08 | P0 | 226.6, 226.5 | SUP-16, SUP-17, SUP-18, SUP-19 | contract | FULL | — |
+| GOVANL-REQ-84 | E02-L10 | P0 | 227.6 | HAR-11, HAR-12 | integration, e2e | FULL | — |
+| GOVANL-REQ-85 | E02-L11 | P1 | 227.6 | HAR-13 | contract | FULL | — |
+| GOVANL-REQ-86 | E02-L12 | P1 | 227.6 | HAR-13 | contract | FULL | — |
+| GOVANL-REQ-87 | E11-L04 | P0 | 236.2 | SST-06, SST-07 | contract | FULL | — |
+| GOVANL-REQ-88 | E01-L09 | P1 | 226.6 | SUP-20 | contract | FULL | — |
 
 ## Scenarios by level
 
 | Level | Scenarios |
 | --- | --- |
-| unit | 5 |
-| integration | 45 |
-| contract | 24 |
-| e2e | 26 |
+| unit | 6 |
+| integration | 46 |
+| contract | 32 |
+| e2e | 27 |
 | perf | 3 |
-| security | 22 |
+| security | 26 |
 | a11y | 3 |
 | chaos | 5 |
 | admission | 7 |

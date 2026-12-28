@@ -1,4 +1,4 @@
-# Planning artifact (bmad-tea-automate, spec only): acceptance criteria of Stories 227.1, 227.2.
+# Planning artifact (bmad-tea-automate, spec only): acceptance criteria of Stories 227.1, 227.2, 227.6.
 # Story 227.1 scaffolds this file into src/domains/pyforge-governed-analytics/tests/acceptance/features/.
 @UJ_9
 Feature: The acceptance harness
@@ -35,6 +35,13 @@ Feature: The acceptance harness
     Then the flake report lists the scenario
     And the flake rate is printed
 
+  @story_227_1 @P0 @unit @ci_only
+  Scenario: HAR-10 The harness accepts every named target and scaffolds all 21 feature files
+    Given the acceptance suite after this Story
+    When --target is ci, microshift, deployed-test, deployed or local
+    Then each named target is accepted
+    And all 21 feature files, including desktop_profile.feature, are present
+
   @story_227_2 @P0 @integration @ci_only
   Scenario: HAR-05 The browser helper signs a test user in with groups
     Given the CI Keycloak realm with user ga-ds in group ga-ds
@@ -65,3 +72,22 @@ Feature: The acceptance harness
     When the browser helper signs ga-ds in with a wrong password
     Then the helper raises an error that names ga-ds
     And no session cookie is kept
+
+  @story_227_6 @P0 @integration @deployed_only
+  Scenario: HAR-11 The suite runs on the deployed estate
+    Given release v1 deployed on the estate
+    When the operator runs the acceptance suite with --target deployed
+    Then the run exits 0
+    And the JUnit report names every v1 Story
+
+  @story_227_6 @P1 @e2e @deployed_only
+  Scenario: HAR-12 Each journey is walked by hand once
+    Given the deployed suite has passed
+    When the operator walks each journey UJ-1 to UJ-11 by hand once
+    Then the signed rehearsal record names each journey and its outcome
+
+  @story_227_6 @P1 @contract @deployed_only
+  Scenario: HAR-13 NFR-9 is rehearsed or the wait is recorded
+    Given the hand walk is recorded
+    When the NFR-9 disaster-recovery rehearsal runs, or cannot run
+    Then the signed record holds the rehearsal result, or a dated reason why it waits

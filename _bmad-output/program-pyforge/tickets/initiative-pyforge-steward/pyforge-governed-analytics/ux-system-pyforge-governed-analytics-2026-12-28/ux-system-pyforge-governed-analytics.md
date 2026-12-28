@@ -136,7 +136,7 @@ as <user> (groups: …)". On timeout: "Code expired; run `skillsctl login` again
   `Open http://localhost:8000/ · stop with Ctrl-C · reset with pixi run dev-reset`.
 - `localhost:8000` is the portal home of W1 with the profile banner across the top, every tile reachable, and a "What this desktop does
   not prove" link to the developer guide's list (pyforge-governed-analytics:AD-25). Option B adds a sign-in page with the seeded identities named.
-- `pixi run dev-test` prints the selection first ("running 54 scenarios on local; 86 deselected, each listed with its reason"), then
+- `pixi run dev-test` prints the selection first ("running 58 scenarios on local; 97 deselected, each listed with its reason"), then
   progress, then the report path.
 - `pixi run dev-reset` asks "Delete .ga-dev (databases, stores, secrets)? [y/N]" unless given `--yes`.
 
@@ -165,7 +165,12 @@ sequenceDiagram
   Pt->>Pt: map OIDC_GROUPS_CLAIM to groups
   Pt-->>P: home with tiles for her groups
   Note over Pt: flag OFF -> legacy login page
+  Note over Pt: a state-changing request without a CSRF token is refused
+  Note over Pt: a signed-in session expires after 12 hours
 ```
+
+The portal refuses a state-changing request that lacks a CSRF token, in both switch states (GOVANL-REQ-80, GOVANL-REQ-81).
+A signed-in portal session expires after 12 hours (GOVANL-REQ-82). Story 231.1 owns the scenarios PRT-09 to PRT-12.
 
 **F2 Launcher: spawn and app (UJ-2, UJ-3).**
 

@@ -35,6 +35,8 @@ Journey UJ-5. The scenario text in `../features/superset_dashboard.feature` bind
 | SST-03 | 236.1 | `@P0 @security @negative` | ci, microshift, deployed, local |
 | SST-04 | 236.1 | `@P1 @security @negative` | ci, microshift, deployed, local |
 | SST-05 | 236.1 | `@P1 @contract @ci_only` | ci |
+| SST-06 | 236.2 | `@P0 @contract @ci_only` | ci |
+| SST-07 | 236.2 | `@P1 @contract @ci_only` | ci |
 
 ### SST-01 — An analyst signs in and gets her role from groups
 
@@ -65,9 +67,23 @@ Journey UJ-5. The scenario text in `../features/superset_dashboard.feature` bind
 - **Assert:** access is refused.
 - **Evidence:** the final response status and the absence of a stack trace in the body.
 
-### SST-05 — The image takes Superset from PyPI and compiled parts from conda-forge
+### SST-05 — The image installs Superset from the local recipe, or from the hybrid lock if withdrawn
 
 - **Arrange:** the ga-superset image.
 - **Act:** its manifest is read.
-- **Assert:** apache-superset 6.1.0 comes from the PyPI remote.
+- **Assert:** superset 6.1.0 comes from the local recipe, or apache-superset 6.1.0 from the hybrid lock if that recipe is withdrawn.
 - **And:** pyarrow, pillow and psycopg2 come from conda-forge.
+
+### SST-06 — The publication runbook names the tag, the images and oc apply -k
+
+- **Arrange:** Wave 2 complete and the rehearsal signed.
+- **Act:** the publication runbook is read.
+- **Assert:** it names tag pyforge-governed-analytics-2026.12.28.
+- **And:** it names each image digest and `oc apply -k deploy/overlays/estate`.
+
+### SST-07 — Image promotion is listed without being applied
+
+- **Arrange:** the Wave 2 images.
+- **Act:** the promotion list is written.
+- **Assert:** each image is named with its digest.
+- **And:** no tag is pushed and no overlay is applied by this Story.

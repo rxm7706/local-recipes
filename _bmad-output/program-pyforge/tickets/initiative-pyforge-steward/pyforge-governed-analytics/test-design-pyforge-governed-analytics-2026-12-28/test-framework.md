@@ -33,7 +33,7 @@ src/domains/pyforge-governed-analytics/tests/
 ├── unit/                       # plain pytest, per package
 ├── contract/                   # locks, manifests, overlay schema, AutoSys status form
 ├── acceptance/
-│   ├── features/               # the 20 .feature files from the test design, copied verbatim
+│   ├── features/               # the 21 .feature files from the test design, including desktop_profile.feature, copied verbatim
 │   ├── steps/                  # one module per feature: test_<feature>.py with scenarios() and step defs
 │   ├── pages/                  # page objects (PortalHome, InventoryPage, AdminFlags, HubSpawner, AppsLauncher,
 │   │                           #   AirflowHome, SupersetHome, NebiHome, DeniedPage, DeviceApproval, ProvenancePage)
@@ -50,7 +50,7 @@ src/domains/pyforge-governed-analytics/tests/
   marker.
 - **Tag check** (HAR-02): a collection hook fails the run when a scenario lacks a `story_*`, a priority or a level marker, or has a
   flag marker on a Story without a flag.
-- **Options:** `--target {ci,microshift,deployed,deployed-test,local}`, `--base-url`, `--allow-mutation`, `--browser {chromium,firefox}`,
+- **Options:** `--target {ci,microshift,deployed-test,deployed,local}`, `--base-url`, `--allow-mutation`, `--browser {chromium,firefox}`,
   `--reruns N` (from pytest-rerunfailures), `-n auto` (xdist; acceptance on `deployed` runs with `-n 4` at most).
 - **Selection by target:** `ci_only` scenarios skip on other targets; `deployed_only` skip off `deployed`; `local_only` skip off
   `local`; on `local`, `estate_only`, `admission`, `chaos`, `deployed_only` and `ci_only` are deselected and listed in the report
@@ -70,8 +70,8 @@ fifty steps.
 - `device_login(user)`: starts the device grant, opens the verification URL in a second context, approves as the user, returns the
   CLI's tokens.
 - `client_token(client)`: client-credentials grant; returns the access token and its decoded claims for assertions.
-- On `ci`/`microshift` the IdP is the Keycloak realm; on `deployed` the issuer and secrets come from the runner's environment
-  (`GA_TEST_*`), never from the tree.
+- On `ci`/`microshift` the IdP is the Keycloak realm; on `deployed` and `deployed-test` the issuer and secrets come from the runner's environment
+  (`GA_TEST_*`), never from the tree. On `local`, option A is dummy sign-in; option B uses the portal's local OIDC provider.
 
 ## Targets and environments (pyforge-governed-analytics:AD-14)
 
@@ -81,7 +81,7 @@ fifty steps.
 | `microshift` | MicroShift in a privileged container, `restricted-v2` enforced | Keycloak in-cluster | same containers | G1 admission, G3 nightly |
 | `deployed-test` | the estate's test namespace | corporate IdP, test users | managed services, test DBs and buckets | G5 admission, mutating runs |
 | `deployed` | the estate | corporate IdP, test users | managed services | G5 post-deploy |
-| `local` | none: the desktop profile on `localhost` (pyforge-governed-analytics:AD-25) | the portal's local OIDC provider (option B) with the seeded identities | SQLite, local caches, folders, optional moto | G0 inner loop, the `desktop` CI job |
+| `local` | none: the desktop profile on `localhost` (pyforge-governed-analytics:AD-25) | dummy sign-in (option A) or the portal's local OIDC provider (option B), with the seeded identities | SQLite, local caches, folders, optional moto | G0 inner loop, the `desktop` CI job |
 
 The CI-only containers (Keycloak, MinIO, PostgreSQL, Redis, MicroShift) come from the internal registry mirror and are never part of
 any overlay (INV-4 holds for the product).

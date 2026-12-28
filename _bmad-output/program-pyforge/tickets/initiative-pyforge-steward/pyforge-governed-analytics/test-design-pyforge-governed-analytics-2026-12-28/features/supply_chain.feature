@@ -1,4 +1,4 @@
-# Planning artifact (bmad-tea-automate, spec only): acceptance criteria of Stories 226.1, 226.2, 226.3, 226.4, 226.5.
+# Planning artifact (bmad-tea-automate, spec only): acceptance criteria of Stories 226.1, 226.2, 226.3, 226.4, 226.5, 226.6.
 # Story 227.1 scaffolds this file into src/domains/pyforge-governed-analytics/tests/acceptance/features/.
 @UJ_9
 Feature: Lock the supply chain
@@ -92,6 +92,40 @@ Feature: Lock the supply chain
     When `make verify` runs
     Then it exits non-zero
     And it names the boundary check and the file
+
+  @story_226_5 @P1 @contract @ci_only
+  Scenario: SUP-19 make verify runs the licence rule, the vulnerability scan and the static scan
+    Given Story 226.6 has landed the three scans
+    When `make verify` runs
+    Then it runs the licence rule, the vulnerability scan and the static scan
+    And a failing scan fails verify and is named
+
+  @story_226_6 @P0 @contract @negative @ci_only
+  Scenario: SUP-16 The licence rule refuses a disallowed dependency
+    Given a lock that names a package whose licence is outside the allowed set
+    When the licence rule runs
+    Then the rule exits non-zero
+    And the message names the package and the licence
+
+  @story_226_6 @P0 @contract @negative @ci_only
+  Scenario: SUP-17 The vulnerability scan names a known CVE
+    Given a lock that pins a package below a recorded CVE floor
+    When the vulnerability scan runs
+    Then the scan exits non-zero
+    And the message names the CVE and the package
+
+  @story_226_6 @P0 @contract @negative @ci_only
+  Scenario: SUP-18 The static scan fails on a planted finding
+    Given a planted static finding in a product package
+    When the static scan runs
+    Then the scan exits non-zero
+    And the message names the file and the finding
+
+  @story_226_6 @P1 @contract @ci_only
+  Scenario: SUP-20 The report address is named
+    Given the product tree
+    When the threat model and the plan security section are read
+    Then both name GitHub private vulnerability reporting on rxm7706/local-recipes
 
   @story_226_1 @P1 @contract @negative @ci_only
   Scenario: SUP-14 A recipe whose own test fails reaches no channel

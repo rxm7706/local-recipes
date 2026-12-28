@@ -41,7 +41,7 @@ PYFORGE PRODUCT · `pyforge-governed-analytics` · planned, not approved
 | **3A** | agent frames (follow-on) | skills over read-only MCP |
 | **3B** | provenance (follow-on) | digest, manifest, lineage per workload |
 
-Each wave's journeys run on CI, under real admission in MicroShift, and read-only on the estate. Every switch is tested on and off, and ships off.
+Each wave's journeys run on `ci`, `microshift`, `deployed-test`, `deployed` and `local`. Every switch is tested on and off, and ships off.
 
 </div>
 <div>

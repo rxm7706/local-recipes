@@ -1672,7 +1672,7 @@ id = 226
 slug = "epic-pyforge-governed-analytics-lock-the-supply-chain"
 title = "Lock the supply chain (pyforge-governed-analytics E01; GOVANL-CAP-1)"
 description = "Every image of Waves 1–2 builds offline from a lock against the mirrors and lists its packages."
-covers = ["GOVANL-CAP-1", "GOVANL-REQ-1", "GOVANL-REQ-2", "GOVANL-REQ-3", "GOVANL-REQ-4", "GOVANL-REQ-5", "GOVANL-REQ-6", "GOVANL-REQ-7", "GOVANL-REQ-8"]
+covers = ["GOVANL-CAP-1", "GOVANL-REQ-1", "GOVANL-REQ-2", "GOVANL-REQ-3", "GOVANL-REQ-4", "GOVANL-REQ-5", "GOVANL-REQ-6", "GOVANL-REQ-7", "GOVANL-REQ-8", "GOVANL-REQ-83", "GOVANL-REQ-88"]
 after = []
 
 [[epic]]
@@ -1680,7 +1680,7 @@ id = 227
 slug = "epic-pyforge-governed-analytics-prove-every-journey-and-every-manifest"
 title = "Prove every journey and every manifest (pyforge-governed-analytics E02; GOVANL-CAP-2)"
 description = "An empty feature runs red against a target, every base manifest is admitted under restricted-v2, and a missing overlay key is refused by name."
-covers = ["GOVANL-CAP-2", "GOVANL-REQ-9", "GOVANL-REQ-10", "GOVANL-REQ-11", "GOVANL-REQ-12", "GOVANL-REQ-13", "GOVANL-REQ-14", "GOVANL-REQ-15", "GOVANL-REQ-16", "GOVANL-REQ-17", "GOVANL-REQ-18"]
+covers = ["GOVANL-CAP-2", "GOVANL-REQ-9", "GOVANL-REQ-10", "GOVANL-REQ-11", "GOVANL-REQ-12", "GOVANL-REQ-13", "GOVANL-REQ-14", "GOVANL-REQ-15", "GOVANL-REQ-16", "GOVANL-REQ-17", "GOVANL-REQ-18", "GOVANL-REQ-84", "GOVANL-REQ-85", "GOVANL-REQ-86"]
 after = [{ epic = 226, needs = "227.1 waits on 226.1" }]
 
 [[epic]]
@@ -1712,7 +1712,7 @@ id = 231
 slug = "epic-pyforge-governed-analytics-open-the-portal-and-show-what-runs"
 title = "Open the portal and show what runs (pyforge-governed-analytics E06; GOVANL-CAP-6)"
 description = "UJ-1 and UJ-6 pass with each flag ON and OFF."
-covers = ["GOVANL-CAP-6", "GOVANL-REQ-31", "GOVANL-REQ-32", "GOVANL-REQ-33", "GOVANL-REQ-34", "GOVANL-REQ-35", "GOVANL-REQ-36"]
+covers = ["GOVANL-CAP-6", "GOVANL-REQ-31", "GOVANL-REQ-32", "GOVANL-REQ-33", "GOVANL-REQ-34", "GOVANL-REQ-35", "GOVANL-REQ-36", "GOVANL-REQ-80", "GOVANL-REQ-81", "GOVANL-REQ-82"]
 after = [{ epic = 226, needs = "231.3 waits on 226.3" }, { epic = 229, needs = "231.1 waits on 229.1" }]
 
 [[epic]]
@@ -1752,8 +1752,8 @@ id = 236
 slug = "epic-pyforge-governed-analytics-give-analysts-dashboards"
 title = "Give analysts dashboards (pyforge-governed-analytics E11; GOVANL-CAP-11)"
 description = "UJ-5 passes."
-covers = ["GOVANL-CAP-11", "GOVANL-REQ-61", "GOVANL-REQ-62", "GOVANL-REQ-63"]
-after = [{ epic = 226, needs = "236.1 waits on 226.3" }, { epic = 229, needs = "236.1 waits on 229.1" }]
+covers = ["GOVANL-CAP-11", "GOVANL-CAP-2", "GOVANL-REQ-61", "GOVANL-REQ-62", "GOVANL-REQ-63", "GOVANL-REQ-87"]
+after = [{ epic = 226, needs = "236.1 waits on 226.3" }, { epic = 227, needs = "236.2 waits on 227.6" }, { epic = 229, needs = "236.1 waits on 229.1" }]
 
 [[epic]]
 id = 237

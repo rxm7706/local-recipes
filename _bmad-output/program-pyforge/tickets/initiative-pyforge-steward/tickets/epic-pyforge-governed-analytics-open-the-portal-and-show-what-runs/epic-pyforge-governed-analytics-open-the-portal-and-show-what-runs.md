@@ -2,7 +2,7 @@
 type: epic
 title: "Open the portal and show what runs (pyforge-governed-analytics E06; GOVANL-CAP-6)"
 parent: initiative-pyforge-steward
-covers: [GOVANL-CAP-6, GOVANL-REQ-31, GOVANL-REQ-32, GOVANL-REQ-33, GOVANL-REQ-34, GOVANL-REQ-35, GOVANL-REQ-36]
+covers: [GOVANL-CAP-6, GOVANL-REQ-31, GOVANL-REQ-32, GOVANL-REQ-33, GOVANL-REQ-34, GOVANL-REQ-35, GOVANL-REQ-36, GOVANL-REQ-80, GOVANL-REQ-81, GOVANL-REQ-82]
 invariants: [INV-7, INV-10]
 sources: [docs/dreams/pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/research/seed-brd-nebari-ocp-path-a-zero-helm.md]
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md]
@@ -39,12 +39,15 @@ Each line below, but the copy of the parent's line, binds the epic to what the P
 - GOVANL-REQ-34 (FR-132): WHEN enable_nebi_pkg_inventory is ON, the inventory shall list per pod the packages of its manifest, read through a read-only API role. ← GOVANL-CAP-6
 - GOVANL-REQ-35 (FR-133): The inventory shall mark a pod whose manifest differs from its lock. ← GOVANL-CAP-6
 - GOVANL-REQ-36 (FR-134): IF the API read is denied or times out, THEN the inventory shall say so and return 200, not an error page. ← GOVANL-CAP-6
+- GOVANL-REQ-80 (FR-178): IF a state-changing portal request lacks a CSRF token, THEN the portal shall refuse it. ← GOVANL-CAP-6
+- GOVANL-REQ-81 (FR-179): The portal CSRF test shall fail when a state-changing request omits the token. ← GOVANL-CAP-6
+- GOVANL-REQ-82 (FR-180): A signed-in portal session shall expire after 12 hours. ← GOVANL-CAP-6
 
 ## Story Coverage Matrix
 
 | Story | Slice | Covers |
 | --- | --- | --- |
-| 231.1 | The portal signs users in through the corporate IdP behind a switch | GOVANL-CAP-6, GOVANL-REQ-31, GOVANL-REQ-32 |
+| 231.1 | The portal signs users in through the corporate IdP behind a switch | GOVANL-CAP-6, GOVANL-REQ-31, GOVANL-REQ-32, GOVANL-REQ-80, GOVANL-REQ-81, GOVANL-REQ-82 |
 | 231.2 | The portal shows only the tiles a user's groups allow | GOVANL-CAP-6, GOVANL-REQ-33 |
 | 231.3 | The inventory shows the packages of every running pod | GOVANL-CAP-6, GOVANL-REQ-34, GOVANL-REQ-35, GOVANL-REQ-36 |
 

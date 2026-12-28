@@ -33,6 +33,30 @@ Feature: Portal sign-in and navigation
     When axe scans the hand-off and denied pages
     Then there is no serious or critical violation
 
+  @story_231_1 @P0 @security @negative @flag_on
+  Scenario: PRT-09 A state-changing request without a CSRF token is refused when the switch is on
+    Given enable_nebari_oidc_sso is on and ga-ds is signed in
+    When a state-changing portal request is sent without a CSRF token
+    Then the portal refuses it
+
+  @story_231_1 @P0 @security @negative @flag_off
+  Scenario: PRT-10 A state-changing request without a CSRF token is refused when the switch is off
+    Given enable_nebari_oidc_sso is off and a legacy user is signed in
+    When a state-changing portal request is sent without a CSRF token
+    Then the portal refuses it
+
+  @story_231_1 @P1 @security @flag_on
+  Scenario: PRT-11 A signed-in session expires after 12 hours when the switch is on
+    Given enable_nebari_oidc_sso is on and ga-ds signed in 12 hours ago
+    When ga-ds opens the portal
+    Then the session is expired and sign-in is required
+
+  @story_231_1 @P1 @security @flag_off
+  Scenario: PRT-12 A signed-in session expires after 12 hours when the switch is off
+    Given enable_nebari_oidc_sso is off and a legacy user signed in 12 hours ago
+    When the user opens the portal
+    Then the session is expired and sign-in is required
+
   @story_231_2 @P0 @e2e @flag_on
   Scenario: PRT-05 Tiles show only what the user's groups allow
     Given enable_nebari_portal_nav is on

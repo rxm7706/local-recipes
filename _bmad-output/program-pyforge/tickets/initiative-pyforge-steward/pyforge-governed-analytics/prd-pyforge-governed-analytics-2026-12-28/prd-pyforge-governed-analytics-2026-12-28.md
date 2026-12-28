@@ -150,8 +150,8 @@ Each rule passes or fails. The bracket names the source.
 - **INV-8 — Pristine upstream** (BRD mandate 2): Vendored `src/` shall carry no direct edit; changes live in `packages/`,
   `extensions/` or `patches/`. *Check: `sync-upstream.sh --verify` diffs `src/` against `UPSTREAM.lock.yaml`.*
 - **INV-9 — Listed images** (BRD mandate 1): Every image shall write `/etc/pkg-manifest.json` from its lock. *Check: container test.*
-- **INV-10 — One identity** (ADR-02): Every human sign-in shall go through the corporate OIDC IdP (or the Keycloak overlay); no local
-  password in production. *Check: config lint; journey UJ-1.*
+- **INV-10 — One identity** (ADR-02): Every human sign-in shall go through the corporate OIDC IdP (or the Keycloak overlay, or the
+  desktop profile's dummy / portal-oidc modes); no local password in production. *Check: config lint; journey UJ-1; `@story_239_5`.*
 - **INV-11 — No secret in the tree** (repo policy): No secret shall appear in a manifest, image layer or log. *Check: warden scan,
   image scan, log assertion in the suite.*
 - **INV-12 — Acceptance first** (operator steer 3): Every Story's acceptance criteria shall cite scenario tags, and each scenario shall
@@ -252,7 +252,9 @@ settings (pyforge-governed-analytics:AD-25, pyforge-governed-analytics:AD-26), n
 ## Non-functional requirements
 
 - **NFR-1 Security:** INV-1, INV-5, INV-11 hold; all routes TLS edge with HSTS; oauth2-proxy or native OIDC on every route; no route
-  without a group check. *Check: admission tier; ZAP baseline scan per route (security level).*
+  without a group check; a state-changing portal request without a CSRF token is refused; a CSRF test fails when the token is omitted;
+  a signed-in portal session expires after 12 hours. *Check: admission tier; ZAP baseline scan per route (security level);
+  `@story_231_1 @security` PRT-09 to PRT-12.*
 - **NFR-2 Availability:** a hub restart drops no running notebook (split CHP); target 99.5% in business hours for portal, hub and
   Airflow API. *Check: chaos scenario kills the hub pod mid-session.*
 - **NFR-3 Performance:** spawn P95 ≤ 300 s warm (OKR-1); portal page P95 ≤ 1.5 s; DAG trigger API P95 ≤ 2 s; inventory page ≤ 3 s at
@@ -265,7 +267,7 @@ settings (pyforge-governed-analytics:AD-25, pyforge-governed-analytics:AD-26), n
 - **NFR-7 Accessibility:** portal and theme pages meet WCAG 2.2 AA. *Check: axe scan in every portal scenario.*
 - **NFR-8 Auditability:** lineage event per task run; package manifest per pod; flag changes logged. *Check: lineage count equals task
   instances.*
-- **NFR-9 Recoverability:** redeploy from manifests in ≤ 4 h; data RPO is the managed services' backup. *Check: DR rehearsal per release.*
+- **NFR-9 Recoverability:** redeploy from manifests in ≤ 4 h; data RPO is the managed services' backup. *Check: Story 227.6 DR rehearsal per release, or a dated record of why it waits.*
 - **NFR-10 Portability:** OKR-7. *Check: reference overlay CI job.*
 - **NFR-11 Test quality:** acceptance suite ≤ 30 min per target, flake rate ≤ 2%, every scenario tagged. *Check: suite report.*
 - **NFR-12 Data protection:** notebook outputs stripped on commit; email never used as identity without `email_verified`. *Check:
@@ -348,6 +350,8 @@ The numbered lines bind. A line is cited as `E05-L02` and as the `GOVANL-REQ-n` 
 6. `GOVANL-REQ-6` (`FR-104`) / `GOVANL-REQ-7` (`FR-105`). WHEN `bootstrap-vendor.sh` runs, each upstream in `UPSTREAM.lock.yaml` shall be vendored at its pinned commit, and
    `sync-upstream.sh --verify` shall fail on any direct edit under `src/`. *Check: `@story_226_4`.*
 7. `GOVANL-REQ-8` (`FR-106`). The Makefile shall offer one target per wave image and `make verify` for boundary, lint and render checks. *Check: `@story_226_5`.*
+8. `GOVANL-REQ-83` (`FR-181`). `make verify` shall run a dependency licence rule, a vulnerability scan and a static scan. *Check: `@story_226_6`, `@story_226_5` SUP-19.*
+9. `GOVANL-REQ-88` (`FR-186`). The product shall name GitHub private vulnerability reporting on `rxm7706/local-recipes` as its security report address. *Check: `@story_226_6` SUP-20.*
 
 ### E02: Prove every journey and every manifest
 
@@ -359,7 +363,7 @@ admission tier, the base Kustomize tree with the overlay contract and boundary c
 **Done when:** an empty feature runs red against a target, every base manifest is admitted under `restricted-v2`, and a missing overlay
 key is refused by name.
 
-1. `GOVANL-REQ-9` (`FR-107`). The harness shall run every `.feature` file against a `--target` of `ci`, `microshift` or `deployed`. *Check: `@story_227_1`.*
+1. `GOVANL-REQ-9` (`FR-107`). The harness shall run every `.feature` file against a `--target` of `ci`, `microshift`, `deployed-test`, `deployed` or `local`. *Check: `@story_227_1`.*
 2. `GOVANL-REQ-10` (`FR-108`). The harness shall report every scenario that lacks a Story, level, priority or flag-state tag, and fail the run. *Check: `@story_227_1 @negative`.*
 3. `GOVANL-REQ-11` (`FR-109`). In CI, a Keycloak realm shall stand in for the IdP with a device grant, a client-credentials client and test users in named groups. *Check: `@story_227_2`.*
 4. `GOVANL-REQ-12` (`FR-110`). Every rendered manifest of the base and each overlay shall be admitted under `restricted-v2` on MicroShift. *Check: `@story_227_3 @admission`.*
@@ -368,6 +372,9 @@ key is refused by name.
 7. `GOVANL-REQ-16` (`FR-114`). IF an estate-specific value appears outside `deploy/overlays/estate/`, THEN the boundary check shall fail with file and line. *Check: `@story_227_4 @negative`.*
 8. `GOVANL-REQ-17` (`FR-115`). The single-namespace overlay shall render the same `workload-runner` account and NetworkPolicies as the two-namespace base. *Check: `@story_227_4`.*
 9. `GOVANL-REQ-18` (`FR-116`). The base shall create `workload-runner` without a token mount, default-deny NetworkPolicies and the CA bundle. *Check: `@story_227_5`.*
+10. `GOVANL-REQ-84` (`FR-182`). WHEN release v1 is gated, the operator shall run the acceptance suite on the deployed estate and walk each journey by hand once. *Check: `@story_227_6`.*
+11. `GOVANL-REQ-85` (`FR-183`). The rehearsal shall include an NFR-9 disaster-recovery rehearsal. *Check: `@story_227_6` HAR-13.*
+12. `GOVANL-REQ-86` (`FR-184`). WHEN the NFR-9 rehearsal cannot run, the rehearsal record shall say why it waits. *Check: `@story_227_6` HAR-13.*
 
 ### E03: Serve the local channel and environment bundles
 
@@ -421,6 +428,9 @@ key is refused by name.
 3. `GOVANL-REQ-34` (`FR-132`). WHEN `enable_nebi_pkg_inventory` is ON, the inventory shall list per pod the packages of its manifest, read through a read-only API role. *Check: `@story_231_3`.*
 4. `GOVANL-REQ-35` (`FR-133`). The inventory shall mark a pod whose manifest differs from its lock. *Check: `@story_231_3`.*
 5. `GOVANL-REQ-36` (`FR-134`). IF the API read is denied or times out, THEN the inventory shall say so and return 200, not an error page. *Check: `@story_231_3 @negative`.*
+6. `GOVANL-REQ-80` (`FR-178`). IF a state-changing portal request lacks a CSRF token, THEN the portal shall refuse it. *Check: `@story_231_1 @security @negative`.*
+7. `GOVANL-REQ-81` (`FR-179`). The portal CSRF test shall fail when a state-changing request omits the token. *Check: `@story_231_1 @security @negative`.*
+8. `GOVANL-REQ-82` (`FR-180`). A signed-in portal session shall expire after 12 hours. *Check: `@story_231_1 @security`.*
 
 ### E07: Offer a git remote in PostgreSQL (optional)
 
@@ -485,13 +495,14 @@ optional receiver, and the native AutoSys HTTP trigger.
 
 **Capabilities:** GOVANL-CAP-11. **Needs:** E01, E04. **Wave:** 2D.
 
-**Delivers:** Superset 6.1 from the hybrid lock, OIDC by authlib, Redis `/2`.
+**Delivers:** Superset 6.1 from the local recipe `superset` 6.1.0 (hybrid lock if that recipe is withdrawn), OIDC by authlib, Redis `/2`; publication of the Wave 2 tag and runbook.
 
 **Done when:** UJ-5 passes.
 
-1. `GOVANL-REQ-61` (`FR-159`). Superset 6.1 shall build from the hybrid lock: compiled dependencies from conda-forge, `apache-superset==6.1.0` from the JFrog PyPI remote. *Check: `@story_236_1`.*
+1. `GOVANL-REQ-61` (`FR-159`). Superset 6.1 shall install from the local recipe `superset` 6.1.0, or from the hybrid lock if that recipe is withdrawn. *Check: `@story_236_1`.*
 2. `GOVANL-REQ-62` (`FR-160`). Superset shall sign users in through the IdP and map roles from groups. *Check: `@story_236_1`.*
 3. `GOVANL-REQ-63` (`FR-161`). IF `SUPERSET_SECRET_KEY` is unset or the default, THEN Superset shall refuse to start. *Check: `@story_236_1 @negative`.*
+4. `GOVANL-REQ-87` (`FR-185`). The publication Story shall prepare tag `pyforge-governed-analytics-2026.12.28`, image promotion and the `oc apply -k` runbook. *Check: `@story_236_2`.*
 
 ### E12: Serve agent frames (follow-on)
 
@@ -590,9 +601,9 @@ PRD line `E01-L07`. The Makefile shall offer one target per wave image and `make
 
 ### FR-107: GOVANL-REQ-9 ← GOVANL-CAP-2
 
-PRD line `E02-L01`. The harness shall run every `.feature` file against a `--target` of `ci`, `microshift` or `deployed`.
+PRD line `E02-L01`. The harness shall run every `.feature` file against a `--target` of `ci`, `microshift`, `deployed-test`, `deployed` or `local`.
 
-**Clause:** The harness shall run every .feature file against a --target of ci, microshift or deployed.
+**Clause:** The harness shall run every .feature file against a --target of ci, microshift, deployed-test, deployed or local.
 
 ### FR-108: GOVANL-REQ-10 ← GOVANL-CAP-2
 
@@ -902,9 +913,9 @@ PRD line `E10-L04`. WHEN OFF, the proxy routes shall return 404.
 
 ### FR-159: GOVANL-REQ-61 ← GOVANL-CAP-11
 
-PRD line `E11-L01`. Superset 6.1 shall build from the hybrid lock: compiled dependencies from conda-forge, `apache-superset==6.1.0` from the JFrog PyPI remote.
+PRD line `E11-L01`. Superset 6.1 shall install from the local recipe `superset` 6.1.0, or from the hybrid lock if that recipe is withdrawn.
 
-**Clause:** Superset 6.1 shall build from the hybrid lock: compiled dependencies from conda-forge, apache-superset==6.1.0 from the JFrog PyPI remote.
+**Clause:** Superset 6.1 shall install from the local recipe superset 6.1.0, or from the hybrid lock if that recipe is withdrawn.
 
 ### FR-160: GOVANL-REQ-62 ← GOVANL-CAP-11
 
@@ -1014,7 +1025,61 @@ PRD line `E14-L09`. A developer guide shall take a new developer from a fresh cl
 
 **Clause:** A developer guide shall take a new developer from a fresh clone to passing pixi run dev-test and say why Windows uses WSL2.
 
-**FR space:** FR-99 to FR-177 registered. FR-178 is the next free id. These ids start after STEWRD FR-98 so the steward initiative ticket holds each FR once.
+### FR-178: GOVANL-REQ-80 ← GOVANL-CAP-6
+
+PRD line `E06-L06`. IF a state-changing portal request lacks a CSRF token, THEN the portal shall refuse it.
+
+**Clause:** IF a state-changing portal request lacks a CSRF token, THEN the portal shall refuse it.
+
+### FR-179: GOVANL-REQ-81 ← GOVANL-CAP-6
+
+PRD line `E06-L07`. The portal CSRF test shall fail when a state-changing request omits the token.
+
+**Clause:** The portal CSRF test shall fail when a state-changing request omits the token.
+
+### FR-180: GOVANL-REQ-82 ← GOVANL-CAP-6
+
+PRD line `E06-L08`. A signed-in portal session shall expire after 12 hours.
+
+**Clause:** A signed-in portal session shall expire after 12 hours.
+
+### FR-181: GOVANL-REQ-83 ← GOVANL-CAP-1
+
+PRD line `E01-L08`. `make verify` shall run a dependency licence rule, a vulnerability scan and a static scan.
+
+**Clause:** make verify shall run a dependency licence rule, a vulnerability scan and a static scan.
+
+### FR-182: GOVANL-REQ-84 ← GOVANL-CAP-2
+
+PRD line `E02-L10`. WHEN release v1 is gated, the operator shall run the acceptance suite on the deployed estate and walk each journey by hand once.
+
+**Clause:** WHEN release v1 is gated, the operator shall run the acceptance suite on the deployed estate and walk each journey by hand once.
+
+### FR-183: GOVANL-REQ-85 ← GOVANL-CAP-2
+
+PRD line `E02-L11`. The rehearsal shall include an NFR-9 disaster-recovery rehearsal.
+
+**Clause:** The rehearsal shall include an NFR-9 disaster-recovery rehearsal.
+
+### FR-184: GOVANL-REQ-86 ← GOVANL-CAP-2
+
+PRD line `E02-L12`. WHEN the NFR-9 rehearsal cannot run, the rehearsal record shall say why it waits.
+
+**Clause:** WHEN the NFR-9 rehearsal cannot run, the rehearsal record shall say why it waits.
+
+### FR-185: GOVANL-REQ-87 ← GOVANL-CAP-2
+
+PRD line `E11-L04`. The publication Story shall prepare tag `pyforge-governed-analytics-2026.12.28`, image promotion and the `oc apply -k` runbook. Publishing stays the operator's act.
+
+**Clause:** The publication Story shall prepare tag pyforge-governed-analytics-2026.12.28, image promotion and the oc apply -k runbook.
+
+### FR-186: GOVANL-REQ-88 ← GOVANL-CAP-1
+
+PRD line `E01-L09`. The product shall name GitHub private vulnerability reporting on `rxm7706/local-recipes` as its security report address.
+
+**Clause:** The product shall name GitHub private vulnerability reporting on rxm7706/local-recipes as its security report address.
+
+**FR space:** FR-99 to FR-186 registered. FR-187 is the next free id. These ids start after STEWRD FR-98 so the steward initiative ticket holds each FR once.
 
 ## Alternatives considered
 
@@ -1036,13 +1101,13 @@ PRD line `E14-L09`. A developer guide shall take a new developer from a fresh cl
 ### Decisions someone must take
 
 - **Operator:** two namespaces or one (BRD OQ-01); test identities from IAM; privileged containers on CI runners (decides admission host);
-  the CalVer tag form; Superset in Phase 1 (BRD OQ-05); feedstock bumps where conda-forge lags.
+  the CalVer tag form (answered 2026-12-28: unpadded `YYYY.M.D`, tag `pyforge-governed-analytics-2026.12.28`); Superset in Phase 1 (BRD OQ-05); feedstock bumps where conda-forge lags.
 - **Operator (steer 5 follow-ups):** whether option B (the portal as a local OIDC provider) is in v1 or follows option A; whether a
   macOS CI runner is available for the desktop job.
 - **IAM:** device grant and flat `groups` (BRD OQ-02).
 - **Storage:** RWX storage class (BRD OQ-03); if absent, nebi bundles go by zot pull.
 - **Packaging:** nebi `linux-64` on conda-forge (BRD OQ-04): answered yes by the companion recipes PR [#61](https://github.com/rxm7706/local-recipes/pull/61); no local-src recipe.
-  Superset's source, the hybrid lock (pyforge-governed-analytics:AD-8) or the conda recipe `superset` 6.1.0 that PR #61 builds, is the operator's pick.
+  Superset's source is the local recipe `superset` 6.1.0 that PR #61 builds (pyforge-governed-analytics:AD-8); the hybrid lock stays the fallback if that recipe is withdrawn.
 
 ### Risks to the whole
 
@@ -1074,9 +1139,15 @@ PRD line `E14-L09`. A developer guide shall take a new developer from a fresh cl
   new local recipes; BRD corrections (nebi publishes `linux-64`; django-waffle and nebari-frames have feedstocks; the PyPI `skillsctl` is
   another project; CVE-2026-49298 is airflow-core; pyarrow comes from pyarrow-feedstock; Superset needs its own image lock). The
   packaging decision above is answered; requirements, OKRs and epics are unchanged.
+- 2026-12-28, independent review of PR #62 and the operator's decisions of that day: INV-10 names the desktop dummy / portal-oidc modes;
+  NFR-1 names CSRF, its test and the 12-hour session; NFR-9 names Story 227.6; GOVANL-REQ-9 names five targets; GOVANL-REQ-61 names the
+  local recipe; GOVANL-REQ-80 to GOVANL-REQ-88 and FR-178 to FR-186 register CSRF, session lifetime, scans, rehearsal, publication and
+  the security report address.
 
 ## Currency reconciliation — 2026-12-28 (Wave 2 ID regeneration)
 
 *Chain-currency cascade (spec → PRD): the steward initiative minted GOVANL-REQ-1 to GOVANL-REQ-79 on 2026-12-28 from the 69 epic-map lines, Wave 2 hand-off: "refresh from main, regenerate ticket IDs, clear conflicts, and revisit the PRD, architecture, and stories." Ten PRD lines that held two `shall` clauses each minted two REQ ids. FR-99 to FR-177 are registered above; each FR keeps the PRD line's detail and names its GOVANL-REQ id. Epic and Story covers now cite those REQ ids. GOVANL-CAP-1 to GOVANL-CAP-14 and Epics 226 to 239 are unchanged. Locked ADRs, the desktop profile, the companion recipes PR #61 inventory facts and the Feature Flag Pre-Build Gates stay. `updated:` stays 2026-12-28.*
+
+*Chain-currency cascade (spec → PRD), 2026-12-28 review fixes: GOVANL-REQ-9 and GOVANL-REQ-61 restated; GOVANL-REQ-80 to GOVANL-REQ-88 minted; FR-178 to FR-186 registered. Epics 226, 227, 231 and 236 gain Stories 226.6, 227.6 and 236.2, each `refined: false` until the operator approves its wording.*
 
 **Content changed:** FR register; epic-map citations; this section.

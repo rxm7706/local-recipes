@@ -98,7 +98,7 @@
   {
     "id": "17-twenty-eight-decisions",
     "label": "Twenty-eight decisions",
-    "notes": "Twenty-eight architecture decisions, all adopted; the first eleven are the operator&#x27;s locked defaults: plain manifests with no Helm, generic OIDC, Airflow 3 with the KubernetesExecutor, two namespaces, JFrog and S3 and zot each in its place, an S3 lineage sink, rattler-build to a pixi lock, Superset from a hybrid lock, a split proxy, AutoSys as the clock, and GitHub Enterprise first for notebook git.",
+    "notes": "Twenty-eight architecture decisions, all adopted; the first eleven are the operator&#x27;s locked defaults: plain manifests with no Helm, generic OIDC, Airflow 3 with the KubernetesExecutor, two namespaces, JFrog and S3 and zot each in its place, an S3 lineage sink, rattler-build to a pixi lock, Superset from the local recipe, hybrid lock if withdrawn, a split proxy, AutoSys as the clock, and GitHub Enterprise first for notebook git.",
     "bg": "#f3f2f2"
   },
   {
@@ -110,7 +110,7 @@
   {
     "id": "19-how-it-is-proven",
     "label": "How it is proven",
-    "notes": "One suite, four targets. Local runs every scenario the desktop can prove. CI runs unit, contract and integration tests and the browser journeys against a test IdP. A MicroShift container proves real restricted-v2 admission of every render. The deployed estate runs read-only journeys after every deploy. Every scenario carries its switch state, and is shown red before it goes green.",
+    "notes": "One suite, five targets: ci, microshift, deployed-test, deployed and local. Local runs every scenario the desktop can prove. CI runs unit, contract and integration tests and the browser journeys against a test IdP. A MicroShift container proves real restricted-v2 admission of every render. deployed-test holds mutating runs. The deployed estate runs read-only journeys after every deploy. Every scenario carries its switch state, and is shown red before it goes green.",
     "bg": "#f3f2f2"
   },
   {

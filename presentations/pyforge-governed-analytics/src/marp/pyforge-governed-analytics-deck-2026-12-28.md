@@ -146,7 +146,7 @@ All default **off** in production, each with a 14-day cleanup rule. Namespaces, 
 
 ## ACT III — Proof
 
-One suite, four targets
+One suite, five targets
 
 ---
 
@@ -154,10 +154,11 @@ One suite, four targets
 
 | Target | Runs | When |
 |---|---|---|
-| CI | unit, contract, integration; browser journeys against a test IdP | every pull request |
-| MicroShift container | real `restricted-v2` admission of every render | every pull request where allowed; nightly |
-| Deployed estate | read-only journeys; mutating ones only in the test namespace | after every deploy |
-| Desktop (`local`) | every scenario the desktop can prove; each estate-only one listed as skipped | a developer's inner loop; Linux and macOS jobs |
+| `ci` | unit, contract, integration; browser journeys against a test IdP | every pull request |
+| `microshift` | real `restricted-v2` admission of every render | every pull request where allowed; nightly |
+| `deployed-test` | mutating journeys and G5 admission in the estate's test namespace | after a deploy to that namespace |
+| `deployed` | read-only journeys after `make deploy` | after every deploy |
+| `local` | every scenario the desktop can prove; each estate-only one listed as skipped | a developer's inner loop; Linux and macOS jobs |
 
 - pytest with pytest-bdd and pytest-playwright; one marker per scenario, priority, level and switch state.
 - Test users stand in for each persona; one has no group, to be denied.

@@ -490,7 +490,7 @@ pyforge-steward, converted from its v6 planning folder.
 - GOVANL-REQ-6 (FR-104): WHEN bootstrap-vendor.sh runs, each upstream in UPSTREAM.lock.yaml shall vendor at its pinned commit. ← GOVANL-CAP-1
 - GOVANL-REQ-7 (FR-105): sync-upstream.sh --verify shall fail on any direct edit under src/. ← GOVANL-CAP-1
 - GOVANL-REQ-8 (FR-106): The Makefile shall offer one target per wave image and make verify for boundary, lint and render checks. ← GOVANL-CAP-1
-- GOVANL-REQ-9 (FR-107): The harness shall run every .feature file against a --target of ci, microshift or deployed. ← GOVANL-CAP-2
+- GOVANL-REQ-9 (FR-107): The harness shall run every .feature file against a --target of ci, microshift, deployed-test, deployed or local. ← GOVANL-CAP-2
 - GOVANL-REQ-10 (FR-108): The harness shall report every scenario that lacks a Story, level, priority or flag-state tag, and fail the run. ← GOVANL-CAP-2
 - GOVANL-REQ-11 (FR-109): In CI, a Keycloak realm shall stand in for the IdP with a device grant, a client-credentials client and test users in named groups. ← GOVANL-CAP-2
 - GOVANL-REQ-12 (FR-110): Every rendered manifest of the base and each overlay shall be admitted under restricted-v2 on MicroShift. ← GOVANL-CAP-2
@@ -542,7 +542,7 @@ pyforge-steward, converted from its v6 planning folder.
 - GOVANL-REQ-58 (FR-156): A repeat with the same key shall return the same run id and start nothing. ← GOVANL-CAP-10
 - GOVANL-REQ-59 (FR-157): A status call shall return the run's end state in the form AutoSys's success_criteria_json reads. ← GOVANL-CAP-10
 - GOVANL-REQ-60 (FR-158): WHEN the AutoSys proxy is OFF, the proxy routes shall return 404. ← GOVANL-CAP-10
-- GOVANL-REQ-61 (FR-159): Superset 6.1 shall build from the hybrid lock: compiled dependencies from conda-forge, apache-superset==6.1.0 from the JFrog PyPI remote. ← GOVANL-CAP-11
+- GOVANL-REQ-61 (FR-159): Superset 6.1 shall install from the local recipe superset 6.1.0, or from the hybrid lock if that recipe is withdrawn. ← GOVANL-CAP-11
 - GOVANL-REQ-62 (FR-160): Superset shall sign users in through the IdP and map roles from groups. ← GOVANL-CAP-11
 - GOVANL-REQ-63 (FR-161): IF SUPERSET_SECRET_KEY is unset or the default, THEN Superset shall refuse to start. ← GOVANL-CAP-11
 - GOVANL-REQ-64 (FR-162): nebari-frames shall serve over OIDC and MCP and read skills from skillsctl. ← GOVANL-CAP-12
@@ -561,6 +561,15 @@ pyforge-steward, converted from its v6 planning folder.
 - GOVANL-REQ-77 (FR-175): The acceptance suites shall run against a local target that deselects every estate_only scenario and lists what it deselected. ← GOVANL-CAP-14
 - GOVANL-REQ-78 (FR-176): The desktop profile shall hold NFR-13. ← GOVANL-CAP-14
 - GOVANL-REQ-79 (FR-177): A developer guide shall take a new developer from a fresh clone to passing pixi run dev-test and say why Windows uses WSL2. ← GOVANL-CAP-14
+- GOVANL-REQ-80 (FR-178): IF a state-changing portal request lacks a CSRF token, THEN the portal shall refuse it. ← GOVANL-CAP-6
+- GOVANL-REQ-81 (FR-179): The portal CSRF test shall fail when a state-changing request omits the token. ← GOVANL-CAP-6
+- GOVANL-REQ-82 (FR-180): A signed-in portal session shall expire after 12 hours. ← GOVANL-CAP-6
+- GOVANL-REQ-83 (FR-181): make verify shall run a dependency licence rule, a vulnerability scan and a static scan. ← GOVANL-CAP-1
+- GOVANL-REQ-84 (FR-182): WHEN release v1 is gated, the operator shall run the acceptance suite on the deployed estate and walk each journey by hand once. ← GOVANL-CAP-2
+- GOVANL-REQ-85 (FR-183): The rehearsal shall include an NFR-9 disaster-recovery rehearsal. ← GOVANL-CAP-2
+- GOVANL-REQ-86 (FR-184): WHEN the NFR-9 rehearsal cannot run, the rehearsal record shall say why it waits. ← GOVANL-CAP-2
+- GOVANL-REQ-87 (FR-185): The publication Story shall prepare tag pyforge-governed-analytics-2026.12.28, image promotion and the oc apply -k runbook. ← GOVANL-CAP-2
+- GOVANL-REQ-88 (FR-186): The product shall name GitHub private vulnerability reporting on rxm7706/local-recipes as its security report address. ← GOVANL-CAP-1
 
 ## Constraints
 

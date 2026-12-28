@@ -2,14 +2,14 @@
 type: review
 producing-skill: "bmad-review (lenses: adversarial, edge-case-hunter, structure, prose; run sequentially, headless)"
 date: 2026-12-28
-read: [docs/dreams/pyforge-governed-analytics.md, the brief, the press release, the PRD, the design system, the spine, the threat model, the package inventory, the test design and its framework, NFR assessment, trace and test review, the 14 epic files and 39 Story files, the ready-to-build file, the three Marp sources]
+read: [docs/dreams/pyforge-governed-analytics.md, the brief, the press release, the PRD, the design system, the spine, the threat model, the package inventory, the test design and its framework, NFR assessment, trace and test review, the 14 epic files and 39 Story files, the ready-to-build file, the three Marp sources]. Review-fix pass later updated live counts to 42 Story files; this file stays the closing-review record.
 ---
 
 # Closing review of the governed-analytics plan
 
 **Who reviewed.** The session that wrote the plan ran these lenses on it, one after another. It is not the independent review that the
 repository's rule asks for (implementation and review in different sessions) or that line 9 of the shared page's Level 1 asks for (a
-reader who wrote none of it). That review is owed before the operator's approval, and the ready-to-build file lists it as open.
+reader who wrote none of it). That independent review now stands in `reviews/review-independent-2026-12-28.md` (findings GA-01 to GA-19). The ready-to-build file records the operator's choices of 2026-12-28.
 
 **What changed because of it.** Findings A-03, A-04, E-01, E-02, D-05, D-06 and D-07 were fixed in this change; their outcome says so. Every other finding has
 an outcome: carried to the operator's approval, or to the refinement of the named Story before it is approved.
@@ -18,17 +18,17 @@ an outcome: carried to the operator's approval, or to the refinement of the name
 
 | # | Location | Problem | Fix or improvement | If it ships as is | Outcome |
 |---|---|---|---|---|---|
-| A-01 | ready-to-build, Level 1 line 3 | No Story holds the rehearsal by hand or the publication of release v1 | Add a rehearsal Story to Epic 227 and a release Story (tag, images promoted, deploy runbook) to Epic 236, or name the exception | The release cannot meet the shared bar; building would start on a release that has no end | Carried to the operator (question 8 of the ready-to-build file); F-01 |
-| A-02 | ready-to-build, Level 1 line 8 | No security report address and no Story for a licence rule, vulnerability scan and static scan | Name the report address before the first code Story; give Epic 226 a scan Story, or fold it into 226.5's `make verify` | A first release without the scans that every product carries | Carried to the operator; F-02 |
+| A-01 | ready-to-build, Level 1 line 3 | No Story holds the rehearsal by hand or the publication of release v1 | Add a rehearsal Story to Epic 227 and a release Story (tag, images promoted, deploy runbook) to Epic 236, or name the exception | The release cannot meet the shared bar; building would start on a release that has no end | **Addressed** 2026-12-28: Stories 227.6 and 236.2 minted, each `refined: false` until the operator approves its wording |
+| A-02 | ready-to-build, Level 1 line 8 | No security report address and no Story for a licence rule, vulnerability scan and static scan | Name the report address before the first code Story; give Epic 226 a scan Story, or fold it into 226.5's `make verify` | A first release without the scans that every product carries | **Addressed** 2026-12-28: report address GitHub private vulnerability reporting on `rxm7706/local-recipes`; Story 226.6 minted `refined: false` |
 | A-03 | Story 226.1, Verify | It said "`pixi run -e cfe` recipe tooling", which names no task, while its command block used `build-linux` | Name the one command, `pixi run -e linux build-linux`, in both | Two readings of how 226.1 passes | **Fixed** in this change; entry and Story file changed together |
 | A-04 | PRD E01 line 2, check | It named `@offline`, a tag the framework does not register | Cite `@integration`, which SUP-03 carries | The trace could never find the line's evidence | **Fixed**; the trace now reads it FULL |
 | A-05 | All Stories, frontmatter | `refined: false` on every Story while its epic reads `refined: true`, as in the products before | Keep, and say it in the ready-to-build file | A reader may think the epics are approved | Carried: the same form as the three products before; the approval line is Level 1 line 6 |
 | A-06 | Trace, gate | A planning run shows "Planned gate: PASS", which reads like a release verdict | Write NOT EVALUATED as the decision and keep the planned figure beside it | Someone cites PASS before any test exists | Done in the trace and its JSON; kept as a lesson in the ready-to-build file |
-| A-07 | Package inventory | One row (`pyarrow`) is still `verify`; six packages are absent from conda-forge | The companion PR settles each row | A Wave 0 Story meets an unbuildable package | Carried to the companion PR |
+| A-07 | Package inventory | One row (`pyarrow`) is still `verify`; six packages are absent from conda-forge | The companion PR settles each row | A Wave 0 Story meets an unbuildable package | **Superseded** (GA-11): inventory row 45 is `cf`; PR #61 measured the rest |
 | A-08 | Spine and PRD, versions | Pins (cncf-kubernetes 11.0.0, zot 2.1.24, Superset 6.1.0, oauthenticator 17.4.0) date from the research of one day | Reread each pin at the first Story of its wave | A floor is out of date when the wave starts | Carried: course-correction table of the ready-to-build file |
 | A-09 | Spec unit placement | The product sits under steward, not in an initiative of its own | Ask the operator | Moving it later rewrites 13 epic ids | Carried to the operator (question 1) |
 | A-10 | Version form | The brief's `2026.12.28.0` against the repository's unpadded `YYYY.M.D` | Ask the operator; the plan writes the tag without `.0` | A tag that the release rules refuse | Carried to the operator (question 3) |
-| A-11 | Decks | No React deck, no poster to the infographic standard, no pptx | The first refresh run after approval makes them | The deck family is thinner than the stations' | Carried; named in the deck's README |
+| A-11 | Decks | No React deck, no poster to the infographic standard, no pptx | The first refresh run after approval makes them | The deck family is thinner than the stations' | **Superseded** (GA-11): the deck README lists the React deck, the poster and the pptx |
 | A-12 | `bmad-tea-evaluate` | Not run: it scores an AI agent through `eval-quality` with live trials and the adopter's confirmation, and the plan has no such target | Run it when frames (Wave 3A) give an agent-facing surface | No behavioural evaluation of an agent surface | Carried to Epic 237's revisit |
 
 ## Edge cases
@@ -70,7 +70,7 @@ amendments to the other documents.
 | # | Location | Finding | Outcome |
 |---|---|---|---|
 | P-01 | Story descriptions | Plain and short; no change | — |
-| P-02 | Architecture deck | "Twenty-four decisions" on two slides; consistent with the spine | — |
+| P-02 | Architecture deck | "Twenty-four decisions" on two slides; consistent with the spine | **Superseded** (GA-11): the Marp deck and the spine say twenty-eight |
 | P-03 | Ready-to-build file | Level 1 lines read "Open" in bold where they are open, as in the products before | — |
 
 ## Findings, as JSON

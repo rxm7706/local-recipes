@@ -2,8 +2,8 @@
 type: epic
 title: "Lock the supply chain (pyforge-governed-analytics E01; GOVANL-CAP-1)"
 parent: initiative-pyforge-steward
-covers: [GOVANL-CAP-1, GOVANL-REQ-1, GOVANL-REQ-2, GOVANL-REQ-3, GOVANL-REQ-4, GOVANL-REQ-5, GOVANL-REQ-6, GOVANL-REQ-7, GOVANL-REQ-8]
-invariants: [INV-3, INV-8, INV-9]
+covers: [GOVANL-CAP-1, GOVANL-REQ-1, GOVANL-REQ-2, GOVANL-REQ-3, GOVANL-REQ-4, GOVANL-REQ-5, GOVANL-REQ-6, GOVANL-REQ-7, GOVANL-REQ-8, GOVANL-REQ-83, GOVANL-REQ-88]
+invariants: [INV-3, INV-8, INV-9, INV-11]
 sources: [docs/dreams/pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/research/seed-brd-nebari-ocp-path-a-zero-helm.md]
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md]
 after: []
@@ -28,6 +28,7 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 - INV-3 — No public pulls: This epic shall keep the rule as the PRD states it.
 - INV-8 — Pristine upstream: This epic shall keep the rule as the PRD states it.
 - INV-9 — Listed images: This epic shall keep the rule as the PRD states it.
+- INV-11 — No secret in the tree: This epic shall keep the rule as the PRD states it.
 
 ## Requirements
 
@@ -42,6 +43,8 @@ Each line below, but the copy of the parent's line, binds the epic to what the P
 - GOVANL-REQ-6 (FR-104): WHEN bootstrap-vendor.sh runs, each upstream in UPSTREAM.lock.yaml shall vendor at its pinned commit. ← GOVANL-CAP-1
 - GOVANL-REQ-7 (FR-105): sync-upstream.sh --verify shall fail on any direct edit under src/. ← GOVANL-CAP-1
 - GOVANL-REQ-8 (FR-106): The Makefile shall offer one target per wave image and make verify for boundary, lint and render checks. ← GOVANL-CAP-1
+- GOVANL-REQ-83 (FR-181): make verify shall run a dependency licence rule, a vulnerability scan and a static scan. ← GOVANL-CAP-1
+- GOVANL-REQ-88 (FR-186): The product shall name GitHub private vulnerability reporting on rxm7706/local-recipes as its security report address. ← GOVANL-CAP-1
 
 ## Story Coverage Matrix
 
@@ -51,7 +54,8 @@ Each line below, but the copy of the parent's line, binds the epic to what the P
 | 226.2 | Builds resolve only through the estate's remotes and respect the floors | GOVANL-CAP-1, GOVANL-REQ-2, GOVANL-REQ-3 |
 | 226.3 | One Containerfile builds every image and writes its manifest | GOVANL-CAP-1, GOVANL-REQ-4, GOVANL-REQ-5 |
 | 226.4 | Upstreams are vendored at pinned commits and kept pristine | GOVANL-CAP-1, GOVANL-REQ-6, GOVANL-REQ-7 |
-| 226.5 | The Makefile builds each wave and verifies the tree | GOVANL-CAP-1, GOVANL-REQ-8 |
+| 226.5 | The Makefile builds each wave and verifies the tree | GOVANL-CAP-1, GOVANL-REQ-8, GOVANL-REQ-83 |
+| 226.6 | Licence, vulnerability and static scans run before the first image | GOVANL-CAP-1, GOVANL-REQ-83, GOVANL-REQ-88 |
 
 ## Done when
 

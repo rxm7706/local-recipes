@@ -1,4 +1,4 @@
-# Planning artifact (bmad-tea-automate, spec only): acceptance criteria of Stories 236.1.
+# Planning artifact (bmad-tea-automate, spec only): acceptance criteria of Stories 236.1, 236.2.
 # Story 227.1 scaffolds this file into src/domains/pyforge-governed-analytics/tests/acceptance/features/.
 @UJ_5
 Feature: Dashboards
@@ -32,8 +32,22 @@ Feature: Dashboards
     Then access is refused
 
   @story_236_1 @P1 @contract @ci_only
-  Scenario: SST-05 The image takes Superset from PyPI and compiled parts from conda-forge
+  Scenario: SST-05 The image installs Superset from the local recipe, or from the hybrid lock if withdrawn
     Given the ga-superset image
     When its manifest is read
-    Then apache-superset 6.1.0 comes from the PyPI remote
+    Then superset 6.1.0 comes from the local recipe, or apache-superset 6.1.0 from the hybrid lock if that recipe is withdrawn
     And pyarrow, pillow and psycopg2 come from conda-forge
+
+  @story_236_2 @P0 @contract @ci_only
+  Scenario: SST-06 The publication runbook names the tag, the images and oc apply -k
+    Given Wave 2 complete and the rehearsal signed
+    When the publication runbook is read
+    Then it names tag pyforge-governed-analytics-2026.12.28
+    And it names each image digest and `oc apply -k deploy/overlays/estate`
+
+  @story_236_2 @P1 @contract @ci_only
+  Scenario: SST-07 Image promotion is listed without being applied
+    Given the Wave 2 images
+    When the promotion list is written
+    Then each image is named with its digest
+    And no tag is pushed and no overlay is applied by this Story

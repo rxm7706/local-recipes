@@ -38,7 +38,7 @@ overlay may replace (elicitation revision 6).
 | OQ-06 GHE + jupyterlab-git/nbdime/nbstripout; optional pg-git-remote | BRD ADR-11, OQ-07 | pyforge-governed-analytics:AD-11 |
 | OQ-07 Assets + S3 OpenLineage; optional bounded receiver; no Marquez in Wave 2 | BRD ADR-06 | pyforge-governed-analytics:AD-6, pyforge-governed-analytics:AD-19 |
 | OQ-08 skillsctl first, nebari-frames in Wave 3A | — | pyforge-governed-analytics:AD-12 |
-| OQ-09 Superset 6.1 hybrid lock | BRD ADR-08, OQ-05 | pyforge-governed-analytics:AD-8 |
+| OQ-09 Superset 6.1 from the local recipe, hybrid lock as fallback | BRD ADR-08, OQ-05 | pyforge-governed-analytics:AD-8 |
 | Steer 5: desktop/local developer profile, Waves 1–2 | — | pyforge-governed-analytics:AD-25, pyforge-governed-analytics:AD-26, pyforge-governed-analytics:AD-27, pyforge-governed-analytics:AD-28; pyforge-governed-analytics:AD-14 gains `local` |
 
 ## Context and inherited invariants
@@ -155,15 +155,16 @@ every image builds from `Containerfile.pixi-ubi9`: a builder stage installs the 
 `chgrp -R 0` and `chmod -R g=u` on writable paths, no `USER` number but `1001` as a default that OCP overrides. Not `pixi-build`
 (preview). **Test.** E01-L04 (GOVANL-REQ-4), E01-L05 (GOVANL-REQ-5).
 
-### pyforge-governed-analytics:AD-8 — Superset 6.1 from a hybrid lock (ADR-08) [ADOPTED]
+### pyforge-governed-analytics:AD-8 — Superset 6.1 from the local recipe, hybrid lock as fallback (ADR-08) [ADOPTED]
 
 **Scope** core. **Binds** E11.
-**Rule.** The Superset image's `pixi.toml` takes compiled dependencies (pyarrow, pillow, cryptography, psycopg2, gevent) from
-conda-forge and `apache-superset==6.1.0` under `[pypi-dependencies]` through the JFrog PyPI remote; Wave 0 does not wait for a
-conda-forge Superset. Floor ≥ 6.0.0 for the 2026 CVEs; 6.1.0 for OAuth2 PKCE (research Q7). The image keeps its own lock: Superset 6.1
-caps `redis-py <6`, `cryptography <47`, `pyarrow <19` and `pillow <13`, which the other images exceed. **Amended 2026-12-28** (companion
-recipes PR #61): a conda path now exists too, the local recipe `superset` 6.1.0 with `apache-superset-core` and `wtforms-json`; the hybrid
-lock stays the default until the operator picks one. **Test.** E11-L01 (GOVANL-REQ-61).
+**Rule.** The Superset image installs from the local recipe `superset` 6.1.0 (companion recipes PR #61), with `apache-superset-core` and
+`wtforms-json`; compiled dependencies (pyarrow, pillow, cryptography, psycopg2, gevent) stay from conda-forge. IF that recipe is
+withdrawn, THEN the hybrid lock is the fallback: compiled dependencies from conda-forge and `apache-superset==6.1.0` under
+`[pypi-dependencies]` through the JFrog PyPI remote. Wave 0 does not wait for a conda-forge Superset. Floor ≥ 6.0.0 for the 2026 CVEs;
+6.1.0 for OAuth2 PKCE (research Q7). The image keeps its own lock: Superset 6.1 caps `redis-py <6`, `cryptography <47`, `pyarrow <19`
+and `pillow <13`, which the other images exceed. **Amended 2026-12-28** (operator: "Superset 236.1 installs from the `superset` 6.1.0
+recipe of PR #61, hybrid lock kept as fallback"). **Test.** E11-L01 (GOVANL-REQ-61).
 
 ### pyforge-governed-analytics:AD-9 — Split configurable-http-proxy (ADR-09) [ADOPTED]
 
@@ -201,16 +202,18 @@ accessibility by `axe-playwright-python`; API checks by `httpx`; load by k6 scri
 lacks the Node runner's retries and sharding, covered by plugins). **Alternative.** TypeScript playwright-bdd, kept for a later ADR if
 visual diffs become required. **Test.** E02-L01 (GOVANL-REQ-9), E02-L02 (GOVANL-REQ-10).
 
-### pyforge-governed-analytics:AD-14 — Four test targets, one suite [ADOPTED]
+### pyforge-governed-analytics:AD-14 — Five test targets, one suite [ADOPTED]
 
 **Scope** core. **Binds** E02, NFR-11.
-**Rule.** `--target ci`: unit, contract, render and Keycloak-backed integration on a plain runner (kind for API-level checks).
-`--target microshift`: every rendered manifest applied to MicroShift in a privileged container, which enforces real SCCs (research Q8);
-IF the runner forbids privileged containers, THEN the same tier runs against a client test namespace. `--target deployed`: the same
-features against the estate after `make deploy`, read-only scenarios by default and `@mutating` only with `--allow-mutation`. CRC is not
-used in CI. `--target local` (steer 5, pyforge-governed-analytics:AD-25): the same features against the desktop profile on `localhost`, deselecting
-`@estate_only`, `@admission`, `@chaos` and `@deployed_only` and listing what it deselected; it is the developer's inner loop and never a
-release gate. **Test.** E02-L01 (GOVANL-REQ-9), E02-L04 (GOVANL-REQ-12), E14-L08 (GOVANL-REQ-77, GOVANL-REQ-78).
+**Rule.** The suite has five `--target` names: `ci`, `microshift`, `deployed-test`, `deployed` and `local`. `--target ci`: unit,
+contract, render and Keycloak-backed integration on a plain runner (kind for API-level checks). `--target microshift`: every rendered
+manifest applied to MicroShift in a privileged container, which enforces real SCCs (research Q8); IF the runner forbids privileged
+containers, THEN the same tier runs against a client test namespace. `--target deployed-test`: the estate's test namespace, for G5
+admission and mutating runs. `--target deployed`: the same features against the estate after `make deploy`, read-only scenarios by
+default and `@mutating` only with `--allow-mutation`. CRC is not used in CI. `--target local` (steer 5, pyforge-governed-analytics:AD-25):
+the same features against the desktop profile on `localhost`, deselecting `@estate_only`, `@admission`, `@chaos` and `@deployed_only`
+and listing what it deselected; it is the developer's inner loop and never a release gate. **Amended 2026-12-28** (GA-04): the title
+and GOVANL-REQ-9 name the same five targets. **Test.** E02-L01 (GOVANL-REQ-9), E02-L04 (GOVANL-REQ-12), E14-L08 (GOVANL-REQ-77, GOVANL-REQ-78).
 
 ### pyforge-governed-analytics:AD-15 — Test identities [ADOPTED]
 
@@ -448,3 +451,5 @@ TypeScript visual-diff suite; Marquez (Wave 3 option); GPU profiles; multi-clust
 ## Currency reconciliation — 2026-12-28 (Wave 2 ID regeneration)
 
 *Chain-currency cascade (PRD → spine): the PRD registered FR-99 to FR-177 and the Test citations now name the GOVANL-REQ ids beside the PRD line ids. No AD is amended. Locked pyforge-governed-analytics:AD-1 to pyforge-governed-analytics:AD-11 stay ADR-01 to ADR-11. The desktop profile stays pyforge-governed-analytics:AD-25 to pyforge-governed-analytics:AD-28. Companion recipes PR #61 facts stay. `updated:` stays 2026-12-28.*
+
+*2026-12-28 review fixes: pyforge-governed-analytics:AD-8 now installs from the local `superset` 6.1.0 recipe, hybrid lock as fallback; pyforge-governed-analytics:AD-14 is titled Five test targets, one suite and names `ci`, `microshift`, `deployed-test`, `deployed` and `local`. The threat model names the security report address.*

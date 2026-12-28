@@ -18,15 +18,15 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Description
 
-The ga-superset image builds from the hybrid lock; Superset signs users in through the IdP with authlib, maps roles from groups, caches in Redis `/2`, and refuses a default secret key.
+The ga-superset image installs from the local recipe `superset` 6.1.0, or from the hybrid lock if that recipe is withdrawn; Superset signs users in through the IdP with authlib, maps roles from groups, caches in Redis `/2`, and refuses a default secret key.
 
 ## Requirements
 
-- GOVANL-REQ-61 (FR-159): Superset 6.1 shall build from the hybrid lock: compiled dependencies from conda-forge, apache-superset==6.1.0 from the JFrog PyPI remote. ← GOVANL-CAP-11
+- GOVANL-REQ-61 (FR-159): Superset 6.1 shall install from the local recipe superset 6.1.0, or from the hybrid lock if that recipe is withdrawn. ← GOVANL-CAP-11
 - GOVANL-REQ-62 (FR-160): Superset shall sign users in through the IdP and map roles from groups. ← GOVANL-CAP-11
 - GOVANL-REQ-63 (FR-161): IF SUPERSET_SECRET_KEY is unset or the default, THEN Superset shall refuse to start. ← GOVANL-CAP-11
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_236_1"` exits 0: SST-01 (An analyst signs in and gets her role from groups); SST-02 (A dashboard loads faster from cache); SST-03 (Superset refuses a default secret key); SST-04 (A user without the analysts group is refused); SST-05 (The image takes Superset from PyPI and compiled parts from conda-forge); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_236_1"` exits 0: SST-01 (An analyst signs in and gets her role from groups); SST-02 (A dashboard loads faster from cache); SST-03 (Superset refuses a default secret key); SST-04 (A user without the analysts group is refused); SST-05 (The image installs Superset from the local recipe, or from the hybrid lock if withdrawn); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 
 ## Acceptance criteria
 
@@ -65,13 +65,13 @@ Each criterion is a scenario of the feature file named, tagged `@story_236_1`; i
 - **When** ga-none signs in to Superset
 - **Then** access is refused
 
-### SST-05 — The image takes Superset from PyPI and compiled parts from conda-forge
+### SST-05 — The image installs Superset from the local recipe, or from the hybrid lock if withdrawn
 
 `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/features/superset_dashboard.feature` · `@story_236_1 @P1 @contract @ci_only`
 
 - **Given** the ga-superset image
 - **When** its manifest is read
-- **Then** apache-superset 6.1.0 comes from the PyPI remote
+- **Then** superset 6.1.0 comes from the local recipe, or apache-superset 6.1.0 from the hybrid lock if that recipe is withdrawn
 - **And** pyarrow, pillow and psycopg2 come from conda-forge
 
 ## Feature Flag Pre-Build Gate
@@ -122,4 +122,4 @@ $RUN acceptance -- --target deployed --base-url https://app.<domain> -m "story_2
 
 ## Notes
 
-- Nothing is open. The Story waits for the operator’s approval of its wording and for the Stories named in `after`.
+- This Story waits on 226.3 and 229.1, and on the operator’s approval of its wording. Install source is the local `superset` 6.1.0 recipe (pyforge-governed-analytics:AD-8); the hybrid lock is the fallback.

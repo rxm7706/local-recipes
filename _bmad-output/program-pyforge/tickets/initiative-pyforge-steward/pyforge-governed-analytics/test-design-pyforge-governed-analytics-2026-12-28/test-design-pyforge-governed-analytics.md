@@ -22,11 +22,12 @@ sources:
 ## Summary
 
 The operator asked that "after you build you can also run automated user and functional tests." This design makes that the shape of
-the product: 21 Gherkin feature files hold 140 scenarios (65 P0, 55 P1, 20 P2), each owned by exactly one of the 39 Stories and tagged
+the product: 21 Gherkin feature files hold 155 scenarios (73 P0, 62 P1, 20 P2), each owned by exactly one of the 42 Stories and tagged
 with its Story, priority, level and, for the 8 runtime flags, its flag state. One Python suite (pytest + pytest-bdd + pytest-playwright,
-pyforge-governed-analytics:AD-13) runs them against four targets (pyforge-governed-analytics:AD-14): `ci`, `microshift` (real `restricted-v2` admission), `deployed` (the estate, after
-`make deploy`) and `local` (the desktop profile, the developer's inner loop; operator steer 5). The Wave 0 Story 227.1 scaffolds the harness before any service Story starts, and every service Story is built red
-first against its scenarios.
+pyforge-governed-analytics:AD-13) runs them against five targets (pyforge-governed-analytics:AD-14): `ci`, `microshift` (real `restricted-v2` admission),
+`deployed-test` (the estate's test namespace), `deployed` (the estate, after `make deploy`) and `local` (the desktop profile, the
+developer's inner loop; operator steer 5). The Wave 0 Story 227.1 scaffolds the harness before any service Story starts, and every
+service Story is built red first against its scenarios.
 
 ## Testability
 
@@ -90,24 +91,24 @@ Score = probability (1–3) × impact (1–3); ≥ 6 is high and gets P0 scenari
 
 ## Coverage plan
 
-**System level.** P0 = 65 (every P0 runs on every PR on `ci`/`microshift` and after every deploy on `deployed`); P1 = 55 (every PR where
+**System level.** P0 = 73 (every P0 runs on every PR on `ci`/`microshift` and after every deploy on `deployed`); P1 = 62 (every PR where
 the target allows; nightly otherwise); P2 = 20 (nightly); P3 = 0 (none needed yet; exploratory sessions per release instead).
 
 **Per epic.**
 
 | Epic | Stories | Scenarios | P0 | P1 | P2 | flag ON/OFF | Levels |
 |---|---|---|---|---|---|---|---|
-| E01 (226) | 5 | 13 | 7 | 5 | 1 | 0/0 | admission 1, contract 6, integration 6 |
-| E02 (227) | 5 | 19 | 13 | 4 | 2 | 0/0 | admission 4, contract 4, integration 5, security 2, unit 4 |
+| E01 (226) | 6 | 20 | 11 | 8 | 1 | 0/0 | admission 2, contract 12, integration 6 |
+| E02 (227) | 6 | 24 | 15 | 7 | 2 | 0/0 | admission 4, contract 5, e2e 1, integration 7, security 2, unit 5 |
 | E03 (228) | 2 | 6 | 4 | 1 | 1 | 0/0 | chaos 1, integration 4, security 1 |
 | E04 (229) | 2 | 7 | 4 | 3 | 0 | 0/0 | chaos 1, e2e 2, integration 1, security 3 |
 | E05 (230) | 1 | 4 | 2 | 1 | 1 | 0/0 | chaos 1, contract 1, e2e 1, integration 1 |
-| E06 (231) | 3 | 14 | 8 | 4 | 2 | 11/3 | a11y 2, e2e 9, integration 1, perf 1, security 1 |
+| E06 (231) | 3 | 18 | 10 | 6 | 2 | 13/5 | a11y 2, e2e 9, integration 1, perf 1, security 5 |
 | E07 (232) | 1 | 4 | 0 | 3 | 1 | 3/1 | e2e 1, integration 1, security 2 |
 | E08 (233) | 4 | 15 | 6 | 8 | 1 | 2/1 | a11y 1, chaos 2, contract 1, e2e 5, integration 1, security 5 |
 | E09 (234) | 4 | 14 | 7 | 4 | 3 | 2/1 | contract 2, e2e 2, integration 8, security 2 |
 | E10 (235) | 1 | 5 | 0 | 4 | 1 | 4/1 | contract 2, integration 3 |
-| E11 (236) | 1 | 5 | 2 | 3 | 0 | 0/0 | contract 1, e2e 1, perf 1, security 2 |
+| E11 (236) | 2 | 7 | 3 | 4 | 0 | 0/0 | contract 3, e2e 1, perf 1, security 2 |
 | E12 (237) | 1 | 2 | 0 | 0 | 2 | 0/0 | integration 1, security 1 |
 | E13 (238) | 1 | 2 | 0 | 0 | 2 | 0/0 | admission 1, e2e 1 |
 | E14 (239) | 8 | 27 | 11 | 13 | 3 | 3/1 | contract 6, e2e 4, integration 12, perf 1, security 3, unit 1 |
@@ -126,11 +127,11 @@ the target allows; nightly otherwise); P2 = 20 (nightly); P3 = 0 (none needed ye
 - **E08 — notebooks.** Spawn time (OKR-1), isolation (R-01), restart (R-07), apps exposure (R-12), outputs (R-09).
 - **E09 — pipelines.** Archive bundle, schedule lint, lineage count, trigger auth; one `hitl` run with a real AutoSys job per release.
 - **E10 — proxy.** Idempotency (R-10) at contract and integration level.
-- **E11 — Superset.** Role mapping, cache, secret refusal, hybrid-lock contract.
+- **E11 — Superset.** Role mapping, cache, secret refusal, local-recipe install (hybrid lock if the recipe is withdrawn); publication runbook.
 - **E12, E13 — follow-ons.** P2 until committed.
 - **E14 — desktop profile.** Runs on `local` (and its selection and docs checks on `ci`). The refusal scenarios (R-19) are P0; the
   selection check DSK-23 is what keeps a desktop run from being read as estate evidence (R-18). 38 scenarios of E01–E13 carry
-  `@estate_only`; the local target runs every other scenario that is not admission, chaos, deployed-only or CI-only: 54 of the 140 run there, 86 are deselected and listed.
+  `@estate_only`; the local target runs every other scenario that is not admission, chaos, deployed-only or CI-only: 58 of the 155 run there, 97 are deselected and listed.
 
 ## Dual-state flag matrix
 
@@ -139,7 +140,7 @@ operator flips it) runs, plus the ON state in the estate's test namespace.
 
 | Flag | Story | ON scenarios | OFF scenarios | Legacy OFF path |
 |---|---|---|---|---|
-| `enable_nebari_oidc_sso` | 231.1 | PRT-01, PRT-03, PRT-04 | PRT-02 | existing Django login |
+| `enable_nebari_oidc_sso` | 231.1 | PRT-01, PRT-03, PRT-04, PRT-09, PRT-11 | PRT-02, PRT-10, PRT-12 | existing Django login |
 | `enable_nebari_portal_nav` | 231.2 | PRT-05, PRT-07, PRT-08 | PRT-06 | existing navigation |
 | `enable_nebi_pkg_inventory` | 231.3 | INV-01, INV-02, INV-03, INV-05, INV-06 | INV-04 | no page (404) |
 | `enable_pg_git_remote` | 232.1 | PGG-01, PGG-03, PGG-04 | PGG-02 | 404, no schema |
@@ -160,7 +161,7 @@ over the same features.
   outputs; a published skill; a fixture namespace for the provenance collector.
 - **Overlays:** `reference` (fake estate), `reference+single-namespace`, `reference+keycloak`, and the estate overlay (render only in CI).
 - **Desktop:** `.ga-dev/` created per run by `dev-init` (SQLite files, stores, channel, lineage, generated secrets); on `local` the
-  identities are the same names, issued by the portal's local provider (option B) instead of Keycloak.
+  identities are the same names. Option A is dummy sign-in as the seeded admin; option B is the portal's local OIDC provider. Both stand in for Keycloak on `local`.
 - **Isolation:** each scenario gets a fresh browser context; mutating scenarios clean up by name prefix `ga-test-<run>`.
 
 ## Quality gates
@@ -170,7 +171,7 @@ over the same features.
 | G1 PR | every PR to the product folder | unit, contract, render, boundary, floors pass; all P0 and P1 on `ci` pass; admission tier on `microshift` passes |
 | G2 Story `built` | before a Story moves to `built` | its scenarios were shown red before its change, and are green; its flag matrix is green both ways |
 | G3 Nightly | nightly on `microshift` | all P0–P2 pass; flake rate ≤ 2%; k6 profile within NFR-3 |
-| G4 Release | before a deploy to the estate | trace gate (bmad-tea-trace): P0 coverage 100%, P1 ≥ 90% (minimum 80%), overall ≥ 80%; NFR assessment has no FAIL |
+| G4 Release | before publication | trace gate (bmad-tea-trace): P0 coverage 100%, P1 ≥ 90% (minimum 80%), overall ≥ 80%; NFR assessment has no FAIL; Story 227.6 rehearsal signed; Story 236.2 prepares the tag, image promotion and the `oc apply -k` runbook |
 | G5 Post-deploy | after each `make deploy` | P0 on `deployed` pass; admission report clean; inventory shows 100% of pods listed |
 | G0 Inner loop | on a developer's computer, and the `desktop` CI job (Linux, macOS) on PRs touching E14 | `dev-test` green on `local`; footprint within NFR-13; never a release gate |
 

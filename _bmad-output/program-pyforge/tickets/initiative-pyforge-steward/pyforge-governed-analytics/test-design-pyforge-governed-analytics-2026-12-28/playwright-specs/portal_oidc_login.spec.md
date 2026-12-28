@@ -37,6 +37,10 @@ Journey UJ-1. The scenario text in `../features/portal_oidc_login.feature` binds
 | PRT-02 | 231.1 | `@P0 @e2e @flag_off` | ci, microshift, deployed, local |
 | PRT-03 | 231.1 | `@P1 @e2e @negative @flag_on @estate_only` | ci, microshift, deployed |
 | PRT-04 | 231.1 | `@P2 @a11y @flag_on` | ci, microshift, deployed, local |
+| PRT-09 | 231.1 | `@P0 @security @negative @flag_on` | ci, microshift, deployed, local |
+| PRT-10 | 231.1 | `@P0 @security @negative @flag_off` | ci, microshift, deployed, local |
+| PRT-11 | 231.1 | `@P1 @security @flag_on` | ci, microshift, deployed, local |
+| PRT-12 | 231.1 | `@P1 @security @flag_off` | ci, microshift, deployed, local |
 | PRT-05 | 231.2 | `@P0 @e2e @flag_on` | ci, microshift, deployed, local |
 | PRT-06 | 231.2 | `@P0 @e2e @flag_off` | ci, microshift, deployed, local |
 | PRT-07 | 231.2 | `@P1 @e2e @flag_on` | ci, microshift, deployed, local |
@@ -73,6 +77,32 @@ Journey UJ-1. The scenario text in `../features/portal_oidc_login.feature` binds
 - **Act:** axe scans the hand-off and denied pages.
 - **Assert:** there is no serious or critical violation.
 - **Accessibility:** `axe(page)` on each page named.
+
+### PRT-09 — A state-changing request without a CSRF token is refused when the switch is on
+
+- **Arrange:** enable_nebari_oidc_sso is on and ga-ds is signed in.
+- **Act:** a state-changing portal request is sent without a CSRF token.
+- **Assert:** the portal refuses it.
+- **Evidence:** the final response status.
+
+### PRT-10 — A state-changing request without a CSRF token is refused when the switch is off
+
+- **Arrange:** enable_nebari_oidc_sso is off and a legacy user is signed in.
+- **Act:** a state-changing portal request is sent without a CSRF token.
+- **Assert:** the portal refuses it.
+- **Evidence:** the final response status.
+
+### PRT-11 — A signed-in session expires after 12 hours when the switch is on
+
+- **Arrange:** enable_nebari_oidc_sso is on and ga-ds signed in 12 hours ago.
+- **Act:** ga-ds opens the portal.
+- **Assert:** the session is expired and sign-in is required.
+
+### PRT-12 — A signed-in session expires after 12 hours when the switch is off
+
+- **Arrange:** enable_nebari_oidc_sso is off and a legacy user signed in 12 hours ago.
+- **Act:** the user opens the portal.
+- **Assert:** the session is expired and sign-in is required.
 
 ### PRT-05 — Tiles show only what the user's groups allow
 
