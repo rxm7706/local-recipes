@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: doctor
-source_fingerprint: 824a5b6d34453f9c
-story_count: 271
+source_fingerprint: 83fd5b1447a2f7b3
+story_count: 272
 test_file_count: 159
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-doctor`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 271
+- **Stories parsed:** 272
 - **Epics parsed:** 90
 - **Test files inventoried:** 159 under `src/shared/packages/pyforge-doctor/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `824a5b6d34453f9c`
+- **Source fingerprint:** `83fd5b1447a2f7b3`
 
 ## Risk Assessment
 
@@ -423,6 +423,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 30.4 | The docs, Dream and planning warn backlog is cleared | none observed |
 | 30.5 | docs-currency tells a generator that cannot run from a stale page, and stops ... | none observed |
 | 30.6 | The docs generators stop writing a stamp into `docs/map.yaml`, and a page's o... | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_docs_currency.py` |
+| 30.7 | The cheat sheet lists every command and every MCP tool, and doctor's kill swi... | none observed |
 | 31.1 | Every Doctor source names the branch it reads by its full refname | none observed |
 | 32.1 | The gate's base normalizer names the remote-tracking ref | none observed |
 | 33.1 | The deferred-work source reds a done story whose recommended follow-up review... | none observed |
