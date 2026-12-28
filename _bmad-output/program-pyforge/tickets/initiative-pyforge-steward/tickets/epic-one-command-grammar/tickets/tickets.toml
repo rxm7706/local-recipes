@@ -57,3 +57,51 @@ after = [3]
 hitl = false
 risk = "low"
 notes = ["from: operator rulings of 2026-12-27 and 2026-12-28"]
+
+[[entry]]
+id = 6
+type = "story"
+title = "Marshal's five remaining commands take --format and --json"
+description = "`marshal factory checkpoint`, `factory challenge resolve`, `preserve tag`, `preserve push` and `preserve retire` each gain `--format text|json`; marshal's `align_json_options` call gives `--json`. The JSON is the data the text prints, as one object; the text stays byte-identical. Marshal's five rows leave the known-gaps list."
+verify = "a test per converted command: with --json its output parses as one object whose keys are named, and with neither flag its text is byte-identical to before; the station's rows are gone from the known-gaps list and the guild output check passes"
+covers = ["UNIFY-CAP-5"]
+after = [5]
+hitl = false
+risk = "low"
+notes = ["from: operator rulings of 2026-12-27 and 2026-12-28; the steward Dream's entry of 2026-12-28 (four conversion Stories)"]
+
+[[entry]]
+id = 7
+type = "story"
+title = "Scribe's nine commands take --format and --json"
+description = "`scribe capture`, `catalog bmad-estate`, `graph compile`, `index build`, `index move-list`, `index refresh`, `index report`, `promotion-lag` and `recall` each declare `--format text|json` and `--json` (scribe is a typer CLI, so both are declared). The JSON is the data the text prints, as one object; the text stays byte-identical. Scribe's nine rows leave the known-gaps list."
+verify = "a test per converted command: with --json its output parses as one object whose keys are named, and with neither flag its text is byte-identical to before; the station's rows are gone from the known-gaps list and the guild output check passes"
+covers = ["UNIFY-CAP-5"]
+after = [5]
+hitl = false
+risk = "low"
+notes = ["from: operator rulings of 2026-12-27 and 2026-12-28; the steward Dream's entry of 2026-12-28 (four conversion Stories)"]
+
+[[entry]]
+id = 8
+type = "story"
+title = "Herald's eighteen commands take --format and --json"
+description = "Herald's `deck`, `success` and `notice` commands without the flags each gain `--format text|json`; herald's `align_json_options` call gives `--json`. The JSON is the data the text prints, as one object; the text stays byte-identical. Herald's eighteen rows leave the known-gaps list."
+verify = "a test per converted command: with --json its output parses as one object whose keys are named, and with neither flag its text is byte-identical to before; the station's rows are gone from the known-gaps list and the guild output check passes"
+covers = ["UNIFY-CAP-5"]
+after = [5]
+hitl = false
+risk = "low"
+notes = ["from: operator rulings of 2026-12-27 and 2026-12-28; the steward Dream's entry of 2026-12-28 (four conversion Stories)"]
+
+[[entry]]
+id = 9
+type = "story"
+title = "Steward's thirty-nine commands take --format and --json"
+description = "Steward's commands without both flags (keys, deploy, budget, sync, restore, revoke, track, guards, cutover, ledger-query, load, passport, glass export, quarantine, estate, ci, pages, preflight) each gain `--format text|json`, and steward calls `align_json_options` so each takes `--json`. The JSON is the data the text prints, as one object; the text stays byte-identical. A `--format` that already takes other choices keeps them and gains `json` only where the command can print JSON. Steward's thirty-nine rows leave the known-gaps list."
+verify = "a test per converted command: with --json its output parses as one object whose keys are named, and with neither flag its text is byte-identical to before; the station's rows are gone from the known-gaps list and the guild output check passes"
+covers = ["UNIFY-CAP-5"]
+after = [5]
+hitl = false
+risk = "low"
+notes = ["from: operator rulings of 2026-12-27 and 2026-12-28; the steward Dream's entry of 2026-12-28 (four conversion Stories)"]

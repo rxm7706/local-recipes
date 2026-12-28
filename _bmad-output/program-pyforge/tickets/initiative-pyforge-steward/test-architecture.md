@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: f8294bc5fd5e1aea
-story_count: 1101
+source_fingerprint: 3931287236d91728
+story_count: 1105
 test_file_count: 216
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 1101
+- **Stories parsed:** 1105
 - **Epics parsed:** 225
 - **Test files inventoried:** 216 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `f8294bc5fd5e1aea`
+- **Source fingerprint:** `3931287236d91728`
 
 ## Risk Assessment
 
@@ -594,6 +594,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 22.3 | The command tree walker lives in core and the parity matrix walks the live trees | none observed |
 | 22.4 | Every station command follows one grammar, held by a check | none observed |
 | 22.5 | Every station command takes --format and --json, held by a check that starts ... | none observed |
+| 22.6 | Marshal's five remaining commands take --format and --json | none observed |
+| 22.7 | Scribe's nine commands take --format and --json | none observed |
+| 22.8 | Herald's eighteen commands take --format and --json | none observed |
+| 22.9 | Steward's thirty-nine commands take --format and --json | none observed |
 | 23.1 | Same URL, different rows | none observed |
 | 24.1 | CloudEvents on redis-broker | none observed |
 | 24.2 | Cascades halt; adapters validate | none observed |

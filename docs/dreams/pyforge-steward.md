@@ -13694,3 +13694,21 @@ The operator ruled on 2026-12-28 on the three choices the contract of 2026-12-27
   each station's Story converts its own.
 
 Owner `spec-pyforge-steward` (UNIFY-CAP-5, Epic 22, Stories 22.3 to 22.5; no requirement changes).
+
+## 2026-12-28 — Every station command answers in JSON: four conversion Stories
+
+The output check of Story 22.5 starts from 72 commands that take neither `--format text|json` nor `--json` (marshal 5,
+scribe 9, herald 18, steward 39, doctor 1). The operator ruled on 2026-12-27 that the conversions land in the same pull
+request as the check. They come as one Story per station, under Epic 22, so one command contract stays under one
+requirement line:
+
+- **Each leaf gains both spellings.** On an argparse station the leaf gains `--format text|json`, and the station's
+  `align_json_options` call (steward Story 144.1) gives it `--json`; a station that does not call it yet starts to. A
+  typer station declares both.
+- **Its JSON is the data its text prints**, as one object, and a test per leaf holds it parseable with its keys named.
+- **Its text output stays byte-identical**: refusal and finding text is quoted elsewhere.
+- **Its rows leave the known-gaps list** in the same Story, which the check holds.
+
+Marshal is 22.6, scribe 22.7, herald 22.8 and steward 22.9. Doctor's one command goes with its cheat-sheet Story, 30.7.
+
+Owner `spec-pyforge-steward` (UNIFY-CAP-5, Epic 22, Stories 22.6 to 22.9; no requirement changes).
