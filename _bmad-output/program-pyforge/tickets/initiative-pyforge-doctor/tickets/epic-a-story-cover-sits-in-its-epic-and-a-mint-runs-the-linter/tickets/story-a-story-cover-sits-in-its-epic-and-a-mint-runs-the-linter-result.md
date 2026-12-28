@@ -20,6 +20,6 @@ DOCTOR-CAP-119 and DOCTOR-CAP-120. Built 2026-12-28. Independent review failed t
 
 ## Review
 
-Independent review of HEAD `fd8a85b62`, 2026-12-28: DOCTOR-CAP-119 gap clause FAIL; the other four clauses PASS. `DECLARED` required a colon right after the number, so the live REQ form `- ATLAS-REQ-83 (FR-83):` was never declared. A planted REQ gap then exited 0. The operator accepted that review and declined a second review.
+Independent review of HEAD `fd8a85b62`, 2026-12-28: DOCTOR-CAP-119 gap clause FAIL; the other four clauses PASS. `DECLARED` required a colon right after the number, so a live requirement line of the form `- PREFIX-REQ-n (FR-n):` was never declared. A planted REQ gap then exited 0. The operator accepted that review and declined a second review.
 
-The fix accepts an optional parenthetical before the colon. The new test plants `- DOCTOR-REQ-83 (FR-83):` and fails when the epic lacks that cover. After the fix, `tests/scripts/test_story_covers_check.py` exits 0 and live `story-covers-check` exits 0.
+The fix accepts an optional parenthetical before the colon. The new test plants that live form and fails when the epic lacks that cover. After the fix, `tests/scripts/test_story_covers_check.py` exits 0 and live `story-covers-check` exits 0.
