@@ -7705,7 +7705,7 @@
    "src/shared/packages/pyforge-atlas/tests/unit/parity/test_capture_tooling.py": "6cfabe2284b4c3f0ee420dcddd2a413aa8d2fdd8",
    "src/shared/packages/pyforge-atlas/tests/unit/parity/test_evidence_and_retirement_gate.py": "29c5c51c0eaa62053e105678698d4fdd8db2e960",
    "src/shared/packages/pyforge-atlas/tests/unit/parity/test_frame_diff_bites.py": "eeacae58f36698438ac944bb398614f19995b230",
-   "src/shared/packages/pyforge-atlas/tests/unit/parity/test_legacy_surface_scope.py": "1a3066f75374fa210e11bd4fcd1283ae878c9a62",
+   "src/shared/packages/pyforge-atlas/tests/unit/parity/test_legacy_surface_scope.py": "7ee03052e85159d0f13bac7017973ea5c18d4349",
    "src/shared/packages/pyforge-atlas/tests/unit/parity/test_parity_complete.py": "f48a73e6c2c6cc705a5a5a406453f863ec48b171",
    "src/shared/packages/pyforge-atlas/tests/unit/parity/test_parity_core.py": "c71c6a417ca676278db931ee9bf2781b71554277",
    "src/shared/packages/pyforge-atlas/tests/unit/parity/test_parity_pypi_intelligence.py": "f65432d35b1d56349fb509eb82413f09efaa0916",
@@ -7791,7 +7791,7 @@
    "src/shared/packages/pyforge-atlas/tests/unit/test_board_projections.py": "5a42c5012c6d2b68189a98fba8c6b69f30dae650",
    "src/shared/packages/pyforge-atlas/tests/unit/test_board_wiring.py": "b0eb9926800cb278fe8fa99bbf8e46063074b05b",
    "src/shared/packages/pyforge-atlas/tests/unit/test_cap18_kedro_hook_map.py": "beaa4447bbbbb151df96ae3e1fbcc206715d17a0",
-   "src/shared/packages/pyforge-atlas/tests/unit/test_cli_front.py": "e5251ef7ae72cb70feacf749ffe29fd5b570a61d",
+   "src/shared/packages/pyforge-atlas/tests/unit/test_cli_front.py": "26686bdc7219eab5f63a59809a8028244538fa1a",
    "src/shared/packages/pyforge-atlas/tests/unit/test_cve_watcher_staleness.py": "e04b1837a9595da9a32aecfaa94e2f770c745953",
    "src/shared/packages/pyforge-atlas/tests/unit/test_dashboard_app.py": "5ce3313f0694e2ac8f24b6440d99eb5046ece8f7",
    "src/shared/packages/pyforge-atlas/tests/unit/test_dashboard_data.py": "70381b7321690f818efc25bed26722f258a462fa",
@@ -7807,9 +7807,10 @@
    "src/shared/packages/pyforge-atlas/tests/unit/test_no_deprecated_kedro_call.py": "5323db6a14518df6159f8a67a221b2af1b7f669d",
    "src/shared/packages/pyforge-atlas/tests/unit/test_one_duckdb_writer.py": "7f439b1f474639e3dfbcc26b631c15fbc5f16179",
    "src/shared/packages/pyforge-atlas/tests/unit/test_pipeline_inventory.py": "ea31774cd5f808dcc60e284549610413e9e8c929",
+   "src/shared/packages/pyforge-atlas/tests/unit/test_publish_emitter.py": "cce70dc461a84a0516e32f05b7bcb19c3730c7c5",
    "src/shared/packages/pyforge-atlas/tests/unit/test_query_plane_boot.py": "add32b205ed01c665ada6022c6f5785093d8e82e",
-   "src/shared/packages/pyforge-atlas/tests/unit/test_query_plane_parquet_cache.py": "5eca8ccc46f56cc554acff8be441af07221720c6",
-   "src/shared/packages/pyforge-atlas/tests/unit/test_query_plane_vectors.py": "6f19f51f80eee6dac81477cfb864876958ce7d3f",
+   "src/shared/packages/pyforge-atlas/tests/unit/test_query_plane_parquet_cache.py": "bef9f0d2e6c0ef74c667fca17c6211d5bcef261e",
+   "src/shared/packages/pyforge-atlas/tests/unit/test_query_plane_vectors.py": "24de2d3a216961a7d9b3a11166ebc2dbffb32962",
    "src/shared/packages/pyforge-atlas/tests/unit/test_read_only_live_attach.py": "7ef335415462096003da09061b01c95d42aa582e",
    "src/shared/packages/pyforge-atlas/tests/unit/test_retrofit_flags.py": "1ffdb74388870ce8189b66b7cf12200af7e2eb14",
    "src/shared/packages/pyforge-atlas/tests/unit/test_scaffold_layout.py": "217a47ed89675571be8b9ab7350355114ada1b03",
@@ -7822,7 +7823,7 @@
    "src/shared/packages/pyforge-atlas/tests/unit/test_wasm_index_sql.py": "78cea8d9b1ee0b799446a221b52a1e41bd28e960",
    "src/shared/packages/pyforge-atlas/tests/unit/trending_candidates/__init__.py": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
    "src/shared/packages/pyforge-atlas/tests/unit/trending_candidates/conftest.py": "0021c6a05b8931330b40cf8dbbfdd42591a32530",
-   "src/shared/packages/pyforge-atlas/tests/unit/trending_candidates/test_handoff.py": "a5da3f65fc200f983c9a1f583c2f8acc90071116",
+   "src/shared/packages/pyforge-atlas/tests/unit/trending_candidates/test_handoff.py": "f97454e3e55f75efa64ade988902321898ea446b",
    "src/shared/packages/pyforge-atlas/tests/unit/trending_candidates/test_main.py": "fba0d4a4cad3ec8f262aaa210920f15030cc5663",
    "src/shared/packages/pyforge-atlas/tests/unit/trending_candidates/test_query.py": "c4bc9c11ac5cafbdc386f3f3f980caeafd4707b4",
    "src/shared/packages/pyforge-atlas/tests/unit/trending_candidates/test_surface_parity.py": "1b390b682c04f71646225054632779958647552d",
@@ -8003,7 +8004,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "259657df6ad6db5a1f629a397ed858f90aac4b9d",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "a31ddc86b6c4bf56334477253948f9984402c3c3"
   },
-  "memlog": "338391f35d60f3e4a32e46b2c770df89cf46fab7"
+  "memlog": "4ca2d51b287511d45c33601c30edfae0cb612931"
  },
  "steward/python-foundry-cutover": {
   "files": {},

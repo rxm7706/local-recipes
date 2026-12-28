@@ -7,6 +7,7 @@ covers: [ATLAS-REQ-5, ATLAS-REQ-17, ATLAS-REQ-68, ATLAS-REQ-76]
 after: []
 hitl: false
 risk: low
+flag-exempt: no-new-user-surface   # tests only; no module, flag or command changes
 ---
 
 # Seven atlas modules gain unit cases that hold them over the coverage floor
