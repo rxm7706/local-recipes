@@ -458,3 +458,38 @@ def test_cli_broken_stderr_pipe_while_reporting_a_refusal_still_exits_1(monkeypa
     )
 
     assert exit_code == 1
+
+
+def _cli_args() -> list[str]:
+    return [
+        "--repo",
+        "alice/libfoo",
+        "--verdict",
+        "pass",
+        "--abandonment-signal",
+        _EVIDENCE["abandonment_signal"],
+        "--license-clarity",
+        _EVIDENCE["license_clarity"],
+    ]
+
+
+def test_cli_interrupted_exits_130(monkeypatch):
+    def _interrupt(**kwargs):
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(handoff, "hand_off_candidate", _interrupt)
+
+    assert handoff_main.main(_cli_args()) == 130
+
+
+def test_cli_broken_stdout_pipe_exits_2_not_1(monkeypatch):
+    """NFR-6: a reader that has gone away is an unexpected error, never a policy-fail."""
+
+    class _GoneReader(io.StringIO):
+        def flush(self):
+            raise BrokenPipeError(32, "Broken pipe")
+
+    monkeypatch.setattr(handoff, "hand_off_candidate", lambda **kwargs: {"repo_full_name": "alice/libfoo"})
+    monkeypatch.setattr(sys, "stdout", _GoneReader())
+
+    assert handoff_main.main(_cli_args()) == 2
