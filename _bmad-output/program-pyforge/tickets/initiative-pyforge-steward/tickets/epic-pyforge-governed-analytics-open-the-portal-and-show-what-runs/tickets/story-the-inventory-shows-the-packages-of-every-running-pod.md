@@ -3,7 +3,7 @@ id: 3
 type: story
 title: "The inventory shows the packages of every running pod"
 parent: epic-pyforge-governed-analytics-open-the-portal-and-show-what-runs
-covers: [GOVANL-CAP-6, E06-L03, E06-L04, E06-L05]
+covers: [GOVANL-CAP-6, GOVANL-REQ-34, GOVANL-REQ-35, GOVANL-REQ-36]
 invariants: [INV-7, INV-10]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md]
 after: [2, '226.3']
@@ -22,9 +22,9 @@ With `enable_nebi_pkg_inventory` on, operators see per pod the packages of its m
 
 ## Requirements
 
-- E06-L03: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-6
-- E06-L04: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-6
-- E06-L05: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-6
+- GOVANL-REQ-34 (FR-34): WHEN enable_nebi_pkg_inventory is ON, the inventory shall list per pod the packages of its manifest, read through a read-only API role. ← GOVANL-CAP-6
+- GOVANL-REQ-35 (FR-35): The inventory shall mark a pod whose manifest differs from its lock. ← GOVANL-CAP-6
+- GOVANL-REQ-36 (FR-36): IF the API read is denied or times out, THEN the inventory shall say so and return 200, not an error page. ← GOVANL-CAP-6
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_231_3 and flag_on"` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_231_3 and flag_off"` each exit 0: INV-01 (The inventory lists each pod's packages); INV-02 (A pod whose manifest differs from its lock is marked first); INV-03 (A denied API read gives a notice, not an error); INV-04 (The inventory is absent when the switch is off); INV-05 (A non-operator cannot open the inventory); INV-06 (The inventory loads 500 pods in 3 seconds); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

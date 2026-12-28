@@ -3,7 +3,7 @@ id: 1
 type: story
 title: "JupyterHub spawns isolated notebooks and survives its own restart"
 parent: epic-pyforge-governed-analytics-give-data-scientists-notebooks-and-published-apps
-covers: [GOVANL-CAP-8, E08-L01, E08-L02, E08-L03]
+covers: [GOVANL-CAP-8, GOVANL-REQ-41, GOVANL-REQ-42, GOVANL-REQ-43]
 invariants: [INV-1, INV-5, INV-10]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md]
 after: ['229.1', '227.5']
@@ -22,9 +22,9 @@ JupyterHub 6.3 with GenericOAuthenticator (groups, never unverified email), Kube
 
 ## Requirements
 
-- E08-L01: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-8
-- E08-L02: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-8
-- E08-L03: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-8
+- GOVANL-REQ-41 (FR-41): JupyterHub shall sign users in with GenericOAuthenticator, admit by group, and never take email as identity without email_verified. ← GOVANL-CAP-8
+- GOVANL-REQ-42 (FR-42): A hub restart shall leave running notebooks reachable through the split CHP. ← GOVANL-CAP-8
+- GOVANL-REQ-43 (FR-43): Spawned pods shall run in platform-compute as workload-runner and fail to reach the Kubernetes API. ← GOVANL-CAP-8
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_233_1"` exits 0: HUB-01 (A data scientist gets a running kernel in five minutes); HUB-02 (A notebook pod cannot reach the Kubernetes API); HUB-03 (A hub restart keeps the session); HUB-04 (An unverified email is never the identity); HUB-05 (A user in no allowed group cannot start a server); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

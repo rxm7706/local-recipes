@@ -3,7 +3,7 @@ id: 4
 type: story
 title: "Each service migrates and runs on SQLite"
 parent: epic-pyforge-governed-analytics-run-the-product-on-a-developers-computer
-covers: [GOVANL-CAP-14, E14-L05]
+covers: [GOVANL-CAP-14, GOVANL-REQ-73, GOVANL-REQ-74]
 invariants: [INV-6, INV-11, INV-13]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md]
 after: [2, '233.1', '234.1', '236.1']
@@ -22,7 +22,8 @@ dev-init migrates one SQLite file per service in WAL mode (Django, JupyterHub, A
 
 ## Requirements
 
-- E14-L05: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-14
+- GOVANL-REQ-73 (FR-73): Django, JupyterHub, Airflow 3 and Superset shall each migrate an empty SQLite file and pass a smoke scenario. ← GOVANL-CAP-14
+- GOVANL-REQ-74 (FR-74): The developer guide shall state each SQLite limit that research Q9 records. ← GOVANL-CAP-14
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target local -m "story_239_4"` exits 0: DSK-12 (Each service migrates an empty SQLite file); DSK-13 (Each service passes its smoke check on SQLite); DSK-14 (The developer guide states each SQLite limit); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_239_4"` exits 0 for the docs check.
 

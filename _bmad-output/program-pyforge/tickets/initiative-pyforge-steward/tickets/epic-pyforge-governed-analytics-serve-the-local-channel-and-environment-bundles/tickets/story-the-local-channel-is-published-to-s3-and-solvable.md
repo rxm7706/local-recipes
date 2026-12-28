@@ -3,7 +3,7 @@ id: 1
 type: story
 title: "The local channel is published to S3 and solvable"
 parent: epic-pyforge-governed-analytics-serve-the-local-channel-and-environment-bundles
-covers: [GOVANL-CAP-3, E03-L01, E03-L02]
+covers: [GOVANL-CAP-3, GOVANL-REQ-19, GOVANL-REQ-20]
 invariants: [INV-3, INV-4]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md]
 after: ['226.5', '227.3']
@@ -22,8 +22,8 @@ CI publishes the local channel with `rattler-index s3`, writing repodata, its zs
 
 ## Requirements
 
-- E03-L01: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-3
-- E03-L02: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-3
+- GOVANL-REQ-19 (FR-19): WHEN CI publishes, rattler-index s3 shall write repodata, its zst form and sharded index to the channel prefix. ← GOVANL-CAP-3
+- GOVANL-REQ-20 (FR-20): pixi shall resolve the local channel from the URL the overlay names. ← GOVANL-CAP-3
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_228_1"` exits 0: CHN-01 (Publishing indexes the channel in S3); CHN-02 (pixi solves from the S3 channel); CHN-03 (A publish without credentials leaves the index unchanged); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

@@ -2,7 +2,7 @@
 type: epic
 title: "Bridge AutoSys idempotently (optional) (pyforge-governed-analytics E10; GOVANL-CAP-10)"
 parent: initiative-pyforge-steward
-covers: [GOVANL-CAP-10]
+covers: [GOVANL-CAP-10, GOVANL-REQ-57, GOVANL-REQ-58, GOVANL-REQ-59, GOVANL-REQ-60]
 invariants: [INV-7, INV-11]
 sources: [docs/dreams/pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/research/seed-brd-nebari-ocp-path-a-zero-helm.md]
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md]
@@ -33,16 +33,16 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 Each line below, but the copy of the parent's line, binds the epic to what the PRD states there; those words govern. A Story that covers a line owes all of what governs it, whether or not its checks name each condition. Where several Stories cover one line, they owe it together.
 
 - GOVANL-CAP-10: The product shall, when switched on, bridge AutoSys to Airflow so that a retried call starts one run. (E10)
-- E10-L01 (PRD `E10` line 1): This epic shall meet line 1 of `E10` as the PRD states it. ← GOVANL-CAP-10
-- E10-L02 (PRD `E10` line 2): This epic shall meet line 2 of `E10` as the PRD states it. ← GOVANL-CAP-10
-- E10-L03 (PRD `E10` line 3): This epic shall meet line 3 of `E10` as the PRD states it. ← GOVANL-CAP-10
-- E10-L04 (PRD `E10` line 4): This epic shall meet line 4 of `E10` as the PRD states it. ← GOVANL-CAP-10
+- GOVANL-REQ-57 (FR-57): WHEN the AutoSys proxy is ON, a POST with an Idempotency-Key shall start one DAG run and return its id. ← GOVANL-CAP-10
+- GOVANL-REQ-58 (FR-58): A repeat with the same key shall return the same run id and start nothing. ← GOVANL-CAP-10
+- GOVANL-REQ-59 (FR-59): A status call shall return the run's end state in the form AutoSys's success_criteria_json reads. ← GOVANL-CAP-10
+- GOVANL-REQ-60 (FR-60): WHEN the AutoSys proxy is OFF, the proxy routes shall return 404. ← GOVANL-CAP-10
 
 ## Story Coverage Matrix
 
 | Story | Slice | Covers |
 | --- | --- | --- |
-| 235.1 | The AutoSys proxy starts one run per idempotency key | GOVANL-CAP-10, E10-L01, E10-L02, E10-L03, E10-L04 |
+| 235.1 | The AutoSys proxy starts one run per idempotency key | GOVANL-CAP-10, GOVANL-REQ-57, GOVANL-REQ-58, GOVANL-REQ-59, GOVANL-REQ-60 |
 
 ## Done when
 

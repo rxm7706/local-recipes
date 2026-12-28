@@ -3,7 +3,7 @@ id: 4
 type: story
 title: "AutoSys starts DAG runs with a client-credentials token"
 parent: epic-pyforge-governed-analytics-run-pipelines-the-enterprise-scheduler-starts
-covers: [GOVANL-CAP-9, E09-L06, E09-L07]
+covers: [GOVANL-CAP-9, GOVANL-REQ-55, GOVANL-REQ-56]
 invariants: [INV-4, INV-5]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md]
 after: [1]
@@ -22,8 +22,8 @@ An AutoSys HTTP job posts `/api/v2/dags/{id}/dagRuns` through the machine route 
 
 ## Requirements
 
-- E09-L06: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-9
-- E09-L07: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-9
+- GOVANL-REQ-55 (FR-55): WHEN an AutoSys HTTP job posts a DAG run with a client-credentials JWT, Airflow shall start one run and return its id. ← GOVANL-CAP-9
+- GOVANL-REQ-56 (FR-56): IF the token is missing, expired or lacks the scheduler group, THEN the trigger shall return 401 or 403 and start nothing. ← GOVANL-CAP-9
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_234_4"` exits 0: AFL-06 (An AutoSys HTTP job starts one DAG run); AFL-07 (A bad trigger token starts nothing); AFL-08 (AutoSys reads the end state of a run); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

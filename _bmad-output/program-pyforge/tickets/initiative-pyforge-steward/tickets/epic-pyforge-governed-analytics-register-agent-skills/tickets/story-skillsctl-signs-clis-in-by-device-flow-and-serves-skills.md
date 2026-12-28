@@ -3,7 +3,7 @@ id: 1
 type: story
 title: "skillsctl signs CLIs in by device flow and serves skills"
 parent: epic-pyforge-governed-analytics-register-agent-skills
-covers: [GOVANL-CAP-5, E05-L01, E05-L02, E05-L03]
+covers: [GOVANL-CAP-5, GOVANL-REQ-28, GOVANL-REQ-29, GOVANL-REQ-30]
 invariants: [INV-10]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md]
 after: ['227.2', '227.5']
@@ -22,9 +22,9 @@ skillsctl 0.3.1 runs with native OIDC and the device grant on a 1Gi PVC; the pre
 
 ## Requirements
 
-- E05-L01: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-5
-- E05-L02: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-5
-- E05-L03: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-5
+- GOVANL-REQ-28 (FR-28): skillsctl shall sign a CLI in by the device grant against the IdP. ← GOVANL-CAP-5
+- GOVANL-REQ-29 (FR-29): IF the IdP's discovery document lacks a device endpoint, THEN the pre-apply check shall fail and name the Keycloak overlay. ← GOVANL-CAP-5
+- GOVANL-REQ-30 (FR-30): Skills shall survive a pod restart on the PVC. ← GOVANL-CAP-5
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_230_1"` exits 0: SKL-01 (A CLI signs in by device flow); SKL-02 (A signed-in CLI fetches a skill); SKL-03 (An IdP without a device endpoint is named before deploy); SKL-04 (Skills survive a restart); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

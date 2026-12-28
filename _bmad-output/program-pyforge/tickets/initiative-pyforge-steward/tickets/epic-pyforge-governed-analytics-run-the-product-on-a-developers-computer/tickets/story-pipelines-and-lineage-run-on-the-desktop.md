@@ -3,7 +3,7 @@ id: 6
 type: story
 title: "Pipelines and lineage run on the desktop"
 parent: epic-pyforge-governed-analytics-run-the-product-on-a-developers-computer
-covers: [GOVANL-CAP-14, E14-L07]
+covers: [GOVANL-CAP-14, GOVANL-REQ-76]
 invariants: [INV-6, INV-11, INV-13]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md]
 after: [4, '234.3']
@@ -22,7 +22,7 @@ Airflow runs LocalExecutor (parallelism 2) with a LocalDagBundle on `deploy/desk
 
 ## Requirements
 
-- E14-L07: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-14
+- GOVANL-REQ-76 (FR-76): WHEN a DAG is triggered by the airflow CLI or the AutoSys proxy on local Airflow, it shall run on LocalExecutor from a LocalDagBundle. ← GOVANL-CAP-14
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target local -m "story_239_6"` exits 0: DSK-19 (A CLI-triggered DAG runs on LocalExecutor from the local bundle); DSK-20 (Each task writes one lineage event to the local folder); DSK-21 (The AutoSys proxy pointed at local Airflow starts one run per key); DSK-22 (PostgreSQL-only features stay off on SQLite); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

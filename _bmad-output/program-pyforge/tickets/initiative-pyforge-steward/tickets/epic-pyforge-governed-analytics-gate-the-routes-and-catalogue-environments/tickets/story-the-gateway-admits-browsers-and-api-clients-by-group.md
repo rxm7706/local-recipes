@@ -3,7 +3,7 @@ id: 1
 type: story
 title: "The gateway admits browsers and API clients by group"
 parent: epic-pyforge-governed-analytics-gate-the-routes-and-catalogue-environments
-covers: [GOVANL-CAP-4, E04-L01, E04-L02, E04-L03]
+covers: [GOVANL-CAP-4, GOVANL-REQ-23, GOVANL-REQ-24, GOVANL-REQ-25]
 invariants: [INV-1, INV-10]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md]
 after: ['227.2', '227.5']
@@ -22,9 +22,9 @@ oauth2-proxy 7.15 fronts gated routes: browsers go to the IdP and are admitted b
 
 ## Requirements
 
-- E04-L01: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-4
-- E04-L02: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-4
-- E04-L03: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-4
+- GOVANL-REQ-23 (FR-23): WHEN an unauthenticated browser opens a gated route, the gateway shall redirect it to the IdP and admit it only in an allowed group. ← GOVANL-CAP-4
+- GOVANL-REQ-24 (FR-24): The gateway shall admit an API call with a valid bearer JWT from the IdP. ← GOVANL-CAP-4
+- GOVANL-REQ-25 (FR-25): IF the groups claim is missing or maps to no allowed group, THEN the gateway shall deny with 403. ← GOVANL-CAP-4
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_229_1"` exits 0: GW-01 (A browser in an allowed group passes the gateway); GW-02 (An API client with a bearer token passes); GW-03 (A user in no allowed group is denied); GW-04 (An expired bearer token is refused); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

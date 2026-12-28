@@ -3,7 +3,7 @@ id: 3
 type: story
 title: "A local channel and local stores stand in for S3 and zot"
 parent: epic-pyforge-governed-analytics-run-the-product-on-a-developers-computer
-covers: [GOVANL-CAP-14, E14-L04]
+covers: [GOVANL-CAP-14, GOVANL-REQ-71, GOVANL-REQ-72]
 invariants: [INV-6, INV-11, INV-13]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md]
 after: [2, '228.1']
@@ -22,7 +22,8 @@ The desktop indexes `.ga-dev/channel` with rattler-index, writes every store thr
 
 ## Requirements
 
-- E14-L04: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-14
+- GOVANL-REQ-71 (FR-71): The desktop profile shall serve the local channel from a folder indexed by rattler-index and every store from a local folder through fsspec. ← GOVANL-CAP-14
+- GOVANL-REQ-72 (FR-72): The desktop profile shall stub OCI bundles. ← GOVANL-CAP-14
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target local -m "story_239_3"` exits 0: DSK-09 (pixi solves a local package from the folder channel); DSK-10 (Stores write to the local folder through fsspec); DSK-11 (The S3 path runs against moto when parity is asked); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

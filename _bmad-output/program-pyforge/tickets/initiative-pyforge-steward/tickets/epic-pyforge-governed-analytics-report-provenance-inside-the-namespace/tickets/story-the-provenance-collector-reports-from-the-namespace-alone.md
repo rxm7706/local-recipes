@@ -3,7 +3,7 @@ id: 1
 type: story
 title: "The provenance collector reports from the namespace alone"
 parent: epic-pyforge-governed-analytics-report-provenance-inside-the-namespace
-covers: [GOVANL-CAP-13, E13-L01, E13-L02]
+covers: [GOVANL-CAP-13, GOVANL-REQ-65, GOVANL-REQ-66]
 invariants: [INV-1]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md]
 after: ['231.3', '234.2']
@@ -22,8 +22,8 @@ provenance-collector runs with a namespaced Role, reporting per workload its ima
 
 ## Requirements
 
-- E13-L01: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-13
-- E13-L02: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-13
+- GOVANL-REQ-65 (FR-65): The collector shall report image digest, package manifest and lineage pointer per workload using a namespaced Role only. ← GOVANL-CAP-13
+- GOVANL-REQ-66 (FR-66): IF the collector is given a cluster-scoped permission, THEN the admission tier shall fail. ← GOVANL-CAP-13
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_238_1"` exits 0: PRV-01 (Each workload's provenance is reported); ADM-08 (A collector given a cluster-scoped grant is refused); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

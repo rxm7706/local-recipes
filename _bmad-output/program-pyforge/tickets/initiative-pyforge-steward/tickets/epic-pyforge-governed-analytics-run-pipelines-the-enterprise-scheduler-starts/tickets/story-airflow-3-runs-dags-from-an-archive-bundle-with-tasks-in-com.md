@@ -3,7 +3,7 @@ id: 1
 type: story
 title: "Airflow 3 runs DAGs from an archive bundle with tasks in compute"
 parent: epic-pyforge-governed-analytics-run-pipelines-the-enterprise-scheduler-starts
-covers: [GOVANL-CAP-9, E09-L01, E09-L02, E09-L03]
+covers: [GOVANL-CAP-9, GOVANL-REQ-49, GOVANL-REQ-50, GOVANL-REQ-51, GOVANL-REQ-52]
 invariants: [INV-4, INV-5]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md]
 after: ['228.1', '229.1', '227.5']
@@ -22,9 +22,10 @@ Airflow 3.4.1 with KubernetesExecutor (tasks in platform-compute as workload-run
 
 ## Requirements
 
-- E09-L01: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-9
-- E09-L02: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-9
-- E09-L03: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-9
+- GOVANL-REQ-49 (FR-49): The Airflow control plane shall run in platform-core and every task pod in platform-compute as workload-runner. ← GOVANL-CAP-9
+- GOVANL-REQ-50 (FR-50): DAGs shall load from S3ArchiveDagBundle with credentials only in a Connection. ← GOVANL-CAP-9
+- GOVANL-REQ-51 (FR-51): Every DAG shall declare schedule=None. ← GOVANL-CAP-9
+- GOVANL-REQ-52 (FR-52): A DAG that does not declare schedule=None shall fail the bundle lint. ← GOVANL-CAP-9
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_234_1"` exits 0: AFL-01 (Tasks run in compute as workload-runner); AFL-02 (DAGs load from the archive bundle); AFL-03 (A DAG with its own schedule fails the lint); AFL-04 (A data engineer signs in to Airflow through the gateway); AFL-05 (A user without the pipelines group is refused); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

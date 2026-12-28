@@ -3,7 +3,7 @@ id: 1
 type: story
 title: "Staged CEP-13 recipes for every package conda-forge lacks or lags"
 parent: epic-pyforge-governed-analytics-lock-the-supply-chain
-covers: [GOVANL-CAP-1, E01-L01]
+covers: [GOVANL-CAP-1, GOVANL-REQ-1]
 invariants: [INV-3, INV-8, INV-9]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md]
 after: []
@@ -22,7 +22,7 @@ Delivered by the companion recipes PR, not by this tree's build: each inventory 
 
 ## Requirements
 
-- E01-L01: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-1
+- GOVANL-REQ-1 (FR-1): WHEN Wave 0 starts, every inventory package conda-forge lacks or holds below its floor shall have a CEP-13 recipe for linux-64. ← GOVANL-CAP-1
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The companion PR `recipes(governed-analytics): conda-forge supply-chain recipes for the 48-package inventory` builds each recipe it adds with `pixi run -e linux build-linux` and its checks exit 0; the inventory's local-new and local-pin rows each have a recipe. Its scenarios pass: SUP-01 (Each companion recipe builds and tests at its pin); SUP-02 (The local channel serves every local package first); SUP-14 (A recipe whose own test fails reaches no channel).
 

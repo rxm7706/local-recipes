@@ -3,7 +3,7 @@ id: 8
 type: story
 title: "A developer guide takes a new developer from clone to green"
 parent: epic-pyforge-governed-analytics-run-the-product-on-a-developers-computer
-covers: [GOVANL-CAP-14, E14-L09]
+covers: [GOVANL-CAP-14, GOVANL-REQ-79]
 invariants: [INV-6, INV-11, INV-13]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md]
 after: [3, 4, 5, 6, 7]
@@ -22,7 +22,7 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Requirements
 
-- E14-L09: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-14
+- GOVANL-REQ-79 (FR-79): A developer guide shall take a new developer from a fresh clone to passing pixi run dev-test and say why Windows uses WSL2. ← GOVANL-CAP-14
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_239_8"` exits 0: DSK-26 (Every command in the developer guide runs as written); DSK-27 (The guide says why Windows runs through WSL2); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

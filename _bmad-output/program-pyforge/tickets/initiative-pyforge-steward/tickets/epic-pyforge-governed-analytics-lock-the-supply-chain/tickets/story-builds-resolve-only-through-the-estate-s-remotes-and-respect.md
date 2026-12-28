@@ -3,7 +3,7 @@ id: 2
 type: story
 title: "Builds resolve only through the estate's remotes and respect the floors"
 parent: epic-pyforge-governed-analytics-lock-the-supply-chain
-covers: [GOVANL-CAP-1, E01-L02, E01-L03]
+covers: [GOVANL-CAP-1, GOVANL-REQ-2, GOVANL-REQ-3]
 invariants: [INV-3, INV-8, INV-9]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md]
 after: [1]
@@ -22,8 +22,8 @@ The pixi and rattler-build configuration takes Conda, PyPI, npm and Go from the 
 
 ## Requirements
 
-- E01-L02: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-1
-- E01-L03: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-1
+- GOVANL-REQ-2 (FR-2): The build configuration shall resolve Conda, PyPI, npm and Go only through the remotes the overlay names. ← GOVANL-CAP-1
+- GOVANL-REQ-3 (FR-3): IF a solve or fetch reaches a host outside the configured remotes, THEN the build shall fail and name the host. ← GOVANL-CAP-1
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_226_2"` exits 0: SUP-03 (A build resolves only through the configured remotes); SUP-04 (A fetch outside the remotes fails by host); SUP-05 (A lock below a security floor is refused); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

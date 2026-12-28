@@ -3,7 +3,7 @@ id: 2
 type: story
 title: "zot stores environment bundles inside the namespace"
 parent: epic-pyforge-governed-analytics-serve-the-local-channel-and-environment-bundles
-covers: [GOVANL-CAP-3, E03-L03, E03-L04]
+covers: [GOVANL-CAP-3, GOVANL-REQ-21, GOVANL-REQ-22]
 invariants: [INV-3, INV-4]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md]
 after: [1, '227.5']
@@ -22,8 +22,8 @@ zot 2.1.24 runs as a ClusterIP service backed by the zot-oci prefix, accepts pus
 
 ## Requirements
 
-- E03-L03: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-3
-- E03-L04: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-3
+- GOVANL-REQ-21 (FR-21): zot shall accept OCI pushes from nebi's account, backed by S3. ← GOVANL-CAP-3
+- GOVANL-REQ-22 (FR-22): IF a client outside platform-core connects to zot, THEN NetworkPolicy shall refuse it. ← GOVANL-CAP-3
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target microshift -m "story_228_2"` exits 0: CHN-04 (nebi pushes a bundle to zot); CHN-05 (zot refuses clients outside platform-core); CHN-06 (zot keeps bundles across a restart); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

@@ -2,7 +2,7 @@
 type: epic
 title: "Run the product on a developer's computer (pyforge-governed-analytics E14; GOVANL-CAP-14)"
 parent: initiative-pyforge-steward
-covers: [GOVANL-CAP-14]
+covers: [GOVANL-CAP-14, GOVANL-REQ-67, GOVANL-REQ-68, GOVANL-REQ-69, GOVANL-REQ-70, GOVANL-REQ-71, GOVANL-REQ-72, GOVANL-REQ-73, GOVANL-REQ-74, GOVANL-REQ-75, GOVANL-REQ-76, GOVANL-REQ-77, GOVANL-REQ-78, GOVANL-REQ-79]
 invariants: [INV-6, INV-11, INV-13]
 sources: [docs/dreams/pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/research/seed-brd-nebari-ocp-path-a-zero-helm.md]
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md]
@@ -34,28 +34,32 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 Each line below, but the copy of the parent's line, binds the epic to what the PRD states there; those words govern. A Story that covers a line owes all of what governs it, whether or not its checks name each condition. Where several Stories cover one line, they owe it together.
 
 - GOVANL-CAP-14: The product shall run every Wave 1–2 service on one developer computer from pixi alone, with the same core and only its settings changed. (E14)
-- E14-L01 (PRD `E14` line 1): This epic shall meet line 1 of `E14` as the PRD states it. ← GOVANL-CAP-14
-- E14-L02 (PRD `E14` line 2): This epic shall meet line 2 of `E14` as the PRD states it. ← GOVANL-CAP-14
-- E14-L03 (PRD `E14` line 3): This epic shall meet line 3 of `E14` as the PRD states it. ← GOVANL-CAP-14
-- E14-L04 (PRD `E14` line 4): This epic shall meet line 4 of `E14` as the PRD states it. ← GOVANL-CAP-14
-- E14-L05 (PRD `E14` line 5): This epic shall meet line 5 of `E14` as the PRD states it. ← GOVANL-CAP-14
-- E14-L06 (PRD `E14` line 6): This epic shall meet line 6 of `E14` as the PRD states it. ← GOVANL-CAP-14
-- E14-L07 (PRD `E14` line 7): This epic shall meet line 7 of `E14` as the PRD states it. ← GOVANL-CAP-14
-- E14-L08 (PRD `E14` line 8): This epic shall meet line 8 of `E14` as the PRD states it. ← GOVANL-CAP-14
-- E14-L09 (PRD `E14` line 9): This epic shall meet line 9 of `E14` as the PRD states it. ← GOVANL-CAP-14
+- GOVANL-REQ-67 (FR-67): Every service shall read its database, cache, storage, lineage transport and sign-in mode from settings. ← GOVANL-CAP-14
+- GOVANL-REQ-68 (FR-68): The core shall hold no profile-specific branch outside its settings modules. ← GOVANL-CAP-14
+- GOVANL-REQ-69 (FR-69): IF a non-desktop profile selects dummy sign-in, SQLite, local cache or a file store, THEN the service shall refuse to start and name it. ← GOVANL-CAP-14
+- GOVANL-REQ-70 (FR-70): WHEN a developer with only pixi runs dev-init and dev-up, every desktop service shall start on localhost within OKR-8. ← GOVANL-CAP-14
+- GOVANL-REQ-71 (FR-71): The desktop profile shall serve the local channel from a folder indexed by rattler-index and every store from a local folder through fsspec. ← GOVANL-CAP-14
+- GOVANL-REQ-72 (FR-72): The desktop profile shall stub OCI bundles. ← GOVANL-CAP-14
+- GOVANL-REQ-73 (FR-73): Django, JupyterHub, Airflow 3 and Superset shall each migrate an empty SQLite file and pass a smoke scenario. ← GOVANL-CAP-14
+- GOVANL-REQ-74 (FR-74): The developer guide shall state each SQLite limit that research Q9 records. ← GOVANL-CAP-14
+- GOVANL-REQ-75 (FR-75): A developer shall sign in by dummy sign-in, or through the portal as a local OIDC provider when enable_portal_local_oidc_provider is on. ← GOVANL-CAP-14
+- GOVANL-REQ-76 (FR-76): WHEN a DAG is triggered by the airflow CLI or the AutoSys proxy on local Airflow, it shall run on LocalExecutor from a LocalDagBundle. ← GOVANL-CAP-14
+- GOVANL-REQ-77 (FR-77): The acceptance suites shall run against a local target that deselects every estate_only scenario and lists what it deselected. ← GOVANL-CAP-14
+- GOVANL-REQ-78 (FR-78): The desktop profile shall hold NFR-13. ← GOVANL-CAP-14
+- GOVANL-REQ-79 (FR-79): A developer guide shall take a new developer from a fresh clone to passing pixi run dev-test and say why Windows uses WSL2. ← GOVANL-CAP-14
 
 ## Story Coverage Matrix
 
 | Story | Slice | Covers |
 | --- | --- | --- |
-| 239.1 | Every service reads its backing services from settings | GOVANL-CAP-14, E14-L01, E14-L02 |
-| 239.2 | The desktop pixi environments and process-compose start every service | GOVANL-CAP-14, E14-L03 |
-| 239.3 | A local channel and local stores stand in for S3 and zot | GOVANL-CAP-14, E14-L04 |
-| 239.4 | Each service migrates and runs on SQLite | GOVANL-CAP-14, E14-L05 |
-| 239.5 | A developer signs in locally, alone or through the portal | GOVANL-CAP-14, E14-L06 |
-| 239.6 | Pipelines and lineage run on the desktop | GOVANL-CAP-14, E14-L07 |
-| 239.7 | The acceptance suites run against a local target | GOVANL-CAP-14, E14-L08 |
-| 239.8 | A developer guide takes a new developer from clone to green | GOVANL-CAP-14, E14-L09 |
+| 239.1 | Every service reads its backing services from settings | GOVANL-CAP-14, GOVANL-REQ-67, GOVANL-REQ-68, GOVANL-REQ-69 |
+| 239.2 | The desktop pixi environments and process-compose start every service | GOVANL-CAP-14, GOVANL-REQ-70 |
+| 239.3 | A local channel and local stores stand in for S3 and zot | GOVANL-CAP-14, GOVANL-REQ-71, GOVANL-REQ-72 |
+| 239.4 | Each service migrates and runs on SQLite | GOVANL-CAP-14, GOVANL-REQ-73, GOVANL-REQ-74 |
+| 239.5 | A developer signs in locally, alone or through the portal | GOVANL-CAP-14, GOVANL-REQ-75 |
+| 239.6 | Pipelines and lineage run on the desktop | GOVANL-CAP-14, GOVANL-REQ-76 |
+| 239.7 | The acceptance suites run against a local target | GOVANL-CAP-14, GOVANL-REQ-77, GOVANL-REQ-78 |
+| 239.8 | A developer guide takes a new developer from clone to green | GOVANL-CAP-14, GOVANL-REQ-79 |
 
 ## Done when
 

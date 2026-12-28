@@ -3,7 +3,7 @@ id: 1
 type: story
 title: "The AutoSys proxy starts one run per idempotency key"
 parent: epic-pyforge-governed-analytics-bridge-autosys-idempotently
-covers: [GOVANL-CAP-10, E10-L01, E10-L02, E10-L03, E10-L04]
+covers: [GOVANL-CAP-10, GOVANL-REQ-57, GOVANL-REQ-58, GOVANL-REQ-59, GOVANL-REQ-60]
 invariants: [INV-7, INV-11]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md]
 after: ['234.4', '231.1']
@@ -22,10 +22,10 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Requirements
 
-- E10-L01: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-10
-- E10-L02: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-10
-- E10-L03: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-10
-- E10-L04: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-10
+- GOVANL-REQ-57 (FR-57): WHEN the AutoSys proxy is ON, a POST with an Idempotency-Key shall start one DAG run and return its id. ← GOVANL-CAP-10
+- GOVANL-REQ-58 (FR-58): A repeat with the same key shall return the same run id and start nothing. ← GOVANL-CAP-10
+- GOVANL-REQ-59 (FR-59): A status call shall return the run's end state in the form AutoSys's success_criteria_json reads. ← GOVANL-CAP-10
+- GOVANL-REQ-60 (FR-60): WHEN the AutoSys proxy is OFF, the proxy routes shall return 404. ← GOVANL-CAP-10
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_235_1 and flag_on"` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_235_1 and flag_off"` each exit 0: ASP-01 (A keyed trigger starts one run); ASP-02 (A retried key starts nothing new); ASP-03 (Status comes back in the form AutoSys reads); ASP-04 (The proxy is absent when the switch is off); ASP-05 (A trigger without a key is refused); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

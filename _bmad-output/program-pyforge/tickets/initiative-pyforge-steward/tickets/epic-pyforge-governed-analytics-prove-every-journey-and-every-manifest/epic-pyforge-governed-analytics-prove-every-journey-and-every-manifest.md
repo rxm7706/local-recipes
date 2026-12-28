@@ -2,7 +2,7 @@
 type: epic
 title: "Prove every journey and every manifest (pyforge-governed-analytics E02; GOVANL-CAP-2)"
 parent: initiative-pyforge-steward
-covers: [GOVANL-CAP-2]
+covers: [GOVANL-CAP-2, GOVANL-REQ-9, GOVANL-REQ-10, GOVANL-REQ-11, GOVANL-REQ-12, GOVANL-REQ-13, GOVANL-REQ-14, GOVANL-REQ-15, GOVANL-REQ-16, GOVANL-REQ-17, GOVANL-REQ-18]
 invariants: [INV-1, INV-5, INV-6, INV-12]
 sources: [docs/dreams/pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/research/seed-brd-nebari-ocp-path-a-zero-helm.md]
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md]
@@ -35,25 +35,26 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 Each line below, but the copy of the parent's line, binds the epic to what the PRD states there; those words govern. A Story that covers a line owes all of what governs it, whether or not its checks name each condition. Where several Stories cover one line, they owe it together.
 
 - GOVANL-CAP-2: The product shall prove every user journey by automated acceptance scenarios, admit every manifest under restricted-v2 and refuse any overlay that breaks its contract. (E02)
-- E02-L01 (PRD `E02` line 1): This epic shall meet line 1 of `E02` as the PRD states it. ← GOVANL-CAP-2
-- E02-L02 (PRD `E02` line 2): This epic shall meet line 2 of `E02` as the PRD states it. ← GOVANL-CAP-2
-- E02-L03 (PRD `E02` line 3): This epic shall meet line 3 of `E02` as the PRD states it. ← GOVANL-CAP-2
-- E02-L04 (PRD `E02` line 4): This epic shall meet line 4 of `E02` as the PRD states it. ← GOVANL-CAP-2
-- E02-L05 (PRD `E02` line 5): This epic shall meet line 5 of `E02` as the PRD states it. ← GOVANL-CAP-2
-- E02-L06 (PRD `E02` line 6): This epic shall meet line 6 of `E02` as the PRD states it. ← GOVANL-CAP-2
-- E02-L07 (PRD `E02` line 7): This epic shall meet line 7 of `E02` as the PRD states it. ← GOVANL-CAP-2
-- E02-L08 (PRD `E02` line 8): This epic shall meet line 8 of `E02` as the PRD states it. ← GOVANL-CAP-2
-- E02-L09 (PRD `E02` line 9): This epic shall meet line 9 of `E02` as the PRD states it. ← GOVANL-CAP-2
+- GOVANL-REQ-9 (FR-9): The harness shall run every .feature file against a --target of ci, microshift or deployed. ← GOVANL-CAP-2
+- GOVANL-REQ-10 (FR-10): The harness shall report every scenario that lacks a Story, level, priority or flag-state tag, and fail the run. ← GOVANL-CAP-2
+- GOVANL-REQ-11 (FR-11): In CI, a Keycloak realm shall stand in for the IdP with a device grant, a client-credentials client and test users in named groups. ← GOVANL-CAP-2
+- GOVANL-REQ-12 (FR-12): Every rendered manifest of the base and each overlay shall be admitted under restricted-v2 on MicroShift. ← GOVANL-CAP-2
+- GOVANL-REQ-13 (FR-13): IF a manifest sets a fixed UID, privilege, a capability or a cluster-scoped kind, THEN the admission tier shall fail and name it. ← GOVANL-CAP-2
+- GOVANL-REQ-14 (FR-14): A schema shall list every overlay key. ← GOVANL-CAP-2
+- GOVANL-REQ-15 (FR-15): The pre-apply check shall refuse a missing or malformed overlay key by name. ← GOVANL-CAP-2
+- GOVANL-REQ-16 (FR-16): IF an estate-specific value appears outside deploy/overlays/estate/, THEN the boundary check shall fail with file and line. ← GOVANL-CAP-2
+- GOVANL-REQ-17 (FR-17): The single-namespace overlay shall render the same workload-runner account and NetworkPolicies as the two-namespace base. ← GOVANL-CAP-2
+- GOVANL-REQ-18 (FR-18): The base shall create workload-runner without a token mount, default-deny NetworkPolicies and the CA bundle. ← GOVANL-CAP-2
 
 ## Story Coverage Matrix
 
 | Story | Slice | Covers |
 | --- | --- | --- |
-| 227.1 | The acceptance harness runs every feature against a target | GOVANL-CAP-2, E02-L01, E02-L02 |
-| 227.2 | Test identities and sign-in helpers stand in for the IdP | GOVANL-CAP-2, E02-L03 |
-| 227.3 | The admission tier proves every manifest under restricted-v2 | GOVANL-CAP-2, E02-L04, E02-L05 |
-| 227.4 | The overlay contract refuses a broken overlay | GOVANL-CAP-2, E02-L06, E02-L07, E02-L08 |
-| 227.5 | The base creates the isolation every workload needs | GOVANL-CAP-2, E02-L09 |
+| 227.1 | The acceptance harness runs every feature against a target | GOVANL-CAP-2, GOVANL-REQ-9, GOVANL-REQ-10 |
+| 227.2 | Test identities and sign-in helpers stand in for the IdP | GOVANL-CAP-2, GOVANL-REQ-11 |
+| 227.3 | The admission tier proves every manifest under restricted-v2 | GOVANL-CAP-2, GOVANL-REQ-12, GOVANL-REQ-13 |
+| 227.4 | The overlay contract refuses a broken overlay | GOVANL-CAP-2, GOVANL-REQ-14, GOVANL-REQ-15, GOVANL-REQ-16, GOVANL-REQ-17 |
+| 227.5 | The base creates the isolation every workload needs | GOVANL-CAP-2, GOVANL-REQ-18 |
 
 ## Done when
 

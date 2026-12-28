@@ -3,7 +3,7 @@ id: 4
 type: story
 title: "The spawner offers nebi environments behind a switch"
 parent: epic-pyforge-governed-analytics-give-data-scientists-notebooks-and-published-apps
-covers: [GOVANL-CAP-8, E08-L07]
+covers: [GOVANL-CAP-8, GOVANL-REQ-48]
 invariants: [INV-1, INV-5, INV-10]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md]
 after: [1, '229.2']
@@ -22,7 +22,7 @@ With `ENABLE_NEBI_DYNAMIC_ENVS` true the spawner lists the user's team environme
 
 ## Requirements
 
-- E08-L07: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-8
+- GOVANL-REQ-48 (FR-48): WHEN ENABLE_NEBI_DYNAMIC_ENVS is ON, the spawner shall list nebi environments; WHEN OFF, the static image list. ← GOVANL-CAP-8
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_233_4 and flag_on"` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_233_4 and flag_off"` each exit 0: NEB-04 (The spawner lists nebi environments when the flag is on); NEB-05 (The spawner lists static images when the flag is off); NEB-06 (The spawner falls back when nebi is down); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

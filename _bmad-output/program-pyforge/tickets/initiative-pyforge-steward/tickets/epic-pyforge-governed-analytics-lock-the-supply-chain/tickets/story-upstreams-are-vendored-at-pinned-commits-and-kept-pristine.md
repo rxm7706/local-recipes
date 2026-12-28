@@ -3,7 +3,7 @@ id: 4
 type: story
 title: "Upstreams are vendored at pinned commits and kept pristine"
 parent: epic-pyforge-governed-analytics-lock-the-supply-chain
-covers: [GOVANL-CAP-1, E01-L06]
+covers: [GOVANL-CAP-1, GOVANL-REQ-6, GOVANL-REQ-7]
 invariants: [INV-3, INV-8, INV-9]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md]
 after: [1]
@@ -22,7 +22,8 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Requirements
 
-- E01-L06: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-1
+- GOVANL-REQ-6 (FR-6): WHEN bootstrap-vendor.sh runs, each upstream in UPSTREAM.lock.yaml shall vendor at its pinned commit. ← GOVANL-CAP-1
+- GOVANL-REQ-7 (FR-7): sync-upstream.sh --verify shall fail on any direct edit under src/. ← GOVANL-CAP-1
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_226_4"` exits 0: SUP-09 (Vendoring takes each upstream at its pinned commit); SUP-10 (A direct edit under src/ is refused); SUP-11 (Syncing an upstream moves its pin in one commit); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

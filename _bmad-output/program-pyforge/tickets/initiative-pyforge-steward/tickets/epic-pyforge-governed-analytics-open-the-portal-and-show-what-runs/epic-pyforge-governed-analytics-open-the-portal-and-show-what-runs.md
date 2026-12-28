@@ -2,7 +2,7 @@
 type: epic
 title: "Open the portal and show what runs (pyforge-governed-analytics E06; GOVANL-CAP-6)"
 parent: initiative-pyforge-steward
-covers: [GOVANL-CAP-6]
+covers: [GOVANL-CAP-6, GOVANL-REQ-31, GOVANL-REQ-32, GOVANL-REQ-33, GOVANL-REQ-34, GOVANL-REQ-35, GOVANL-REQ-36]
 invariants: [INV-7, INV-10]
 sources: [docs/dreams/pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/research/seed-brd-nebari-ocp-path-a-zero-helm.md]
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md]
@@ -33,19 +33,20 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 Each line below, but the copy of the parent's line, binds the epic to what the PRD states there; those words govern. A Story that covers a line owes all of what governs it, whether or not its checks name each condition. Where several Stories cover one line, they owe it together.
 
 - GOVANL-CAP-6: The product shall give users a portal behind corporate sign-in and show operators which packages run in each pod. (E06)
-- E06-L01 (PRD `E06` line 1): This epic shall meet line 1 of `E06` as the PRD states it. ← GOVANL-CAP-6
-- E06-L02 (PRD `E06` line 2): This epic shall meet line 2 of `E06` as the PRD states it. ← GOVANL-CAP-6
-- E06-L03 (PRD `E06` line 3): This epic shall meet line 3 of `E06` as the PRD states it. ← GOVANL-CAP-6
-- E06-L04 (PRD `E06` line 4): This epic shall meet line 4 of `E06` as the PRD states it. ← GOVANL-CAP-6
-- E06-L05 (PRD `E06` line 5): This epic shall meet line 5 of `E06` as the PRD states it. ← GOVANL-CAP-6
+- GOVANL-REQ-31 (FR-31): WHEN enable_nebari_oidc_sso is ON, Django shall sign users in through the IdP. ← GOVANL-CAP-6
+- GOVANL-REQ-32 (FR-32): WHEN enable_nebari_oidc_sso is OFF, the legacy login shall work unchanged. ← GOVANL-CAP-6
+- GOVANL-REQ-33 (FR-33): WHEN enable_nebari_portal_nav is ON, the portal shall show only tiles the user's groups allow; WHEN OFF, the existing navigation. ← GOVANL-CAP-6
+- GOVANL-REQ-34 (FR-34): WHEN enable_nebi_pkg_inventory is ON, the inventory shall list per pod the packages of its manifest, read through a read-only API role. ← GOVANL-CAP-6
+- GOVANL-REQ-35 (FR-35): The inventory shall mark a pod whose manifest differs from its lock. ← GOVANL-CAP-6
+- GOVANL-REQ-36 (FR-36): IF the API read is denied or times out, THEN the inventory shall say so and return 200, not an error page. ← GOVANL-CAP-6
 
 ## Story Coverage Matrix
 
 | Story | Slice | Covers |
 | --- | --- | --- |
-| 231.1 | The portal signs users in through the corporate IdP behind a switch | GOVANL-CAP-6, E06-L01 |
-| 231.2 | The portal shows only the tiles a user's groups allow | GOVANL-CAP-6, E06-L02 |
-| 231.3 | The inventory shows the packages of every running pod | GOVANL-CAP-6, E06-L03, E06-L04, E06-L05 |
+| 231.1 | The portal signs users in through the corporate IdP behind a switch | GOVANL-CAP-6, GOVANL-REQ-31, GOVANL-REQ-32 |
+| 231.2 | The portal shows only the tiles a user's groups allow | GOVANL-CAP-6, GOVANL-REQ-33 |
+| 231.3 | The inventory shows the packages of every running pod | GOVANL-CAP-6, GOVANL-REQ-34, GOVANL-REQ-35, GOVANL-REQ-36 |
 
 ## Done when
 

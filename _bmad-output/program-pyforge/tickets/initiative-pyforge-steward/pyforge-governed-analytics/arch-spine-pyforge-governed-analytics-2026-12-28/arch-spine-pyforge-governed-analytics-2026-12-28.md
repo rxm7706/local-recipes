@@ -104,7 +104,7 @@ read-only in v1. No model runs inside the platform in v1.
 
 **Scope** core. **Binds** INV-2, E01, E02. **Prevents** chart sprawl and a 2^N test matrix.
 **Rule.** Deploy with `oc apply -k deploy/overlays/<estate>`; no Helm chart, no parallel Helm branch. **Why.** BRD mandate 3.
-**Test.** Tree scan for `Chart.yaml` and `helm`; E02-L04 renders every overlay.
+**Test.** Tree scan for `Chart.yaml` and `helm`; E02-L04 (GOVANL-REQ-12) renders every overlay.
 
 ### pyforge-governed-analytics:AD-2 — Generic corporate OIDC; Keycloak only as a component (ADR-02) [ADOPTED]
 
@@ -112,14 +112,14 @@ read-only in v1. No model runs inside the platform in v1.
 **Prevents** a stateful in-cluster IdP by default.
 **Rule.** Every app speaks OIDC discovery with PKCE; CLIs use the RFC 8628 device grant; groups come from a flat claim named by
 `OIDC_GROUPS_CLAIM`; IF the IdP lacks the device grant or flat groups, THEN the overlay adds `components/keycloak` as a broker; IF
-it lacks the device grant only, the pre-apply check names that component (E05-L02). Email is never identity without `email_verified`
+it lacks the device grant only, the pre-apply check names that component (E05-L02 (GOVANL-REQ-29)). Email is never identity without `email_verified`
 (research Q3). **Test.** Contract test on discovery and a sample token; UJ-1, UJ-7.
 
 ### pyforge-governed-analytics:AD-3 — Airflow 3 with KubernetesExecutor (ADR-03) [ADOPTED]
 
 **Scope** core. **Binds** E09. **Prevents** a Celery broker and a long-lived worker fleet.
 **Rule.** API server, scheduler, dag-processor and triggerer in `platform-core`; task pods in `platform-compute` as `workload-runner`;
-floors per pyforge-governed-analytics:AD-17. **Test.** E09-L01.
+floors per pyforge-governed-analytics:AD-17. **Test.** E09-L01 (GOVANL-REQ-49).
 
 ### pyforge-governed-analytics:AD-4 — Two namespaces, single-namespace fallback (ADR-04) [ADOPTED]
 
@@ -130,21 +130,21 @@ a namespaced Role in `platform-compute` limited to pods, pods/log, configmaps th
 `workload-runner` has `automountServiceAccountToken: false` and no RoleBinding. Default-deny NetworkPolicy in both namespaces; compute
 egress only to the hub, CHP, S3, PostgreSQL where named, the JFrog remotes and DNS. `components/single-namespace` renders the same
 account and policies in one namespace with pod-label selectors. **Test.** Admission tier; a pod that tries the API and an
-unlisted egress (E02-L09, E08-L03).
+unlisted egress (E02-L09 (GOVANL-REQ-18), E08-L03 (GOVANL-REQ-43)).
 
 ### pyforge-governed-analytics:AD-5 — JFrog for remotes, S3 for the local channel, zot only for bundles (ADR-05) [ADOPTED]
 
 **Scope** core (roles), overlay-default (JFrog, StorageGRID). **Binds** INV-3, E01, E03.
 **Rule.** Conda, PyPI, npm and Go come from JFrog remotes (Go through a virtual repo); the local channel is indexed with
 `rattler-index s3 --endpoint-url` into an S3 prefix (or a JFrog local conda repo); zot serves only nebi's OCI bundles, ClusterIP only.
-zot is pinned at 2.1.24 and held below the next major until its storage migration is planned (research Q6). **Test.** E01-L02/L03,
-E03-L01..L04.
+zot is pinned at 2.1.24 and held below the next major until its storage migration is planned (research Q6). **Test.** E01-L02/L03 (GOVANL-REQ-2, GOVANL-REQ-3),
+E03-L01..L04 (GOVANL-REQ-19, GOVANL-REQ-20, GOVANL-REQ-21, GOVANL-REQ-22).
 
 ### pyforge-governed-analytics:AD-6 — Assets and an S3 lineage sink; no lineage UI in Django (ADR-06) [ADOPTED]
 
 **Scope** core. **Binds** E09. **Prevents** a home-grown graph UI and a dormant dependency (Marquez).
 **Rule.** Airflow Assets show dataset dependencies; OpenLineage events go to S3 (pyforge-governed-analytics:AD-19); the optional receiver stores JSONB with 90-day
-partition drop behind `enable_openlineage_receiver`; `ilum-cloud/marquez` is a Wave 3 option only. **Test.** E09-L04, E09-L05.
+partition drop behind `enable_openlineage_receiver`; `ilum-cloud/marquez` is a Wave 3 option only. **Test.** E09-L04 (GOVANL-REQ-53), E09-L05 (GOVANL-REQ-54).
 
 ### pyforge-governed-analytics:AD-7 — rattler-build → local channel → pixi lock; one Containerfile (ADR-07) [ADOPTED]
 
@@ -153,7 +153,7 @@ partition drop behind `enable_openlineage_receiver`; `ilum-cloud/marquez` is a W
 every image builds from `Containerfile.pixi-ubi9`: a builder stage installs the lock with `pixi install --frozen`, writes
 `/etc/pkg-manifest.json` from `pixi list --json` plus the lock hash; the runtime stage is UBI9-minimal with the environment copied,
 `chgrp -R 0` and `chmod -R g=u` on writable paths, no `USER` number but `1001` as a default that OCP overrides. Not `pixi-build`
-(preview). **Test.** E01-L04, E01-L05.
+(preview). **Test.** E01-L04 (GOVANL-REQ-4), E01-L05 (GOVANL-REQ-5).
 
 ### pyforge-governed-analytics:AD-8 — Superset 6.1 from a hybrid lock (ADR-08) [ADOPTED]
 
@@ -163,31 +163,31 @@ conda-forge and `apache-superset==6.1.0` under `[pypi-dependencies]` through the
 conda-forge Superset. Floor ≥ 6.0.0 for the 2026 CVEs; 6.1.0 for OAuth2 PKCE (research Q7). The image keeps its own lock: Superset 6.1
 caps `redis-py <6`, `cryptography <47`, `pyarrow <19` and `pillow <13`, which the other images exceed. **Amended 2026-12-28** (companion
 recipes PR #61): a conda path now exists too, the local recipe `superset` 6.1.0 with `apache-superset-core` and `wtforms-json`; the hybrid
-lock stays the default until the operator picks one. **Test.** E11-L01.
+lock stays the default until the operator picks one. **Test.** E11-L01 (GOVANL-REQ-61).
 
 ### pyforge-governed-analytics:AD-9 — Split configurable-http-proxy (ADR-09) [ADOPTED]
 
 **Scope** core. **Binds** E08, NFR-2.
 **Rule.** CHP runs as its own Deployment from the hub image; hub sets `should_start=False`, `api_url` to the CHP API service, a shared
-`CONFIGPROXY_AUTH_TOKEN` from a Secret, and `cleanup_servers=False`. **Test.** E08-L02 (chaos).
+`CONFIGPROXY_AUTH_TOKEN` from a Secret, and `cleanup_servers=False`. **Test.** E08-L02 (GOVANL-REQ-42) (chaos).
 
 ### pyforge-governed-analytics:AD-10 — AutoSys is the clock, Airflow runs DAGs (ADR-10) [ADOPTED]
 
 **Scope** core (two-tier rule), overlay-default (AutoSys). **Binds** E09, E10.
 **Rule.** Every DAG declares `schedule=None`; the bundle lint refuses any other schedule. AutoSys starts runs (pyforge-governed-analytics:AD-18); the core exposes
-the same trigger for any scheduler. **Test.** E09-L03.
+the same trigger for any scheduler. **Test.** E09-L03 (GOVANL-REQ-51, GOVANL-REQ-52).
 
 ### pyforge-governed-analytics:AD-11 — Notebook git: GHE first, PostgreSQL remote optional (ADR-11) [ADOPTED]
 
 **Scope** core (tools), overlay-default (GHE). **Binds** E07, E08.
 **Rule.** Every user image carries jupyterlab-git, nbdime and nbstripout, with nbstripout installed as a git filter in the image's
 system git config. The PostgreSQL remote (`dulwich` smart HTTP on plain tables, no extension) is a component behind
-`enable_pg_git_remote`. **Test.** E08-L06; E07-L01..L03.
+`enable_pg_git_remote`. **Test.** E08-L06 (GOVANL-REQ-46, GOVANL-REQ-47); E07-L01..L03 (GOVANL-REQ-37, GOVANL-REQ-38, GOVANL-REQ-39, GOVANL-REQ-40).
 
 ### pyforge-governed-analytics:AD-12 — skillsctl first, nebari-frames in Wave 3A [ADOPTED]
 
 **Scope** core. **Binds** E05, E12. **Rule.** skillsctl ships in Wave 1C (BRD 1D) with SQLite on a 1Gi RWO PVC; frames follows in
-Wave 3A reading skillsctl, read-only MCP tools. **Test.** E05-L01; E12-L01.
+Wave 3A reading skillsctl, read-only MCP tools. **Test.** E05-L01 (GOVANL-REQ-28); E12-L01 (GOVANL-REQ-64).
 
 ### pyforge-governed-analytics:AD-13 — One Python acceptance stack: pytest, pytest-bdd, pytest-playwright [ADOPTED]
 
@@ -199,7 +199,7 @@ accessibility by `axe-playwright-python`; API checks by `httpx`; load by k6 scri
 `@story_<epic>_<n>`, `@P0..@P3`, one level (`@unit @integration @contract @e2e @perf @security @a11y @chaos @admission`), and
 `@flag_on`/`@flag_off` for a flagged path. No screenshot diffing in v1. **Why.** Party-mode takeaway 1; research Q8 (the Python port
 lacks the Node runner's retries and sharding, covered by plugins). **Alternative.** TypeScript playwright-bdd, kept for a later ADR if
-visual diffs become required. **Test.** E02-L01, E02-L02.
+visual diffs become required. **Test.** E02-L01 (GOVANL-REQ-9), E02-L02 (GOVANL-REQ-10).
 
 ### pyforge-governed-analytics:AD-14 — Four test targets, one suite [ADOPTED]
 
@@ -210,7 +210,7 @@ IF the runner forbids privileged containers, THEN the same tier runs against a c
 features against the estate after `make deploy`, read-only scenarios by default and `@mutating` only with `--allow-mutation`. CRC is not
 used in CI. `--target local` (steer 5, pyforge-governed-analytics:AD-25): the same features against the desktop profile on `localhost`, deselecting
 `@estate_only`, `@admission`, `@chaos` and `@deployed_only` and listing what it deselected; it is the developer's inner loop and never a
-release gate. **Test.** E02-L01, E02-L04, E14-L08.
+release gate. **Test.** E02-L01 (GOVANL-REQ-9), E02-L04 (GOVANL-REQ-12), E14-L08 (GOVANL-REQ-77, GOVANL-REQ-78).
 
 ### pyforge-governed-analytics:AD-15 — Test identities [ADOPTED]
 
@@ -218,7 +218,7 @@ release gate. **Test.** E02-L01, E02-L04, E14-L08.
 **Rule.** CI runs a Keycloak realm (device grant enabled; users `ga-ds`, `ga-de`, `ga-bi`, `ga-ops`, `ga-none` in groups of the same
 names; a client-credentials client `ga-scheduler`); helpers `login_browser(user)`, `device_login(user)`, `client_token(client)`. For the
 deployed target, IAM issues test users and a client in the overlay's test group; their secrets come from the runner's vault, never the
-tree. mock-oauth2-server is not used: it lacks the device grant (research Q8). **Test.** E02-L03.
+tree. mock-oauth2-server is not used: it lacks the device grant (research Q8). **Test.** E02-L03 (GOVANL-REQ-11).
 
 ### pyforge-governed-analytics:AD-16 — Overlay contract and boundary check [ADOPTED]
 
@@ -226,7 +226,7 @@ tree. mock-oauth2-server is not used: it lacks the device grant (research Q8). *
 **Rule.** `overlay.schema.json` lists every key an overlay must set (domain, IdP issuer, groups claim, group names, DB hosts, S3 endpoint
 and buckets, Redis URL, JFrog URLs, CA bundle, quotas, contacts). `make verify` validates the overlay, then scans everything outside
 `deploy/overlays/estate/` for this estate's hosts, ids and names (a deny list in the overlay itself), failing with file and line.
-`deploy/overlays/reference/` is a fake estate rendered and admitted in CI. **Test.** E02-L06..L08.
+`deploy/overlays/reference/` is a fake estate rendered and admitted in CI. **Test.** E02-L06..L08 (GOVANL-REQ-14, GOVANL-REQ-15, GOVANL-REQ-16, GOVANL-REQ-17).
 
 ### pyforge-governed-analytics:AD-17 — Version floors in one table [ADOPTED]
 
@@ -251,7 +251,7 @@ Machines: the AutoSys HTTP job (`job_type: HTTP`, `compatibility: 12`) gets a cl
 `/api/v2/dags/{id}/dagRuns` through a second route whose oauth2-proxy uses `--skip-jwt-bearer-tokens`; Airflow 3.4.1's Dag-bundle read
 permission is granted to the scheduler role. A second AutoSys job polls `GET /api/v2/dags/{id}/dagRuns/{run_id}` and reads the state
 with `success_criteria_json`. The optional proxy (E10) adds `Idempotency-Key` handling and one call for trigger-and-status. **Test.**
-E09-L06, E09-L07; E10.
+E09-L06 (GOVANL-REQ-55), E09-L07 (GOVANL-REQ-56); E10.
 
 ### pyforge-governed-analytics:AD-19 — One lineage object per event; archive DAG bundles [ADOPTED]
 
@@ -259,19 +259,19 @@ E09-L06, E09-L07; E10.
 **Rule.** OpenLineage uses the file transport to `s3://<bucket>/openlineage/` with `append: false`, so each event is its own object
 (S3 has no append; research Q5). DAGs load from `S3ArchiveDagBundle` (a versioned archive CI publishes) rather than `S3DagBundle`
 (no versioning; per-object staging on every task pod; research Q4); credentials in an Airflow Connection, never in bundle kwargs.
-**Test.** E09-L02, E09-L04; lineage count equals task instances (NFR-8).
+**Test.** E09-L02 (GOVANL-REQ-50), E09-L04 (GOVANL-REQ-53); lineage count equals task instances (NFR-8).
 
 ### pyforge-governed-analytics:AD-20 — nebi is a catalogue, not a runtime dependency [ADOPTED]
 
 **Scope** core. **Binds** E04, E08. **Prevents** an alpha component on the spawn path.
 **Rule.** Images build from locks without nebi; the spawner's static list works with nebi down; nebi environments appear only with
-`ENABLE_NEBI_DYNAMIC_ENVS` ON. nebi 0.16 says alpha (research Q6). **Test.** E04-L05 (chaos).
+`ENABLE_NEBI_DYNAMIC_ENVS` ON. nebi 0.16 says alpha (research Q6). **Test.** E04-L05 (GOVANL-REQ-27) (chaos).
 
 ### pyforge-governed-analytics:AD-21 — Published apps run as their creator, shared by group only [ADOPTED]
 
 **Scope** core (rule), overlay-default (public off). **Binds** E08.
 **Rule.** jhub-apps apps run in `platform-compute` with the creator's identity and `workload-runner`; the estate overlay disables public
-sharing; sharing lists groups only. **Test.** E08-L04; threat model T-7.
+sharing; sharing lists groups only. **Test.** E08-L04 (GOVANL-REQ-44); threat model T-7.
 
 ### pyforge-governed-analytics:AD-22 — Local recipes at pinned versions where a feedstock lags [ADOPTED]
 
@@ -289,14 +289,14 @@ apache-superset-core 0.1.0 and wtforms-json 0.3.5. **Test.** Lock audit names th
 **Rule.** Tier 1 `src/`: vendored upstream at the commit in `UPSTREAM.lock.yaml`, by `git subtree`, never edited. Tier 2 `packages/`
 and `extensions/`: our plugins and sidecars, through upstream hooks and entry points. Tier 3 `patches/`: declarative patches that
 rattler-build applies, each with an upstream issue link and a removal condition. The 4-gate rubric (BRD § 5.1) decides source vs conda.
-**Test.** E01-L06.
+**Test.** E01-L06 (GOVANL-REQ-6, GOVANL-REQ-7).
 
 ### pyforge-governed-analytics:AD-24 — The package manifest and its reader [ADOPTED]
 
 **Scope** core. **Binds** INV-9, E06, E13.
 **Rule.** `/etc/pkg-manifest.json` is `{"schema": 1, "image": …, "lock_sha256": …, "packages": [{"name", "version", "build", "channel"}]}`.
 The portal inventory lists pods through a Role limited to `get`/`list` on pods in both namespaces; it never uses `pods/exec`. Each
-image serves its manifest on its health port at `/pkg-manifest.json`, and the inventory fetches it there. **Test.** E06-L03..L05.
+image serves its manifest on its health port at `/pkg-manifest.json`, and the inventory fetches it there. **Test.** E06-L03..L05 (GOVANL-REQ-34, GOVANL-REQ-35, GOVANL-REQ-36).
 
 ### pyforge-governed-analytics:AD-25 — The desktop profile is a supported configuration [ADOPTED]
 
@@ -308,7 +308,7 @@ research Q9). It is supported: a desktop break is a bug, and the `local` target 
 **nothing** about: `restricted-v2` admission; the two-namespace split and NetworkPolicy; KubernetesExecutor and KubeSpawner; real
 multi-user isolation (`SimpleLocalProcessSpawner` runs every server as one Unix user); S3 semantics; SQLite or PostgreSQL concurrency at
 load. A scenario that checks one of these is tagged `@estate_only`, and a desktop run is never offered as evidence for it.
-**Test.** E14-L01, E14-L08.
+**Test.** E14-L01 (GOVANL-REQ-67, GOVANL-REQ-68), E14-L08 (GOVANL-REQ-77, GOVANL-REQ-78).
 
 ### pyforge-governed-analytics:AD-26 — Settings, not forks [ADOPTED]
 
@@ -319,7 +319,7 @@ fsspec URL, `s3://…` or `file://…`), `LINEAGE_TRANSPORT` (`s3`, `file`, `htt
 Django settings, `jupyterhub_config.py`, Airflow's environment and `superset_config.py` read these keys and nothing else for their
 backing services. IF `GA_PROFILE` is not `desktop` and a key selects SQLite, a local cache, a `file://` store, the file lineage transport
 or `dummy`/`portal-oidc` sign-in, THEN the process exits non-zero naming the key; the overlay check rejects the same keys in an overlay.
-The desktop's secrets are generated by `dev-init` into `.ga-dev/` (git-ignored), never defaulted in code. **Test.** E14-L01, E14-L02.
+The desktop's secrets are generated by `dev-init` into `.ga-dev/` (git-ignored), never defaulted in code. **Test.** E14-L01 (GOVANL-REQ-67, GOVANL-REQ-68), E14-L02 (GOVANL-REQ-69).
 
 ### pyforge-governed-analytics:AD-27 — The desktop process model [ADOPTED]
 
@@ -335,7 +335,7 @@ mode); Superset runs synchronously with `FileSystemCache`; nebi uses SQLite and 
 reachable on its own port. Tasks: `dev-init` (create `.ga-dev/`, generate secrets, migrate each SQLite file, seed an admin and the test
 identities), `dev-up [service…]`, `dev-test` (the `local` target), `dev-reset` (remove `.ga-dev/` after a prompt, or `--yes`).
 pg-git-remote and the JSONB receiver stay FALSE; the optional `postgresql` process is pinned to the estate's major, never raised to clear
-a solve. **Test.** E14-L03 to E14-L07.
+a solve. **Test.** E14-L03 to E14-L07 (GOVANL-REQ-70, GOVANL-REQ-71, GOVANL-REQ-72, GOVANL-REQ-73, GOVANL-REQ-74, GOVANL-REQ-75, GOVANL-REQ-76).
 
 ### pyforge-governed-analytics:AD-28 — Local sign-in [ADOPTED]
 
@@ -345,7 +345,7 @@ existing login, each with the admin that `dev-init` seeds. Option B, behind `ena
 an OIDC provider through django-oauth-toolkit 3.4 (`OIDC_ENABLED`, a key generated by `dev-init`), and the hub, Airflow and Superset sign
 in through the **same** OIDC client code the estate uses, pointed at `http://localhost:8000/o/`; groups come from the seeded test
 identities (pyforge-governed-analytics:AD-15). JupyterHub 6.3's own OIDC provider was considered and not chosen: the portal holds the groups and is the front door.
-pyforge-governed-analytics:AD-26 refuses both options outside `desktop`. **Test.** E14-L06.
+pyforge-governed-analytics:AD-26 refuses both options outside `desktop`. **Test.** E14-L06 (GOVANL-REQ-75).
 
 ## Consistency conventions
 
@@ -444,3 +444,7 @@ TypeScript visual-diff suite; Marquez (Wave 3 option); GPU profiles; multi-clust
 
 - [ASSUMPTION] The estate's Django app is on a Django version django-waffle 6.0.0 supports.
 - [ASSUMPTION] Every upstream named serves a health port where the manifest can be exposed (pyforge-governed-analytics:AD-24); where not, a sidecar serves it.
+
+## Currency reconciliation — 2026-12-28 (Wave 2 ID regeneration)
+
+*Chain-currency cascade (PRD → spine): the PRD registered FR-1 to FR-79 and the Test citations now name the GOVANL-REQ ids beside the PRD line ids. No AD is amended. Locked pyforge-governed-analytics:AD-1 to pyforge-governed-analytics:AD-11 stay ADR-01 to ADR-11. The desktop profile stays pyforge-governed-analytics:AD-25 to pyforge-governed-analytics:AD-28. Companion recipes PR #61 facts stay. `updated:` stays 2026-12-28.*

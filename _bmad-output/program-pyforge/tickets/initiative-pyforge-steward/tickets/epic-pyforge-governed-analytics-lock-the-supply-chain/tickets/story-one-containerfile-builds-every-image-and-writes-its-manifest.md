@@ -3,7 +3,7 @@ id: 3
 type: story
 title: "One Containerfile builds every image and writes its manifest"
 parent: epic-pyforge-governed-analytics-lock-the-supply-chain
-covers: [GOVANL-CAP-1, E01-L04, E01-L05]
+covers: [GOVANL-CAP-1, GOVANL-REQ-4, GOVANL-REQ-5]
 invariants: [INV-3, INV-8, INV-9]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md]
 after: [1, 2]
@@ -22,8 +22,8 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Requirements
 
-- E01-L04: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-1
-- E01-L05: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-1
+- GOVANL-REQ-4 (FR-4): Every image shall build from Containerfile.pixi-ubi9 and a pixi.lock, and write the package-manifest JSON. ← GOVANL-CAP-1
+- GOVANL-REQ-5 (FR-5): Every image shall run as an arbitrary UID in group 0 with writable paths group-owned by 0. ← GOVANL-CAP-1
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_226_3"` exits 0: SUP-06 (Every image writes its package manifest); SUP-07 (Every image runs as an arbitrary UID in group 0); SUP-08 (The manifest matches the lock it was built from); SUP-15 (An image that writes a root-owned path fails the arbitrary-UID check); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

@@ -2,7 +2,7 @@
 type: epic
 title: "Lock the supply chain (pyforge-governed-analytics E01; GOVANL-CAP-1)"
 parent: initiative-pyforge-steward
-covers: [GOVANL-CAP-1]
+covers: [GOVANL-CAP-1, GOVANL-REQ-1, GOVANL-REQ-2, GOVANL-REQ-3, GOVANL-REQ-4, GOVANL-REQ-5, GOVANL-REQ-6, GOVANL-REQ-7, GOVANL-REQ-8]
 invariants: [INV-3, INV-8, INV-9]
 sources: [docs/dreams/pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/research/seed-brd-nebari-ocp-path-a-zero-helm.md]
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md]
@@ -34,23 +34,24 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 Each line below, but the copy of the parent's line, binds the epic to what the PRD states there; those words govern. A Story that covers a line owes all of what governs it, whether or not its checks name each condition. Where several Stories cover one line, they owe it together.
 
 - GOVANL-CAP-1: The product shall build every image offline from a locked package set served by the estate's remotes and local channel, listing each image's packages. (E01)
-- E01-L01 (PRD `E01` line 1): This epic shall meet line 1 of `E01` as the PRD states it. ← GOVANL-CAP-1
-- E01-L02 (PRD `E01` line 2): This epic shall meet line 2 of `E01` as the PRD states it. ← GOVANL-CAP-1
-- E01-L03 (PRD `E01` line 3): This epic shall meet line 3 of `E01` as the PRD states it. ← GOVANL-CAP-1
-- E01-L04 (PRD `E01` line 4): This epic shall meet line 4 of `E01` as the PRD states it. ← GOVANL-CAP-1
-- E01-L05 (PRD `E01` line 5): This epic shall meet line 5 of `E01` as the PRD states it. ← GOVANL-CAP-1
-- E01-L06 (PRD `E01` line 6): This epic shall meet line 6 of `E01` as the PRD states it. ← GOVANL-CAP-1
-- E01-L07 (PRD `E01` line 7): This epic shall meet line 7 of `E01` as the PRD states it. ← GOVANL-CAP-1
+- GOVANL-REQ-1 (FR-1): WHEN Wave 0 starts, every inventory package conda-forge lacks or holds below its floor shall have a CEP-13 recipe for linux-64. ← GOVANL-CAP-1
+- GOVANL-REQ-2 (FR-2): The build configuration shall resolve Conda, PyPI, npm and Go only through the remotes the overlay names. ← GOVANL-CAP-1
+- GOVANL-REQ-3 (FR-3): IF a solve or fetch reaches a host outside the configured remotes, THEN the build shall fail and name the host. ← GOVANL-CAP-1
+- GOVANL-REQ-4 (FR-4): Every image shall build from Containerfile.pixi-ubi9 and a pixi.lock, and write the package-manifest JSON. ← GOVANL-CAP-1
+- GOVANL-REQ-5 (FR-5): Every image shall run as an arbitrary UID in group 0 with writable paths group-owned by 0. ← GOVANL-CAP-1
+- GOVANL-REQ-6 (FR-6): WHEN bootstrap-vendor.sh runs, each upstream in UPSTREAM.lock.yaml shall vendor at its pinned commit. ← GOVANL-CAP-1
+- GOVANL-REQ-7 (FR-7): sync-upstream.sh --verify shall fail on any direct edit under src/. ← GOVANL-CAP-1
+- GOVANL-REQ-8 (FR-8): The Makefile shall offer one target per wave image and make verify for boundary, lint and render checks. ← GOVANL-CAP-1
 
 ## Story Coverage Matrix
 
 | Story | Slice | Covers |
 | --- | --- | --- |
-| 226.1 | Staged CEP-13 recipes for every package conda-forge lacks or lags | GOVANL-CAP-1, E01-L01 |
-| 226.2 | Builds resolve only through the estate's remotes and respect the floors | GOVANL-CAP-1, E01-L02, E01-L03 |
-| 226.3 | One Containerfile builds every image and writes its manifest | GOVANL-CAP-1, E01-L04, E01-L05 |
-| 226.4 | Upstreams are vendored at pinned commits and kept pristine | GOVANL-CAP-1, E01-L06 |
-| 226.5 | The Makefile builds each wave and verifies the tree | GOVANL-CAP-1, E01-L07 |
+| 226.1 | Staged CEP-13 recipes for every package conda-forge lacks or lags | GOVANL-CAP-1, GOVANL-REQ-1 |
+| 226.2 | Builds resolve only through the estate's remotes and respect the floors | GOVANL-CAP-1, GOVANL-REQ-2, GOVANL-REQ-3 |
+| 226.3 | One Containerfile builds every image and writes its manifest | GOVANL-CAP-1, GOVANL-REQ-4, GOVANL-REQ-5 |
+| 226.4 | Upstreams are vendored at pinned commits and kept pristine | GOVANL-CAP-1, GOVANL-REQ-6, GOVANL-REQ-7 |
+| 226.5 | The Makefile builds each wave and verifies the tree | GOVANL-CAP-1, GOVANL-REQ-8 |
 
 ## Done when
 

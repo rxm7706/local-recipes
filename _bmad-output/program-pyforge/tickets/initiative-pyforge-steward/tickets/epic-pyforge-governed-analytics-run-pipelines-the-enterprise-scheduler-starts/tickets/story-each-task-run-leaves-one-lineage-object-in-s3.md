@@ -3,7 +3,7 @@ id: 2
 type: story
 title: "Each task run leaves one lineage object in S3"
 parent: epic-pyforge-governed-analytics-run-pipelines-the-enterprise-scheduler-starts
-covers: [GOVANL-CAP-9, E09-L04]
+covers: [GOVANL-CAP-9, GOVANL-REQ-53]
 invariants: [INV-4, INV-5]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md]
 after: [1]
@@ -22,7 +22,7 @@ The OpenLineage provider writes through the file transport to the openlineage pr
 
 ## Requirements
 
-- E09-L04: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-9
+- GOVANL-REQ-53 (FR-53): Each task run shall write one OpenLineage event object to the openlineage/ prefix. ← GOVANL-CAP-9
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_234_2"` exits 0: LIN-01 (Each task event is its own object in S3); LIN-02 (Assets show the dependency between DAGs); LIN-03 (Lineage events match task instances); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

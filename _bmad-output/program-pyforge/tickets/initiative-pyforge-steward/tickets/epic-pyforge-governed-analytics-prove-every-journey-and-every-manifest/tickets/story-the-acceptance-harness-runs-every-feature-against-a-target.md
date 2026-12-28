@@ -3,7 +3,7 @@ id: 1
 type: story
 title: "The acceptance harness runs every feature against a target"
 parent: epic-pyforge-governed-analytics-prove-every-journey-and-every-manifest
-covers: [GOVANL-CAP-2, E02-L01, E02-L02]
+covers: [GOVANL-CAP-2, GOVANL-REQ-9, GOVANL-REQ-10]
 invariants: [INV-1, INV-5, INV-6, INV-12]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md]
 after: ['226.1']
@@ -22,8 +22,8 @@ The Wave 0 test-harness Story: pytest, pytest-bdd and pytest-playwright with pag
 
 ## Requirements
 
-- E02-L01: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-2
-- E02-L02: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-2
+- GOVANL-REQ-9 (FR-9): The harness shall run every .feature file against a --target of ci, microshift or deployed. ← GOVANL-CAP-2
+- GOVANL-REQ-10 (FR-10): The harness shall report every scenario that lacks a Story, level, priority or flag-state tag, and fail the run. ← GOVANL-CAP-2
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_227_1"` exits 0: HAR-01 (An unimplemented scenario runs red); HAR-02 (A scenario without its tags fails the run); HAR-03 (Each run writes a report readers can trace); HAR-04 (A retried pass is reported as a flake); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

@@ -3,7 +3,7 @@ id: 2
 type: story
 title: "The portal shows only the tiles a user's groups allow"
 parent: epic-pyforge-governed-analytics-open-the-portal-and-show-what-runs
-covers: [GOVANL-CAP-6, E06-L02]
+covers: [GOVANL-CAP-6, GOVANL-REQ-33]
 invariants: [INV-7, INV-10]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md]
 after: [1]
@@ -22,7 +22,7 @@ With `enable_nebari_portal_nav` on, the portal home shows service tiles filtered
 
 ## Requirements
 
-- E06-L02: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-6
+- GOVANL-REQ-33 (FR-33): WHEN enable_nebari_portal_nav is ON, the portal shall show only tiles the user's groups allow; WHEN OFF, the existing navigation. ← GOVANL-CAP-6
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_231_2 and flag_on"` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_231_2 and flag_off"` each exit 0: PRT-05 (Tiles show only what the user's groups allow); PRT-06 (The existing navigation stays when the switch is off); PRT-07 (A down service shows its state on its tile); PRT-08 (The portal home meets WCAG 2.2 AA); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

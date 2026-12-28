@@ -3,7 +3,7 @@ id: 2
 type: story
 title: "Test identities and sign-in helpers stand in for the IdP"
 parent: epic-pyforge-governed-analytics-prove-every-journey-and-every-manifest
-covers: [GOVANL-CAP-2, E02-L03]
+covers: [GOVANL-CAP-2, GOVANL-REQ-11]
 invariants: [INV-1, INV-5, INV-6, INV-12]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md]
 after: [1]
@@ -22,7 +22,7 @@ A Keycloak realm in CI with the device grant, users ga-ds, ga-de, ga-bi, ga-ops 
 
 ## Requirements
 
-- E02-L03: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-2
+- GOVANL-REQ-11 (FR-11): In CI, a Keycloak realm shall stand in for the IdP with a device grant, a client-credentials client and test users in named groups. ← GOVANL-CAP-2
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_227_2"` exits 0: HAR-05 (The browser helper signs a test user in with groups); HAR-06 (The device helper completes a device grant); HAR-07 (The client helper gets a scheduler token); HAR-08 (A user in no group is available to deny); HAR-09 (A helper sign-in with a wrong password fails loudly); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

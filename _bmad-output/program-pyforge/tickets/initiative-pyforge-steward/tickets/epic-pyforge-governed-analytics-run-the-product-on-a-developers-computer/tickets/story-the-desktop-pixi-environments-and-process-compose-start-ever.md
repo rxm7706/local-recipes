@@ -3,7 +3,7 @@ id: 2
 type: story
 title: "The desktop pixi environments and process-compose start every service"
 parent: epic-pyforge-governed-analytics-run-the-product-on-a-developers-computer
-covers: [GOVANL-CAP-14, E14-L03]
+covers: [GOVANL-CAP-14, GOVANL-REQ-70]
 invariants: [INV-6, INV-11, INV-13]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md]
 after: [1, '226.2']
@@ -22,7 +22,7 @@ The product's `pixi.toml` gains one desktop environment per service and the task
 
 ## Requirements
 
-- E14-L03: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-14
+- GOVANL-REQ-70 (FR-70): WHEN a developer with only pixi runs dev-init and dev-up, every desktop service shall start on localhost within OKR-8. ← GOVANL-CAP-14
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target local -m "story_239_2"` exits 0: DSK-04 (dev-init and dev-up bring every service up from a fresh clone); DSK-05 (A port already in use stops dev-up and names the port); DSK-06 (The front door routes each service and shows the desktop banner); DSK-07 (dev-reset returns the computer to a fresh clone); DSK-08 (No desktop service listens beyond localhost); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

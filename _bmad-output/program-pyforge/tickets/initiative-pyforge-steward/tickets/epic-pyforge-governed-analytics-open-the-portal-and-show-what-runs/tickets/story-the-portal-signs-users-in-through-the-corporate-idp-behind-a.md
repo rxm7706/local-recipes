@@ -3,7 +3,7 @@ id: 1
 type: story
 title: "The portal signs users in through the corporate IdP behind a switch"
 parent: epic-pyforge-governed-analytics-open-the-portal-and-show-what-runs
-covers: [GOVANL-CAP-6, E06-L01]
+covers: [GOVANL-CAP-6, GOVANL-REQ-31, GOVANL-REQ-32]
 invariants: [INV-7, INV-10]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md]
 after: ['229.1']
@@ -22,7 +22,8 @@ django-allauth's generic OIDC provider signs users in when `enable_nebari_oidc_s
 
 ## Requirements
 
-- E06-L01: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-6
+- GOVANL-REQ-31 (FR-31): WHEN enable_nebari_oidc_sso is ON, Django shall sign users in through the IdP. ← GOVANL-CAP-6
+- GOVANL-REQ-32 (FR-32): WHEN enable_nebari_oidc_sso is OFF, the legacy login shall work unchanged. ← GOVANL-CAP-6
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_231_1 and flag_on"` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_231_1 and flag_off"` each exit 0: PRT-01 (Sign-in goes through the IdP when the switch is on); PRT-02 (The legacy login works when the switch is off); PRT-03 (A user in no allowed group sees who to ask); PRT-04 (The sign-in pages meet WCAG 2.2 AA); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

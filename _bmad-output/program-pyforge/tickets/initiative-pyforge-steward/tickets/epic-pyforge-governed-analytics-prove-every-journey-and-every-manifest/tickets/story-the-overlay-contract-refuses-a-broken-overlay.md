@@ -3,7 +3,7 @@ id: 4
 type: story
 title: "The overlay contract refuses a broken overlay"
 parent: epic-pyforge-governed-analytics-prove-every-journey-and-every-manifest
-covers: [GOVANL-CAP-2, E02-L06, E02-L07, E02-L08]
+covers: [GOVANL-CAP-2, GOVANL-REQ-14, GOVANL-REQ-15, GOVANL-REQ-16, GOVANL-REQ-17]
 invariants: [INV-1, INV-5, INV-6, INV-12]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md]
 after: [1]
@@ -22,9 +22,10 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Requirements
 
-- E02-L06: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-2
-- E02-L07: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-2
-- E02-L08: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-2
+- GOVANL-REQ-14 (FR-14): A schema shall list every overlay key. ← GOVANL-CAP-2
+- GOVANL-REQ-15 (FR-15): The pre-apply check shall refuse a missing or malformed overlay key by name. ← GOVANL-CAP-2
+- GOVANL-REQ-16 (FR-16): IF an estate-specific value appears outside deploy/overlays/estate/, THEN the boundary check shall fail with file and line. ← GOVANL-CAP-2
+- GOVANL-REQ-17 (FR-17): The single-namespace overlay shall render the same workload-runner account and NetworkPolicies as the two-namespace base. ← GOVANL-CAP-2
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_227_4"` exits 0: OVL-01 (The reference overlay validates and renders); OVL-02 (A missing overlay key is refused by name); OVL-03 (An estate value outside the overlay fails with file and line); OVL-04 (The single-namespace overlay keeps the same isolation); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

@@ -3,7 +3,7 @@ id: 1
 type: story
 title: "Superset 6.1 serves dashboards with roles from groups"
 parent: epic-pyforge-governed-analytics-give-analysts-dashboards
-covers: [GOVANL-CAP-11, E11-L01, E11-L02, E11-L03]
+covers: [GOVANL-CAP-11, GOVANL-REQ-61, GOVANL-REQ-62, GOVANL-REQ-63]
 invariants: [INV-10, INV-11]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md]
 after: ['226.3', '229.1']
@@ -22,9 +22,9 @@ The ga-superset image builds from the hybrid lock; Superset signs users in throu
 
 ## Requirements
 
-- E11-L01: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-11
-- E11-L02: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-11
-- E11-L03: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-11
+- GOVANL-REQ-61 (FR-61): Superset 6.1 shall build from the hybrid lock: compiled dependencies from conda-forge, apache-superset==6.1.0 from the JFrog PyPI remote. ← GOVANL-CAP-11
+- GOVANL-REQ-62 (FR-62): Superset shall sign users in through the IdP and map roles from groups. ← GOVANL-CAP-11
+- GOVANL-REQ-63 (FR-63): IF SUPERSET_SECRET_KEY is unset or the default, THEN Superset shall refuse to start. ← GOVANL-CAP-11
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_236_1"` exits 0: SST-01 (An analyst signs in and gets her role from groups); SST-02 (A dashboard loads faster from cache); SST-03 (Superset refuses a default secret key); SST-04 (A user without the analysts group is refused); SST-05 (The image takes Superset from PyPI and compiled parts from conda-forge); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

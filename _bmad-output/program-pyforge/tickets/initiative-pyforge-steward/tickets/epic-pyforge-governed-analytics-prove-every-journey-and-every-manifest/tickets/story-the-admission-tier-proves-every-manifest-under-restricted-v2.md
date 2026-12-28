@@ -3,7 +3,7 @@ id: 3
 type: story
 title: "The admission tier proves every manifest under restricted-v2"
 parent: epic-pyforge-governed-analytics-prove-every-journey-and-every-manifest
-covers: [GOVANL-CAP-2, E02-L04, E02-L05]
+covers: [GOVANL-CAP-2, GOVANL-REQ-12, GOVANL-REQ-13]
 invariants: [INV-1, INV-5, INV-6, INV-12]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md]
 after: [1, '226.3']
@@ -22,8 +22,8 @@ Every render of the base and each overlay is applied to MicroShift in a containe
 
 ## Requirements
 
-- E02-L04: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-2
-- E02-L05: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-2
+- GOVANL-REQ-12 (FR-12): Every rendered manifest of the base and each overlay shall be admitted under restricted-v2 on MicroShift. ← GOVANL-CAP-2
+- GOVANL-REQ-13 (FR-13): IF a manifest sets a fixed UID, privilege, a capability or a cluster-scoped kind, THEN the admission tier shall fail and name it. ← GOVANL-CAP-2
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_227_3"` exits 0: ADM-01 (Every rendered manifest is admitted under restricted-v2); ADM-02 (A fixed UID is refused by name); ADM-03 (A cluster-scoped object is refused by name); ADM-04 (The tier runs on a client test namespace when privilege is refused); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

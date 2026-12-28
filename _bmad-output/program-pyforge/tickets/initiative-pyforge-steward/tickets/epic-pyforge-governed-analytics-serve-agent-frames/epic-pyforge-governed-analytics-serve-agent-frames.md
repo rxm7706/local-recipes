@@ -2,7 +2,7 @@
 type: epic
 title: "Serve agent frames (follow-on) (pyforge-governed-analytics E12; GOVANL-CAP-12)"
 parent: initiative-pyforge-steward
-covers: [GOVANL-CAP-12]
+covers: [GOVANL-CAP-12, GOVANL-REQ-64]
 invariants: [INV-10]
 sources: [docs/dreams/pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/research/seed-brd-nebari-ocp-path-a-zero-helm.md]
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md]
@@ -32,13 +32,13 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 Each line below, but the copy of the parent's line, binds the epic to what the PRD states there; those words govern. A Story that covers a line owes all of what governs it, whether or not its checks name each condition. Where several Stories cover one line, they owe it together.
 
 - GOVANL-CAP-12: The product shall serve agent frames over OIDC and read-only MCP. (E12)
-- E12-L01 (PRD `E12` line 1): This epic shall meet line 1 of `E12` as the PRD states it. ← GOVANL-CAP-12
+- GOVANL-REQ-64 (FR-64): nebari-frames shall serve over OIDC and MCP and read skills from skillsctl. ← GOVANL-CAP-12
 
 ## Story Coverage Matrix
 
 | Story | Slice | Covers |
 | --- | --- | --- |
-| 237.1 | nebari-frames serves skills over read-only MCP | GOVANL-CAP-12, E12-L01 |
+| 237.1 | nebari-frames serves skills over read-only MCP | GOVANL-CAP-12, GOVANL-REQ-64 |
 
 ## Done when
 

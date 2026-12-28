@@ -2,7 +2,7 @@
 type: epic
 title: "Offer a git remote in PostgreSQL (optional) (pyforge-governed-analytics E07; GOVANL-CAP-7)"
 parent: initiative-pyforge-steward
-covers: [GOVANL-CAP-7]
+covers: [GOVANL-CAP-7, GOVANL-REQ-37, GOVANL-REQ-38, GOVANL-REQ-39, GOVANL-REQ-40]
 invariants: [INV-7, INV-11]
 sources: [docs/dreams/pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/research/seed-brd-nebari-ocp-path-a-zero-helm.md]
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md]
@@ -33,15 +33,16 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 Each line below, but the copy of the parent's line, binds the epic to what the PRD states there; those words govern. A Story that covers a line owes all of what governs it, whether or not its checks name each condition. Where several Stories cover one line, they owe it together.
 
 - GOVANL-CAP-7: The product shall offer, when switched on, a git remote stored in plain PostgreSQL tables. (E07)
-- E07-L01 (PRD `E07` line 1): This epic shall meet line 1 of `E07` as the PRD states it. ← GOVANL-CAP-7
-- E07-L02 (PRD `E07` line 2): This epic shall meet line 2 of `E07` as the PRD states it. ← GOVANL-CAP-7
-- E07-L03 (PRD `E07` line 3): This epic shall meet line 3 of `E07` as the PRD states it. ← GOVANL-CAP-7
+- GOVANL-REQ-37 (FR-37): WHEN enable_pg_git_remote is ON, clone and push over smart HTTP shall work against the gitstore schema. ← GOVANL-CAP-7
+- GOVANL-REQ-38 (FR-38): WHEN enable_pg_git_remote is OFF, the git endpoints shall return 404. ← GOVANL-CAP-7
+- GOVANL-REQ-39 (FR-39): WHEN enable_pg_git_remote is OFF, the product shall leave no gitstore object. ← GOVANL-CAP-7
+- GOVANL-REQ-40 (FR-40): Each repository shall admit push only to its owning group via OIDC bearer. ← GOVANL-CAP-7
 
 ## Story Coverage Matrix
 
 | Story | Slice | Covers |
 | --- | --- | --- |
-| 232.1 | A git remote in plain PostgreSQL tables behind a switch | GOVANL-CAP-7, E07-L01, E07-L02, E07-L03 |
+| 232.1 | A git remote in plain PostgreSQL tables behind a switch | GOVANL-CAP-7, GOVANL-REQ-37, GOVANL-REQ-38, GOVANL-REQ-39, GOVANL-REQ-40 |
 
 ## Done when
 

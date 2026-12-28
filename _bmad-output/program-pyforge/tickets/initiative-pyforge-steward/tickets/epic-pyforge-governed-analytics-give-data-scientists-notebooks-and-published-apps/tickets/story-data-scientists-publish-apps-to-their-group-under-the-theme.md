@@ -3,7 +3,7 @@ id: 2
 type: story
 title: "Data scientists publish apps to their group under the theme"
 parent: epic-pyforge-governed-analytics-give-data-scientists-notebooks-and-published-apps
-covers: [GOVANL-CAP-8, E08-L04, E08-L05]
+covers: [GOVANL-CAP-8, GOVANL-REQ-44, GOVANL-REQ-45]
 invariants: [INV-1, INV-5, INV-10]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md]
 after: [1]
@@ -22,8 +22,8 @@ jhub-apps 2026.11.1 with jupyterlab-jhub-apps and nebari-jupyterhub-theme; the e
 
 ## Requirements
 
-- E08-L04: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-8
-- E08-L05: This Story shall meet the line as the PRD states it. ← GOVANL-CAP-8
+- GOVANL-REQ-44 (FR-44): jhub-apps shall publish an app shared by group, with the public toggle disabled by the estate overlay. ← GOVANL-CAP-8
+- GOVANL-REQ-45 (FR-45): The hub pages shall carry the theme and meet WCAG 2.2 AA. ← GOVANL-CAP-8
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_233_2"` exits 0: APP-01 (A published app is opened by a colleague in the group); APP-02 (Public sharing is absent in the estate); APP-03 (A user outside the group cannot open the app); APP-04 (The themed hub pages meet WCAG 2.2 AA); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 
