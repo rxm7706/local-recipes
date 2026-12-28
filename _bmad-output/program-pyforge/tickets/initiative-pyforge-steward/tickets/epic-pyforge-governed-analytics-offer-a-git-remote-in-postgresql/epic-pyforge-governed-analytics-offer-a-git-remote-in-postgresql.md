@@ -33,10 +33,10 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 Each line below, but the copy of the parent's line, binds the epic to what the PRD states there; those words govern. A Story that covers a line owes all of what governs it, whether or not its checks name each condition. Where several Stories cover one line, they owe it together.
 
 - GOVANL-CAP-7: The product shall offer, when switched on, a git remote stored in plain PostgreSQL tables. (E07)
-- GOVANL-REQ-37 (FR-37): WHEN enable_pg_git_remote is ON, clone and push over smart HTTP shall work against the gitstore schema. ← GOVANL-CAP-7
-- GOVANL-REQ-38 (FR-38): WHEN enable_pg_git_remote is OFF, the git endpoints shall return 404. ← GOVANL-CAP-7
-- GOVANL-REQ-39 (FR-39): WHEN enable_pg_git_remote is OFF, the product shall leave no gitstore object. ← GOVANL-CAP-7
-- GOVANL-REQ-40 (FR-40): Each repository shall admit push only to its owning group via OIDC bearer. ← GOVANL-CAP-7
+- GOVANL-REQ-37 (FR-135): WHEN enable_pg_git_remote is ON, clone and push over smart HTTP shall work against the gitstore schema. ← GOVANL-CAP-7
+- GOVANL-REQ-38 (FR-136): WHEN enable_pg_git_remote is OFF, the git endpoints shall return 404. ← GOVANL-CAP-7
+- GOVANL-REQ-39 (FR-137): WHEN enable_pg_git_remote is OFF, the product shall leave no gitstore object. ← GOVANL-CAP-7
+- GOVANL-REQ-40 (FR-138): Each repository shall admit push only to its owning group via OIDC bearer. ← GOVANL-CAP-7
 
 ## Story Coverage Matrix
 

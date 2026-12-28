@@ -22,7 +22,7 @@ The root Makefile has one target per wave image and `make verify`, which runs th
 
 ## Requirements
 
-- GOVANL-REQ-8 (FR-8): The Makefile shall offer one target per wave image and make verify for boundary, lint and render checks. ← GOVANL-CAP-1
+- GOVANL-REQ-8 (FR-106): The Makefile shall offer one target per wave image and make verify for boundary, lint and render checks. ← GOVANL-CAP-1
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_226_5"` exits 0: SUP-12 (One Makefile target builds each wave image); SUP-13 (make verify names the first check that fails); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

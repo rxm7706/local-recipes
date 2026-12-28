@@ -34,19 +34,19 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 Each line below, but the copy of the parent's line, binds the epic to what the PRD states there; those words govern. A Story that covers a line owes all of what governs it, whether or not its checks name each condition. Where several Stories cover one line, they owe it together.
 
 - GOVANL-CAP-14: The product shall run every Wave 1–2 service on one developer computer from pixi alone, with the same core and only its settings changed. (E14)
-- GOVANL-REQ-67 (FR-67): Every service shall read its database, cache, storage, lineage transport and sign-in mode from settings. ← GOVANL-CAP-14
-- GOVANL-REQ-68 (FR-68): The core shall hold no profile-specific branch outside its settings modules. ← GOVANL-CAP-14
-- GOVANL-REQ-69 (FR-69): IF a non-desktop profile selects dummy sign-in, SQLite, local cache or a file store, THEN the service shall refuse to start and name it. ← GOVANL-CAP-14
-- GOVANL-REQ-70 (FR-70): WHEN a developer with only pixi runs dev-init and dev-up, every desktop service shall start on localhost within OKR-8. ← GOVANL-CAP-14
-- GOVANL-REQ-71 (FR-71): The desktop profile shall serve the local channel from a folder indexed by rattler-index and every store from a local folder through fsspec. ← GOVANL-CAP-14
-- GOVANL-REQ-72 (FR-72): The desktop profile shall stub OCI bundles. ← GOVANL-CAP-14
-- GOVANL-REQ-73 (FR-73): Django, JupyterHub, Airflow 3 and Superset shall each migrate an empty SQLite file and pass a smoke scenario. ← GOVANL-CAP-14
-- GOVANL-REQ-74 (FR-74): The developer guide shall state each SQLite limit that research Q9 records. ← GOVANL-CAP-14
-- GOVANL-REQ-75 (FR-75): A developer shall sign in by dummy sign-in, or through the portal as a local OIDC provider when enable_portal_local_oidc_provider is on. ← GOVANL-CAP-14
-- GOVANL-REQ-76 (FR-76): WHEN a DAG is triggered by the airflow CLI or the AutoSys proxy on local Airflow, it shall run on LocalExecutor from a LocalDagBundle. ← GOVANL-CAP-14
-- GOVANL-REQ-77 (FR-77): The acceptance suites shall run against a local target that deselects every estate_only scenario and lists what it deselected. ← GOVANL-CAP-14
-- GOVANL-REQ-78 (FR-78): The desktop profile shall hold NFR-13. ← GOVANL-CAP-14
-- GOVANL-REQ-79 (FR-79): A developer guide shall take a new developer from a fresh clone to passing pixi run dev-test and say why Windows uses WSL2. ← GOVANL-CAP-14
+- GOVANL-REQ-67 (FR-165): Every service shall read its database, cache, storage, lineage transport and sign-in mode from settings. ← GOVANL-CAP-14
+- GOVANL-REQ-68 (FR-166): The core shall hold no profile-specific branch outside its settings modules. ← GOVANL-CAP-14
+- GOVANL-REQ-69 (FR-167): IF a non-desktop profile selects dummy sign-in, SQLite, local cache or a file store, THEN the service shall refuse to start and name it. ← GOVANL-CAP-14
+- GOVANL-REQ-70 (FR-168): WHEN a developer with only pixi runs dev-init and dev-up, every desktop service shall start on localhost within OKR-8. ← GOVANL-CAP-14
+- GOVANL-REQ-71 (FR-169): The desktop profile shall serve the local channel from a folder indexed by rattler-index and every store from a local folder through fsspec. ← GOVANL-CAP-14
+- GOVANL-REQ-72 (FR-170): The desktop profile shall stub OCI bundles. ← GOVANL-CAP-14
+- GOVANL-REQ-73 (FR-171): Django, JupyterHub, Airflow 3 and Superset shall each migrate an empty SQLite file and pass a smoke scenario. ← GOVANL-CAP-14
+- GOVANL-REQ-74 (FR-172): The developer guide shall state each SQLite limit that research Q9 records. ← GOVANL-CAP-14
+- GOVANL-REQ-75 (FR-173): A developer shall sign in by dummy sign-in, or through the portal as a local OIDC provider when enable_portal_local_oidc_provider is on. ← GOVANL-CAP-14
+- GOVANL-REQ-76 (FR-174): WHEN a DAG is triggered by the airflow CLI or the AutoSys proxy on local Airflow, it shall run on LocalExecutor from a LocalDagBundle. ← GOVANL-CAP-14
+- GOVANL-REQ-77 (FR-175): The acceptance suites shall run against a local target that deselects every estate_only scenario and lists what it deselected. ← GOVANL-CAP-14
+- GOVANL-REQ-78 (FR-176): The desktop profile shall hold NFR-13. ← GOVANL-CAP-14
+- GOVANL-REQ-79 (FR-177): A developer guide shall take a new developer from a fresh clone to passing pixi run dev-test and say why Windows uses WSL2. ← GOVANL-CAP-14
 
 ## Story Coverage Matrix
 

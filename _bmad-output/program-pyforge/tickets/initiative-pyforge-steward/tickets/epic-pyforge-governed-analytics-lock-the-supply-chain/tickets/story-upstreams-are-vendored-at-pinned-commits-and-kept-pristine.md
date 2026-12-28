@@ -22,8 +22,8 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Requirements
 
-- GOVANL-REQ-6 (FR-6): WHEN bootstrap-vendor.sh runs, each upstream in UPSTREAM.lock.yaml shall vendor at its pinned commit. ← GOVANL-CAP-1
-- GOVANL-REQ-7 (FR-7): sync-upstream.sh --verify shall fail on any direct edit under src/. ← GOVANL-CAP-1
+- GOVANL-REQ-6 (FR-104): WHEN bootstrap-vendor.sh runs, each upstream in UPSTREAM.lock.yaml shall vendor at its pinned commit. ← GOVANL-CAP-1
+- GOVANL-REQ-7 (FR-105): sync-upstream.sh --verify shall fail on any direct edit under src/. ← GOVANL-CAP-1
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_226_4"` exits 0: SUP-09 (Vendoring takes each upstream at its pinned commit); SUP-10 (A direct edit under src/ is refused); SUP-11 (Syncing an upstream moves its pin in one commit); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

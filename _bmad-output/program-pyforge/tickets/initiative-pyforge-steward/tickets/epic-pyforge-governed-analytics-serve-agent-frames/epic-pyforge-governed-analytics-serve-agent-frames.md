@@ -32,7 +32,7 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 Each line below, but the copy of the parent's line, binds the epic to what the PRD states there; those words govern. A Story that covers a line owes all of what governs it, whether or not its checks name each condition. Where several Stories cover one line, they owe it together.
 
 - GOVANL-CAP-12: The product shall serve agent frames over OIDC and read-only MCP. (E12)
-- GOVANL-REQ-64 (FR-64): nebari-frames shall serve over OIDC and MCP and read skills from skillsctl. ← GOVANL-CAP-12
+- GOVANL-REQ-64 (FR-162): nebari-frames shall serve over OIDC and MCP and read skills from skillsctl. ← GOVANL-CAP-12
 
 ## Story Coverage Matrix
 

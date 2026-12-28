@@ -34,14 +34,14 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 Each line below, but the copy of the parent's line, binds the epic to what the PRD states there; those words govern. A Story that covers a line owes all of what governs it, whether or not its checks name each condition. Where several Stories cover one line, they owe it together.
 
 - GOVANL-CAP-8: The product shall give data scientists notebooks on pinned environments in an isolated namespace, and apps they share by group. (E08)
-- GOVANL-REQ-41 (FR-41): JupyterHub shall sign users in with GenericOAuthenticator, admit by group, and never take email as identity without email_verified. ← GOVANL-CAP-8
-- GOVANL-REQ-42 (FR-42): A hub restart shall leave running notebooks reachable through the split CHP. ← GOVANL-CAP-8
-- GOVANL-REQ-43 (FR-43): Spawned pods shall run in platform-compute as workload-runner and fail to reach the Kubernetes API. ← GOVANL-CAP-8
-- GOVANL-REQ-44 (FR-44): jhub-apps shall publish an app shared by group, with the public toggle disabled by the estate overlay. ← GOVANL-CAP-8
-- GOVANL-REQ-45 (FR-45): The hub pages shall carry the theme and meet WCAG 2.2 AA. ← GOVANL-CAP-8
-- GOVANL-REQ-46 (FR-46): Every user image shall include jupyterlab-git, nbdime and nbstripout. ← GOVANL-CAP-8
-- GOVANL-REQ-47 (FR-47): A commit from a notebook shall carry no cell output. ← GOVANL-CAP-8
-- GOVANL-REQ-48 (FR-48): WHEN ENABLE_NEBI_DYNAMIC_ENVS is ON, the spawner shall list nebi environments; WHEN OFF, the static image list. ← GOVANL-CAP-8
+- GOVANL-REQ-41 (FR-139): JupyterHub shall sign users in with GenericOAuthenticator, admit by group, and never take email as identity without email_verified. ← GOVANL-CAP-8
+- GOVANL-REQ-42 (FR-140): A hub restart shall leave running notebooks reachable through the split CHP. ← GOVANL-CAP-8
+- GOVANL-REQ-43 (FR-141): Spawned pods shall run in platform-compute as workload-runner and fail to reach the Kubernetes API. ← GOVANL-CAP-8
+- GOVANL-REQ-44 (FR-142): jhub-apps shall publish an app shared by group, with the public toggle disabled by the estate overlay. ← GOVANL-CAP-8
+- GOVANL-REQ-45 (FR-143): The hub pages shall carry the theme and meet WCAG 2.2 AA. ← GOVANL-CAP-8
+- GOVANL-REQ-46 (FR-144): Every user image shall include jupyterlab-git, nbdime and nbstripout. ← GOVANL-CAP-8
+- GOVANL-REQ-47 (FR-145): A commit from a notebook shall carry no cell output. ← GOVANL-CAP-8
+- GOVANL-REQ-48 (FR-146): WHEN ENABLE_NEBI_DYNAMIC_ENVS is ON, the spawner shall list nebi environments; WHEN OFF, the static image list. ← GOVANL-CAP-8
 
 ## Story Coverage Matrix
 

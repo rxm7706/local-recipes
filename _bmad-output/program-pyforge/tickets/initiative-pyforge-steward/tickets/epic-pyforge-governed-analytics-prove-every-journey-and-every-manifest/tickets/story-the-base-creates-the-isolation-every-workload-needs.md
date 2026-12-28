@@ -22,7 +22,7 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Requirements
 
-- GOVANL-REQ-18 (FR-18): The base shall create workload-runner without a token mount, default-deny NetworkPolicies and the CA bundle. ← GOVANL-CAP-2
+- GOVANL-REQ-18 (FR-116): The base shall create workload-runner without a token mount, default-deny NetworkPolicies and the CA bundle. ← GOVANL-CAP-2
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target microshift -m "story_227_5"` exits 0: ADM-05 (workload-runner pods hold no API token); ADM-06 (Default deny blocks unlisted egress from compute); ADM-07 (Services verify TLS to managed services with the CA bundle); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

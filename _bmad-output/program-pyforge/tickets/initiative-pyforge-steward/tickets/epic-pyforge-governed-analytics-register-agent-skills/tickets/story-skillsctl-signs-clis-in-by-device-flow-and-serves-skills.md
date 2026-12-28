@@ -22,9 +22,9 @@ skillsctl 0.3.1 runs with native OIDC and the device grant on a 1Gi PVC; the pre
 
 ## Requirements
 
-- GOVANL-REQ-28 (FR-28): skillsctl shall sign a CLI in by the device grant against the IdP. ← GOVANL-CAP-5
-- GOVANL-REQ-29 (FR-29): IF the IdP's discovery document lacks a device endpoint, THEN the pre-apply check shall fail and name the Keycloak overlay. ← GOVANL-CAP-5
-- GOVANL-REQ-30 (FR-30): Skills shall survive a pod restart on the PVC. ← GOVANL-CAP-5
+- GOVANL-REQ-28 (FR-126): skillsctl shall sign a CLI in by the device grant against the IdP. ← GOVANL-CAP-5
+- GOVANL-REQ-29 (FR-127): IF the IdP's discovery document lacks a device endpoint, THEN the pre-apply check shall fail and name the Keycloak overlay. ← GOVANL-CAP-5
+- GOVANL-REQ-30 (FR-128): Skills shall survive a pod restart on the PVC. ← GOVANL-CAP-5
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_230_1"` exits 0: SKL-01 (A CLI signs in by device flow); SKL-02 (A signed-in CLI fetches a skill); SKL-03 (An IdP without a device endpoint is named before deploy); SKL-04 (Skills survive a restart); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

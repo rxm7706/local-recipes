@@ -22,7 +22,7 @@ Option A: DummyAuthenticator, SimpleAuthManager, Superset AUTH_DB and the portal
 
 ## Requirements
 
-- GOVANL-REQ-75 (FR-75): A developer shall sign in by dummy sign-in, or through the portal as a local OIDC provider when enable_portal_local_oidc_provider is on. ← GOVANL-CAP-14
+- GOVANL-REQ-75 (FR-173): A developer shall sign in by dummy sign-in, or through the portal as a local OIDC provider when enable_portal_local_oidc_provider is on. ← GOVANL-CAP-14
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target local -m "story_239_5 and flag_on"` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target local -m "story_239_5 and flag_off"` each exit 0: DSK-15 (Dummy sign-in opens every service as the seeded admin when the switch is off); DSK-16 (The portal signs a developer in to hub, Airflow and Superset when the switch is on); DSK-17 (The local provider refuses to run outside the desktop profile); DSK-18 (A user in no group sees the denied page through the local provider); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

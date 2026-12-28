@@ -22,7 +22,7 @@ The OpenLineage provider writes through the file transport to the openlineage pr
 
 ## Requirements
 
-- GOVANL-REQ-53 (FR-53): Each task run shall write one OpenLineage event object to the openlineage/ prefix. ← GOVANL-CAP-9
+- GOVANL-REQ-53 (FR-151): Each task run shall write one OpenLineage event object to the openlineage/ prefix. ← GOVANL-CAP-9
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_234_2"` exits 0: LIN-01 (Each task event is its own object in S3); LIN-02 (Assets show the dependency between DAGs); LIN-03 (Lineage events match task instances); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

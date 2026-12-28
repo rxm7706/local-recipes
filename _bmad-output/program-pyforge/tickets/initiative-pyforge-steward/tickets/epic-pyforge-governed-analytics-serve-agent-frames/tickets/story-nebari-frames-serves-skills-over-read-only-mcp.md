@@ -22,7 +22,7 @@ nebari-frames 0.1.12 signs users in with OIDC, reads skills from skillsctl and e
 
 ## Requirements
 
-- GOVANL-REQ-64 (FR-64): nebari-frames shall serve over OIDC and MCP and read skills from skillsctl. ← GOVANL-CAP-12
+- GOVANL-REQ-64 (FR-162): nebari-frames shall serve over OIDC and MCP and read skills from skillsctl. ← GOVANL-CAP-12
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_237_1"` exits 0: FRM-01 (Frames lists skills over MCP for a signed-in user); FRM-02 (Frames refuses a write over MCP); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

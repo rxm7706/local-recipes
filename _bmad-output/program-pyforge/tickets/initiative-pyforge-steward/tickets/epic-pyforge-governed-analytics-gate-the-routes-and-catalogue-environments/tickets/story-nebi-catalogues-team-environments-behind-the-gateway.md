@@ -22,8 +22,8 @@ nebi 0.16 serves behind the gateway, locks team environments and publishes bundl
 
 ## Requirements
 
-- GOVANL-REQ-26 (FR-26): nebi shall serve behind the gateway and publish a locked workspace to zot. ← GOVANL-CAP-4
-- GOVANL-REQ-27 (FR-27): IF nebi is down, THEN image builds and notebook spawns from static images shall still succeed. ← GOVANL-CAP-4
+- GOVANL-REQ-26 (FR-124): nebi shall serve behind the gateway and publish a locked workspace to zot. ← GOVANL-CAP-4
+- GOVANL-REQ-27 (FR-125): IF nebi is down, THEN image builds and notebook spawns from static images shall still succeed. ← GOVANL-CAP-4
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_229_2"` exits 0: NEB-01 (A team environment is locked and published); NEB-02 (Spawns from static images work with nebi down); NEB-03 (A non-member cannot see a team environment); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

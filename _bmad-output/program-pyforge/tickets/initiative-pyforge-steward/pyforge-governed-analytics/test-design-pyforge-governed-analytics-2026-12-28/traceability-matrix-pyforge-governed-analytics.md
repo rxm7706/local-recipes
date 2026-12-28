@@ -7,7 +7,7 @@ date: 2026-12-28
 
 # Traceability matrix — pyforge-governed-analytics (planning run)
 
-Oracle: the formal requirements, GOVANL-REQ-1 … GOVANL-REQ-79 (FR-1 … FR-79), each bound to its PRD epic line and to its Story by the Story's `covers` and to scenarios by the Story's tag `@story_<epic>_<id>`. No test code exists yet, so coverage here is **planned** coverage: a line is FULL when its Stories own scenarios and every tag that the PRD's check names (such as `@negative` or `@admission`) appears on one of them; PARTIAL when a named tag is missing; NONE when no Story covers it.
+Oracle: the formal requirements, GOVANL-REQ-1 … GOVANL-REQ-79 (FR-99 … FR-177), each bound to its PRD epic line and to its Story by the Story's `covers` and to scenarios by the Story's tag `@story_<epic>_<id>`. No test code exists yet, so coverage here is **planned** coverage: a line is FULL when its Stories own scenarios and every tag that the PRD's check names (such as `@negative` or `@admission`) appears on one of them; PARTIAL when a named tag is missing; NONE when no Story covers it.
 
 ## Gate
 

@@ -22,8 +22,8 @@ django-allauth's generic OIDC provider signs users in when `enable_nebari_oidc_s
 
 ## Requirements
 
-- GOVANL-REQ-31 (FR-31): WHEN enable_nebari_oidc_sso is ON, Django shall sign users in through the IdP. ← GOVANL-CAP-6
-- GOVANL-REQ-32 (FR-32): WHEN enable_nebari_oidc_sso is OFF, the legacy login shall work unchanged. ← GOVANL-CAP-6
+- GOVANL-REQ-31 (FR-129): WHEN enable_nebari_oidc_sso is ON, Django shall sign users in through the IdP. ← GOVANL-CAP-6
+- GOVANL-REQ-32 (FR-130): WHEN enable_nebari_oidc_sso is OFF, the legacy login shall work unchanged. ← GOVANL-CAP-6
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_231_1 and flag_on"` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_231_1 and flag_off"` each exit 0: PRT-01 (Sign-in goes through the IdP when the switch is on); PRT-02 (The legacy login works when the switch is off); PRT-03 (A user in no allowed group sees who to ask); PRT-04 (The sign-in pages meet WCAG 2.2 AA); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

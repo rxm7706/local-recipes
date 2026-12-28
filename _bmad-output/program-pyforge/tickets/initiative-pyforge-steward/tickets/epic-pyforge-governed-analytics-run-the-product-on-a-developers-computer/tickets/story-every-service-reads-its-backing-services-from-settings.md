@@ -22,9 +22,9 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Requirements
 
-- GOVANL-REQ-67 (FR-67): Every service shall read its database, cache, storage, lineage transport and sign-in mode from settings. ← GOVANL-CAP-14
-- GOVANL-REQ-68 (FR-68): The core shall hold no profile-specific branch outside its settings modules. ← GOVANL-CAP-14
-- GOVANL-REQ-69 (FR-69): IF a non-desktop profile selects dummy sign-in, SQLite, local cache or a file store, THEN the service shall refuse to start and name it. ← GOVANL-CAP-14
+- GOVANL-REQ-67 (FR-165): Every service shall read its database, cache, storage, lineage transport and sign-in mode from settings. ← GOVANL-CAP-14
+- GOVANL-REQ-68 (FR-166): The core shall hold no profile-specific branch outside its settings modules. ← GOVANL-CAP-14
+- GOVANL-REQ-69 (FR-167): IF a non-desktop profile selects dummy sign-in, SQLite, local cache or a file store, THEN the service shall refuse to start and name it. ← GOVANL-CAP-14
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_239_1"` exits 0: DSK-01 (Every service reads its backing services from settings); DSK-02 (A desktop-only setting outside the desktop profile stops the service); DSK-03 (An overlay that carries a desktop key is refused); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

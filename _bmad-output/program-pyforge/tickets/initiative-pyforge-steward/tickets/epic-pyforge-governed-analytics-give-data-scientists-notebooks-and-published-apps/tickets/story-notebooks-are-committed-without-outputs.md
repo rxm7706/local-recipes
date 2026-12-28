@@ -22,8 +22,8 @@ Every user image carries jupyterlab-git, nbdime and nbstripout, with nbstripout 
 
 ## Requirements
 
-- GOVANL-REQ-46 (FR-46): Every user image shall include jupyterlab-git, nbdime and nbstripout. ← GOVANL-CAP-8
-- GOVANL-REQ-47 (FR-47): A commit from a notebook shall carry no cell output. ← GOVANL-CAP-8
+- GOVANL-REQ-46 (FR-144): Every user image shall include jupyterlab-git, nbdime and nbstripout. ← GOVANL-CAP-8
+- GOVANL-REQ-47 (FR-145): A commit from a notebook shall carry no cell output. ← GOVANL-CAP-8
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_233_3"` exits 0: GIT-01 (The git tools are in every user image); GIT-02 (A commit carries no cell output); GIT-03 (A notebook is pushed to GitHub Enterprise from JupyterLab); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

@@ -22,7 +22,7 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Requirements
 
-- GOVANL-REQ-54 (FR-54): WHEN enable_openlineage_receiver is ON, events shall also land in a partitioned JSONB table whose partitions older than 90 days drop. ← GOVANL-CAP-9
+- GOVANL-REQ-54 (FR-152): WHEN enable_openlineage_receiver is ON, events shall also land in a partitioned JSONB table whose partitions older than 90 days drop. ← GOVANL-CAP-9
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_234_3 and flag_on"` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_234_3 and flag_off"` each exit 0: LIN-04 (The receiver stores events when the switch is on); LIN-05 (Partitions older than 90 days are dropped); LIN-06 (Only S3 is written when the switch is off); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

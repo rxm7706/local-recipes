@@ -22,8 +22,8 @@ provenance-collector runs with a namespaced Role, reporting per workload its ima
 
 ## Requirements
 
-- GOVANL-REQ-65 (FR-65): The collector shall report image digest, package manifest and lineage pointer per workload using a namespaced Role only. ← GOVANL-CAP-13
-- GOVANL-REQ-66 (FR-66): IF the collector is given a cluster-scoped permission, THEN the admission tier shall fail. ← GOVANL-CAP-13
+- GOVANL-REQ-65 (FR-163): The collector shall report image digest, package manifest and lineage pointer per workload using a namespaced Role only. ← GOVANL-CAP-13
+- GOVANL-REQ-66 (FR-164): IF the collector is given a cluster-scoped permission, THEN the admission tier shall fail. ← GOVANL-CAP-13
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_238_1"` exits 0: PRV-01 (Each workload's provenance is reported); ADM-08 (A collector given a cluster-scoped grant is refused); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

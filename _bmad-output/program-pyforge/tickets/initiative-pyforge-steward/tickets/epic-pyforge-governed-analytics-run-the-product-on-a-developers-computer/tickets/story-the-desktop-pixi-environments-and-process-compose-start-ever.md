@@ -22,7 +22,7 @@ The product's `pixi.toml` gains one desktop environment per service and the task
 
 ## Requirements
 
-- GOVANL-REQ-70 (FR-70): WHEN a developer with only pixi runs dev-init and dev-up, every desktop service shall start on localhost within OKR-8. ← GOVANL-CAP-14
+- GOVANL-REQ-70 (FR-168): WHEN a developer with only pixi runs dev-init and dev-up, every desktop service shall start on localhost within OKR-8. ← GOVANL-CAP-14
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target local -m "story_239_2"` exits 0: DSK-04 (dev-init and dev-up bring every service up from a fresh clone); DSK-05 (A port already in use stops dev-up and names the port); DSK-06 (The front door routes each service and shows the desktop banner); DSK-07 (dev-reset returns the computer to a fresh clone); DSK-08 (No desktop service listens beyond localhost); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

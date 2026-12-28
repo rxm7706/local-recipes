@@ -22,7 +22,7 @@ Delivered by the companion recipes PR, not by this tree's build: each inventory 
 
 ## Requirements
 
-- GOVANL-REQ-1 (FR-1): WHEN Wave 0 starts, every inventory package conda-forge lacks or holds below its floor shall have a CEP-13 recipe for linux-64. ← GOVANL-CAP-1
+- GOVANL-REQ-1 (FR-99): WHEN Wave 0 starts, every inventory package conda-forge lacks or holds below its floor shall have a CEP-13 recipe for linux-64. ← GOVANL-CAP-1
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The companion PR `recipes(governed-analytics): conda-forge supply-chain recipes for the 48-package inventory` builds each recipe it adds with `pixi run -e linux build-linux` and its checks exit 0; the inventory's local-new and local-pin rows each have a recipe. Its scenarios pass: SUP-01 (Each companion recipe builds and tests at its pin); SUP-02 (The local channel serves every local package first); SUP-14 (A recipe whose own test fails reaches no channel).
 

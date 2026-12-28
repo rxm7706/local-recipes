@@ -328,7 +328,7 @@ Each journey has a feature file in the test design and is the source of its scen
 
 ## Epic map
 
-The numbered lines bind. A line is cited as `E05-L02` and as the `GOVANL-REQ-n` (`FR-n`) ids named on it. Each check names its scenario tag; the scenario text is in the test design. The FR register below keeps each line's full detail; the initiative ticket holds the one-clause EARS form (operator ruling dl).
+The numbered lines bind. A line is cited as `E05-L02` and as the `GOVANL-REQ-n` (`FR-99` and after) ids named on it. Each check names its scenario tag; the scenario text is in the test design. The FR register below keeps each line's full detail; the initiative ticket holds the one-clause EARS form (operator ruling dl).
 
 ### E01: Lock the supply chain
 
@@ -339,15 +339,15 @@ The numbered lines bind. A line is cited as `E05-L02` and as the `GOVANL-REQ-n` 
 
 **Done when:** every image of Waves 1–2 builds offline from a lock against the mirrors and lists its packages.
 
-1. `GOVANL-REQ-1` (`FR-1`). WHEN Wave 0 starts, every inventory package that conda-forge lacks or carries below its pinned floor shall have a CEP-13 recipe
+1. `GOVANL-REQ-1` (`FR-99`). WHEN Wave 0 starts, every inventory package that conda-forge lacks or carries below its pinned floor shall have a CEP-13 recipe
    that builds for `linux-64`. *Check: the companion recipes PR builds each; `@story_226_1`.*
-2. `GOVANL-REQ-2` (`FR-2`). The build configuration shall resolve Conda, PyPI, npm and Go only through the remotes the overlay names. *Check: `@story_226_2 @integration`.*
-3. `GOVANL-REQ-3` (`FR-3`). IF a solve or fetch reaches a host outside the configured remotes, THEN the build shall fail and name the host. *Check: `@story_226_2 @negative`.*
-4. `GOVANL-REQ-4` (`FR-4`). Every image shall build from one `Containerfile.pixi-ubi9` and a `pixi.lock`, and write `/etc/pkg-manifest.json`. *Check: `@story_226_3`.*
-5. `GOVANL-REQ-5` (`FR-5`). Every image shall run as an arbitrary UID in group 0 with writable paths group-owned by 0. *Check: `@story_226_3 @admission`.*
-6. `GOVANL-REQ-6` (`FR-6`) / `GOVANL-REQ-7` (`FR-7`). WHEN `bootstrap-vendor.sh` runs, each upstream in `UPSTREAM.lock.yaml` shall be vendored at its pinned commit, and
+2. `GOVANL-REQ-2` (`FR-100`). The build configuration shall resolve Conda, PyPI, npm and Go only through the remotes the overlay names. *Check: `@story_226_2 @integration`.*
+3. `GOVANL-REQ-3` (`FR-101`). IF a solve or fetch reaches a host outside the configured remotes, THEN the build shall fail and name the host. *Check: `@story_226_2 @negative`.*
+4. `GOVANL-REQ-4` (`FR-102`). Every image shall build from one `Containerfile.pixi-ubi9` and a `pixi.lock`, and write `/etc/pkg-manifest.json`. *Check: `@story_226_3`.*
+5. `GOVANL-REQ-5` (`FR-103`). Every image shall run as an arbitrary UID in group 0 with writable paths group-owned by 0. *Check: `@story_226_3 @admission`.*
+6. `GOVANL-REQ-6` (`FR-104`) / `GOVANL-REQ-7` (`FR-105`). WHEN `bootstrap-vendor.sh` runs, each upstream in `UPSTREAM.lock.yaml` shall be vendored at its pinned commit, and
    `sync-upstream.sh --verify` shall fail on any direct edit under `src/`. *Check: `@story_226_4`.*
-7. `GOVANL-REQ-8` (`FR-8`). The Makefile shall offer one target per wave image and `make verify` for boundary, lint and render checks. *Check: `@story_226_5`.*
+7. `GOVANL-REQ-8` (`FR-106`). The Makefile shall offer one target per wave image and `make verify` for boundary, lint and render checks. *Check: `@story_226_5`.*
 
 ### E02: Prove every journey and every manifest
 
@@ -359,15 +359,15 @@ admission tier, the base Kustomize tree with the overlay contract and boundary c
 **Done when:** an empty feature runs red against a target, every base manifest is admitted under `restricted-v2`, and a missing overlay
 key is refused by name.
 
-1. `GOVANL-REQ-9` (`FR-9`). The harness shall run every `.feature` file against a `--target` of `ci`, `microshift` or `deployed`. *Check: `@story_227_1`.*
-2. `GOVANL-REQ-10` (`FR-10`). The harness shall report every scenario that lacks a Story, level, priority or flag-state tag, and fail the run. *Check: `@story_227_1 @negative`.*
-3. `GOVANL-REQ-11` (`FR-11`). In CI, a Keycloak realm shall stand in for the IdP with a device grant, a client-credentials client and test users in named groups. *Check: `@story_227_2`.*
-4. `GOVANL-REQ-12` (`FR-12`). Every rendered manifest of the base and each overlay shall be admitted under `restricted-v2` on MicroShift. *Check: `@story_227_3 @admission`.*
-5. `GOVANL-REQ-13` (`FR-13`). IF a manifest sets a fixed UID, privilege, a capability or a cluster-scoped kind, THEN the admission tier shall fail and name it. *Check: `@story_227_3 @negative`.*
-6. `GOVANL-REQ-14` (`FR-14`) / `GOVANL-REQ-15` (`FR-15`). A schema shall list every overlay key; the pre-apply check shall refuse a missing or malformed key by name. *Check: `@story_227_4`.*
-7. `GOVANL-REQ-16` (`FR-16`). IF an estate-specific value appears outside `deploy/overlays/estate/`, THEN the boundary check shall fail with file and line. *Check: `@story_227_4 @negative`.*
-8. `GOVANL-REQ-17` (`FR-17`). The single-namespace overlay shall render the same `workload-runner` account and NetworkPolicies as the two-namespace base. *Check: `@story_227_4`.*
-9. `GOVANL-REQ-18` (`FR-18`). The base shall create `workload-runner` without a token mount, default-deny NetworkPolicies and the CA bundle. *Check: `@story_227_5`.*
+1. `GOVANL-REQ-9` (`FR-107`). The harness shall run every `.feature` file against a `--target` of `ci`, `microshift` or `deployed`. *Check: `@story_227_1`.*
+2. `GOVANL-REQ-10` (`FR-108`). The harness shall report every scenario that lacks a Story, level, priority or flag-state tag, and fail the run. *Check: `@story_227_1 @negative`.*
+3. `GOVANL-REQ-11` (`FR-109`). In CI, a Keycloak realm shall stand in for the IdP with a device grant, a client-credentials client and test users in named groups. *Check: `@story_227_2`.*
+4. `GOVANL-REQ-12` (`FR-110`). Every rendered manifest of the base and each overlay shall be admitted under `restricted-v2` on MicroShift. *Check: `@story_227_3 @admission`.*
+5. `GOVANL-REQ-13` (`FR-111`). IF a manifest sets a fixed UID, privilege, a capability or a cluster-scoped kind, THEN the admission tier shall fail and name it. *Check: `@story_227_3 @negative`.*
+6. `GOVANL-REQ-14` (`FR-112`) / `GOVANL-REQ-15` (`FR-113`). A schema shall list every overlay key; the pre-apply check shall refuse a missing or malformed key by name. *Check: `@story_227_4`.*
+7. `GOVANL-REQ-16` (`FR-114`). IF an estate-specific value appears outside `deploy/overlays/estate/`, THEN the boundary check shall fail with file and line. *Check: `@story_227_4 @negative`.*
+8. `GOVANL-REQ-17` (`FR-115`). The single-namespace overlay shall render the same `workload-runner` account and NetworkPolicies as the two-namespace base. *Check: `@story_227_4`.*
+9. `GOVANL-REQ-18` (`FR-116`). The base shall create `workload-runner` without a token mount, default-deny NetworkPolicies and the CA bundle. *Check: `@story_227_5`.*
 
 ### E03: Serve the local channel and environment bundles
 
@@ -377,10 +377,10 @@ key is refused by name.
 
 **Done when:** pixi solves from the S3 channel and nebi can push a bundle to zot.
 
-1. `GOVANL-REQ-19` (`FR-19`). WHEN CI publishes, `rattler-index s3` shall write repodata, its zst form and sharded index to the channel prefix. *Check: `@story_228_1`.*
-2. `GOVANL-REQ-20` (`FR-20`). pixi shall resolve the local channel from the URL the overlay names. *Check: `@story_228_1`.*
-3. `GOVANL-REQ-21` (`FR-21`). zot shall accept OCI pushes from nebi's account, backed by S3. *Check: `@story_228_2`.*
-4. `GOVANL-REQ-22` (`FR-22`). IF a client outside `platform-core` connects to zot, THEN NetworkPolicy shall refuse it. *Check: `@story_228_2 @negative`.*
+1. `GOVANL-REQ-19` (`FR-117`). WHEN CI publishes, `rattler-index s3` shall write repodata, its zst form and sharded index to the channel prefix. *Check: `@story_228_1`.*
+2. `GOVANL-REQ-20` (`FR-118`). pixi shall resolve the local channel from the URL the overlay names. *Check: `@story_228_1`.*
+3. `GOVANL-REQ-21` (`FR-119`). zot shall accept OCI pushes from nebi's account, backed by S3. *Check: `@story_228_2`.*
+4. `GOVANL-REQ-22` (`FR-120`). IF a client outside `platform-core` connects to zot, THEN NetworkPolicy shall refuse it. *Check: `@story_228_2 @negative`.*
 
 ### E04: Gate the routes and catalogue environments
 
@@ -390,11 +390,11 @@ key is refused by name.
 
 **Done when:** a browser and an API client each pass the gateway by group, and a team environment is locked and published.
 
-1. `GOVANL-REQ-23` (`FR-23`). WHEN an unauthenticated browser opens a gated route, the gateway shall redirect it to the IdP and admit it only in an allowed group. *Check: `@story_229_1`.*
-2. `GOVANL-REQ-24` (`FR-24`). The gateway shall admit an API call with a valid bearer JWT from the IdP. *Check: `@story_229_1`.*
-3. `GOVANL-REQ-25` (`FR-25`). IF the groups claim is missing or maps to no allowed group, THEN the gateway shall deny with 403. *Check: `@story_229_1 @negative`.*
-4. `GOVANL-REQ-26` (`FR-26`). nebi shall serve behind the gateway and publish a locked workspace to zot. *Check: `@story_229_2`.*
-5. `GOVANL-REQ-27` (`FR-27`). IF nebi is down, THEN image builds and notebook spawns from static images shall still succeed. *Check: `@story_229_2 @chaos`.*
+1. `GOVANL-REQ-23` (`FR-121`). WHEN an unauthenticated browser opens a gated route, the gateway shall redirect it to the IdP and admit it only in an allowed group. *Check: `@story_229_1`.*
+2. `GOVANL-REQ-24` (`FR-122`). The gateway shall admit an API call with a valid bearer JWT from the IdP. *Check: `@story_229_1`.*
+3. `GOVANL-REQ-25` (`FR-123`). IF the groups claim is missing or maps to no allowed group, THEN the gateway shall deny with 403. *Check: `@story_229_1 @negative`.*
+4. `GOVANL-REQ-26` (`FR-124`). nebi shall serve behind the gateway and publish a locked workspace to zot. *Check: `@story_229_2`.*
+5. `GOVANL-REQ-27` (`FR-125`). IF nebi is down, THEN image builds and notebook spawns from static images shall still succeed. *Check: `@story_229_2 @chaos`.*
 
 ### E05: Register agent skills
 
@@ -404,9 +404,9 @@ key is refused by name.
 
 **Done when:** a CLI signs in by device flow and fetches a skill.
 
-1. `GOVANL-REQ-28` (`FR-28`). skillsctl shall sign a CLI in by the device grant against the IdP. *Check: `@story_230_1`.*
-2. `GOVANL-REQ-29` (`FR-29`). IF the IdP's discovery document lacks a device endpoint, THEN the pre-apply check shall fail and name the Keycloak overlay. *Check: `@story_230_1 @negative`.*
-3. `GOVANL-REQ-30` (`FR-30`). Skills shall survive a pod restart on the PVC. *Check: `@story_230_1 @chaos`.*
+1. `GOVANL-REQ-28` (`FR-126`). skillsctl shall sign a CLI in by the device grant against the IdP. *Check: `@story_230_1`.*
+2. `GOVANL-REQ-29` (`FR-127`). IF the IdP's discovery document lacks a device endpoint, THEN the pre-apply check shall fail and name the Keycloak overlay. *Check: `@story_230_1 @negative`.*
+3. `GOVANL-REQ-30` (`FR-128`). Skills shall survive a pod restart on the PVC. *Check: `@story_230_1 @chaos`.*
 
 ### E06: Open the portal and show what runs
 
@@ -416,11 +416,11 @@ key is refused by name.
 
 **Done when:** UJ-1 and UJ-6 pass with each flag ON and OFF.
 
-1. `GOVANL-REQ-31` (`FR-31`) / `GOVANL-REQ-32` (`FR-32`). WHEN `enable_nebari_oidc_sso` is ON, Django shall sign users in through the IdP; WHEN OFF, the legacy login shall work unchanged. *Check: `@story_231_1 @flag_on @flag_off`.*
-2. `GOVANL-REQ-33` (`FR-33`). WHEN `enable_nebari_portal_nav` is ON, the portal shall show only tiles the user's groups allow; WHEN OFF, the existing navigation. *Check: `@story_231_2`.*
-3. `GOVANL-REQ-34` (`FR-34`). WHEN `enable_nebi_pkg_inventory` is ON, the inventory shall list per pod the packages of its manifest, read through a read-only API role. *Check: `@story_231_3`.*
-4. `GOVANL-REQ-35` (`FR-35`). The inventory shall mark a pod whose manifest differs from its lock. *Check: `@story_231_3`.*
-5. `GOVANL-REQ-36` (`FR-36`). IF the API read is denied or times out, THEN the inventory shall say so and return 200, not an error page. *Check: `@story_231_3 @negative`.*
+1. `GOVANL-REQ-31` (`FR-129`) / `GOVANL-REQ-32` (`FR-130`). WHEN `enable_nebari_oidc_sso` is ON, Django shall sign users in through the IdP; WHEN OFF, the legacy login shall work unchanged. *Check: `@story_231_1 @flag_on @flag_off`.*
+2. `GOVANL-REQ-33` (`FR-131`). WHEN `enable_nebari_portal_nav` is ON, the portal shall show only tiles the user's groups allow; WHEN OFF, the existing navigation. *Check: `@story_231_2`.*
+3. `GOVANL-REQ-34` (`FR-132`). WHEN `enable_nebi_pkg_inventory` is ON, the inventory shall list per pod the packages of its manifest, read through a read-only API role. *Check: `@story_231_3`.*
+4. `GOVANL-REQ-35` (`FR-133`). The inventory shall mark a pod whose manifest differs from its lock. *Check: `@story_231_3`.*
+5. `GOVANL-REQ-36` (`FR-134`). IF the API read is denied or times out, THEN the inventory shall say so and return 200, not an error page. *Check: `@story_231_3 @negative`.*
 
 ### E07: Offer a git remote in PostgreSQL (optional)
 
@@ -430,9 +430,9 @@ key is refused by name.
 
 **Done when:** clone and push work with the flag ON; nothing exists with it OFF.
 
-1. `GOVANL-REQ-37` (`FR-37`). WHEN `enable_pg_git_remote` is ON, clone and push over smart HTTP shall work against the `gitstore` schema. *Check: `@story_232_1 @flag_on`.*
-2. `GOVANL-REQ-38` (`FR-38`) / `GOVANL-REQ-39` (`FR-39`). WHEN it is OFF, the git endpoints shall return 404 and no `gitstore` object shall be created. *Check: `@story_232_1 @flag_off`.*
-3. `GOVANL-REQ-40` (`FR-40`). Each repository shall admit push only to its owning group via OIDC bearer. *Check: `@story_232_1 @negative`.*
+1. `GOVANL-REQ-37` (`FR-135`). WHEN `enable_pg_git_remote` is ON, clone and push over smart HTTP shall work against the `gitstore` schema. *Check: `@story_232_1 @flag_on`.*
+2. `GOVANL-REQ-38` (`FR-136`) / `GOVANL-REQ-39` (`FR-137`). WHEN it is OFF, the git endpoints shall return 404 and no `gitstore` object shall be created. *Check: `@story_232_1 @flag_off`.*
+3. `GOVANL-REQ-40` (`FR-138`). Each repository shall admit push only to its owning group via OIDC bearer. *Check: `@story_232_1 @negative`.*
 
 ### E08: Give data scientists notebooks and published apps
 
@@ -443,13 +443,13 @@ environments.
 
 **Done when:** UJ-2 and UJ-3 pass, and a hub restart drops no session.
 
-1. `GOVANL-REQ-41` (`FR-41`). JupyterHub shall sign users in with GenericOAuthenticator, admit by group, and never take email as identity without `email_verified`. *Check: `@story_233_1`.*
-2. `GOVANL-REQ-42` (`FR-42`). A hub restart shall leave running notebooks reachable through the split CHP. *Check: `@story_233_1 @chaos`.*
-3. `GOVANL-REQ-43` (`FR-43`). Spawned pods shall run in `platform-compute` as `workload-runner` and fail to reach the Kubernetes API. *Check: `@story_233_1 @security`.*
-4. `GOVANL-REQ-44` (`FR-44`). jhub-apps shall publish an app shared by group, with the public toggle disabled by the estate overlay. *Check: `@story_233_2`.*
-5. `GOVANL-REQ-45` (`FR-45`). The hub pages shall carry the theme and meet WCAG 2.2 AA. *Check: `@story_233_2 @a11y`.*
-6. `GOVANL-REQ-46` (`FR-46`) / `GOVANL-REQ-47` (`FR-47`). Every user image shall include jupyterlab-git, nbdime and nbstripout, and a commit shall carry no cell output. *Check: `@story_233_3`.*
-7. `GOVANL-REQ-48` (`FR-48`). WHEN `ENABLE_NEBI_DYNAMIC_ENVS` is ON, the spawner shall list nebi environments; WHEN OFF, the static image list. *Check: `@story_233_4`.*
+1. `GOVANL-REQ-41` (`FR-139`). JupyterHub shall sign users in with GenericOAuthenticator, admit by group, and never take email as identity without `email_verified`. *Check: `@story_233_1`.*
+2. `GOVANL-REQ-42` (`FR-140`). A hub restart shall leave running notebooks reachable through the split CHP. *Check: `@story_233_1 @chaos`.*
+3. `GOVANL-REQ-43` (`FR-141`). Spawned pods shall run in `platform-compute` as `workload-runner` and fail to reach the Kubernetes API. *Check: `@story_233_1 @security`.*
+4. `GOVANL-REQ-44` (`FR-142`). jhub-apps shall publish an app shared by group, with the public toggle disabled by the estate overlay. *Check: `@story_233_2`.*
+5. `GOVANL-REQ-45` (`FR-143`). The hub pages shall carry the theme and meet WCAG 2.2 AA. *Check: `@story_233_2 @a11y`.*
+6. `GOVANL-REQ-46` (`FR-144`) / `GOVANL-REQ-47` (`FR-145`). Every user image shall include jupyterlab-git, nbdime and nbstripout, and a commit shall carry no cell output. *Check: `@story_233_3`.*
+7. `GOVANL-REQ-48` (`FR-146`). WHEN `ENABLE_NEBI_DYNAMIC_ENVS` is ON, the spawner shall list nebi environments; WHEN OFF, the static image list. *Check: `@story_233_4`.*
 
 ### E09: Run pipelines the enterprise scheduler starts
 
@@ -460,13 +460,13 @@ optional receiver, and the native AutoSys HTTP trigger.
 
 **Done when:** UJ-4 passes without the optional proxy.
 
-1. `GOVANL-REQ-49` (`FR-49`). The Airflow control plane shall run in `platform-core` and every task pod in `platform-compute` as `workload-runner`. *Check: `@story_234_1`.*
-2. `GOVANL-REQ-50` (`FR-50`). DAGs shall load from `S3ArchiveDagBundle` with credentials only in a Connection. *Check: `@story_234_1`.*
-3. `GOVANL-REQ-51` (`FR-51`) / `GOVANL-REQ-52` (`FR-52`). Every DAG shall declare `schedule=None`; a DAG that does not shall fail the bundle lint. *Check: `@story_234_1 @negative`.*
-4. `GOVANL-REQ-53` (`FR-53`). Each task run shall write one OpenLineage event object to the `openlineage/` prefix. *Check: `@story_234_2`.*
-5. `GOVANL-REQ-54` (`FR-54`). WHEN `enable_openlineage_receiver` is ON, events shall also land in a partitioned JSONB table whose partitions older than 90 days are dropped. *Check: `@story_234_3`.*
-6. `GOVANL-REQ-55` (`FR-55`). WHEN an AutoSys HTTP job posts a DAG run with a client-credentials JWT, Airflow shall start one run and return its id. *Check: `@story_234_4`.*
-7. `GOVANL-REQ-56` (`FR-56`). IF the token is missing, expired or lacks the scheduler group, THEN the trigger shall return 401 or 403 and start nothing. *Check: `@story_234_4 @negative`.*
+1. `GOVANL-REQ-49` (`FR-147`). The Airflow control plane shall run in `platform-core` and every task pod in `platform-compute` as `workload-runner`. *Check: `@story_234_1`.*
+2. `GOVANL-REQ-50` (`FR-148`). DAGs shall load from `S3ArchiveDagBundle` with credentials only in a Connection. *Check: `@story_234_1`.*
+3. `GOVANL-REQ-51` (`FR-149`) / `GOVANL-REQ-52` (`FR-150`). Every DAG shall declare `schedule=None`; a DAG that does not shall fail the bundle lint. *Check: `@story_234_1 @negative`.*
+4. `GOVANL-REQ-53` (`FR-151`). Each task run shall write one OpenLineage event object to the `openlineage/` prefix. *Check: `@story_234_2`.*
+5. `GOVANL-REQ-54` (`FR-152`). WHEN `enable_openlineage_receiver` is ON, events shall also land in a partitioned JSONB table whose partitions older than 90 days are dropped. *Check: `@story_234_3`.*
+6. `GOVANL-REQ-55` (`FR-153`). WHEN an AutoSys HTTP job posts a DAG run with a client-credentials JWT, Airflow shall start one run and return its id. *Check: `@story_234_4`.*
+7. `GOVANL-REQ-56` (`FR-154`). IF the token is missing, expired or lacks the scheduler group, THEN the trigger shall return 401 or 403 and start nothing. *Check: `@story_234_4 @negative`.*
 
 ### E10: Bridge AutoSys idempotently (optional)
 
@@ -476,10 +476,10 @@ optional receiver, and the native AutoSys HTTP trigger.
 
 **Done when:** a retried AutoSys call starts one run.
 
-1. `GOVANL-REQ-57` (`FR-57`). WHEN ON, a POST with an `Idempotency-Key` shall start one DAG run and return its id. *Check: `@story_235_1 @flag_on`.*
-2. `GOVANL-REQ-58` (`FR-58`). A repeat with the same key shall return the same run id and start nothing. *Check: `@story_235_1`.*
-3. `GOVANL-REQ-59` (`FR-59`). A status call shall return the run's end state in the form AutoSys's `success_criteria_json` reads. *Check: `@story_235_1`.*
-4. `GOVANL-REQ-60` (`FR-60`). WHEN OFF, the proxy routes shall return 404. *Check: `@story_235_1 @flag_off`.*
+1. `GOVANL-REQ-57` (`FR-155`). WHEN ON, a POST with an `Idempotency-Key` shall start one DAG run and return its id. *Check: `@story_235_1 @flag_on`.*
+2. `GOVANL-REQ-58` (`FR-156`). A repeat with the same key shall return the same run id and start nothing. *Check: `@story_235_1`.*
+3. `GOVANL-REQ-59` (`FR-157`). A status call shall return the run's end state in the form AutoSys's `success_criteria_json` reads. *Check: `@story_235_1`.*
+4. `GOVANL-REQ-60` (`FR-158`). WHEN OFF, the proxy routes shall return 404. *Check: `@story_235_1 @flag_off`.*
 
 ### E11: Give analysts dashboards
 
@@ -489,22 +489,22 @@ optional receiver, and the native AutoSys HTTP trigger.
 
 **Done when:** UJ-5 passes.
 
-1. `GOVANL-REQ-61` (`FR-61`). Superset 6.1 shall build from the hybrid lock: compiled dependencies from conda-forge, `apache-superset==6.1.0` from the JFrog PyPI remote. *Check: `@story_236_1`.*
-2. `GOVANL-REQ-62` (`FR-62`). Superset shall sign users in through the IdP and map roles from groups. *Check: `@story_236_1`.*
-3. `GOVANL-REQ-63` (`FR-63`). IF `SUPERSET_SECRET_KEY` is unset or the default, THEN Superset shall refuse to start. *Check: `@story_236_1 @negative`.*
+1. `GOVANL-REQ-61` (`FR-159`). Superset 6.1 shall build from the hybrid lock: compiled dependencies from conda-forge, `apache-superset==6.1.0` from the JFrog PyPI remote. *Check: `@story_236_1`.*
+2. `GOVANL-REQ-62` (`FR-160`). Superset shall sign users in through the IdP and map roles from groups. *Check: `@story_236_1`.*
+3. `GOVANL-REQ-63` (`FR-161`). IF `SUPERSET_SECRET_KEY` is unset or the default, THEN Superset shall refuse to start. *Check: `@story_236_1 @negative`.*
 
 ### E12: Serve agent frames (follow-on)
 
 **Capabilities:** GOVANL-CAP-12. **Needs:** E05. **Wave:** 3A.
 
-1. `GOVANL-REQ-64` (`FR-64`). nebari-frames shall serve over OIDC and MCP and read skills from skillsctl. *Check: `@story_237_1`.*
+1. `GOVANL-REQ-64` (`FR-162`). nebari-frames shall serve over OIDC and MCP and read skills from skillsctl. *Check: `@story_237_1`.*
 
 ### E13: Report provenance inside the namespace (follow-on)
 
 **Capabilities:** GOVANL-CAP-13. **Moves:** OKR-3. **Needs:** E06, E09. **Wave:** 3B.
 
-1. `GOVANL-REQ-65` (`FR-65`). The collector shall report image digest, package manifest and lineage pointer per workload using a namespaced Role only. *Check: `@story_238_1`.*
-2. `GOVANL-REQ-66` (`FR-66`). IF it is given a cluster-scoped permission, THEN the admission tier shall fail. *Check: `@story_238_1 @negative`.*
+1. `GOVANL-REQ-65` (`FR-163`). The collector shall report image digest, package manifest and lineage pointer per workload using a namespaced Role only. *Check: `@story_238_1`.*
+2. `GOVANL-REQ-66` (`FR-164`). IF it is given a cluster-scoped permission, THEN the admission tier shall fail. *Check: `@story_238_1 @negative`.*
 
 ### E14: Run the product on a developer's computer
 
@@ -517,504 +517,504 @@ each service, the two local sign-in options, local pipelines and lineage, the `l
 **Done when:** a developer with only pixi brings every Wave 1–2 service up on Linux, macOS or WSL2, runs the `local` suite green, and
 the core holds no desktop branch.
 
-1. `GOVANL-REQ-67` (`FR-67`) / `GOVANL-REQ-68` (`FR-68`). Every service shall read its database, cache, storage, lineage transport and sign-in mode from settings, and the core shall hold no
+1. `GOVANL-REQ-67` (`FR-165`) / `GOVANL-REQ-68` (`FR-166`). Every service shall read its database, cache, storage, lineage transport and sign-in mode from settings, and the core shall hold no
    profile-specific branch outside its settings modules. *Check: `@story_239_1`.*
-2. `GOVANL-REQ-69` (`FR-69`). IF the profile is not `desktop` and a setting selects dummy sign-in, SQLite, a local cache or a file store, THEN the service shall
+2. `GOVANL-REQ-69` (`FR-167`). IF the profile is not `desktop` and a setting selects dummy sign-in, SQLite, a local cache or a file store, THEN the service shall
    refuse to start and name the setting. *Check: `@story_239_1 @negative`.*
-3. `GOVANL-REQ-70` (`FR-70`). WHEN a developer with only pixi runs `pixi run dev-init` and `pixi run dev-up` on Linux, macOS or WSL2, every desktop service
+3. `GOVANL-REQ-70` (`FR-168`). WHEN a developer with only pixi runs `pixi run dev-init` and `pixi run dev-up` on Linux, macOS or WSL2, every desktop service
    shall be ready on `localhost`, from conda-forge and the local channel only, within OKR-8. *Check: `@story_239_2`.*
-4. `GOVANL-REQ-71` (`FR-71`) / `GOVANL-REQ-72` (`FR-72`). The desktop profile shall serve the local channel from a folder indexed by `rattler-index` and every store from a local folder
+4. `GOVANL-REQ-71` (`FR-169`) / `GOVANL-REQ-72` (`FR-170`). The desktop profile shall serve the local channel from a folder indexed by `rattler-index` and every store from a local folder
    through fsspec; OCI bundles shall be stubbed. *Check: `@story_239_3`.*
-5. `GOVANL-REQ-73` (`FR-73`) / `GOVANL-REQ-74` (`FR-74`). Django, JupyterHub, Airflow 3 and Superset shall each migrate an empty SQLite file and pass a smoke scenario, and each limit that
+5. `GOVANL-REQ-73` (`FR-171`) / `GOVANL-REQ-74` (`FR-172`). Django, JupyterHub, Airflow 3 and Superset shall each migrate an empty SQLite file and pass a smoke scenario, and each limit that
    research Q9 records shall be stated in the developer guide. *Check: `@story_239_4`.*
-6. `GOVANL-REQ-75` (`FR-75`). A developer shall sign in by dummy sign-in (option A), or, WHEN `enable_portal_local_oidc_provider` is on, through the portal as an
+6. `GOVANL-REQ-75` (`FR-173`). A developer shall sign in by dummy sign-in (option A), or, WHEN `enable_portal_local_oidc_provider` is on, through the portal as an
    OIDC provider to the hub, Airflow and Superset (option B). *Check: `@story_239_5 @flag_on @flag_off`.*
-7. `GOVANL-REQ-76` (`FR-76`). WHEN a DAG is triggered by the airflow CLI or by the AutoSys proxy pointed at local Airflow, it shall run on LocalExecutor from a
+7. `GOVANL-REQ-76` (`FR-174`). WHEN a DAG is triggered by the airflow CLI or by the AutoSys proxy pointed at local Airflow, it shall run on LocalExecutor from a
    LocalDagBundle and write one lineage event per task to a local folder. *Check: `@story_239_6`.*
-8. `GOVANL-REQ-77` (`FR-77`) / `GOVANL-REQ-78` (`FR-78`). The acceptance suites shall run against a `local` target that deselects every `@estate_only` scenario and lists what it deselected,
+8. `GOVANL-REQ-77` (`FR-175`) / `GOVANL-REQ-78` (`FR-176`). The acceptance suites shall run against a `local` target that deselects every `@estate_only` scenario and lists what it deselected,
    and the profile shall hold NFR-13. *Check: `@story_239_7 @perf`.*
-9. `GOVANL-REQ-79` (`FR-79`). A developer guide shall take a new developer from a fresh clone to a passing `pixi run dev-test` and say why Windows runs through
+9. `GOVANL-REQ-79` (`FR-177`). A developer guide shall take a new developer from a fresh clone to a passing `pixi run dev-test` and say why Windows runs through
    WSL2. *Check: `@story_239_8`.*
 
 ## Requirements (FR register)
 
 Each FR keeps the PRD line's detail. The initiative requirement line is the one-clause form.
 
-### FR-1: GOVANL-REQ-1 ← GOVANL-CAP-1
+### FR-99: GOVANL-REQ-1 ← GOVANL-CAP-1
 
 PRD line `E01-L01`. WHEN Wave 0 starts, every inventory package that conda-forge lacks or carries below its pinned floor shall have a CEP-13 recipe that builds for `linux-64`.
 
 **Clause:** WHEN Wave 0 starts, every inventory package conda-forge lacks or holds below its floor shall have a CEP-13 recipe for linux-64.
 
-### FR-2: GOVANL-REQ-2 ← GOVANL-CAP-1
+### FR-100: GOVANL-REQ-2 ← GOVANL-CAP-1
 
 PRD line `E01-L02`. The build configuration shall resolve Conda, PyPI, npm and Go only through the remotes the overlay names.
 
 **Clause:** The build configuration shall resolve Conda, PyPI, npm and Go only through the remotes the overlay names.
 
-### FR-3: GOVANL-REQ-3 ← GOVANL-CAP-1
+### FR-101: GOVANL-REQ-3 ← GOVANL-CAP-1
 
 PRD line `E01-L03`. IF a solve or fetch reaches a host outside the configured remotes, THEN the build shall fail and name the host.
 
 **Clause:** IF a solve or fetch reaches a host outside the configured remotes, THEN the build shall fail and name the host.
 
-### FR-4: GOVANL-REQ-4 ← GOVANL-CAP-1
+### FR-102: GOVANL-REQ-4 ← GOVANL-CAP-1
 
 PRD line `E01-L04`. Every image shall build from one `Containerfile.pixi-ubi9` and a `pixi.lock`, and write `/etc/pkg-manifest.json`.
 
 **Clause:** Every image shall build from Containerfile.pixi-ubi9 and a pixi.lock, and write the package-manifest JSON.
 
-### FR-5: GOVANL-REQ-5 ← GOVANL-CAP-1
+### FR-103: GOVANL-REQ-5 ← GOVANL-CAP-1
 
 PRD line `E01-L05`. Every image shall run as an arbitrary UID in group 0 with writable paths group-owned by 0.
 
 **Clause:** Every image shall run as an arbitrary UID in group 0 with writable paths group-owned by 0.
 
-### FR-6: GOVANL-REQ-6 ← GOVANL-CAP-1
+### FR-104: GOVANL-REQ-6 ← GOVANL-CAP-1
 
 PRD line `E01-L06`. WHEN `bootstrap-vendor.sh` runs, each upstream in `UPSTREAM.lock.yaml` shall be vendored at its pinned commit, and `sync-upstream.sh --verify` shall fail on any direct edit under `src/`.
 
 **Clause:** WHEN bootstrap-vendor.sh runs, each upstream in UPSTREAM.lock.yaml shall vendor at its pinned commit.
 
-### FR-7: GOVANL-REQ-7 ← GOVANL-CAP-1
+### FR-105: GOVANL-REQ-7 ← GOVANL-CAP-1
 
 PRD line `E01-L06`. WHEN `bootstrap-vendor.sh` runs, each upstream in `UPSTREAM.lock.yaml` shall be vendored at its pinned commit, and `sync-upstream.sh --verify` shall fail on any direct edit under `src/`.
 
 **Clause:** sync-upstream.sh --verify shall fail on any direct edit under src/.
 
-### FR-8: GOVANL-REQ-8 ← GOVANL-CAP-1
+### FR-106: GOVANL-REQ-8 ← GOVANL-CAP-1
 
 PRD line `E01-L07`. The Makefile shall offer one target per wave image and `make verify` for boundary, lint and render checks.
 
 **Clause:** The Makefile shall offer one target per wave image and make verify for boundary, lint and render checks.
 
-### FR-9: GOVANL-REQ-9 ← GOVANL-CAP-2
+### FR-107: GOVANL-REQ-9 ← GOVANL-CAP-2
 
 PRD line `E02-L01`. The harness shall run every `.feature` file against a `--target` of `ci`, `microshift` or `deployed`.
 
 **Clause:** The harness shall run every .feature file against a --target of ci, microshift or deployed.
 
-### FR-10: GOVANL-REQ-10 ← GOVANL-CAP-2
+### FR-108: GOVANL-REQ-10 ← GOVANL-CAP-2
 
 PRD line `E02-L02`. The harness shall report every scenario that lacks a Story, level, priority or flag-state tag, and fail the run.
 
 **Clause:** The harness shall report every scenario that lacks a Story, level, priority or flag-state tag, and fail the run.
 
-### FR-11: GOVANL-REQ-11 ← GOVANL-CAP-2
+### FR-109: GOVANL-REQ-11 ← GOVANL-CAP-2
 
 PRD line `E02-L03`. In CI, a Keycloak realm shall stand in for the IdP with a device grant, a client-credentials client and test users in named groups.
 
 **Clause:** In CI, a Keycloak realm shall stand in for the IdP with a device grant, a client-credentials client and test users in named groups.
 
-### FR-12: GOVANL-REQ-12 ← GOVANL-CAP-2
+### FR-110: GOVANL-REQ-12 ← GOVANL-CAP-2
 
 PRD line `E02-L04`. Every rendered manifest of the base and each overlay shall be admitted under `restricted-v2` on MicroShift.
 
 **Clause:** Every rendered manifest of the base and each overlay shall be admitted under restricted-v2 on MicroShift.
 
-### FR-13: GOVANL-REQ-13 ← GOVANL-CAP-2
+### FR-111: GOVANL-REQ-13 ← GOVANL-CAP-2
 
 PRD line `E02-L05`. IF a manifest sets a fixed UID, privilege, a capability or a cluster-scoped kind, THEN the admission tier shall fail and name it.
 
 **Clause:** IF a manifest sets a fixed UID, privilege, a capability or a cluster-scoped kind, THEN the admission tier shall fail and name it.
 
-### FR-14: GOVANL-REQ-14 ← GOVANL-CAP-2
+### FR-112: GOVANL-REQ-14 ← GOVANL-CAP-2
 
 PRD line `E02-L06`. A schema shall list every overlay key; the pre-apply check shall refuse a missing or malformed key by name.
 
 **Clause:** A schema shall list every overlay key.
 
-### FR-15: GOVANL-REQ-15 ← GOVANL-CAP-2
+### FR-113: GOVANL-REQ-15 ← GOVANL-CAP-2
 
 PRD line `E02-L06`. A schema shall list every overlay key; the pre-apply check shall refuse a missing or malformed key by name.
 
 **Clause:** The pre-apply check shall refuse a missing or malformed overlay key by name.
 
-### FR-16: GOVANL-REQ-16 ← GOVANL-CAP-2
+### FR-114: GOVANL-REQ-16 ← GOVANL-CAP-2
 
 PRD line `E02-L07`. IF an estate-specific value appears outside `deploy/overlays/estate/`, THEN the boundary check shall fail with file and line.
 
 **Clause:** IF an estate-specific value appears outside deploy/overlays/estate/, THEN the boundary check shall fail with file and line.
 
-### FR-17: GOVANL-REQ-17 ← GOVANL-CAP-2
+### FR-115: GOVANL-REQ-17 ← GOVANL-CAP-2
 
 PRD line `E02-L08`. The single-namespace overlay shall render the same `workload-runner` account and NetworkPolicies as the two-namespace base.
 
 **Clause:** The single-namespace overlay shall render the same workload-runner account and NetworkPolicies as the two-namespace base.
 
-### FR-18: GOVANL-REQ-18 ← GOVANL-CAP-2
+### FR-116: GOVANL-REQ-18 ← GOVANL-CAP-2
 
 PRD line `E02-L09`. The base shall create `workload-runner` without a token mount, default-deny NetworkPolicies and the CA bundle.
 
 **Clause:** The base shall create workload-runner without a token mount, default-deny NetworkPolicies and the CA bundle.
 
-### FR-19: GOVANL-REQ-19 ← GOVANL-CAP-3
+### FR-117: GOVANL-REQ-19 ← GOVANL-CAP-3
 
 PRD line `E03-L01`. WHEN CI publishes, `rattler-index s3` shall write repodata, its zst form and sharded index to the channel prefix.
 
 **Clause:** WHEN CI publishes, rattler-index s3 shall write repodata, its zst form and sharded index to the channel prefix.
 
-### FR-20: GOVANL-REQ-20 ← GOVANL-CAP-3
+### FR-118: GOVANL-REQ-20 ← GOVANL-CAP-3
 
 PRD line `E03-L02`. pixi shall resolve the local channel from the URL the overlay names.
 
 **Clause:** pixi shall resolve the local channel from the URL the overlay names.
 
-### FR-21: GOVANL-REQ-21 ← GOVANL-CAP-3
+### FR-119: GOVANL-REQ-21 ← GOVANL-CAP-3
 
 PRD line `E03-L03`. zot shall accept OCI pushes from nebi's account, backed by S3.
 
 **Clause:** zot shall accept OCI pushes from nebi's account, backed by S3.
 
-### FR-22: GOVANL-REQ-22 ← GOVANL-CAP-3
+### FR-120: GOVANL-REQ-22 ← GOVANL-CAP-3
 
 PRD line `E03-L04`. IF a client outside `platform-core` connects to zot, THEN NetworkPolicy shall refuse it.
 
 **Clause:** IF a client outside platform-core connects to zot, THEN NetworkPolicy shall refuse it.
 
-### FR-23: GOVANL-REQ-23 ← GOVANL-CAP-4
+### FR-121: GOVANL-REQ-23 ← GOVANL-CAP-4
 
 PRD line `E04-L01`. WHEN an unauthenticated browser opens a gated route, the gateway shall redirect it to the IdP and admit it only in an allowed group.
 
 **Clause:** WHEN an unauthenticated browser opens a gated route, the gateway shall redirect it to the IdP and admit it only in an allowed group.
 
-### FR-24: GOVANL-REQ-24 ← GOVANL-CAP-4
+### FR-122: GOVANL-REQ-24 ← GOVANL-CAP-4
 
 PRD line `E04-L02`. The gateway shall admit an API call with a valid bearer JWT from the IdP.
 
 **Clause:** The gateway shall admit an API call with a valid bearer JWT from the IdP.
 
-### FR-25: GOVANL-REQ-25 ← GOVANL-CAP-4
+### FR-123: GOVANL-REQ-25 ← GOVANL-CAP-4
 
 PRD line `E04-L03`. IF the groups claim is missing or maps to no allowed group, THEN the gateway shall deny with 403.
 
 **Clause:** IF the groups claim is missing or maps to no allowed group, THEN the gateway shall deny with 403.
 
-### FR-26: GOVANL-REQ-26 ← GOVANL-CAP-4
+### FR-124: GOVANL-REQ-26 ← GOVANL-CAP-4
 
 PRD line `E04-L04`. nebi shall serve behind the gateway and publish a locked workspace to zot.
 
 **Clause:** nebi shall serve behind the gateway and publish a locked workspace to zot.
 
-### FR-27: GOVANL-REQ-27 ← GOVANL-CAP-4
+### FR-125: GOVANL-REQ-27 ← GOVANL-CAP-4
 
 PRD line `E04-L05`. IF nebi is down, THEN image builds and notebook spawns from static images shall still succeed.
 
 **Clause:** IF nebi is down, THEN image builds and notebook spawns from static images shall still succeed.
 
-### FR-28: GOVANL-REQ-28 ← GOVANL-CAP-5
+### FR-126: GOVANL-REQ-28 ← GOVANL-CAP-5
 
 PRD line `E05-L01`. skillsctl shall sign a CLI in by the device grant against the IdP.
 
 **Clause:** skillsctl shall sign a CLI in by the device grant against the IdP.
 
-### FR-29: GOVANL-REQ-29 ← GOVANL-CAP-5
+### FR-127: GOVANL-REQ-29 ← GOVANL-CAP-5
 
 PRD line `E05-L02`. IF the IdP's discovery document lacks a device endpoint, THEN the pre-apply check shall fail and name the Keycloak overlay.
 
 **Clause:** IF the IdP's discovery document lacks a device endpoint, THEN the pre-apply check shall fail and name the Keycloak overlay.
 
-### FR-30: GOVANL-REQ-30 ← GOVANL-CAP-5
+### FR-128: GOVANL-REQ-30 ← GOVANL-CAP-5
 
 PRD line `E05-L03`. Skills shall survive a pod restart on the PVC.
 
 **Clause:** Skills shall survive a pod restart on the PVC.
 
-### FR-31: GOVANL-REQ-31 ← GOVANL-CAP-6
+### FR-129: GOVANL-REQ-31 ← GOVANL-CAP-6
 
 PRD line `E06-L01`. WHEN `enable_nebari_oidc_sso` is ON, Django shall sign users in through the IdP; WHEN OFF, the legacy login shall work unchanged.
 
 **Clause:** WHEN enable_nebari_oidc_sso is ON, Django shall sign users in through the IdP.
 
-### FR-32: GOVANL-REQ-32 ← GOVANL-CAP-6
+### FR-130: GOVANL-REQ-32 ← GOVANL-CAP-6
 
 PRD line `E06-L01`. WHEN `enable_nebari_oidc_sso` is ON, Django shall sign users in through the IdP; WHEN OFF, the legacy login shall work unchanged.
 
 **Clause:** WHEN enable_nebari_oidc_sso is OFF, the legacy login shall work unchanged.
 
-### FR-33: GOVANL-REQ-33 ← GOVANL-CAP-6
+### FR-131: GOVANL-REQ-33 ← GOVANL-CAP-6
 
 PRD line `E06-L02`. WHEN `enable_nebari_portal_nav` is ON, the portal shall show only tiles the user's groups allow; WHEN OFF, the existing navigation.
 
 **Clause:** WHEN enable_nebari_portal_nav is ON, the portal shall show only tiles the user's groups allow; WHEN OFF, the existing navigation.
 
-### FR-34: GOVANL-REQ-34 ← GOVANL-CAP-6
+### FR-132: GOVANL-REQ-34 ← GOVANL-CAP-6
 
 PRD line `E06-L03`. WHEN `enable_nebi_pkg_inventory` is ON, the inventory shall list per pod the packages of its manifest, read through a read-only API role.
 
 **Clause:** WHEN enable_nebi_pkg_inventory is ON, the inventory shall list per pod the packages of its manifest, read through a read-only API role.
 
-### FR-35: GOVANL-REQ-35 ← GOVANL-CAP-6
+### FR-133: GOVANL-REQ-35 ← GOVANL-CAP-6
 
 PRD line `E06-L04`. The inventory shall mark a pod whose manifest differs from its lock.
 
 **Clause:** The inventory shall mark a pod whose manifest differs from its lock.
 
-### FR-36: GOVANL-REQ-36 ← GOVANL-CAP-6
+### FR-134: GOVANL-REQ-36 ← GOVANL-CAP-6
 
 PRD line `E06-L05`. IF the API read is denied or times out, THEN the inventory shall say so and return 200, not an error page.
 
 **Clause:** IF the API read is denied or times out, THEN the inventory shall say so and return 200, not an error page.
 
-### FR-37: GOVANL-REQ-37 ← GOVANL-CAP-7
+### FR-135: GOVANL-REQ-37 ← GOVANL-CAP-7
 
 PRD line `E07-L01`. WHEN `enable_pg_git_remote` is ON, clone and push over smart HTTP shall work against the `gitstore` schema.
 
 **Clause:** WHEN enable_pg_git_remote is ON, clone and push over smart HTTP shall work against the gitstore schema.
 
-### FR-38: GOVANL-REQ-38 ← GOVANL-CAP-7
+### FR-136: GOVANL-REQ-38 ← GOVANL-CAP-7
 
 PRD line `E07-L02`. WHEN it is OFF, the git endpoints shall return 404 and no `gitstore` object shall be created.
 
 **Clause:** WHEN enable_pg_git_remote is OFF, the git endpoints shall return 404.
 
-### FR-39: GOVANL-REQ-39 ← GOVANL-CAP-7
+### FR-137: GOVANL-REQ-39 ← GOVANL-CAP-7
 
 PRD line `E07-L02`. WHEN it is OFF, the git endpoints shall return 404 and no `gitstore` object shall be created.
 
 **Clause:** WHEN enable_pg_git_remote is OFF, the product shall leave no gitstore object.
 
-### FR-40: GOVANL-REQ-40 ← GOVANL-CAP-7
+### FR-138: GOVANL-REQ-40 ← GOVANL-CAP-7
 
 PRD line `E07-L03`. Each repository shall admit push only to its owning group via OIDC bearer.
 
 **Clause:** Each repository shall admit push only to its owning group via OIDC bearer.
 
-### FR-41: GOVANL-REQ-41 ← GOVANL-CAP-8
+### FR-139: GOVANL-REQ-41 ← GOVANL-CAP-8
 
 PRD line `E08-L01`. JupyterHub shall sign users in with GenericOAuthenticator, admit by group, and never take email as identity without `email_verified`.
 
 **Clause:** JupyterHub shall sign users in with GenericOAuthenticator, admit by group, and never take email as identity without email_verified.
 
-### FR-42: GOVANL-REQ-42 ← GOVANL-CAP-8
+### FR-140: GOVANL-REQ-42 ← GOVANL-CAP-8
 
 PRD line `E08-L02`. A hub restart shall leave running notebooks reachable through the split CHP.
 
 **Clause:** A hub restart shall leave running notebooks reachable through the split CHP.
 
-### FR-43: GOVANL-REQ-43 ← GOVANL-CAP-8
+### FR-141: GOVANL-REQ-43 ← GOVANL-CAP-8
 
 PRD line `E08-L03`. Spawned pods shall run in `platform-compute` as `workload-runner` and fail to reach the Kubernetes API.
 
 **Clause:** Spawned pods shall run in platform-compute as workload-runner and fail to reach the Kubernetes API.
 
-### FR-44: GOVANL-REQ-44 ← GOVANL-CAP-8
+### FR-142: GOVANL-REQ-44 ← GOVANL-CAP-8
 
 PRD line `E08-L04`. jhub-apps shall publish an app shared by group, with the public toggle disabled by the estate overlay.
 
 **Clause:** jhub-apps shall publish an app shared by group, with the public toggle disabled by the estate overlay.
 
-### FR-45: GOVANL-REQ-45 ← GOVANL-CAP-8
+### FR-143: GOVANL-REQ-45 ← GOVANL-CAP-8
 
 PRD line `E08-L05`. The hub pages shall carry the theme and meet WCAG 2.2 AA.
 
 **Clause:** The hub pages shall carry the theme and meet WCAG 2.2 AA.
 
-### FR-46: GOVANL-REQ-46 ← GOVANL-CAP-8
+### FR-144: GOVANL-REQ-46 ← GOVANL-CAP-8
 
 PRD line `E08-L06`. Every user image shall include jupyterlab-git, nbdime and nbstripout, and a commit shall carry no cell output.
 
 **Clause:** Every user image shall include jupyterlab-git, nbdime and nbstripout.
 
-### FR-47: GOVANL-REQ-47 ← GOVANL-CAP-8
+### FR-145: GOVANL-REQ-47 ← GOVANL-CAP-8
 
 PRD line `E08-L06`. Every user image shall include jupyterlab-git, nbdime and nbstripout, and a commit shall carry no cell output.
 
 **Clause:** A commit from a notebook shall carry no cell output.
 
-### FR-48: GOVANL-REQ-48 ← GOVANL-CAP-8
+### FR-146: GOVANL-REQ-48 ← GOVANL-CAP-8
 
 PRD line `E08-L07`. WHEN `ENABLE_NEBI_DYNAMIC_ENVS` is ON, the spawner shall list nebi environments; WHEN OFF, the static image list.
 
 **Clause:** WHEN ENABLE_NEBI_DYNAMIC_ENVS is ON, the spawner shall list nebi environments; WHEN OFF, the static image list.
 
-### FR-49: GOVANL-REQ-49 ← GOVANL-CAP-9
+### FR-147: GOVANL-REQ-49 ← GOVANL-CAP-9
 
 PRD line `E09-L01`. The Airflow control plane shall run in `platform-core` and every task pod in `platform-compute` as `workload-runner`.
 
 **Clause:** The Airflow control plane shall run in platform-core and every task pod in platform-compute as workload-runner.
 
-### FR-50: GOVANL-REQ-50 ← GOVANL-CAP-9
+### FR-148: GOVANL-REQ-50 ← GOVANL-CAP-9
 
 PRD line `E09-L02`. DAGs shall load from `S3ArchiveDagBundle` with credentials only in a Connection.
 
 **Clause:** DAGs shall load from S3ArchiveDagBundle with credentials only in a Connection.
 
-### FR-51: GOVANL-REQ-51 ← GOVANL-CAP-9
+### FR-149: GOVANL-REQ-51 ← GOVANL-CAP-9
 
 PRD line `E09-L03`. Every DAG shall declare `schedule=None`; a DAG that does not shall fail the bundle lint.
 
 **Clause:** Every DAG shall declare schedule=None.
 
-### FR-52: GOVANL-REQ-52 ← GOVANL-CAP-9
+### FR-150: GOVANL-REQ-52 ← GOVANL-CAP-9
 
 PRD line `E09-L03`. Every DAG shall declare `schedule=None`; a DAG that does not shall fail the bundle lint.
 
 **Clause:** A DAG that does not declare schedule=None shall fail the bundle lint.
 
-### FR-53: GOVANL-REQ-53 ← GOVANL-CAP-9
+### FR-151: GOVANL-REQ-53 ← GOVANL-CAP-9
 
 PRD line `E09-L04`. Each task run shall write one OpenLineage event object to the `openlineage/` prefix.
 
 **Clause:** Each task run shall write one OpenLineage event object to the openlineage/ prefix.
 
-### FR-54: GOVANL-REQ-54 ← GOVANL-CAP-9
+### FR-152: GOVANL-REQ-54 ← GOVANL-CAP-9
 
 PRD line `E09-L05`. WHEN `enable_openlineage_receiver` is ON, events shall also land in a partitioned JSONB table whose partitions older than 90 days are dropped.
 
 **Clause:** WHEN enable_openlineage_receiver is ON, events shall also land in a partitioned JSONB table whose partitions older than 90 days drop.
 
-### FR-55: GOVANL-REQ-55 ← GOVANL-CAP-9
+### FR-153: GOVANL-REQ-55 ← GOVANL-CAP-9
 
 PRD line `E09-L06`. WHEN an AutoSys HTTP job posts a DAG run with a client-credentials JWT, Airflow shall start one run and return its id.
 
 **Clause:** WHEN an AutoSys HTTP job posts a DAG run with a client-credentials JWT, Airflow shall start one run and return its id.
 
-### FR-56: GOVANL-REQ-56 ← GOVANL-CAP-9
+### FR-154: GOVANL-REQ-56 ← GOVANL-CAP-9
 
 PRD line `E09-L07`. IF the token is missing, expired or lacks the scheduler group, THEN the trigger shall return 401 or 403 and start nothing.
 
 **Clause:** IF the token is missing, expired or lacks the scheduler group, THEN the trigger shall return 401 or 403 and start nothing.
 
-### FR-57: GOVANL-REQ-57 ← GOVANL-CAP-10
+### FR-155: GOVANL-REQ-57 ← GOVANL-CAP-10
 
 PRD line `E10-L01`. WHEN ON, a POST with an `Idempotency-Key` shall start one DAG run and return its id.
 
 **Clause:** WHEN the AutoSys proxy is ON, a POST with an Idempotency-Key shall start one DAG run and return its id.
 
-### FR-58: GOVANL-REQ-58 ← GOVANL-CAP-10
+### FR-156: GOVANL-REQ-58 ← GOVANL-CAP-10
 
 PRD line `E10-L02`. A repeat with the same key shall return the same run id and start nothing.
 
 **Clause:** A repeat with the same key shall return the same run id and start nothing.
 
-### FR-59: GOVANL-REQ-59 ← GOVANL-CAP-10
+### FR-157: GOVANL-REQ-59 ← GOVANL-CAP-10
 
 PRD line `E10-L03`. A status call shall return the run's end state in the form AutoSys's `success_criteria_json` reads.
 
 **Clause:** A status call shall return the run's end state in the form AutoSys's success_criteria_json reads.
 
-### FR-60: GOVANL-REQ-60 ← GOVANL-CAP-10
+### FR-158: GOVANL-REQ-60 ← GOVANL-CAP-10
 
 PRD line `E10-L04`. WHEN OFF, the proxy routes shall return 404.
 
 **Clause:** WHEN the AutoSys proxy is OFF, the proxy routes shall return 404.
 
-### FR-61: GOVANL-REQ-61 ← GOVANL-CAP-11
+### FR-159: GOVANL-REQ-61 ← GOVANL-CAP-11
 
 PRD line `E11-L01`. Superset 6.1 shall build from the hybrid lock: compiled dependencies from conda-forge, `apache-superset==6.1.0` from the JFrog PyPI remote.
 
 **Clause:** Superset 6.1 shall build from the hybrid lock: compiled dependencies from conda-forge, apache-superset==6.1.0 from the JFrog PyPI remote.
 
-### FR-62: GOVANL-REQ-62 ← GOVANL-CAP-11
+### FR-160: GOVANL-REQ-62 ← GOVANL-CAP-11
 
 PRD line `E11-L02`. Superset shall sign users in through the IdP and map roles from groups.
 
 **Clause:** Superset shall sign users in through the IdP and map roles from groups.
 
-### FR-63: GOVANL-REQ-63 ← GOVANL-CAP-11
+### FR-161: GOVANL-REQ-63 ← GOVANL-CAP-11
 
 PRD line `E11-L03`. IF `SUPERSET_SECRET_KEY` is unset or the default, THEN Superset shall refuse to start.
 
 **Clause:** IF SUPERSET_SECRET_KEY is unset or the default, THEN Superset shall refuse to start.
 
-### FR-64: GOVANL-REQ-64 ← GOVANL-CAP-12
+### FR-162: GOVANL-REQ-64 ← GOVANL-CAP-12
 
 PRD line `E12-L01`. nebari-frames shall serve over OIDC and MCP and read skills from skillsctl.
 
 **Clause:** nebari-frames shall serve over OIDC and MCP and read skills from skillsctl.
 
-### FR-65: GOVANL-REQ-65 ← GOVANL-CAP-13
+### FR-163: GOVANL-REQ-65 ← GOVANL-CAP-13
 
 PRD line `E13-L01`. The collector shall report image digest, package manifest and lineage pointer per workload using a namespaced Role only.
 
 **Clause:** The collector shall report image digest, package manifest and lineage pointer per workload using a namespaced Role only.
 
-### FR-66: GOVANL-REQ-66 ← GOVANL-CAP-13
+### FR-164: GOVANL-REQ-66 ← GOVANL-CAP-13
 
 PRD line `E13-L02`. IF it is given a cluster-scoped permission, THEN the admission tier shall fail.
 
 **Clause:** IF the collector is given a cluster-scoped permission, THEN the admission tier shall fail.
 
-### FR-67: GOVANL-REQ-67 ← GOVANL-CAP-14
+### FR-165: GOVANL-REQ-67 ← GOVANL-CAP-14
 
 PRD line `E14-L01`. Every service shall read its database, cache, storage, lineage transport and sign-in mode from settings, and the core shall hold no profile-specific branch outside its settings modules.
 
 **Clause:** Every service shall read its database, cache, storage, lineage transport and sign-in mode from settings.
 
-### FR-68: GOVANL-REQ-68 ← GOVANL-CAP-14
+### FR-166: GOVANL-REQ-68 ← GOVANL-CAP-14
 
 PRD line `E14-L01`. Every service shall read its database, cache, storage, lineage transport and sign-in mode from settings, and the core shall hold no profile-specific branch outside its settings modules.
 
 **Clause:** The core shall hold no profile-specific branch outside its settings modules.
 
-### FR-69: GOVANL-REQ-69 ← GOVANL-CAP-14
+### FR-167: GOVANL-REQ-69 ← GOVANL-CAP-14
 
 PRD line `E14-L02`. IF the profile is not `desktop` and a setting selects dummy sign-in, SQLite, a local cache or a file store, THEN the service shall refuse to start and name the setting.
 
 **Clause:** IF a non-desktop profile selects dummy sign-in, SQLite, local cache or a file store, THEN the service shall refuse to start and name it.
 
-### FR-70: GOVANL-REQ-70 ← GOVANL-CAP-14
+### FR-168: GOVANL-REQ-70 ← GOVANL-CAP-14
 
 PRD line `E14-L03`. WHEN a developer with only pixi runs `pixi run dev-init` and `pixi run dev-up` on Linux, macOS or WSL2, every desktop service shall be ready on `localhost`, from conda-forge and the local channel only, within OKR-8.
 
 **Clause:** WHEN a developer with only pixi runs dev-init and dev-up, every desktop service shall start on localhost within OKR-8.
 
-### FR-71: GOVANL-REQ-71 ← GOVANL-CAP-14
+### FR-169: GOVANL-REQ-71 ← GOVANL-CAP-14
 
 PRD line `E14-L04`. The desktop profile shall serve the local channel from a folder indexed by `rattler-index` and every store from a local folder through fsspec; OCI bundles shall be stubbed.
 
 **Clause:** The desktop profile shall serve the local channel from a folder indexed by rattler-index and every store from a local folder through fsspec.
 
-### FR-72: GOVANL-REQ-72 ← GOVANL-CAP-14
+### FR-170: GOVANL-REQ-72 ← GOVANL-CAP-14
 
 PRD line `E14-L04`. The desktop profile shall serve the local channel from a folder indexed by `rattler-index` and every store from a local folder through fsspec; OCI bundles shall be stubbed.
 
 **Clause:** The desktop profile shall stub OCI bundles.
 
-### FR-73: GOVANL-REQ-73 ← GOVANL-CAP-14
+### FR-171: GOVANL-REQ-73 ← GOVANL-CAP-14
 
 PRD line `E14-L05`. Django, JupyterHub, Airflow 3 and Superset shall each migrate an empty SQLite file and pass a smoke scenario, and each limit that research Q9 records shall be stated in the developer guide.
 
 **Clause:** Django, JupyterHub, Airflow 3 and Superset shall each migrate an empty SQLite file and pass a smoke scenario.
 
-### FR-74: GOVANL-REQ-74 ← GOVANL-CAP-14
+### FR-172: GOVANL-REQ-74 ← GOVANL-CAP-14
 
 PRD line `E14-L05`. Django, JupyterHub, Airflow 3 and Superset shall each migrate an empty SQLite file and pass a smoke scenario, and each limit that research Q9 records shall be stated in the developer guide.
 
 **Clause:** The developer guide shall state each SQLite limit that research Q9 records.
 
-### FR-75: GOVANL-REQ-75 ← GOVANL-CAP-14
+### FR-173: GOVANL-REQ-75 ← GOVANL-CAP-14
 
 PRD line `E14-L06`. A developer shall sign in by dummy sign-in (option A), or, WHEN `enable_portal_local_oidc_provider` is on, through the portal as an OIDC provider to the hub, Airflow and Superset (option B).
 
 **Clause:** A developer shall sign in by dummy sign-in, or through the portal as a local OIDC provider when enable_portal_local_oidc_provider is on.
 
-### FR-76: GOVANL-REQ-76 ← GOVANL-CAP-14
+### FR-174: GOVANL-REQ-76 ← GOVANL-CAP-14
 
 PRD line `E14-L07`. WHEN a DAG is triggered by the airflow CLI or by the AutoSys proxy pointed at local Airflow, it shall run on LocalExecutor from a LocalDagBundle and write one lineage event per task to a local folder.
 
 **Clause:** WHEN a DAG is triggered by the airflow CLI or the AutoSys proxy on local Airflow, it shall run on LocalExecutor from a LocalDagBundle.
 
-### FR-77: GOVANL-REQ-77 ← GOVANL-CAP-14
+### FR-175: GOVANL-REQ-77 ← GOVANL-CAP-14
 
 PRD line `E14-L08`. The acceptance suites shall run against a `local` target that deselects every `@estate_only` scenario and lists what it deselected, and the profile shall hold NFR-13.
 
 **Clause:** The acceptance suites shall run against a local target that deselects every estate_only scenario and lists what it deselected.
 
-### FR-78: GOVANL-REQ-78 ← GOVANL-CAP-14
+### FR-176: GOVANL-REQ-78 ← GOVANL-CAP-14
 
 PRD line `E14-L08`. The acceptance suites shall run against a `local` target that deselects every `@estate_only` scenario and lists what it deselected, and the profile shall hold NFR-13.
 
 **Clause:** The desktop profile shall hold NFR-13.
 
-### FR-79: GOVANL-REQ-79 ← GOVANL-CAP-14
+### FR-177: GOVANL-REQ-79 ← GOVANL-CAP-14
 
 PRD line `E14-L09`. A developer guide shall take a new developer from a fresh clone to a passing `pixi run dev-test` and say why Windows runs through WSL2.
 
 **Clause:** A developer guide shall take a new developer from a fresh clone to passing pixi run dev-test and say why Windows uses WSL2.
 
-**FR space:** FR-1 to FR-79 registered. FR-80 is the next free id.
+**FR space:** FR-99 to FR-177 registered. FR-178 is the next free id. These ids start after STEWRD FR-98 so the steward initiative ticket holds each FR once.
 
 ## Alternatives considered
 
@@ -1077,6 +1077,6 @@ PRD line `E14-L09`. A developer guide shall take a new developer from a fresh cl
 
 ## Currency reconciliation — 2026-12-28 (Wave 2 ID regeneration)
 
-*Chain-currency cascade (spec → PRD): the steward initiative minted GOVANL-REQ-1 to GOVANL-REQ-79 on 2026-12-28 from the 69 epic-map lines, Wave 2 hand-off: "refresh from main, regenerate ticket IDs, clear conflicts, and revisit the PRD, architecture, and stories." Ten PRD lines that held two `shall` clauses each minted two REQ ids. FR-1 to FR-79 are registered above; each FR keeps the PRD line's detail and names its GOVANL-REQ id. Epic and Story covers now cite those REQ ids. GOVANL-CAP-1 to GOVANL-CAP-14 and Epics 226 to 239 are unchanged. Locked ADRs, the desktop profile, the companion recipes PR #61 inventory facts and the Feature Flag Pre-Build Gates stay. `updated:` stays 2026-12-28.*
+*Chain-currency cascade (spec → PRD): the steward initiative minted GOVANL-REQ-1 to GOVANL-REQ-79 on 2026-12-28 from the 69 epic-map lines, Wave 2 hand-off: "refresh from main, regenerate ticket IDs, clear conflicts, and revisit the PRD, architecture, and stories." Ten PRD lines that held two `shall` clauses each minted two REQ ids. FR-99 to FR-177 are registered above; each FR keeps the PRD line's detail and names its GOVANL-REQ id. Epic and Story covers now cite those REQ ids. GOVANL-CAP-1 to GOVANL-CAP-14 and Epics 226 to 239 are unchanged. Locked ADRs, the desktop profile, the companion recipes PR #61 inventory facts and the Feature Flag Pre-Build Gates stay. `updated:` stays 2026-12-28.*
 
 **Content changed:** FR register; epic-map citations; this section.

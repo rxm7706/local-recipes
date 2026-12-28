@@ -22,8 +22,8 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Requirements
 
-- GOVANL-REQ-4 (FR-4): Every image shall build from Containerfile.pixi-ubi9 and a pixi.lock, and write the package-manifest JSON. ← GOVANL-CAP-1
-- GOVANL-REQ-5 (FR-5): Every image shall run as an arbitrary UID in group 0 with writable paths group-owned by 0. ← GOVANL-CAP-1
+- GOVANL-REQ-4 (FR-102): Every image shall build from Containerfile.pixi-ubi9 and a pixi.lock, and write the package-manifest JSON. ← GOVANL-CAP-1
+- GOVANL-REQ-5 (FR-103): Every image shall run as an arbitrary UID in group 0 with writable paths group-owned by 0. ← GOVANL-CAP-1
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_226_3"` exits 0: SUP-06 (Every image writes its package manifest); SUP-07 (Every image runs as an arbitrary UID in group 0); SUP-08 (The manifest matches the lock it was built from); SUP-15 (An image that writes a root-owned path fails the arbitrary-UID check); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

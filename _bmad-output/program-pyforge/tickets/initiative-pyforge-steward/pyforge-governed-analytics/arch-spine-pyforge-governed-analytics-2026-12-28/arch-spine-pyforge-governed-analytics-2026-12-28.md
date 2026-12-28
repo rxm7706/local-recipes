@@ -447,4 +447,4 @@ TypeScript visual-diff suite; Marquez (Wave 3 option); GPU profiles; multi-clust
 
 ## Currency reconciliation — 2026-12-28 (Wave 2 ID regeneration)
 
-*Chain-currency cascade (PRD → spine): the PRD registered FR-1 to FR-79 and the Test citations now name the GOVANL-REQ ids beside the PRD line ids. No AD is amended. Locked pyforge-governed-analytics:AD-1 to pyforge-governed-analytics:AD-11 stay ADR-01 to ADR-11. The desktop profile stays pyforge-governed-analytics:AD-25 to pyforge-governed-analytics:AD-28. Companion recipes PR #61 facts stay. `updated:` stays 2026-12-28.*
+*Chain-currency cascade (PRD → spine): the PRD registered FR-99 to FR-177 and the Test citations now name the GOVANL-REQ ids beside the PRD line ids. No AD is amended. Locked pyforge-governed-analytics:AD-1 to pyforge-governed-analytics:AD-11 stay ADR-01 to ADR-11. The desktop profile stays pyforge-governed-analytics:AD-25 to pyforge-governed-analytics:AD-28. Companion recipes PR #61 facts stay. `updated:` stays 2026-12-28.*

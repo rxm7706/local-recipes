@@ -22,8 +22,8 @@ The Wave 0 test-harness Story: pytest, pytest-bdd and pytest-playwright with pag
 
 ## Requirements
 
-- GOVANL-REQ-9 (FR-9): The harness shall run every .feature file against a --target of ci, microshift or deployed. ← GOVANL-CAP-2
-- GOVANL-REQ-10 (FR-10): The harness shall report every scenario that lacks a Story, level, priority or flag-state tag, and fail the run. ← GOVANL-CAP-2
+- GOVANL-REQ-9 (FR-107): The harness shall run every .feature file against a --target of ci, microshift or deployed. ← GOVANL-CAP-2
+- GOVANL-REQ-10 (FR-108): The harness shall report every scenario that lacks a Story, level, priority or flag-state tag, and fail the run. ← GOVANL-CAP-2
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_227_1"` exits 0: HAR-01 (An unimplemented scenario runs red); HAR-02 (A scenario without its tags fails the run); HAR-03 (Each run writes a report readers can trace); HAR-04 (A retried pass is reported as a flake); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

@@ -22,9 +22,9 @@ The ga-superset image builds from the hybrid lock; Superset signs users in throu
 
 ## Requirements
 
-- GOVANL-REQ-61 (FR-61): Superset 6.1 shall build from the hybrid lock: compiled dependencies from conda-forge, apache-superset==6.1.0 from the JFrog PyPI remote. ← GOVANL-CAP-11
-- GOVANL-REQ-62 (FR-62): Superset shall sign users in through the IdP and map roles from groups. ← GOVANL-CAP-11
-- GOVANL-REQ-63 (FR-63): IF SUPERSET_SECRET_KEY is unset or the default, THEN Superset shall refuse to start. ← GOVANL-CAP-11
+- GOVANL-REQ-61 (FR-159): Superset 6.1 shall build from the hybrid lock: compiled dependencies from conda-forge, apache-superset==6.1.0 from the JFrog PyPI remote. ← GOVANL-CAP-11
+- GOVANL-REQ-62 (FR-160): Superset shall sign users in through the IdP and map roles from groups. ← GOVANL-CAP-11
+- GOVANL-REQ-63 (FR-161): IF SUPERSET_SECRET_KEY is unset or the default, THEN Superset shall refuse to start. ← GOVANL-CAP-11
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_236_1"` exits 0: SST-01 (An analyst signs in and gets her role from groups); SST-02 (A dashboard loads faster from cache); SST-03 (Superset refuses a default secret key); SST-04 (A user without the analysts group is refused); SST-05 (The image takes Superset from PyPI and compiled parts from conda-forge); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

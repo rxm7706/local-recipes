@@ -35,16 +35,16 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 Each line below, but the copy of the parent's line, binds the epic to what the PRD states there; those words govern. A Story that covers a line owes all of what governs it, whether or not its checks name each condition. Where several Stories cover one line, they owe it together.
 
 - GOVANL-CAP-2: The product shall prove every user journey by automated acceptance scenarios, admit every manifest under restricted-v2 and refuse any overlay that breaks its contract. (E02)
-- GOVANL-REQ-9 (FR-9): The harness shall run every .feature file against a --target of ci, microshift or deployed. ← GOVANL-CAP-2
-- GOVANL-REQ-10 (FR-10): The harness shall report every scenario that lacks a Story, level, priority or flag-state tag, and fail the run. ← GOVANL-CAP-2
-- GOVANL-REQ-11 (FR-11): In CI, a Keycloak realm shall stand in for the IdP with a device grant, a client-credentials client and test users in named groups. ← GOVANL-CAP-2
-- GOVANL-REQ-12 (FR-12): Every rendered manifest of the base and each overlay shall be admitted under restricted-v2 on MicroShift. ← GOVANL-CAP-2
-- GOVANL-REQ-13 (FR-13): IF a manifest sets a fixed UID, privilege, a capability or a cluster-scoped kind, THEN the admission tier shall fail and name it. ← GOVANL-CAP-2
-- GOVANL-REQ-14 (FR-14): A schema shall list every overlay key. ← GOVANL-CAP-2
-- GOVANL-REQ-15 (FR-15): The pre-apply check shall refuse a missing or malformed overlay key by name. ← GOVANL-CAP-2
-- GOVANL-REQ-16 (FR-16): IF an estate-specific value appears outside deploy/overlays/estate/, THEN the boundary check shall fail with file and line. ← GOVANL-CAP-2
-- GOVANL-REQ-17 (FR-17): The single-namespace overlay shall render the same workload-runner account and NetworkPolicies as the two-namespace base. ← GOVANL-CAP-2
-- GOVANL-REQ-18 (FR-18): The base shall create workload-runner without a token mount, default-deny NetworkPolicies and the CA bundle. ← GOVANL-CAP-2
+- GOVANL-REQ-9 (FR-107): The harness shall run every .feature file against a --target of ci, microshift or deployed. ← GOVANL-CAP-2
+- GOVANL-REQ-10 (FR-108): The harness shall report every scenario that lacks a Story, level, priority or flag-state tag, and fail the run. ← GOVANL-CAP-2
+- GOVANL-REQ-11 (FR-109): In CI, a Keycloak realm shall stand in for the IdP with a device grant, a client-credentials client and test users in named groups. ← GOVANL-CAP-2
+- GOVANL-REQ-12 (FR-110): Every rendered manifest of the base and each overlay shall be admitted under restricted-v2 on MicroShift. ← GOVANL-CAP-2
+- GOVANL-REQ-13 (FR-111): IF a manifest sets a fixed UID, privilege, a capability or a cluster-scoped kind, THEN the admission tier shall fail and name it. ← GOVANL-CAP-2
+- GOVANL-REQ-14 (FR-112): A schema shall list every overlay key. ← GOVANL-CAP-2
+- GOVANL-REQ-15 (FR-113): The pre-apply check shall refuse a missing or malformed overlay key by name. ← GOVANL-CAP-2
+- GOVANL-REQ-16 (FR-114): IF an estate-specific value appears outside deploy/overlays/estate/, THEN the boundary check shall fail with file and line. ← GOVANL-CAP-2
+- GOVANL-REQ-17 (FR-115): The single-namespace overlay shall render the same workload-runner account and NetworkPolicies as the two-namespace base. ← GOVANL-CAP-2
+- GOVANL-REQ-18 (FR-116): The base shall create workload-runner without a token mount, default-deny NetworkPolicies and the CA bundle. ← GOVANL-CAP-2
 
 ## Story Coverage Matrix
 

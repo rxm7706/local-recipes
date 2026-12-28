@@ -22,8 +22,8 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Requirements
 
-- GOVANL-REQ-77 (FR-77): The acceptance suites shall run against a local target that deselects every estate_only scenario and lists what it deselected. ← GOVANL-CAP-14
-- GOVANL-REQ-78 (FR-78): The desktop profile shall hold NFR-13. ← GOVANL-CAP-14
+- GOVANL-REQ-77 (FR-175): The acceptance suites shall run against a local target that deselects every estate_only scenario and lists what it deselected. ← GOVANL-CAP-14
+- GOVANL-REQ-78 (FR-176): The desktop profile shall hold NFR-13. ← GOVANL-CAP-14
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target local -m "story_239_7"` exits 0: DSK-23 (The local target deselects every estate-only scenario and lists it); DSK-24 (The desktop stays inside 8 GB with every service and one notebook); DSK-25 (The local suite finishes inside the inner-loop budget); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_239_7"` exits 0 for the selection check.
 

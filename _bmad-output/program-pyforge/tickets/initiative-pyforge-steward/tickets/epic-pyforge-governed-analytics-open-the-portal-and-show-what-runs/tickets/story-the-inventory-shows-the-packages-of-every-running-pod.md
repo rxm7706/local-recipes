@@ -22,9 +22,9 @@ With `enable_nebi_pkg_inventory` on, operators see per pod the packages of its m
 
 ## Requirements
 
-- GOVANL-REQ-34 (FR-34): WHEN enable_nebi_pkg_inventory is ON, the inventory shall list per pod the packages of its manifest, read through a read-only API role. ← GOVANL-CAP-6
-- GOVANL-REQ-35 (FR-35): The inventory shall mark a pod whose manifest differs from its lock. ← GOVANL-CAP-6
-- GOVANL-REQ-36 (FR-36): IF the API read is denied or times out, THEN the inventory shall say so and return 200, not an error page. ← GOVANL-CAP-6
+- GOVANL-REQ-34 (FR-132): WHEN enable_nebi_pkg_inventory is ON, the inventory shall list per pod the packages of its manifest, read through a read-only API role. ← GOVANL-CAP-6
+- GOVANL-REQ-35 (FR-133): The inventory shall mark a pod whose manifest differs from its lock. ← GOVANL-CAP-6
+- GOVANL-REQ-36 (FR-134): IF the API read is denied or times out, THEN the inventory shall say so and return 200, not an error page. ← GOVANL-CAP-6
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_231_3 and flag_on"` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_231_3 and flag_off"` each exit 0: INV-01 (The inventory lists each pod's packages); INV-02 (A pod whose manifest differs from its lock is marked first); INV-03 (A denied API read gives a notice, not an error); INV-04 (The inventory is absent when the switch is off); INV-05 (A non-operator cannot open the inventory); INV-06 (The inventory loads 500 pods in 3 seconds); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

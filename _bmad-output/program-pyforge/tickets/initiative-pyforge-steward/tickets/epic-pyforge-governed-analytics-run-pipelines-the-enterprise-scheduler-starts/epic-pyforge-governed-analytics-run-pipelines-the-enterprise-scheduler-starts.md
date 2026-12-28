@@ -33,14 +33,14 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 Each line below, but the copy of the parent's line, binds the epic to what the PRD states there; those words govern. A Story that covers a line owes all of what governs it, whether or not its checks name each condition. Where several Stories cover one line, they owe it together.
 
 - GOVANL-CAP-9: The product shall run Airflow DAGs that the enterprise scheduler starts, with lineage written to S3. (E09)
-- GOVANL-REQ-49 (FR-49): The Airflow control plane shall run in platform-core and every task pod in platform-compute as workload-runner. ← GOVANL-CAP-9
-- GOVANL-REQ-50 (FR-50): DAGs shall load from S3ArchiveDagBundle with credentials only in a Connection. ← GOVANL-CAP-9
-- GOVANL-REQ-51 (FR-51): Every DAG shall declare schedule=None. ← GOVANL-CAP-9
-- GOVANL-REQ-52 (FR-52): A DAG that does not declare schedule=None shall fail the bundle lint. ← GOVANL-CAP-9
-- GOVANL-REQ-53 (FR-53): Each task run shall write one OpenLineage event object to the openlineage/ prefix. ← GOVANL-CAP-9
-- GOVANL-REQ-54 (FR-54): WHEN enable_openlineage_receiver is ON, events shall also land in a partitioned JSONB table whose partitions older than 90 days drop. ← GOVANL-CAP-9
-- GOVANL-REQ-55 (FR-55): WHEN an AutoSys HTTP job posts a DAG run with a client-credentials JWT, Airflow shall start one run and return its id. ← GOVANL-CAP-9
-- GOVANL-REQ-56 (FR-56): IF the token is missing, expired or lacks the scheduler group, THEN the trigger shall return 401 or 403 and start nothing. ← GOVANL-CAP-9
+- GOVANL-REQ-49 (FR-147): The Airflow control plane shall run in platform-core and every task pod in platform-compute as workload-runner. ← GOVANL-CAP-9
+- GOVANL-REQ-50 (FR-148): DAGs shall load from S3ArchiveDagBundle with credentials only in a Connection. ← GOVANL-CAP-9
+- GOVANL-REQ-51 (FR-149): Every DAG shall declare schedule=None. ← GOVANL-CAP-9
+- GOVANL-REQ-52 (FR-150): A DAG that does not declare schedule=None shall fail the bundle lint. ← GOVANL-CAP-9
+- GOVANL-REQ-53 (FR-151): Each task run shall write one OpenLineage event object to the openlineage/ prefix. ← GOVANL-CAP-9
+- GOVANL-REQ-54 (FR-152): WHEN enable_openlineage_receiver is ON, events shall also land in a partitioned JSONB table whose partitions older than 90 days drop. ← GOVANL-CAP-9
+- GOVANL-REQ-55 (FR-153): WHEN an AutoSys HTTP job posts a DAG run with a client-credentials JWT, Airflow shall start one run and return its id. ← GOVANL-CAP-9
+- GOVANL-REQ-56 (FR-154): IF the token is missing, expired or lacks the scheduler group, THEN the trigger shall return 401 or 403 and start nothing. ← GOVANL-CAP-9
 
 ## Story Coverage Matrix
 

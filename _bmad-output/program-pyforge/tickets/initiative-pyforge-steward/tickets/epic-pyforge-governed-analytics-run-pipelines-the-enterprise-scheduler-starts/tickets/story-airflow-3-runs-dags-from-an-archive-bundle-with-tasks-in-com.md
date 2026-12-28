@@ -22,10 +22,10 @@ Airflow 3.4.1 with KubernetesExecutor (tasks in platform-compute as workload-run
 
 ## Requirements
 
-- GOVANL-REQ-49 (FR-49): The Airflow control plane shall run in platform-core and every task pod in platform-compute as workload-runner. ← GOVANL-CAP-9
-- GOVANL-REQ-50 (FR-50): DAGs shall load from S3ArchiveDagBundle with credentials only in a Connection. ← GOVANL-CAP-9
-- GOVANL-REQ-51 (FR-51): Every DAG shall declare schedule=None. ← GOVANL-CAP-9
-- GOVANL-REQ-52 (FR-52): A DAG that does not declare schedule=None shall fail the bundle lint. ← GOVANL-CAP-9
+- GOVANL-REQ-49 (FR-147): The Airflow control plane shall run in platform-core and every task pod in platform-compute as workload-runner. ← GOVANL-CAP-9
+- GOVANL-REQ-50 (FR-148): DAGs shall load from S3ArchiveDagBundle with credentials only in a Connection. ← GOVANL-CAP-9
+- GOVANL-REQ-51 (FR-149): Every DAG shall declare schedule=None. ← GOVANL-CAP-9
+- GOVANL-REQ-52 (FR-150): A DAG that does not declare schedule=None shall fail the bundle lint. ← GOVANL-CAP-9
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_234_1"` exits 0: AFL-01 (Tasks run in compute as workload-runner); AFL-02 (DAGs load from the archive bundle); AFL-03 (A DAG with its own schedule fails the lint); AFL-04 (A data engineer signs in to Airflow through the gateway); AFL-05 (A user without the pipelines group is refused); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

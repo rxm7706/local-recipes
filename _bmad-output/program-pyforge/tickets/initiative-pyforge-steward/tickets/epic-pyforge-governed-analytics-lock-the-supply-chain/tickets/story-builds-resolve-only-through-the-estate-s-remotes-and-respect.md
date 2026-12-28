@@ -22,8 +22,8 @@ The pixi and rattler-build configuration takes Conda, PyPI, npm and Go from the 
 
 ## Requirements
 
-- GOVANL-REQ-2 (FR-2): The build configuration shall resolve Conda, PyPI, npm and Go only through the remotes the overlay names. ← GOVANL-CAP-1
-- GOVANL-REQ-3 (FR-3): IF a solve or fetch reaches a host outside the configured remotes, THEN the build shall fail and name the host. ← GOVANL-CAP-1
+- GOVANL-REQ-2 (FR-100): The build configuration shall resolve Conda, PyPI, npm and Go only through the remotes the overlay names. ← GOVANL-CAP-1
+- GOVANL-REQ-3 (FR-101): IF a solve or fetch reaches a host outside the configured remotes, THEN the build shall fail and name the host. ← GOVANL-CAP-1
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_226_2"` exits 0: SUP-03 (A build resolves only through the configured remotes); SUP-04 (A fetch outside the remotes fails by host); SUP-05 (A lock below a security floor is refused); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

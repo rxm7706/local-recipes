@@ -33,10 +33,10 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 Each line below, but the copy of the parent's line, binds the epic to what the PRD states there; those words govern. A Story that covers a line owes all of what governs it, whether or not its checks name each condition. Where several Stories cover one line, they owe it together.
 
 - GOVANL-CAP-10: The product shall, when switched on, bridge AutoSys to Airflow so that a retried call starts one run. (E10)
-- GOVANL-REQ-57 (FR-57): WHEN the AutoSys proxy is ON, a POST with an Idempotency-Key shall start one DAG run and return its id. ← GOVANL-CAP-10
-- GOVANL-REQ-58 (FR-58): A repeat with the same key shall return the same run id and start nothing. ← GOVANL-CAP-10
-- GOVANL-REQ-59 (FR-59): A status call shall return the run's end state in the form AutoSys's success_criteria_json reads. ← GOVANL-CAP-10
-- GOVANL-REQ-60 (FR-60): WHEN the AutoSys proxy is OFF, the proxy routes shall return 404. ← GOVANL-CAP-10
+- GOVANL-REQ-57 (FR-155): WHEN the AutoSys proxy is ON, a POST with an Idempotency-Key shall start one DAG run and return its id. ← GOVANL-CAP-10
+- GOVANL-REQ-58 (FR-156): A repeat with the same key shall return the same run id and start nothing. ← GOVANL-CAP-10
+- GOVANL-REQ-59 (FR-157): A status call shall return the run's end state in the form AutoSys's success_criteria_json reads. ← GOVANL-CAP-10
+- GOVANL-REQ-60 (FR-158): WHEN the AutoSys proxy is OFF, the proxy routes shall return 404. ← GOVANL-CAP-10
 
 ## Story Coverage Matrix
 

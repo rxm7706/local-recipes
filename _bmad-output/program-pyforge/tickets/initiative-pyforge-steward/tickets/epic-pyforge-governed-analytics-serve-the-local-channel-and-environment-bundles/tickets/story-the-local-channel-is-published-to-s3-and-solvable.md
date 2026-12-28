@@ -22,8 +22,8 @@ CI publishes the local channel with `rattler-index s3`, writing repodata, its zs
 
 ## Requirements
 
-- GOVANL-REQ-19 (FR-19): WHEN CI publishes, rattler-index s3 shall write repodata, its zst form and sharded index to the channel prefix. ← GOVANL-CAP-3
-- GOVANL-REQ-20 (FR-20): pixi shall resolve the local channel from the URL the overlay names. ← GOVANL-CAP-3
+- GOVANL-REQ-19 (FR-117): WHEN CI publishes, rattler-index s3 shall write repodata, its zst form and sharded index to the channel prefix. ← GOVANL-CAP-3
+- GOVANL-REQ-20 (FR-118): pixi shall resolve the local channel from the URL the overlay names. ← GOVANL-CAP-3
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_228_1"` exits 0: CHN-01 (Publishing indexes the channel in S3); CHN-02 (pixi solves from the S3 channel); CHN-03 (A publish without credentials leaves the index unchanged); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

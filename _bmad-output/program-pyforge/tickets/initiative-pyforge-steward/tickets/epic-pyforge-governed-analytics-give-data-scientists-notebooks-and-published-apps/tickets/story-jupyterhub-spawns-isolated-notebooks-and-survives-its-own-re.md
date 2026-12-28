@@ -22,9 +22,9 @@ JupyterHub 6.3 with GenericOAuthenticator (groups, never unverified email), Kube
 
 ## Requirements
 
-- GOVANL-REQ-41 (FR-41): JupyterHub shall sign users in with GenericOAuthenticator, admit by group, and never take email as identity without email_verified. ← GOVANL-CAP-8
-- GOVANL-REQ-42 (FR-42): A hub restart shall leave running notebooks reachable through the split CHP. ← GOVANL-CAP-8
-- GOVANL-REQ-43 (FR-43): Spawned pods shall run in platform-compute as workload-runner and fail to reach the Kubernetes API. ← GOVANL-CAP-8
+- GOVANL-REQ-41 (FR-139): JupyterHub shall sign users in with GenericOAuthenticator, admit by group, and never take email as identity without email_verified. ← GOVANL-CAP-8
+- GOVANL-REQ-42 (FR-140): A hub restart shall leave running notebooks reachable through the split CHP. ← GOVANL-CAP-8
+- GOVANL-REQ-43 (FR-141): Spawned pods shall run in platform-compute as workload-runner and fail to reach the Kubernetes API. ← GOVANL-CAP-8
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_233_1"` exits 0: HUB-01 (A data scientist gets a running kernel in five minutes); HUB-02 (A notebook pod cannot reach the Kubernetes API); HUB-03 (A hub restart keeps the session); HUB-04 (An unverified email is never the identity); HUB-05 (A user in no allowed group cannot start a server); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

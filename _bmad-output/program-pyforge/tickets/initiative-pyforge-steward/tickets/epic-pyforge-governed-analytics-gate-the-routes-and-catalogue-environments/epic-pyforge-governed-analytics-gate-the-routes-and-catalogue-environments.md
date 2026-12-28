@@ -33,11 +33,11 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 Each line below, but the copy of the parent's line, binds the epic to what the PRD states there; those words govern. A Story that covers a line owes all of what governs it, whether or not its checks name each condition. Where several Stories cover one line, they owe it together.
 
 - GOVANL-CAP-4: The product shall gate every route by corporate OIDC groups and catalogue team environments. (E04)
-- GOVANL-REQ-23 (FR-23): WHEN an unauthenticated browser opens a gated route, the gateway shall redirect it to the IdP and admit it only in an allowed group. ← GOVANL-CAP-4
-- GOVANL-REQ-24 (FR-24): The gateway shall admit an API call with a valid bearer JWT from the IdP. ← GOVANL-CAP-4
-- GOVANL-REQ-25 (FR-25): IF the groups claim is missing or maps to no allowed group, THEN the gateway shall deny with 403. ← GOVANL-CAP-4
-- GOVANL-REQ-26 (FR-26): nebi shall serve behind the gateway and publish a locked workspace to zot. ← GOVANL-CAP-4
-- GOVANL-REQ-27 (FR-27): IF nebi is down, THEN image builds and notebook spawns from static images shall still succeed. ← GOVANL-CAP-4
+- GOVANL-REQ-23 (FR-121): WHEN an unauthenticated browser opens a gated route, the gateway shall redirect it to the IdP and admit it only in an allowed group. ← GOVANL-CAP-4
+- GOVANL-REQ-24 (FR-122): The gateway shall admit an API call with a valid bearer JWT from the IdP. ← GOVANL-CAP-4
+- GOVANL-REQ-25 (FR-123): IF the groups claim is missing or maps to no allowed group, THEN the gateway shall deny with 403. ← GOVANL-CAP-4
+- GOVANL-REQ-26 (FR-124): nebi shall serve behind the gateway and publish a locked workspace to zot. ← GOVANL-CAP-4
+- GOVANL-REQ-27 (FR-125): IF nebi is down, THEN image builds and notebook spawns from static images shall still succeed. ← GOVANL-CAP-4
 
 ## Story Coverage Matrix
 

@@ -32,8 +32,8 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 Each line below, but the copy of the parent's line, binds the epic to what the PRD states there; those words govern. A Story that covers a line owes all of what governs it, whether or not its checks name each condition. Where several Stories cover one line, they owe it together.
 
 - GOVANL-CAP-13: The product shall report provenance per workload using only namespace permissions. (E13)
-- GOVANL-REQ-65 (FR-65): The collector shall report image digest, package manifest and lineage pointer per workload using a namespaced Role only. ← GOVANL-CAP-13
-- GOVANL-REQ-66 (FR-66): IF the collector is given a cluster-scoped permission, THEN the admission tier shall fail. ← GOVANL-CAP-13
+- GOVANL-REQ-65 (FR-163): The collector shall report image digest, package manifest and lineage pointer per workload using a namespaced Role only. ← GOVANL-CAP-13
+- GOVANL-REQ-66 (FR-164): IF the collector is given a cluster-scoped permission, THEN the admission tier shall fail. ← GOVANL-CAP-13
 
 ## Story Coverage Matrix
 

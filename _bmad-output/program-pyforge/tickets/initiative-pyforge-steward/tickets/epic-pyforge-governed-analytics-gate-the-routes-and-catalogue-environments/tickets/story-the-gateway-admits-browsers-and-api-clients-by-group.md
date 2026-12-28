@@ -22,9 +22,9 @@ oauth2-proxy 7.15 fronts gated routes: browsers go to the IdP and are admitted b
 
 ## Requirements
 
-- GOVANL-REQ-23 (FR-23): WHEN an unauthenticated browser opens a gated route, the gateway shall redirect it to the IdP and admit it only in an allowed group. ← GOVANL-CAP-4
-- GOVANL-REQ-24 (FR-24): The gateway shall admit an API call with a valid bearer JWT from the IdP. ← GOVANL-CAP-4
-- GOVANL-REQ-25 (FR-25): IF the groups claim is missing or maps to no allowed group, THEN the gateway shall deny with 403. ← GOVANL-CAP-4
+- GOVANL-REQ-23 (FR-121): WHEN an unauthenticated browser opens a gated route, the gateway shall redirect it to the IdP and admit it only in an allowed group. ← GOVANL-CAP-4
+- GOVANL-REQ-24 (FR-122): The gateway shall admit an API call with a valid bearer JWT from the IdP. ← GOVANL-CAP-4
+- GOVANL-REQ-25 (FR-123): IF the groups claim is missing or maps to no allowed group, THEN the gateway shall deny with 403. ← GOVANL-CAP-4
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_229_1"` exits 0: GW-01 (A browser in an allowed group passes the gateway); GW-02 (An API client with a bearer token passes); GW-03 (A user in no allowed group is denied); GW-04 (An expired bearer token is refused); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

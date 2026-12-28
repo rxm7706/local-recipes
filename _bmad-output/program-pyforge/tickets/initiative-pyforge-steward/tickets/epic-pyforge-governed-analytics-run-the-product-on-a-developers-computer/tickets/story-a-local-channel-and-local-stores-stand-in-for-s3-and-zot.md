@@ -22,8 +22,8 @@ The desktop indexes `.ga-dev/channel` with rattler-index, writes every store thr
 
 ## Requirements
 
-- GOVANL-REQ-71 (FR-71): The desktop profile shall serve the local channel from a folder indexed by rattler-index and every store from a local folder through fsspec. ← GOVANL-CAP-14
-- GOVANL-REQ-72 (FR-72): The desktop profile shall stub OCI bundles. ← GOVANL-CAP-14
+- GOVANL-REQ-71 (FR-169): The desktop profile shall serve the local channel from a folder indexed by rattler-index and every store from a local folder through fsspec. ← GOVANL-CAP-14
+- GOVANL-REQ-72 (FR-170): The desktop profile shall stub OCI bundles. ← GOVANL-CAP-14
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target local -m "story_239_3"` exits 0: DSK-09 (pixi solves a local package from the folder channel); DSK-10 (Stores write to the local folder through fsspec); DSK-11 (The S3 path runs against moto when parity is asked); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

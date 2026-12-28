@@ -22,10 +22,10 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Requirements
 
-- GOVANL-REQ-14 (FR-14): A schema shall list every overlay key. ← GOVANL-CAP-2
-- GOVANL-REQ-15 (FR-15): The pre-apply check shall refuse a missing or malformed overlay key by name. ← GOVANL-CAP-2
-- GOVANL-REQ-16 (FR-16): IF an estate-specific value appears outside deploy/overlays/estate/, THEN the boundary check shall fail with file and line. ← GOVANL-CAP-2
-- GOVANL-REQ-17 (FR-17): The single-namespace overlay shall render the same workload-runner account and NetworkPolicies as the two-namespace base. ← GOVANL-CAP-2
+- GOVANL-REQ-14 (FR-112): A schema shall list every overlay key. ← GOVANL-CAP-2
+- GOVANL-REQ-15 (FR-113): The pre-apply check shall refuse a missing or malformed overlay key by name. ← GOVANL-CAP-2
+- GOVANL-REQ-16 (FR-114): IF an estate-specific value appears outside deploy/overlays/estate/, THEN the boundary check shall fail with file and line. ← GOVANL-CAP-2
+- GOVANL-REQ-17 (FR-115): The single-namespace overlay shall render the same workload-runner account and NetworkPolicies as the two-namespace base. ← GOVANL-CAP-2
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_227_4"` exits 0: OVL-01 (The reference overlay validates and renders); OVL-02 (A missing overlay key is refused by name); OVL-03 (An estate value outside the overlay fails with file and line); OVL-04 (The single-namespace overlay keeps the same isolation); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

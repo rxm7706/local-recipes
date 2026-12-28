@@ -33,10 +33,10 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 Each line below, but the copy of the parent's line, binds the epic to what the PRD states there; those words govern. A Story that covers a line owes all of what governs it, whether or not its checks name each condition. Where several Stories cover one line, they owe it together.
 
 - GOVANL-CAP-3: The product shall serve its local conda channel from S3 and environment bundles from an in-cluster OCI registry. (E03)
-- GOVANL-REQ-19 (FR-19): WHEN CI publishes, rattler-index s3 shall write repodata, its zst form and sharded index to the channel prefix. ← GOVANL-CAP-3
-- GOVANL-REQ-20 (FR-20): pixi shall resolve the local channel from the URL the overlay names. ← GOVANL-CAP-3
-- GOVANL-REQ-21 (FR-21): zot shall accept OCI pushes from nebi's account, backed by S3. ← GOVANL-CAP-3
-- GOVANL-REQ-22 (FR-22): IF a client outside platform-core connects to zot, THEN NetworkPolicy shall refuse it. ← GOVANL-CAP-3
+- GOVANL-REQ-19 (FR-117): WHEN CI publishes, rattler-index s3 shall write repodata, its zst form and sharded index to the channel prefix. ← GOVANL-CAP-3
+- GOVANL-REQ-20 (FR-118): pixi shall resolve the local channel from the URL the overlay names. ← GOVANL-CAP-3
+- GOVANL-REQ-21 (FR-119): zot shall accept OCI pushes from nebi's account, backed by S3. ← GOVANL-CAP-3
+- GOVANL-REQ-22 (FR-120): IF a client outside platform-core connects to zot, THEN NetworkPolicy shall refuse it. ← GOVANL-CAP-3
 
 ## Story Coverage Matrix
 

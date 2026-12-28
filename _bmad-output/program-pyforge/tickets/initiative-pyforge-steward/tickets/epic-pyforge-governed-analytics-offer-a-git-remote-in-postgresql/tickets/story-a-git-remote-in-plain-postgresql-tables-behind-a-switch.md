@@ -22,10 +22,10 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Requirements
 
-- GOVANL-REQ-37 (FR-37): WHEN enable_pg_git_remote is ON, clone and push over smart HTTP shall work against the gitstore schema. ← GOVANL-CAP-7
-- GOVANL-REQ-38 (FR-38): WHEN enable_pg_git_remote is OFF, the git endpoints shall return 404. ← GOVANL-CAP-7
-- GOVANL-REQ-39 (FR-39): WHEN enable_pg_git_remote is OFF, the product shall leave no gitstore object. ← GOVANL-CAP-7
-- GOVANL-REQ-40 (FR-40): Each repository shall admit push only to its owning group via OIDC bearer. ← GOVANL-CAP-7
+- GOVANL-REQ-37 (FR-135): WHEN enable_pg_git_remote is ON, clone and push over smart HTTP shall work against the gitstore schema. ← GOVANL-CAP-7
+- GOVANL-REQ-38 (FR-136): WHEN enable_pg_git_remote is OFF, the git endpoints shall return 404. ← GOVANL-CAP-7
+- GOVANL-REQ-39 (FR-137): WHEN enable_pg_git_remote is OFF, the product shall leave no gitstore object. ← GOVANL-CAP-7
+- GOVANL-REQ-40 (FR-138): Each repository shall admit push only to its owning group via OIDC bearer. ← GOVANL-CAP-7
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_232_1 and flag_on"` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_232_1 and flag_off"` each exit 0: PGG-01 (Clone and push work when the switch is on); PGG-02 (Nothing exists when the switch is off); PGG-03 (A push by another group is refused); PGG-04 (A hostile repository name is rejected); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

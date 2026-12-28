@@ -22,7 +22,7 @@ A Keycloak realm in CI with the device grant, users ga-ds, ga-de, ga-bi, ga-ops 
 
 ## Requirements
 
-- GOVANL-REQ-11 (FR-11): In CI, a Keycloak realm shall stand in for the IdP with a device grant, a client-credentials client and test users in named groups. ← GOVANL-CAP-2
+- GOVANL-REQ-11 (FR-109): In CI, a Keycloak realm shall stand in for the IdP with a device grant, a client-credentials client and test users in named groups. ← GOVANL-CAP-2
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_227_2"` exits 0: HAR-05 (The browser helper signs a test user in with groups); HAR-06 (The device helper completes a device grant); HAR-07 (The client helper gets a scheduler token); HAR-08 (A user in no group is available to deny); HAR-09 (A helper sign-in with a wrong password fails loudly); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

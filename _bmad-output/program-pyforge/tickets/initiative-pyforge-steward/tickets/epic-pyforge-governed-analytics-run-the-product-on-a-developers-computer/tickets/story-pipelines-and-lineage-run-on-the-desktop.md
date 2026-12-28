@@ -22,7 +22,7 @@ Airflow runs LocalExecutor (parallelism 2) with a LocalDagBundle on `deploy/desk
 
 ## Requirements
 
-- GOVANL-REQ-76 (FR-76): WHEN a DAG is triggered by the airflow CLI or the AutoSys proxy on local Airflow, it shall run on LocalExecutor from a LocalDagBundle. ← GOVANL-CAP-14
+- GOVANL-REQ-76 (FR-174): WHEN a DAG is triggered by the airflow CLI or the AutoSys proxy on local Airflow, it shall run on LocalExecutor from a LocalDagBundle. ← GOVANL-CAP-14
 
 Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target local -m "story_239_6"` exits 0: DSK-19 (A CLI-triggered DAG runs on LocalExecutor from the local bundle); DSK-20 (Each task writes one lineage event to the local folder); DSK-21 (The AutoSys proxy pointed at local Airflow starts one run per key); DSK-22 (PostgreSQL-only features stay off on SQLite); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 

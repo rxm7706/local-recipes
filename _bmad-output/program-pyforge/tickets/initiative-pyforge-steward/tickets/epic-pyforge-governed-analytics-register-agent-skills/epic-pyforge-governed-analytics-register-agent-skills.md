@@ -32,9 +32,9 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 Each line below, but the copy of the parent's line, binds the epic to what the PRD states there; those words govern. A Story that covers a line owes all of what governs it, whether or not its checks name each condition. Where several Stories cover one line, they owe it together.
 
 - GOVANL-CAP-5: The product shall register agent skills that a CLI fetches after a device-flow sign-in. (E05)
-- GOVANL-REQ-28 (FR-28): skillsctl shall sign a CLI in by the device grant against the IdP. ← GOVANL-CAP-5
-- GOVANL-REQ-29 (FR-29): IF the IdP's discovery document lacks a device endpoint, THEN the pre-apply check shall fail and name the Keycloak overlay. ← GOVANL-CAP-5
-- GOVANL-REQ-30 (FR-30): Skills shall survive a pod restart on the PVC. ← GOVANL-CAP-5
+- GOVANL-REQ-28 (FR-126): skillsctl shall sign a CLI in by the device grant against the IdP. ← GOVANL-CAP-5
+- GOVANL-REQ-29 (FR-127): IF the IdP's discovery document lacks a device endpoint, THEN the pre-apply check shall fail and name the Keycloak overlay. ← GOVANL-CAP-5
+- GOVANL-REQ-30 (FR-128): Skills shall survive a pod restart on the PVC. ← GOVANL-CAP-5
 
 ## Story Coverage Matrix
 
