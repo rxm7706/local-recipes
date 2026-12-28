@@ -19,7 +19,7 @@ cli_output = pytest.importorskip("pyforge.core.cli_output")
 
 #: what is not aligned, and why
 NOT_ALIGNED = {
-    "scribe": "a typer app with no JSON option",
+    "scribe": "a typer app; each command declares --format and --json itself (steward Story 22.7)",
     "atlas": "Kedro's command line; its module entry points (python -m pyforge.atlas.*) keep --json alone",
 }
 

@@ -14,6 +14,7 @@ importing internal modules directly (AD-7).
 
 from __future__ import annotations
 
+import contextlib
 import json
 import sys
 from dataclasses import replace
@@ -126,6 +127,12 @@ _JSON_OPTION = typer.Option(False, "--json", help="`--format json`: print one JS
 
 def _wants_json(output_format: OutputFormat, as_json: bool) -> bool:
     return as_json or output_format is OutputFormat.json
+
+
+def _library_stdout_to_stderr(json_out: bool) -> contextlib.AbstractContextManager[object]:
+    """Under JSON a library's own progress line (graphify prints its AST cache count) goes to stderr,
+    so stdout holds the one object; the text is unchanged."""
+    return contextlib.redirect_stdout(sys.stderr) if json_out else contextlib.nullcontext()
 
 
 def _echo_json(payload: dict[str, object]) -> None:
@@ -460,7 +467,8 @@ def graph_compile(
     present; the nightly trigger is an opt-in operator crontab entry (see
     `docs/how-to/schedule-the-scribe-nightly-compile.md`). An overlapping run skips with exit 0."""
     try:
-        result = compile_graph(memory_root=_MEMORY_ROOT, repo_root=Path.cwd(), nightly=nightly)
+        with _library_stdout_to_stderr(_wants_json(output_format, as_json)):
+            result = compile_graph(memory_root=_MEMORY_ROOT, repo_root=Path.cwd(), nightly=nightly)
     except CompileInProgressError as exc:
         # Benign under a scheduler (Story 3.3): an overlapping cron firing
         # must not produce a non-zero exit / red cron mail -- mirror the
@@ -600,7 +608,8 @@ def index_build(
     repo_root = Path.cwd()
     warnings: list[str] = []
     try:
-        count = _write_graph_index(repo_root, target, warnings)
+        with _library_stdout_to_stderr(_wants_json(output_format, as_json)):
+            count = _write_graph_index(repo_root, target, warnings)
     except (GraphifyUnavailableError, PluginError, TimeoutError) as exc:
         typer.echo(str(exc), err=True)
         raise typer.Exit(code=2) from exc
@@ -622,7 +631,8 @@ def index_report(
     derived, gitignored artifact (Story 6.1, AC3)."""
     repo_root = Path.cwd()
     try:
-        report_text = build_graph_report(repo_root, target=target)
+        with _library_stdout_to_stderr(_wants_json(output_format, as_json)):
+            report_text = build_graph_report(repo_root, target=target)
     except (GraphifyUnavailableError, ValueError) as exc:
         typer.echo(str(exc), err=True)
         raise typer.Exit(code=2) from exc
@@ -718,7 +728,8 @@ def index_refresh(
 
     if not cocoindex_extra_enabled():
         try:
-            graph_count = _write_graph_index(repo_root, target, warnings)
+            with _library_stdout_to_stderr(json_out):
+                graph_count = _write_graph_index(repo_root, target, warnings)
         except (GraphifyUnavailableError, PluginError, TimeoutError) as exc:
             typer.echo(str(exc), err=True)
             raise typer.Exit(code=2) from exc
@@ -767,7 +778,8 @@ def index_refresh(
         ),
     ]
     try:
-        result = refresh_incremental(repo_root, artifacts, warnings=warnings)
+        with _library_stdout_to_stderr(json_out):
+            result = refresh_incremental(repo_root, artifacts, warnings=warnings)
     except (GraphifyUnavailableError, CocoindexUnavailableError, PluginError, TimeoutError) as exc:
         typer.echo(str(exc), err=True)
         raise typer.Exit(code=2) from exc
@@ -840,12 +852,13 @@ def _index_refresh_declared(repo_root: Path, manifest_path: Path, warnings: list
         )
 
     try:
-        result = refresh_incremental(
-            repo_root,
-            artifacts,
-            index_path=_declared_artifacts_index_path(repo_root),
-            warnings=warnings,
-        )
+        with _library_stdout_to_stderr(json_out):
+            result = refresh_incremental(
+                repo_root,
+                artifacts,
+                index_path=_declared_artifacts_index_path(repo_root),
+                warnings=warnings,
+            )
     except CocoindexUnavailableError as exc:
         typer.echo(str(exc), err=True)
         raise typer.Exit(code=2) from exc

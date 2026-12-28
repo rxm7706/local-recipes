@@ -1867,8 +1867,9 @@ def test_capture_in_json_names_the_record_written(
     assert set(payload) == {"captured"}
     assert (tmp_path / payload["captured"]).resolve() in written
     assert "ADR-006" in Path(payload["captured"]).read_text(encoding="utf-8")
-    first = text.stdout.removeprefix("captured: ").removesuffix("\n")
-    assert text.stdout == f"captured: {first}\n" and (tmp_path / first).resolve() in written
+    (first,) = [path for path in written if path != (tmp_path / payload["captured"]).resolve()]
+    assert text.stdout == f"captured: .agents/memory/project/{first.name}\n"
+    assert first.name.startswith("adr-005b-")
 
 
 @_JSON_SPELLINGS
@@ -1877,11 +1878,27 @@ def test_capture_in_json_refuses_the_interactive_flows(
 ) -> None:
     monkeypatch.chdir(tmp_path)
     _scaffold_memory_root(tmp_path)
+    before = sorted(tmp_path.rglob("*"))
 
     for flow in ("--promote", "--transcripts"):
         result = runner.invoke(app, ["capture", flow, "--source", str(tmp_path), *spelling])
         assert result.exit_code == 2
+        assert result.stdout == ""
         assert "interactive" in _combined_output(result)
+    assert sorted(tmp_path.rglob("*")) == before
+
+
+@_JSON_SPELLINGS
+def test_a_json_failure_prints_nothing_on_stdout(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, spelling: list[str]
+) -> None:
+    monkeypatch.chdir(tmp_path)
+
+    result = runner.invoke(app, ["index", "refresh", "--declare", "missing.json", *spelling])
+
+    assert result.exit_code == 2
+    assert result.stdout == ""
+    assert "could not read declare manifest missing.json" in _combined_output(result)
 
 
 @_JSON_SPELLINGS
@@ -2049,3 +2066,32 @@ def test_index_refresh_incremental_in_json_names_what_it_skipped(
         "refreshed: move-list (0 finding(s)), graphify-ingest (1 node(s)); skipped (unchanged): (none) -> "
         f"{payload['index_path']}\n"
     )
+
+
+class _ChattyGraphifyModule(_FakeGraphifyModule):
+    """graphify's own extract prints its cache progress to stdout, as the real library does."""
+
+    def extract(self, files, cache_root=None, root=None, parallel=True):
+        print("AST cache: 0/1 files served from cache (0%); 1 to extract")
+        return super().extract(files, cache_root=cache_root, root=root, parallel=parallel)
+
+
+@pytest.mark.parametrize("argv", [["index", "build"], ["index", "report"], ["index", "refresh"], ["graph", "compile"]])
+def test_json_stdout_holds_only_the_object_when_graphify_prints_its_progress(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, argv: list[str]
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("SCRIBE_GRAPHIFY_EXTRA", "1")
+    _scaffold_memory_root(tmp_path)
+    target = tmp_path / "src" / "shared" / "packages"
+    target.mkdir(parents=True)
+    (target / "a.py").write_text("x = 1\n", encoding="utf-8")
+    fake_nodes = {"python:a": {"label": "a", "source_file": "src/shared/packages/a.py", "source_location": "L1"}}
+    monkeypatch.setattr(graphify_module, "_import_graphify", lambda: _ChattyGraphifyModule(fake_nodes))
+
+    payload = _one_object(runner.invoke(app, [*argv, "--json"]))
+    text = runner.invoke(app, argv)
+
+    assert payload
+    assert text.exit_code == 0
+    assert text.stdout.startswith("AST cache: 0/1 files served from cache (0%); 1 to extract\n")
