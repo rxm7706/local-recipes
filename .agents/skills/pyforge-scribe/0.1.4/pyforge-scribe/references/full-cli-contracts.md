@@ -4,7 +4,7 @@ Each `scribe` verb as the code and the contract state it: its arguments, what it
 writes, its flags and exit codes, the staleness rule and the call paths. Quick Start gives the verb list and
 its gotchas; § *Usage* gives the exit codes.
 
-**Capture** (`scribe capture`) [SRC:src/pyforge/scribe/cli.py:L117-L226]:
+**Capture** (`scribe capture`) [SRC:src/pyforge/scribe/cli.py:L135-L253]:
 `--type` is `feedback` | `project` | `reference` and `--text` is required unless
 `--promote` or `--transcripts` is set. Writes one file under `.agents/memory/<type>/`
 and appends its index line under `## Entries` in a hub, `.agents/memory/hubs/<name>.md`:
@@ -15,7 +15,7 @@ hubs that exist, and a hub with no `## Entries` heading exits 2 naming that file
 hubs, is never read or written, and a capture never creates a hub
 [SRC:src/pyforge/scribe/capture.py:L3-L10]. `--description` is the rule the hub line states
 (and the record's `description`), whitespace collapsed: blank or over 120 characters exits 2
-and writes nothing, since a description is never cut [SRC:src/pyforge/scribe/cli.py:L211-L225].
+and writes nothing, since a description is never cut [SRC:src/pyforge/scribe/cli.py:L235-L249].
 Without it the description is the start of `--text`, at most 120 characters
 [SRC:src/pyforge/scribe/capture.py:L141]. Prints `captured: <path>`.
 
@@ -27,18 +27,18 @@ matched (`text` or `description`), the line and the pattern, never the value
 `keys.py`, read from source, never copied) and a `password-assignment` pattern; a table that cannot be read
 refuses too (exit 2).
 
-`--promote` [SRC:src/pyforge/scribe/cli.py:L229-L268] reads the auto-memory folder of the repository's primary
+`--promote` [SRC:src/pyforge/scribe/cli.py:L256-L295] reads the auto-memory folder of the repository's primary
 checkout by default, so it works from any worktree (`--source` overrides it), and classifies each note
 `team-relevant`, `personal`, `already-promoted`, `stale`, `receipt` (its description, or most of its lines, says what
 merged, landed or closed) or `spent` (a project note whose own text marks its state finished or an in-flight
 handoff). Only a `team-relevant` note is proposed; a note whose frontmatter names a `hub:` or says `promote: true` skips both checks, and the proposal names the opt-out. The proposal shows each rule's topic hub and why: the hub its
 frontmatter names (`hub: <name>`; an unknown name makes the note `stale`), else the hub whose `Read when:` line
 matches the note's words firmly (two of its own words in the note's description or name), else the type's own hub. A note that holds a secret-shaped value refuses the whole
-promotion with exit 2 before the proposal is shown [SRC:src/pyforge/scribe/cli.py:L246]. On confirm each promoted note
+promotion with exit 2 before the proposal is shown [SRC:src/pyforge/scribe/cli.py:L273]. On confirm each promoted note
 is rewritten to a pointer stub that keeps its original body below the pointer line. `--transcripts` leaves a
 candidate that holds a secret out, with a warning, and captures the rest.
 
-**Promotion lag** (`scribe promotion-lag [--source PATH] [--limit N]`) [SRC:src/pyforge/scribe/cli.py:L271-L302]:
+**Promotion lag** (`scribe promotion-lag [--source PATH] [--limit N]`) [SRC:src/pyforge/scribe/cli.py:L298-L337]:
 advisory (operator ruling 2026-12-19 (em)). Prints a summary line (the count of notes `--promote` would
 propose, their median and oldest age in days), the count it left out as `receipt` or `spent`, any note it cannot read (named and skipped), and the oldest `--limit` of them (default 10; 0 lists every note),
 each with its age, type and topic hub. Writes nothing; exits 0 however long a note has waited, and when this
@@ -46,7 +46,7 @@ clone has no auto-memory folder; an explicit `--source` that is not a directory 
 days since its frontmatter `modified:` stamp, else since its file time. `scripts/pre_push_preflight.sh` runs it
 through the pixi task `scribe-promotion-lag` after a green `pr-preflight` and ignores its exit code.
 
-**Compile** (`scribe graph compile [--nightly]`) [SRC:src/pyforge/scribe/cli.py:L414-L441]:
+**Compile** (`scribe graph compile [--nightly]`) [SRC:src/pyforge/scribe/cli.py:L449-L483]:
 full rebuild of the graph; never prompts; an overlapping run against the same store
 skips with exit 0. It reads `.agents/memory/`, git history, CHANGELOGs, Herald fact
 ledgers, session transcripts and the planning store as the BMAD v7 ticket tree
@@ -82,7 +82,7 @@ third-party store with no `compiled_at` degrades to the stored `stale` bit alone
 recall-time withhold does not set `GraphNode.stale`; a consumer gets fresh answers by
 calling `scribe recall`, never by reading the compiled graph's `stale` bits.
 
-**Recall** (`scribe recall <query>`) [SRC:src/pyforge/scribe/cli.py:L444]:
+**Recall** (`scribe recall <query>`) [SRC:src/pyforge/scribe/cli.py:L486]:
 prints the answer plus `[source: …]` when grounded, else `no grounded answer found`.
 Default omits `kind=code`; `--kind` selects kinds (Story 8.5). `--mode`
 planning|memory|code is the named bag (Story 16.1), exclusive with `--kind`.
@@ -94,7 +94,7 @@ resolver does not know admits nothing of the store), plus `presentations/<scope>
 only), not the bag.
 
 **Index** (`scribe index build|report|move-list|refresh`, Story 6.1) -- the graphify
-`compile_surface` extra's explicit verbs [SRC:src/pyforge/scribe/cli.py:L535-L555]:
+`compile_surface` extra's explicit verbs [SRC:src/pyforge/scribe/cli.py:L589-L616]:
 - `scribe index build [--target PATH]`: ingests `PATH`, or with no `--target` walks
   the named list (`src/shared/packages`, `src/platform`, `scripts`; never `recipes/`),
   with graphifyy and writes `code`-kind `GraphNode`s through the SAME persist port
@@ -120,16 +120,16 @@ only), not the bag.
   is recomputed. Prints `refreshed: <names>; skipped (unchanged): <names>`.
   `--declare <manifest>` (`{"artifacts": [{"name", "sources", "output"}, …]}`) tracks
   a caller's own registrations instead and never consults the switch: it only answers
-  whether the declared sources changed [SRC:src/pyforge/scribe/cli.py:L624-L634].
+  whether the declared sources changed [SRC:src/pyforge/scribe/cli.py:L700-L710].
   The graphify-ingest artifact's fingerprinted sources are `--target` alone when
   given, else every directory of the named list that exists
-  [SRC:src/pyforge/scribe/cli.py:L657-L663].
+  [SRC:src/pyforge/scribe/cli.py:L738-L744].
 
 Consumers (marshal's planning-corpus retrieval and freshness checks) bind to this
 grammar only -- never to `pyforge.scribe.extras` internals.
 
 **Catalog** (`scribe catalog bmad-estate [--write | --check]`, Story 24.1,
-spec-pyforge-scribe:CAP-32) [SRC:src/pyforge/scribe/cli.py:L799-L844]: derived
+spec-pyforge-scribe:CAP-32) [SRC:src/pyforge/scribe/cli.py:L897-L957]: derived
 catalogs, generated from in-tree sources and never hand-written. `bmad-estate` reads,
 offline and with no station internals [SRC:src/pyforge/scribe/catalog.py:L1-L46]:
 - the tracked `skills-lock.json`, each locked skill's source, ref, commit and content hash
@@ -165,35 +165,35 @@ digest against a fresh derive and names the drifted section with its sources.
 Exit 0 rendered / current, 1 drift (`--check`), 2 a source cannot be read or
 `--write` and `--check` were both given. Behind the kill switch
 `pyforge.scribe.bmad_estate_catalog` (default on; off keeps the verb listed,
-marked disabled, and refuses with exit 2) [SRC:src/pyforge/scribe/cli.py:L770-L773].
+marked disabled, and refuses with exit 2) [SRC:src/pyforge/scribe/cli.py:L868-L871].
 The `bmad-estate-check` detector runs the same check; a station skill whose
 frontmatter `description` moves reds it until the catalog is re-rendered.
 
 **Call paths** (for reading the code; other stations call the CLI, never these functions):
 - `capture_cmd` writes each record through
   `capture(memory_root, capture_type, text, hub=..., description=..., enforcement=...)`
-  [SRC:src/pyforge/scribe/cli.py:L220-L222], which, under one lock, resolves the hub with
+  [SRC:src/pyforge/scribe/cli.py:L244-L246], which, under one lock, resolves the hub with
   `_require_hub`, writes the record file and appends the line with `_append_hub_line`
   [SRC:src/pyforge/scribe/capture.py:L133-L159].
 - `graph_compile` calls `compile_graph(memory_root=..., repo_root=..., nightly=...)`
-  [SRC:src/pyforge/scribe/cli.py:L426], which opens the store with
+  [SRC:src/pyforge/scribe/cli.py:L463], which opens the store with
   `open_graph_store(store_path or default_store_path(repo_root))`
   [SRC:src/pyforge/scribe/compile.py:L237] and reads each memory file with
   `parse_capture_file(path)` [SRC:src/pyforge/scribe/compile.py:L385].
 - `recall_cmd` opens `open_graph_store(default_store_path(repo_root))` and calls
   `answer(query, store, repo_root=..., mode=..., scope=..., kinds=..., surface=...)`
-  [SRC:src/pyforge/scribe/cli.py:L488-L497]. `answer` takes its kind bag from
+  [SRC:src/pyforge/scribe/cli.py:L532-L541]. `answer` takes its kind bag from
   `resolve_recall_selection(kinds=..., surface=...)` [SRC:src/pyforge/scribe/recall.py:L235],
   which falls back to `resolve_recall_kinds(kinds)` [SRC:src/pyforge/scribe/recall.py:L196],
   and withholds a node whose source `source_committed_after(repo_root, node, compiled_at)`
   reports changed [SRC:src/pyforge/scribe/recall.py:L295-L302].
 - `index_build` reports the nodes it wrote to `default_store_path(repo_root)`
-  [SRC:src/pyforge/scribe/cli.py:L551]; `index_report` writes the graph report
-  [AST:src/pyforge/scribe/cli.py:L555-L566]; `index_move_list` and `index_refresh` both run
-  the move-list scan [SRC:src/pyforge/scribe/cli.py:L576] [SRC:src/pyforge/scribe/cli.py:L648].
+  [SRC:src/pyforge/scribe/cli.py:L612]; `index_report` writes the graph report
+  [AST:src/pyforge/scribe/cli.py:L616-L634]; `index_move_list` and `index_refresh` both run
+  the move-list scan [SRC:src/pyforge/scribe/cli.py:L644] [SRC:src/pyforge/scribe/cli.py:L725].
 - `catalog_bmad_estate` calls `check(root, catalog=..., pipeline_truth=...)` for `--check`,
   `write(root, output=..., pipeline_truth=...)` for `--write`, else
-  `render(derive(root, pipeline_truth=...))` [SRC:src/pyforge/scribe/cli.py:L829-L841].
+  `render(derive(root, pipeline_truth=...))` [SRC:src/pyforge/scribe/cli.py:L930-L954].
   `derive` reads its sources with `read_lock`, `read_skf`, `read_skills`, `read_records`
   (over the folders `read_skills` returned), `read_installed(records, lock)`,
   `classify(root, folders, records, modules, lock, skf_skills)`, `read_help(records, skills)`,
@@ -204,4 +204,4 @@ frontmatter `description` moves reds it until the catalog is re-rendered.
   section's `digests(estate)` [SRC:src/pyforge/scribe/catalog.py:L922]; `check` compares
   `recorded_digests(text)` with `digests(estate)` [SRC:src/pyforge/scribe/catalog.py:L1222-L1224].
 - `main(argv)` calls `mark_retrofit_help()` when `-h` or `--help` is among the tokens, then runs
-  the Typer app [SRC:src/pyforge/scribe/cli.py:L857-L860].
+  the Typer app [SRC:src/pyforge/scribe/cli.py:L1027-L1030].

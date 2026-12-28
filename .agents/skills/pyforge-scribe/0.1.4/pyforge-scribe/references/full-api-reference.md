@@ -82,26 +82,26 @@ stations and `src/platform/` do not import them: the CLI is the contract (§ *Us
 ### `cli.py`
 
 - `capture_cmd` — the `scribe capture` command; its options are the ones § *CLI* lists.
-  [AST:src/pyforge/scribe/cli.py:L118]
+  [AST:src/pyforge/scribe/cli.py:L136]
 - `catalog_bmad_estate` — the `scribe catalog bmad-estate` command; its options are the ones §
-  *CLI* lists. [AST:src/pyforge/scribe/cli.py:L800]
+  *CLI* lists. [AST:src/pyforge/scribe/cli.py:L898]
 - `graph_compile` — the `scribe graph compile` command; its options are the ones § *CLI* lists.
-  [AST:src/pyforge/scribe/cli.py:L415]
+  [AST:src/pyforge/scribe/cli.py:L450]
 - `index_build` — the `scribe index build` command; its options are the ones § *CLI* lists.
-  [AST:src/pyforge/scribe/cli.py:L536]
+  [AST:src/pyforge/scribe/cli.py:L590]
 - `index_move_list() -> None` — the retired `scribe index move-list` command
-  (spec-pyforge-scribe:CAP-34); it takes no option. [AST:src/pyforge/scribe/cli.py:L570]
+  (spec-pyforge-scribe:CAP-34); it takes no option. [AST:src/pyforge/scribe/cli.py:L638]
 - `index_refresh` — the `scribe index refresh` command; its options are the ones § *CLI* lists.
-  [AST:src/pyforge/scribe/cli.py:L614]
+  [AST:src/pyforge/scribe/cli.py:L685]
 - `index_report` — the `scribe index report` command; its options are the ones § *CLI* lists.
-  [AST:src/pyforge/scribe/cli.py:L555]
+  [AST:src/pyforge/scribe/cli.py:L616]
 - `main(argv: list[str] | None = None) -> int | None` — Run the CLI on `argv` (`sys.argv[1:]`
   when None); Click exits through `SystemExit`; the entry behind the `scribe` console script.
-  [AST:src/pyforge/scribe/cli.py:L852]
+  [AST:src/pyforge/scribe/cli.py:L1022]
 - `mark_retrofit_help() -> None` — Mark `catalog bmad-estate` disabled in `--help` while its
-  switch reads OFF (called from `main`). [AST:src/pyforge/scribe/cli.py:L787]
+  switch reads OFF (called from `main`). [AST:src/pyforge/scribe/cli.py:L885]
 - `recall_cmd` — the `scribe recall` command; its options are the ones § *CLI* lists.
-  [AST:src/pyforge/scribe/cli.py:L445]
+  [AST:src/pyforge/scribe/cli.py:L487]
 
 ### `compile.py`
 

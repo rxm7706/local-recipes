@@ -3,12 +3,12 @@
   "skill_name": "pyforge-scribe",
   "skill_type": "single",
   "source_repo": "src/shared/packages/pyforge-scribe",
-  "source_commit": "372fdd3935e9a14785d5baa0aadc0ed57266a35e",
+  "source_commit": "eba288f4917cded8ec43c7214bf78db00fdb264f",
   "source_ref": "local",
   "generated_at": "2026-11-28T00:00:00Z",
   "grounding": {
-    "date": "2026-12-20",
-    "commit_short": "372fdd3935",
+    "date": "2026-12-28",
+    "commit_short": "eba288f491",
     "station": "scribe",
     "spec": "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/contract.md",
     "path_base": "repository root; the tool's own map (gitignored forge data) is relative to source_repo, and this tracked copy is that map with source_repo prefixed to each source_file",
@@ -30,7 +30,7 @@
       ],
       "return_type": "None",
       "source_file": "src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py",
-      "source_line": 118,
+      "source_line": 136,
       "confidence": "T1",
       "extraction_method": "ast-grep",
       "ast_node_type": "function_definition",
@@ -45,7 +45,7 @@
       ],
       "return_type": "None",
       "source_file": "src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py",
-      "source_line": 415,
+      "source_line": 450,
       "confidence": "T1",
       "extraction_method": "ast-grep",
       "ast_node_type": "function_definition",
@@ -64,7 +64,7 @@
       ],
       "return_type": "None",
       "source_file": "src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py",
-      "source_line": 445,
+      "source_line": 487,
       "confidence": "T1",
       "extraction_method": "ast-grep",
       "ast_node_type": "function_definition",
@@ -83,7 +83,7 @@
       ],
       "return_type": "None",
       "source_file": "src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py",
-      "source_line": 800,
+      "source_line": 898,
       "confidence": "T1",
       "extraction_method": "ast-grep",
       "ast_node_type": "function_definition",
@@ -98,7 +98,7 @@
       ],
       "return_type": "int | None",
       "source_file": "src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py",
-      "source_line": 852,
+      "source_line": 1022,
       "confidence": "T1",
       "extraction_method": "ast-grep",
       "ast_node_type": "function_definition",
@@ -117,7 +117,7 @@
       "signature_source": "T1",
       "export_name": "index_build",
       "source_file": "src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py",
-      "source_line": 536
+      "source_line": 590
     },
     {
       "export_type": "function",
@@ -132,7 +132,7 @@
       "signature_source": "T1",
       "export_name": "index_report",
       "source_file": "src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py",
-      "source_line": 555
+      "source_line": 616
     },
     {
       "export_type": "function",
@@ -145,7 +145,7 @@
       "signature_source": "T1-low",
       "export_name": "index_move_list",
       "source_file": "src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py",
-      "source_line": 570
+      "source_line": 638
     },
     {
       "export_type": "function",
@@ -161,7 +161,7 @@
       "signature_source": "T1",
       "export_name": "index_refresh",
       "source_file": "src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py",
-      "source_line": 614
+      "source_line": 685
     },
     {
       "export_name": "mark_retrofit_help",
@@ -170,7 +170,7 @@
       "params": [],
       "return_type": "None",
       "source_file": "src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py",
-      "source_line": 787,
+      "source_line": 885,
       "confidence": "T1",
       "extraction_method": "ast-grep",
       "ast_node_type": "function_definition",
