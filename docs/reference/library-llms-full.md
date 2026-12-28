@@ -445,6 +445,11 @@ All in `local-recipes`.
 - **kedro-datasets** (>=9.6.0) — all Kedro data connectors (pandas/polars/spark
   datasets, APIs, cloud storage).
 - **kedro-dagster** (>=0.8.1) — deploy Kedro pipelines onto Dagster.
+- **graphene** (>=3.4.3) — GraphQL schema library under dagster-graphql (the Dagster UI's API). Not imported by
+  estate code; the atlas feature floors it because the 2026-12-27 re-solve otherwise took the older 3.4 build on win-64.
+- **cachetools** (>=8.0.5) — in-memory caches (`TTLCache`, `LRUCache`) that kedro-dagster and others import. The
+  atlas feature floors it so litellm 1.115.1's `cachetools <8` cap cannot pull the estate solve-group down; the
+  lock holds litellm at 1.112.1.
 - **kedro-viz** (>=12.6.0) — interactive browser visualization of Kedro pipelines.
 - **kedro-telemetry** (>=0.9.0) — Kedro's usage-reporting plugin. Not imported by any estate code: it reaches
   the environments that carry atlas through kedro-viz, and the atlas feature floors it so the lock holds the
@@ -620,7 +625,7 @@ Knowledge & indexing for agents:
   queryable knowledge graph for coding assistants.
 - **codegraph** (>=1.6.7) — pre-indexed code knowledge graph for coding agents
   (fewer tokens, fewer tool calls, 100% local). From conda-forge (all platforms
-  since 2026-09-25); pinned **linux-64 only** here for now; its build pins nodejs 24.
+  since 2026-09-25); pinned **linux-64 only** here for now; build 1 of 1.6.7 carries a nodejs 26 variant, which the estate locks.
 - **headroom-ai** (>=0.37.0) — context-optimization layer (`headroom` CLI + lib,
   Rust core): prompt/context compression middleware for agent loops. Unblocked
   2026-08-30 (needed click >=8.3.3; see conda-recipe-manager note in § 3).
@@ -644,10 +649,9 @@ Knowledge & indexing for agents:
   package's correct name now that conda-forge has graduated it under it — the
   binary + skill payload are unchanged, so the rename is transparent to every
   consumer (marshal resolves by binary path, not package name). **linux-64
-  only** in both envs for now, from conda-forge: build 2 (2026-09-25) ships a
-  nodejs-24 variant on every platform, which coexists with codegraph's nodejs
-  pin and with `pyforge-foundry-full`'s dagster/protobuf chain (libabseil
-  20260107; conda-forge's nodejs >=26.4 links libabseil 20260526). `marshal seed kit`'s caveman-skill item and `marshal
+  only** in both envs for now, from conda-forge: 5.1.0 ships nodejs 24 and
+  nodejs 26 variants; since 2026-12-27 the estate takes the nodejs 26 one, beside
+  codegraph 1.6.7 build 1 and nodejs 26.15.1 (libabseil 20260817). `marshal seed kit`'s caveman-skill item and `marshal
   factory dispatch`'s own `_seed_dispatch_output_layer` both probe
   `caveman-install` with a bare `shutil.which` (no `fallback_bin_dirs`,
   unlike headroom's harness-binary resolution), so it has to be on the SAME
