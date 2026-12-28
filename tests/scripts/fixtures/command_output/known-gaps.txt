@@ -4,24 +4,6 @@
 # that is repeated or out of order. A new command takes the flags or an exemption, never a row here: the check cannot
 # tell a new row from an old one, so that much is the reviewer's. One "station command" per line, sorted.
 doctor flags kill-switch
-herald deck pptx-fill
-herald deck pptx-native
-herald deck pptx-spec
-herald deck publish
-herald deck qa
-herald deck record-publish
-herald deck sync-all
-herald notice archive
-herald notice author
-herald notice close
-herald notice get
-herald notice publish
-herald success create
-herald success get
-herald success list
-herald success publish
-herald success review
-herald success validate
 steward budget check
 steward budget set
 steward ci pause
