@@ -119,8 +119,14 @@ def test_unregistered_drift_owner_none(monkeypatch, tmp_path: Path) -> None:
             "station 'steward' is not installed in this environment; it runs in -e pyforge-steward: "
             "pixi run -e pyforge-steward pyforge steward <noun> <verb>",
         ),
+        # marshal Story 71.2 (CORE-CAP-18): the front door's re-run notice comes first; the hint is steward's own line.
+        (
+            3,
+            "pyforge: steward is not installed here; running it in -e pyforge-steward\n"
+            "ci: refused — flag pyforge.steward.ci_pause_control is off",
+        ),
     ],
-    ids=["steward-refused", "console-script-failed-to-launch", "no-steward-distribution"],
+    ids=["steward-refused", "console-script-failed-to-launch", "no-steward-distribution", "re-run-notice-first"],
 )
 def test_refusal_or_unknown_exit_yields_unobserved(
     monkeypatch, tmp_path: Path, exit_code: int, stderr_line: str
@@ -133,7 +139,8 @@ def test_refusal_or_unknown_exit_yields_unobserved(
     findings = ci_pause_drift.gather(tmp_path)
     assert _warn_checks(findings) == ["ci-pause-unobserved"]
     assert f"exit {exit_code}" in findings[0].message
-    assert stderr_line.splitlines()[0] in findings[0].message
+    assert stderr_line.splitlines()[-1] in findings[0].message
+    assert "running it in" not in findings[0].message
     assert not any(f.status == DoctorStatus.OK for f in findings)
 
 

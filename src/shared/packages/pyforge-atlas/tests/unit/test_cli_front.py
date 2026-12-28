@@ -102,7 +102,7 @@ def test_an_unknown_verb_is_a_usage_error(tmp_path: Path) -> None:
 
 
 def test_a_verb_runs_in_the_atlas_environment_when_it_is_installed(tmp_path: Path) -> None:
-    """CORE-CAP-18's re-run: the child is `pixi run --as-is … -e pyforge-atlas pyforge atlas <verb> …`, carries the
+    """CORE-CAP-18's re-run: the child is `pixi run --as-is -x … -e pyforge-atlas pyforge atlas <verb> …`, carries the
     loop guard, and its exit code is the front's."""
     (tmp_path / "pixi.toml").write_text("[workspace]\n", encoding="utf-8")
     (tmp_path / ".pixi" / "envs" / "pyforge-atlas" / "conda-meta").mkdir(parents=True)
@@ -120,7 +120,7 @@ def test_a_verb_runs_in_the_atlas_environment_when_it_is_installed(tmp_path: Pat
     }
     done = _front(["run", "--pipelines", "core"], env=environ, cwd=tmp_path)
     assert done.returncode == 7, done.stderr
-    assert done.stdout.startswith("1 run --as-is --manifest-path ")
+    assert done.stdout.startswith("1 run --as-is -x --manifest-path ")
     assert done.stdout.rstrip().endswith("-e pyforge-atlas pyforge atlas run --pipelines core")
     assert "running it in -e pyforge-atlas" in done.stderr
 

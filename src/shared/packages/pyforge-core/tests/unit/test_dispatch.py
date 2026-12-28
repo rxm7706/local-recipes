@@ -364,6 +364,7 @@ def test_main_reruns_a_station_whose_environment_is_installed(tmp_path, capsys):
                 "/opt/pixi/bin/pixi",
                 "run",
                 "--as-is",
+                "-x",
                 "--manifest-path",
                 str(tmp_path / "pixi.toml"),
                 "-e",
@@ -399,10 +400,11 @@ def test_main_refuses_as_before_when_it_cannot_rerun(tmp_path, capsys, why, inst
     assert "station 'atlas' is not installed in this environment" in capsys.readouterr().err
 
 
-def test_main_refuses_when_no_pixi_can_be_found(tmp_path, monkeypatch):
+def test_main_refuses_when_no_pixi_can_be_found(tmp_path):
     environ = _workspace(tmp_path, "pyforge-atlas")
     del environ["PIXI_EXE"]
-    monkeypatch.setattr(dispatch_module.shutil, "which", lambda name: None)
+    (tmp_path / "empty-path").mkdir()
+    environ["PATH"] = str(tmp_path / "empty-path")
     proc = _FakeProcess()
     assert main(["pyforge", "atlas", "run"], process=proc, script_map=GUILD_FIVE, environ=environ) == EXIT_USAGE
     assert proc.calls == []
@@ -434,5 +436,5 @@ def test_the_rerun_child_carries_the_guard_and_its_exit_code(tmp_path):
     )
     done = subprocess.run([REAL_PYTHON, "-c", code, json.dumps(environ)], capture_output=True, text=True, check=False)
     assert done.returncode == 7, done.stderr
-    assert done.stdout.startswith("1 run --as-is --manifest-path ")
+    assert done.stdout.startswith("1 run --as-is -x --manifest-path ")
     assert done.stdout.rstrip().endswith("-e pyforge-atlas pyforge atlas run")

@@ -25,4 +25,21 @@ Dream's entry): the design approved, and "On by default, with the guards". `D` i
 
 ## Review
 
-Owed: an independent review by a session that did not build this Story.
+**Review 1, 2026-12-27, an independent session: PASS.** The guards, the kill switch, the exit-code pass-through and
+the chain held; the new tests red against the parent, and each guard's mutation reds exactly one test; the four suites
+and the live atlas check exit 0. Each finding and what it gets:
+
+| Finding | Severity | Answer |
+| --- | --- | --- |
+| `spec-surface-check` exits 2 on this commit's governed paths: no `Surface reconcile` line or stamp | medium | owed before the push: reconcile lines on the marshal, steward, doctor and scribe memlogs, then scoped stamps (the stamps step of PR 60) |
+| The re-run argv (`D:260`) has no `-x`, so a pixi task named `pyforge` would run in place of the binary | low | `-x` added after `--as-is`, the repository's spelling (`D:257`); the argv tests in `T` and atlas's `test_cli_front.py`, red first, and the companion's CORE-CAP-18 section and `D`'s docstrings with it |
+| `scripts/ci_pause_drift.py:67-68` reports only stderr's first line, now the re-run notice | low | the hint skips a `pyforge: ` line (`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ci_pause_drift.py`); a `re-run-notice-first` case, red first |
+| Turning `pyforge.marshal.front_door_environment` off also turns the re-run off; the contract does not say so | low | said in the flag's row |
+| `rerun_argv` reads `environ` six times; `shutil.which` and the child read `os.environ` | low | bound once; `shutil.which` searches its `PATH` and the child's environment spreads it; the no-pixi test now drives the seam with an empty `PATH`, red against the old code. The public-contract scanner (`tests/meta/test_public_contract.py`) now follows a name bound to `os.environ` and a spread of an expression holding it (a new test, red first), which lists `PATH` (`dispatch`) and the older `PYTHONPATH` read (`process`) in the contract |
+| A stray space at `contract.md:361`; an over-long line at `:95`; `_LATER_KILL_SWITCHES` out of date order | low | fixed |
+| The inner `UnknownEnvironmentError` catch (`D:279-283`) cannot fire | info | removed: the switch reads at `D:204` first, so the second read cannot fail |
+| A re-run station's own usage error also exits 2 | info | kept: the stderr notice tells them apart |
+| `baseline_revision` and the flag inventory headers name `eabffb79`, the parent before a rebase | info | kept: the record of where it was built |
+
+After the answers: `pyforge-core-package-test` 655 passed and `pyforge-core-live-test` 2,315 passed in `-e pyforge-core`;
+doctor's suite 3,673 passed in `-e pyforge-doctor`; the marshal front-door retrofit tests 4 passed; `lint-types` exit 0.

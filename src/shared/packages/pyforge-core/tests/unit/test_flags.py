@@ -321,9 +321,9 @@ _LATER_KILL_SWITCHES = {
     "pyforge.steward.cutover_ledger_write": "2027-02-08",  # steward Stories 121.1 / 121.2 (CUTOVR-CAP-9), 2026-11-10
     "pyforge.herald.site_shell": "2027-02-20",  # herald Story 53.1 (CAP-63), ON everywhere from mint, 2026-11-22
     "pyforge.herald.deck_refresh": "2027-02-26",  # herald Story 67.5 (CAP-66), ON everywhere from mint, 2026-11-28
-    "pyforge.marshal.front_door_rerun": "2027-03-27",  # marshal Story 71.2 (CORE-CAP-18), ON everywhere from mint, 2026-12-27
     "pyforge.warden.pypi_manifests": "2027-02-27",  # warden Story 36.1 (CAP-2), ON everywhere from mint, 2026-11-29
     "pyforge.herald.deck_history": "2027-02-27",  # herald Story 69.1 (CAP-67), ON everywhere from mint, 2026-11-29
+    "pyforge.marshal.front_door_rerun": "2027-03-27",  # marshal Story 71.2 (CORE-CAP-18), ON everywhere from mint, 2026-12-27
 }
 
 

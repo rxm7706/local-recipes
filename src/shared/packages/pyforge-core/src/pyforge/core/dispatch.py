@@ -11,7 +11,8 @@ the one beside the running interpreter when there is one, before ``PATH``.
 
 A roster station that is not installed here runs in its own environment when
 that environment is installed in the same pixi workspace (marshal Story 71.2,
-CORE-CAP-18): ``pixi run --as-is`` changes no environment and no lock, and the
+CORE-CAP-18): ``pixi run --as-is`` changes no environment and no lock, ``-x``
+runs the ``pyforge`` executable and never a pixi task of that name, and the
 child's exit code is the front door's. Otherwise the refusal of CORE-CAP-11.
 """
 
@@ -235,29 +236,26 @@ def _beside_interpreter(script: str) -> str:
 
 
 def rerun_argv(station: str, rest: Sequence[str], environ: Mapping[str, str] | None = None) -> list[str] | None:
-    """``pixi run --as-is … -e <env> pyforge <station> <rest…>``, or ``None`` when the station cannot run there.
+    """``pixi run --as-is -x … -e <env> pyforge <station> <rest…>``, or ``None`` when the station cannot run there.
 
     It runs there only inside a pixi workspace (the variables ``pixi run`` sets in ``environ``, default
     ``os.environ``), only when the station's environment is already installed in it, and only when this process is not
     itself a re-run.
     """
-    if (os.environ if environ is None else environ).get(RERUN_GUARD_ENV):
+    env_vars = os.environ if environ is None else environ
+    if env_vars.get(RERUN_GUARD_ENV):
         return None
-    root = (os.environ if environ is None else environ).get("PIXI_WORKSPACE_ROOT") or (
-        os.environ if environ is None else environ
-    ).get("PIXI_PROJECT_ROOT")
-    manifest = (os.environ if environ is None else environ).get("PIXI_WORKSPACE_MANIFEST") or (
-        os.environ if environ is None else environ
-    ).get("PIXI_PROJECT_MANIFEST")
+    root = env_vars.get("PIXI_WORKSPACE_ROOT") or env_vars.get("PIXI_PROJECT_ROOT")
+    manifest = env_vars.get("PIXI_WORKSPACE_MANIFEST") or env_vars.get("PIXI_PROJECT_MANIFEST")
     if not root or not manifest or not Path(manifest).is_file():
         return None
     env = roster.long_form(station)
     if not (Path(root) / ".pixi" / "envs" / env / "conda-meta").is_dir():
         return None
-    pixi = (os.environ if environ is None else environ).get("PIXI_EXE") or shutil.which("pixi")
+    pixi = env_vars.get("PIXI_EXE") or shutil.which("pixi", path=env_vars.get("PATH"))
     if not pixi:
         return None
-    return [pixi, "run", "--as-is", "--manifest-path", manifest, "-e", env, "pyforge", station, *rest]
+    return [pixi, "run", "--as-is", "-x", "--manifest-path", manifest, "-e", env, "pyforge", station, *rest]
 
 
 def main(
@@ -275,14 +273,7 @@ def main(
     try:
         child = dispatch_argv(args, script_map=script_map, packages_root=packages_root)
     except NotInstalledError as exc:
-        rerun = None
-        try:
-            switch_on = kill_switch_on(FRONT_DOOR_RERUN_FLAG_KEY)
-        except UnknownEnvironmentError as bad:
-            print(str(bad), file=sys.stderr)
-            return EXIT_USAGE
-        if switch_on:
-            rerun = rerun_argv(exc.station, args[2:], environ)
+        rerun = rerun_argv(exc.station, args[2:], environ) if kill_switch_on(FRONT_DOOR_RERUN_FLAG_KEY) else None
         if rerun is None:
             print(str(exc), file=sys.stderr)
             return EXIT_USAGE
@@ -291,7 +282,7 @@ def main(
             file=sys.stderr,
         )
         child = rerun
-        child_env = {**os.environ, RERUN_GUARD_ENV: "1"}
+        child_env = {**(os.environ if environ is None else environ), RERUN_GUARD_ENV: "1"}
     except DispatchError as exc:
         print(str(exc), file=sys.stderr)
         return EXIT_USAGE
