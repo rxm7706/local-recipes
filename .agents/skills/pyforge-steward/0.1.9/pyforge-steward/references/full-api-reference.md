@@ -6,27 +6,27 @@ components still act through the CLI (see Usage).
 
 ### `src/pyforge/steward/cli.py`
 
-- `def retrofit_help(path: tuple[str, ...], text: str) -> str` — `text` marked disabled for each OFF switch that gates the duty or sub-verb at `path`. [AST:src/pyforge/steward/cli.py:L301]
-- `def retrofit_verb_path(ns: argparse.Namespace) -> tuple[str, ...]` — the invoked path: the duty plus its `<duty>_verb` sub-verb when the parser set one. [AST:src/pyforge/steward/cli.py:L314]
-- `def require_retrofit_flags(ns: argparse.Namespace) -> None` — raises `FlagOff` naming the first OFF switch that gates the invoked duty; returns when every one reads ON. [AST:src/pyforge/steward/cli.py:L323]
-- `def build_parser() -> argparse.ArgumentParser` — the `prog="steward"` parser, one subparser per name in `DUTIES`. [AST:src/pyforge/steward/cli.py:L349]
-- `def resolve_duty(name: str) -> Duty` — the duty implementation for `name`. [AST:src/pyforge/steward/cli.py:L1919]
-- `def main(argv: Sequence[str] | None = None) -> int` — parses, checks the invoked duty's kill switches, runs `resolve_duty(ns.duty).run(ns)` and returns the exit code; a `SystemExit` with an integer outside the documented codes returns 70. [AST:src/pyforge/steward/cli.py:L2061]
+- `def retrofit_help(path: tuple[str, ...], text: str) -> str` — `text` marked disabled for each OFF switch that gates the duty or sub-verb at `path`. [AST:src/pyforge/steward/cli.py:L302]
+- `def retrofit_verb_path(ns: argparse.Namespace) -> tuple[str, ...]` — the invoked path: the duty plus its `<duty>_verb` sub-verb when the parser set one. [AST:src/pyforge/steward/cli.py:L315]
+- `def require_retrofit_flags(ns: argparse.Namespace) -> None` — raises `FlagOff` naming the first OFF switch that gates the invoked duty; returns when every one reads ON. [AST:src/pyforge/steward/cli.py:L324]
+- `def build_parser() -> argparse.ArgumentParser` — the `prog="steward"` parser, one subparser per name in `DUTIES`. [AST:src/pyforge/steward/cli.py:L350]
+- `def resolve_duty(name: str) -> Duty` — the duty implementation for `name`. [AST:src/pyforge/steward/cli.py:L1968]
+- `def main(argv: Sequence[str] | None = None) -> int` — parses, checks the invoked duty's kill switches, runs `resolve_duty(ns.duty).run(ns)` and returns the exit code; a `SystemExit` with an integer outside the documented codes returns 70. [AST:src/pyforge/steward/cli.py:L2123]
 
 ### `src/pyforge/steward/interfaces.py`
 
-- `class DutyResult` — what a duty returns, frozen: `ok: bool`, `summary: str`, `details: dict[str, object]`. [AST:src/pyforge/steward/interfaces.py:L20]
-- `class Duty(Protocol)` — structural contract every duty satisfies: `name: str` and `run(ns: argparse.Namespace) -> DutyResult`. [AST:src/pyforge/steward/interfaces.py:L29]
-- `class NullDuty` — the null engine: satisfies `Duty` and does nothing; built with `name: str`. [AST:src/pyforge/steward/interfaces.py:L39]
+- `class DutyResult` — what a duty returns, frozen: `ok: bool`, `summary: str`, `details: dict[str, object]`. [AST:src/pyforge/steward/interfaces.py:L25]
+- `class Duty(Protocol)` — structural contract every duty satisfies: `name: str` and `run(ns: argparse.Namespace) -> DutyResult`. [AST:src/pyforge/steward/interfaces.py:L34]
+- `class NullDuty` — the null engine: satisfies `Duty` and does nothing; built with `name: str`. [AST:src/pyforge/steward/interfaces.py:L44]
 
 ### `src/pyforge/steward/ci.py`
 
 - `class CiDeps` — dataclass of the duty's seams: `root: Path`, `runner: SubprocessRunner`, `repo: str`, `flag_on`, `now`, `registry_path: Path | None`. [AST:src/pyforge/steward/ci.py:L57]
 - `def run_status(deps: CiDeps, *, json_out: bool) -> DutyResult` — the `ci status` verb. [AST:src/pyforge/steward/ci.py:L918]
 - `def run_vars(deps: CiDeps, *, refresh: bool) -> DutyResult` — the `ci vars` verb. [AST:src/pyforge/steward/ci.py:L991]
-- `def run_pause(deps: CiDeps, *, target: str, reason: str, review_by: str, yes: bool, remove_merge_gate: bool) -> DutyResult` — the `ci pause` verb. [AST:src/pyforge/steward/ci.py:L1164]
-- `def run_resume(deps: CiDeps, *, target: str, yes: bool) -> DutyResult` — the `ci resume` verb. [AST:src/pyforge/steward/ci.py:L1278]
-- `class CiDuty` — `name = "ci"`; `run(ns)` dispatches on `ns.ci_verb` to the four functions above. [AST:src/pyforge/steward/ci.py:L1367]
+- `def run_pause(deps: CiDeps, *, target: str, reason: str, review_by: str, yes: bool, remove_merge_gate: bool) -> DutyResult` — the `ci pause` verb. [AST:src/pyforge/steward/ci.py:L1180]
+- `def run_resume(deps: CiDeps, *, target: str, yes: bool) -> DutyResult` — the `ci resume` verb. [AST:src/pyforge/steward/ci.py:L1297]
+- `class CiDuty` — `name = "ci"`; `run(ns)` dispatches on `ns.ci_verb` to the four functions above. [AST:src/pyforge/steward/ci.py:L1402]
 
 ### `src/pyforge/steward/cutover.py`
 
@@ -42,7 +42,7 @@ components still act through the CLI (see Usage).
 - `def run_plan(deps: EstateDeps, *, json_out: bool, due_only: bool) -> DutyResult` — the `estate plan` verb. [AST:src/pyforge/steward/estate.py:L439]
 - `def run_refresh(deps: EstateDeps, *, transitive: bool) -> DutyResult` — the `estate refresh` verb. [AST:src/pyforge/steward/estate.py:L603]
 - `def run_status(deps: EstateDeps, *, json_out: bool, show_all: bool) -> DutyResult` — the `estate status` verb. [AST:src/pyforge/steward/estate.py:L720]
-- `class EstateDuty` — `name = "estate"`; `run(ns)` dispatches on `ns.estate_verb`. [AST:src/pyforge/steward/estate.py:L748]
+- `class EstateDuty` — `name = "estate"`; `run(ns)` dispatches on `ns.estate_verb`. [AST:src/pyforge/steward/estate.py:L751]
 
 ### `src/pyforge/steward/pages_duty.py`
 
@@ -63,7 +63,7 @@ components still act through the CLI (see Usage).
 - `def skipped_pushes(path: Path, since: date | None) -> tuple[list[Owed], list[str]]` — every skip-log line on or after `since` (UTC), branch deletes left out. [AST:src/pyforge/steward/preflight_verify.py:L141]
 - `def full_preflight_env(base: Mapping[str, str]) -> dict[str, str]` — the hook's environment for the preflight, with the scope forced to `full`. [AST:src/pyforge/steward/preflight_verify.py:L169]
 - `def verify_deferred(deps: VerifyDeps, *, since: date | None) -> DutyResult` — lists what was left to CI since `since`, then runs the full preflight on HEAD. [AST:src/pyforge/steward/preflight_verify.py:L192]
-- `class PreflightDuty` — `steward preflight`: one verb, `verify-deferred`. [AST:src/pyforge/steward/preflight_verify.py:L249]
+- `class PreflightDuty` — `steward preflight`: one verb, `verify-deferred`. [AST:src/pyforge/steward/preflight_verify.py:L259]
 
 ### `src/pyforge/steward/bootstrap.py`
 
