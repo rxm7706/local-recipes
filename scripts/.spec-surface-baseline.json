@@ -486,7 +486,7 @@
    "docs/explanation/the-tier-model-and-data-flow.md": "92d2701e184ce25619d37ac117ca69cd33536921",
    "docs/how-to/README.md": "0ef4acf540a10706c0940b040de2a78d02645faf",
    "docs/how-to/adopt-the-operating-model-with-marshal-seed.md": "6f0b0df5215ac052d2b5ccddb411235e9ef99464",
-   "docs/how-to/ai-engine-operations.md": "bedaee2e73e89c187db728864307eb8c06686a11",
+   "docs/how-to/ai-engine-operations.md": "306eeb756994d34af3c661e3000a26bf0553a293",
    "docs/how-to/air-gapped-mirror-setup.md": "cd0d5b8538b158b6b42718d1427b35992b738723",
    "docs/how-to/antigravity-developer-startup.md": "e62961fc79079fbcab13ac4d3cf671028a8b454e",
    "docs/how-to/bootstrap-a-machine-with-steward.md": "afe4a487c4d8d6a44b1c474e6990e1a2cdce7ef6",
@@ -495,7 +495,7 @@
    "docs/how-to/cut-over-to-bmad-v7.md": "5f2f02b166f3b58d2aa92200f0bd4522b783952b",
    "docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md": "53f81d6e36d1a912a28159bba4ea62d08b7e4f12",
    "docs/how-to/detect-concurrent-agent-activity.md": "5bd01d2d644cd607d707ea192e2d787c7fbbbdd8",
-   "docs/how-to/diagnose-with-doctor.md": "3b7eafb149d41eff87cd61cc47e1f0058a33e20b",
+   "docs/how-to/diagnose-with-doctor.md": "d53385666ee460375e6b0457aabf746fe5115246",
    "docs/how-to/disaster-recovery.md": "fcf31b06d078b8530daa8b6011d5f05865e2517d",
    "docs/how-to/driving-a-pyforge-station-backlog.md": "ae7cd7ee7fc2033f2b1b38b00e611ff016437aec",
    "docs/how-to/feedstock-failure-remediation.md": "255b5cf12586d1454ff522d1ab1cbb125b967fc4",
@@ -534,7 +534,7 @@
    "docs/how-to/track-upstream-todos.md": "5b68847f04bb8aeb291ae61ae9fe84747bbfe398",
    "docs/how-to/troubleshoot-bmad-agent-loops.md": "5c5e462fc3739e8034ee59d50a7ae4ac8e352372",
    "docs/how-to/troubleshoot-herald-moments.md": "6d684e0c79c3b3cad030ef4d233b8af87a9a6b85",
-   "docs/how-to/troubleshooting-recipe-builds.md": "868be4541867b6f11b7953e74d21b012d9fadbd2",
+   "docs/how-to/troubleshooting-recipe-builds.md": "7c85043519d9540c4ff035400cf5075a5da2c6e5",
    "docs/how-to/upgrade-bmad-core.md": "13d7728412d2c9e2c6b1679b222649024419b075",
    "docs/how-to/use-claude-duet-with-pyforge.md": "5ea2d1ad7619f6702bf071dd8b88169c449bdf75",
    "docs/how-to/use-marshal-in-an-air-gapped-site.md": "a79f9158a3b9c564d8a527e1485aba1d1a7c41b7",
@@ -542,8 +542,8 @@
    "docs/how-to/work-from-a-fresh-clone.md": "b2af43ddfcb6f3d502b0e5ca6902dc3859be2b68",
    "docs/map.yaml": "88f0c08a14779852d9363f9e584b33fece0072a4",
    "docs/tutorials/README.md": "86e06be35f14e42696e998bb9cc113b5a4da47fb",
-   "docs/tutorials/getting-started.md": "8c9dca3bd7511ffe6a762e1335b912bfc4cdb013",
-   "docs/tutorials/local-platform-development.md": "c8c736a1d1396cea37dc7c50f3e8312db3779b5c",
+   "docs/tutorials/getting-started.md": "1103a04efde5d80fc2c54d722c23c9aeb7552cab",
+   "docs/tutorials/local-platform-development.md": "f72423c2d6ac1315bbe47f1f096c2f437ca4bffa",
    "docs/tutorials/onboard-a-machine.md": "3a085e236d01aae8816665c00f9b69fa9aa1c8b8",
    "scripts/canonical_names_check.py": "10d85ffb35d657e811c97a23deb185562da50bba",
    "scripts/chain_currency_sweep_check.py": "6af8a296b68ec68da4aa022c169a5bc1e1e6abe8",
@@ -857,7 +857,7 @@
    "tests/scripts/test_canonical_names_check.py": "83f731483ce32c7a23dda6142597a0d00dbdfedd",
    "tests/scripts/test_record_loss_check.py": "dcbe1b795dd28fe101ebeed44018ed1e756281da"
   },
-  "memlog": "918a37447a534747bd6a9cbbe3fe91ef1c037d8c"
+  "memlog": "b02db94319e055acafcd854a443744bfba445712"
  },
  "guild/coverage-gate-independence": {
   "files": {
