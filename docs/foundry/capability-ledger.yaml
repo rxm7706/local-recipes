@@ -1337,7 +1337,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
     mode: rebuild
     state: planned
-    defaulted: "2026-12-28"
+    note: built by doctor Story 92.1 (done 2026-12-28); modes.md rule 10
   - id: DOCTOR-CAP-120
     spec: pyforge-doctor
     station: pyforge-doctor
@@ -1345,7 +1345,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
     mode: rebuild
     state: planned
-    defaulted: "2026-12-28"
+    note: built by doctor Story 92.1 (done 2026-12-28); modes.md rule 10
   - id: CHNSTN-CAP-1
     spec: one-chain-per-station
     station: governance
