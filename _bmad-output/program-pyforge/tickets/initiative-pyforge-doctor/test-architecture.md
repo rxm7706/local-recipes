@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: doctor
-source_fingerprint: 83fd5b1447a2f7b3
-story_count: 272
+source_fingerprint: a93ea9a4c5e3cc7f
+story_count: 273
 test_file_count: 159
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-doctor`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 272
-- **Epics parsed:** 90
+- **Stories parsed:** 273
+- **Epics parsed:** 91
 - **Test files inventoried:** 159 under `src/shared/packages/pyforge-doctor/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `83fd5b1447a2f7b3`
+- **Source fingerprint:** `a93ea9a4c5e3cc7f`
 
 ## Risk Assessment
 
@@ -127,6 +127,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 88: Doctor reads a Story's status from its result file (DOCTOR-CAP-115)
 - Epic 90: A watch names an upstream release no pack has read (DOCTOR-CAP-116)
 - Epic 91: Two checks hold the ruled names and the dated records (DOCTOR-CAP-117, DOCTOR-CAP-118)
+- Epic 92: A Story cover sits in its epic, and a mint runs the linter (DOCTOR-CAP-119, DOCTOR-CAP-120)
 
 ## Test Inventory
 
@@ -568,6 +569,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 89.8 | the closed list of flag exemptions holds a value for a product that stands alone | none observed |
 | 90.1 | a watch a person starts names an upstream release no pack has read | none observed |
 | 91.1 | two checks hold the ruled names and the dated records | none observed |
+| 92.1 | a story cover sits in its epic and a mint runs the linter | none observed |
 
 ## Quality Gates
 

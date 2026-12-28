@@ -8,7 +8,7 @@ sources:
   - src/shared/packages/pyforge-core/tests/unit/test_flags.py
   - _bmad/custom/bmad-agent-po.toml
   - _bmad/custom/bmad-agent-dev.toml
-verified: 2026-12-27
+verified: 2026-12-28
 ---
 
 # The story-spec flag block

@@ -1,0 +1,12 @@
+# The entries of Epic 92, each added through `tickets.py add`.
+
+[[entry]]
+id = 1
+type = "story"
+title = "a story cover sits in its epic and a mint runs the linter"
+description = "A cover check names a Story cover its own initiative declares and its epic does not, and a mint check fails when the Product Owner facts omit the specification linter before a requirement line."
+verify = "a planted Story cover outside its epic fails story-covers-check; Product Owner facts without the linter run fail mint-lint-check; both exit 2 when they cannot judge; this tree exits 0"
+covers = ["DOCTOR-CAP-119", "DOCTOR-CAP-120"]
+hitl = false
+risk = "medium"
+refine = true

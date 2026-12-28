@@ -9,7 +9,7 @@ scope: pyforge-doctor v1 — the doctor CLI (check/monitor/diagnose verbs) as an
   pixi workspace member consolidating pyforge-warden + conda_forge_atlas
 status: final
 created: '2026-07-25'
-updated: '2026-12-25'   # AMENDED 2026-12-25 (DOCTOR-CAP-116; prd->arch cascade for the PRD's section of this date; no AD added, amended or removed). Prior '2026-12-22'   # RE-STAMPED 2026-12-22 (chain-currency cascade for the PRD's section of this date)
+updated: '2026-12-28'   # AMENDED 2026-12-28 (DOCTOR-CAP-117 through DOCTOR-CAP-120; prd->arch cascade for the PRD's section of this date; no AD added, amended or removed). Prior '2026-12-25'   # AMENDED 2026-12-25 (DOCTOR-CAP-116; prd->arch cascade for the PRD's section of this date; no AD added, amended or removed). Prior '2026-12-22'   # RE-STAMPED 2026-12-22 (chain-currency cascade for the PRD's section of this date)
 currency_review: 'Reviewed 2026-09-24 — prd→arch cascade (doctor Story 30.3 landing;
   the PRD re-dated 2026-09-24 reconciling against spec-pyforge-doctor''s 2026-09-24T06:55
   memlog move). No AD added or changed — the five reference-page generators are
@@ -1102,5 +1102,11 @@ ids and by modules, not by a line's wording, and no AD names a requirement line'
 ## Currency reconciliation — 2026-12-25 (DOCTOR-CAP-116, knowledge packs)
 
 *Chain-currency cascade (prd -> arch).* The PRD's section of this date registers FR-45 for DOCTOR-CAP-116. The change adds one opt-in source beside `bmad-method-version-drift`, with the same exit codes, and widens one path pattern of the docs currency source. The dispatcher gains a row; no port, adapter or package boundary moves.
+
+**Content changed:** this section and `updated:`. No AD is added, amended or removed.
+
+## Currency reconciliation — 2026-12-28 (DOCTOR-CAP-117 through DOCTOR-CAP-120)
+
+*Chain-currency cascade (prd -> arch).* The PRD's section of this date records DOCTOR-CAP-117 through DOCTOR-CAP-120. The name check, the record check, the cover check and the mint-lint check are scripts under `scripts/`, each a detector. The mint-lint check reads the Product Owner facts. No port, adapter, package boundary or AD moves.
 
 **Content changed:** this section and `updated:`. No AD is added, amended or removed.
