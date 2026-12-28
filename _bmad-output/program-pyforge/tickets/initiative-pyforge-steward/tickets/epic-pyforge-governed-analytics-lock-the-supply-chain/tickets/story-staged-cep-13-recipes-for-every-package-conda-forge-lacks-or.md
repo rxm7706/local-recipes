@@ -101,4 +101,4 @@ gh pr checks <companion PR> --repo rxm7706/local-recipes
 
 ## Notes
 
-- Delivered by the companion recipes PR `recipes(governed-analytics): conda-forge supply-chain recipes for the 48-package inventory` (operator steer 4); this planning PR touches nothing under `recipes/`. The Story waits for the operator’s approval of its wording and for the Stories named in `after`.
+- Delivered by the companion recipes PR `recipes(governed-analytics): conda-forge supply-chain recipes for the 48-package inventory`, [#61](https://github.com/rxm7706/local-recipes/pull/61) (operator steer 4); this planning PR touches nothing under `recipes/`. PR #61 (draft) builds three local higher-pin recipes and five new ones, plus three supporting recipes, each with exit 0 for `linux-64`; 40 of the 48 consume conda-forge (the package inventory's counts). The Story waits for the operator’s approval of its wording and for the Stories named in `after`.

@@ -31,13 +31,13 @@ operator call (operator ruling; pyforge-governed-analytics:AD-22).
 | 3 | `rattler-index` | 0 | 0.34.12 | n/a | ≥0.34 (`s3` subcommand) | cf | — | |
 | 4 | `git` | 0 | 2.56.1 | n/a | — | cf | — | |
 | 5 | `oauth2-proxy` | 1B, 2B | 7.15.6 | n/a | ≥7.15 | cf | — | `--oidc-groups-claim`, `--skip-jwt-bearer-tokens` |
-| 6 | `zot` | 1A | — | n/a | ==2.1.24 | local-new | — | BRD's 2.1.2 superseded; Go, minimal build |
-| 7 | `nebi` | 1B | 0.16 | n/a | ==0.16 | cf if `linux-64` exists, else local-src | — | BRD OQ-04: verify `linux-64`; alpha |
-| 8 | `skillsctl` | 1C | — | 0.3.1 | ≥0.3.1 | local-new (refresh) | 0.2.4 (stale) | Go + gRPC |
-| 9 | `django-waffle` | 1D | 4.1.0 | 6.0.0 | ==6.0.0 | local-pin | — | feedstock lags two majors |
+| 6 | `zot` | 1A | — | n/a | ==2.1.24 | local-new | built in PR #61 | BRD's 2.1.2 superseded; 2.1.24 is the latest; `go build` with the Makefile's minimal flags |
+| 7 | `nebi` | 1B | 0.16 (linux-64, osx, win) | n/a | ==0.16 | cf | — | BRD OQ-04 answered: the feedstock publishes `linux-64`, so no local-src build; alpha |
+| 8 | `skillsctl` | 1C | — | 0.3.1 (an unrelated project) | ==0.3.2 | local-new (refresh) | 0.3.2 in PR #61 | Go + gRPC; vendor tag v0.3.2. The PyPI name belongs to another project: never `pip install skillsctl` (naming risk) |
+| 9 | `django-waffle` | 1D | 4.1.0 | 6.0.0 | ==6.0.0 | local-pin | 6.0.0 in PR #61 | the feedstock exists and lags two majors: a feedstock bump, not a staged-recipes submission |
 | 10 | `django-allauth` | 1D | 65.23.4 | 65.23.4 | ≥65.23 | cf | 65.23.1 (stale) | |
 | 11 | `django-storages` | 1D | 1.14.6 | 1.14.6 | — | cf | 1.14.6 | |
-| 12 | `redis-py` | 1D, 2D | 8.2.1 | 8.2.1 | — | cf | 8.1.0 (stale) | |
+| 12 | `redis-py` | 1D, 2D | 8.2.1 | 8.2.1 | — | cf | 8.1.0 (stale) | Superset 6.1 needs `<6,>=5`: its own image lock |
 | 13 | `python-kubernetes` | 1D | 37.0.3 | 37.0.3 | — | cf | "1.37.4" (name/version mismatch) | |
 | 14 | `dulwich` | 1E | 1.2.22 | 1.2.22 | — | cf | 1.2.22 | |
 | 15 | `pygit2` | 1E | 1.21.1 | 1.21.1 | — | cf | 1.21.0 (stale) | |
@@ -46,7 +46,7 @@ operator call (operator ruling; pyforge-governed-analytics:AD-22).
 | 18 | `configurable-http-proxy` | 2A | 5.4.0 | n/a | ≥5.4 | cf | 5.3.0 (stale) | split Deployment (pyforge-governed-analytics:AD-9) |
 | 19 | `oauthenticator` | 2A | 17.6.0 | 17.6.0 | ≥17.4.0 (17.6 pinned) | cf | 17.6.0 | CVE-2026-33175 |
 | 20 | `jupyterhub-kubespawner` | 2A | 7.2.1 | 7.2.1 | — | cf | 7.2.1 | |
-| 21 | `jhub-apps` | 2A | 2026.11.1 | 2026.11.1 | ≥2026.11.1 | cf (vendored only if the 4-gate rubric says) | 2026.11.1 | needs `jhsingle-native-proxy ≥0.8.2` |
+| 21 | `jhub-apps` | 2A | 2026.11.1 | 2026.11.1 | ≥2026.11.1 | cf (vendored only if the 4-gate rubric says) | 2026.11.1 | needs `jhsingle-native-proxy ≥0.8.2`; the feedstock is current, so vendoring is a UI choice, not a packaging need |
 | 22 | `jupyterlab-jhub-apps` | 2A | — | 0.3.1 | ==0.3.1 | local-new | 0.3.1 | |
 | 23 | `nebari-jupyterhub-theme` | 2A | — | 2024.7.1 | ==2024.7.1 | local-new | 2024.7.1 | |
 | 24 | `jupyterlab` | 2A | 4.7.0 | 4.7.0 | ≥4.3 | cf | 4.7.0 | |
@@ -58,30 +58,40 @@ operator call (operator ruling; pyforge-governed-analytics:AD-22).
 | 30 | `s3fs` | 2A | 2026.9.0 | 2026.9.0 | — | cf | 2026.9.0 | |
 | 31 | `httpx` | 2A, 2B | 0.29.0 | 0.29.0 | — | cf | 0.29.0 | |
 | 32 | `psycopg2` | 1–2 | 2.9.13 | 2.9.13 | — | cf | 3.3.10 (a psycopg 3 number under the psycopg2 name) | companion PR reconciles |
-| 33 | `cryptography` | 2B, 2D | 51.0.1 | 51.0.1 | — | cf | 51.0.1 | |
+| 33 | `cryptography` | 2B, 2D | 51.0.1 | 51.0.1 | — | cf | 51.0.1 | Superset 6.1 needs `<47`: its own image lock |
 | 34 | `apache-airflow` | 2B | 3.4.1 | 3.4.1 | ≥3.4.1,<4 | cf | 3.3.0 (below floor) | |
-| 35 | `apache-airflow-providers-cncf-kubernetes` | 2B | 12.1.0 | 12.1.0 | ≥11.0.0 | cf | 12.0.0 | BRD's ≥10.17.0 superseded (CVE-2026-120353) |
-| 36 | `apache-airflow-providers-fab` | 2B | 3.12.1 | 3.12.1 | ≥3.11.2 | cf | 3.12.0 | upgrade with core |
+| 35 | `apache-airflow-providers-cncf-kubernetes` | 2B | 12.1.0 | 12.1.0 | ≥11.0.0 | cf | 12.0.0 | BRD's ≥10.17.0 superseded (CVE-2026-120353). The BRD's CVE-2026-49298 is airflow-core (fixed in core 3.2.2); the provider fix behind ≥10.17.0 is CVE-2026-27173 |
+| 36 | `apache-airflow-providers-fab` | 2B | 3.12.1 | 3.12.1 | ≥3.11.2 | cf | 3.12.0 | upgrade with core; the BRD's December 2026 OIDC and token CVEs are not confirmed in OSV, and the floor is kept as a precaution |
 | 37 | `apache-airflow-providers-openlineage` | 2B | 2.21.2 | 2.21.2 | ≥2.21.2 | cf | 2.20.0 (below floor) | |
-| 38 | `apache-airflow-providers-amazon` | 2B | 9.23.0 | 9.43.0 | ==9.43.0 | local-pin | — | feedstock lags; `S3ArchiveDagBundle` and remote logs |
+| 38 | `apache-airflow-providers-amazon` | 2B | 9.23.0 | 9.43.0 | ==9.43.0 (≥9.34.0) | local-pin | 9.43.0 in PR #61 (19 outputs) | 9.23.0 carries CVE-2026-42526 and CVE-2026-68872; `S3ArchiveDagBundle` and remote logs; needs `sagemaker-studio` 1.0.x |
 | 39 | `apache-airflow-providers-postgres` | 2B | 7.1.2 | 7.1.2 | — | cf | 7.1.2 | |
-| 40 | `apache-superset` | 2D | — (feedstock stale) | 6.1.0 | ==6.1.0 | hybrid | 4.1.2 (vulnerable) | companion PR must not ship 4.1.2 for this product |
+| 40 | `apache-superset` | 2D | 4.1.2 (conda name `superset`, 8 CVEs) | 6.1.0 | ==6.1.0 | hybrid (pyforge-governed-analytics:AD-8); conda path ready: local-pin `superset` | 6.1.0 in PR #61 | needs `apache-superset-core` and `wtforms-json`; its own image lock (redis-py, cryptography, pyarrow, pillow caps) |
 | 41 | `authlib` | 2D | 1.10.0 | 1.10.0 | — | cf | 1.9.11 (stale) | |
 | 42 | `gunicorn` | 2D | 27.0.1 | 27.0.1 | — | cf | 27.0.1 | |
 | 43 | `gevent` | 2D | 26.9.0 | 26.9.0 | — | cf | 26.9.0 | |
 | 44 | `celery` | 1, 2D | 5.7.0 | 5.7.0 | — | cf | 5.7.0 | |
-| 45 | `pyarrow` | 2D | lookup timed out | 27.0.0 | — | verify (cf expected) | 25.0.0 | recheck before Wave 0 closes |
-| 46 | `pillow` | 2D | 13.0.0 | 13.0.0 | — | cf | 13.0.0 | |
-| 47 | `nebari-frames` | 3A | 0.1.12 | — | ≥0.1.12 | cf | 0.1.8 (stale) | |
-| 48 | `provenance-collector` | 3B | — | n/a | pinned commit | local-new (local-src) | — | from the vendored upstream |
+| 45 | `pyarrow` | 2D | 26.0.1 | 27.0.0 | — | cf | 25.0.0 | built by pyarrow-feedstock, not arrow-cpp-feedstock; Superset caps `<19`, so its lock resolves 18.x |
+| 46 | `pillow` | 2D | 13.0.0 | 13.0.0 | — | cf | 13.0.0 | 13.0.0 carries CVE-2026-137940 (no fix yet); Superset caps `<13`, so its lock resolves 12.x; a watch item |
+| 47 | `nebari-frames` | 3A | 0.1.12 | — | ≥0.1.12 | cf | 0.1.8 (stale) | the BRD says local-src; the feedstock exists and is current |
+| 48 | `provenance-collector` | 3B | — | n/a | ==0.1.5 | local-new | 0.1.5 in PR #61 | Go, Apache-2.0, a tag of provenance-collector-pack; two binaries; a binary-name question before any submission |
 
-**Counts.** `cf` 39 (one, nebi, conditional on `linux-64`); `local-new` 5 (zot, skillsctl, jupyterlab-jhub-apps,
-nebari-jupyterhub-theme, provenance-collector; 6 if nebi's `linux-64` build is missing); `local-pin` 2 (django-waffle,
-providers-amazon); `hybrid` 1 (apache-superset); `verify` 1 (pyarrow). 39 + 5 + 2 + 1 + 1 = 48. Six packages are absent from conda-forge (zot, skillsctl,
-jupyterlab-jhub-apps, nebari-jupyterhub-theme, apache-superset at 6.1, provenance-collector).
+**Counts, as the companion recipes PR measured them** ([#61](https://github.com/rxm7706/local-recipes/pull/61), read
+2026-12-28). `cf` 40; `local-pin` 3 (django-waffle 6.0.0, providers-amazon 9.43.0, superset 6.1.0); `local-new` 5 (zot 2.1.24,
+skillsctl 0.3.2, jupyterlab-jhub-apps 0.3.1, nebari-jupyterhub-theme 2024.7.1, provenance-collector 0.1.5). 40 + 3 + 5 = 48. Every
+local recipe builds for `linux-64` with exit 0. Superset's row keeps the `hybrid` source of pyforge-governed-analytics:AD-8 until the operator
+picks between it and the conda recipe; either way the `ga-superset` image has its own lock, because Superset 6.1 caps `redis-py <6`,
+`cryptography <47`, `pyarrow <19` and `pillow <13`, which the other images exceed.
 
-**Feedstock bumps owed as operator calls:** django-waffle 4.1.0 → 6.0.0; apache-airflow-providers-amazon 9.23.0 → 9.43.0; and
-proposing apache-superset 6.1.0 and zot to conda-forge. None is opened without the operator's ask.
+**Supporting recipes outside the 48** (pulled in by the pins above, all in PR #61): `sagemaker-studio` 1.0.28 (local-pin; providers-amazon
+9.43.0 needs `<1.1.0`), `apache-superset-core` 0.1.0 (local-new; a Superset 6.1 requirement), `wtforms-json` 0.3.5 (local-pin;
+conda-forge's only build carries a `cp27` tag and fails `pip check`).
+
+**Two pre-submission blockers the companion PR names:** the theme bundles OFL fonts without the OFL text, and provenance-collector's
+binary name. Neither blocks a local build.
+
+**Feedstock bumps owed as operator calls:** django-waffle 4.1.0 → 6.0.0; apache-airflow-providers-amazon 9.23.0 → 9.43.0; superset
+4.1.2 → 6.1.0; and proposing zot, skillsctl, jupyterlab-jhub-apps, nebari-jupyterhub-theme, provenance-collector,
+apache-superset-core and py-partiql-parser to conda-forge. None is opened without the operator's ask.
 
 ## Additions the plan needs beyond the 48
 
@@ -105,13 +115,14 @@ environments. Each was checked on conda-forge on 2026-12-28 (research Q9).
 
 | Package | Why | Version | Expected source |
 |---|---|---|---|
-| `process-compose` | orchestrates the desktop processes (pyforge-governed-analytics:AD-27) | 1.124.0 | cf (not on PyPI) |
-| `caddy` | optional front door on `localhost:8000` | 2.11.9 | cf |
+| `process-compose` | orchestrates the desktop processes (pyforge-governed-analytics:AD-27) | ≥1.120.0 (1.124.0) | cf (not on PyPI); the floor clears CVE-2026-77339, DNS rebinding of its MCP tools, which affects ≤1.116.0 |
+| `caddy` | optional front door on `localhost:8000`, chosen over nginx | 2.11.9 | cf; conda-forge's nginx has no Windows build, Caddy does |
 | `rattler-index` | indexes the folder channel (`rattler-index fs`) | 0.34.12 | cf |
 | `django-environ` | the settings reader (pyforge-governed-analytics:AD-26) | 0.14.0 | cf (dj-database-url lags at 1.3.0 against 3.2.0 on PyPI, so it is not used) |
 | `django-oauth-toolkit` | option B: the portal as a local OIDC provider (pyforge-governed-analytics:AD-28) | 3.4.2 | cf |
 | `configurable-http-proxy` | the hub's bundled proxy on the desktop | 5.4.0 | cf (already in the 48) |
-| `moto` | optional S3-API parity | 5.2.7 | cf |
+| `moto`, `moto-with-server` | optional S3-API parity (`moto_server`) | 5.2.7 | cf `moto`, plus the local `moto-with-server` output of PR #61, because conda has no extras and the feedstock carries only part of `moto[server]` |
+| `py-partiql-parser` | `moto[server]` pins `==0.6.3` | 0.6.3 | local-new (PR #61) |
 | `postgresql` | optional parity process | the estate's major, never raised to clear a solve | cf |
 | `sqlite` | the metadata store of each service | 3.55.0 | cf |
 
@@ -124,9 +135,9 @@ license file, and a test that runs the binary or imports the module.
 minimal binary for the target OS and arch, install to `$PREFIX/bin/zot`. Tests: `zot --version` prints 2.1.24; `zot verify` on a
 sample config. License: Apache-2.0. Note: hold below the next major (storage migration; pyforge-governed-analytics:AD-5).
 
-**skillsctl 0.3.1 (`local-new`, refresh of 0.2.4).** Source: the upstream tag. Build: Go, `CGO_ENABLED=0`; install server and CLI.
-Tests: `skillsctl --version`; `skillsctl --help` lists `login`. Note: the PyPI distribution of the same name ships the binary; the recipe
-builds from source.
+**skillsctl 0.3.2 (`local-new`, refresh of 0.2.4).** Source: the upstream tag v0.3.2. Build: Go, `CGO_ENABLED=0`; install server and CLI.
+Tests: `skillsctl --version` prints 0.3.2; `skillsctl --help` lists `login`. Note: the PyPI distribution named `skillsctl` is an
+unrelated project; no image or guide installs it from PyPI.
 
 **django-waffle 6.0.0 (`local-pin`).** Source: the PyPI sdist 6.0.0. `noarch: python`; `pip install . --no-deps --no-build-isolation`.
 Host: `python`, `pip`, `setuptools`. Run: `python`, `django` at the version range of the 6.0.0 metadata. Tests: `import waffle`;
@@ -141,9 +152,10 @@ companion PR confirms each builds and tests against jupyterlab 4.7 and jupyterhu
 **provenance-collector (`local-src`).** Source: the vendored upstream at the commit in `UPSTREAM.lock.yaml`. Build per its language;
 tests: `--help`, and a dry run that reads a fixture namespace. The upstream repository is named in the BRD (`provenance-collector-pack`).
 
-**nebi 0.16 (`local-src`, only if conda-forge has no `linux-64`).** Source: the vendored upstream at its 0.16 tag. Build: Go, static.
-Tests: `nebi --version`; `nebi serve --help`.
+**nebi 0.16 (`cf`).** The feedstock publishes `linux-64` (BRD OQ-04 answered by PR #61), so no local recipe is written; the vendored
+source stays for patches only.
 
-**apache-superset 6.1.0 (`hybrid`, no recipe).** The `ga-superset` image's `pixi.toml` lists the compiled dependencies from conda-forge
-and `apache-superset = "==6.1.0"` under `[pypi-dependencies]`; the JFrog PyPI remote serves it. The local recipe at 4.1.2 is not used by
-this product.
+**apache-superset 6.1.0 (`hybrid`, or the conda recipe `superset`).** By pyforge-governed-analytics:AD-8 the `ga-superset` image's `pixi.toml` lists the
+compiled dependencies from conda-forge and `apache-superset = "==6.1.0"` under `[pypi-dependencies]`; the JFrog PyPI remote serves it.
+PR #61 also builds a conda recipe, `superset` 6.1.0 with `apache-superset-core` and `wtforms-json`, whose test runs `superset db upgrade`
+and `superset init`. Which path the image takes is an operator call; conda-forge's 4.1.2 is never used by this product.

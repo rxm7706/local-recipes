@@ -561,7 +561,8 @@ the core holds no desktop branch.
   macOS CI runner is available for the desktop job.
 - **IAM:** device grant and flat `groups` (BRD OQ-02).
 - **Storage:** RWX storage class (BRD OQ-03); if absent, nebi bundles go by zot pull.
-- **Packaging:** nebi `linux-64` on conda-forge (BRD OQ-04); until verified, the local-src recipe stays.
+- **Packaging:** nebi `linux-64` on conda-forge (BRD OQ-04): answered yes by the companion recipes PR [#61](https://github.com/rxm7706/local-recipes/pull/61); no local-src recipe.
+  Superset's source, the hybrid lock (pyforge-governed-analytics:AD-8) or the conda recipe `superset` 6.1.0 that PR #61 builds, is the operator's pick.
 
 ### Risks to the whole
 
@@ -589,3 +590,7 @@ the core holds no desktop branch.
 - 2026-12-28, operator steer 5 (desktop/local developer profile for Waves 1–2): persona Desi; Objective 4 with OKR-8 and OKR-9; INV-13;
   the desktop substitution map; a tenancy row; the flag `enable_portal_local_oidc_provider`; NFR-13 and NFR-14; UJ-12; GOVANL-CAP-14
   and `E14`; three alternatives, a decision and three risks. Research: § 9 of the recon.
+- 2026-12-28, companion recipes PR [#61](https://github.com/rxm7706/local-recipes/pull/61): 40 of the 48 packages consume conda-forge, three take local higher-pin recipes and five
+  new local recipes; BRD corrections (nebi publishes `linux-64`; django-waffle and nebari-frames have feedstocks; the PyPI `skillsctl` is
+  another project; CVE-2026-49298 is airflow-core; pyarrow comes from pyarrow-feedstock; Superset needs its own image lock). The
+  packaging decision above is answered; requirements, OKRs and epics are unchanged.

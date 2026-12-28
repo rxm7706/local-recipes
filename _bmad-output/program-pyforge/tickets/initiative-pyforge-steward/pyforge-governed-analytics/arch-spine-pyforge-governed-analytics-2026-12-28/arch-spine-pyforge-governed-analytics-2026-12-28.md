@@ -160,7 +160,10 @@ every image builds from `Containerfile.pixi-ubi9`: a builder stage installs the 
 **Scope** core. **Binds** E11.
 **Rule.** The Superset image's `pixi.toml` takes compiled dependencies (pyarrow, pillow, cryptography, psycopg2, gevent) from
 conda-forge and `apache-superset==6.1.0` under `[pypi-dependencies]` through the JFrog PyPI remote; Wave 0 does not wait for a
-conda-forge Superset. Floor ≥ 6.0.0 for the 2026 CVEs; 6.1.0 for OAuth2 PKCE (research Q7). **Test.** E11-L01.
+conda-forge Superset. Floor ≥ 6.0.0 for the 2026 CVEs; 6.1.0 for OAuth2 PKCE (research Q7). The image keeps its own lock: Superset 6.1
+caps `redis-py <6`, `cryptography <47`, `pyarrow <19` and `pillow <13`, which the other images exceed. **Amended 2026-12-28** (companion
+recipes PR #61): a conda path now exists too, the local recipe `superset` 6.1.0 with `apache-superset-core` and `wtforms-json`; the hybrid
+lock stays the default until the operator picks one. **Test.** E11-L01.
 
 ### pyforge-governed-analytics:AD-9 — Split configurable-http-proxy (ADR-09) [ADOPTED]
 
@@ -230,8 +233,11 @@ and buckets, Redis URL, JFrog URLs, CA bundle, quotas, contacts). `make verify` 
 **Scope** core. **Binds** NFR-5, OKR-6, E01.
 **Rule.** `images/floors.toml` holds every security floor; each image's `pixi.toml` must satisfy it and `make verify` checks the locks
 against it. Floors at 2026-12-28 (research Q2, Q3, Q7): `apache-airflow >=3.4.1,<4`; `apache-airflow-providers-cncf-kubernetes
->=11.0.0` (CVE-2026-120353, CVSS 9.8; the BRD's `>=10.17.0` is inside the affected range and is superseded);
-`apache-airflow-providers-fab >=3.11.2` upgraded with core; `apache-airflow-providers-standard >=1.22.0`;
+>=11.0.0` (CVE-2026-120353, CVSS 9.8; the BRD's `>=10.17.0` is inside the affected range and is superseded; the BRD's CVE-2026-49298
+is airflow-core, fixed in core 3.2.2, and the provider fix behind its floor is CVE-2026-27173);
+`apache-airflow-providers-fab >=3.11.2` upgraded with core (kept as a precaution: OSV confirms none of the BRD's December 2026 CVEs);
+`apache-airflow-providers-amazon >=9.34.0` (CVE-2026-42526, CVE-2026-68872; 9.43.0 pinned); `process-compose >=1.120.0` on the desktop
+(CVE-2026-77339); `apache-airflow-providers-standard >=1.22.0`;
 `apache-airflow-providers-common-sql >=3.0.0`; `apache-airflow-providers-openlineage >=2.21.2`; `jupyterhub >=6.3,<7`;
 `oauthenticator >=17.4.0` (CVE-2026-33175; 17.6 pinned); `apache-superset >=6.0.0` (6.1.0 pinned); `oauth2-proxy >=7.15`;
 `zot ==2.1.24`; `jhsingle-native-proxy >=0.8.2` (jhub-apps 2026.11.1). **Test.** Lock audit in `make verify`.
@@ -272,7 +278,10 @@ sharing; sharing lists groups only. **Test.** E08-L04; threat model T-7.
 **Scope** core. **Binds** E01, OKR-6.
 **Rule.** Every inventory package resolves from conda-forge when conda-forge carries the floor; otherwise from a local recipe at the
 pinned version, delivered by the companion recipes PR; each feedstock bump that would retire a local recipe is an operator call, never
-an automatic upstream PR (operator ruling; repo policy). **Test.** Lock audit names the channel of each floor package.
+an automatic upstream PR (operator ruling; repo policy). PR #61 measured it: 40 of the 48 consume conda-forge; local higher-pin recipes
+for django-waffle 6.0.0, providers-amazon 9.43.0 and superset 6.1.0; new local recipes for zot 2.1.24, skillsctl 0.3.2,
+jupyterlab-jhub-apps, nebari-jupyterhub-theme and provenance-collector; supporting recipes sagemaker-studio 1.0.28,
+apache-superset-core 0.1.0 and wtforms-json 0.3.5. **Test.** Lock audit names the channel of each floor package.
 
 ### pyforge-governed-analytics:AD-23 — Three tiers of source; upstream stays pristine [ADOPTED]
 
@@ -364,7 +373,7 @@ pyforge-governed-analytics:AD-26 refuses both options outside `desktop`. **Test.
 | Pipelines | Airflow, providers (cncf-kubernetes, fab, openlineage, amazon, postgres) | 3.4.1; 12.1.0, 3.12.1, 2.21.2, 9.43.0, 7.1.2 |
 | Dashboards | Superset (PyPI via JFrog) | 6.1.0 |
 | Tests | pytest, pytest-bdd, pytest-playwright, axe-playwright-python, k6 | pytest-bdd 9.0 |
-| Desktop (pyforge-governed-analytics:AD-27) | process-compose, Caddy, rattler-index, django-environ, django-oauth-toolkit, moto (opt), PostgreSQL (opt) | 1.124.0, 2.11.9, 0.34.12, 0.14.0, 3.4.2, 5.2.7, estate's major |
+| Desktop (pyforge-governed-analytics:AD-27) | process-compose (≥1.120.0), Caddy (over nginx: conda-forge's nginx has no Windows build), rattler-index, django-environ, django-oauth-toolkit, moto with the local `moto-with-server` output and py-partiql-parser (opt), PostgreSQL (opt) | 1.124.0, 2.11.9, 0.34.12, 0.14.0, 3.4.2, 5.2.7 and 0.6.3, estate's major |
 
 ## Structural seed
 
@@ -412,6 +421,9 @@ features and its steps.
 |---|---|---|
 | cncf-kubernetes `>=10.17.0` | `>=11.0.0` | CVE-2026-120353 covers 10.5.0 to <11.0.0 |
 | zot 2.1.2 | 2.1.24 | latest of the line; next release migrates storage |
+| CVE-2026-49298 behind the cncf-kubernetes floor | CVE-2026-27173 | 49298 is airflow-core (companion recipes PR #61) |
+| nebi `local-src`; nebari-frames "None / Local-src"; django-waffle "no feedstock" | conda-forge; feedstock; feedstock bump | PR #61 read each feedstock |
+| pyarrow from arrow-cpp-feedstock | pyarrow-feedstock | PR #61 |
 | `S3DagBundle` | `S3ArchiveDagBundle` default | versioning; per-task staging cost |
 | "S3 JSONL sink" | one object per event | S3 has no append |
 | Wave letters 1A–1D | operator's letters | crosswalk in the PRD |

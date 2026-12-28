@@ -21,7 +21,7 @@ release unless the operator says otherwise.
 
 | Wave | Epics | Stories | Waits on | Gate it must pass |
 |---|---|---|---|---|
-| 0 Supply chain and test harness | 226, 227 | 226.1–226.5, 227.1–227.5 | the companion recipes PR (226.1) | G1 on every PR; `make verify` |
+| 0 Supply chain and test harness | 226, 227 | 226.1–226.5, 227.1–227.5 | the companion recipes PR [#61](https://github.com/rxm7706/local-recipes/pull/61) (226.1) | G1 on every PR; `make verify` |
 | 1A Channel and zot | 228 | 228.1, 228.2 | 226.5, 227.3, 227.5 | G1, G2 |
 | 1B Gateway and nebi | 229 | 229.1, 229.2 | 227.2, 227.5, 228.2 | G1, G2 |
 | 1C skillsctl | 230 | 230.1 | 227.2, 227.5 | G1, G2 |
@@ -108,7 +108,8 @@ names `docs/governance/ci-surfaces.yaml`, `docs/reference/github-workflows.md`, 
 
 | When | Act | Who |
 |---|---|---|
-| Before 226.2 | The companion recipes PR merged | The operator |
+| Before 226.2 | The companion recipes PR [#61](https://github.com/rxm7706/local-recipes/pull/61) merged | The operator |
+| Before 236.1 | Superset's source: the hybrid lock (pyforge-governed-analytics:AD-8) or the conda recipe `superset` 6.1.0 | The operator |
 | Before 227.4 | TB-1: a CI runner that may run a privileged container, or a client test namespace | The operator, CI admins |
 | Before 227.2 on `deployed` | TB-2: IAM test users and a client-credentials client | The operator, IAM |
 | Before 228.1 | A StorageGRID test bucket; the S3 calls `rattler-index s3` needs (spine, open question 2) | Storage |
@@ -126,9 +127,10 @@ names `docs/governance/ci-surfaces.yaml`, `docs/reference/github-workflows.md`, 
 | CalVer tag form (above, 3) | The operator | No; only the first tag |
 | Privileged containers on CI (TB-1) | The operator, CI admins | No; the client test namespace is the fallback |
 | StorageGRID S3 calls for `rattler-index s3` | Storage, at Story 228.1 | Only 228.1 |
-| nebi `linux-64` on conda-forge (BRD OQ-04) | Story 226.1's companion PR | No; the local-src recipe stays |
+| nebi `linux-64` on conda-forge (BRD OQ-04) | Answered by PR #61: yes | No; consumed from conda-forge |
 | Superset in Phase 1 (BRD OQ-05) | The operator | Only 236.1 |
-| `pyarrow` row of the inventory (source `verify`) | The companion PR | No |
+| `pyarrow` row of the inventory | Answered by PR #61: conda-forge, from pyarrow-feedstock | No |
+| The feedstock bumps PR #61 names (django-waffle, providers-amazon, superset) and the new-package submissions | The operator | No; the local recipes build |
 | Do skillsctl and nebi run on the desktop without an OIDC issuer, or only with option B? (spine, open questions) | Story 239.5 | Only 239.5 |
 | jhub-apps under the local spawner: which features work, which gaps are recorded | Story 239.4 | Only 239.4 |
 
@@ -164,7 +166,7 @@ The product's risks are the test design's register (R-01 to R-17) and the PRD's 
 
 ## Where this product waits on others
 
-- **The companion recipes PR** for 226.1.
+- **The companion recipes PR** [#61](https://github.com/rxm7706/local-recipes/pull/61) for 226.1 (draft; its own full local gate exited 0).
 - **Steward** for the deploy duty after release v1.
 - One full local gate runs at a time on the development machine.
 

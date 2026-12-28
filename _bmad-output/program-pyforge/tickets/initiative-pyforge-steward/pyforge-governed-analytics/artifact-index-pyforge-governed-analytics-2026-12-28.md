@@ -16,7 +16,7 @@ artifacts below through the same skills, in the same order; the rows marked *ste
 |---|---|---|
 | `research/seed-brd-nebari-ocp-path-a-zero-helm.md` | none: the operator's BRD, copied verbatim | — |
 | `docs/dreams/pyforge-governed-analytics.md` (Dream) | `bmad-agent-analyst` (Mary) | headless; the operator's rulings word for word |
-| `research/research-governed-analytics-stack/research-governed-analytics-stack.md`, `claims.md` | `bmad-deep-recon`, for `bmad-agent-analyst` | headless; public web research with URL and access date; no researcher isolation (one session) |
+| `research/research-governed-analytics-stack/research-governed-analytics-stack.md`, `claims.md` | `bmad-deep-recon`, for `bmad-agent-analyst` | headless; public web research with URL and access date; no researcher isolation (one session); an addendum records the companion recipes PR #61 corrections |
 | the same report, § 9 (*steer 5*: SQLite, LocalExecutor, local spawner, process-compose and WSL2, each with its source) | `bmad-deep-recon` | headless addendum; public docs and package indexes read by shell |
 
 ## Ideation
@@ -43,7 +43,7 @@ artifacts below through the same skills, in the same order; the rows marked *ste
 | Artifact | Producing skill | How it ran |
 |---|---|---|
 | `arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md` | `bmad-agent-architect` (Winston) through `bmad-facilitate` | headless |
-| `arch-spine-pyforge-governed-analytics-2026-12-28/package-inventory.md` | `bmad-agent-architect` (Winston) | headless; 48 rows with CEP-13 specs |
+| `arch-spine-pyforge-governed-analytics-2026-12-28/package-inventory.md` | `bmad-agent-architect` (Winston) | headless; 48 rows with CEP-13 specs; amended with the companion recipes PR's measured results ([#61](https://github.com/rxm7706/local-recipes/pull/61): 40 consume, 3 local higher-pin, 5 new, 3 supporting), which also amended the spine (pyforge-governed-analytics:AD-8, pyforge-governed-analytics:AD-17 and pyforge-governed-analytics:AD-22), the threat model (T-6, T-6b), the PRD's packaging decision and amendments, the ready-to-build file and the research report's addendum |
 | `arch-spine-pyforge-governed-analytics-2026-12-28/threat-model.md` | `bmad-agent-architect` (Winston), on the security-review template | headless |
 | *steer 5* amendments: spine (`pyforge-governed-analytics:AD-25` to `pyforge-governed-analytics:AD-28`, the `deploy/desktop/` profile), threat model, package inventory (desktop tooling) | `bmad-agent-architect` (Winston) | headless |
 

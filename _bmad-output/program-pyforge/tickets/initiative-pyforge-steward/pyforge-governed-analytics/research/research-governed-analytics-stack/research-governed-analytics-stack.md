@@ -314,3 +314,20 @@ one JupyterLab server 0.8 GB, Airflow API server, scheduler, DAG processor and t
 | [79] | django-oauth-toolkit OIDC | https://django-oauth-toolkit.readthedocs.io/en/latest/oidc.html | live | 2026-12-28 | high |
 | [80] | moto server mode | https://docs.getmoto.org/en/latest/docs/server_mode.html | live | 2026-12-28 | high |
 | [81] | WSL 1 and WSL 2 | https://learn.microsoft.com/en-us/windows/wsl/compare-versions | live | 2026-12-28 | high |
+
+## Addendum: what the companion recipes PR found (2026-12-28)
+
+The companion recipes PR [#61](https://github.com/rxm7706/local-recipes/pull/61) rechecked every row against conda-forge, the feedstock repositories, PyPI, GitHub releases and
+OSV, and built each local recipe for `linux-64`. It corrects this report where they differ; the table above is kept as it was read.
+
+- 40 of the 48 consume conda-forge; local higher-pin recipes for django-waffle 6.0.0, providers-amazon 9.43.0 and superset 6.1.0;
+  new local recipes for zot 2.1.24, skillsctl 0.3.2, jupyterlab-jhub-apps 0.3.1, nebari-jupyterhub-theme 2024.7.1 and
+  provenance-collector 0.1.5; supporting recipes sagemaker-studio 1.0.28, apache-superset-core 0.1.0 and wtforms-json 0.3.5.
+- django-waffle and nebari-frames have feedstocks; nebi's feedstock publishes `linux-64` (BRD OQ-04); zot's latest is 2.1.24.
+- The PyPI distribution named `skillsctl` is an unrelated project: a naming risk, never a source.
+- CVE-2026-49298 is airflow-core (fixed in core 3.2.2); the cncf-kubernetes fix behind the BRD's `>=10.17.0` is CVE-2026-27173. The
+  BRD's December 2026 FAB CVEs are not confirmed in OSV.
+- pyarrow builds from pyarrow-feedstock. Superset 6.1 needs its own environment (`redis-py <6`, `cryptography <47`, `pyarrow <19`,
+  `pillow <13`).
+- Desktop: `moto` plus a local `moto-with-server` output and `py-partiql-parser` 0.6.3; `process-compose >=1.120.0`
+  (CVE-2026-77339); Caddy over nginx, because conda-forge's nginx has no Windows build.

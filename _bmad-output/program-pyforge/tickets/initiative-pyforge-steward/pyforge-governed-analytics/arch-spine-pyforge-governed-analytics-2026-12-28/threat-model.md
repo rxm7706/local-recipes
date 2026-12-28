@@ -71,7 +71,8 @@ flowchart LR
 | T-3 | TB3 | E | Hub or scheduler Role abused to read secrets in compute | high | Role without `secrets` verbs (BRD § 4.3) | admission tier policy check |
 | T-4 | TB1 | S | Email claim spoofing maps to another user | high | never email without `email_verified`; oauthenticator ≥17.4.0 (CVE-2026-33175) | E08-L01 |
 | T-5 | TB6 | S/R | Forged or replayed trigger starts DAGs | high | JWT validation with audience and group; Idempotency-Key in the proxy; audit log | E09-L07, E10 |
-| T-6 | TB2 | E | Airflow CVEs (Dec 2026) — task-to-API escalation, FAB token issues | critical | floors in pyforge-governed-analytics:AD-17 (core ≥3.4.1, cncf-kubernetes ≥11.0.0, fab ≥3.11.2) | lock audit |
+| T-6 | TB2 | E | Airflow CVEs (Dec 2026) — task-to-API escalation (core CVE-2026-49298, provider CVE-2026-27173, CVE-2026-120353), Amazon provider CVE-2026-42526 and CVE-2026-68872; the BRD's FAB token CVEs are unconfirmed in OSV | critical | floors in pyforge-governed-analytics:AD-17 (core ≥3.4.1, cncf-kubernetes ≥11.0.0, fab ≥3.11.2 as a precaution, amazon ≥9.34.0) | lock audit |
+| T-6b | TB2 | E | pillow 13.0.0 CVE-2026-137940 (no fix yet) in a shared image | medium | Superset's own lock resolves pillow 12.x (`<13`); other images rebuild when a fix lands (OKR-6) | lock audit; watch item |
 | T-7 | TB3 | E/I | A published jhub-app runs as its creator and is opened by others | high | public sharing off; group sharing; app pods are compute pods (pyforge-governed-analytics:AD-21) | E08-L04 |
 | T-8 | TB5 | T | Dependency confusion or a public pull during build | high | JFrog remotes only; offline build test; locks with hashes (pyforge-governed-analytics:AD-5, pyforge-governed-analytics:AD-7) | E01-L03 |
 | T-9 | TB5 | T | Malicious change in vendored upstream | medium | pinned commits; `sync-upstream.sh --verify`; review on sync (pyforge-governed-analytics:AD-23) | E01-L06 |
