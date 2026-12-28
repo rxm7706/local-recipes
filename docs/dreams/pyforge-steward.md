@@ -13678,3 +13678,19 @@ Not changed: no command is renamed; all of Atlas does not join the guild (the op
 Owner `spec-pyforge-steward` (UNIFY-CAP-5, Epic 22) for the guild and the contract; the front door's re-run is marshal's
 (CORE-CAP-11), Atlas's front is atlas's, each station's flags its own, and the cheat sheet doctor's (DOCTOR-CAP-84, Epic 30).
 Each station's Dream records its part.
+
+## 2026-12-28 — One command contract: where it runs, how it reads atlas, and its three Stories
+
+The operator ruled on 2026-12-28 on the three choices the contract of 2026-12-27 left open:
+
+- **It runs where every station is installed.** The parity matrix and the grammar and output checks walk the live command
+  trees, one fresh child process per console script, in a test module under `tests/scripts` that `pyforge-guild` runs (the
+  `scripts-lib-test` lane). The core meta-test that read `add_parser` calls from source in `-e pyforge-core`, which carries no
+  station, is removed, and its citations move with it.
+- **Atlas is read through its own table.** The walker reads a front that prints a fixed listing through one small named hook,
+  atlas's verb table, not by parsing the text it prints; `PREPARATORY_UNINTROSPECTABLE` ends.
+- **Three Stories under Epic 22.** 22.3 moves the walker into `pyforge.core.cli_tree` and rests the parity matrix on it; 22.4
+  holds the grammar; 22.5 holds the output flags, starting from a list of the commands that lack them, which only shrinks as
+  each station's Story converts its own.
+
+Owner `spec-pyforge-steward` (UNIFY-CAP-5, Epic 22, Stories 22.3 to 22.5; no requirement changes).

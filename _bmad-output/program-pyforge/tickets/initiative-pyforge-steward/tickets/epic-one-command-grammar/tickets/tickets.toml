@@ -22,3 +22,38 @@ covers = ["UNIFY-CAP-5"]
 after = []
 risk = "medium"
 notes = ["from: operator rulings of 2026-12-27 (design approved; warden joins the guild in pull request 60)"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "The command tree walker lives in core and the parity matrix walks the live trees"
+description = "The research walker becomes `pyforge.core.cli_tree`: it walks one console script in a fresh child process, intercepting the help action at each level for argparse and click alike, and reads a front that prints a fixed listing through one named hook (atlas's verb table). The parity matrix moves from the core meta-tests, where `-e pyforge-core` carries no station, to a test module under `tests/scripts` that `pyforge-guild` runs, and walks every roster station's primary console script there; `PREPARATORY_UNINTROSPECTABLE` ends."
+verify = "a unit test walks a fixture argparse CLI and a fixture click CLI and a fixture front with a verb table, and gets each tree; the guild parity test walks all eight stations and reaches each top-level command through `pyforge <station>`, and fails for a roster station whose console script is missing or cannot be walked; `PREPARATORY_UNINTROSPECTABLE` no longer exists in `pyforge.core.dispatch`"
+covers = ["UNIFY-CAP-5"]
+hitl = false
+risk = "medium"
+notes = ["from: operator rulings of 2026-12-27 (design) and 2026-12-28 (guild tests, the hook, three Stories)"]
+
+[[entry]]
+id = 4
+type = "story"
+title = "Every station command follows one grammar, held by a check"
+description = "A check over the walked trees: each command is `<station> <verb>` or `<station> <noun> <verb>`, at most three levels below the station, its name kebab-case, with a help line. It codifies what the commands already follow; no command is renamed."
+verify = "the guild test passes on today's trees and fails on a fixture tree with a fourth level, a snake_case name, or a command without a help line, naming each"
+covers = ["UNIFY-CAP-5"]
+after = [3]
+hitl = false
+risk = "low"
+notes = ["from: operator rulings of 2026-12-27 and 2026-12-28"]
+
+[[entry]]
+id = 5
+type = "story"
+title = "Every station command takes --format and --json, held by a check that starts from the commands that lack them"
+description = "A check over the walked trees: every leaf takes `--format text|json` and `--json`, or is exempt with a reason sentence in one table (output that is another program's stream, an interactive login, a server). The leaves that lack them today are listed in a known-gaps file that only shrinks; each station's conversion Story removes its own rows."
+verify = "the guild test passes on today's trees; it fails for a leaf that is neither conforming, exempt nor listed, for a listed leaf that now conforms (the list must shrink), and for an exempt entry with no reason"
+covers = ["UNIFY-CAP-5"]
+after = [3]
+hitl = false
+risk = "low"
+notes = ["from: operator rulings of 2026-12-27 and 2026-12-28"]
