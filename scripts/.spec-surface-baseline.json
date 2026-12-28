@@ -556,7 +556,7 @@
    "scripts/docs_station_verify.py": "3ecd5dca5694205dc84744b2981aa1bc87c54340",
    "scripts/mint_lint_check.py": "38f0cb91daf69152166ee99394b6b9ebda8f0815",
    "scripts/record_loss_check.py": "212631ce71397e34ab6dd8bac0c1589bcdd88542",
-   "scripts/story_covers_check.py": "080875b5b664ac94272ab077042fe48c5a9d3579",
+   "scripts/story_covers_check.py": "9071c07523461fffac262f0d5fefe1f9f8c607cd",
    "src/shared/packages/pyforge-doctor/.gitignore": "4c9f2f038d1f42f7b52051b78522f27be8fb5f79",
    "src/shared/packages/pyforge-doctor/README.md": "24451b0153747a020cc6516cc59293fbc873eab2",
    "src/shared/packages/pyforge-doctor/docs/detector-incident-log.md": "c2e9f2e78afcb33003505463cf9d0f5f632421cf",
@@ -860,9 +860,9 @@
    "tests/scripts/test_canonical_names_check.py": "83f731483ce32c7a23dda6142597a0d00dbdfedd",
    "tests/scripts/test_mint_lint_check.py": "5a5079240df86d9230be59caebb791344cd53384",
    "tests/scripts/test_record_loss_check.py": "dcbe1b795dd28fe101ebeed44018ed1e756281da",
-   "tests/scripts/test_story_covers_check.py": "2d125873bec27685b4720541e24b8a0d374629f1"
+   "tests/scripts/test_story_covers_check.py": "46c479b25d17a205dd2c941a3461472c29150a10"
   },
-  "memlog": "2c622bc54fb38e8062081d09a08cc6499caa8f8a"
+  "memlog": "deaf5fae39b669ca1e1584ded12383d6af7a0445"
  },
  "guild/coverage-gate-independence": {
   "files": {
