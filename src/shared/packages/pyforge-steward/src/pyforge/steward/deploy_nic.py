@@ -38,7 +38,7 @@ from typing import Any, Protocol
 
 import yaml
 
-from .interfaces import DutyResult
+from .interfaces import DutyResult, json_requested, render
 
 NKP_DEPLOY_FLAG = "pyforge.steward.nkp_deploy"
 NKP_GITOPS_BRANCH_FLAG = "pyforge.steward.nkp_gitops_branch"
@@ -671,4 +671,19 @@ def run_deploy_nic(ns: Any) -> DutyResult:
     deps: NicDeps | None = getattr(ns, "_nic_deps", None)
     if deps is None:
         deps = _production_deps(repo_root())
-    return run_nic(deps, action=action, config=Path(config), yes=getattr(ns, "yes", False) is True)
+    result = run_nic(deps, action=action, config=Path(config), yes=getattr(ns, "yes", False) is True)
+    record = result.details.get("journal")
+    if not json_requested(ns) or not isinstance(record, dict):
+        return result
+    # Only the summary's one redacted line of nic's output, never the output itself: kubeconfig and outputs
+    # print credentials.
+    payload = {
+        "action": action,
+        "subcommand": _NIC_SUBCOMMAND[action],
+        "config": record["config"],
+        "ok": result.ok,
+        "exit": record["exit"],
+        "seconds": record["seconds"],
+        "message": result.summary,
+    }
+    return DutyResult(ok=result.ok, summary=render(ns, result.summary, payload), details=result.details)

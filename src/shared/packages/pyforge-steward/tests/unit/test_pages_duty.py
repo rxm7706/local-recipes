@@ -722,3 +722,69 @@ def test_a_built_story_is_its_own_count_in_the_fleet_status_document() -> None:
     (station,) = document["stations"]
     assert (station["built"], station["done"], station["total"]) == (1, 1, 3)
     assert [story["status"] for story in document["stories"]] == ["done", "built", "backlog"]
+
+
+def _deploy_via_main(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], runner: FakeRunner, *argv: str
+) -> tuple[int, str, str]:
+    monkeypatch.setattr(pages_duty, "_production_deps", lambda _root: _deps(tmp_path, runner))
+    code = main(["pages", "deploy", *argv])
+    captured = capsys.readouterr()
+    return code, captured.out, captured.err
+
+
+@pytest.mark.parametrize("spelling", [("--json",), ("--format", "json")])
+def test_deploy_dry_run_json_lists_the_argv_and_its_text_is_unchanged(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], spelling: tuple[str, ...]
+) -> None:
+    """Steward Story 22.9: under JSON ``pages deploy`` prints what its text prints, as one object."""
+    code, out, _ = _deploy_via_main(tmp_path, monkeypatch, capsys, FakeRunner(), "--dry-run", *spelling)
+    assert code == EXIT_OK
+    payload = json.loads(out)
+    assert payload["ok"] is True and payload["dry_run"] is True
+    assert payload["argv"] == [list(DISPATCH_ARGV), list(DEPLOY_LIST_ARGV)]
+    code, out, _ = _deploy_via_main(tmp_path, monkeypatch, capsys, FakeRunner(), "--dry-run")
+    assert code == EXIT_OK
+    assert out == f"{payload['message']}\n"
+
+
+@pytest.mark.parametrize("spelling", [("--json",), ("--format", "json")])
+def test_deploy_wait_json_names_the_run_the_deploy_job_and_the_page(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], spelling: tuple[str, ...]
+) -> None:
+    def runner() -> FakeRunner:
+        return FakeRunner(
+            {
+                DISPATCH_ARGV: _Proc(0),
+                DEPLOY_LIST_ARGV: _Proc(0, json.dumps([_RUN])),
+                ("gh", "run", "watch"): _Proc(0),
+                ("gh", "run", "view"): _jobs("success"),
+                SITE_URL_ARGV: _Proc(0, _SITE + "\n"),
+            }
+        )
+
+    code, out, _ = _deploy_via_main(tmp_path, monkeypatch, capsys, runner(), "--wait", *spelling)
+    assert code == EXIT_OK
+    payload = json.loads(out)
+    assert payload["run"]["databaseId"] == 4242
+    assert (payload["watch_exit"], payload["deploy_job"], payload["page_url"]) == (0, "success", _SITE)
+    code, out, _ = _deploy_via_main(tmp_path, monkeypatch, capsys, runner(), "--wait")
+    assert code == EXIT_OK
+    assert out == f"{payload['message']}\n"
+
+
+def test_a_failed_watched_run_under_json_is_its_object_on_stdout_with_exit_one(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    runner = FakeRunner(
+        {
+            DISPATCH_ARGV: _Proc(0),
+            DEPLOY_LIST_ARGV: _Proc(0, json.dumps([_RUN])),
+            ("gh", "run", "watch"): _Proc(1, stderr="run failed"),
+        }
+    )
+    code, out, err = _deploy_via_main(tmp_path, monkeypatch, capsys, runner, "--wait", "--json")
+    assert code == EXIT_FAILED
+    payload = json.loads(out)
+    assert payload["ok"] is False and payload["watch_exit"] == 1
+    assert payload["run"]["databaseId"] == 4242 and "run failed" in payload["message"]

@@ -261,3 +261,52 @@ def test_preflight_is_the_last_duty() -> None:
     ns = build_parser().parse_args(["preflight", "verify-deferred", "--since", "2026-10-01"])
     assert (ns.duty, ns.preflight_verb, ns.since) == ("preflight", "verify-deferred", date(2026, 10, 1))
     assert build_parser().parse_args(["preflight", "verify-deferred"]).since is None
+
+
+def _child_that_prints(argv: Sequence[str], cwd: Path, env: Mapping[str, str]) -> int:
+    import subprocess
+    import sys
+
+    return subprocess.run([sys.executable, "-c", "print('preflight output')"], check=False).returncode
+
+
+@pytest.mark.parametrize("spelling", [("--json",), ("--format", "json")])
+def test_json_is_one_object_on_stdout_and_the_listing_and_the_child_go_to_stderr(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capfd: pytest.CaptureFixture[str], spelling: tuple[str, ...]
+) -> None:
+    """Steward Story 22.9: under JSON stdout holds only the object, whatever the full preflight prints."""
+    deps = VerifyDeps(
+        root=_root(tmp_path), runner=_child_that_prints, environ={}, head=lambda _root: ("cafe0123456789", "the-branch")
+    )
+    code = _main_with(deps, ["preflight", "verify-deferred", "--since", "2026-10-15", *spelling], monkeypatch)
+    out, err = capfd.readouterr()
+    assert code == 0
+    payload = json.loads(out)
+    assert {k: payload[k] for k in ("ok", "since", "head", "branch", "runs_deferred", "pushes_skipped")} == {
+        "ok": True,
+        "since": "2026-10-15",
+        "head": "cafe0123456789",
+        "branch": "the-branch",
+        "runs_deferred": 1,
+        "pushes_skipped": 2,
+    }
+    assert payload["preflight_exit"] == 0
+    assert [owed["where"] for owed in payload["owed"]] == [
+        "refs/heads/main",
+        "refs/heads/dispatch/pyforge-doctor/48.1",
+        "branch-touch",
+    ]
+    assert payload["owed"][2]["lanes"] == "test-ci@local-recipes, pyforge-atlas-test@pyforge-atlas"
+    assert "preflight output" in err and "verify-deferred: running the full preflight" in err
+
+
+def test_a_red_full_preflight_under_json_is_its_object_on_stdout_with_exit_one(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capfd: pytest.CaptureFixture[str]
+) -> None:
+    deps = VerifyDeps(
+        root=_root(tmp_path), runner=Recorder(code=1), environ={}, head=lambda _root: ("cafe0123456789", "b")
+    )
+    assert _main_with(deps, ["preflight", "verify-deferred", "--json"], monkeypatch) == 1
+    payload = json.loads(capfd.readouterr().out)
+    assert (payload["ok"], payload["preflight_exit"], payload["since"]) == (False, 1, None)
+    assert payload["message"] == "verify-deferred: the full preflight on cafe012345 is red (exit 1)"

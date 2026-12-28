@@ -22,7 +22,7 @@ from typing import Any, Callable, Protocol
 import yaml
 
 from .bootstrap import repo_root
-from .interfaces import DutyResult
+from .interfaces import DutyResult, json_requested, json_result
 
 ESTATE_FLAG_KEY = "pyforge.steward.estate_refresh"
 EXIT_ESTATE_REFUSAL = 3
@@ -745,10 +745,20 @@ def run_status(deps: EstateDeps, *, json_out: bool, show_all: bool) -> DutyResul
     return DutyResult(ok=True, summary="\n".join(lines), details={"due": due})
 
 
+_JSON_RECORD_VERBS = frozenset({"refresh", "reconcile", "verify", "realize"})
+
+
 class EstateDuty:
     name = "estate"
 
     def run(self, ns: argparse.Namespace) -> DutyResult:
+        result = self._run(ns)
+        if not json_requested(ns) or getattr(ns, "estate_verb", None) not in _JSON_RECORD_VERBS:
+            return result
+        # A failure that carries its journal or record is a verdict on the estate, not an error of the duty.
+        return json_result(ns, result, verdict=bool(set(result.details) - {"exit_code", "summary_stream"}))
+
+    def _run(self, ns: argparse.Namespace) -> DutyResult:
         root = repo_root()
         deps = getattr(ns, "_estate_deps", None) or _production_deps(root)
         verb = getattr(ns, "estate_verb", None)

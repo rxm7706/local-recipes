@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from .interfaces import DutyResult
+from .interfaces import DutyResult, render, verdict_details
 
 # Paper seven (whitepaper Rev 9). Order is load-bearing: Source-Grounding
 # is first *library* addition after the five already-mapped surfaces.
@@ -192,7 +192,7 @@ class GuardsDuty:
             rows = catalog()
             return DutyResult(
                 ok=True,
-                summary=json.dumps(rows, indent=2),
+                summary=render(ns, json.dumps(rows, indent=2), {"verdict": VERDICT, "catalog": rows}),
                 details={"catalog": rows, "verdict": VERDICT},
             )
         if verb == "lacking":
@@ -213,7 +213,7 @@ class GuardsDuty:
                 gaps = library_gaps()
             return DutyResult(
                 ok=True,
-                summary=" ".join(gaps) if gaps else "(none)",
+                summary=render(ns, " ".join(gaps) if gaps else "(none)", {"spec": spec_path, "lacking": list(gaps)}),
                 details={"lacking": list(gaps)},
             )
         root = Path(ns.repo).resolve() if getattr(ns, "repo", None) else Path.cwd()
@@ -222,13 +222,14 @@ class GuardsDuty:
         except (OSError, ValueError) as exc:
             return DutyResult(ok=False, summary=f"guards source-ground: cannot read {ns.text}: {exc}")
         result = source_ground(text, root)
+        verdict = {
+            "grounded": result.grounded,
+            "citations": list(result.citations),
+            "reason": result.reason,
+            "verdict": VERDICT,
+        }
         return DutyResult(
             ok=result.grounded,
-            summary=("source-ground: ok" if result.grounded else f"source-ground: {result.reason}"),
-            details={
-                "grounded": result.grounded,
-                "citations": list(result.citations),
-                "reason": result.reason,
-                "verdict": VERDICT,
-            },
+            summary=render(ns, "source-ground: ok" if result.grounded else f"source-ground: {result.reason}", verdict),
+            details={**verdict, **verdict_details(ns)},
         )

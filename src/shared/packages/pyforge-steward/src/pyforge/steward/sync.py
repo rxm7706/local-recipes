@@ -59,7 +59,7 @@ from urllib.parse import quote, urlparse
 import yaml
 from pyforge.core.flags import FlagConfigError, read_boolean
 
-from .interfaces import DutyResult
+from .interfaces import DutyResult, render
 from .keys import HostScopedCredential, http_bridge, repo_root, resolve_headers
 
 _logger = logging.getLogger(__name__)
@@ -1971,10 +1971,10 @@ def reconcile_schedule_batch(
     candidate's own failed entry instead. Overall `ok` is `True` only if
     every candidate's own result was `ok`.
 
-    The CLI prints only `summary` (`sync reconcile` has no `--json`), so when any
-    candidate failed the summary carries one `<github_item_id>: <summary>` line
-    per failed candidate under the count line (DW-8-4-1); `details["candidates"]`
-    is unchanged.
+    The CLI's text is only `summary`, so when any candidate failed the summary
+    carries one `<github_item_id>: <summary>` line per failed candidate under the
+    count line (DW-8-4-1); `details["candidates"]` is unchanged, and `--json`
+    prints it (steward Story 22.9).
 
     This story never builds Jira-side (JQL) candidate discovery (GitHub is
     the authoritative board per jira:AD-4, and `reconcile()` already re-reads
@@ -2083,14 +2083,25 @@ class SyncDuty:
         except SyncConfigError as exc:
             return DutyResult(ok=False, summary=f"sync {verb}: {exc}")
 
+        schedule = bool(getattr(ns, "schedule", False))
+        dry_run = bool(getattr(ns, "dry_run", False))
         try:
-            if getattr(ns, "schedule", False):
-                return reconcile_schedule_batch(config=config, dry_run=getattr(ns, "dry_run", False))
-            return reconcile(
-                github_item_id=getattr(ns, "github_item", None),
-                jira_issue_key=getattr(ns, "jira_issue", None),
-                config=config,
-                dry_run=getattr(ns, "dry_run", False),
-            )
+            if schedule:
+                result = reconcile_schedule_batch(config=config, dry_run=dry_run)
+            else:
+                result = reconcile(
+                    github_item_id=getattr(ns, "github_item", None),
+                    jira_issue_key=getattr(ns, "jira_issue", None),
+                    config=config,
+                    dry_run=dry_run,
+                )
         except (OSError, urllib.error.URLError) as exc:
             return DutyResult(ok=False, summary=f"sync {verb}: network error: {exc}")
+        payload = {
+            "trigger": "schedule" if schedule else "single",
+            "dry_run": dry_run,
+            "ok": result.ok,
+            "message": result.summary,
+            **result.details,
+        }
+        return DutyResult(ok=result.ok, summary=render(ns, result.summary, payload), details=result.details)

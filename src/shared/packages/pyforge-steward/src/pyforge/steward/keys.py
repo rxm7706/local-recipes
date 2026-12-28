@@ -87,7 +87,7 @@ from pyforge.core.atomic_write import atomic_write
 from pyforge.core.flags import read_boolean, require
 from pyforge.core.process import PosixProcess, ProcessError
 
-from .interfaces import DutyResult
+from .interfaces import DutyResult, render, verdict_details
 from .skill_tree import CANONICAL as _SKILLS
 
 # ── Bridge to the real, already-fixed `_http.py` (AD-2: delegate, never reimplement) ──
@@ -1488,10 +1488,12 @@ def _run_audit(ns: argparse.Namespace) -> DutyResult:
         inventory_findings = [" ".join(str(exc).split())]
 
     if not ns.drift and not ns.secrets and not getattr(ns, "inventory", None) and not inventory_findings:
-        return DutyResult(ok=True, summary="keys audit: pass --drift and/or --secrets <path>")
+        nothing = {"ok": True, "drift": None, "secrets": None, "inventory": None}
+        return DutyResult(ok=True, summary=render(ns, "keys audit: pass --drift and/or --secrets <path>", nothing))
 
     ok = True
     lines: list[str] = []
+    blocks: dict[str, object] = {"drift": None, "secrets": None, "inventory": None}
 
     if ns.drift:
         target = Path(ns.path) if ns.path else locate_http_module()
@@ -1506,6 +1508,7 @@ def _run_audit(ns: argparse.Namespace) -> DutyResult:
             lines.extend(f"[drift] {f.message}" for f in drift_findings)
         else:
             lines.append(f"[drift] clean: {target}")
+        blocks["drift"] = {"target": str(target), "findings": [f.message for f in drift_findings]}
 
     if ns.secrets:
         secrets_target = Path(ns.secrets)
@@ -1521,14 +1524,18 @@ def _run_audit(ns: argparse.Namespace) -> DutyResult:
             lines.extend(f"[secrets] {f.message}" for f in secret_findings)
         else:
             lines.append(f"[secrets] clean: {secrets_target}")
+        blocks["secrets"] = {"target": str(secrets_target), "findings": [f.message for f in secret_findings]}
 
     if inventory_findings:
         ok = False
         lines.extend(f"[inventory] {message}" for message in inventory_findings)
+        blocks["inventory"] = {"path": str(inventory_path), "findings": list(inventory_findings)}
     elif getattr(ns, "inventory", None):
         lines.append(f"[inventory] clean: {inventory_path}")
+        blocks["inventory"] = {"path": str(inventory_path), "findings": []}
 
-    return DutyResult(ok=ok, summary="\n".join(lines))
+    payload = {"ok": ok, **blocks}
+    return DutyResult(ok=ok, summary=render(ns, "\n".join(lines), payload), details=verdict_details(ns))
 
 
 class KeysDuty:
@@ -1575,13 +1582,11 @@ class KeysDuty:
                 # Names the new entry and where its identity file lives —
                 # never the public key or any secret content (Boundaries &
                 # Constraints: rotate never prints a secret value).
-                return DutyResult(
-                    ok=True,
-                    summary=(
-                        f"keys rotate: scope {ns.scope!r} now active as "
-                        f"{entry.name!r} (identity at {entry.identity_path})"
-                    ),
+                text = (
+                    f"keys rotate: scope {ns.scope!r} now active as {entry.name!r} (identity at {entry.identity_path})"
                 )
+                payload = {"scope": ns.scope, "name": entry.name, "identity_path": entry.identity_path}
+                return DutyResult(ok=True, summary=render(ns, text, payload))
             elif verb == "list":
                 inventory_path = ns.inventory or default_inventory_path()
                 entries = load_inventory(inventory_path)
@@ -1594,10 +1599,9 @@ class KeysDuty:
                 inventory_path = ns.inventory or default_inventory_path()
                 entry = revoke_identity(inventory_path, scope=ns.scope)
                 guidance = _remediation_for(entry)
-                return DutyResult(
-                    ok=True,
-                    summary=(f"keys revoke: scope {ns.scope!r} ({entry.name!r}) marked retired.\n{guidance}"),
-                )
+                text = f"keys revoke: scope {ns.scope!r} ({entry.name!r}) marked retired.\n{guidance}"
+                payload = {"scope": ns.scope, "name": entry.name, "status": entry.status, "remediation": guidance}
+                return DutyResult(ok=True, summary=render(ns, text, payload))
         except ValueError as exc:
             return DutyResult(ok=False, summary=f"keys {verb}: {exc}")
         except subprocess.CalledProcessError as exc:
@@ -1616,4 +1620,6 @@ class KeysDuty:
                 ok=False,
                 summary=f"keys {verb}: {exc.filename} not found on PATH -- install age (https://age-encryption.org) and retry",
             )
-        return DutyResult(ok=True, summary=f"keys {verb}: wrote {ns.output}")
+        return DutyResult(
+            ok=True, summary=render(ns, f"keys {verb}: wrote {ns.output}", {"verb": verb, "wrote": ns.output})
+        )

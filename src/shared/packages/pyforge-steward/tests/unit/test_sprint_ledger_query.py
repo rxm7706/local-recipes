@@ -835,6 +835,23 @@ def test_sync_postgres_not_success_is_not_ok(duty_engine: Path, monkeypatch: pyt
     assert "fallback_payload" in captured.err and "no orm" in captured.err
 
 
+def test_json_is_the_format_json_spelling(duty_engine: Path, capsys) -> None:
+    """Steward Story 22.9: ``--json`` prints what ``--format json`` prints, and a later ``--format`` still wins."""
+
+    def payload(argv: list[str]) -> dict:
+        assert main(argv) == EXIT_OK
+        document = json.loads(capsys.readouterr().out)
+        document.pop("generated_at")
+        for story in document["stories"]:
+            del story["created_at"], story["updated_at"]
+        return document
+
+    assert payload(["ledger-query", "--json"]) == payload(["ledger-query", "--format", "json"])
+    assert main(["ledger-query", "--json", "--format", "summary"]) == EXIT_OK
+    with pytest.raises(json.JSONDecodeError):
+        json.loads(capsys.readouterr().out)
+
+
 def test_output_writes_file_only_and_stdout_is_empty(duty_engine: Path, tmp_path: Path, capsys) -> None:
     out = tmp_path / "nested" / "report.json"
     rc = main(["ledger-query", "--format", "json", "--output", str(out)])

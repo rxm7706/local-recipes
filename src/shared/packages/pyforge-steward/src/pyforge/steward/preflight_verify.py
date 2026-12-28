@@ -21,13 +21,13 @@ import shlex
 import subprocess
 import sys
 from collections.abc import Callable, Mapping, Sequence
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any, TextIO
 
 from . import preflight
-from .interfaces import DutyResult
+from .interfaces import DutyResult, json_requested, json_result, stdout_to_stderr
 
 SKIPS_RELATIVE = Path(".steward") / "preflight-skips.log"
 EXIT_CANNOT_RUN = 3
@@ -202,11 +202,14 @@ def verify_deferred(deps: VerifyDeps, *, since: date | None) -> DutyResult:
         f"verify-deferred: {len(runs)} run(s) deferred lanes to CI and {len(skips)} push(es) skipped the preflight {window}",
         file=out,
     )
+    listed: list[dict[str, Any]] = []
     for owed in sorted([*runs, *skips], key=lambda item: item.when):
         note = ""
-        if _commit_covered_by_head(deps.root, owed.head) is False:
+        covered = _commit_covered_by_head(deps.root, owed.head)
+        if covered is False:
             note = " -- the full run on HEAD does not cover this commit"
         print(f"  {owed.line()}{note}", file=out)
+        listed.append({**asdict(owed), "covered_by_head": covered})
     sha, branch = deps.head(deps.root)
     print(
         f"verify-deferred: running the full preflight on {branch}@{sha[:10]}: "
@@ -214,7 +217,14 @@ def verify_deferred(deps: VerifyDeps, *, since: date | None) -> DutyResult:
         file=out,
         flush=True,
     )
-    details: dict[str, Any] = {"runs_deferred": len(runs), "pushes_skipped": len(skips), "head": sha}
+    details: dict[str, Any] = {
+        "since": since.isoformat() if since is not None else None,
+        "runs_deferred": len(runs),
+        "pushes_skipped": len(skips),
+        "owed": listed,
+        "head": sha,
+        "branch": branch,
+    }
     try:
         code = deps.runner(PREFLIGHT_ARGV, deps.root, full_preflight_env(deps.environ or os.environ))
     except FileNotFoundError:
@@ -269,7 +279,10 @@ class PreflightDuty:
             from .bootstrap import repo_root
 
             deps = VerifyDeps(root=repo_root())
-        return verify_deferred(deps, since=getattr(ns, "since", None))
+        # Under JSON the listing and the full preflight's own output go to stderr; a red run is a verdict.
+        with stdout_to_stderr(json_requested(ns)):
+            verified = verify_deferred(deps, since=getattr(ns, "since", None))
+        return json_result(ns, verified, verdict=True)
 
 
 def _prove_row(ns: argparse.Namespace) -> DutyResult:
@@ -334,4 +347,6 @@ def _receipt(ns: argparse.Namespace) -> DutyResult:
             "PYFORGE_PREFLIGHT_SCOPE=full pixi run -e pyforge-guild pr-preflight on a clean tree at that commit"
         ),
     }[code]
-    return DutyResult(ok=code == preflight_receipt.EXIT_POSTED, summary=summary, details={"exit_code": code})
+    posted = code == preflight_receipt.EXIT_POSTED
+    details = {"exit_code": code, "sha": sha, "context": preflight_receipt.CONTEXT, "posted": posted}
+    return json_result(ns, DutyResult(ok=posted, summary=summary, details=details), verdict=True)
