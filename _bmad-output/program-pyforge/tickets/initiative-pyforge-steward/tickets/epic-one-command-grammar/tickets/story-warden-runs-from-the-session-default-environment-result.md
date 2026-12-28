@@ -34,4 +34,16 @@ say warden is not in `pyforge-guild`. Each finding and what it got:
 | The Story covered STEWRD-REQ-13, inherited from Epic 22 | low | dropped from this Story; the epic's and Story 22.1's cover is `DW-steward-22-2-1` |
 | pycosat's linux-64 purl changed from `compressed-mapping` to `hash-mapping` in the re-lock | low | kept: pixi's own metadata, version and build unchanged |
 
-Owed: review 2 by a session that did not build this Story.
+**Review 2, 2026-12-27, an independent session: FAIL.** All five verify commands exited 0 and every review-1 answer
+held; more lines still said warden runs outside the guild. Atlas Story 33.3 has since put atlas's front in the guild
+too, so each answer states today's guild:
+
+| Finding | Severity | Answer |
+| --- | --- | --- |
+| `docs-site/src/content/dossier/dossier.yml:373-375` says atlas and warden run in their own environments | medium | the guild carries all eight stations, atlas as its front alone |
+| `src/shared/packages/pyforge-warden/tests/meta/test_json_output_spellings.py:3-4` says warden is installed only in its own environment | low | now says the repo-root test leaves warden's parser to this suite |
+| `pixi.toml` `docs-station-cli` description names atlas/mason/warden and "five guild-hosted stations"; `docs/how-to/pixi-tasks.md` renders it | low | rewritten for all eight; `pixi-tasks.md` regenerated; `docs/reference/station-cheat-sheet.md` regenerated, now with atlas's front |
+| `scripts/deck_facts.py:436-437` says atlas and warden are not in the Guild env | low | the aside dropped |
+| `.agents/memory/feedback/never-importorskip-a-station-module-in-repo-scripts-tests.md` and its hub line say the guild lacks atlas and warden | low | corrected to atlas's engine; the record gains its Enforcement line, its kept-list row goes and `KEPT_ROW_LIMIT` falls to 272 |
+
+Owed: review 3 by a session that did not build this Story.

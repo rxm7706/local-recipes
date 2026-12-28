@@ -370,9 +370,9 @@ sections:
       - false
       - false
   - type: note
-    md: The session default environment, `pyforge-guild`, carries core, doctor, marshal, steward, herald, scribe
-      and mason. Atlas and Warden run in their own, `-e pyforge-atlas` and `-e pyforge-warden`. Run every command
-      from the repository root.
+    md: The session default environment, `pyforge-guild`, carries core and all eight stations, atlas as its front
+      alone; atlas's pipelines run in its own environment, `-e pyforge-atlas`, which a verb from the guild re-runs
+      in. Run every command from the repository root.
   - type: h3
     num: '00.2'
     text: One front door

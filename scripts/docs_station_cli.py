@@ -13,12 +13,11 @@ Scope, deliberately (recorded here, not silently -- mirrors
 ``docs_currency.py``'s own "Design deviation" precedent): this script's own
 pixi task (``docs-station-cli``) is registered under ``guild-tasks``, so it
 is only ever meant to run under ``-e pyforge-guild`` -- the environment
-that carries `doctor`/`herald`/`marshal`/`mason`/`scribe`/`steward`/`warden`
-directly. Rather than shelling out to the OTHER heavy, possibly-uninstalled
-pixi environment (`pyforge-atlas`) to
-capture its `--help` too -- slow, and a real risk of `detectors-ci`
-hanging or failing to install an environment it doesn't need for anything
-else -- a station not importable via `shutil.which` in the CURRENT process
+that carries all eight stations' console scripts (atlas as its front alone,
+atlas Story 33.3). Rather than shelling out to another, possibly-uninstalled
+pixi environment to capture a `--help` -- slow, and a real risk of
+`detectors-ci` hanging or failing to install an environment it doesn't need
+for anything else -- a station not importable via `shutil.which` in the CURRENT process
 gets a short, honest, deterministic note instead of a captured `--help`
 block. This is itself a mechanical, tree-derived fact (whether the console
 script resolves on PATH right now), never a guess.
