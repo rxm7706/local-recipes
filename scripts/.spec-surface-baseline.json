@@ -475,14 +475,14 @@
    "docs/explanation/README.md": "20100245856a54b74eb867eaf8716275976e3c63",
    "docs/explanation/airgap-distribution-contract.md": "535be735ee1e284419b9a80c4455c767777c09a6",
    "docs/explanation/enterprise-deployment.md": "8fa23ee9f9a40a497c31e294f7488dcc0fee7ec4",
-   "docs/explanation/herald-four-moments.md": "82d53723f97ed3e0d4593afaca224b4252886f76",
+   "docs/explanation/herald-four-moments.md": "e0717372115308653f73ae24f7ddeef6578e9661",
    "docs/explanation/mcp-server-architecture.md": "0c29226a4f17b282b7ca802780e1ea7a6250977d",
    "docs/explanation/one-chain-lock-and-mop.md": "4eb9c13ab4313d2367fbc11121be48538dca84bc",
    "docs/explanation/platform-deployment-architecture.md": "7a2ac25f07c2e9e07020b6757637605446851b5e",
    "docs/explanation/platform-requirements.md": "c45bdc859d113fec2dd32e664c2ccc638292fc7f",
    "docs/explanation/pyforge-ecosystem-architecture.md": "8efecaaa979b3396f065a729a1a3be32d03fd469",
    "docs/explanation/pyforge-estate-overview.md": "92251e2f06479db0d5e13e8776eb67e869ac9dd1",
-   "docs/explanation/the-detector-framework.md": "ab71cf5ddafaedd801e68c9ce2df671d139114bc",
+   "docs/explanation/the-detector-framework.md": "33d470b16fb7c636dbdf2ed8c0e71045830b4b4f",
    "docs/explanation/the-tier-model-and-data-flow.md": "92d2701e184ce25619d37ac117ca69cd33536921",
    "docs/how-to/README.md": "0ef4acf540a10706c0940b040de2a78d02645faf",
    "docs/how-to/adopt-the-operating-model-with-marshal-seed.md": "6f0b0df5215ac052d2b5ccddb411235e9ef99464",
@@ -492,7 +492,7 @@
    "docs/how-to/bootstrap-a-machine-with-steward.md": "59a6f5b216cbecc15f11d2ce23472fff57b98ebf",
    "docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md": "5c6841e454fca11a6654d4fcb2a48da2b009684e",
    "docs/how-to/configure-your-coding-agent.md": "72db84b092c3e13cc23fb4a4e0e3ae9bd418887e",
-   "docs/how-to/cut-over-to-bmad-v7.md": "98c9df6e93d784e678cf6e4a346628c3efbc4666",
+   "docs/how-to/cut-over-to-bmad-v7.md": "5f2f02b166f3b58d2aa92200f0bd4522b783952b",
    "docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md": "0d8b85b46825332d82e56b4d1b2817804fd25d53",
    "docs/how-to/detect-concurrent-agent-activity.md": "5bd01d2d644cd607d707ea192e2d787c7fbbbdd8",
    "docs/how-to/diagnose-with-doctor.md": "bf8ade5de136a89e0f970d392eac0f1d6471af7a",
@@ -513,7 +513,7 @@
    "docs/how-to/pixi-tasks.md": "c70fc2a8d0cc368f288f0b93d40788b073eacf94",
    "docs/how-to/plan-and-build-a-pyforge-product.md": "11381e663de0319241a5652419749a653827332b",
    "docs/how-to/presentation-deck.md": "e47ab10f8480a991fd0f573e3868deb7ea5c57b4",
-   "docs/how-to/purge-preserved-refs.md": "660defef4b1fed00863a0f8a5c1db36699692aad",
+   "docs/how-to/purge-preserved-refs.md": "08859f55c21e4f1c99524070a14212d0c265fc71",
    "docs/how-to/reach-a-station-mcp-endpoint.md": "866fadf84e4029d50c7f60dca573024fdebb81f5",
    "docs/how-to/read-steward-registers.md": "1ae8fb7bf79dd6293580403be77692451c690b16",
    "docs/how-to/recipe-testing-and-builds.md": "114f8de28da4ba133a586aebb7415ab2955ae573",
@@ -857,7 +857,7 @@
    "tests/scripts/test_canonical_names_check.py": "83f731483ce32c7a23dda6142597a0d00dbdfedd",
    "tests/scripts/test_record_loss_check.py": "dcbe1b795dd28fe101ebeed44018ed1e756281da"
   },
-  "memlog": "ca2e15b3b601394d3cc2da0d282ee15fcd63e5df"
+  "memlog": "7f094a9b0e5c9e5fd2be91d963906a8fd0e81544"
  },
  "guild/coverage-gate-independence": {
   "files": {
@@ -6224,7 +6224,7 @@
    "recipes/bmad-suite/suite-members.yaml": "1eed8b6d8f6acc050deefd350a70a72839209161",
    "recipes/mybmad-dashboard/wrapper/src/mybmad_dashboard/launcher.py": "cf2a4e6c9cb5225d70994430d2677b13d99c62a4",
    "scripts/_ci_surface_gates_lib.py": "48394824e1ad9230dfc54f6936ce781cb5128679",
-   "scripts/_protected_refs_ruleset_lib.py": "467475b34e399bd797a9c8acd3c0ee9083132f16",
+   "scripts/_protected_refs_ruleset_lib.py": "b41875ef38ea5c452aeb55a41e7e5aa18a2c5faf",
    "scripts/bmad_override_check.py": "b005f11729018e64bc069571473fb67ef88958db",
    "scripts/bmad_resolve_config.py": "9b9b4bdc31bb0efb2c083aed5ee61f71f1c29b57",
    "scripts/bmad_setup.py": "09e57938ee19cd6654f89a7bf62cd82aec13fe54",
@@ -6673,7 +6673,7 @@
    "tests/scripts/test_solve_group_edge_check.py": "e81c9175119a7a7342eac1dce6507fa37bdf1ee2",
    "tests/scripts/test_upstream_todos_check.py": "955d87c011b01513da5714093a7092ea724bf382"
   },
-  "memlog": "36c3a2b4199d8f501fe17cd30f9fd4b50829e7b6"
+  "memlog": "6571d6751d8a5374e064c4644825c8a2378a309d"
  },
  "steward/pyforge-unifying-strategy": {
   "files": {
