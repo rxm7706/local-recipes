@@ -1566,3 +1566,44 @@ def test_an_unwritable_snapshot_never_costs_the_envelope(tmp_path: Path) -> None
     assert result.ok is True
     assert json.loads(result.summary)["rows"]
     assert str(CI_STATUS_REL) in str(result.details["status_snapshot_error"])
+
+
+@pytest.mark.parametrize("spelling", [("--json",), ("--format", "json")])
+def test_main_vars_json_names_the_snapshot_and_its_count(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], spelling: tuple[str, ...]
+) -> None:
+    """Steward Story 22.9: ``ci vars`` under JSON prints what its text prints, as one object."""
+    reg_path = _write_fixture_tree(tmp_path)
+    fixed_now = datetime(2026, 10, 13, 15, 0, 0, tzinfo=timezone.utc)
+    deps = CiDeps(
+        root=tmp_path,
+        runner=_make_runner(tmp_path, [], fixed_now),
+        registry_path=reg_path,
+        flag_on=lambda: True,
+        now=lambda: fixed_now,
+    )
+    _patch_production_deps(monkeypatch, deps)
+
+    assert main(["ci", "vars", "--refresh", *spelling]) == 0
+    refreshed = json.loads(capsys.readouterr().out)
+    count = len(json.loads((tmp_path / CI_VARS_REL).read_text(encoding="utf-8"))["variables"])
+    assert refreshed == {
+        "ok": True,
+        "message": f"ci vars: wrote {CI_VARS_REL}",
+        "refreshed": True,
+        "path": str(CI_VARS_REL),
+        "count": count,
+    }
+
+    assert main(["ci", "vars", *spelling]) == 0
+    read = json.loads(capsys.readouterr().out)
+    assert {k: read[k] for k in ("ok", "refreshed", "path", "age_hours", "count")} == {
+        "ok": True,
+        "refreshed": False,
+        "path": str(CI_VARS_REL),
+        "age_hours": 0,
+        "count": count,
+    }
+    assert main(["ci", "vars"]) == 0
+    assert capsys.readouterr().out == f"{read['message']}\n"
+    assert read["message"] == f"ci vars: snapshot from {read['fetched_at']} (age 0h), {count} variables"

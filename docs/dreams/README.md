@@ -5,8 +5,8 @@
 A **Dream** is the raw, unconstrained human aspiration that seeds a deliverable —
 the BMAD mission itself: **B**uild **M**ore **A**rchitect **D**reams. It is
 **Tier 0** of the framework-neutral layout (see
-[`AGENTS.md` → the tiers](https://github.com/rxm7706/local-recipes/tree/main)), upstream of the spec BMAD produces
-in `_bmad-output/projects/<slug>/planning-artifacts/` (legacy hand-authored
+[`AGENTS.md` → the tiers](https://github.com/rxm7706/local-recipes/tree/main)), upstream of the station's initiative
+ticket in `_bmad-output/program-pyforge/` (legacy hand-authored
 specs are archived under `archive/docs/specs/`).
 
 `docs/dreams/` is the home for the **starting point of each deliverable**. Going

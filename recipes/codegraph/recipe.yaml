@@ -99,7 +99,9 @@ requirements:
 tests:
   - script:
       - codegraph --help
+      - codegraph --version
       - node -e "const path=require('path'); const prefix=process.env.PREFIX||process.env.CONDA_PREFIX; const base=process.platform==='win32'?path.join(prefix,'node_modules'):path.join(prefix,'lib','node_modules'); const loaderPath=path.join(base,'@colbymchenry','codegraph','dist','extraction','kernel','loader.js'); const {getKernel}=require(loaderPath); const k=getKernel(); if(!k){console.error('native kernel failed to load'); process.exit(1);} const info=k.contractInfo(); if(!info.languages||info.languages.length===0){console.error('kernel loaded but reports zero languages'); process.exit(1);} console.log('native kernel OK:', info.languages.join(','));"
+      - node -e "const fs=require('fs'); const path=require('path'); const {spawnSync}=require('child_process'); const fixture=path.join(process.cwd(),'cg-fixture'); fs.mkdirSync(fixture,{recursive:true}); fs.writeFileSync(path.join(fixture,'greet.py'),'def greet(name):\n    return helper(name)\n\ndef helper(name):\n    return f\"hello {name}\"\n'); fs.writeFileSync(path.join(fixture,'app.js'),'function start() {\n  return greet(\"world\");\n}\nfunction greet(name) {\n  return \"hello \" + name;\n}\n'); const env={...process.env, CODEGRAPH_TELEMETRY:'0'}; const run=(args)=>{const r=spawnSync('codegraph', args, {encoding:'utf8', env}); if(r.status!==0){console.error(args.join(' '), 'failed', r.status); console.error(r.stdout); console.error(r.stderr); process.exit(r.status||1);} return r.stdout;}; run(['init','--yes', fixture]); const status=JSON.parse(run(['status','--json','--strict', fixture])); if(!status.initialized||status.fileCount!==2||status.nodeCount<4||status.index.state!=='complete'){console.error('bad status', status); process.exit(1);} const hits=JSON.parse(run(['query','--json','-p', fixture, 'greet'])); if(!hits.some(h=>h.node&&h.node.name==='greet'&&h.node.kind==='function')){console.error('query missed greet', hits); process.exit(1);} const callers=run(['callers','-p', fixture, 'helper']); if(!callers.includes('greet')){console.error('callers missed greet', callers); process.exit(1);} const files=run(['files','-p', fixture]); if(!files.includes('greet.py')||!files.includes('app.js')){console.error('files missed fixture', files); process.exit(1);} console.log('codegraph functional OK:', status.fileCount, 'files', status.nodeCount, 'nodes');"
   - package_contents:
       files:
         - ${{ 'node_modules' if win else 'lib/node_modules' }}/@colbymchenry/codegraph/package.json
@@ -238,7 +240,8 @@ extra:
 #    # (`codegraph`, `codegraph.cmd`, `codegraph.ps1`) and this repo has no
 #    # verified precedent yet for package_contents.bin against that shape;
 #    # `codegraph --help` in the script test already exercises the bin
-#    # functionally.
+#    # functionally. 2026-12-27: added --version and a tiny init/status/query/
+#    # callers/files fixture so the test proves indexing, not only startup.
 #    #
 #    # Fixed 2026-08-30 (Azure buildId 1577029, win_64 leg): npm's global
 #    # install layout is NOT the same across platforms -- on unix, `npm

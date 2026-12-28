@@ -71,7 +71,7 @@ Goal: turn on what Epic 28 built, and everything of the same shape beside it.
 - MARSHL-CAP-61: Marshal-side compensation at the adapter seam shall park the attempt as the deferred-story path does, before an intent-gap revert discards tracked changes
 - MARSHL-CAP-62: The escalation text shall name the exact preserve ref or patch path as well as the recommended contract fix
 - MARSHL-CAP-75: One shared primitive, `verify_scope(root, expected_slug)`, shall check the `.active-project` marker, both symlink targets and the caller's expected slug in a single pass
-- MARSHL-CAP-76: Both existing guards, `scripts/bmad-switch` and `MRS-INIT-003`, shall consume the primitive instead of keeping parallel copies
+- MARSHL-CAP-76: `MRS-INIT-003` shall consume `verify_scope`, the one scope check
 - MARSHL-CAP-224: The supervisor store shall accept, keep alive and finish a run whose process is external to the platform
 - MARSHL-CAP-225: A published external run shall be attributable to a verified subject, by an assertion the host minted from the operator's IdP bearer
 - MARSHL-CAP-227: No read of run state from a home directory shall remain in the fleet outside the publisher

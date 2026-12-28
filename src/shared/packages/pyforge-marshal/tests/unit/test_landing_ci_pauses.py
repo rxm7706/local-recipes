@@ -86,8 +86,12 @@ def _land_with_ci_pauses(
 ):
     proc = process if process is not None else FakeProcess()
     _install_fake_spec_surface(monkeypatch, (), process=proc)
+    from ticket_dispatch_fixture import copy_store_into_worktree, seed_ticket
+
     worktree = tmp_path / "wt"
     worktree.mkdir(exist_ok=True)
+    seed_ticket(tmp_path, "pyforge-marshal", "80-1-example", status="built")
+    copy_store_into_worktree(tmp_path, worktree)
     effective, findings = policy.compose(project_slug="pyforge-marshal", project={}, flags={})
     assert findings == ()
     return execute_dispatch_land(

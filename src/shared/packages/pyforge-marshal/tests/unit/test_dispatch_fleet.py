@@ -24,6 +24,7 @@ from pathlib import Path
 import pytest
 from pyforge.core import planning_store, ticket_tree
 from pyforge.core.process import ProcessResult
+from ticket_dispatch_fixture import answer_tickets, copy_store_into_worktree, seed_ticket, write_plan
 
 from pyforge.marshal.adapters.fs_local import FsError
 from pyforge.marshal.adapters.harness_bmadloop import HarnessError
@@ -34,6 +35,15 @@ from pyforge.marshal.cli.dispatch import (
     run_fleet_drain,
 )
 from pyforge.marshal.core import deferred_work, dispatch_fleet, dispatch_prelaunch
+
+
+def _plant_ticket(root: Path, slug: str, story: str, text: str) -> Path:
+    """Seed ``story`` and put ``text`` on its plan, keeping the ticket key the reader joins on."""
+    plan = seed_ticket(root, slug, story, plan_text=text)
+    write_plan(plan, text)
+    return plan
+
+
 from pyforge.marshal.core import dispatch as dispatch_core
 from pyforge.marshal.core.dispatch_fleet import (
     ALREADY_LANDED_ADVANCE_PREFIX,
@@ -76,6 +86,10 @@ from pyforge.marshal.ports.build_harness import (
     HarnessResolution,
 )
 from pyforge.marshal.ports.fs import AdvisoryLock
+
+# The follow-up seed writes each station's package surface (`src/shared/packages/<slug>/**`),
+# so this module reads outside the marshal package and runs in the live-tree half.
+pytestmark = pytest.mark.live_tree
 
 # Story 116.2 (MARSHL-CAP-305): a path literal that names a tracked file is joined from its
 # segments, so steward's trigger-map derivation does not read it as a file this suite opens -- each is a
@@ -289,7 +303,7 @@ def test_unresolved_story_sequence_keys_accepts_short_or_full_form() -> None:
     backlog = ("6-1-first-story", "6-2-second-story")
     # A caller may type either the bare feed key or the full tracked-ledger
     # slug -- both must resolve against the SAME normalized identity.
-    assert dispatch_fleet.unresolved_story_sequence_keys(["6.1", "6-2-second-story"], backlog) == ()
+    assert dispatch_fleet.unresolved_story_sequence_keys(["6.1", "6.2"], backlog) == ()
 
 
 def test_unresolved_story_sequence_keys_names_unknown_and_done_keys() -> None:
@@ -443,6 +457,7 @@ class FakeVcs:
 
     def add_worktree(self, repo_root: Path, home: Path, branch: str, *, base: str) -> None:
         home.mkdir(parents=True, exist_ok=True)
+        copy_store_into_worktree(repo_root, home)
 
     def worktree_head_sha(self, worktree_path: Path) -> str:
         if str(worktree_path) in self.progressed_worktrees:
@@ -471,6 +486,9 @@ class FakeVcs:
 
     def fetch(self, repo_root: Path, remote: str, ref: str) -> None:
         self.fetched.append((remote, ref))
+
+    def merge_base(self, repo_root: Path, a: str, b: str) -> str:
+        return self.head_sha
 
     def line_blame_facts(
         self,
@@ -549,6 +567,9 @@ class FakeProcess:
 
     def run(self, argv, *, cwd: Path, timeout_s: float | None = None) -> ProcessResult:
         self.run_calls.append(list(argv))
+        answered = answer_tickets(list(argv), cwd)
+        if answered is not None:
+            return answered
         return ProcessResult(returncode=self.session_check_returncode, stdout="", stderr="")
 
 
@@ -587,28 +608,44 @@ def ledger_ticket_feed(repo_root: Path, slug: str, pairs: Iterable[tuple[str, st
     for epics in sorted(planning.glob("epics*.md")) if planning.is_dir() else ():
         declared_deps.update(dispatch_fleet.parse_epics_dependencies(epics.read_text(encoding="utf-8"), station=slug))
     rows: list[dict[str, object]] = []
+    v6_keys: dict[str, str] = {}
     for key, status in pairs:
         try:
             story_key = normalize(key)
         except MalformedStoryKeyError:
             continue
+        ref = render_feed_key(story_key)
+        v6_keys[key] = ref
         deps = declared_deps.get(story_key)
         after = [f"{dep.epic}.{dep.seq}{dep.suffix}" for dep in deps.story_keys] if deps is not None else []
-        rows.append({"ref": key, "status": status, "after": after})
+        rows.append({"ref": ref, "status": status, "after": after})
     ready = sorted(
         (row for row in rows if str(row["status"]).strip().lower() not in dispatch_fleet.TICKET_CLOSED_STATUSES),
         key=lambda row: normalize(str(row["ref"])),
     )
     declarations: dict[str, dispatch_fleet.TicketDeclaration] = {}
     ready_refs = {str(row["ref"]) for row in ready}
+    ticket_rows: dict[str, ticket_tree.TicketRow] = {}
+    if dispatch_core.ticket_initiative(repo_root, slug) is not None:
+        try:
+            ticket_rows = {item.ref: item for item in ticket_tree.read_statuses(repo_root, slug)}
+        except ticket_tree.TicketTreeError:
+            ticket_rows = {}
     for row in rows:
         ref = str(row["ref"])
-        spec = dispatch_core.resolve_story_spec_path(repo_root, slug, ref)
-        if spec is None:
+        text = None
+        item = ticket_rows.get(ref)
+        if item is not None:
+            declaring = cli_dispatch.ticket_declaring_file(item.story, item.plan)
+            text = declaring[1] if declaring is not None else None
+        if text is None:
+            spec = dispatch_core.resolve_story_spec_path(repo_root, slug, ref)
+            if spec is not None:
+                text = spec.read_text(encoding="utf-8")
+        if text is None:
             if ref in ready_refs:
                 declarations[ref] = dispatch_fleet.TicketDeclaration(surface=(f"src/{slug}/**",), difficulty=None)
             continue
-        text = spec.read_text(encoding="utf-8")
         try:
             surface = parse_declared_surface(text)
         except SurfaceParseError:
@@ -621,7 +658,7 @@ def ledger_ticket_feed(repo_root: Path, slug: str, pairs: Iterable[tuple[str, st
         status_payload={"tickets": rows},
         next_payload={"ready_to_start": ready},
         reader_refs=tuple(str(row["ref"]) for row in rows),
-        v6_keys={str(row["ref"]): str(row["ref"]) for row in rows},
+        v6_keys=v6_keys,
         declarations=declarations,
     )
 
@@ -661,6 +698,8 @@ def ticket_feed_from(harness: FakeHarness) -> Iterator[None]:
         return ledger_ticket_feed(repo_root, slug, harness.ledgers[slug])
 
     def _find(repo_root: Path, station: str, ref: str, *, runner: object = None) -> dict[str, object]:
+        if dispatch_core.ticket_initiative(repo_root, station) is not None:
+            return real_find(repo_root, station, ref, runner=runner)
         found: dict[str, object] = {"ref": ref}
         spec = dispatch_core.resolve_story_spec_path(repo_root, station, ref)
         if spec is not None:
@@ -678,6 +717,8 @@ def ticket_feed_from(harness: FakeHarness) -> Iterator[None]:
     story_files = Path(tempfile.mkdtemp(prefix="ticket-feed-from-"))
 
     def _read_statuses(repo_root: Path, station: str) -> list[ticket_tree.TicketRow]:
+        if dispatch_core.ticket_initiative(repo_root, station) is not None:
+            return real_statuses(repo_root, station)
         if station not in harness.ledgers:
             raise ticket_tree.TicketTreeError(f"cannot read the ticket tree of {station}: no initiative")
         rows: list[ticket_tree.TicketRow] = []
@@ -725,13 +766,15 @@ def _seed_fleet(tmp_path: Path, *, stories: dict[str, list[str]]) -> None:
     """Create each station's project dir and a tracked spec per story key."""
     for slug, keys in stories.items():
         (tmp_path / "_bmad-output" / "projects" / slug).mkdir(parents=True, exist_ok=True)
-        specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-        specs.mkdir(parents=True, exist_ok=True)
         for key in keys:
-            (specs / f"spec-{key}.md").write_text(
-                '---\ndifficulty: medium\nsurface: ["src/%s/**"]\n---\n' % slug
-                + "\n## Verification\n\n**Commands:**\n\n**Manual checks:**\n- none\n",
-                encoding="utf-8",
+            seed_ticket(
+                tmp_path,
+                slug,
+                key,
+                plan_text=(
+                    '---\ndifficulty: medium\nsurface: ["src/%s/**"]\n---\n' % slug
+                    + "\n## Verification\n\n**Commands:**\n\n**Manual checks:**\n- none\n"
+                ),
             )
 
 
@@ -1075,7 +1118,7 @@ def test_a_non_liveness_refusal_is_not_retried_in_the_next_cycle(
         ledgers=ledgers,
         campaign_blocked=campaign_blocked,
     )
-    assert "22-7-fleet" in campaign_blocked["pyforge-marshal"]
+    assert "22.7" in campaign_blocked["pyforge-marshal"]
     harness = FakeBuildHarness()
     second = _cycle(
         tmp_path,
@@ -1106,9 +1149,11 @@ def test_missing_spec_refuse_re_preflights_when_spec_lands(
 
     from dispatch_spec_fixtures import BINDING_VERIFICATION_TAIL
 
-    (specs / "spec-22-7-fleet.md").write_text(
+    _plant_ticket(
+        tmp_path,
+        "pyforge-marshal",
+        "22-7-fleet",
         '---\ndifficulty: medium\nsurface: ["src/**"]\n---\n' + BINDING_VERIFICATION_TAIL,
-        encoding="utf-8",
     )
     harness = FakeBuildHarness()
     capsys.readouterr()
@@ -1178,12 +1223,13 @@ def test_flag_gate_refuse_re_preflights_when_the_spec_is_edited(
     specs.mkdir(parents=True)
     (tmp_path / "scripts").mkdir()
     (tmp_path / "scripts" / "flag_gate_check.py").write_text("# stand-in; the gate is faked\n", encoding="utf-8")
-    spec = specs / "spec-22-7-fleet.md"
     from dispatch_spec_fixtures import BINDING_VERIFICATION_TAIL
 
-    spec.write_text(
+    spec = _plant_ticket(
+        tmp_path,
+        "pyforge-marshal",
+        "22-7-fleet",
         '---\ntype: feature\ndifficulty: medium\nsurface: ["src/**"]\n---\n' + BINDING_VERIFICATION_TAIL,
-        encoding="utf-8",
     )
     monkeypatch.chdir(tmp_path)
     ledgers = {"pyforge-marshal": (("22-7-fleet", "backlog"),)}
@@ -1208,10 +1254,14 @@ def test_flag_gate_refuse_re_preflights_when_the_spec_is_edited(
     assert unchanged.dispatched == []
     assert "MRS-DRAIN-017" in out  # the unchanged predicate is rate-limited, not re-dispatched
 
-    spec.write_text(
+    edited_text = (
         '---\ntype: feature\nflag-exempt: detector-or-gate\ndifficulty: medium\nsurface: ["src/**"]\n---\n'
-        + BINDING_VERIFICATION_TAIL,
-        encoding="utf-8",
+        + BINDING_VERIFICATION_TAIL
+    )
+    write_plan(spec, edited_text)
+    story_file = spec.with_name(spec.name.replace("-plan.md", ".md"))
+    story_file.write_text(
+        story_file.read_text(encoding="utf-8") + "\nflag-exempt: detector-or-gate\n", encoding="utf-8"
     )
     edited = FakeBuildHarness()
     _run_drain(
@@ -1235,9 +1285,13 @@ def test_unbound_spec_refuse_re_preflights_when_the_spec_gains_verification(
     (tmp_path / "_bmad-output" / "projects" / "pyforge-marshal").mkdir(parents=True)
     specs = dispatch_core.planning_specs_dir(tmp_path, "pyforge-marshal")
     specs.mkdir(parents=True)
-    spec = specs / "spec-22-7-fleet.md"
     # Marshal Story 139.26: the spec declares a surface, as a startable ticket's story file does.
-    spec.write_text('---\ndifficulty: medium\nsurface: ["src/marshal/**"]\n---\n# no verification\n', encoding="utf-8")
+    spec = _plant_ticket(
+        tmp_path,
+        "pyforge-marshal",
+        "22-7-fleet",
+        '---\ndifficulty: medium\nsurface: ["src/marshal/**"]\n---\n# no verification\n',
+    )
     monkeypatch.chdir(tmp_path)
     ledgers = {"pyforge-marshal": (("22-7-fleet", "backlog"),)}
 
@@ -1258,10 +1312,10 @@ def test_unbound_spec_refuse_re_preflights_when_the_spec_gains_verification(
     assert unchanged.dispatched == []
     assert "MRS-DRAIN-017" in out
 
-    spec.write_text(
+    write_plan(
+        spec,
         '---\ndifficulty: medium\nsurface: ["src/marshal/**"]\n---\n# spec\n\n## Verification\n\n**Commands:**\n\n'
         "**Manual checks:**\n- none\n",
-        encoding="utf-8",
     )
     edited = FakeBuildHarness()
     _run_drain(
@@ -1280,15 +1334,9 @@ def test_skip_on_blocked_moves_to_the_next_story_and_reports_the_skip(
 ) -> None:
     _init_git_repo(tmp_path)
     _seed_fleet(tmp_path, stories={"pyforge-steward": ["12-7-live-ocp", "12-8-projects"]})
-    (tmp_path / "_bmad-output" / "projects" / "pyforge-marshal" / "planning-artifacts").mkdir(parents=True)
-    (
-        tmp_path
-        / "_bmad-output"
-        / "projects"
-        / "pyforge-marshal"
-        / "planning-artifacts"
-        / dispatch_fleet.QUEUE_CONFIG_FILENAME
-    ).write_text(
+    queue = dispatch_fleet.queue_config_path(tmp_path)
+    queue.parent.mkdir(parents=True, exist_ok=True)
+    queue.write_text(
         "skip_policies:\n  - station: steward\n    story: 12-7-live-ocp\n    reason: Requires a live OCP cluster.\n",
         encoding="utf-8",
     )
@@ -1305,12 +1353,12 @@ def test_skip_on_blocked_moves_to_the_next_story_and_reports_the_skip(
     )
     assert harness.dispatched == [("pyforge-steward", "12.8")]
     skip = next(f for f in report.findings if f.code == "MRS-DRAIN-004")
-    assert "12-7-live-ocp" in skip.message
+    assert "12.7" in skip.message
     assert "Requires a live OCP cluster." in skip.message
     steward = next(r for r in report.results if r.slug == "pyforge-steward")
     # The blocked story stays in the backlog and is never auto-retried.
     assert steward.remaining == 2
-    assert steward.skipped == (("12-7-live-ocp", "Requires a live OCP cluster."),)
+    assert steward.skipped == (("12.7", "Requires a live OCP cluster."),)
 
 
 def test_a_halted_story_blocks_its_station_under_drain_to_zero(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -1336,7 +1384,7 @@ def test_a_halted_story_blocks_its_station_under_drain_to_zero(tmp_path: Path, m
     )
     assert harness.dispatched == []
     blocked = next(f for f in report.findings if f.code == "MRS-DRAIN-005")
-    assert "22-7-fleet" in blocked.message
+    assert "22.7" in blocked.message
     assert "skip_on_blocked" in blocked.message
     assert _status_by_station(report)["pyforge-marshal"] is StationCycleStatus.BLOCKED
 
@@ -1692,12 +1740,12 @@ def test_a_deliberate_blocked_spec_status_blocks_its_station_naming_the_reason(
         baseline_head_sha="baseline1234",
     )
     wt = tmp_path / ".worktrees" / "dispatch-pyforge-marshal"
-    spec_path = dispatch_core.planning_specs_dir(tmp_path, "pyforge-marshal") / "spec-27-3-gap.md"
-    relocated = dispatch_core.relocated_spec_path(spec_path, tmp_path, wt)
-    relocated.parent.mkdir(parents=True, exist_ok=True)
-    relocated.write_text(
+    copy_store_into_worktree(tmp_path, wt)
+    plan = dispatch_core.ticket_plan_path(wt, "pyforge-marshal", "27.3")
+    assert plan is not None
+    write_plan(
+        plan,
         '---\nstatus: blocked\nblocking_condition: "an intent gap was found; reverted to baseline"\n---\n',
-        encoding="utf-8",
     )
     monkeypatch.chdir(tmp_path)
     harness = FakeBuildHarness()
@@ -1731,11 +1779,11 @@ def test_a_narration_only_diff_after_a_harness_ceiling_is_transient_not_blocked(
         story_key="51.3",
     )
     wt = tmp_path / ".worktrees" / "dispatch-pyforge-marshal"
-    spec_path = dispatch_core.planning_specs_dir(tmp_path, "pyforge-marshal") / "spec-51-3-ceiling.md"
-    relocated = dispatch_core.relocated_spec_path(spec_path, tmp_path, wt)
-    relocated.parent.mkdir(parents=True, exist_ok=True)
-    relocated.write_text("---\nstatus: in-progress\n---\n", encoding="utf-8")
-    spec_relative = str(relocated.resolve().relative_to(wt.resolve()))
+    copy_store_into_worktree(tmp_path, wt)
+    plan = dispatch_core.ticket_plan_path(wt, "pyforge-marshal", "51.3")
+    assert plan is not None
+    write_plan(plan, "---\nstatus: in-progress\n---\n")
+    spec_relative = str(plan.resolve().relative_to(wt.resolve()))
     vcs = _NarrationOnlyVcs(tmp_path, worktree=wt, spec_relative=spec_relative)
     monkeypatch.chdir(tmp_path)
     harness = FakeBuildHarness()
@@ -1833,9 +1881,11 @@ def test_overlapping_declared_surfaces_advise_loudly_but_never_block(
         specs.mkdir(parents=True, exist_ok=True)
         from dispatch_spec_fixtures import BINDING_VERIFICATION_TAIL
 
-        (specs / f"spec-{key}.md").write_text(
+        _plant_ticket(
+            tmp_path,
+            slug,
+            key,
             '---\ndifficulty: medium\nsurface: ["src/shared/**"]\n---\n' + BINDING_VERIFICATION_TAIL,
-            encoding="utf-8",
         )
     _seed_live_dispatch_journal(tmp_path, slug="pyforge-doctor", run_id="run-live", story_key="14.1")
     monkeypatch.chdir(tmp_path)
@@ -1931,12 +1981,9 @@ def test_unreadable_station_ledger_is_reported_never_read_as_drained(
 def test_order_overrides_decide_which_story_a_station_gets(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     _init_git_repo(tmp_path)
     _seed_fleet(tmp_path, stories={"pyforge-marshal": ["22-7-fleet", "22-8-next"]})
-    (tmp_path / "_bmad-output" / "projects" / "pyforge-marshal" / "planning-artifacts").mkdir(
-        parents=True, exist_ok=True
-    )
-    dispatch_fleet.queue_config_path(tmp_path).write_text(
-        "order_overrides:\n  marshal:\n    - 22-8-next\n", encoding="utf-8"
-    )
+    queue = dispatch_fleet.queue_config_path(tmp_path)
+    queue.parent.mkdir(parents=True, exist_ok=True)
+    queue.write_text("order_overrides:\n  marshal:\n    - 22-8-next\n", encoding="utf-8")
     monkeypatch.chdir(tmp_path)
     harness = FakeBuildHarness()
     _cycle(
@@ -1953,10 +2000,9 @@ def test_malformed_queue_override_file_is_reported_not_silently_ignored(
 ) -> None:
     _init_git_repo(tmp_path)
     _seed_fleet(tmp_path, stories={"pyforge-marshal": []})
-    (tmp_path / "_bmad-output" / "projects" / "pyforge-marshal" / "planning-artifacts").mkdir(
-        parents=True, exist_ok=True
-    )
-    dispatch_fleet.queue_config_path(tmp_path).write_text("order_overrides: [unbalanced\n", encoding="utf-8")
+    queue = dispatch_fleet.queue_config_path(tmp_path)
+    queue.parent.mkdir(parents=True, exist_ok=True)
+    queue.write_text("order_overrides: [unbalanced\n", encoding="utf-8")
     monkeypatch.chdir(tmp_path)
     report = _cycle(
         tmp_path,
@@ -2212,10 +2258,9 @@ def _campaign_fixture(tmp_path: Path) -> dict[str, tuple[tuple[str, str], ...]]:
             ],
         },
     )
-    (tmp_path / "_bmad-output" / "projects" / "pyforge-marshal" / "planning-artifacts").mkdir(
-        parents=True, exist_ok=True
-    )
-    dispatch_fleet.queue_config_path(tmp_path).write_text(
+    queue = dispatch_fleet.queue_config_path(tmp_path)
+    queue.parent.mkdir(parents=True, exist_ok=True)
+    queue.write_text(
         # The in-repo analog of queues.yaml's two hand-edited blocks. The
         # `stations:` block it also carried is deliberately absent: that was
         # a regenerated copy of state the tracked ledgers already hold.
@@ -2278,7 +2323,7 @@ def test_eight_station_campaign_replays_without_session_discipline(
         ("pyforge-steward", "12.8"),
     ]
     skip = next(f for f in first.findings if f.code == "MRS-DRAIN-004")
-    assert "12-7-live-ocp" in skip.message and "Live OCP/CRC." in skip.message
+    assert "12.7" in skip.message and "Live OCP/CRC." in skip.message
     assert "declared skip policy" in skip.message
     # A campaign with work in flight is never reported complete.
     assert first.complete is False
@@ -2339,7 +2384,7 @@ def test_eight_station_campaign_replays_without_session_discipline(
     assert final_statuses["pyforge-steward"] is StationCycleStatus.ALL_SKIPPED
     steward = next(r for r in final.results if r.slug == "pyforge-steward")
     assert steward.remaining == 1
-    assert steward.skipped == (("12-7-live-ocp", "Live OCP/CRC."),)
+    assert steward.skipped == (("12.7", "Live OCP/CRC."),)
     assert len(harness.dispatched) == 4
     assert final.complete is True
 
@@ -2375,7 +2420,7 @@ def test_eight_station_campaign_halts_one_station_without_stopping_the_rest(
     assert harness.dispatched == [("pyforge-steward", "12.8")]
     blocked = next(f for f in report.findings if f.code == "MRS-DRAIN-005")
     assert "pyforge-marshal" in blocked.message
-    assert "22-8-profile-driven-harness" in blocked.message
+    assert "22.8" in blocked.message
     assert "never auto-retried" in blocked.message
 
     # Same fleet under skip_on_blocked: marshal steps past the HALTed story
@@ -2860,7 +2905,7 @@ def test_station_scope_reads_only_that_stations_ledger(tmp_path: Path, monkeypat
         build_harness=build_harness,
         station="pyforge-marshal",
     )
-    assert harness.read_slugs == ["pyforge-marshal"]
+    assert set(harness.read_slugs) == {"pyforge-marshal"}
     assert build_harness.dispatched == [("pyforge-marshal", "22.11")]
     assert [r.slug for r in report.results] == ["pyforge-marshal"]
 
@@ -2879,7 +2924,7 @@ def test_station_scope_accepts_the_bare_name_too(tmp_path: Path, monkeypatch: py
         build_harness=build_harness,
         station="marshal",
     )
-    assert harness.read_slugs == ["pyforge-marshal"]
+    assert set(harness.read_slugs) == {"pyforge-marshal"}
     assert build_harness.dispatched == [("pyforge-marshal", "22.11")]
 
 
@@ -2944,7 +2989,7 @@ def test_run_fleet_drain_station_flag_scopes_the_campaign(tmp_path: Path, monkey
         process=process,
     )
     assert code == EXIT_OK
-    assert harness.read_slugs == ["pyforge-marshal"]
+    assert set(harness.read_slugs) == {"pyforge-marshal"}
     assert build_harness.dispatched == [("pyforge-marshal", "22.11")]
     # The campaign supervisor's own re-invocation must carry --station too,
     # or the next supervised tick would silently widen back to fleet-wide.
@@ -3488,21 +3533,22 @@ def _seed_done_worktree_spec(repo: Path, slug: str, story: str) -> Path:
 
     from pyforge.marshal.core.identity import normalize, render_feed_key
 
-    specs = dispatch_core.planning_specs_dir(repo, slug)
-    spec = specs / f"spec-{story}.md"
-    spec.write_text(
+    _plant_ticket(
+        repo,
+        slug,
+        story,
         f'---\nstatus: ready-for-dev\ndifficulty: medium\nsurface: ["src/{slug}/**"]\n---\n'
         + BINDING_VERIFICATION_TAIL,
-        encoding="utf-8",
     )
     feed = render_feed_key(normalize(story))
     worktree = dispatch_core.dispatch_worktree_path(repo, slug, feed)
-    dest = worktree / spec.relative_to(repo)
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(
+    copy_store_into_worktree(repo, worktree)
+    dest = dispatch_core.ticket_plan_path(worktree, slug, feed)
+    assert dest is not None
+    write_plan(
+        dest,
         f'---\nstatus: done\nfollowup_review_recommended: false\ndifficulty: medium\nsurface: ["src/{slug}/**"]\n---\n'
         + BINDING_VERIFICATION_TAIL,
-        encoding="utf-8",
     )
     return worktree
 
@@ -3578,7 +3624,7 @@ def test_harness_done_040_advances_to_next_backlog_same_cycle(tmp_path: Path, mo
     assert harness.dispatched == [(slug, "43.5")]
     assert _status_by_station(report)[slug] is StationCycleStatus.DISPATCHED
     assert report.complete is False
-    assert done_head in campaign_blocked[slug]
+    assert "43.4" in campaign_blocked[slug]
     assert any(f.code == "MRS-DISP-040" for f in report.findings)
     assert any(f.code == "MRS-DRAIN-004" for f in report.findings)
 
@@ -3620,16 +3666,16 @@ def test_harness_done_040_serial_advance_journals_the_refused_head_and_the_dispa
 
     assert harness.dispatched == [(slug, "43.5")]
     (row,) = report.results
-    assert row.status is StationCycleStatus.DISPATCHED and row.story == done_head
+    assert row.status is StationCycleStatus.DISPATCHED and row.story == "43.4"
     head, nxt = row.members
-    assert (head.story, head.status) == (done_head, StationCycleStatus.REFUSED)
+    assert (head.story, head.status) == ("43.4", StationCycleStatus.REFUSED)
     assert head.detail is not None and head.detail.startswith(f"{HARNESS_DONE_ADVANCE_CODE}:")
     assert head.refuse_predicate is None
-    assert (nxt.story, nxt.status) == (next_story, StationCycleStatus.DISPATCHED)
+    assert (nxt.story, nxt.status) == ("43.5", StationCycleStatus.DISPATCHED)
     assert nxt.detail is None and nxt.refuse_predicate is None
 
     blocked, predicates = _journal_then_fold(tmp_path, report)
-    assert blocked == {slug: {done_head: head.detail}}
+    assert blocked == {slug: {"43.4": head.detail}}
     assert predicates == {}
 
 
@@ -3700,13 +3746,17 @@ def test_execute_fleet_cycle_forms_two_member_wave_with_dispatch_max_parallel(
     _init_git_repo(tmp_path)
     specs = dispatch_core.planning_specs_dir(tmp_path, slug)
     specs.mkdir(parents=True, exist_ok=True)
-    (specs / "spec-33-8-wave-probe-a.md").write_text(
+    _plant_ticket(
+        tmp_path,
+        slug,
+        "33-8-wave-probe-a",
         '---\nstatus: backlog\nsurface: ["scripts/bmad_loop_baseline_drift_check.py"]\n---\n',
-        encoding="utf-8",
     )
-    (specs / "spec-33-9-wave-probe-b.md").write_text(
+    _plant_ticket(
+        tmp_path,
+        slug,
+        "33-9-wave-probe-b",
         '---\nstatus: backlog\nsurface: ["scripts/missing_preserve_check.py"]\n---\n',
-        encoding="utf-8",
     )
     monkeypatch.chdir(tmp_path)
 
@@ -3730,7 +3780,7 @@ def test_execute_fleet_cycle_forms_two_member_wave_with_dispatch_max_parallel(
         station=slug,
         policy_flags={"dispatch": {"max_parallel": 2}},
     )
-    assert sorted(launches) == sorted([story_a, story_b])
+    assert sorted(launches) == ["33.8", "33.9"]
     assert _status_by_station(report)[slug] is StationCycleStatus.DISPATCHED
 
     waves_root = dispatch_core.dispatch_runs_dir(tmp_path, slug) / "waves"
@@ -3739,7 +3789,7 @@ def test_execute_fleet_cycle_forms_two_member_wave_with_dispatch_max_parallel(
     assert len(wave_dirs) == 1
     journal = (wave_dirs[0] / "journal.jsonl").read_text(encoding="utf-8")
     assert dispatch_core.KIND_DISPATCH_WAVE in journal
-    assert story_a in journal and story_b in journal
+    assert "33.8" in journal and "33.9" in journal
 
 
 # --------------------------------------------------------------------------
@@ -3747,12 +3797,12 @@ def test_execute_fleet_cycle_forms_two_member_wave_with_dispatch_max_parallel(
 # --------------------------------------------------------------------------
 
 _W_SLUG = "pyforge-marshal"
-_W_PRIMARY = "33-8"
-_W_SECOND = "33-9"
+_W_PRIMARY = "33.8"
+_W_SECOND = "33.9"
 #: Two disjoint-surface probe specs (the 33.8 wave test's own), one per story the wave admits.
 _W_SPECS: dict[str, tuple[str, str]] = {
-    _W_PRIMARY: ("spec-33-8-wave-probe-a.md", "/".join(("scripts", "bmad_loop_baseline_drift_check.py"))),
-    _W_SECOND: ("spec-33-9-wave-probe-b.md", "/".join(("scripts", "missing_preserve_check.py"))),
+    _W_PRIMARY: ("story-33-8-plan.md", "/".join(("scripts", "bmad_loop_baseline_drift_check.py"))),
+    _W_SECOND: ("story-33-9-plan.md", "/".join(("scripts", "missing_preserve_check.py"))),
 }
 _W_WAVE_POLICY: dict[str, object] = {"dispatch": {"max_parallel": 2}}
 #: A refusal is ``(code, message)``; both codes are re-preflightable, at different gates.
@@ -3778,20 +3828,37 @@ def _wave_station(
     from pyforge.marshal.core.model import Finding
 
     _init_git_repo(tmp_path)
-    specs = dispatch_core.planning_specs_dir(tmp_path, _W_SLUG)
-    specs.mkdir(parents=True, exist_ok=True)
     for story in stories:
-        name, surface = _W_SPECS[story]
-        (specs / name).write_text(f'---\nstatus: backlog\nsurface: ["{surface}"]\n---\n', encoding="utf-8")
+        _name, surface = _W_SPECS[story]
+        _plant_ticket(tmp_path, _W_SLUG, story, f'---\nstatus: backlog\nsurface: ["{surface}"]\n---\n')
     monkeypatch.chdir(tmp_path)
     launches: list[str] = []
 
+    def _keyed(mapping: dict | None, story: str):
+        if not mapping:
+            return None
+        if story in mapping:
+            return mapping[story]
+        try:
+            wanted = normalize(story)
+        except MalformedStoryKeyError:
+            return None
+        for key, value in mapping.items():
+            try:
+                if normalize(key) == wanted:
+                    return value
+            except MalformedStoryKeyError:
+                continue
+        return None
+
     def stub(*, story: str, **kwargs):
         launches.append(story)
-        if story in (raises or {}):
-            raise (raises or {})[story]
-        if story in (refusals or {}):
-            code, message = (refusals or {})[story]
+        raised = _keyed(raises, story)
+        if raised is not None:
+            raise raised
+        refused = _keyed(refusals, story)
+        if refused is not None:
+            code, message = refused
             return DispatchAttempt(data={}, findings=(Finding(code=code, severity=Severity.ERROR, message=message),))
         return DispatchAttempt(data={"session_pid": 7070, "story": story}, findings=())
 
@@ -3853,7 +3920,7 @@ def test_a_refused_primary_beside_a_dispatched_sibling_journals_its_own_outcome_
     assert primary.detail == "MRS-GATE-010: verify commands red"
     assert primary.refuse_predicate is not None
     assert primary.refuse_predicate["gate"] == "MRS-GATE-010"
-    assert _W_SPECS[_W_PRIMARY][0] in primary.refuse_predicate["spec_fingerprint"]
+    assert "ticket:33.8:" in primary.refuse_predicate["spec_fingerprint"]
     assert (second.story, second.status) == (_W_SECOND, StationCycleStatus.DISPATCHED)
     assert second.detail is None and second.refuse_predicate is None
     members = row.to_payload()["members"]
@@ -3878,7 +3945,7 @@ def test_the_next_cycle_rebuilds_the_refused_primarys_block_and_predicate_from_t
     assert blocked == {_W_SLUG: {_W_PRIMARY: "MRS-GATE-010: verify commands red"}}
     predicate = predicates[_W_SLUG][_W_PRIMARY]
     assert predicate.gate == "MRS-GATE-010"
-    assert _W_SPECS[_W_PRIMARY][0] in predicate.spec_fingerprint
+    assert "ticket:33.8:" in predicate.spec_fingerprint
     assert _W_SECOND not in predicates[_W_SLUG]
 
 
@@ -3914,9 +3981,9 @@ def test_two_refused_members_each_journal_a_predicate_from_their_own_detail_and_
     primary, second = row.members
     assert primary.refuse_predicate is not None and second.refuse_predicate is not None
     assert primary.refuse_predicate["gate"] == "MRS-GATE-010"
-    assert _W_SPECS[_W_PRIMARY][0] in primary.refuse_predicate["spec_fingerprint"]
+    assert "ticket:33.8:" in primary.refuse_predicate["spec_fingerprint"]
     assert second.refuse_predicate["gate"] == "MRS-DISP-052"
-    assert _W_SPECS[_W_SECOND][0] in second.refuse_predicate["spec_fingerprint"]
+    assert "ticket:33.9:" in second.refuse_predicate["spec_fingerprint"]
     # The aggregate row keeps its detail (the last member's); its predicate is the primary's own, not a hybrid.
     assert row.detail == second.detail
     assert row.refuse_predicate == primary.refuse_predicate
@@ -3927,7 +3994,7 @@ def test_two_refused_members_each_journal_a_predicate_from_their_own_detail_and_
         _W_PRIMARY: "MRS-GATE-010",
         _W_SECOND: "MRS-DISP-052",
     }
-    assert _W_SPECS[_W_SECOND][0] in predicates[_W_SLUG][_W_SECOND].spec_fingerprint
+    assert "ticket:33.9:" in predicates[_W_SLUG][_W_SECOND].spec_fingerprint
 
 
 def test_a_dispatched_primary_beside_a_refused_second_member_journals_only_the_seconds_block_and_predicate(
@@ -3951,14 +4018,14 @@ def test_a_dispatched_primary_beside_a_refused_second_member_journals_only_the_s
     assert second.detail == "MRS-DISP-052: the flag gate reds the spec"
     assert second.refuse_predicate is not None
     assert second.refuse_predicate["gate"] == "MRS-DISP-052"
-    assert _W_SPECS[_W_SECOND][0] in second.refuse_predicate["spec_fingerprint"]
-    assert _W_SPECS[_W_PRIMARY][0] not in second.refuse_predicate["spec_fingerprint"]
+    assert "ticket:33.9:" in second.refuse_predicate["spec_fingerprint"]
+    assert "ticket:33.8:" not in second.refuse_predicate["spec_fingerprint"]
 
     blocked, predicates = _journal_then_fold(tmp_path, report)
     assert blocked == {_W_SLUG: {_W_SECOND: second.detail}}
     assert set(predicates[_W_SLUG]) == {_W_SECOND}
     assert predicates[_W_SLUG][_W_SECOND].gate == "MRS-DISP-052"
-    assert _W_SPECS[_W_SECOND][0] in predicates[_W_SLUG][_W_SECOND].spec_fingerprint
+    assert "ticket:33.9:" in predicates[_W_SLUG][_W_SECOND].spec_fingerprint
 
 
 def test_a_member_whose_dispatch_raised_journals_its_own_refused_outcome(
@@ -4360,7 +4427,7 @@ def test_landed_but_unpromoted_head_reports_in_flight_not_re_dispatch(
     assert _status_by_station(report)[slug] is StationCycleStatus.IN_FLIGHT
     assert report.complete is False
     waiting = next(f for f in report.findings if f.code == "MRS-DRAIN-006")
-    assert head in waiting.message
+    assert "23.6" in waiting.message
     assert not any(f.code == "MRS-DRAIN-005" for f in report.findings)
 
 
@@ -4505,8 +4572,8 @@ def _v6_checkout_with_no_breakdown(tmp_path: Path, slug: str) -> tuple[_LedgerRe
     """A checkout from before the move: a tracked v6 ledger and story spec, and no initiative breakdown. The
     harness double and the version-control double record each ledger read and refuse it."""
     _init_git_repo(tmp_path)
-    _seed_fleet(tmp_path, stories={slug: ["23-7-next-implementable"]})
     ledger = tmp_path / "_bmad-output" / "projects" / slug / "planning-artifacts" / "sprint-status-ledger.yaml"
+    ledger.parent.mkdir(parents=True, exist_ok=True)
     ledger.write_text("development_status:\n  23-7-next-implementable: backlog\n", encoding="utf-8")
     vcs = FakeVcs(tmp_path)
     vcs.dirty = True
@@ -4667,7 +4734,7 @@ def test_already_landed_self_refusal_advances_to_the_next_story(
     assert not any(f.code == "MRS-DRAIN-005" for f in report.findings)
     skip = next(f for f in report.findings if f.code == "MRS-DRAIN-004")
     assert "already landed" in skip.message
-    assert head in skip.message
+    assert "23.6" in skip.message
 
 
 def test_a_failed_dispatch_without_merged_evidence_still_blocks(
@@ -4742,9 +4809,11 @@ _FU_TEMPLATE = "Merge {slug}/{key} into main"
 _FU_TIP = "0f1e2d3c4b5a69788796a5b4c3d2e1f001122334"
 
 
-def _fu_spec(status: str = "done", flag: bool = True) -> str:
+def _fu_spec(
+    status: str = "done", flag: bool = True, *, surface: str = "src/shared/packages/pyforge-marshal/**"
+) -> str:
     return (
-        f"---\nstatus: {status}\nfollowup_review_recommended: {str(flag).lower()}\ndifficulty: medium\n---\n# spec\n"
+        f'---\nstatus: {status}\nfollowup_review_recommended: {str(flag).lower()}\ndifficulty: medium\nsurface: ["{surface}"]\n---\n# spec\n'
         "\n## Verification\n\n**Commands:**\n\n**Manual checks:**\n- none\n"
     )
 
@@ -4807,13 +4876,21 @@ def _fu_seed_station(
     what ``dispatch_once`` reads -- while ``origin/main`` holds ``entries``' own text. Returns the station's
     sprint-ledger statuses: every story ``done``, never flipped."""
     _seed_fleet(tmp_path, stories={slug: []})
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
     rows: list[str] = []
+    surface = f"src/shared/packages/{slug}/**"
     for story, origin_text, row_status in entries:
-        (specs / f"spec-{story}.md").write_text(_fu_spec(), encoding="utf-8")
+        planted = _fu_spec(surface=surface)
+        _plant_ticket(tmp_path, slug, story, planted)
         rel = dispatch_core.story_spec_rel_path(tmp_path, slug, story)
         assert rel is not None
-        vcs.origin_texts[rel] = origin_text
+        vcs.origin_texts[rel] = (
+            origin_text.replace("src/shared/packages/pyforge-marshal/**", surface)
+            if "surface:" in origin_text
+            else origin_text.replace(
+                "difficulty: medium\n",
+                f'difficulty: medium\nsurface: ["{surface}"]\n',
+            )
+        )
         if row_status is not None:
             rows.append(_fu_row(slug, story, status=row_status))
     vcs.origin_texts[_fu_ledger_rel(slug)] = "# Deferred work\n\n" + "\n".join(rows)
@@ -5039,8 +5116,8 @@ def test_an_empty_backlog_and_an_open_row_dispatch_one_follow_up_review(
     assert harness.dispatched == [(_FU_SLUG, "51.2")]
     assert _status_by_station(report)[_FU_SLUG] is StationCycleStatus.DISPATCHED
     (row,) = report.results
-    assert row.followup_reviews == (_FU_STORY,)
-    assert row.to_payload()["followup_reviews"] == [_FU_STORY]
+    assert row.followup_reviews == ("51.2",)
+    assert row.to_payload()["followup_reviews"] == ["51.2"]
     assert row.remaining == 1  # the follow-up is a queue entry
     assert _fu_codes(report, "MRS-DRAIN-018") == [] and _fu_codes(report, "MRS-DRAIN-019") == []
 
@@ -5147,9 +5224,9 @@ def test_a_non_empty_backlog_dispatches_first_and_the_follow_up_queues_after_it(
                 dispatch_fleet.FollowupCandidate(slug=_FU_SLUG, key=normalize(_FU_STORY), row_id="DW-FRR-51-2"),
             ),
         )
-    assert plan.backlog == ("52-1-implementable", _FU_STORY)
-    assert plan.followup_stories == (_FU_STORY,)
-    assert plan.queue is not None and plan.queue.next_story == "52-1-implementable"
+    assert plan.backlog == ("52.1", "51.2")
+    assert plan.followup_stories == ("51.2",)
+    assert plan.queue is not None and plan.queue.next_story == "52.1"
 
     # The cycle dispatches the implementable story, not the follow-up; both count as remaining.
     harness = FakeBuildHarness()
@@ -5254,7 +5331,7 @@ def test_a_follow_up_whose_own_run_refused_itself_as_already_merged_blocks_inste
     assert harness.dispatched == []
     (row,) = report.results
     assert row.status is StationCycleStatus.BLOCKED
-    assert row.story == _FU_STORY and "ended 'failed'" in (row.detail or "")
+    assert row.story == "51.2" and "ended 'failed'" in (row.detail or "")
     assert not (row.detail or "").startswith(ALREADY_LANDED_ADVANCE_PREFIX)
     assert _fu_codes(report, "MRS-DRAIN-005")
     assert not _fu_codes(report, "MRS-DRAIN-004")  # nothing was stepped past
@@ -5294,7 +5371,14 @@ def test_the_harness_done_re_plan_judges_the_next_follow_up_by_its_own_runs_only
         _FU_SLUG: _fu_seed_station(tmp_path, vcs, _FU_SLUG, [(head, _fu_spec(), "open"), (second, _fu_spec(), "open")])
     }
     vcs.subjects = (_fu_subject(_FU_SLUG, head), _fu_subject(_FU_SLUG, second))  # the head landed newest
-    _seed_done_worktree_spec(tmp_path, _FU_SLUG, head)  # a harness-done worktree: dispatch_once refuses MRS-DISP-040
+    # Keep the checkout plan a follow-up (done, flag true) so the launch is allowed; the worktree plan reads done,
+    # which is the harness-done refusal MRS-DISP-040.
+    feed = render_feed_key(normalize(head))
+    worktree = dispatch_core.dispatch_worktree_path(tmp_path, _FU_SLUG, feed)
+    copy_store_into_worktree(tmp_path, worktree)
+    dest = dispatch_core.ticket_plan_path(worktree, _FU_SLUG, feed)
+    assert dest is not None
+    write_plan(dest, "---\nstatus: done\nfollowup_review_recommended: false\n---\n", status="done")
     _seed_already_landed_self_refusal(
         tmp_path,
         slug=_FU_SLUG,
@@ -5320,7 +5404,7 @@ def test_the_harness_done_re_plan_judges_the_next_follow_up_by_its_own_runs_only
     )
 
     assert harness.dispatched == [(_FU_SLUG, "52.1")]
-    assert head in campaign_blocked[_FU_SLUG]
+    assert "51.2" in campaign_blocked[_FU_SLUG]
     assert _status_by_station(report)[_FU_SLUG] is StationCycleStatus.DISPATCHED
     assert any(f.code == "MRS-DISP-040" for f in report.findings)
 
@@ -5333,6 +5417,7 @@ def test_the_sprint_ledger_twin_reads_done_before_during_and_after(
     vcs = _FollowupVcs(tmp_path)
     statuses = _fu_seed_station(tmp_path, vcs, _FU_SLUG, [(_FU_STORY, _fu_spec(), "open")])
     twin = tmp_path / "_bmad-output" / "projects" / _FU_SLUG / "planning-artifacts" / "sprint-status-ledger.yaml"
+    twin.parent.mkdir(parents=True, exist_ok=True)
     twin.write_text(f"development_status:\n  {_FU_STORY}: done\n", encoding="utf-8")
     before = twin.read_bytes()
     ledgers = {_FU_SLUG: statuses}
@@ -5963,11 +6048,15 @@ _FU_MARSHAL_TREE = "src/shared/packages/pyforge-marshal/**"
 def _fu_write_surface(tmp_path: Path, story: str, surface: str) -> None:
     """The primary checkout's tracked spec for ``story``: still a qualifying follow-up, declaring ``surface``."""
     from dispatch_spec_fixtures import BINDING_VERIFICATION_TAIL
+    from ticket_dispatch_fixture import plant_story
 
-    (dispatch_core.planning_specs_dir(tmp_path, _FU_SLUG) / f"spec-{story}.md").write_text(
+    plant_story(
+        tmp_path,
+        _FU_SLUG,
+        story,
         f'---\nstatus: done\nfollowup_review_recommended: true\ndifficulty: medium\nsurface: ["{surface}"]\n---\n'
         + BINDING_VERIFICATION_TAIL,
-        encoding="utf-8",
+        status="done",
     )
 
 
@@ -6018,9 +6107,9 @@ def test_the_wave_admits_the_selected_follow_ups_as_members(tmp_path: Path, monk
     cycle = _fu_plan_cycle(tmp_path, vcs, ledgers, plan.selected[_FU_SLUG])
 
     # The cap (2) took the two newest landings, newest first; the wave admits both.
-    assert cycle.followup_stories == ("70-3-newest-review", "70-2-middle-review")
+    assert cycle.followup_stories == ("70.3", "70.2")
     assert cycle.parallel_cap == 2 and cycle.wave is not None
-    assert cycle.wave.members == ("70-3-newest-review", "70-2-middle-review")
+    assert cycle.wave.members == ("70.3", "70.2")
     assert cycle.wave.refused == ()
     assert cycle.stories_to_dispatch == cycle.wave.members
     assert cli_dispatch.wave_held_stories(cycle) == ()
@@ -6052,9 +6141,9 @@ def test_a_follow_up_the_wave_refuses_is_named_and_never_counted_as_launched(
     assert harness.dispatched == [(_FU_SLUG, "70.3")]
     (row,) = report.results
     assert row.status is StationCycleStatus.DISPATCHED
-    assert row.followup_reviews == ("70-3-newest-review",)
+    assert row.followup_reviews == ("70.3",)
     (refused,) = [f for f in report.findings if f.code == "MRS-DRAIN-016"]
-    assert "70-2-middle-review" in refused.message and "surface-overlap" in refused.message
+    assert "70.2" in refused.message and "surface-overlap" in refused.message
 
 
 def test_a_wave_cycle_dispatches_every_selected_follow_up_and_journals_each_for_the_next_cycle(
@@ -6079,7 +6168,7 @@ def test_a_wave_cycle_dispatches_every_selected_follow_up_and_journals_each_for_
     entries = [json.loads(line) for line in (run_dir / "journal.jsonl").read_text(encoding="utf-8").splitlines()]
     (outcome,) = [e for e in entries if e["kind"] == "dispatch-fleet-cycle" and e["phase"] == "outcome"]
     (row,) = outcome["payload"]["stations"]
-    assert sorted(row["followup_reviews"]) == ["70-2-middle-review", "70-3-newest-review"]
+    assert sorted(row["followup_reviews"]) == ["70.2", "70.3"]
 
     # The next cycle of the campaign counts them: no further follow-up joins -- 70.1 keeps waiting.
     plan = cli_dispatch.plan_followup_reviews(

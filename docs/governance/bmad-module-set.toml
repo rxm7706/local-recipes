@@ -38,15 +38,15 @@ install_ids = ["claude-code", "devin", "universal"]
 package = "skills"
 version = "1.9.1"
 carried_by = "bmad-method 7.3.0"
-records = ["bmad-method-7.3.0-hb68f8a3_1 (linux-64, osx-arm64)", "bmad-method-7.3.0-h3ae0c29_1 (win-64)"]
+records = ["bmad-method-7.3.0-hb68f8a3_2 (linux-64, osx-arm64)", "bmad-method-7.3.0-he3c5b18_2 (win-64)"]
 
 # BMAD-METHOD's five modules at v7.3.0 (operator ruling 2026-12-22, which replaces the ref of ruling 2026-12-11 (by);
 # steward Story 170.2, STEWRD-CAP-210), core tools first. The installer names each by its code:
 # `bmad-method install -m core-tools#v7.3.0,method#v7.3.0,<code>#v7.3.0 -t <the install ids> -y --no-telemetry`, for
 # another project only (STEWRD-CAP-196); without `method#v7.3.0` the installer can add `method` from its default branch.
 # The conda package is 7.3.0 (operator 2026-12-23, Story 170.4), its Skills CLI 1.9.1. v7.3.0 adds `bmad-distill`
-# and retires `bmad-ingest` and `bmad-qa-generate-e2e-tests`. The estate also drops `bmad-build` and
-# `bmad-build-auto`, which v7.3.0 ships (operator 2026-12-23, Story 170.5, STEWRD-CAP-211): `bmad-agent-dev` builds.
+# and retires `bmad-ingest` and `bmad-qa-generate-e2e-tests`. The estate also drops the two build skills
+# v7.3.0 ships (operator 2026-12-23, Story 170.5, STEWRD-CAP-211): `bmad-agent-dev` builds.
 
 [[source]]
 name = "core-tools"
@@ -167,16 +167,17 @@ skills = [
   "bmad-os-skill-to-bundle",
 ]
 
-# The four labs skills, kept by ruling 2026-12-06 (h), at the commit `recipes/bmad-labs-skills` pins (upstream's
-# `main` no longer holds `slides-generator`). The repository holds 22 skills and the installer passes `-s *`, so the
-# Skills CLI runs directly with the four named: `node <cli.mjs> add bmad-labs/skills/skills#<commit> -s <four>`.
+# The three labs skills, kept by ruling 2026-12-06 (h) and amended 2026-12-27 when `multi-repo-git-ops` left, at the
+# commit `recipes/bmad-labs-skills` pins (upstream's `main` no longer holds `slides-generator`). The repository holds
+# 22 skills and the installer passes `-s *`, so the Skills CLI runs directly with the three named:
+# `node <cli.mjs> add bmad-labs/skills/skills#<commit> -s <three>`.
 [[source]]
 name = "labs"
 repo = "bmad-labs/skills"
 path = "skills"
 ref = "81fe19ede7ad5c40191267fe455248eed0a06f97"
 commit = "81fe19ede7ad5c40191267fe455248eed0a06f97"
-skills = ["mcp-builder", "multi-repo-git-ops", "release-please", "slides-generator"]
+skills = ["mcp-builder", "release-please", "slides-generator"]
 
 # Skill Forge at v14.2.0: operator ruling 2026-12-24, 'Module-set row at v14 (Recommended)', which overturns ruling
 # 2026-12-07 (y), 'Outside, from conda package'; steward Story 173.1, STEWRD-CAP-193. Its conda package carries the

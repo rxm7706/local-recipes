@@ -11,8 +11,7 @@ description: >
   like "automate my npm releases", "set up GitHub Actions for publishing", "how do I tag versions
   automatically", "changelog generation", "semver automation", or "pre-release workflow" all
   indicate this skill. For commit message guidance specifically, this skill focuses on
-  release-please-compatible conventions; for broader multi-repo git operations with submodules,
-  defer to multi-repo-git-ops instead.
+  release-please-compatible conventions.
 ---
 
 # release-please

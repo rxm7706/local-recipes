@@ -10,6 +10,7 @@ failed, which is exactly the false signal a gate must not emit.
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 from collections.abc import Sequence
@@ -22,7 +23,7 @@ from pyforge.core.cutover_root import resolve_flags_path
 from pyforge.core.flags import FlagConfigError, FlagOff, disabled_help, require
 
 from . import __version__
-from .interfaces import Duty, DutyResult, NullDuty
+from .interfaces import Duty, DutyResult, NullDuty, json_requested
 
 EXIT_OK = 0
 EXIT_FAILED = 1  # a duty ran and reported ok=False — the ONLY legitimate 1
@@ -504,6 +505,16 @@ _KEYS_EXEC_SCOPES = ("ghe-fleet-read", "ghe-fleet-pr-draft")
 _KEYS_EXEC_HELP = "run a command with a scoped GitHub Enterprise token in its environment (the only delivery path)"
 
 
+_JSON_HELP = "emit JSON instead of human-readable text"
+
+
+def _json_flag(parser: argparse.ArgumentParser, *, under_a_parent_flag: bool = False) -> None:
+    """A verb's ``--json`` (steward Story 22.9); ``align_json_options`` gives it ``--format json``. Under a parent
+    that takes ``--json`` itself the default is ``SUPPRESS``, so the parent's spelling still reaches the verb."""
+    default = argparse.SUPPRESS if under_a_parent_flag else False
+    parser.add_argument("--json", action="store_true", default=default, help=_JSON_HELP)
+
+
 def _add_keys_subparsers(keys_parser: argparse.ArgumentParser) -> None:
     """Add `encrypt`/`decrypt` verbs (Story 1.3) — the only CLI surface this
     story adds. Flag names deliberately mirror `age`'s own (`--recipient`/
@@ -515,11 +526,13 @@ def _add_keys_subparsers(keys_parser: argparse.ArgumentParser) -> None:
     encrypt.add_argument("file", help="the plaintext file to encrypt")
     encrypt.add_argument("--recipient", "-r", required=True, help="the age public key to encrypt to")
     encrypt.add_argument("--output", "-o", required=True, help="path to write the encrypted file")
+    _json_flag(encrypt)
 
     decrypt = keys_subs.add_parser("decrypt", help="age-decrypt a file with an identity")
     decrypt.add_argument("file", help="the age-encrypted file to decrypt")
     decrypt.add_argument("--identity", "-i", required=True, help="the age identity (secret key) file")
     decrypt.add_argument("--output", "-o", required=True, help="path to write the decrypted file")
+    _json_flag(decrypt)
 
     rotate = keys_subs.add_parser("rotate", help="rotate an issued identity, re-encrypting every secret it protects")
     rotate.add_argument("--scope", required=True, help="the credential scope to rotate")
@@ -529,6 +542,7 @@ def _add_keys_subparsers(keys_parser: argparse.ArgumentParser) -> None:
         default=None,
         help="path to keys-inventory.yaml (default: repo-root .steward/keys-inventory.yaml)",
     )
+    _json_flag(rotate)
 
     list_ = keys_subs.add_parser("list", help="list known credential identities (never a secret value)")
     list_.add_argument(
@@ -557,6 +571,7 @@ def _add_keys_subparsers(keys_parser: argparse.ArgumentParser) -> None:
         help="path to keys-inventory.yaml to check for one payload serving both GHE scopes "
         "(default: repo-root .steward/keys-inventory.yaml; a clean result prints only when given)",
     )
+    _json_flag(audit)
 
     revoke = keys_subs.add_parser("revoke", help="mark a credential retired and print manual remediation guidance")
     revoke.add_argument("--scope", required=True, help="the credential scope to revoke")
@@ -565,6 +580,7 @@ def _add_keys_subparsers(keys_parser: argparse.ArgumentParser) -> None:
         default=None,
         help="path to keys-inventory.yaml (default: repo-root .steward/keys-inventory.yaml)",
     )
+    _json_flag(revoke)
 
     # Story 75.1 / Q3: the verb stays listed in --help, marked disabled, while its flag is off.
     # With no tree in reach the flag reads its default (off): mark it without a read, so `steward --help` outside a
@@ -615,6 +631,7 @@ def _add_restore_subparsers(restore_parser: argparse.ArgumentParser) -> None:
         metavar="PATH",
         help="directory holding manifest.json (e.g. .../backup/base/latest)",
     )
+    _json_flag(restore_parser)
 
 
 def _add_revoke_arguments(revoke_parser: argparse.ArgumentParser) -> None:
@@ -636,6 +653,7 @@ def _add_revoke_arguments(revoke_parser: argparse.ArgumentParser) -> None:
         metavar="BIN",
         help=("interpreter that can import the platform's Django (default: the one running steward)"),
     )
+    _json_flag(revoke_parser)
 
 
 def _add_cutover_subparsers(cutover_parser: argparse.ArgumentParser) -> None:
@@ -682,6 +700,7 @@ def _add_cutover_subparsers(cutover_parser: argparse.ArgumentParser) -> None:
     )
     flip.add_argument("--to", required=True, choices=("local-recipes", "foundry"))
     flip.add_argument("--flags", default=None, metavar="PATH")
+    _json_flag(flip)
 
 
 def _add_ledger_query_subparsers(parser: argparse.ArgumentParser) -> None:
@@ -746,6 +765,14 @@ def _add_ledger_query_subparsers(parser: argparse.ArgumentParser) -> None:
         default=None,
         metavar="NAME=VALUE",
         help="feature-flag override, repeatable (e.g. --flag enable_dossier_export=true or pyforge.steward.ledger_query_dossier_export=true); outranks the tree",
+    )
+    parser.add_argument(
+        "--json",
+        action="store_const",
+        dest="format",
+        const="json",
+        default=argparse.SUPPRESS,
+        help="the same as --format json",
     )
 
 
@@ -907,6 +934,7 @@ def _add_load_subparsers(load_parser: argparse.ArgumentParser) -> None:
                     "-- required (default deny, Story 61.4)"
                 ),
             )
+        _json_flag(sub, under_a_parent_flag=True)
 
 
 def _add_passport_subparsers(passport_parser: argparse.ArgumentParser) -> None:
@@ -923,6 +951,7 @@ def _add_passport_subparsers(passport_parser: argparse.ArgumentParser) -> None:
     mint.add_argument("--jira-key", default=None, metavar="KEY", help="Jira issue key nickname (optional)")
     mint.add_argument("--github-item-id", default=None, metavar="ID", help="GitHub item ID nickname (optional)")
     mint.add_argument("--title", default="", metavar="TEXT", help="a human-readable title (optional)")
+    _json_flag(mint, under_a_parent_flag=True)
 
 
 def _add_quarantine_subparsers(quarantine_parser: argparse.ArgumentParser) -> None:
@@ -957,6 +986,8 @@ def _add_quarantine_subparsers(quarantine_parser: argparse.ArgumentParser) -> No
         default=False,
         help="include rows a human has already linked",
     )
+    for sub in (admit, shelf):
+        _json_flag(sub, under_a_parent_flag=True)
 
 
 def _add_glass_subparsers(glass_parser: argparse.ArgumentParser) -> None:
@@ -986,6 +1017,7 @@ def _add_glass_subparsers(glass_parser: argparse.ArgumentParser) -> None:
         metavar="NAME=VALUE",
         help="feature-flag override, repeatable (e.g. --flag enable_glass_export=true)",
     )
+    _json_flag(export, under_a_parent_flag=True)
 
 
 def _add_track_subparsers(track_parser: argparse.ArgumentParser) -> None:
@@ -1007,12 +1039,14 @@ def _add_track_subparsers(track_parser: argparse.ArgumentParser) -> None:
         metavar="PATH",
         help="destination track.json path",
     )
+    _json_flag(assemble)
 
 
 def _add_guards_subparsers(guards_parser: argparse.ArgumentParser) -> None:
     """Story 53.4: catalog / lacking / source-ground (not a detector)."""
     guards_subs = guards_parser.add_subparsers(dest="guards_verb", metavar="{catalog,lacking,source-ground}")
-    guards_subs.add_parser("catalog", help="print the seven-category library")
+    catalog = guards_subs.add_parser("catalog", help="print the seven-category library")
+    _json_flag(catalog)
     lacking = guards_subs.add_parser(
         "lacking",
         help="paper categories a Spec (or the library) still lacks",
@@ -1023,6 +1057,7 @@ def _add_guards_subparsers(guards_parser: argparse.ArgumentParser) -> None:
         metavar="PATH",
         help="SPEC.md with a hub_guards: list; omit to list library gaps",
     )
+    _json_flag(lacking)
     ground = guards_subs.add_parser(
         "source-ground",
         help="AD-8 copy: require resolvable [source: path] on text (not a PR gate)",
@@ -1034,6 +1069,7 @@ def _add_guards_subparsers(guards_parser: argparse.ArgumentParser) -> None:
         metavar="DIR",
         help="repo root for citation resolution (default: cwd)",
     )
+    _json_flag(ground)
 
 
 def _add_deploy_subparsers(deploy_parser: argparse.ArgumentParser) -> None:
@@ -1123,6 +1159,7 @@ def _add_deploy_subparsers(deploy_parser: argparse.ArgumentParser) -> None:
             "(default: myproject.asgi:application placeholder — replace by hand in the unit)"
         ),
     )
+    _json_flag(perimeter)
 
     static_help = (
         "write a board as a self-contained static export (docs/dashboard/<board>/index.html) — "
@@ -1154,6 +1191,7 @@ def _add_deploy_subparsers(deploy_parser: argparse.ArgumentParser) -> None:
             "publishing, since static export cannot honor row-level access"
         ),
     )
+    _json_flag(static)
 
     nic_help = retrofit_help(
         ("deploy", "nic"),
@@ -1173,6 +1211,7 @@ def _add_deploy_subparsers(deploy_parser: argparse.ArgumentParser) -> None:
         sub.add_argument("-f", "--config", required=True, metavar="PATH", help=config_help)
         if action == "up":  # Story 118.9 (CAP-176): the operator's consent off local kind
             sub.add_argument("--yes", action="store_true", help="the operator's consent to a non-local-kind bring-up")
+        _json_flag(sub)
 
 
 def _add_provision_subparsers(provision_parser: argparse.ArgumentParser) -> None:
@@ -1223,10 +1262,7 @@ def _add_provision_subparsers(provision_parser: argparse.ArgumentParser) -> None
     provision_parser.add_argument(
         "--skill",
         metavar="NAME",
-        help=(
-            "skill to install with --plugin labs (consent list: mcp-builder, "
-            "slides-generator, multi-repo-git-ops, release-please)"
-        ),
+        help=("skill to install with --plugin labs (consent list: mcp-builder, slides-generator, release-please)"),
     )
     provision_parser.add_argument(
         "--env", metavar="NAME", help="pixi environment name (pixi.toml's [environments] table)"
@@ -1255,13 +1291,15 @@ def _add_budget_subparsers(budget_parser: argparse.ArgumentParser) -> None:
 
     set_ = budget_subs.add_parser("set", help="declare a machine-readable budget ceiling")
     set_.add_argument("--cap", required=True, help="<amount><currency>/<period>, e.g. '1500usd/month'")
+    _json_flag(set_)
 
     show = budget_subs.add_parser("show", help="print the currently declared ceiling(s)")
     show.add_argument("--json", action="store_true", help="emit JSON instead of human-readable text")
 
-    budget_subs.add_parser(
+    check = budget_subs.add_parser(
         "check", help="report whether spend is under the declared ceiling (v1: honest 'no data' only)"
     )
+    _json_flag(check)
 
 
 def _add_sync_subparsers(sync_parser: argparse.ArgumentParser) -> None:
@@ -1297,6 +1335,7 @@ def _add_sync_subparsers(sync_parser: argparse.ArgumentParser) -> None:
     reconcile_.add_argument(
         "--dry-run", action="store_true", help="compute and report the decision — make no write calls"
     )
+    _json_flag(reconcile_)
 
 
 def _add_workspace_subparsers(workspace_parser: argparse.ArgumentParser) -> None:
@@ -1413,6 +1452,8 @@ def _add_ci_subparsers(ci_parser: argparse.ArgumentParser) -> None:
         action="store_true",
         help="perform gh variable delete and update the registry (operator only)",
     )
+    for sub in (vars_p, pause_p, resume_p):
+        _json_flag(sub)
 
 
 def _add_pages_subparsers(pages_parser: argparse.ArgumentParser) -> None:
@@ -1439,6 +1480,7 @@ def _add_pages_subparsers(pages_parser: argparse.ArgumentParser) -> None:
     )
     deploy.add_argument("--dry-run", action="store_true", help="print the gh argv lines and run nothing")
     deploy.add_argument("--wait", action="store_true", help="watch the run to the end and report the page url")
+    _json_flag(deploy)
     status = pages_subs.add_parser(
         "status", help="read the live root, the last pages.yml run and the pages registry verdict"
     )
@@ -1477,6 +1519,7 @@ def _add_preflight_subparsers(preflight_parser: argparse.ArgumentParser) -> None
         metavar="YYYY-MM-DD",
         help="list only runs and pushes on or after this UTC date (default: every one journaled)",
     )
+    _json_flag(verify)
     prove = preflight_subs.add_parser(
         "prove-row",
         help=(
@@ -1529,6 +1572,7 @@ def _add_preflight_subparsers(preflight_parser: argparse.ArgumentParser) -> None
         metavar="SECONDS",
         help="poll up to this long for the commit to reach origin before giving up (default: 0, one look)",
     )
+    _json_flag(post)
 
 
 def _add_estate_subparsers(estate_parser: argparse.ArgumentParser) -> None:
@@ -1549,7 +1593,7 @@ def _add_estate_subparsers(estate_parser: argparse.ArgumentParser) -> None:
         action="store_true",
         help="also run pixi update after upgrade (operator-only; session hook denies agents)",
     )
-    estate_subs.add_parser(
+    reconcile = estate_subs.add_parser(
         "reconcile",
         help="regenerate derived surfaces, run checks, reconcile spec-surface drift",
     )
@@ -1607,6 +1651,8 @@ def _add_estate_subparsers(estate_parser: argparse.ArgumentParser) -> None:
         default=None,
         help="estate refresh journal (default: latest under .steward/estate-refresh/)",
     )
+    for sub in (refresh, reconcile, verify, realize):
+        _json_flag(sub)
     status = estate_subs.add_parser("status", help="print the last estate refresh journal")
     status.add_argument("--json", action="store_true", help="emit JSON")
     status.add_argument("--all", action="store_true", help="print every journal, not just the last")
@@ -2061,11 +2107,33 @@ def resolve_duty(name: str) -> Duty:
     return NullDuty(name)
 
 
+def _json_error(error: str, message: str) -> str:
+    """Under JSON a failure is one line on stderr, the shape herald's ``dispatch`` prints (steward Story 22.9)."""
+    return json.dumps({"tool": "steward", "error": error, "message": message})
+
+
+def _failure_line(summary: str) -> str:
+    """A failure under JSON as one stderr line: a summary that is already an object, compacted; text, wrapped."""
+    try:
+        return json.dumps(json.loads(summary))
+    except ValueError:
+        return _json_error("DutyFailed", summary)
+
+
+def _json_in_tokens(tokens: Sequence[str]) -> bool:
+    """Whether the raw argv asks for JSON: a flags error arrives before the parser has read it."""
+    pairs = zip(tokens, [*tokens[1:], ""], strict=True)
+    return any(t in ("--json", "--format=json") or (t == "--format" and nxt == "json") for t, nxt in pairs)
+
+
 def main(argv: Sequence[str] | None = None) -> int:
+    json_out = False
+    tokens: list[str] = []
     try:
         tokens = sys.argv[1:] if argv is None else list(argv)
         parser = _build_parser_for(tokens)
         ns = parser.parse_args(argv)
+        json_out = json_requested(ns)
         if not ns.duty:
             parser.print_help()
             return EXIT_OK
@@ -2079,7 +2147,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             # A failed duty prints to stderr unless it asks for stdout: a machine payload whose exit code says the
             # read was partial (`ci status --json`, Story 103.7).
             to_stdout = result.ok or result.details.get("summary_stream") == "stdout"
-            print(result.summary, file=sys.stdout if to_stdout else sys.stderr)
+            summary = result.summary
+            if json_out and not to_stdout:
+                summary = _failure_line(summary)
+            print(summary, file=sys.stdout if to_stdout else sys.stderr)
         # A duty never calls sys.exit() (AD-8) — but it may name a specific
         # documented exit code (e.g. budget.EXIT_BUDGET_NOT_CONFIGURED) via
         # `DutyResult.details["exit_code"]` when the plain ok/not-ok binary
@@ -2109,13 +2180,15 @@ def main(argv: Sequence[str] | None = None) -> int:
         # A flag-gated capability was invoked while its flag reads OFF
         # (spec-feature-flag-governance Q3): steward's usage code, never a new
         # one. `pyforge.core.flags` defines no exit code -- the choice is here.
-        print(f"steward: {exc}", file=sys.stderr)
+        print(_json_error("FlagOff", str(exc)) if json_out else f"steward: {exc}", file=sys.stderr)
         return EXIT_USAGE
     except FlagConfigError as exc:
         # A bad PYFORGE_ENVIRONMENT or flag-overlays.json (Story 76.1): `build_parser` reads a
         # flag for `keys exec`'s help, so this arrives before any verb runs. The named message
         # and the same usage code, never a traceback and exit 70.
-        print(f"steward: {exc}", file=sys.stderr)
+        print(
+            _json_error("FlagConfigError", str(exc)) if _json_in_tokens(tokens) else f"steward: {exc}", file=sys.stderr
+        )
         return EXIT_USAGE
     except Exception:  # noqa: BLE001 — deliberate boundary
         import traceback

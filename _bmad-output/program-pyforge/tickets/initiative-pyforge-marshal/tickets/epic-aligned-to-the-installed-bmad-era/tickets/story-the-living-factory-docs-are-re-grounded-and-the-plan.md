@@ -315,3 +315,5 @@ So that `bmad-drift` reports no `surface-changed` warning and the next out-of-ba
 **Then** `pixi run -e pyforge-guild bmad-drift-check` prints no `surface-changed` line, and `detectors-ci` exits 0 with no warning on its `bmad-drift` row
 **And** the baseline's `git_head` names the last commit of the reconcile, and no detector, threshold or test changed
 **Status:** done
+
+Added 2026-12-27: Story 25.3 is dropped. This entry covers `MARSHL-CAP-35` so Epic 25 still covers it.

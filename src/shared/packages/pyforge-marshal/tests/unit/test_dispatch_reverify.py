@@ -16,6 +16,7 @@ from pathlib import Path
 import pytest
 from pyforge.core import planning_store
 from pyforge.core.process import PosixProcess, ProcessResult
+from ticket_dispatch_fixture import plant_story
 
 from pyforge.marshal.adapters.fs_local import LocalFs
 from pyforge.marshal.cli import dispatch as dispatch_module
@@ -158,7 +159,9 @@ class Scratch:
         self.replace_line(_STORY_FILE, "line 1\n", "line 1 (story)\n")
         self.append(_MEMLOG, "- (event) story\n")
         if with_spec:
-            self.write(_SPEC_REL, "---\nstatus: in-review\n---\n")
+            plan = plant_story(self.repo, _SLUG, "102-1-the-story", "---\nstatus: in-review\n---\n", status="in-review")
+            global _SPEC_REL
+            _SPEC_REL = plan.relative_to(self.repo).as_posix()
         return self.commit_all("story change")
 
     def main_commit(self, edit, message: str = "main moves") -> str:

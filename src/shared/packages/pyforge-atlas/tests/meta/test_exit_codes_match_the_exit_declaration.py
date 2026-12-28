@@ -59,6 +59,9 @@ def _literal_exit_calls(module_file: str) -> set[int]:
 
 
 def test_no_literal_code_in_the_entry_point_falls_outside_the_declared_domain() -> None:
-    """``pyforge atlas`` hands its exit to Click; a number its own module spells in place must be a declared one."""
-    spelled = _literal_int_returns(entry.__file__) | _literal_exit_calls(entry.__file__)
-    assert spelled <= domain_codes("atlas")
+    """``pyforge atlas`` hands its exit to Click; a number its own modules spell in place must be a declared one.
+    Story 33.3: the entry point, its front and its Kedro adapter are those modules."""
+    package = Path(entry.__file__).parent
+    for module in (entry.__file__, package / "cli_front.py", package / "engine_kedro.py"):
+        spelled = _literal_int_returns(str(module)) | _literal_exit_calls(str(module))
+        assert spelled <= domain_codes("atlas"), module

@@ -4,7 +4,7 @@ written with its Spec's prefix, the citations are restored, and one map joins th
 Every tree here is a fixture under ``tmp_path`` in the v7 form the conversion (Story 164.3) writes: two initiatives,
 steward's with two Specs that share ``CAP-1`` (and the ``pap:`` and ``daf:`` forms) and warden's with one, an epic of
 each, plans that cite the Specs every way the estate does. The cases copy upstream's scripts (``_bmad/method/scripts``
-and ``.agents/skills/bmad``) and run this repository's ``scripts/bmad_v7_fold.py`` and ``bmad_v7_fold_check.py``.
+and ``.agents/skills/bmad``) and run this repository's ``scripts/bmad_v7_fold.py``.
 """
 
 from __future__ import annotations
@@ -30,7 +30,6 @@ pytestmark = pytest.mark.live_tree
 
 REPO = Path(__file__).resolve().parents[6]
 FOLD = REPO / "scripts" / "bmad_v7_fold.py"
-CHECK = REPO / "scripts" / "bmad_v7_fold_check.py"
 JUDGMENTS = REPO / "docs" / "governance" / "bmad-v7-conversion-judgments.toml"
 # The linter Doctor's package carries (doctor Story 87.1): BMAD v7.3.0 ships none under ``_bmad/method/scripts``.
 SPEC_LINT = REPO / "src/shared/packages/pyforge-doctor/src/pyforge/doctor/bmad_spec_lint/spec_lint.py"
@@ -200,7 +199,7 @@ LEDGER_ROWS = [
 def build(root: Path) -> Path:
     for rel in ("_bmad/method/scripts", ".agents/skills/bmad"):
         shutil.copytree(REPO / rel, root / rel, ignore=shutil.ignore_patterns("__pycache__"))
-    for rel in ("scripts/bmad_v7_fold.py", "scripts/bmad_v7_fold_check.py", "scripts/bmad_v7_fold_guild.py"):
+    for rel in ("scripts/bmad_v7_fold.py",):
         write(root, rel, (REPO / rel).read_text(encoding="utf-8"))
     head = MAP.read_text(encoding="utf-8").split("\ncapabilities:", 1)[0]
     write(root, "docs/foundry/capability-id-map.yaml", head + "\ncapabilities: []\n")
@@ -381,10 +380,6 @@ def trace(root: Path, initiative: str) -> dict:
     return json.loads(proc.stdout)
 
 
-def check(before: Path, root: Path) -> subprocess.CompletedProcess[str]:
-    return run(CHECK, root, "--before", str(before))
-
-
 # --------------------------------------------------------------------------------------------- the fold and the map
 
 
@@ -454,19 +449,6 @@ def test_a_capabilitys_marker_is_its_first_dated_status_group_never_a_later_pare
     assert [(c["marker"], c["provenance"]) for c in caps] == [(marker, provenance)]
 
 
-def test_two_specs_that_share_cap_1_keep_both_and_trace_declares_both(folded) -> None:
-    before, root = folded
-    lines = text(root, f"{STEWARD}/initiative-pyforge-steward.md")
-    assert "- STEWRD-CAP-1: An operator rotates keys with one verb." in lines
-    assert "- UNIFY-CAP-1: One app supplies the chrome." in lines
-    declared = trace(root, "initiative-pyforge-steward")["declared_ids"]
-    assert {"STEWRD-CAP-1", "UNIFY-CAP-1", "PLTFRM-CAP-1", "ACCEL-CAP-1"} <= set(declared)
-    for folder in ("spec-pyforge-steward", "spec-pyforge-unifying-strategy"):
-        archived = root / STEWARD / "archive-v6" / "specs" / folder / "SPEC.md"
-        assert archived.read_bytes() == (before / STEWARD / folder / "SPEC.md").read_bytes()
-    assert check(before, root).returncode == 0, check(before, root).stderr
-
-
 def test_every_requirement_line_carries_a_prefix_and_none_keeps_an_r_wrapper(folded) -> None:
     _before, root = folded
     reqs = [ln for ln in text(root, f"{STEWARD}/initiative-pyforge-steward.md").splitlines() if ln.startswith("- ")]
@@ -524,22 +506,6 @@ def test_the_ticket_keeps_fold_exemption_by_spec_slug_and_a_spec_without_it_gets
     assert "fold-exemption" not in front(root, f"{WARDEN}/initiative-pyforge-warden.md")
 
 
-def test_a_planted_dropped_fold_exemption_fails_the_check(folded) -> None:
-    before, root = folded
-    path = root / STEWARD / "initiative-pyforge-steward.md"
-    path.write_text(
-        re.sub(r"(?m)^fold-exemption:\n(?:  .*\n)+", "", path.read_text(encoding="utf-8")), encoding="utf-8"
-    )
-    assert any("fold-exemption" in f for f in findings(check(before, root)))
-
-
-def test_a_planted_dropped_frontmatter_key_fails(folded) -> None:
-    before, root = folded
-    path = root / STEWARD / "initiative-pyforge-steward.md"
-    path.write_text(re.sub(r"(?m)^owner-dream:\n(?:  .*\n)+", "", path.read_text(encoding="utf-8")), encoding="utf-8")
-    assert any("owner-dream" in f for f in findings(check(before, root)))
-
-
 def test_every_place_that_carries_an_id_carries_the_prefixed_one(folded) -> None:
     _before, root = folded
     assert tomllib.loads(text(root, f"{STEWARD}/tickets/tickets.toml"))["epic"][0]["covers"] == [
@@ -555,27 +521,6 @@ def test_every_place_that_carries_an_id_carries_the_prefixed_one(folded) -> None
     assert entry["covers"] == ["STEWRD-REQ-1", "STEWRD-CAP-1"]
     tr = trace(root, "initiative-pyforge-steward")
     assert tr["dangling_covers"] == [] and tr["covers_drift"] == []
-
-
-def test_a_placeholder_left_in_the_tree_fails(folded) -> None:
-    before, root = folded
-    path = root / STEWARD / "tickets/epic-keys/epic-keys.md"
-    path.write_text(
-        path.read_text(encoding="utf-8").replace(
-            "- STEWRD-CAP-1: keys rotate", "- R2 (parent R3): the Spec capability"
-        ),
-        encoding="utf-8",
-    )
-    assert any("placeholder" in f for f in findings(check(before, root)))
-
-
-def test_a_prefix_written_on_the_requirement_lines_alone_fails_naming_the_covers_left_plain(folded) -> None:
-    before, root = folded
-    path = root / STEWARD / "tickets/tickets.toml"
-    path.write_text(
-        path.read_text(encoding="utf-8").replace('"STEWRD-REQ-1", "STEWRD-CAP-1"', '"R1", "CAP-1"'), encoding="utf-8"
-    )
-    assert "FINDING steward epic 1: its `[[epic]]` covers are left plain: R1, CAP-1" in findings(check(before, root))
 
 
 # --------------------------------------------------------------------------------------------- citations
@@ -596,34 +541,6 @@ def test_citations_name_their_spec_and_number_with_its_prefix_and_bare_ids_read_
     )
     record = text(root, f"{PROGRAM}/migration-v6-v7/fold-v6-v7.md")
     assert "story-the-one-story-plan.md` CAP-99" in record
-
-
-def test_the_citation_check_exits_one_on_a_planted_rewritten_citation(folded) -> None:
-    before, root = folded
-    path = root / STEWARD / "tickets/epic-keys/tickets/story-the-one-story-plan.md"
-    path.write_text(
-        path.read_text(encoding="utf-8").replace(
-            "spec-pyforge-steward STEWRD-CAP-1", "spec-pyforge-steward STEWRD-CAP-2"
-        ),
-        encoding="utf-8",
-    )
-    proc = check(before, root)
-    assert proc.returncode == 1
-    assert any(
-        "a citation of pyforge-steward/CAP CAP-1 now reads pyforge-steward/CAP CAP-2" in f for f in findings(proc)
-    )
-
-
-def test_the_citation_check_exits_one_on_a_planted_rewritten_list_continuation(folded) -> None:
-    before, root = folded
-    path = root / STEWARD / "tickets/epic-keys/tickets/story-the-one-story-plan.md"
-    path.write_text(
-        path.read_text(encoding="utf-8").replace("CHNSTN-CAP-5 and CHNSTN-CAP-3", "CHNSTN-CAP-5 and STEWRD-CAP-3"),
-        encoding="utf-8",
-    )
-    proc = check(before, root)
-    assert proc.returncode == 1
-    assert any("one-chain-per-station/CAP CAP-3 now reads pyforge-steward/CAP CAP-3" in f for f in findings(proc))
 
 
 # --------------------------------------------------------------------------------------------- another initiative's capability
@@ -659,24 +576,6 @@ def test_an_epic_that_realizes_another_initiatives_capability_reads_clean_and_th
 # --------------------------------------------------------------------------------------------- companions
 
 
-def test_companions_sit_where_the_table_leads_and_two_on_one_path_fail(folded) -> None:
-    before, root = folded
-    assert (root / STEWARD / "pyforge-steward" / "contract.md").is_file()
-    assert (root / STEWARD / "pyforge-unifying-strategy" / "contract.md").is_file()
-    assert (root / WARDEN / "contract.md").is_file()
-    assert not list((root / STEWARD).glob("spec-*"))
-    mp = root / "docs/foundry/capability-id-map.yaml"
-    mp.write_text(
-        mp.read_text(encoding="utf-8").replace(
-            'companions: "pyforge-unifying-strategy"', 'companions: "pyforge-steward"'
-        ),
-        encoding="utf-8",
-    )
-    assert any(
-        "two companions on one path: spec-pyforge-steward/contract.md" in f for f in findings(check(before, root))
-    )
-
-
 def test_references_follow_a_moved_companion_and_siblings_still_name_each_other(folded) -> None:
     _before, root = folded
     contract = text(root, f"{STEWARD}/pyforge-unifying-strategy/contract.md")
@@ -686,39 +585,7 @@ def test_references_follow_a_moved_companion_and_siblings_still_name_each_other(
     assert f"`{STEWARD}/pyforge-unifying-strategy/modes.md`" in plan_text
 
 
-def test_a_companion_its_table_row_does_not_lead_to_fails(folded) -> None:
-    before, root = folded
-    (root / WARDEN / "contract.md").rename(root / WARDEN / "contract-moved.md")
-    assert any(
-        "the companion spec-pyforge-warden/contract.md is not where its table row leads" in f
-        for f in findings(check(before, root))
-    )
-
-
 # --------------------------------------------------------------------------------------------- the map's form and the table
-
-
-def test_the_map_is_plain_data_and_a_planted_anchor_or_tag_fails(folded) -> None:
-    before, root = folded
-    mp = root / "docs/foundry/capability-id-map.yaml"
-    assert isinstance(yaml.safe_load(mp.read_text(encoding="utf-8")), dict)
-    plain = mp.read_text(encoding="utf-8")
-    mp.write_text(plain.replace('  - prefix: "ATLAS"', '  - &first\n    prefix: "ATLAS"', 1), encoding="utf-8")
-    assert any("an anchor or alias" in f for f in findings(check(before, root)))
-    mp.write_text(
-        plain.replace('schema: "pyforge.capability-id-map/v1"', 'schema: !!str "pyforge.capability-id-map/v1"'),
-        encoding="utf-8",
-    )
-    assert any("a tag (tag:yaml.org,2002:str)" in f for f in findings(check(before, root)))
-
-
-def test_a_map_row_that_names_no_ledger_row_fails(folded) -> None:
-    before, root = folded
-    mp = root / "docs/foundry/capability-id-map.yaml"
-    mp.write_text(
-        mp.read_text(encoding="utf-8").replace('ledger: "pyforge-warden:CAP-2"', 'ledger: ""'), encoding="utf-8"
-    )
-    assert "FINDING map WARDEN-CAP-2: the row names no capability-ledger row" in findings(check(before, root))
 
 
 @pytest.mark.parametrize(
@@ -937,20 +804,6 @@ def test_an_id_an_arrow_points_at_reads_the_station_spec_in_a_prd_an_architectur
     assert "FR-1 ← WARDEN-CAP-1." in text(root, f"{WARDEN}/tickets/epic-history/epic-history.md")
 
 
-def test_a_provenance_remark_after_a_capability_id_keeps_its_number_and_is_listed(readings) -> None:
-    before, root = readings
-    plan = root / WARDEN / "tickets/epic-history/tickets/story-the-one-story-plan.md"
-    assert "Moved: WARDEN-CAP-2 (← CAP-1, the offline gate's first number)." in text(root, str(plan.relative_to(root)))
-    record = text(root, f"{PROGRAM}/migration-v6-v7/fold-v6-v7.md")
-    assert "story-the-one-story-plan.md` CAP-1: a provenance remark names an absorbed Spec's number" in record
-    plan.write_text(plan.read_text(encoding="utf-8").replace("(← CAP-1,", "(← WARDEN-CAP-1,"), encoding="utf-8")
-    assert any(
-        "bare CAP-1 reads WARDEN-CAP-1; the reading its file permits is none: it names the number an absorbed Spec "
-        "gave a capability" in f
-        for f in findings(check(before, root))
-    )
-
-
 def test_outside_a_plan_and_an_epic_an_id_a_marker_could_read_stays_as_written_and_is_listed(readings) -> None:
     _before, root = readings
     assert "The gate CAP-1 reads one manifest." in text(root, f"{WARDEN}/prd-pyforge-warden/prd.md")
@@ -980,27 +833,6 @@ def test_a_list_takes_one_reading_or_stays_as_written_and_is_listed_whole(readin
     for n in (1, 2, 7):
         assert f"story-the-one-story-plan.md` CAP-{n}: its list would take two readings" in record
     assert "story-the-one-story-plan.md` CAP-5: two provenance markers name it" in record
-
-
-def test_the_check_reads_every_bare_id_the_fold_changed_against_the_reading_its_file_permits(readings) -> None:
-    before, root = readings
-    assert check(before, root).returncode == 0, check(before, root).stderr
-    prd = root / WARDEN / "prd-pyforge-warden/prd.md"
-    prd.write_text(
-        prd.read_text(encoding="utf-8")
-        .replace("<- WARDEN-CAP-1", "<- WARDEN-CAP-3")
-        .replace("The gate CAP-1", "The gate WARDEN-CAP-3"),
-        encoding="utf-8",
-    )
-    found = findings(check(before, root))
-    assert (
-        "FINDING warden initiative-pyforge-warden/prd-pyforge-warden/prd.md:5: bare CAP-1 reads WARDEN-CAP-3; the "
-        "reading its file permits is the station's (an arrow points at it, or no marker reads it)" in found
-    )
-    assert (
-        "FINDING warden initiative-pyforge-warden/prd-pyforge-warden/prd.md:7: bare CAP-1 reads WARDEN-CAP-3; the "
-        "reading its file permits is none: a marker could read it, and a station file lists it" in found
-    )
 
 
 # --------------------------------------------------------------------------------------------- a plan's declared Spec
@@ -1062,23 +894,6 @@ def test_a_provenance_marker_is_a_spec_and_number_written_with_a_space_not_a_nam
     assert F.PROVENANCE.findall("spec-a `CAP-1` and spec-b CAP-2") == [("spec-a", "1"), ("spec-b", "2")]
 
 
-def test_an_annotation_in_a_provenance_is_no_marker_in_the_map_nor_in_a_reading(annotated) -> None:
-    before, root = annotated
-    rows = yaml.safe_load(text(root, "docs/foundry/capability-id-map.yaml"))["capabilities"]
-    cited = next(r["cited_as"] for r in rows if r["id"] == "STEWRD-CAP-2")
-    assert "spec-old-store CAP-7" in cited and not [c for c in cited if "spec-warden-scan" in c]
-    scan = text(root, f"{STEWARD}/tickets/epic-keys/tickets/story-the-scan-story-plan.md")
-    assert (
-        "The scan cites CAP-1 of spec-warden-scan." in scan
-    )  # no table Spec to read it as: listed, never the station's
-    # outside a build plan and an epic file an annotation still shows the number could be the named Spec's, so the id
-    # stays as written and is listed, as it did when the annotation was read as a marker (F13)
-    note = text(root, f"{STEWARD}/research/scan-note.md")
-    assert "and this note cites CAP-1 bare." in note
-    assert "scan-note.md` CAP-1:" in text(root, f"{PROGRAM}/migration-v6-v7/fold-v6-v7.md")
-    assert check(before, root).returncode == 0, check(before, root).stderr
-
-
 def build_evidence(root: Path) -> Path:
     """The annotated fixture with a second annotation, `reads spec-pyforge-warden:CAP-2` (warden is a table Spec that
     defines CAP-2), and four build plans that name warden and carry a bare CAP-2."""
@@ -1126,41 +941,6 @@ def evidence(evidence_template, tmp_path: Path) -> tuple[Path, Path]:
     copy = tmp_path / "root"
     shutil.copytree(root, copy)
     return before, copy
-
-
-def test_an_annotation_reads_a_bare_id_of_a_plan_only_where_the_plan_itself_cites_that_spec_and_number(
-    evidence,
-) -> None:
-    before, root = evidence
-    plans = f"{STEWARD}/tickets/epic-keys/tickets"
-    # cited by the file, or by the line: the Spec the annotation names, never the station's (F22)
-    assert "The gate WARDEN-CAP-2 is offline." in text(root, f"{plans}/story-the-cited-plan.md")
-    assert "`spec-pyforge-warden:WARDEN-CAP-1` gate; and (bare) WARDEN-CAP-2 reads it." in text(
-        root, f"{plans}/story-the-same-line-plan.md"
-    )
-    # named only, or disputed by a citation of another Spec's number: as written and listed, never the station's
-    assert "The gate CAP-2 stays." in text(root, f"{plans}/story-the-named-plan.md")
-    assert "The gate CAP-2 disagrees." in text(root, f"{plans}/story-the-disputed-plan.md")
-    record = text(root, f"{PROGRAM}/migration-v6-v7/fold-v6-v7.md")
-    assert "story-the-named-plan.md` CAP-2:" in record and "story-the-disputed-plan.md` CAP-2:" in record
-    assert check(before, root).returncode == 0, check(before, root).stderr
-
-
-def test_the_check_holds_a_bare_id_an_annotation_names_to_the_same_reading(evidence) -> None:
-    before, root = evidence
-    path = root / STEWARD / "tickets/epic-keys/tickets/story-the-named-plan.md"
-    path.write_text(
-        path.read_text(encoding="utf-8").replace("The gate CAP-2 stays.", "The gate STEWRD-CAP-2 stays."),
-        encoding="utf-8",
-    )
-    found = findings(check(before, root))
-    assert any("story-the-named-plan.md:" in f and "bare CAP-2 reads STEWRD-CAP-2" in f for f in found), found
-    path = root / STEWARD / "tickets/epic-keys/tickets/story-the-cited-plan.md"
-    path.write_text(
-        path.read_text(encoding="utf-8").replace("The gate WARDEN-CAP-2", "The gate STEWRD-CAP-2"), encoding="utf-8"
-    )
-    found = findings(check(before, root))
-    assert any("story-the-cited-plan.md:" in f and "bare CAP-2 reads STEWRD-CAP-2" in f for f in found), found
 
 
 def build_declared(root: Path) -> Path:
@@ -1250,30 +1030,6 @@ def test_an_id_a_re_key_leaves_reads_the_declared_spec_or_stays_as_written_and_i
         assert f"story-the-rekey-story-plan.md` CAP-{n}: {why}" in record
 
 
-def test_the_check_reads_a_declared_plan_and_a_re_key_by_the_same_rules(declared) -> None:
-    before, root = declared
-    assert check(before, root).returncode == 0, check(before, root).stderr
-    path = root / STEWARD / "tickets/epic-keys/tickets/story-the-unify-story-plan.md"
-    path.write_text(
-        path.read_text(encoding="utf-8").replace("The chrome UNIFY-CAP-1", "The chrome STEWRD-CAP-1"), encoding="utf-8"
-    )
-    found = findings(check(before, root))
-    assert any(
-        "bare CAP-1 reads STEWRD-CAP-1; the reading its file permits is the plan's Spec's (UNIFY-CAP-1)" in f
-        for f in found
-    ), found
-    path = root / STEWARD / "tickets/epic-keys/tickets/story-the-rekey-story-plan.md"
-    path.write_text(
-        path.read_text(encoding="utf-8").replace("Re-keyed (CAP-1 ->", "Re-keyed (STEWRD-CAP-1 ->"), encoding="utf-8"
-    )
-    found = findings(check(before, root))
-    assert any(
-        "bare CAP-1 reads STEWRD-CAP-1; the reading its file permits is none: it names the number an absorbed Spec "
-        "gave it, and its plan names no such Spec" in f
-        for f in found
-    ), found
-
-
 # --------------------------------------------------------------------------------------------- a refusal writes nothing
 
 
@@ -1341,16 +1097,6 @@ def test_an_upstream_fold_that_writes_too_few_requirement_lines_is_refused(ids: 
 # --------------------------------------------------------------------------------------------- the check option
 
 
-def test_the_check_option_passes_the_store_before_the_fold_through_and_needs_it(folded) -> None:
-    before, root = folded
-    proc = run(FOLD, root, "--check", "--before", str(before))
-    assert proc.returncode == 0, proc.stderr
-    assert json.loads(proc.stdout)["findings"] == 0
-    bare = run(FOLD, root, "--check")
-    assert bare.returncode == 2
-    assert "--check needs --before" in bare.stderr
-
-
 # --------------------------------------------------------------------------------------------- planted defects the check finds
 
 
@@ -1359,56 +1105,6 @@ def plant(root: Path, rel: str, old: str, new: str) -> None:
     held = path.read_text(encoding="utf-8")
     assert old in held
     path.write_text(held.replace(old, new), encoding="utf-8")
-
-
-def test_a_planted_changed_number_in_a_glued_range_fails(folded) -> None:
-    before, root = folded
-    plant(root, f"{WARDEN}/tickets/epic-history/tickets/story-the-one-story-plan.md", "CAP-1-CAP-2", "CAP-1-CAP-3")
-    assert (
-        "FINDING warden initiative-pyforge-warden/tickets/epic-history/tickets/story-the-one-story-plan.md:10: the "
-        "line's words differ from before the fold, beyond its ids and paths" in findings(check(before, root))
-    )
-
-
-def test_a_planted_changed_word_of_a_requirement_fails(folded) -> None:
-    before, root = folded
-    plant(root, f"{STEWARD}/initiative-pyforge-steward.md", "rotates keys with one verb", "rotates keys with two verbs")
-    assert any(
-        f.startswith("FINDING steward STEWRD-CAP-1: its intent or success words on the requirement line differ")
-        for f in findings(check(before, root))
-    )
-
-
-def test_a_planted_changed_word_of_a_sub_entry_fails(folded) -> None:
-    before, root = folded
-    plant(
-        root,
-        f"{STEWARD}/initiative-pyforge-steward.md",
-        "[constraints] never two rows",
-        "[constraints] never three rows",
-    )
-    assert any(
-        f.startswith("FINDING steward STEWRD-CAP-2: a sub-entry's words on the requirement line differ")
-        for f in findings(check(before, root))
-    )
-
-
-def test_a_planted_removed_memlog_line_fails(folded) -> None:
-    before, root = folded
-    plant(root, f"{STEWARD}/.memlog.md", "- (event 2026-09-01) seeded; spec-pyforge-steward CAP-1.\n", "")
-    assert (
-        "FINDING steward .memlog.md: 1 memlog line(s) held before the fold are gone: - (event 2026-09-01) seeded; "
-        "spec-pyforge-steward CAP-1." in findings(check(before, root))
-    )
-
-
-def test_a_planted_edit_of_a_companion_fails(folded) -> None:
-    before, root = folded
-    plant(root, f"{WARDEN}/contract.md", "reads the manifest", "reads the lockfile")
-    assert (
-        "FINDING warden initiative-pyforge-warden/contract.md:3: the line's words differ from before the fold, beyond "
-        "its ids and paths" in findings(check(before, root))
-    )
 
 
 # --------------------------------------------------------------------------------------------- judgments each case holds
@@ -1576,7 +1272,25 @@ def test_the_repair_rewrites_late_citations_and_stale_paths_and_leaves_the_rest(
     prd = text(root, f"{STEWARD}/prd-pyforge-steward/prd-pyforge-steward.md")
     assert "See `../brief-b/brief-b.md#x`, ../../../../../docs/x.md and ../gone.md." in prd
     assert report["changed_by_kind"] == {"citation": 2, "path": 4, "relative path": 1}
-    assert check(before, root).returncode == 0, check(before, root).stderr
+
+
+def test_the_repair_writes_fold_exemption_onto_a_folded_tree_and_a_rerun_changes_nothing(folded) -> None:
+    before, root = folded
+    ticket_rel = f"{STEWARD}/initiative-pyforge-steward.md"
+    held = drop_fold_exemption(root)
+    proc = run(FOLD, root, "--repair")
+    assert proc.returncode == 0, proc.stderr
+    report = json.loads(proc.stdout)
+    assert text(root, ticket_rel) == held
+    assert report["changed_by_kind"] == {"frontmatter": 1}
+    line = held.split("\n").index("fold-exemption:") + 1
+    assert report["changes"] == [
+        f"{ticket_rel}:{line} frontmatter: fold-exemption pyforge-unifying-strategy: no entry -> governance"
+    ]
+    after = tree(root)
+    again = run(FOLD, root, "--repair")
+    assert again.returncode == 0 and json.loads(again.stdout)["changed"] == 0
+    assert tree(root) == after
 
 
 def test_a_second_repair_changes_nothing(folded) -> None:
@@ -1597,26 +1311,6 @@ def drop_fold_exemption(root: Path) -> str:
     assert stripped != held
     path.write_text(stripped, encoding="utf-8")
     return held
-
-
-def test_the_repair_writes_fold_exemption_onto_a_folded_tree_and_a_rerun_changes_nothing(folded) -> None:
-    before, root = folded
-    ticket_rel = f"{STEWARD}/initiative-pyforge-steward.md"
-    held = drop_fold_exemption(root)
-    proc = run(FOLD, root, "--repair")
-    assert proc.returncode == 0, proc.stderr
-    report = json.loads(proc.stdout)
-    assert text(root, ticket_rel) == held
-    assert report["changed_by_kind"] == {"frontmatter": 1}
-    line = held.split("\n").index("fold-exemption:") + 1
-    assert report["changes"] == [
-        f"{ticket_rel}:{line} frontmatter: fold-exemption pyforge-unifying-strategy: no entry -> governance"
-    ]
-    assert check(before, root).returncode == 0, check(before, root).stderr
-    after = tree(root)
-    again = run(FOLD, root, "--repair")
-    assert again.returncode == 0 and json.loads(again.stdout)["changed"] == 0
-    assert tree(root) == after
 
 
 def test_the_repair_gives_a_spec_without_the_key_no_entry_and_leaves_an_entry_the_ticket_holds(folded) -> None:
@@ -1675,37 +1369,6 @@ def test_a_companion_outside_the_store_is_typed_and_written_from_the_project_roo
     assert "docs/notes/test-charter.md]" in next(ln for ln in ticket.splitlines() if ln.startswith("companions:"))
 
 
-def test_the_check_reads_upstreams_join_and_a_path_it_points_at_the_ticket_as_the_fold_writes_them(
-    tmp_path: Path,
-) -> None:
-    before = build(tmp_path / "before")
-    spec = before / WARDEN / "spec-pyforge-warden/SPEC.md"
-    spec.write_text(
-        spec.read_text(encoding="utf-8").replace(
-            "  - **intent:** The gate needs no network.",
-            "  - **intent:** The gate needs no network (as `spec-pyforge-warden/SPEC.md` says)",
-        ),
-        encoding="utf-8",
-    )
-    write(before, f"{WARDEN}/notes.md", "# notes\n\nThe verbs are listed in spec-pyforge-warden/contract.md.\n")
-    root = tmp_path / "root"
-    shutil.copytree(before, root)
-    assert run(FOLD, root).returncode == 0
-    line = next(
-        ln
-        for ln in text(root, f"{WARDEN}/initiative-pyforge-warden.md").splitlines()
-        if ln.startswith("- WARDEN-CAP-2: ")
-    )
-    # upstream's join adds a stop after the parenthesis, and the fold names the Spec's file anew
-    assert (
-        line.endswith(" says). Success: a scan with no network exits 0.")
-        and "`spec-pyforge-warden/SPEC.md`" not in line
-    )
-    assert "listed in contract.md." in text(root, f"{WARDEN}/notes.md")
-    proc = check(before, root)
-    assert proc.returncode == 0, proc.stderr
-
-
 def test_a_repair_right_after_the_fold_changes_nothing_the_fold_listed_or_carried(tmp_path: Path) -> None:
     root = build(tmp_path / "root")
     spec = root / STEWARD / "spec-pyforge-steward/SPEC.md"
@@ -1736,6 +1399,18 @@ def test_a_repair_right_after_the_fold_changes_nothing_the_fold_listed_or_carrie
     assert report["changed"] == 0, report["changes"]
     assert "story-moved-plan.md:9 CAP-1: the fold listed it" in "\n".join(report["left_items"])
     assert tree(root) == held
+
+
+def test_two_specs_that_share_cap_1_keep_both_and_trace_declares_both(folded) -> None:
+    before, root = folded
+    lines = text(root, f"{STEWARD}/initiative-pyforge-steward.md")
+    assert "- STEWRD-CAP-1: An operator rotates keys with one verb." in lines
+    assert "- UNIFY-CAP-1: One app supplies the chrome." in lines
+    declared = trace(root, "initiative-pyforge-steward")["declared_ids"]
+    assert {"STEWRD-CAP-1", "UNIFY-CAP-1", "PLTFRM-CAP-1", "ACCEL-CAP-1"} <= set(declared)
+    for folder in ("spec-pyforge-steward", "spec-pyforge-unifying-strategy"):
+        archived = root / STEWARD / "archive-v6" / "specs" / folder / "SPEC.md"
+        assert archived.read_bytes() == (before / STEWARD / folder / "SPEC.md").read_bytes()
 
 
 # --------------------------------------------------------------------------------------------- a capability minted after the fold
@@ -2155,7 +1830,7 @@ def test_a_fold_of_a_spec_put_back_leaves_a_dated_marker_the_map_holds(folded, m
 
 
 def test_write_map_leaves_a_dated_marker_the_map_holds_whoever_calls_it(folded) -> None:
-    """The guild's fold (`bmad_v7_fold_guild.py`) writes the map through the same `write_map`."""
+    """`write_map` leaves a dated marker the map already holds, whoever calls it."""
     _before, root = folded
     rows = yaml.safe_load(text(root, ID_MAP))["capabilities"]
     set_marker(root, "WARDEN-CAP-1", LATER[0])

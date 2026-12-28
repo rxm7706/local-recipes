@@ -56,6 +56,31 @@ def test_station_run_deps_merges_nested_manifests(tmp_path, monkeypatch):
     assert "python" in deps
 
 
+def test_station_run_deps_reads_each_extra_group(tmp_path, monkeypatch):
+    """A station's conda extra (`[package.extra-dependencies.<group>]`, atlas Story 33.3) is part of what it
+    can install, so its floors are documented like the base run-dependencies'."""
+    station_dir = tmp_path / "src" / "shared" / "packages" / "pyforge-fake"
+    _write(
+        station_dir / "pixi.toml",
+        """
+        [package]
+        name = "pyforge-fake"
+
+        [package.run-dependencies]
+        python = ">=3.14"
+
+        [package.extra-dependencies.engine]
+        engine-only = ">=4.5.6"
+        """,
+    )
+    monkeypatch.setattr(
+        lfc, "STATION_MANIFESTS",
+        sorted((tmp_path / "src" / "shared" / "packages").glob("pyforge-*/pixi.toml")),
+    )
+
+    assert lfc.station_run_deps()["engine-only"] == {">=4.5.6"}
+
+
 def test_run_flags_a_station_only_dep_as_undocumented(tmp_path, monkeypatch):
     """CAP-2's stated success criterion: a synthetic station-manifest entry
     not mirrored in root pixi.toml or documented in the catalog is caught as

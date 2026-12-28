@@ -1,7 +1,7 @@
 """Warden's ``scan`` takes both spellings for JSON (warden Story 32.1, STEWRD-CAP-185).
 
-The repo-root fleet test holds the five stations the guild environment carries; warden is installed only in its own
-environment, so its parser is held here.
+The repo-root fleet test (`tests/scripts/test_json_output_spellings.py`) leaves warden's parser to this suite, which
+runs in warden's own environment beside the rest of its contract.
 """
 
 from __future__ import annotations

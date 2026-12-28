@@ -7,9 +7,10 @@ binary, but ``marp-cli`` was declared only in ``[feature.local-recipes.dependenc
 Guild env ``scripts/deck_export.py`` exited 1 (``'marp' not on PATH``) and pointed at the
 ``-e local-recipes`` form, which the session hook refuses as a Guild-task / local-recipes mix-up.
 
-Pinned here: ``marp-cli`` is a ``[feature.pyforge-guild.dependencies]`` member at the same floor
-as the ``local-recipes`` site; every ``guild-tasks`` task whose cmd or description names ``marp``
-resolves it from that feature; and no ``guild-tasks`` task's usage line sends anyone to
+Pinned here: ``marp-cli`` is a ``[feature.pyforge-guild.dependencies]`` member; the
+``local-recipes`` site stays. The Guild floor follows the estate nodejs; the lab floor stays
+while the lab nodejs lags. Every ``guild-tasks`` task whose cmd or description names ``marp``
+resolves it from the Guild feature; and no ``guild-tasks`` task's usage line sends anyone to
 ``pixi run -e local-recipes <guild task>`` (the form ``session_denials`` refuses).
 """
 
@@ -56,7 +57,14 @@ def test_marp_cli_is_a_guild_feature_dependency_at_the_local_recipes_floor() -> 
     factory = pixi["feature"]["local-recipes"]["dependencies"]
     assert "marp-cli" in guild, "marp-cli must be a [feature.pyforge-guild.dependencies] member (Story 63.8)"
     assert "marp-cli" in factory, "the local-recipes marp-cli site stays (its floor and nodejs-26 note)"
-    assert guild["marp-cli"] == factory["marp-cli"], "the Guild and local-recipes marp-cli floors move together"
+    estate_node = pixi["feature"]["node"]["dependencies"]["nodejs"]
+    lab_node = pixi["feature"]["lab-node"]["dependencies"]["nodejs"]
+    if estate_node == lab_node:
+        assert guild["marp-cli"] == factory["marp-cli"], "the Guild and local-recipes marp-cli floors move together"
+    else:
+        assert guild["marp-cli"] != factory["marp-cli"], (
+            "the lab nodejs lags the estate, so the lab marp-cli floor stays behind the Guild floor"
+        )
 
 
 def test_every_guild_task_that_names_marp_resolves_it_in_the_guild_env() -> None:

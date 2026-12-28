@@ -9,6 +9,7 @@ from pathlib import Path
 import duckdb
 import pytest
 
+from pyforge.atlas import query_plane_vectors
 from pyforge.atlas.duckdb_writer import ATLAS_DUCKDB_NAME
 from pyforge.atlas.query_plane_vectors import extract_real_arrays_onto_plane, nearest_neighbor, open_plane_rag_store
 from pyforge.atlas.rag import HashingEmbedder
@@ -92,3 +93,102 @@ def test_consumer_path_does_not_install() -> None:
     assert "def load_vss_offline" in store_src
     assert 'con.execute("INSTALL vss")' in store_src  # attended only
     assert store_src.index("def load_vss_offline") < store_src.index("def provision_vss")
+
+
+class _FakeWriter:
+    """Records the SQL a writer is sent, so the vectors writer is measured without ``vss``."""
+
+    def __init__(self, rows: list[tuple[object, ...]] | None = None) -> None:
+        self.sql: list[tuple[str, object]] = []
+        self.closed = False
+        self._rows = rows or []
+
+    def execute(self, sql: str, params: object = None) -> _FakeWriter:
+        self.sql.append((sql, params))
+        return self
+
+    def fetchall(self) -> list[tuple[object, ...]]:
+        return self._rows
+
+    def close(self) -> None:
+        self.closed = True
+
+
+@pytest.fixture
+def fake_writer(monkeypatch: pytest.MonkeyPatch) -> _FakeWriter:
+    writer = _FakeWriter()
+    loaded: list[object] = []
+    opened: list[Path] = []
+
+    def _connect(path: Path) -> _FakeWriter:
+        opened.append(path)
+        return writer
+
+    monkeypatch.setattr(query_plane_vectors, "connect_writer", _connect)
+    monkeypatch.setattr(query_plane_vectors, "load_vss_offline", loaded.append)
+    writer.loaded = loaded  # type: ignore[attr-defined]
+    writer.opened = opened  # type: ignore[attr-defined]
+    return writer
+
+
+def test_extract_loads_vss_then_casts_each_row_and_indexes_it(tmp_path: Path, fake_writer: _FakeWriter) -> None:
+    returned = extract_real_arrays_onto_plane(
+        tmp_path / ATLAS_DUCKDB_NAME, [("a", [1, 2]), ("b", (3.5, 4))], dim=2, table="vecs"
+    )
+
+    assert returned is fake_writer
+    assert fake_writer.loaded == [fake_writer]  # type: ignore[attr-defined]
+    statements = [sql for sql, _ in fake_writer.sql]
+    assert statements[1] == "CREATE TABLE IF NOT EXISTS vecs (id VARCHAR, emb FLOAT[2])"
+    assert [params for sql, params in fake_writer.sql if sql.startswith("INSERT")] == [
+        ["a", [1.0, 2.0]],
+        ["b", [3.5, 4.0]],
+    ]
+    assert all(type(x) is float for sql, params in fake_writer.sql if sql.startswith("INSERT") for x in params[1])
+    assert statements[-1] == "CREATE INDEX vecs_hnsw ON vecs USING HNSW (emb) WITH (metric = 'l2sq')"
+    assert not fake_writer.closed
+
+
+def test_extract_closes_the_writer_on_a_vector_of_the_wrong_width(tmp_path: Path, fake_writer: _FakeWriter) -> None:
+    with pytest.raises(ValueError, match="has dim 1, expected 2"):
+        extract_real_arrays_onto_plane(tmp_path / ATLAS_DUCKDB_NAME, [("a", [1.0])], dim=2)
+    assert fake_writer.closed
+
+
+@pytest.mark.parametrize("table", ["1abc", "a;drop", "", None])
+def test_extract_refuses_a_table_that_is_not_an_identifier(tmp_path: Path, fake_writer: _FakeWriter, table) -> None:
+    with pytest.raises(ValueError, match="invalid table identifier"):
+        extract_real_arrays_onto_plane(tmp_path / ATLAS_DUCKDB_NAME, [], dim=2, table=table)
+    assert fake_writer.sql == []
+
+
+def test_extract_refuses_a_second_duckdb_file_before_opening_a_writer(tmp_path: Path, fake_writer: _FakeWriter) -> None:
+    with pytest.raises(ValueError, match="plane writer must be"):
+        extract_real_arrays_onto_plane(tmp_path / "other.duckdb", [], dim=2)
+    assert fake_writer.opened == []  # type: ignore[attr-defined]
+
+
+def test_nearest_neighbor_asks_duckdb_for_the_ranking() -> None:
+    con = _FakeWriter(rows=[("a", 0), ("b", 2.5)])
+
+    assert nearest_neighbor(con, [1, 2], dim=2, table="vecs", k=2) == [("a", 0.0), ("b", 2.5)]
+    sql, params = con.sql[0]
+    assert "FROM vecs ORDER BY distance ASC, id ASC LIMIT ?" in sql
+    assert params == [[1.0, 2.0], 2]
+    assert all(type(x) is float for x in params[0])
+
+
+def test_open_plane_rag_store_hands_the_plane_writer_to_the_store(
+    tmp_path: Path, fake_writer: _FakeWriter, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(query_plane_vectors, "DuckdbVssRagStore", lambda **kwargs: kwargs)
+
+    assert open_plane_rag_store(tmp_path / ATLAS_DUCKDB_NAME, dim=8) == {"connection": fake_writer, "dim": 8}
+
+
+def test_open_plane_rag_store_refuses_a_second_duckdb_before_opening_a_writer(
+    tmp_path: Path, fake_writer: _FakeWriter
+) -> None:
+    with pytest.raises(ValueError, match="plane writer must be"):
+        open_plane_rag_store(tmp_path / "other.duckdb")
+    assert fake_writer.opened == []  # type: ignore[attr-defined]

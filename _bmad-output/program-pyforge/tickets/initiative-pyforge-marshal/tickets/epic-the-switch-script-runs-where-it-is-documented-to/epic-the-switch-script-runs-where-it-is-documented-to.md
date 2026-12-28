@@ -29,8 +29,8 @@ Minted 2026-09-28 (evening) from the station Dream's entry of the same name, und
 ## Requirements
 
 - MARSHL-CAP-278: the switch script runs where it is documented to run, or says in one line why it cannot
-- MARSHL-CAP-76: Both existing guards, `scripts/bmad-switch` and `MRS-INIT-003`, shall consume the primitive instead of keeping parallel copies
-- MARSHL-CAP-77: `bmad-switch --current` shall exit non-zero on drift, and `marshal init` keeps its hard-fail posture against the requested slug
+- MARSHL-CAP-76: `MRS-INIT-003` shall consume `verify_scope`, the one scope check
+- MARSHL-CAP-77: `marshal init` shall refuse scope drift against the requested slug
 - MARSHL-REQ-224 (FR-224): WHEN the scope primitive will not load, `scripts/bmad-switch` shall re-execute itself once under the Guild environment ← MARSHL-CAP-278
 
 ## Done when

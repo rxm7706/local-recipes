@@ -36,7 +36,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Protocol
 
-from .interfaces import DutyResult
+from .interfaces import DutyResult, json_result
 from .pages import FLEET_STATUS_REL, PAGES_DUTY_FLAG, SITE_ROOT_REL, fleet_status_document, tree_hash
 
 #: The refusal domain ``ci.py`` uses (``EXIT_CI_REFUSAL``): the flag is off. Documented in ``cli.py``.
@@ -545,5 +545,9 @@ class PagesDuty:
                 site_url=site_url,
             )
         if verb == "deploy":
-            return run_deploy(deps, dry_run=bool(getattr(ns, "dry_run", False)), wait=bool(getattr(ns, "wait", False)))
+            deployed = run_deploy(
+                deps, dry_run=bool(getattr(ns, "dry_run", False)), wait=bool(getattr(ns, "wait", False))
+            )
+            # A watched run that failed is a verdict on that run, not an error of the duty.
+            return json_result(ns, deployed, verdict="run" in deployed.details)
         return run_status(deps, json_out=bool(getattr(ns, "json", False)), site_url=site_url)

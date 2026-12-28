@@ -5,7 +5,7 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: mason
-source_fingerprint: 680d7ad8c3806071
+source_fingerprint: 98b0e484ddecc3a6
 story_count: 156
 test_file_count: 49
 coverage_target_unit: ">=80%"
@@ -25,7 +25,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - **Test files inventoried:** 49 under `src/shared/packages/pyforge-mason/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `680d7ad8c3806071`
+- **Source fingerprint:** `98b0e484ddecc3a6`
 
 ## Risk Assessment
 
@@ -112,7 +112,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-mason/tests/meta/test_mason_skills.py` | meta | 38.2 |
 | `src/shared/packages/pyforge-mason/tests/meta/test_namespace_is_implicit.py` | meta | 38.2 |
 | `src/shared/packages/pyforge-mason/tests/meta/test_no_config_file.py` | meta | 38.2 |
-| `src/shared/packages/pyforge-mason/tests/meta/test_no_recipe_knowledge.py` | meta | 38.2 |
+| `src/shared/packages/pyforge-mason/tests/meta/test_no_recipe_knowledge.py` | meta | 38.2, 53.1 |
 | `src/shared/packages/pyforge-mason/tests/meta/test_persona_consults_cfe.py` | meta | 38.2, 46.2 |
 | `src/shared/packages/pyforge-mason/tests/meta/test_portal_last_diagnose.py` | meta | 38.2 |
 | `src/shared/packages/pyforge-mason/tests/meta/test_public_contract.py` | meta | 38.1 |
@@ -304,7 +304,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 51.1 | The full CFE net runs under xdist, and a skip it does not expect fails it | none observed |
 | 52.1 | mason's requirement lines pass spec lint, each changed through bmad-agent-po | none observed |
 | 52.2 | mason's plans and entries pass the ticket trace | none observed |
-| 53.1 | the skill's body is short, and no rule is lost | none observed |
+| 53.1 | the skill's body is short, and no rule is lost | `src/shared/packages/pyforge-mason/tests/meta/test_no_recipe_knowledge.py` |
 
 ## Quality Gates
 

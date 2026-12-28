@@ -504,7 +504,12 @@ def test_a_drain_goes_on_past_a_file_too_deep_to_read(tmp_path: Path, monkeypatc
     deep, after = ("pyforge-doctor", "22-7-deep"), ("pyforge-steward", "41-2-next")
     _init_git_repo(tmp_path)
     _seed_fleet(tmp_path, stories={slug: [story] for slug, story in (deep, after)})
-    (spec,) = _seed_done_worktree_spec(tmp_path, *deep).rglob(f"spec-{deep[1]}.md")
+    from pyforge.marshal.core import dispatch as dispatch_core
+    from pyforge.marshal.core.identity import normalize, render_feed_key
+
+    worktree = _seed_done_worktree_spec(tmp_path, *deep)
+    spec = dispatch_core.ticket_plan_path(worktree, deep[0], render_feed_key(normalize(deep[1])))
+    assert spec is not None
     text = spec.read_text("utf-8").replace("status: done\n", "status: done\nreview: medium\n")
     spec.write_text(f"{text}\n{_section(_PASS)}\n\n## Notes\n\n{_DEEP_EMPHASIS}\n", "utf-8")
     monkeypatch.chdir(tmp_path)

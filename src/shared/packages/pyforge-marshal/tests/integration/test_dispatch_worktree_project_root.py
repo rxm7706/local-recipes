@@ -15,8 +15,9 @@ import subprocess
 from pathlib import Path
 
 import pytest
-from pyforge.core import planning_store
+from pyforge.core import planning_store, ticket_tree
 from pyforge.core.process import ProcessResult
+from pyforge.testing_kit import ticket_store as kit
 
 from pyforge.marshal.adapters.fs_local import LocalFs
 from pyforge.marshal.adapters.vcs_git import GitVcs
@@ -35,12 +36,8 @@ _ROOT_FILES = (
     planning_store.tickets_script(Path()).as_posix(),
 )
 _PERSONAL = "_bmad/custom/config.user.toml"
-_SPEC_REL = f"_bmad-output/projects/{_SLUG}/planning-artifacts/specs/spec-1-1.md"
-_SPEC = (
-    '---\nstatus: ready-for-dev\ndifficulty: medium\nsurface: ["src/one.py"]\n---\n# 1.1\n'
-    "\n## Verification\n\n**Commands:**\n\n**Manual checks:**\n- none\n"
-)
-_PLAN_NAME = "story-one-plan.md"
+_CHECKOUT = Path(__file__).resolve().parents[6]
+_VERIFICATION = "\n## Verification\n\n**Commands:**\n\n**Manual checks:**\n- none\n"
 _IGNORES = (
     ".worktrees/\n"
     "_bmad-output/projects/*/implementation-artifacts/\n"
@@ -72,11 +69,34 @@ def _repository(tmp_path: Path, *, track_bmad: bool) -> Path:
     _git(main, "config", "user.email", "t@example.com")
     _git(main, "config", "user.name", "T")
     _write(main, ".gitignore", _IGNORES + ("" if track_bmad else "_bmad/\n"))
-    for rel in _ROOT_FILES:
-        _write(main, rel, "# fixture\n")
-    _write(main, _SPEC_REL, _SPEC)
+    # tickets.py reads the BMad config, so the fixture carries the checkout's own `_bmad/`, not a stub.
+    shutil.copytree(
+        _CHECKOUT / "_bmad", main / "_bmad", dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__")
+    )
+    kit.build_store(
+        main,
+        [
+            kit.Initiative(
+                _SLUG,
+                [
+                    kit.Epic(
+                        1,
+                        "One",
+                        [
+                            kit.Entry(
+                                1,
+                                "one",
+                                v6_key=_STORY,
+                                story={"surface": ["src/one.py"], "difficulty": "medium"},
+                                plan=kit.Plan("ready-for-dev", body=_VERIFICATION),
+                            )
+                        ],
+                    )
+                ],
+            )
+        ],
+    )
     _write(main, "src/one.py", "ONE = 1\n")
-    _write(planning_store.initiative_dir(main, _SLUG), f"tickets/{_PLAN_NAME}", "---\nstatus: in-progress\n---\n")
     _git(main, "add", "-A")
     _git(main, "commit", "-qm", "base")
     _git(main, "push", "-q", "origin", "main")
@@ -98,8 +118,13 @@ class _Session:
     def dispatch(self, worktree: Path, **kwargs) -> DispatchLaunchResult:
         self.calls.append({"worktree": worktree, **kwargs})
         if self.ends_built:
-            plan = planning_store.initiative_dir(worktree, _SLUG) / "tickets" / _PLAN_NAME
-            plan.write_text("---\nstatus: built\n---\n", encoding="utf-8")
+            plan = next(row.plan for row in ticket_tree.read_statuses(worktree, _SLUG) if row.ref == _STORY)
+            assert plan is not None
+            lines = [
+                "status: built" if line.startswith("status:") else line
+                for line in plan.read_text(encoding="utf-8").splitlines()
+            ]
+            plan.write_text("\n".join(lines) + "\n", encoding="utf-8")
             _git(worktree, "add", str(plan))
             _git(worktree, "commit", "-qm", "build the ticket")
         return DispatchLaunchResult(
@@ -124,6 +149,10 @@ class _Process:
         return 4243
 
     def run(self, argv, *, cwd: Path, timeout_s: float | None = None) -> ProcessResult:
+        # The launch reads the ticket tree through tickets.py; every other subprocess stays a stub.
+        if any(str(part).endswith("tickets.py") for part in argv):
+            done = subprocess.run(list(argv), cwd=cwd, capture_output=True, text=True, timeout=timeout_s)
+            return ProcessResult(returncode=done.returncode, stdout=done.stdout, stderr=done.stderr)
         return ProcessResult(returncode=0, stdout="", stderr="")
 
 
@@ -207,9 +236,11 @@ def test_a_run_that_ends_built_leaves_the_main_checkout_clean(tmp_path: Path, mo
 
     assert len(session.calls) == 1, _codes(attempt)
     worktree = Path(str(session.calls[0]["worktree"]))
-    plan_rel = (planning_store.initiative_dir(Path(), _SLUG) / "tickets" / _PLAN_NAME).as_posix()
+    plan = next(row.plan for row in ticket_tree.read_statuses(main, _SLUG) if row.ref == _STORY)
+    assert plan is not None
+    plan_rel = plan.relative_to(main).as_posix()
     assert "status: built" in (worktree / plan_rel).read_text(encoding="utf-8")
-    assert "status: in-progress" in (main / plan_rel).read_text(encoding="utf-8")
+    assert 'status: "ready-for-dev"' in (main / plan_rel).read_text(encoding="utf-8")
     assert _git(main, "status", "--porcelain") == ""
 
 

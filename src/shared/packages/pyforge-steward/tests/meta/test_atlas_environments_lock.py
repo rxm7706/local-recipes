@@ -70,8 +70,10 @@ def _floor(spec: object, where: str) -> tuple[int, ...]:
 
 def _declared_floor(package: str) -> tuple[int, ...]:
     """The floor a library has in the manifest that declares it for atlas's environments."""
-    member = tomllib.loads((_repo_root() / ATLAS_MEMBER_MANIFEST).read_text(encoding="utf-8"))
-    run_requirements = member["package"]["run-dependencies"]
+    member = tomllib.loads((_repo_root() / ATLAS_MEMBER_MANIFEST).read_text(encoding="utf-8"))["package"]
+    run_requirements = dict(member["run-dependencies"])
+    for group in member.get("extra-dependencies", {}).values():  # atlas Story 33.3: the engine is an extra
+        run_requirements.update(group)
     if package in run_requirements:
         return _floor(run_requirements[package], f"{ATLAS_MEMBER_MANIFEST} ({package})")
     feature = _manifest()["feature"][ATLAS_FEATURE]["dependencies"]

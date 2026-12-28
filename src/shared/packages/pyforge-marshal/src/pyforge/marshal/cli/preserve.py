@@ -68,6 +68,7 @@ def add_preserve_subparser(subparsers: argparse._SubParsersAction) -> None:
     tag_p.add_argument("--source", default="", help="Preserve-Source trailer (defaults to --from path).")
     tag_p.add_argument("--run", default="", help="Preserve-Run trailer.")
     tag_p.add_argument("--journal", default="", help="Preserve-Journal trailer.")
+    tag_p.add_argument("--format", choices=("text", "json"), default="text")
     tag_p.set_defaults(handler=run_preserve_tag, preserve_subcommand="tag")
 
     list_p = subs.add_parser("list", help="List local preserve tags.")
@@ -85,11 +86,13 @@ def add_preserve_subparser(subparsers: argparse._SubParsersAction) -> None:
         action="store_true",
         help="Push every local preserve/archive tag not yet on origin.",
     )
+    push_p.add_argument("--format", choices=("text", "json"), default="text")
     push_p.set_defaults(handler=run_preserve_push, preserve_subcommand="push")
 
     retire_p = subs.add_parser("retire", help="Record a preserve tag as retired (ledger only; no tag mutation).")
     retire_p.add_argument("tag", help="Full annotated preserve tag refname.")
     retire_p.add_argument("--evidence", required=True, help="Evidence line (e.g. story <slug> <N.M> done <sha>).")
+    retire_p.add_argument("--format", choices=("text", "json"), default="text")
     retire_p.set_defaults(handler=run_preserve_retire, preserve_subcommand="retire")
 
 
@@ -129,10 +132,32 @@ def run_preserve_tag(args: argparse.Namespace) -> int:
         return EXIT_USAGE
     except (PreserveRefError, PreserveGitError) as exc:
         print(f"marshal preserve tag: {exc}", file=sys.stderr)
+        _print_error(args, "preserve tag", {"refname": None, "commit": None, "noop": None}, exc)
         return exit_code_for(Verdict.ERROR)
     payload = {"refname": result.refname, "commit": result.commit, "noop": result.noop}
-    print(json.dumps(payload, sort_keys=True))
+    _print_result(args, "preserve tag", payload)
     return 0
+
+
+def _print_result(
+    args: argparse.Namespace,
+    command: str,
+    payload: dict[str, object],
+    findings: tuple[Finding, ...] = (),
+    verdict: Verdict = Verdict.CLEAN,
+) -> None:
+    if args.format != "json":
+        print(json.dumps(payload, sort_keys=True))
+        return
+    envelope = build_envelope(command=command, verdict=verdict, data=payload, data_version=1, findings=findings)
+    print(json.dumps(envelope.to_json_dict(), indent=2, sort_keys=True))
+
+
+def _print_error(args: argparse.Namespace, command: str, payload: dict[str, object], exc: Exception) -> None:
+    """In JSON mode a preserve or git failure is the envelope's finding; its text stays on stderr in both modes."""
+    if args.format == "json":
+        finding = Finding(code="MRS-PRESERVE-001", severity=Severity.ERROR, message=str(exc))
+        _print_result(args, command, payload, (finding,), Verdict.ERROR)
 
 
 def run_preserve_list(args: argparse.Namespace) -> int:
@@ -209,6 +234,8 @@ def run_preserve_list(args: argparse.Namespace) -> int:
 
 
 def _is_git_worktree(worktree: Path) -> bool:
+    if not worktree.is_dir():
+        return False
     if (worktree / ".git").exists():
         return True
     result = PosixProcess().run(["git", "rev-parse", "--git-dir"], cwd=worktree)
@@ -250,6 +277,7 @@ def run_preserve_push(args: argparse.Namespace) -> int:
             tags = list_pending_preserve_refs(root)
         except PreserveGitError as exc:
             print(f"marshal preserve push: {exc}", file=sys.stderr)
+            _print_error(args, "preserve push", {"pushed": [], "refused": []}, exc)
             return exit_code_for(Verdict.ERROR)
     if not tags:
         print("marshal preserve push: no tags to push", file=sys.stderr)
@@ -268,6 +296,8 @@ def run_preserve_push(args: argparse.Namespace) -> int:
             )
         except (PreserveRefError, PreserveGitError) as exc:
             print(f"marshal preserve push: {exc}", file=sys.stderr)
+            payload: dict[str, object] = {"pushed": pushed, "refused": [t for t in tags if t not in pushed]}
+            _print_error(args, "preserve push", payload, exc)
             return exit_code_for(Verdict.ERROR)
         for gate in result.findings:
             findings.append(_finding_for_gate(gate.reason, gate.message))
@@ -283,7 +313,7 @@ def run_preserve_push(args: argparse.Namespace) -> int:
             except PreserveRefError:
                 pass
     payload = {"pushed": pushed, "refused": [t for t in tags if t not in pushed]}
-    print(json.dumps(payload, sort_keys=True))
+    _print_result(args, "preserve push", payload, tuple(findings), Verdict.GATE_FAILED if findings else Verdict.CLEAN)
     if findings and not pushed:
         return exit_code_for(Verdict.GATE_FAILED)
     if findings:
@@ -306,7 +336,7 @@ def run_preserve_retire(args: argparse.Namespace) -> int:
     except ValueError as exc:
         print(f"marshal preserve retire: {exc}", file=sys.stderr)
         return EXIT_USAGE
-    print(json.dumps({"tag": row.tag, "evidence": row.evidence, "retired_at": row.retired_at}, sort_keys=True))
+    _print_result(args, "preserve retire", {"tag": row.tag, "evidence": row.evidence, "retired_at": row.retired_at})
     return 0
 
 

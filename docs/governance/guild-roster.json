@@ -450,12 +450,6 @@
       "kind": "legacy",
       "scope": "both",
       "rules": ["deletion", "update", "non_fast_forward"]
-    },
-    {
-      "refname": "refs/tags/pre-bmad-v7",
-      "kind": "cutover-tag",
-      "scope": "both",
-      "rules": ["deletion", "update", "non_fast_forward"]
     }
   ],
   "session_denials": [

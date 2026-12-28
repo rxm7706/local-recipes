@@ -19,11 +19,15 @@ name = "pixi-build-python"
 version = "0.*"
 
 [package.host-dependencies]
-python = "3.14.10.*"    # steward Story 149.1: the build host runs the estate's one Python, pixi.toml's [feature.interpreter.dependencies]; target-version-check holds the two equal
+python = "3.14.11.*"    # steward Story 149.1: the build host runs the estate's one Python, pixi.toml's [feature.interpreter.dependencies]; target-version-check holds the two equal
 hatchling = "*"
 
-# Conda-forge run set: what the lean `pyforge-atlas` env needs so `kedro-test`
-# (import smokes + Kedro bootstrap seam) passes. Test-only tools (pytest,
+# Conda-forge run set. Story 33.3 (ATLAS-CAP-74; operator ruling 2026-12-27,
+# AUD-ATLAS-010): a plain install is the CLI's front and pyforge-core, so the
+# session default can carry atlas thin; the pipeline engine and the libraries
+# atlas's pipelines import are the `kedro` extra below, which `-e pyforge-atlas`
+# asks for (`extras = ["kedro"]` on its path dependency) and which mirrors
+# pyproject.toml's [project.optional-dependencies].kedro. Test-only tools (pytest,
 # python-build) live at FEATURE level in the root pixi.toml, mirroring warden's
 # split. pyforge-warden is deliberately NOT a package run-dep (review 2026-07-17,
 # A1-A5 alternative route): baking it into the built .conda would make the
@@ -32,6 +36,11 @@ hatchling = "*"
 # in the root pixi.toml instead.
 [package.run-dependencies]
 python = ">=3.14"
+# Story 14.2 (CAP-2): admission.py/factory/lasuite.py/datasets/{basilisk,migration_status,refresh}.py's
+# mandatory run-dep (atomic_write/atomic_write_text); the front reads its flags and re-runs through it.
+pyforge-core = { path = "../pyforge-core" }
+
+[package.extra-dependencies.kedro]
 kedro = ">=1.9.0"
 kedro-datasets = ">=9.6.0"
 kedro-dagster = ">=0.8.1"    # py3.14-unclassified glue — kedro-test import smoke target (AD-16)
@@ -49,9 +58,9 @@ kedro-dagster = ">=0.8.1"    # py3.14-unclassified glue — kedro-test import sm
 # TENSION, recorded deliberately: the Spec calls for a LEAN package env so loop
 # worktrees never materialize the fat repo env. These are declared anyway
 # because they are imported unconditionally — a bare install doing
-# `from pyforge.atlas.semantic import metrics` would crash otherwise. Narrowing
-# this to optional extras + lazy imports is real work and belongs in its own
-# story, not smuggled into a dependency fix.
+# `from pyforge.atlas.semantic import metrics` would crash otherwise. Story 33.3
+# settled it: they are this `kedro` extra, and only the front's modules load
+# without it ([tool.pyforge.install-split] in pyproject.toml).
 pandas = ">=3.0.3"
 pyarrow = ">=25.0.0"
 numpy = ">=2.5.3"                     # pipelines/derived_artifacts/alternatives.py imports it at module level
@@ -93,9 +102,6 @@ a2a-sdk = ">=1.1.2"                   # imported as `a2a`; brings the `google` n
 # parse the GitHub-trending HTML scrape (stdlib `html.parser` backend — no lxml). Kept
 # byte-for-byte in step with the pyproject.toml [project].dependencies entry (AUD-ATLAS-010).
 beautifulsoup4 = ">=4.15.0"           # imported as `bs4`
-# Story 14.2 (CAP-2): admission.py/factory/lasuite.py/datasets/{basilisk,migration_status,refresh}.py's
-# mandatory run-dep (atomic_write/atomic_write_text).
-pyforge-core = { path = "../pyforge-core" }
 # Story 34.13 (CAP-64, DW-atlas-34-5-1): `datasets/tier3_sources.py` decodes the nixpkgs
 # `packages.json.br` through a guarded `importlib.import_module("brotli")`. It was in the env only
 # through conda-forge `urllib3`'s own `brotli-python` dependency (AUD-ATLAS-010: declared). The conda

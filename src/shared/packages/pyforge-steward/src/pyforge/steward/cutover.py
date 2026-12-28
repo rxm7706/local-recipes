@@ -34,7 +34,7 @@ from .cutover_ledger import append as append_ledger
 from .cutover_ledger import regenerate as regenerate_ledger
 from .cutover_ledger_check import CheckReport, Issue
 from .cutover_ledger_check import check as check_ledger
-from .interfaces import DutyResult
+from .interfaces import DutyResult, render
 
 _CUTOVER_VERBS: tuple[str, ...] = ("plan", "flip")
 REALIZATION_LOG = Path("docs/dreams/pyforge-unifying-strategy.md")
@@ -278,9 +278,10 @@ class CutoverDuty:
             if flags is None:
                 return DutyResult(ok=False, summary="cutover flip: no flags.json")
             flip_root(flags, target, root / REALIZATION_LOG, repo_root=root)
+            now = read_cutover_root(flags)
             return DutyResult(
                 ok=True,
-                summary=f"cutover flip → {read_cutover_root(flags)}",
+                summary=render(ns, f"cutover flip → {now}", {"cutover_root": now, "flags": str(flags)}),
             )
         except (CutoverRootError, CutoverLedgerError, OSError, json.JSONDecodeError) as exc:
             return DutyResult(ok=False, summary=f"cutover: {exc}")

@@ -5,8 +5,8 @@ name: pyforge pip-install
 # `pyforge-station-tests.yml`'s `core-test` job (Story 52.2) runs pyforge-core's
 # WHOLE `tests/` tree inside pixi via the `pyforge-core-test` task -- that lane
 # is the conformance gate, this one is not. The hand-enumerated list below
-# keeps `tests/unit` plus exactly three `tests/meta` files (cli-parity matrix,
-# leaf constraint, plugin-registration conformance) because each is an
+# keeps `tests/unit` plus exactly two `tests/meta` files (leaf constraint,
+# plugin-registration conformance) because each is an
 # outside-pixi IMPORTABILITY proof; the `*_sole_ownership.py` guards are
 # deliberately not in it, and the list must not grow -- an enumerated list is
 # how those guards went un-run for weeks, and the pixi task is the only place
@@ -127,12 +127,11 @@ jobs:
           .venv-core/bin/python -m pip install --quiet pytest pyyaml uv
           .venv-core/bin/python -m pip install --quiet ./src/shared/packages/pyforge-core
 
-      - name: Generate parity matrix and run pyforge-core tests
+      - name: Run pyforge-core tests
         run: >
           PATH="$PWD/.venv-core/bin:$PATH"
           .venv-core/bin/python -m pytest -q
           src/shared/packages/pyforge-core/tests/unit
-          src/shared/packages/pyforge-core/tests/meta/test_cli_parity_matrix.py
           src/shared/packages/pyforge-core/tests/meta/test_leaf_constraint.py
           src/shared/packages/pyforge-core/tests/meta/test_plugin_registration_conformance.py
 

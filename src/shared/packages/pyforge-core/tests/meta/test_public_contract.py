@@ -17,8 +17,9 @@ What counts, read from the source:
   ``__all__`` is consulted;
 * an environment variable: an upper-case string, literal or through a module-level constant, that a module reads
   (``os.environ.get``, ``os.getenv``, ``os.environ[...]``, ``in os.environ``, ``.get`` on an expression holding
-  ``os.environ``) or sets (``os.environ[...] =``, ``os.environ.update``, ``setdefault`` or ``pop``, a key of a dict
-  passed as ``env=``, passed to a function whose name holds ``env``, or spreading ``**os.environ``);
+  ``os.environ`` or on a name bound to one) or sets (``os.environ[...] =``, ``os.environ.update``, ``setdefault`` or
+  ``pop``, a key of a dict passed as ``env=``, passed to a function whose name holds ``env``, or spreading an
+  expression holding ``os.environ``);
 * a feature-flag key: a string constant shaped ``pyforge.<x>`` or ``pyforge.<x>.<y>`` outside the leaf's own
   ``pyforge.core`` namespace; a ``pyforge.core.<x>`` string (the entry-point group, the example hook spec) is not a
   flag key, and must appear somewhere in the contract;
@@ -201,10 +202,21 @@ def _environment(tree: ast.Module, constants: dict[str, object]) -> set[tuple[st
             for key in node.keys:
                 add(key, "set")
 
+    bound = {
+        target.id
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Assign) and _holds_os_environ(node.value)
+        for target in node.targets
+        if isinstance(target, ast.Name)
+    }
+
+    def holds_environ(node: ast.AST) -> bool:
+        return _holds_os_environ(node) or (isinstance(node, ast.Name) and node.id in bound)
+
     for node in ast.walk(tree):
         if isinstance(node, ast.Call):
             func = node.func
-            if isinstance(func, ast.Attribute) and func.attr == "get" and _holds_os_environ(func.value) and node.args:
+            if isinstance(func, ast.Attribute) and func.attr == "get" and holds_environ(func.value) and node.args:
                 add(node.args[0], "read")
             elif (
                 isinstance(func, ast.Attribute)
@@ -235,7 +247,7 @@ def _environment(tree: ast.Module, constants: dict[str, object]) -> set[tuple[st
             if any(_is_os_environ(comparator) for comparator in node.comparators):
                 add(node.left, "read")
         elif isinstance(node, ast.Dict) and any(
-            key is None and _is_os_environ(value) for key, value in zip(node.keys, node.values, strict=True)
+            key is None and _holds_os_environ(value) for key, value in zip(node.keys, node.values, strict=True)
         ):
             add_keys(node)
     return found
@@ -724,3 +736,16 @@ def test_a_citation_in_the_v6_form_is_a_problem(tmp_path: Path) -> None:
     assert _synthetic(tmp_path, contract=contract) == [
         "cites a capability in the v6 form, with no prefix (use its id from capability-id-map.yaml): spec-demo:CAP-1"
     ]
+
+
+def test_a_name_bound_to_the_environment_reads_and_spreads_it() -> None:
+    """A local bound to an expression holding ``os.environ`` reads it with ``.get``; spreading such an expression sets
+    the dict's other keys (marshal Story 71.2, CORE-CAP-18's ``rerun_argv``)."""
+    tree = ast.parse(
+        "import os\n"
+        "def f(environ=None):\n"
+        "    env_vars = os.environ if environ is None else environ\n"
+        "    env_vars.get('PIXI_EXE')\n"
+        "    return {**(os.environ if environ is None else environ), 'GUARD_ENV': '1'}\n"
+    )
+    assert _environment(tree, {}) == {("PIXI_EXE", "read"), ("GUARD_ENV", "set")}

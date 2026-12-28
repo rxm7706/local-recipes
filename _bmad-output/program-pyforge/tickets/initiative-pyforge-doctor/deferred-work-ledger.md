@@ -5288,3 +5288,23 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   origin: doctor bug 89.6, the closure check of its epic; written by hand
   severity: low
   status: open
+
+### DW-doctor-91-1-1: The record check's `--strict` reads a generated block inside a record as reworded lines
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-two-checks-hold-the-ruled-names-and-the-dated-records/tickets/story-two-checks-hold-the-ruled-names-and-the-dated-records-result.md`
+  summary: The record check's `--strict` reads a generated block inside a record as reworded lines
+  evidence: 2026-12-27, Epic 91's retrospective and closure check. On branch `canonical-followup`, `record_loss_check.py --strict` exits 1 with 25 findings; 24 are the 23 table rows and the `begin` marker of the Dream's generated env matrix (`docs/dreams/pyforge-unifying-strategy.md:468-509`, between `pixi-env-matrix:begin` and `:end`), which `pyforge steward estate reconcile` rewrites on every lock change. The check passes over a memlog's `updated:` stamp alone (`scripts/record_loss_check.py:37-38`). The operator ruled on 2026-12-27 that the narrowing of DOCTOR-CAP-118 stands (the merge bar holds a deferral row's id and a Dream section's heading; body lines are held by `--strict` alone) and that this row makes `--strict` usable.
+  location: scripts/record_loss_check.py:174
+  origin: doctor Story 91.1, its epic's retrospective; written by hand
+  severity: low
+  status: open
+
+### DW-doctor-91-1-2: The record check's `--strict` names a ruled drop of a finished plan, which `ledger-regression` accepts
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-two-checks-hold-the-ruled-names-and-the-dated-records/tickets/story-two-checks-hold-the-ruled-names-and-the-dated-records-result.md`
+  summary: The record check's `--strict` names a ruled drop of a finished plan, which `ledger-regression` accepts
+  evidence: 2026-12-27, Epic 91's retrospective. The 25th `--strict` finding on branch `canonical-followup` is `status: done` becoming `status: dropped` on marshal Story 25.3's plan (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-aligned-to-the-installed-bmad-era/tickets/story-every-spec-folder-accepts-a-6-11-bmad-spec-updat-plan.md`), the operator's ruled drop; `ledger-regression` treats `dropped` as terminal and reads no regression. The operator's ruling of 2026-12-27 asks that `--strict` be made usable; this row and DW-doctor-91-1-1 are that work.
+  location: scripts/record_loss_check.py:207
+  origin: doctor Story 91.1, its epic's retrospective; written by hand
+  severity: low
+  status: open

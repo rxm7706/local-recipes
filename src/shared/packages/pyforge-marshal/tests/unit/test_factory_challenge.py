@@ -1109,7 +1109,7 @@ def test_pyforge_marshal_egm_resolve_bridge(flag_provider, repo: Path, tmp_path:
         ),
     )
     path = _write(tmp_path / "report.json", report.to_json())
-    args = _args(challenge_command="resolve", report=str(path), accept=["F1:yes"], reject=["F2:no"])
+    args = _args(challenge_command="resolve", format="text", report=str(path), accept=["F1:yes"], reject=["F2:no"])
     before = _tree(repo)
     if not on:
         with pytest.raises(FlagOff):
@@ -1135,7 +1135,13 @@ def test_resolve_writes_the_report_and_no_other_file_and_hands_off_to_the_po(
         _report(tmp_path), accept=core.parse_id_notes(["F1:fix it", "F2"]), reject={}, report_path=str(path)
     ).accepted_lines
     before = _tree(repo, tmp_path)
-    args = _args(challenge_command="resolve", report=str(path), accept=["F1:fix it", "F2"], reject=["F3:out of scope"])
+    args = _args(
+        challenge_command="resolve",
+        format="text",
+        report=str(path),
+        accept=["F1:fix it", "F2"],
+        reject=["F3:out of scope"],
+    )
     assert cli.run_challenge(args, root=repo) == 0
     after = _tree(repo, tmp_path)
     assert {p for p in after if after[p] != before.get(p)} == {path} and set(after) == set(before)
@@ -1165,7 +1171,7 @@ def test_resolve_refuses_an_already_resolved_id(repo: Path, tmp_path: Path, monk
     )
     path = _write(tmp_path / "report.json", report.to_json())
     before = path.read_bytes()
-    args = _args(challenge_command="resolve", report=str(path), accept=["F1"], reject=[])
+    args = _args(challenge_command="resolve", format="text", report=str(path), accept=["F1"], reject=[])
     assert cli.run_challenge(args, root=repo) == USAGE and path.read_bytes() == before
 
 
@@ -1175,7 +1181,7 @@ def test_resolve_refuses_an_unknown_id(repo: Path, tmp_path: Path, monkeypatch) 
         stage="mint", target="t", reviewers=(), spec_workspace=str(cli.initiative_folder(repo, SLUG)), findings=()
     )
     path = _write(tmp_path / "report.json", report.to_json())
-    args = _args(challenge_command="resolve", report=str(path), accept=["F9"], reject=[])
+    args = _args(challenge_command="resolve", format="text", report=str(path), accept=["F9"], reject=[])
     assert cli.run_challenge(args, root=repo) == USAGE
 
 
@@ -1214,7 +1220,7 @@ def test_resolve_refuses_a_report_another_project_owns_and_writes_nothing(
     _flags(tmp_path, monkeypatch, egm_challenge=True, egm_resolve_bridge=True)
     path = _report_file(tmp_path, spec_workspace=str(cli.initiative_folder(repo, "pyforge-atlas")))
     before = path.read_bytes()
-    args = _args(challenge_command="resolve", report=str(path), accept=["F1"], reject=["F2:no"])
+    args = _args(challenge_command="resolve", format="text", report=str(path), accept=["F1"], reject=["F2:no"])
     assert cli.run_challenge(args, root=repo) == USAGE
     captured = capsys.readouterr()
     assert path.read_bytes() == before and captured.out == ""
@@ -1230,7 +1236,7 @@ def test_resolve_takes_a_report_written_in_another_checkout(repo: Path, tmp_path
     _flags(tmp_path, monkeypatch, egm_challenge=True, egm_resolve_bridge=True)
     relative = cli.initiative_folder(repo, SLUG).relative_to(repo).as_posix()
     path = _report_file(tmp_path, spec_workspace=f"/elsewhere/checkout/{relative}")
-    args = _args(challenge_command="resolve", report=str(path), accept=["F1:yes"], reject=[])
+    args = _args(challenge_command="resolve", format="text", report=str(path), accept=["F1:yes"], reject=[])
     assert cli.run_challenge(args, root=repo) == 0
     assert json.loads(path.read_text(encoding="utf-8"))["findings"][0]["resolution"] == "accepted"
 
@@ -1249,7 +1255,14 @@ def test_resolve_on_another_initiative_writes_only_the_report(
     workspace = str(planning_store.initiative_dir(repo, owner))
     path = _report_file(tmp_path, stage=stage, spec_workspace=workspace, owner_override=workspace if override else "")
     before = _tree(repo)
-    args = _args(challenge_command="resolve", project=project, report=str(path), accept=["F1:fix it"], reject=["F3"])
+    args = _args(
+        challenge_command="resolve",
+        format="text",
+        project=project,
+        report=str(path),
+        accept=["F1:fix it"],
+        reject=["F3"],
+    )
     assert cli.run_challenge(args, root=repo) == 0
     out = capsys.readouterr().out
     assert _tree(repo) == before and "memlog" not in out and "uv run" not in out
@@ -1268,7 +1281,7 @@ def test_a_rules_report_names_only_a_governor_the_code_lists(
     claimed = str(planning_store.initiative_dir(repo, override or "scribe"))
     path = _report_file(tmp_path, stage="rules", spec_workspace=claimed, owner_override=claimed if override else "")
     before = path.read_bytes()
-    args = _args(challenge_command="resolve", report=str(path), accept=["F1"], reject=[])
+    args = _args(challenge_command="resolve", format="text", report=str(path), accept=["F1"], reject=[])
     assert cli.run_challenge(args, root=repo) == USAGE and path.read_bytes() == before
 
 
@@ -1826,3 +1839,65 @@ def test_a_loop_policy_that_cannot_render_refuses_drift(monkeypatch) -> None:
     monkeypatch.setattr(cli, "render_policy_toml", broken)
     reasons = cli.model_refusals(config, slug=SLUG, effective=effective, stage="drift")
     assert any("cannot read what marshal factory loop renders" in reason for reason in reasons)
+
+
+def test_resolve_in_json_prints_one_object_of_what_its_text_prints(
+    repo: Path, tmp_path: Path, monkeypatch, capsys
+) -> None:
+    """steward Story 22.6: ``resolve --format json`` prints the accepted lines, the counts, the report written and the
+    workspace handed to the PO as one object; the report is written exactly as in text."""
+    _flags(tmp_path, monkeypatch, egm_challenge=True, egm_resolve_bridge=True)
+    path = _report_file(tmp_path, spec_workspace=str(cli.initiative_folder(repo, SLUG)))
+    expected = core.resolve(
+        _report(tmp_path), accept=core.parse_id_notes(["F1:fix it"]), reject={}, report_path=str(path)
+    ).accepted_lines
+    args = _args(challenge_command="resolve", report=str(path), accept=["F1:fix it"], reject=["F3:out of scope"])
+    assert cli.run_challenge(args, root=repo) == 0
+    payload = json.loads(capsys.readouterr().out)
+    written = json.loads(path.read_text(encoding="utf-8"))
+    assert {f["id"]: f.get("resolution") for f in written["findings"]}["F1"] == "accepted"
+    assert {f["id"]: f.get("resolution") for f in written["findings"]}["F3"] == "rejected"
+    assert payload == {
+        "accepted": list(expected),
+        "accepted_count": 1,
+        "rejected_count": 1,
+        "report": str(path),
+        "handoff": {"skill": cli.PO_SKILL, "workspace": cli.initiative_folder(repo, SLUG).relative_to(repo).as_posix()},
+    }
+
+
+@pytest.mark.parametrize("spelling", [["--format", "json"], ["--json"]])
+def test_resolve_takes_both_json_spellings_before_or_after_the_subverb(spelling: list[str]) -> None:
+    from pyforge.core.cli_output import align_json_options
+
+    parser = argparse.ArgumentParser()
+    cli.add_factory_challenge_subparser(parser.add_subparsers())
+    align_json_options(parser)
+    after = parser.parse_args(["challenge", "resolve", "--report", "r.json", *spelling])
+    before = parser.parse_args(["challenge", *spelling, "resolve", "--report", "r.json"])
+    plain = parser.parse_args(["challenge", "resolve", "--report", "r.json"])
+    assert after.format == before.format == "json"
+    assert plain.format == "text"
+
+
+def test_resolve_with_neither_flag_prints_its_text_exactly(repo: Path, tmp_path: Path, monkeypatch, capsys) -> None:
+    """steward Story 22.6: through the real parser, resolve's default output is the text it printed before."""
+    from pyforge.core.cli_output import align_json_options
+
+    _flags(tmp_path, monkeypatch, egm_challenge=True, egm_resolve_bridge=True)
+    path = _report_file(tmp_path, spec_workspace=str(cli.initiative_folder(repo, SLUG)))
+    expected = core.resolve(
+        _report(tmp_path), accept=core.parse_id_notes(["F1:fix it"]), reject={}, report_path=str(path)
+    ).accepted_lines
+    parser = argparse.ArgumentParser()
+    cli.add_factory_challenge_subparser(parser.add_subparsers())
+    align_json_options(parser)
+    args = parser.parse_args(
+        ["challenge", "resolve", "--project", SLUG, "--report", str(path), "--accept", "F1:fix it", "--reject", "F3:no"]
+    )
+    assert cli.run_challenge(args, root=repo) == 0
+    workspace = cli.initiative_folder(repo, SLUG).relative_to(repo).as_posix()
+    assert capsys.readouterr().out == "".join(f"{line}\n" for line in expected) + (
+        "resolved: 1 accepted, 1 rejected; the report is the one file written\n"
+        f"next: hand the 1 accepted finding(s) above to {cli.PO_SKILL}, which changes the tickets of {workspace}\n"
+    )

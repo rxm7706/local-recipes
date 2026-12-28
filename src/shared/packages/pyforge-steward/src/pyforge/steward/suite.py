@@ -220,7 +220,6 @@ SUITE_PACKAGES: tuple[SuitePackageDef, ...] = (
         wire_skill_names_all=(
             "mcp-builder",
             "slides-generator",
-            "multi-repo-git-ops",
             "release-please",
         ),
     ),

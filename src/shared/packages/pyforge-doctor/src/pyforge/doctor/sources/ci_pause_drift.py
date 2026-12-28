@@ -64,8 +64,11 @@ def _gather(target: Path) -> tuple[Finding, ...]:
         # Steward 103.7 prints a partial read's report on stdout; an older steward printed it on stderr.
         payload = _parse_payload(stdout) or _parse_payload(stderr)
     else:
-        first_line = (stderr or stdout).strip().splitlines()
-        hint = first_line[0] if first_line else "(no stderr)"
+        # The front door's re-run notice (CORE-CAP-18) is not the cause: the hint is steward's own first line, on
+        # stderr, else on stdout.
+        lines = [line for line in stderr.strip().splitlines() if not line.startswith("pyforge: ")]
+        lines = lines or stdout.strip().splitlines()
+        hint = lines[0] if lines else "(no stderr)"
         return _unobserved(f"exit {code}: {hint}")
 
     if payload is None:

@@ -1,7 +1,7 @@
 """Story 46.5 — the plugin-path install class: `steward provision --plugin labs --skill <name>`.
 
 It installs exactly ONE named skill per invocation, and refuses any name outside the operator's fixed 2026-09-06 consent
-list of four (`mcp-builder`, `slides-generator`, `multi-repo-git-ops`, `release-please`). What is refused is refused
+list of three (`mcp-builder`, `slides-generator`, `release-please`). What is refused is refused
 before the tree is read, so these tests need no fixture tree. The install itself is the plugin's row in the module set
 (Story 165.3), and `test_provision_module.py` covers it.
 """
@@ -107,10 +107,9 @@ def test_labs_is_the_only_registered_plugin():
     assert set(_SUPPORTED_PLUGINS) == {"labs"}
 
 
-def test_the_labs_consent_list_is_the_operators_four():
+def test_the_labs_consent_list_is_the_operators_three():
     assert _SUPPORTED_PLUGINS["labs"] == (
         "mcp-builder",
         "slides-generator",
-        "multi-repo-git-ops",
         "release-please",
     )

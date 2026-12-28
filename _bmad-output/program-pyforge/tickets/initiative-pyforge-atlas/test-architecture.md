@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: atlas
-source_fingerprint: 0070b97dc023db63
-story_count: 198
-test_file_count: 199
+source_fingerprint: 9a11cb3521d73036
+story_count: 200
+test_file_count: 201
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-atlas`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 198
-- **Epics parsed:** 59
-- **Test files inventoried:** 199 under `src/shared/packages/pyforge-atlas/tests/`
+- **Stories parsed:** 200
+- **Epics parsed:** 60
+- **Test files inventoried:** 201 under `src/shared/packages/pyforge-atlas/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `0070b97dc023db63`
+- **Source fingerprint:** `9a11cb3521d73036`
 
 ## Risk Assessment
 
@@ -92,6 +92,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 58: Atlas's converted history passes v7's rules (spec-pyforge-steward:STEWRD-CAP-200)
 - Epic 59: Atlas runs on Vizro 1.0.1 and Kedro 1.9.0 (ATLAS-REQ-79, ATLAS-REQ-80)
 - Epic 60: Atlas reports its runs to PyForge Pipeline Workbench, and counts them itself (ATLAS-REQ-81, ATLAS-REQ-82)
+- Epic 61: Atlas's unit suite holds every module over its coverage floor
 
 ### Low-risk epics
 
@@ -267,6 +268,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-atlas/tests/unit/test_board_projections.py` | unit | 54.2 |
 | `src/shared/packages/pyforge-atlas/tests/unit/test_board_wiring.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/test_cap18_kedro_hook_map.py` | unit | none observed |
+| `src/shared/packages/pyforge-atlas/tests/unit/test_cli_front.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/test_cve_watcher_staleness.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/test_dashboard_app.py` | unit | 54.2 |
 | `src/shared/packages/pyforge-atlas/tests/unit/test_dashboard_data.py` | unit | none observed |
@@ -282,6 +284,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-atlas/tests/unit/test_no_deprecated_kedro_call.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/test_one_duckdb_writer.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/test_pipeline_inventory.py` | unit | none observed |
+| `src/shared/packages/pyforge-atlas/tests/unit/test_publish_emitter.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/test_query_plane_boot.py` | unit | 48.2 |
 | `src/shared/packages/pyforge-atlas/tests/unit/test_query_plane_parquet_cache.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/test_query_plane_vectors.py` | unit | none observed |
@@ -426,6 +429,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 32.1 | The DAG export builds in CI, and a failed build fails its task | none observed |
 | 33.1 | The atlas CLI reaches the verbs its contracts name, from any directory | none observed |
 | 33.2 | The spine counts twelve pipelines, and the MCP face names its eight as the MC... | none observed |
+| 33.3 | Atlas installs as its front alone, and its pipeline engine is an extra | none observed |
 | 34.1 | endoflife.date and the SPDX list arrive as records the seed-gap reports read | none observed |
 | 34.2 | The Phase C mapping fills from the conda-forge bot's name mapping | none observed |
 | 34.3 | Dependencies, feedstock health and maintainers read the bot's split graph repos | none observed |
@@ -503,6 +507,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 59.2 | atlas makes no deprecated Kedro call, and the kedro-skills tasks name 0.3.0's... | none observed |
 | 60.1 | atlas's runs report themselves to the workbench once an address and a token a... | none observed |
 | 60.2 | atlas counts each of its runs in a file of its own | none observed |
+| 61.1 | Seven atlas modules gain unit cases that hold them over the coverage floor | none observed |
 
 ## Quality Gates
 

@@ -28,7 +28,7 @@ from pathlib import Path
 from typing import Any
 
 from .bootstrap import repo_root
-from .interfaces import DutyResult
+from .interfaces import DutyResult, render, verdict_details
 
 MANAGE_PY_RELATIVE = ("src", "platform", "manage.py")
 COMMAND = "revoke_subject"
@@ -125,4 +125,11 @@ class RevokeDuty:
         summary = f"revoke {sub}: cancelled {cancelled} run(s), revoked {revoked} task(s)"
         if not ok:
             summary = f"{summary} — {report.get('revoke_error')}"
-        return DutyResult(ok=ok, summary=summary, details=report)
+        payload = {
+            "sub": sub,
+            "ok": ok,
+            "cancelled_runs": cancelled,
+            "revoked_tasks": revoked,
+            "revoke_error": report.get("revoke_error"),
+        }
+        return DutyResult(ok=ok, summary=render(ns, summary, payload), details={**report, **verdict_details(ns)})

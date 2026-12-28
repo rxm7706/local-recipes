@@ -211,18 +211,23 @@ def test_a_missing_input_is_could_not_run(tmp_path: Path, missing: str) -> None:
 # ---- the live table (rulings and the Story's And) ----------------------------------------------------------------
 
 EDITED_INSTALLER_FILES = (
-    "bmad-build-auto/compile-epic-context.md",
-    "bmad-build-auto/spec-template.md",
-    "bmad-build-auto/step-01-clarify-and-route.md",
-    "bmad-build-auto/step-04-review.md",
-    "bmad-sprint-planning/references/generate-tracking.md",
-    "bmad-sprint-planning/scripts/tests/test_sprint_plan.py",
-    "bmad-sprint-planning/sprint-status-template.yaml",
+    "the former build skill/compile-epic-context.md",
+    "the former build skill/spec-template.md",
+    "the former build skill/step-01-clarify-and-route.md",
+    "the former build skill/step-04-review.md",
+    "the former sprint-planning skill/references/generate-tracking.md",
+    "the former sprint-planning skill/scripts/tests/test_sprint_plan.py",
+    "the former sprint-planning skill/sprint-status-template.yaml",
     "bmad-retrospective/scripts/tests/test_sprint_status.py",
-    "bmad-spec/assets/stories-schema.md",
+    "the former spec skill/assets/stories-schema.md",
     "bmad-brainstorming/assets/brain-methods.csv",
 )
-REMOVED_OVERRIDES = ("bmad-spec.toml", "bmad-prd.toml", "bmad-architecture.toml", "bmad-cis-design-thinking.toml")
+REMOVED_OVERRIDES = (
+    "the former spec skill.toml",
+    "bmad-prd.toml",
+    "the former architecture skill.toml",
+    "bmad-cis-design-thinking.toml",
+)
 
 
 def _live_rows() -> list[dict]:
@@ -245,8 +250,8 @@ def test_each_removed_override_s_rules_have_a_home_or_an_end() -> None:
 
 
 def test_the_build_auto_rows_are_written_from_cap_310() -> None:
-    rows = [row for row in _live_rows() if row["subject"].startswith(".claude/skills/bmad-build-auto/")]
-    assert len({row["subject"].split(" ")[0] for row in rows}) == 4
+    rows = [row for row in _live_rows() if row["subject"].startswith(".claude/skills/the former build skill/")]
+    assert len({row["subject"].split(" (")[0] for row in rows}) == 4
     # steward Story 165.13: a row cites its capability by its prefixed id, the one form the map gives it
     assert all(row.get("source") == "MARSHL-CAP-310" for row in rows), [r["id"] for r in rows]
 

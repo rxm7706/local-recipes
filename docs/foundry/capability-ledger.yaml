@@ -505,6 +505,14 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
     mode: rebuild
     state: planned
+  - id: ATLAS-CAP-74
+    spec: pyforge-atlas
+    station: pyforge-atlas
+    heading: atlas installs as its front alone, with its pipeline engine as an extra beside it
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
+    mode: rebuild
+    state: planned
+    note: built by atlas Story 33.3 (done 2026-12-27); modes.md rule 10
   - id: DOCTOR-CAP-1
     spec: pyforge-doctor
     station: pyforge-doctor
@@ -1348,8 +1356,7 @@ capabilities:
     station: governance
     heading: Memlog sharding
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
-    mode: rebuild
-    state: planned
+    mode: retire
   - id: CHNSTN-CAP-5
     spec: one-chain-per-station
     station: governance
@@ -2122,6 +2129,14 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: B-only
     note: built 2026-12-12 by Story 139.1 (done on the execution branch), so modes.md rule 10 replaces rule 7 in the landing change
+  - id: CORE-CAP-18
+    spec: pyforge-core
+    station: pyforge-marshal
+    heading: the front door runs a roster station that is not installed here in its own environment
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+    mode: rebuild
+    state: planned
+    note: built by marshal Story 71.2 (done 2026-12-27); modes.md rule 10
   - id: MARSHL-CAP-1
     spec: pyforge-marshal
     station: pyforge-marshal
@@ -2829,15 +2844,13 @@ capabilities:
     station: pyforge-marshal
     heading: orchestrated chain regeneration
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-    mode: rebuild
-    state: planned
+    mode: retire
   - id: MARSHL-CAP-103
     spec: pyforge-marshal
     station: pyforge-marshal
     heading: code-status preservation
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-    mode: rebuild
-    state: planned
+    mode: retire
   - id: MARSHL-CAP-104
     spec: pyforge-marshal
     station: pyforge-marshal
@@ -2850,15 +2863,13 @@ capabilities:
     station: pyforge-marshal
     heading: orphan detection with review-gated cleanup
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-    mode: rebuild
-    state: planned
+    mode: retire
   - id: MARSHL-CAP-106
     spec: pyforge-marshal
     station: pyforge-marshal
     heading: configurable per-project invocation
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-    mode: rebuild
-    state: planned
+    mode: retire
   - id: MARSHL-CAP-107
     spec: pyforge-marshal
     station: pyforge-marshal
@@ -4072,8 +4083,7 @@ capabilities:
     station: pyforge-marshal
     heading: the switch script runs where it is documented to run, or says in one line why it cannot
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-    mode: rebuild
-    state: planned
+    mode: retire
   - id: MARSHL-CAP-279
     spec: pyforge-marshal
     station: pyforge-marshal
@@ -7276,8 +7286,7 @@ capabilities:
     station: pyforge-steward
     heading: the cutover has an order, and the way back is run before it is needed
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: B-only
-    note: never built; steward Stories 164.8 (done), 164.14 (done), 164.15 (done) and 165.9 (backlog) carry it (rule 7)
+    mode: retire
   - id: STEWRD-CAP-200
     spec: pyforge-steward
     station: pyforge-steward

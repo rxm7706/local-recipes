@@ -13,10 +13,8 @@ Two kinds of file may hold a name, each with its reason:
 * ``PINS``: a file where the leaf cannot reach (a shell-adjacent script, a seeded script, the session hook). A pin
   whose file no longer holds a name is stale and reds too, so the pins only shrink (the Story 117.6 pattern). There
   is none today.
-* ``NAMED_EXEMPTIONS``: the store's conversion script and its verifier, which hold the store's path constants
-  themselves because steward Story 164.3 converts the store before any reader exists (that Story's And names them
-  exemptions of this guard). Their homes are that Story's to name; an exemption does not go stale while its Story
-  has not landed the file.
+* ``NAMED_EXEMPTIONS``: the fold, which still holds the store's path constants itself. The conversion script, its
+  verifier, the fold check and the guild step left with the spent BMAD 6 move scripts.
 
 Stdlib only: it runs in ``-e pyforge-ci``, in the Detectors workflow's scripts-suite step, on every pull request.
 """
@@ -38,21 +36,13 @@ SCAN_ROOTS = ("src/shared/packages/", "scripts/", ".agents/hooks/")
 #: The files that hold a name where the leaf cannot reach, each with its reason. Pins only shrink.
 PINS: Mapping[str, str] = {}
 
-#: The store conversion of steward Story 164.3 (its script and its verifier, at the homes that Story's spec names) and
-#: the fold of steward Stories 164.4 and 164.10 (its script, its check and its guild step), each with its reason.
-#: Exempt whether or not the file exists yet.
+#: The fold of steward Story 164.4, which still holds the store's path constants. The conversion script, its
+#: verifier, the fold check and the guild step left with the spent BMAD 6 move scripts.
 NAMED_EXEMPTIONS: Mapping[str, str] = {
-    "scripts/bmad_v7_convert.py": (
-        "steward Story 164.3's conversion script holds the store's path constants itself: it writes the store "
-        "before any reader exists, and marshal Story 139.1 depends on that Story, not the other way"
-    ),
-    "scripts/bmad_v7_verify.py": "steward Story 164.3's verifier, for the same reason as its conversion script",
     "scripts/bmad_v7_fold.py": (
         "steward Story 164.4's fold rewrites the converted store's layout itself (it moves the Spec folders the "
         "resolver's homes are derived from) and its repair rewrites paths into the folded homes"
     ),
-    "scripts/bmad_v7_fold_check.py": "steward Story 164.4's fold check, for the same reason as the fold",
-    "scripts/bmad_v7_fold_guild.py": "steward Story 164.10's guild step of the fold, for the same reason as the fold",
 }
 
 
@@ -249,7 +239,7 @@ def test_a_pinned_file_that_holds_a_name_passes(tmp_path):
 
 
 def test_a_named_exemption_passes_and_never_goes_stale(tmp_path):
-    rel = _write(tmp_path, "scripts/bmad_v7_convert.py", 'STORE = "program-pyforge"\n')
+    rel = _write(tmp_path, "scripts/bmad_v7_fold.py", 'STORE = "program-pyforge"\n')
     assert violations(scan(tmp_path, [rel]), pins={}) == []
     assert violations({}, pins={}) == []
 

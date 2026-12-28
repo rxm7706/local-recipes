@@ -19,7 +19,7 @@ from typing import Any
 
 from pyforge.core.atomic_write import atomic_write_text
 
-from .interfaces import DutyResult
+from .interfaces import DutyResult, render
 
 # Marshal-relayed frozen field list (STEWRD-CAP-54 / B8). Documented in
 # docs/foundry/tracks/FIELDS.md. Additive schema growth only.
@@ -309,6 +309,10 @@ class TrackDuty:
             return DutyResult(ok=False, summary=f"track assemble: {exc}")
         return DutyResult(
             ok=True,
-            summary=f"track assemble: wrote {ns.out} (run_id={track['run_id']})",
+            summary=render(
+                ns,
+                f"track assemble: wrote {ns.out} (run_id={track['run_id']})",
+                {"wrote": str(ns.out), "run_id": track["run_id"]},
+            ),
             details={"track": track, "out": str(ns.out)},
         )

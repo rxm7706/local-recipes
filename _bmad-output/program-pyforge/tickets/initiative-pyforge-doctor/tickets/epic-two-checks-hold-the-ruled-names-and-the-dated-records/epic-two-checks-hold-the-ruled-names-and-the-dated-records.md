@@ -6,7 +6,7 @@ covers: [DOCTOR-CAP-117, DOCTOR-CAP-118]
 sources: [docs/dreams/pyforge-doctor.md]
 companions: []
 after: []
-status: in-progress
+status: done
 risk: medium
 refined: true
 surface: ["scripts/canonical_names_check.py", "scripts/record_loss_check.py", "tests/scripts/test_canonical_names_check.py", "tests/scripts/test_record_loss_check.py", "scripts/spec_surface_allowlist.txt"]
@@ -24,8 +24,8 @@ A change that brings back a ruled-out name, or takes a dated record out of the t
 
 ## Requirements
 
-- DOCTOR-CAP-117: Doctor shall name, by file and line, each living file that holds a name the estate's naming rules rule out.
-- DOCTOR-CAP-118: Doctor shall name each dated record that a change takes out of the tree.
+- DOCTOR-CAP-117: Doctor shall name, by file and line, each ruled-out name in a living file, or say that it cannot judge.
+- DOCTOR-CAP-118: Doctor shall name each dated record that a change deletes, empties, replaces, moves or cuts, or say that it cannot judge.
 
 ## Done when
 

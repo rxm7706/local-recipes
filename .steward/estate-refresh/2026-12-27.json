@@ -1,0 +1,1058 @@
+{
+  "base_sha": "711a2dcda37310614dcaa468bcd320f6e67981d1",
+  "result_sha": "",
+  "platform": "linux-64",
+  "command": "pixi upgrade --pinning-strategy latest-up --exclude asgiref --exclude bmad-method --exclude cachebox --exclude channels --exclude channels_redis --exclude cocoindex --exclude conda-build --exclude conda-forge-ci-setup --exclude conda-forge-pinning --exclude conda-index --exclude conda-libmamba-solver --exclude conda-recipe-manager --exclude conda-smithy --exclude daphne --exclude django --exclude frozendict --exclude git-pkgs --exclude graphifyy --exclude grayskull --exclude hatchling --exclude libpq --exclude liquibase-postgresql --exclude networkx --exclude nodejs --exclude opengrep --exclude pgvector --exclude pixi --exclude playwright --exclude playwright-chromium --exclude playwright-chromium-headless-shell --exclude postgresql --exclude psycopg --exclude psycopg2 --exclude pyjwt --exclude python --exclude rattler-build-conda-compat --exclude shellcheck --exclude transformers --exclude wagtail --exclude azure-identity --exclude django-ipware --exclude pandas --exclude typer",
+  "moves": [
+    {
+      "package": "conda",
+      "feature": "build",
+      "from": "26.11.0",
+      "to": "26.11.1"
+    },
+    {
+      "package": "bmad-loop",
+      "feature": "cfe",
+      "from": "0.13.2",
+      "to": "0.13.2"
+    },
+    {
+      "package": "conda",
+      "feature": "cfe",
+      "from": "26.11.0",
+      "to": "26.11.1"
+    },
+    {
+      "package": "copier",
+      "feature": "cfe",
+      "from": "9.19.1",
+      "to": "9.19.2"
+    },
+    {
+      "package": "mcp",
+      "feature": "cfe",
+      "from": "2.4.0",
+      "to": "2.4.1"
+    },
+    {
+      "package": "openfeature-flagd-core",
+      "feature": "cfe",
+      "from": "2.0.0",
+      "to": "2.1.0"
+    },
+    {
+      "package": "openfeature-provider-flagd",
+      "feature": "cfe",
+      "from": "0.6.1",
+      "to": "0.6.2"
+    },
+    {
+      "package": "rattler-build",
+      "feature": "cfe",
+      "from": "0.81.0",
+      "to": "0.82.0"
+    },
+    {
+      "package": "bmad-loop",
+      "feature": "default",
+      "from": "0.13.2",
+      "to": "0.13.2"
+    },
+    {
+      "package": "mypy",
+      "feature": "default",
+      "from": "2.5.0",
+      "to": "2.5.0"
+    },
+    {
+      "package": "openai",
+      "feature": "default",
+      "from": "3.74.1",
+      "to": "3.76.1"
+    },
+    {
+      "package": "conda",
+      "feature": "gcloud",
+      "from": "26.11.0",
+      "to": "26.11.1"
+    },
+    {
+      "package": "google-cloud-sdk",
+      "feature": "gcloud",
+      "from": "596.0.1",
+      "to": "596.0.2"
+    },
+    {
+      "package": "conda",
+      "feature": "grayskull",
+      "from": "26.11.0",
+      "to": "26.11.1"
+    },
+    {
+      "package": "conda",
+      "feature": "linux",
+      "from": "26.11.0",
+      "to": "26.11.1"
+    },
+    {
+      "package": "age",
+      "feature": "local-recipes",
+      "from": "1.3.2",
+      "to": "1.4.0"
+    },
+    {
+      "package": "appthreat-vulnerability-db",
+      "feature": "local-recipes",
+      "from": "7.0.9",
+      "to": "7.0.11"
+    },
+    {
+      "package": "bmad-loop",
+      "feature": "local-recipes",
+      "from": "0.13.2",
+      "to": "0.13.2"
+    },
+    {
+      "package": "claude-agent-acp",
+      "feature": "local-recipes",
+      "from": "0.118.1",
+      "to": "0.120.1"
+    },
+    {
+      "package": "fastmcp",
+      "feature": "local-recipes",
+      "from": "4.2.10",
+      "to": "4.2.11"
+    },
+    {
+      "package": "fastmcp-slim",
+      "feature": "local-recipes",
+      "from": "4.2.10",
+      "to": "4.2.11"
+    },
+    {
+      "package": "mcp",
+      "feature": "local-recipes",
+      "from": "2.4.0",
+      "to": "2.4.1"
+    },
+    {
+      "package": "mlx",
+      "feature": "local-recipes",
+      "from": "0.32.4",
+      "to": "0.33.0"
+    },
+    {
+      "package": "mypy",
+      "feature": "local-recipes",
+      "from": "2.5.0",
+      "to": "2.5.0"
+    },
+    {
+      "package": "ocrmypdf",
+      "feature": "local-recipes",
+      "from": "17.15.1",
+      "to": "17.16.0"
+    },
+    {
+      "package": "office2pdf",
+      "feature": "local-recipes",
+      "from": "0.12.0",
+      "to": "0.12.1"
+    },
+    {
+      "package": "ollama",
+      "feature": "local-recipes",
+      "from": "0.40.23",
+      "to": "0.40.26"
+    },
+    {
+      "package": "osv-scanner",
+      "feature": "local-recipes",
+      "from": "2.8.0",
+      "to": "2.8.1"
+    },
+    {
+      "package": "pandera",
+      "feature": "local-recipes",
+      "from": "0.37.0",
+      "to": "0.37.1"
+    },
+    {
+      "package": "panel",
+      "feature": "local-recipes",
+      "from": "1.11.2",
+      "to": "1.12.0"
+    },
+    {
+      "package": "plotly",
+      "feature": "local-recipes",
+      "from": "7.2.0",
+      "to": "7.3.0"
+    },
+    {
+      "package": "py-rattler-build",
+      "feature": "local-recipes",
+      "from": "0.81.0",
+      "to": "0.82.0"
+    },
+    {
+      "package": "qpdf",
+      "feature": "local-recipes",
+      "from": "12.4.3",
+      "to": "12.4.4"
+    },
+    {
+      "package": "rattler-build",
+      "feature": "local-recipes",
+      "from": "0.81.0",
+      "to": "0.82.0"
+    },
+    {
+      "package": "ollama",
+      "feature": "local-recipes",
+      "from": "0.40.22",
+      "to": "0.40.26"
+    },
+    {
+      "package": "llama.cpp",
+      "feature": "local-recipes",
+      "from": "13209",
+      "to": "13731"
+    },
+    {
+      "package": "mcp",
+      "feature": "mcp-host",
+      "from": "2.4.0",
+      "to": "2.4.1"
+    },
+    {
+      "package": "mcp-types",
+      "feature": "mcp-host",
+      "from": "2.4.0",
+      "to": "2.4.1"
+    },
+    {
+      "package": "conda",
+      "feature": "osx",
+      "from": "26.11.0",
+      "to": "26.11.1"
+    },
+    {
+      "package": "boto3",
+      "feature": "platform-ci-test",
+      "from": "1.45.3",
+      "to": "1.45.8"
+    },
+    {
+      "package": "django-allauth",
+      "feature": "platform-ci-test",
+      "from": "65.23.2",
+      "to": "65.23.4"
+    },
+    {
+      "package": "djlint",
+      "feature": "platform-ci-test",
+      "from": "1.54.9",
+      "to": "1.54.19"
+    },
+    {
+      "package": "fastapi",
+      "feature": "platform-ci-test",
+      "from": "0.168.3",
+      "to": "0.168.5"
+    },
+    {
+      "package": "hiredis",
+      "feature": "platform-ci-test",
+      "from": "3.4.2",
+      "to": "3.5.0"
+    },
+    {
+      "package": "httpx2",
+      "feature": "platform-ci-test",
+      "from": "2.18.1",
+      "to": "2.18.2"
+    },
+    {
+      "package": "mcp",
+      "feature": "platform-ci-test",
+      "from": "2.4.0",
+      "to": "2.4.1"
+    },
+    {
+      "package": "mcp-types",
+      "feature": "platform-ci-test",
+      "from": "2.4.0",
+      "to": "2.4.1"
+    },
+    {
+      "package": "mypy",
+      "feature": "platform-ci-test",
+      "from": "2.5.0",
+      "to": "2.5.0"
+    },
+    {
+      "package": "openfeature-flagd-core",
+      "feature": "platform-ci-test",
+      "from": "2.0.0",
+      "to": "2.1.0"
+    },
+    {
+      "package": "openfeature-provider-flagd",
+      "feature": "platform-ci-test",
+      "from": "0.6.1",
+      "to": "0.6.2"
+    },
+    {
+      "package": "sse-starlette",
+      "feature": "platform-ci-test",
+      "from": "4.0.1",
+      "to": "4.0.3"
+    },
+    {
+      "package": "cron-descriptor",
+      "feature": "platform-dev",
+      "from": "2.3.21",
+      "to": "2.3.26"
+    },
+    {
+      "package": "django-allauth",
+      "feature": "platform-dev",
+      "from": "65.23.2",
+      "to": "65.23.4"
+    },
+    {
+      "package": "fastapi",
+      "feature": "platform-dev",
+      "from": "0.168.3",
+      "to": "0.168.5"
+    },
+    {
+      "package": "hiredis",
+      "feature": "platform-dev",
+      "from": "3.4.2",
+      "to": "3.5.0"
+    },
+    {
+      "package": "openfeature-flagd-core",
+      "feature": "platform-dev",
+      "from": "2.0.0",
+      "to": "2.1.0"
+    },
+    {
+      "package": "openfeature-provider-flagd",
+      "feature": "platform-dev",
+      "from": "0.6.1",
+      "to": "0.6.2"
+    },
+    {
+      "package": "garage",
+      "feature": "platform-object-storage",
+      "from": "2.5.0",
+      "to": "2.6.0"
+    },
+    {
+      "package": "seaweedfs",
+      "feature": "platform-object-storage",
+      "from": "4.58",
+      "to": "4.59"
+    },
+    {
+      "package": "mcp",
+      "feature": "pyforge-atlas",
+      "from": "2.4.0",
+      "to": "2.4.1"
+    },
+    {
+      "package": "apscheduler",
+      "feature": "pyforge-container",
+      "from": "3.11.3",
+      "to": "3.11.4"
+    },
+    {
+      "package": "bmad-loop",
+      "feature": "pyforge-container",
+      "from": "0.13.2",
+      "to": "0.13.2"
+    },
+    {
+      "package": "boto3",
+      "feature": "pyforge-container",
+      "from": "1.45.3",
+      "to": "1.45.8"
+    },
+    {
+      "package": "copier",
+      "feature": "pyforge-container",
+      "from": "9.19.1",
+      "to": "9.19.2"
+    },
+    {
+      "package": "fastapi",
+      "feature": "pyforge-container",
+      "from": "0.168.3",
+      "to": "0.168.5"
+    },
+    {
+      "package": "httpx2",
+      "feature": "pyforge-container",
+      "from": "2.18.1",
+      "to": "2.18.2"
+    },
+    {
+      "package": "mcp",
+      "feature": "pyforge-container",
+      "from": "2.4.0",
+      "to": "2.4.1"
+    },
+    {
+      "package": "py-rattler",
+      "feature": "pyforge-container",
+      "from": "0.28.1",
+      "to": "0.30.2"
+    },
+    {
+      "package": "py-rattler-build",
+      "feature": "pyforge-container",
+      "from": "0.81.0",
+      "to": "0.82.0"
+    },
+    {
+      "package": "rattler-build",
+      "feature": "pyforge-container",
+      "from": "0.81.0",
+      "to": "0.82.0"
+    },
+    {
+      "package": "mcp",
+      "feature": "pyforge-doctor",
+      "from": "2.4.0",
+      "to": "2.4.1"
+    },
+    {
+      "package": "apscheduler",
+      "feature": "pyforge-foundry-full",
+      "from": "3.11.3",
+      "to": "3.11.4"
+    },
+    {
+      "package": "bmad-loop",
+      "feature": "pyforge-foundry-full",
+      "from": "0.13.2",
+      "to": "0.13.2"
+    },
+    {
+      "package": "boto3",
+      "feature": "pyforge-foundry-full",
+      "from": "1.45.3",
+      "to": "1.45.8"
+    },
+    {
+      "package": "conda",
+      "feature": "pyforge-foundry-full",
+      "from": "26.11.0",
+      "to": "26.11.1"
+    },
+    {
+      "package": "copier",
+      "feature": "pyforge-foundry-full",
+      "from": "9.19.1",
+      "to": "9.19.2"
+    },
+    {
+      "package": "fastapi",
+      "feature": "pyforge-foundry-full",
+      "from": "0.168.3",
+      "to": "0.168.5"
+    },
+    {
+      "package": "httpx2",
+      "feature": "pyforge-foundry-full",
+      "from": "2.18.1",
+      "to": "2.18.2"
+    },
+    {
+      "package": "mcp",
+      "feature": "pyforge-foundry-full",
+      "from": "2.4.0",
+      "to": "2.4.1"
+    },
+    {
+      "package": "mypy",
+      "feature": "pyforge-foundry-full",
+      "from": "2.5.0",
+      "to": "2.5.0"
+    },
+    {
+      "package": "openai",
+      "feature": "pyforge-foundry-full",
+      "from": "3.74.1",
+      "to": "3.76.1"
+    },
+    {
+      "package": "py-rattler",
+      "feature": "pyforge-foundry-full",
+      "from": "0.28.1",
+      "to": "0.30.2"
+    },
+    {
+      "package": "py-rattler-build",
+      "feature": "pyforge-foundry-full",
+      "from": "0.81.0",
+      "to": "0.82.0"
+    },
+    {
+      "package": "rattler-build",
+      "feature": "pyforge-foundry-full",
+      "from": "0.81.0",
+      "to": "0.82.0"
+    },
+    {
+      "package": "apscheduler",
+      "feature": "pyforge-foundry-full-stack",
+      "from": "3.11.3",
+      "to": "3.11.4"
+    },
+    {
+      "package": "bmad-loop",
+      "feature": "pyforge-foundry-full-stack",
+      "from": "0.13.2",
+      "to": "0.13.2"
+    },
+    {
+      "package": "boto3",
+      "feature": "pyforge-foundry-full-stack",
+      "from": "1.45.3",
+      "to": "1.45.8"
+    },
+    {
+      "package": "conda",
+      "feature": "pyforge-foundry-full-stack",
+      "from": "26.11.0",
+      "to": "26.11.1"
+    },
+    {
+      "package": "copier",
+      "feature": "pyforge-foundry-full-stack",
+      "from": "9.19.1",
+      "to": "9.19.2"
+    },
+    {
+      "package": "fastapi",
+      "feature": "pyforge-foundry-full-stack",
+      "from": "0.168.3",
+      "to": "0.168.5"
+    },
+    {
+      "package": "garage",
+      "feature": "pyforge-foundry-full-stack",
+      "from": "2.5.0",
+      "to": "2.6.0"
+    },
+    {
+      "package": "httpx2",
+      "feature": "pyforge-foundry-full-stack",
+      "from": "2.18.1",
+      "to": "2.18.2"
+    },
+    {
+      "package": "mcp",
+      "feature": "pyforge-foundry-full-stack",
+      "from": "2.4.0",
+      "to": "2.4.1"
+    },
+    {
+      "package": "mypy",
+      "feature": "pyforge-foundry-full-stack",
+      "from": "2.5.0",
+      "to": "2.5.0"
+    },
+    {
+      "package": "openai",
+      "feature": "pyforge-foundry-full-stack",
+      "from": "3.74.1",
+      "to": "3.76.1"
+    },
+    {
+      "package": "py-rattler",
+      "feature": "pyforge-foundry-full-stack",
+      "from": "0.28.1",
+      "to": "0.30.2"
+    },
+    {
+      "package": "py-rattler-build",
+      "feature": "pyforge-foundry-full-stack",
+      "from": "0.81.0",
+      "to": "0.82.0"
+    },
+    {
+      "package": "rattler-build",
+      "feature": "pyforge-foundry-full-stack",
+      "from": "0.81.0",
+      "to": "0.82.0"
+    },
+    {
+      "package": "seaweedfs",
+      "feature": "pyforge-foundry-full-stack",
+      "from": "4.58",
+      "to": "4.59"
+    },
+    {
+      "package": "bmad-loop",
+      "feature": "pyforge-guild",
+      "from": "0.13.2",
+      "to": "0.13.2"
+    },
+    {
+      "package": "mypy",
+      "feature": "pyforge-guild",
+      "from": "2.5.0",
+      "to": "2.5.0"
+    },
+    {
+      "package": "openai",
+      "feature": "pyforge-guild",
+      "from": "3.74.1",
+      "to": "3.76.1"
+    },
+    {
+      "package": "openfeature-flagd-core",
+      "feature": "pyforge-guild",
+      "from": "2.0.0",
+      "to": "2.1.0"
+    },
+    {
+      "package": "openfeature-provider-flagd",
+      "feature": "pyforge-guild",
+      "from": "0.6.1",
+      "to": "0.6.2"
+    },
+    {
+      "package": "boto3",
+      "feature": "pyforge-herald",
+      "from": "1.45.3",
+      "to": "1.45.8"
+    },
+    {
+      "package": "fastapi",
+      "feature": "pyforge-herald",
+      "from": "0.168.3",
+      "to": "0.168.5"
+    },
+    {
+      "package": "httpx2",
+      "feature": "pyforge-herald",
+      "from": "2.18.1",
+      "to": "2.18.2"
+    },
+    {
+      "package": "bmad-loop",
+      "feature": "pyforge-marshal",
+      "from": "0.13.2",
+      "to": "0.13.2"
+    },
+    {
+      "package": "copier",
+      "feature": "pyforge-marshal",
+      "from": "9.19.1",
+      "to": "9.19.2"
+    },
+    {
+      "package": "mcp",
+      "feature": "pyforge-marshal",
+      "from": "2.4.0",
+      "to": "2.4.1"
+    },
+    {
+      "package": "rattler-build",
+      "feature": "pyforge-mason",
+      "from": "0.81.0",
+      "to": "0.82.0"
+    },
+    {
+      "package": "apscheduler",
+      "feature": "pyforge-scribe",
+      "from": "3.11.3",
+      "to": "3.11.4"
+    },
+    {
+      "package": "apscheduler",
+      "feature": "pyforge-scribe-pg",
+      "from": "3.11.3",
+      "to": "3.11.4"
+    },
+    {
+      "package": "openfeature-flagd-core",
+      "feature": "pyforge-steward",
+      "from": "2.0.0",
+      "to": "2.1.0"
+    },
+    {
+      "package": "openfeature-provider-flagd",
+      "feature": "pyforge-steward",
+      "from": "0.6.1",
+      "to": "0.6.2"
+    },
+    {
+      "package": "py-rattler",
+      "feature": "pyforge-warden",
+      "from": "0.28.1",
+      "to": "0.30.2"
+    },
+    {
+      "package": "py-rattler-build",
+      "feature": "pyforge-warden",
+      "from": "0.81.0",
+      "to": "0.82.0"
+    },
+    {
+      "package": "cron-descriptor",
+      "feature": "python-agent-platform",
+      "from": "2.3.21",
+      "to": "2.3.26"
+    },
+    {
+      "package": "django-allauth",
+      "feature": "python-agent-platform",
+      "from": "65.23.2",
+      "to": "65.23.4"
+    },
+    {
+      "package": "fastapi",
+      "feature": "python-agent-platform",
+      "from": "0.168.3",
+      "to": "0.168.5"
+    },
+    {
+      "package": "hiredis",
+      "feature": "python-agent-platform",
+      "from": "3.4.2",
+      "to": "3.5.0"
+    },
+    {
+      "package": "openfeature-flagd-core",
+      "feature": "python-agent-platform",
+      "from": "2.0.0",
+      "to": "2.1.0"
+    },
+    {
+      "package": "openfeature-provider-flagd",
+      "feature": "python-agent-platform",
+      "from": "0.6.1",
+      "to": "0.6.2"
+    },
+    {
+      "package": "conda",
+      "feature": "site",
+      "from": "26.11.0",
+      "to": "26.11.1"
+    },
+    {
+      "package": "appthreat-vulnerability-db",
+      "feature": "vuln-db",
+      "from": "7.0.9",
+      "to": "7.0.11"
+    },
+    {
+      "package": "conda",
+      "feature": "vuln-db",
+      "from": "26.11.0",
+      "to": "26.11.1"
+    },
+    {
+      "package": "apsw",
+      "feature": "vuln-db",
+      "from": "3.55.0.0",
+      "to": "3.55.0.0"
+    },
+    {
+      "package": "conda",
+      "feature": "win",
+      "from": "26.11.0",
+      "to": "26.11.1"
+    }
+  ],
+  "converge": {
+    "rounds": 2,
+    "excluded": [
+      "azure-identity",
+      "django-ipware",
+      "pandas",
+      "typer"
+    ],
+    "converged": true,
+    "unresolved": []
+  },
+  "losses_restored": [],
+  "fan_out": {
+    "ok": true,
+    "findings": []
+  },
+  "realize_due": [
+    "age",
+    "osv-scanner"
+  ],
+  "transitive": false,
+  "bmad": {
+    "pinned": "7.3.0",
+    "installed": "7.3.0",
+    "locked": "v7.3.0",
+    "latest": "7.3.0",
+    "applied": false
+  },
+  "steps": [
+    {
+      "argv": [
+        "pixi",
+        "upgrade",
+        "--pinning-strategy",
+        "latest-up",
+        "--exclude",
+        "asgiref",
+        "--exclude",
+        "bmad-method",
+        "--exclude",
+        "cachebox",
+        "--exclude",
+        "channels",
+        "--exclude",
+        "channels_redis",
+        "--exclude",
+        "cocoindex",
+        "--exclude",
+        "conda-build",
+        "--exclude",
+        "conda-forge-ci-setup",
+        "--exclude",
+        "conda-forge-pinning",
+        "--exclude",
+        "conda-index",
+        "--exclude",
+        "conda-libmamba-solver",
+        "--exclude",
+        "conda-recipe-manager",
+        "--exclude",
+        "conda-smithy",
+        "--exclude",
+        "daphne",
+        "--exclude",
+        "django",
+        "--exclude",
+        "frozendict",
+        "--exclude",
+        "git-pkgs",
+        "--exclude",
+        "graphifyy",
+        "--exclude",
+        "grayskull",
+        "--exclude",
+        "hatchling",
+        "--exclude",
+        "libpq",
+        "--exclude",
+        "liquibase-postgresql",
+        "--exclude",
+        "networkx",
+        "--exclude",
+        "nodejs",
+        "--exclude",
+        "opengrep",
+        "--exclude",
+        "pgvector",
+        "--exclude",
+        "pixi",
+        "--exclude",
+        "playwright",
+        "--exclude",
+        "playwright-chromium",
+        "--exclude",
+        "playwright-chromium-headless-shell",
+        "--exclude",
+        "postgresql",
+        "--exclude",
+        "psycopg",
+        "--exclude",
+        "psycopg2",
+        "--exclude",
+        "pyjwt",
+        "--exclude",
+        "python",
+        "--exclude",
+        "rattler-build-conda-compat",
+        "--exclude",
+        "shellcheck",
+        "--exclude",
+        "transformers",
+        "--exclude",
+        "wagtail",
+        "--json"
+      ],
+      "exit": 0,
+      "seconds": 83.99
+    },
+    {
+      "argv": [
+        ".pixi/envs/pyforge-steward/bin/python3.14",
+        "scripts/pin_policy_check.py",
+        "--diff",
+        "711a2dcda37310614dcaa468bcd320f6e67981d1",
+        "--json"
+      ],
+      "exit": 1,
+      "seconds": 0.165
+    },
+    {
+      "argv": [
+        "git",
+        "checkout",
+        "711a2dcda37310614dcaa468bcd320f6e67981d1",
+        "--",
+        "pixi.toml",
+        "pixi.lock"
+      ],
+      "exit": 0,
+      "seconds": 0.031
+    },
+    {
+      "argv": [
+        "pixi",
+        "upgrade",
+        "--pinning-strategy",
+        "latest-up",
+        "--exclude",
+        "asgiref",
+        "--exclude",
+        "bmad-method",
+        "--exclude",
+        "cachebox",
+        "--exclude",
+        "channels",
+        "--exclude",
+        "channels_redis",
+        "--exclude",
+        "cocoindex",
+        "--exclude",
+        "conda-build",
+        "--exclude",
+        "conda-forge-ci-setup",
+        "--exclude",
+        "conda-forge-pinning",
+        "--exclude",
+        "conda-index",
+        "--exclude",
+        "conda-libmamba-solver",
+        "--exclude",
+        "conda-recipe-manager",
+        "--exclude",
+        "conda-smithy",
+        "--exclude",
+        "daphne",
+        "--exclude",
+        "django",
+        "--exclude",
+        "frozendict",
+        "--exclude",
+        "git-pkgs",
+        "--exclude",
+        "graphifyy",
+        "--exclude",
+        "grayskull",
+        "--exclude",
+        "hatchling",
+        "--exclude",
+        "libpq",
+        "--exclude",
+        "liquibase-postgresql",
+        "--exclude",
+        "networkx",
+        "--exclude",
+        "nodejs",
+        "--exclude",
+        "opengrep",
+        "--exclude",
+        "pgvector",
+        "--exclude",
+        "pixi",
+        "--exclude",
+        "playwright",
+        "--exclude",
+        "playwright-chromium",
+        "--exclude",
+        "playwright-chromium-headless-shell",
+        "--exclude",
+        "postgresql",
+        "--exclude",
+        "psycopg",
+        "--exclude",
+        "psycopg2",
+        "--exclude",
+        "pyjwt",
+        "--exclude",
+        "python",
+        "--exclude",
+        "rattler-build-conda-compat",
+        "--exclude",
+        "shellcheck",
+        "--exclude",
+        "transformers",
+        "--exclude",
+        "wagtail",
+        "--exclude",
+        "azure-identity",
+        "--exclude",
+        "django-ipware",
+        "--exclude",
+        "pandas",
+        "--exclude",
+        "typer",
+        "--json"
+      ],
+      "exit": 0,
+      "seconds": 95.586
+    },
+    {
+      "argv": [
+        ".pixi/envs/pyforge-steward/bin/python3.14",
+        "scripts/pin_policy_check.py",
+        "--diff",
+        "711a2dcda37310614dcaa468bcd320f6e67981d1",
+        "--json"
+      ],
+      "exit": 0,
+      "seconds": 0.17
+    },
+    {
+      "argv": [
+        ".pixi/envs/pyforge-steward/bin/python3.14",
+        "scripts/pin_policy_check.py",
+        "--diff",
+        "711a2dcda37310614dcaa468bcd320f6e67981d1",
+        "--json"
+      ],
+      "exit": 0,
+      "seconds": 0.166
+    },
+    {
+      "argv": [
+        "pixi",
+        "lock"
+      ],
+      "exit": 0,
+      "seconds": 0.484
+    },
+    {
+      "argv": [
+        ".pixi/envs/pyforge-steward/bin/python3.14",
+        "scripts/pin_policy_check.py",
+        "--fan-out",
+        "--json"
+      ],
+      "exit": 0,
+      "seconds": 2.92
+    }
+  ],
+  "realize": {},
+  "reconcile": {},
+  "verify": {}
+}

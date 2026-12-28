@@ -4,7 +4,7 @@ sources:
   - docs/tutorials/onboard-a-machine.md
   - .gitattributes
   - scripts/pre_push_preflight.sh
-verified: 2026-12-27
+verified: 2026-12-28
 ---
 
 # Set up a Mac, Windows or Linux machine
@@ -68,7 +68,7 @@ These are the versions in `pixi.lock` on 2026-12-27. On Ubuntu and macOS:
 ```bash
 pixi global install git==2.56.1 --expose git=git
 pixi global install gh==2.108.0
-pixi global install python==3.14.10 --expose python=python --expose python3=python
+pixi global install python==3.14.11 --expose python=python --expose python3=python
 pixi global install bash==5.3
 mkdir -p ~/.config/pyforge/bin
 ln -sf ~/.pixi/envs/bash/bin/bash ~/.config/pyforge/bin/bash
@@ -82,7 +82,7 @@ On Windows bash 5.3 is inside pixi's `git`. It also gets a name of its own, `pba
 ```powershell
 pixi global install git==2.56.1 --expose git=git --expose bash=bash --expose pbash=bash
 pixi global install gh==2.108.0
-pixi global install python==3.14.10 --expose python=python --expose python3=python
+pixi global install python==3.14.11 --expose python=python --expose python3=python
 pbash -l
 ```
 

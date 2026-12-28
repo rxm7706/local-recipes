@@ -233,12 +233,11 @@ _KEPT_CLASSES = _TIER3_KEPT_CLASSES | frozenset({"tracked:attempted-change"})
 # hand-synced with ``factory.TICKET_TREE_SHAPES``, ``PROGRAM_SHAPES``, ``_CARRIED_INITIATIVE_RULES``,
 # ``_PROJECT_FOLDER_FILES`` and ``_TIER3_RULES``, same rows in the same order.
 _TICKETS_SCRIPT = planning_store.tickets_script(Path()).as_posix()
-_CONVERT = "scripts/bmad_v7_convert.py"
 _FOLD = "scripts/bmad_v7_fold.py"
 _LEAF = r"(?:story|spike|bug)-[a-z0-9-]+"
 TICKET_TREE_SHAPES: tuple[tuple[str, str], ...] = (
     # The initiative ticket, named for its folder: requirement lines and frontmatter.
-    _row(r"^{folder}\.md$", "tracked:ticket", _CONVERT),
+    _row(r"^{folder}\.md$", "tracked:ticket", _TICKETS_SCRIPT),
     # The initiative's breakdown, one `[[epic]]` table for each epic.
     _row(r"^tickets/tickets\.toml$", "tracked:ticket", _TICKETS_SCRIPT),
     # An epic folder's ticket, named for its folder.
@@ -269,13 +268,13 @@ TICKET_TREE_SHAPES: tuple[tuple[str, str], ...] = (
         ".agents/skills/bmad-retrospective/workflow.md",
     ),
     # The v6 records the conversion archived beside the ticket: read by no source, never pin-gated.
-    _row(r"^archive-v6/.+$", "archive:v6", _CONVERT),
+    _row(r"^archive-v6/.+$", "archive:v6", ".agents/skills/pyforge-scribe/active/pyforge-scribe/references/full-cli-contracts.md"),
     # An epic's memlog: the decisions behind a change of that epic's requirement lines.
     _row(r"^tickets/epic-[a-z0-9-]+/\.memlog\.md$", "tracked:spec", ".agents/skills/bmad-agent-po/workflow.md"),
     # The initiative's memlog, which every Spec of the initiative shares.
     _row(r"^\.memlog\.md$", "tracked:spec", _FOLD),
     # The tracked deferred-work ledger beside the ticket, and the file v7's build and review steps append to.
-    _row(r"^deferred-work-ledger\.md$", "tracked:deferred", _CONVERT),
+    _row(r"^deferred-work-ledger\.md$", "tracked:deferred", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land_finalize/__main__.py"),
     _row(r"^deferred-work\.md$", "tracked:deferred", ".agents/skills/bmad-agent-dev/references/follow-ups.md"),
     # A `bmad-agent-dev` build's result when its input sits outside the initiative folder: `<slug>-result.md` beside
     # the initiative ticket (BMAD v7.3.0; a ticket's own result sits beside the ticket, as its plan does).
@@ -298,26 +297,26 @@ TICKET_TREE_SHAPES: tuple[tuple[str, str], ...] = (
     ),
     # The companion run folders the conversion lays, each named for its document: `<name>/<name>.md`. A bmad-prd or
     # bmad-architecture run folder also keeps its memlog and its reviews.
-    _row(r"^(sprint-change-proposal-[a-z0-9.-]+)/\1\.md$", "archive:change-history", _CONVERT),
-    _row(r"^(implementation-readiness-report(?:-\d{4}-\d{2}-\d{2})?)/\1\.md$", "tracked:snapshot", _CONVERT),
-    _row(r"^([a-z0-9-]*research[a-z0-9-]*)/\1\.md$", "archive:research", _CONVERT),
-    _row(r"^(prfaq-[a-z0-9-]+)/\1(?:-distillate)?\.md$", "archive:prfaq", _CONVERT),
-    _row(r"^(spike-\d+-[a-z0-9-]+-report)/\1\.md$", "archive:spike-report", _CONVERT),
+    _row(r"^(sprint-change-proposal-[a-z0-9.-]+)/\1\.md$", "archive:change-history", ".agents/skills/bmod-method/help/v6-to-v7.md"),
+    _row(r"^(implementation-readiness-report(?:-\d{4}-\d{2}-\d{2})?)/\1\.md$", "tracked:snapshot", ".agents/skills/bmad-agent-architect/SKILL.md"),
+    _row(r"^([a-z0-9-]*research[a-z0-9-]*)/\1\.md$", "archive:research", ".agents/skills/bmad-deep-recon/scripts/recon_kit.py"),
+    _row(r"^(prfaq-[a-z0-9-]+)/\1(?:-distillate)?\.md$", "archive:prfaq", ".agents/skills/bmod-method/doc-templates/template-prfaq.md"),
+    _row(r"^(spike-\d+-[a-z0-9-]+-report)/\1\.md$", "archive:spike-report", ".agents/skills/bmad-agent-po/references/ticket.md"),
     _row(
         r"^((?:prd|architecture|brief)-[a-z0-9-]+-\d{4}-\d{2}-\d{2})/(?:\.memlog\.md|reviews/[A-Za-z0-9._-]+\.md)$",
         "tracked:plan",
-        _CONVERT,
+        ".agents/skills/bmad-agent-architect/SKILL.md",
     ),
-    _row(r"^((?:prd|architecture|brief)-[a-z0-9-]+)/\1\.md$", "tracked:plan", _CONVERT),
-    _row(r"^([a-z][a-z0-9.-]*)/\1\.md$", "tracked:document", _CONVERT),
+    _row(r"^((?:prd|architecture|brief)-[a-z0-9-]+)/\1\.md$", "tracked:plan", ".agents/skills/bmad-agent-pm/SKILL.md"),
+    _row(r"^([a-z][a-z0-9.-]*)/\1\.md$", "tracked:document", ".agents/skills/bmad/references/initiative.md"),
 )
 
 #: Program-level shapes, relative to the store's own folder (doctor Story 83.8): the program ticket, its breakdown
 #: and the conversion's migration record.
 PROGRAM_SHAPES: tuple[tuple[str, str], ...] = (
-    _row(r"^{folder}\.md$", "tracked:ticket", _CONVERT),
+    _row(r"^{folder}\.md$", "tracked:ticket", _TICKETS_SCRIPT),
     _row(r"^tickets/tickets\.toml$", "tracked:ticket", _TICKETS_SCRIPT),
-    _row(r"^migration-v6-v7/.+$", "archive:migration", _CONVERT),
+    _row(r"^migration-v6-v7/.+$", "archive:migration", _FOLD),
 )
 
 #: The v6 rules of the station's planning folder, carried to the initiative folder the documents moved to (doctor

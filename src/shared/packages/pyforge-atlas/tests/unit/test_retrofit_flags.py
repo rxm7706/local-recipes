@@ -17,6 +17,7 @@ from pyforge.testing_kit.cli_runner import invoke_cli
 from pyforge.testing_kit.flags import flag_states, flagd_tree
 
 from pyforge.atlas import __main__ as atlas_main
+from pyforge.atlas import engine_kedro
 from pyforge.atlas.mcp import tools
 
 EXIT_USAGE = 2
@@ -123,9 +124,9 @@ def test_the_manifest_inventory_switch_unregisters_its_pipeline(
 
 
 def test_the_cli_and_the_mcp_face_read_the_same_keys() -> None:
-    assert atlas_main.AGENT_PIPELINE_TOOLS_FLAG_KEY == tools.AGENT_PIPELINE_TOOLS_FLAG_KEY
-    assert atlas_main.MANIFEST_INVENTORY_FLAG_KEY == tools.MANIFEST_INVENTORY_FLAG_KEY
-    assert atlas_main.MANIFEST_INVENTORY_PIPELINE == tools.MANIFEST_INVENTORY_PIPELINE == "universal_sbom"
+    assert engine_kedro.AGENT_PIPELINE_TOOLS_FLAG_KEY == tools.AGENT_PIPELINE_TOOLS_FLAG_KEY
+    assert engine_kedro.MANIFEST_INVENTORY_FLAG_KEY == tools.MANIFEST_INVENTORY_FLAG_KEY
+    assert engine_kedro.MANIFEST_INVENTORY_PIPELINE == tools.MANIFEST_INVENTORY_PIPELINE == "universal_sbom"
     assert tools.MANIFEST_INVENTORY_PIPELINE in tools.PIPELINE_NAMES
 
 

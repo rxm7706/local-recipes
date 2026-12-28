@@ -4,7 +4,7 @@ sources:
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/verdict.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/backlog_intake.py
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md
-verified: 2026-12-26
+verified: 2026-12-28
 ---
 
 # How to diagnose with doctor
@@ -24,7 +24,7 @@ Use the `pyforge doctor` CLI to check that a checkout can run its scanners, watc
 - You want a compliance verdict on dependencies. That is warden's; see [How to scan for compliance with warden](scan-for-compliance-with-warden.md).
 
 :::note
-**Prerequisites.** Run from the repository root. `pyforge-guild` carries doctor, but not warden, so the engine checks need `-e pyforge-doctor`. `monitor` and `diagnose` read conda-forge-expert's `conda_forge_atlas.db`; on a checkout that has never built it (the `build-conda-forge-atlas` task), both report that the signal is unavailable.
+**Prerequisites.** Run from the repository root. `pyforge-guild` carries doctor and warden, so the engine checks run there. `monitor` and `diagnose` read conda-forge-expert's `conda_forge_atlas.db`; on a checkout that has never built it (the `build-conda-forge-atlas` task), both report that the signal is unavailable.
 :::
 
 :::caution[Important]
@@ -124,8 +124,8 @@ Doctor never exits `1`. Read the exit code directly (`echo $?`), never through a
 
 ## Tips
 
-- `doctor check` in `-e pyforge-guild` exits `2` with one `pyforge-warden not installed` finding, because that environment has no warden. Use `-e pyforge-doctor` for the engine checks.
-- `doctor flags kill-switch --flag KEY --reason TEXT` is Doctor's one command that writes: it disables a feature flag in the flag tree. Run it only when the operator asks.
+- `doctor check` in `-e pyforge-guild` runs warden's self-check too (deptry, osv-scanner, the OSV database and the feeds) and exits `2` while one of them fails, for example with no OSV database on disk.
+- `doctor flags kill-switch --flag KEY --reason TEXT` is Doctor's one command that writes: it disables a feature flag in the flag tree. Run it only when the operator asks. With `--json` it prints its result as one JSON object (`flag`, `path`, `previous`, `new`, `reason`), and a refusal as one JSON line on stderr, still exit `2`.
 - The station's MCP face runs one verb, `doctor diagnose --target <target> --json`. See [Reach a station's MCP endpoint](reach-a-station-mcp-endpoint.md).
 - Every verb, option, check code and exit code is a row of the station contract, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md`.
 - For why detectors and Doctor sources are built this way, see [The Detector Framework](../explanation/the-detector-framework.md).

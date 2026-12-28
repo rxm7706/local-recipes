@@ -217,14 +217,13 @@ def test_hook_live_verified_dispatch_harness_copilot_refuses_with_disp_003_namin
     )
 
     from pyforge.marshal.cli.dispatch import run_dispatch
-    from pyforge.marshal.core import dispatch as dispatch_core
 
     slug = "pyforge-marshal"
     _init_git_repo(tmp_path, scope_slug=slug)
     story = "135-1-an-unattended-dispatch-runs-only-on-a-harness-whose-deny-hook-is-live-verified"
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True)
-    (specs / f"spec-{story}.md").write_text(f"---\n---\n# spec\n{_BINDING_VERIFICATION_TAIL}", encoding="utf-8")
+    from ticket_dispatch_fixture import plant_story
+
+    plant_story(tmp_path, slug, story, f"---\n---\n# spec\n{_BINDING_VERIFICATION_TAIL}")
     monkeypatch.setattr(harness_bmadbuild, "load_profiles", lambda _root: (_fixture_profiles(), ()))
 
     class RealWalk(FakeBuildHarness):

@@ -53,7 +53,7 @@ class ParityFinding:
 
 def discover_cli_verbs() -> frozenset[str]:
     """Return Kedro project command names for ``pyforge.atlas`` at runtime."""
-    from pyforge.atlas.__main__ import discover_cli_verbs as _discover
+    from pyforge.atlas.engine_kedro import discover_cli_verbs as _discover
 
     return _discover()
 

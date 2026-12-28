@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: herald
-source_fingerprint: 7f806fb9a01dce2d
+source_fingerprint: 2cf5967fcebdeffe
 story_count: 219
-test_file_count: 108
+test_file_count: 109
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -22,10 +22,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
 - **Stories parsed:** 219
 - **Epics parsed:** 76
-- **Test files inventoried:** 108 under `src/shared/packages/pyforge-herald/tests/`
+- **Test files inventoried:** 109 under `src/shared/packages/pyforge-herald/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `7f806fb9a01dce2d`
+- **Source fingerprint:** `2cf5967fcebdeffe`
 
 ## Risk Assessment
 
@@ -95,6 +95,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 72: Herald's test builds stop repeating a build they already made (spec-pyforge-steward:STEWRD-CAP-175)
 - Epic 73: Herald's tests stop recompiling what node loads (spec-pyforge-steward:STEWRD-CAP-175)
 - Epic 75: Herald's converted history passes v7's rules (spec-pyforge-steward:STEWRD-CAP-200)
+- Epic 76: The pyforge-pipeline-workbench product gets a public face: a deck, a poster and docs pages (HERALD-CAP-68)
 
 ### Low-risk epics
 
@@ -112,7 +113,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 61: Herald's test builds keep the docs pages they already rendered (spec-pyforge-steward:STEWRD-CAP-175)
 - Epic 67: Herald's outputs state the present and stay current (spec-pyforge-herald HERALD-CAP-65, HERALD-CAP-66; HERALD-CAP-1, HERALD-CAP-8, HERALD-CAP-9, HERALD-CAP-14, HERALD-CAP-15, HERALD-CAP-20..HERALD-CAP-23, HERALD-CAP-30, HERALD-CAP-32, HERALD-CAP-33, HERALD-CAP-35, HERALD-CAP-36, HERALD-CAP-51, HERALD-CAP-55 amended; CAP-4, CAP-17, CAP-24, CAP-25, CAP-29, CAP-31, CAP-34, CAP-48, CAP-50 retired)
 - Epic 74: Herald's pages, facts and checks read the ticket tree (spec-pyforge-herald HERALD-CAP-15, HERALD-CAP-46, HERALD-CAP-60, HERALD-CAP-62, HERALD-CAP-65 and HERALD-CAP-66 amended; CAP-64 realized)
-- Epic 76: The pyforge-pipeline-workbench product gets a public face: a deck, a poster and docs pages (HERALD-CAP-68)
 
 ## Test Inventory
 
@@ -170,6 +170,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-herald/tests/unit/test_cli_dispatch.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_cli_epic13.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_cli_epic6.py` | unit | 52.1 |
+| `src/shared/packages/pyforge-herald/tests/unit/test_cli_json_output.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_cli_notice_epic10.py` | unit | 54.1 |
 | `src/shared/packages/pyforge-herald/tests/unit/test_cli_progress.py` | unit | 54.1 |
 | `src/shared/packages/pyforge-herald/tests/unit/test_cli_refresh_verbs.py` | unit | none observed |
@@ -445,7 +446,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 75.1 | the requirement lines of herald's initiative pass spec_lint.py | none observed |
 | 75.2 | herald's plans and entries pass tickets.py trace | none observed |
 | 75.3 | herald's open deferral rows from the move's Epic are triaged | `src/shared/packages/pyforge-herald/tests/meta/test_no_store_path_literals.py`, `src/shared/packages/pyforge-herald/tests/meta/test_roadmap.py`, `src/shared/packages/pyforge-herald/tests/meta/test_skf_skill_and_persona.py` |
-| 76.1 | the facts ledger counts the pyforge-pipeline-workbench unit's own lines and epics | none observed |
+| 76.1 | the facts ledger counts the pyforge-pipeline-workbench unit's own lines and e... | none observed |
 | 76.2 | a deck tells what the product is and that nothing of it is built yet | none observed |
 | 76.3 | a poster carries the product's whole subject, and a slide deck is derived fro... | none observed |
 | 76.4 | an executive summary and the export set carry the product's own figures | none observed |

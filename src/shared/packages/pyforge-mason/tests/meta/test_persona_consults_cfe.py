@@ -521,6 +521,7 @@ def test_agent_instruction_notes_name_pyforge_mason_as_an_skf_skill():
 _NOT_MASON_STORIES = {
     "54de38fab4": "deferral burn-down 'clear the red preflight lanes': every station's lane repairs in one commit",
     "ce17df0200": "deferral burn-down 'the last eleven quick fixes': steward platform tests beside mason fixes",
+    "dd2a779081": "canonical follow-up pixi 0.87.0 bump: registered pin sites include platform Containerfiles beside mason's engine range",
 }
 
 

@@ -751,3 +751,55 @@ def test_71_15_the_waiter_inherits_the_run_s_base_and_its_argv_is_unchanged(tmp_
     assert json.loads((tmp_path / "receipts" / f"{SHA}@{EXECUTION}.json").read_text(encoding="utf-8"))["base"] == (
         EXECUTION
     )
+
+
+@pytest.mark.parametrize(
+    ("code", "posted"),
+    [
+        (preflight_receipt.EXIT_POSTED, True),
+        (preflight_receipt.EXIT_NOT_POSTED, False),
+        (preflight_receipt.EXIT_NO_RECEIPT, False),
+    ],
+)
+@pytest.mark.parametrize("spelling", [("--json",), ("--format", "json")])
+def test_receipt_post_json_is_its_outcome_on_stdout_with_its_exit_code(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    spelling: tuple[str, ...],
+    code: int,
+    posted: bool,
+) -> None:
+    """Steward Story 22.9: every outcome of ``receipt post`` is a verdict, so under JSON it is one object on stdout;
+    the reason it was not posted stays on stderr, as in text."""
+    from pyforge.steward.cli import main
+
+    deps = _deps(tmp_path, FakeGh())
+    monkeypatch.setattr(preflight_receipt, "ReceiptDeps", lambda: deps)
+    monkeypatch.setattr(preflight_receipt, "post_recorded", lambda *_a, **_k: code)
+    argv = ["preflight", "receipt", "post", "--sha", SHA]
+    assert main([*argv, *spelling]) == code
+    out = capsys.readouterr().out
+    payload = json.loads(out)
+    assert {k: payload[k] for k in ("ok", "sha", "context", "posted")} == {
+        "ok": posted,
+        "sha": SHA,
+        "context": preflight_receipt.CONTEXT,
+        "posted": posted,
+    }
+    assert main(argv) == code
+    text = capsys.readouterr()
+    assert (text.out if posted else text.err) == f"{payload['message']}\n"
+
+
+def test_receipt_post_json_without_a_record_keeps_the_reason_on_stderr(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from pyforge.steward.cli import main
+
+    deps = _deps(tmp_path, FakeGh())
+    monkeypatch.setattr(preflight_receipt, "ReceiptDeps", lambda: deps)
+    assert main(["preflight", "receipt", "post", "--sha", SHA, "--json"]) == preflight_receipt.EXIT_NO_RECEIPT
+    captured = capsys.readouterr()
+    assert json.loads(captured.out)["posted"] is False
+    assert "no receipt recorded against base" in captured.err
