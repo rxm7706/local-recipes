@@ -13646,3 +13646,35 @@ So:
 Out of scope: syncing Claude memory (the entry above), and everything the product's Dream holds.
 
 Owner `spec-pyforge-steward` (STEWRD-CAP-217, Epic 211; a Spec unit `pyforge-machine-setup` joins the station).
+
+## 2026-12-27 — Every station's commands run from the session default, follow one contract, and the cheat sheet lists them all
+
+The operator, reading the station cheat sheet the same day: "the station cheat sheet - not having all the commands is not
+helpful", and "we should figure out how to fix it, update it and make a real cheat sheet". Then: "is it strange that
+pyforge-warden and pyforge-atlas need a full enviornment for their CLI - while all the rest need only the thin pyforge-guild -
+is a redesign needed", and "since we are making changes to CLIs - we should do the required analysis, research, design and
+architecture overview to fix all CLI, MCP and the cheapseeet". The lead measured the surface: ten console scripts with 185 leaf
+commands, eleven MCP servers, and a cheat sheet that showed seven top-level help blocks and no leaf, no MCP tool, and a
+placeholder for warden and atlas. From `pyforge-guild`, `pyforge warden` and `pyforge atlas` exit 2.
+
+The operator approved the design on 2026-12-27 and ruled on each choice:
+
+- **Warden's runtime joins `pyforge-guild`.** Its reason to stay out (a 2026-09-16 clash of `osv-scanner` ranges with the old
+  factory environment) no longer holds: warden and the guild share the `estate` solve group, and the lock moves no version.
+- **The front door runs a roster station that is not installed here in that station's own environment,** as a kill switch that
+  is on unless the flags tree turns it off ("on_guarded"): only an environment already installed, `--frozen`, the station's exit
+  code passed through, one line naming the environment, never a second re-run.
+- **Atlas's command line loads without Kedro,** and Atlas's heavy run-dependencies leave its package ("split"), so the guild
+  carries its front alone; the work still runs in `-e pyforge-atlas`.
+- **One command contract, held by a check:** `<station> <verb>` or `<station> <noun> <verb>`, which every command already
+  follows, and every command takes `--format text|json` with `--json` as its alias, but for a command whose output is another
+  program's. All of it in pull request 60, the roughly seventy commands that lack the flags included ("why not do them both
+  here -- making things consistent for CLI, MCP and the station is good cleanup while we are touching CLI, MCP and
+  Enviornments right now").
+- **The cheat sheet lists every command of every station and every MCP server's tools,** rendered live in `pyforge-guild`.
+
+Not changed: no command is renamed; all of Atlas does not join the guild (the operator's decision of 2026-09-28 stands).
+
+Owner `spec-pyforge-steward` (UNIFY-CAP-5, Epic 22) for the guild and the contract; the front door's re-run is marshal's
+(CORE-CAP-11), Atlas's front is atlas's, each station's flags its own, and the cheat sheet doctor's (DOCTOR-CAP-84, Epic 30).
+Each station's Dream records its part.
