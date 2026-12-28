@@ -512,6 +512,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
     mode: rebuild
     state: planned
+    note: built by atlas Story 33.3 (done 2026-12-27); modes.md rule 10
   - id: DOCTOR-CAP-1
     spec: pyforge-doctor
     station: pyforge-doctor

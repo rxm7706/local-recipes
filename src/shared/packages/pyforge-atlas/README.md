@@ -48,7 +48,7 @@ pixi run -e pyforge-atlas pyforge atlas run --pipelines core    # one pipeline
 pixi run -e pyforge-atlas pyforge atlas run --pipelines core,vcs_health
 pixi run -e pyforge-atlas pyforge atlas run                     # the whole __default__ DAG
 pixi run -e pyforge-atlas pyforge atlas                         # lists the commands, runs nothing
-pixi run -e pyforge-atlas pyforge-atlas ipython                 # interactive: call the binary directly
+pixi run -e pyforge-atlas pyforge-atlas ipython                 # interactive (pyforge atlas ipython works too)
 ```
 
 The unified `pyforge` front door runs the station binary with captured output

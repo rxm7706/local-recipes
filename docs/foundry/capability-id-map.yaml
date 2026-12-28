@@ -3894,7 +3894,7 @@ capabilities:
     ledger: "pyforge-atlas:CAP-74"
     cited_as: ["spec-pyforge-atlas CAP-74", "spec-pyforge-atlas:CAP-74", "pyforge-atlas:CAP-74"]
     handle: "atlas installs as its front alone, with its pipeline engine as an extra beside it"
-    marker: "(ready 2026-12-27)"
+    marker: "(shipped 2026-12-27)"
     provenance: "the station Dream `docs/dreams/pyforge-atlas.md`, entry 2026-12-27, Atlas installs as its front alone"
   - id: "DOCTOR-CAP-1"
     spec: "pyforge-doctor"

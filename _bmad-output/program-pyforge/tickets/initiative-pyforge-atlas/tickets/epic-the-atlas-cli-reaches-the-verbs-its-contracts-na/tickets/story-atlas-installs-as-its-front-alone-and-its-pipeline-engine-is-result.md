@@ -1,7 +1,7 @@
 ---
 title: "Atlas installs as its front alone, and its pipeline engine is an extra"
 ticket: 3
-status: in-review
+status: done
 baseline_revision: "cea7c3f18970bf6819dd4c423393d4d58842f1e7"
 ---
 
@@ -41,3 +41,17 @@ test went red. Each finding and what it got:
 | `docs/reference/station-cheat-sheet.md:25` is stale at `3d58bbb9e` | low | regenerated in `77903a5c8`; the commits land together in PR 60 |
 | `engine_installed()` probes only `kedro` | info | kept: a partial extra fails in Kedro's own import, as any broken install does |
 | A re-run passes back the child's exit code, which may fall outside 0/1/2/130 | info | kept: the core front door does the same (CORE-CAP-18) |
+
+**Review 2, 2026-12-27, an independent session: PASS.** Every review-1 answer held; with `3d58bbb9e`'s
+`cli_front.py` swapped into a scratch copy, only `test_a_re_run_that_cannot_launch_fails_in_one_line` reds; the
+skill's anchors read right; the eleven commands exit 0. Each finding and what it got:
+
+| Finding | Severity | Answer |
+| --- | --- | --- |
+| `contract.md`'s `pyforge atlas` exit row does not name `1` for a re-run that cannot launch | low | named |
+| The skill's Architecture bullet and exit-code paragraph do not name the front | info | both name it |
+| The skill's `pyforge-atlas ipython  # the pyforge front door has no stdin` is stale | info | now `pyforge atlas ipython`: piped `print("stdin-ok")` reaches the shell through the front door; the README's comment on the same line no longer says the binary is needed |
+| `returncode == 1` alone would pass under the revert | info | kept: the `Traceback` assertion catches it, as the mutation showed |
+| Kedro's INFO banner precedes `run --help` | info | kept: Kedro's own behaviour |
+
+Done 2026-12-27: ATLAS-CAP-74 shipped (`scripts/bmad_v7_fold.py --ship`).

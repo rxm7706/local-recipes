@@ -177,7 +177,8 @@ here — that remains `conda-forge-expert`.
 
 Exit codes (`contract.md` § *Exit codes*; the frozen domain is spec-pyforge-atlas:CAP-13):
 `pyforge atlas` exits `0` on success and `--version`, `2` on a kill-switch refusal
-before Kedro runs, and otherwise Click's own codes (`1` a failed or aborted command,
+before Kedro runs; without the `kedro` extra the front exits `2` on an unknown verb or a verb it cannot re-run, `1`
+when the re-run cannot launch, and a re-run's own code; and otherwise Click's own codes (`1` a failed or aborted command,
 `2` usage). The station's gate domain is `0` pass, `1` policy fail (an indeterminate
 result maps to `1`), `2` error, `130` interrupted.
 
@@ -192,7 +193,8 @@ mirror of the eight MCP-triggerable pipelines (`core`, `vcs_health`, `pypi_intel
 
 ## Architecture at a Glance
 
-- **CLI** — `main` intercepts `--version`, then Kedro's project command group
+- **CLI** — `main` intercepts `--version`, then Kedro's project command group through the one adapter,
+  `engine_kedro.py`, or, without the `kedro` extra, the front, `cli_front.py`
   [AST:src/pyforge/atlas/__main__.py:L14-L62].
 - **MCP** — thin tools over Kedro session/catalog; not `kedro-mcp`
   [SRC:src/pyforge/atlas/mcp/__init__.py:L1-L21]; registered by the official
@@ -206,7 +208,7 @@ mirror of the eight MCP-triggerable pipelines (`core`, `vcs_health`, `pypi_intel
 pyforge atlas --version
 pyforge atlas run --pipelines <name>[,<name>…]
 pyforge atlas run
-pyforge-atlas ipython          # the binary directly: the pyforge front door has no stdin
+pyforge atlas ipython
 pyforge atlas package
 ```
 
