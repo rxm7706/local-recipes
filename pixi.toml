@@ -1507,7 +1507,7 @@ description = "Generator: regenerates docs/reference/skills-catalog.md from the 
 cmd = "python scripts/docs_skills_catalog.py"
 
 [feature.guild-tasks.tasks.docs-station-cli]
-description = "Generator: regenerates docs/reference/station-cheat-sheet.md from each PyForge station's own pyproject.toml [project.scripts] entry, its live --help text (captured only for a station resolvable on PATH in the CURRENT environment — a station that is not gets a deterministic note instead of a cross-env pixi invocation, as the script's docstring says), and whether pixi.toml's feature.pyforge-guild composes it (Story 30.3, DOCTOR-CAP-84). Run under -e pyforge-guild, which carries all eight stations. -- --check reports staleness (exit 1) without writing."
+description = "Generator: regenerates docs/reference/station-cheat-sheet.md from each PyForge station's own pyproject.toml [project.scripts] entry, every command below it (walked by pyforge.core.cli_tree), its live --help text (captured only for a station resolvable on PATH in the CURRENT environment — a station that is not gets a deterministic note instead of a cross-env pixi invocation, as the script's docstring says), and whether pixi.toml's feature.pyforge-guild composes it (Story 30.3, DOCTOR-CAP-84); then every MCP server and tool, read from source (Story 30.7). Run under -e pyforge-guild, which carries all eight stations. -- --check reports staleness (exit 1) without writing."
 cmd = "python scripts/docs_station_cli.py"
 
 [feature.guild-tasks.tasks.docs-roadmap]
