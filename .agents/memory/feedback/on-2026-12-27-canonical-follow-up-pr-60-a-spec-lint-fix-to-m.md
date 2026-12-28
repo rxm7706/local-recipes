@@ -5,6 +5,6 @@ metadata:
   type: feedback
 ---
 
-On 2026-12-27 (canonical follow-up, PR 60) a spec-lint fix to MARSHL-CAP-41/42 on epic-marshal-runs-on-the-ticket-tree was refused by the container-ticket guard. The guard allows a derived-line edit once a (decision) entry has been appended since HEAD to the .memlog.md in that ticket's own folder, the initiative memlog does not count. How to apply: run the bmad-agent-po memlog.py append --workspace <ticket folder> --type decision with the reason, then edit the line.
+On 2026-12-27 (canonical follow-up, PR 60) a spec-lint fix to MARSHL-CAP-41/42 on epic-marshal-runs-on-the-ticket-tree was refused by the container-ticket guard. The guard allows a derived-line edit once a (decision) entry has been appended since HEAD to the .memlog.md in that ticket's own folder, the initiative memlog does not count. How to apply: append a decision entry through bmad-agent-po to the memlog in the ticket folder, giving the reason, then edit the line.
 
-Enforcement: hook — .agents/hooks/pre-shell.py container-ticket hand-edit guard
+Enforcement: hook — direct-write-governed-path
