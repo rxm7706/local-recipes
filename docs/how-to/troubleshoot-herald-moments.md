@@ -12,7 +12,7 @@ sources:
   - src/shared/packages/pyforge-herald/web/package.json
   - src/shared/packages/pyforge-herald/web/src
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/deferred-work-ledger.md
-verified: 2026-12-19
+verified: 2026-12-28
 ---
 
 # How to troubleshoot Herald's progress, claims and notices
@@ -162,7 +162,7 @@ $ herald progress --date-range "2026-08-01"
 herald: InvalidDateRangeError: Invalid date format: '2026-08-01'; expected <start>..<end> as YYYY-MM-DD..YYYY-MM-DD
 ```
 
-`--json`/`-j` (on `progress`, `success`, `notice`, `notice list` and `scheduler run`) switches output to machine-readable JSON: NDJSON for list-shaped output, a single JSON object for single-record output, and a single JSON object on stderr for any error on those paths:
+`--json`/`-j` (on `progress`, `success` and each of its verbs, `notice` and each of its verbs, `scheduler run`, and the `deck` verbs; `--format json` is the same switch) switches output to machine-readable JSON: NDJSON for list-shaped output, a single JSON object for single-record output, and a single JSON object on stderr for any error on those paths:
 
 ```
 $ herald progress --date-range "2026-08-01" --json
