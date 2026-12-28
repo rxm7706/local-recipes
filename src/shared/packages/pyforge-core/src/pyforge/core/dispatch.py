@@ -8,10 +8,17 @@ duty logic stays in the station packages.
 The child is the station's own CLI, so it runs as that CLI would (steward Story
 133.4): it inherits this process's stdin, stdout and stderr, and its script is
 the one beside the running interpreter when there is one, before ``PATH``.
+
+A roster station that is not installed here runs in its own environment when
+that environment is installed in the same pixi workspace (marshal Story 71.2,
+CORE-CAP-18): ``pixi run --as-is`` changes no environment and no lock, and the
+child's exit code is the front door's. Otherwise the refusal of CORE-CAP-11.
 """
 
 from __future__ import annotations
 
+import os
+import shutil
 import sys
 import tomllib
 from collections.abc import Mapping, Sequence
@@ -50,9 +57,23 @@ NOUN_ALIASES: dict[str, str] = {
 # marshal Story 110.1 (FTFLAG-CAP-7): the kill switch for CAP-11, spelled literally.
 FRONT_DOOR_ENVIRONMENT_FLAG_KEY = "pyforge.marshal.front_door_environment"
 
+# marshal Story 71.2 (CORE-CAP-18): the kill switch for the re-run, spelled literally.
+FRONT_DOOR_RERUN_FLAG_KEY = "pyforge.marshal.front_door_rerun"
+
+#: Set on a re-run's child, whose own front door then refuses instead of re-running again.
+RERUN_GUARD_ENV = "PYFORGE_FRONT_DOOR_RERUN"
+
 
 class DispatchError(PyforgeError):
     """Unknown station token or missing primary console script."""
+
+
+class NotInstalledError(DispatchError):
+    """A roster station that is not installed in this environment (CORE-CAP-11)."""
+
+    def __init__(self, station: str) -> None:
+        super().__init__(_not_installed_message(station))
+        self.station = station
 
 
 def station_token_from_dist_name(dist_name: str) -> str:
@@ -181,7 +202,7 @@ def dispatch_argv(
     # marshal Story 110.1 (FTFLAG-CAP-7; CORE-CAP-11): the kill switch for
     # the environment-naming refusal. OFF reads an uninstalled roster station as unknown, as before CAP-11.
     if station in roster.STATIONS and kill_switch_on(FRONT_DOOR_ENVIRONMENT_FLAG_KEY):
-        raise DispatchError(_not_installed_message(station))
+        raise NotInstalledError(station)
     known = ", ".join(sorted(mapping)) or "(none installed)"
     raise DispatchError(f"unknown station {station!r}; known: {known}")
 
@@ -213,6 +234,32 @@ def _beside_interpreter(script: str) -> str:
     return str(candidate) if candidate.is_file() else script
 
 
+def rerun_argv(station: str, rest: Sequence[str], environ: Mapping[str, str] | None = None) -> list[str] | None:
+    """``pixi run --as-is … -e <env> pyforge <station> <rest…>``, or ``None`` when the station cannot run there.
+
+    It runs there only inside a pixi workspace (the variables ``pixi run`` sets in ``environ``, default
+    ``os.environ``), only when the station's environment is already installed in it, and only when this process is not
+    itself a re-run.
+    """
+    if (os.environ if environ is None else environ).get(RERUN_GUARD_ENV):
+        return None
+    root = (os.environ if environ is None else environ).get("PIXI_WORKSPACE_ROOT") or (
+        os.environ if environ is None else environ
+    ).get("PIXI_PROJECT_ROOT")
+    manifest = (os.environ if environ is None else environ).get("PIXI_WORKSPACE_MANIFEST") or (
+        os.environ if environ is None else environ
+    ).get("PIXI_PROJECT_MANIFEST")
+    if not root or not manifest or not Path(manifest).is_file():
+        return None
+    env = roster.long_form(station)
+    if not (Path(root) / ".pixi" / "envs" / env / "conda-meta").is_dir():
+        return None
+    pixi = (os.environ if environ is None else environ).get("PIXI_EXE") or shutil.which("pixi")
+    if not pixi:
+        return None
+    return [pixi, "run", "--as-is", "--manifest-path", manifest, "-e", env, "pyforge", station, *rest]
+
+
 def main(
     argv: Sequence[str] | None = None,
     *,
@@ -220,11 +267,31 @@ def main(
     script_map: Mapping[str, str] | None = None,
     packages_root: Path | None = None,
     cwd: Path | None = None,
+    environ: Mapping[str, str] | None = None,
 ) -> int:
     args = list(sys.argv if argv is None else argv)
     workdir = cwd if cwd is not None else Path.cwd()
+    child_env: dict[str, str] | None = None
     try:
         child = dispatch_argv(args, script_map=script_map, packages_root=packages_root)
+    except NotInstalledError as exc:
+        rerun = None
+        try:
+            switch_on = kill_switch_on(FRONT_DOOR_RERUN_FLAG_KEY)
+        except UnknownEnvironmentError as bad:
+            print(str(bad), file=sys.stderr)
+            return EXIT_USAGE
+        if switch_on:
+            rerun = rerun_argv(exc.station, args[2:], environ)
+        if rerun is None:
+            print(str(exc), file=sys.stderr)
+            return EXIT_USAGE
+        print(
+            f"pyforge: {exc.station} is not installed here; running it in -e {roster.long_form(exc.station)}",
+            file=sys.stderr,
+        )
+        child = rerun
+        child_env = {**os.environ, RERUN_GUARD_ENV: "1"}
     except DispatchError as exc:
         print(str(exc), file=sys.stderr)
         return EXIT_USAGE
@@ -232,13 +299,14 @@ def main(
         # A bad PYFORGE_ENVIRONMENT, met reading the front-door kill switch: one line, never a traceback.
         print(str(exc), file=sys.stderr)
         return EXIT_USAGE
-    child[0] = _beside_interpreter(child[0])
+    if child_env is None:
+        child[0] = _beside_interpreter(child[0])
     try:
         if process is None:
             # The child's output is not captured: flush ours first so the two stay in order.
             sys.stdout.flush()
             sys.stderr.flush()
-            result = PosixProcess().run(child, cwd=workdir, inherit_stdio=True)
+            result = PosixProcess().run(child, cwd=workdir, inherit_stdio=True, env=child_env)
         else:
             result = process.run(child, cwd=workdir)
     except ProcessError as exc:

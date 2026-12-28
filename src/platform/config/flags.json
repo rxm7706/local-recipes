@@ -825,6 +825,21 @@
         "cleanup_by": "2027-01-24"
       }
     },
+    "pyforge.marshal.front_door_rerun": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "71-2-the-front-door-runs-a-roster-station-that-is-not-installed-here-in-its-own-environment",
+        "created": "2026-12-27",
+        "on_everywhere": "2026-12-27",
+        "cleanup_by": "2027-03-27"
+      }
+    },
     "pyforge.marshal.loop_homes": {
       "state": "ENABLED",
       "variants": {

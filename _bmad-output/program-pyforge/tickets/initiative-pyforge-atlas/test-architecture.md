@@ -5,7 +5,7 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: atlas
-source_fingerprint: 0070b97dc023db63
+source_fingerprint: 7ed5997c2f15860b
 story_count: 198
 test_file_count: 199
 coverage_target_unit: ">=80%"
@@ -25,7 +25,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - **Test files inventoried:** 199 under `src/shared/packages/pyforge-atlas/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `0070b97dc023db63`
+- **Source fingerprint:** `7ed5997c2f15860b`
 
 ## Risk Assessment
 

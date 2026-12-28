@@ -11,3 +11,14 @@ after = []
 hitl = false
 risk = "low"
 v6_key = "71-1-the-front-door-names-the-environment-a-roster-station-runs-in"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The front door runs a roster station that is not installed here in its own environment"
+description = "`pyforge atlas …` from the session default to run in `-e pyforge-atlas` when that environment is installed, instead of exiting 2"
+verify = "inside a workspace where the station's environment is installed, the front door runs `pixi run --as-is … -e <env> pyforge <station> …` and returns its exit code; not installed, outside a workspace, no pixi, already a re-run or the switch off, it refuses as CORE-CAP-11 says"
+covers = ["CORE-CAP-18", "MARSHL-REQ-272", "MARSHL-REQ-226"]
+after = [1]
+hitl = false
+risk = "medium"

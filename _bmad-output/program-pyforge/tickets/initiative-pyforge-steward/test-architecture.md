@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: 82a67a752cb4cc18
-story_count: 1097
-test_file_count: 218
+source_fingerprint: 9964a8b804775069
+story_count: 1098
+test_file_count: 216
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 1097
+- **Stories parsed:** 1098
 - **Epics parsed:** 225
-- **Test files inventoried:** 218 under `src/shared/packages/pyforge-steward/tests/`
+- **Test files inventoried:** 216 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `82a67a752cb4cc18`
+- **Source fingerprint:** `9964a8b804775069`
 
 ## Risk Assessment
 
@@ -290,7 +290,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/meta/test_five_tier_check.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_flag_provider_leak_order.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_guild_covers_name_enforcing_work.py` | meta | 166.4 |
-| `src/shared/packages/pyforge-steward/tests/meta/test_guild_environment_stations.py` | meta | none observed |
+| `src/shared/packages/pyforge-steward/tests/meta/test_guild_environment_stations.py` | meta | 22.2 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_invariants.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_lint_types_bmad_scripts.py` | meta | 93.2, 164.2, 165.11, 166.5 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_lint_types_django_tables.py` | meta | none observed |
@@ -328,9 +328,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/meta/test_workflow_path_filters_match.py` | meta | 124.2 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_workflows_have_no_duplicate_keys.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_workspace_lock_sentinels_are_ignored.py` | meta | none observed |
-| `src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_conversion.py` | unit | 164.3 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_fold.py` | unit | 164.4, 164.10, 167.1 |
-| `src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_fold_guild.py` | unit | 164.10 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_bootstrap.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_bootstrap_machine_baseline.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_bootstrap_mcp_config.py` | unit | none observed |
@@ -592,6 +590,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 21.5 | Front door queries the supervisor | none observed |
 | 21.6 | A start tool with no work behind it says so | none observed |
 | 22.1 | pyforge dispatches without reimplementing | none observed |
+| 22.2 | Warden runs from the session default environment | `src/shared/packages/pyforge-steward/tests/meta/test_guild_environment_stations.py` |
 | 23.1 | Same URL, different rows | none observed |
 | 24.1 | CloudEvents on redis-broker | none observed |
 | 24.2 | Cascades halt; adapters validate | none observed |
@@ -1122,14 +1121,14 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 163.1 | estate verify holds the Guild to 3 GiB | `src/shared/packages/pyforge-steward/tests/unit/test_estate_verify.py` |
 | 164.1 | the installed BMAD skills come from one module set, and a committed lock reco... | none observed |
 | 164.2 | v7 setup runs from tracked answers, the v6 leftovers go, and every override r... | `src/shared/packages/pyforge-steward/tests/meta/test_lint_types_bmad_scripts.py`, `src/shared/packages/pyforge-steward/tests/unit/test_estate.py`, `src/shared/packages/pyforge-steward/tests/unit/test_suite_wired_class_predicates.py` |
-| 164.3 | the eight projects become one program tree, by a tracked script and a verifie... | `src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_conversion.py` |
+| 164.3 | the eight projects become one program tree, by a tracked script and a verifie... | none observed |
 | 164.4 | 164.4: Each station's Specs fold into its initiative, the citations are repai... | `src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_fold.py`, `src/shared/packages/pyforge-steward/tests/unit/test_cutover_ledger.py`, `src/shared/packages/pyforge-steward/tests/unit/test_cutover_ledger_check.py` |
 | 164.5 | the bmad-method pin lifts to 7.2.0 with its policy row, the lock and environm... | `src/shared/packages/pyforge-steward/tests/meta/test_bmad_method_pin.py`, `src/shared/packages/pyforge-steward/tests/unit/test_suite_pipeline_truth.py` |
 | 164.6 | the suite's members follow the v7 set, and its metapackage builds on v7 | `src/shared/packages/pyforge-steward/tests/meta/test_adoption_register.py`, `src/shared/packages/pyforge-steward/tests/unit/test_suite_pipeline_truth.py`, `src/shared/packages/pyforge-steward/tests/unit/test_suite_wired_class_predicates.py` |
 | 164.7 | Skill Forge 12 runs beside v7, and the station briefs still validate | `src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py`, `src/shared/packages/pyforge-steward/tests/unit/test_skill_forge_beside_v7.py` |
 | 164.8 | the execution branch's procedure is one how-to page, and a check holds planni... | none observed |
 | 164.9 | every skill is a real folder under `.agents/skills/`, and each harness folder... | `src/shared/packages/pyforge-steward/tests/meta/test_no_station_assumes_local_recipes.py`, `src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py` |
-| 164.10 | 164.10: The four governance Specs become the ninth initiative | `src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_fold.py`, `src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_fold_guild.py` |
+| 164.10 | 164.10: The four governance Specs become the ninth initiative | `src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_fold.py` |
 | 164.11 | every filter and surface that named a skill path names the real tree | `src/shared/packages/pyforge-steward/tests/meta/test_cfe_regression_net_paths.py`, `src/shared/packages/pyforge-steward/tests/meta/test_skill_path_filters.py`, `src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_selection.py` |
 | 164.12 | the conda-forge-expert skill works from the real tree, with one data directory | none observed |
 | 164.13 | nothing writes a real folder into a harness folder | `src/shared/packages/pyforge-steward/tests/unit/test_provision_module.py`, `src/shared/packages/pyforge-steward/tests/unit/test_skill_forge_writes_the_one_tree.py`, `src/shared/packages/pyforge-steward/tests/unit/test_skill_writers_keep_one_tree.py`, `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_apply.py` |

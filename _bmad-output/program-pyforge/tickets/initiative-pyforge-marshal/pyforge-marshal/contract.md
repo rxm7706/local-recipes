@@ -149,8 +149,8 @@ Every string constant in a marshal module shaped `pyforge.<station>.<key>` that 
 too, though no marshal module holds the string (Story 115.4, spec-pyforge-marshal:MARSHL-CAP-208). The flags themselves live
 in `src/platform/config/flags.json`, read through `pyforge.core.flags`; most marshal keys are the Epic 110 kill
 switches (spec-feature-flag-governance), and a verb whose switch is off stays listed and exits with the usage code.
-`pyforge.marshal.front_door_environment` is marshal-owned but read by `pyforge.core.dispatch`, so it belongs to the
-core contract, not this table.
+`pyforge.marshal.front_door_environment` and `pyforge.marshal.front_door_rerun` are marshal-owned but read by
+`pyforge.core.dispatch`, so they belong to the core contract, not this table.
 
 | Key | What it gates |
 |---|---|

@@ -209,8 +209,9 @@ def test_installed_warden_still_dispatches():
 
 
 def test_main_roster_not_installed_is_usage(capsys):
+    """Outside a pixi workspace (an empty environment), so the re-run of Story 71.2 cannot apply."""
     proc = _FakeProcess()
-    code = main(["pyforge", "warden", "--help"], process=proc, script_map=GUILD_FIVE)
+    code = main(["pyforge", "warden", "--help"], process=proc, script_map=GUILD_FIVE, environ={})
     assert code == EXIT_USAGE
     assert proc.calls == []
     err = capsys.readouterr().err
@@ -328,3 +329,110 @@ def test_main_bad_environment_is_one_line_and_the_usage_code(tmp_path, monkeypat
     assert "PYFORGE_ENVIRONMENT 'bogus'" in err
     assert "Traceback" not in err
     assert os.environ["PYFORGE_ENVIRONMENT"] == "bogus"
+
+
+# --- marshal Story 71.2 (CORE-CAP-18): a roster station that is not installed here runs in its own environment ------
+
+
+def _workspace(tmp_path: Path, *installed: str) -> dict[str, str]:
+    """A pixi workspace with each named environment installed, and the variables ``pixi run`` sets inside it."""
+    manifest = tmp_path / "pixi.toml"
+    manifest.write_text("[workspace]\n", encoding="utf-8")
+    for env in installed:
+        (tmp_path / ".pixi" / "envs" / env / "conda-meta").mkdir(parents=True)
+    return {
+        "PIXI_WORKSPACE_ROOT": str(tmp_path),
+        "PIXI_WORKSPACE_MANIFEST": str(manifest),
+        "PIXI_EXE": "/opt/pixi/bin/pixi",
+    }
+
+
+def test_main_reruns_a_station_whose_environment_is_installed(tmp_path, capsys):
+    environ = _workspace(tmp_path, "pyforge-atlas")
+    proc = _FakeProcess(ProcessResult(returncode=5, stdout="", stderr=""))
+    code = main(
+        ["pyforge", "atlas", "run", "--pipelines", "x"],
+        process=proc,
+        script_map=GUILD_FIVE,
+        cwd=tmp_path,
+        environ=environ,
+    )
+    assert code == 5, "the station's exit code passes through"
+    assert proc.calls == [
+        (
+            [
+                "/opt/pixi/bin/pixi",
+                "run",
+                "--as-is",
+                "--manifest-path",
+                str(tmp_path / "pixi.toml"),
+                "-e",
+                "pyforge-atlas",
+                "pyforge",
+                "atlas",
+                "run",
+                "--pipelines",
+                "x",
+            ],
+            tmp_path,
+        )
+    ]
+    err = capsys.readouterr().err
+    assert err.count("\n") == 1
+    assert "-e pyforge-atlas" in err
+
+
+@pytest.mark.parametrize(
+    ("why", "installed", "drop", "extra"),
+    [
+        ("its environment is not installed", (), (), {}),
+        ("outside a pixi workspace", ("pyforge-atlas",), ("PIXI_WORKSPACE_ROOT", "PIXI_WORKSPACE_MANIFEST"), {}),
+        ("already a re-run", ("pyforge-atlas",), (), {"PYFORGE_FRONT_DOOR_RERUN": "1"}),
+    ],
+)
+def test_main_refuses_as_before_when_it_cannot_rerun(tmp_path, capsys, why, installed, drop, extra):
+    environ = {k: v for k, v in _workspace(tmp_path, *installed).items() if k not in drop} | extra
+    proc = _FakeProcess()
+    code = main(["pyforge", "atlas", "run"], process=proc, script_map=GUILD_FIVE, cwd=tmp_path, environ=environ)
+    assert code == EXIT_USAGE, why
+    assert proc.calls == [], why
+    assert "station 'atlas' is not installed in this environment" in capsys.readouterr().err
+
+
+def test_main_refuses_when_no_pixi_can_be_found(tmp_path, monkeypatch):
+    environ = _workspace(tmp_path, "pyforge-atlas")
+    del environ["PIXI_EXE"]
+    monkeypatch.setattr(dispatch_module.shutil, "which", lambda name: None)
+    proc = _FakeProcess()
+    assert main(["pyforge", "atlas", "run"], process=proc, script_map=GUILD_FIVE, environ=environ) == EXIT_USAGE
+    assert proc.calls == []
+
+
+def test_main_refuses_when_the_rerun_switch_is_off(tmp_path, monkeypatch):
+    tree = tmp_path / "flags.json"
+    off = {"state": "ENABLED", "variants": {"on": True, "off": False}, "defaultVariant": "off"}
+    tree.write_text(json.dumps({"flags": {dispatch_module.FRONT_DOOR_RERUN_FLAG_KEY: off}}), encoding="utf-8")
+    monkeypatch.setenv("PYFORGE_FLAGS_PATH", str(tree))
+    proc = _FakeProcess()
+    code = main(
+        ["pyforge", "atlas", "run"], process=proc, script_map=GUILD_FIVE, environ=_workspace(tmp_path, "pyforge-atlas")
+    )
+    assert code == EXIT_USAGE
+    assert proc.calls == []
+
+
+def test_the_rerun_child_carries_the_guard_and_its_exit_code(tmp_path):
+    fake_pixi = _child_script(
+        tmp_path,
+        "import os, sys\nprint(os.environ.get('PYFORGE_FRONT_DOOR_RERUN'), *sys.argv[1:])\nraise SystemExit(7)\n",
+    )
+    environ = _workspace(tmp_path, "pyforge-atlas") | {"PIXI_EXE": str(fake_pixi)}
+    code = (
+        "import json, sys\n"
+        "from pyforge.core.dispatch import main\n"
+        "raise SystemExit(main(['pyforge', 'atlas', 'run'], script_map={}, environ=json.loads(sys.argv[1])))\n"
+    )
+    done = subprocess.run([REAL_PYTHON, "-c", code, json.dumps(environ)], capture_output=True, text=True, check=False)
+    assert done.returncode == 7, done.stderr
+    assert done.stdout.startswith("1 run --as-is --manifest-path ")
+    assert done.stdout.rstrip().endswith("-e pyforge-atlas pyforge atlas run")

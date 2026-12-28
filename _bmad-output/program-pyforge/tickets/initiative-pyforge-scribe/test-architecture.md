@@ -5,7 +5,7 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: scribe
-source_fingerprint: a9e20560d818750f
+source_fingerprint: a889015d99f8adcd
 story_count: 183
 test_file_count: 44
 coverage_target_unit: ">=80%"
@@ -25,7 +25,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - **Test files inventoried:** 44 under `src/shared/packages/pyforge-scribe/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `a9e20560d818750f`
+- **Source fingerprint:** `a889015d99f8adcd`
 
 ## Risk Assessment
 
@@ -123,7 +123,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-scribe/tests/meta/test_no_store_path_literals.py` | meta | 44.1, 45.3 |
 | `src/shared/packages/pyforge-scribe/tests/meta/test_package_metadata_matches_estate.py` | meta | 33.2 |
 | `src/shared/packages/pyforge-scribe/tests/meta/test_promotion_lag_is_advisory.py` | meta | none observed |
-| `src/shared/packages/pyforge-scribe/tests/meta/test_public_contract.py` | meta | 31.1, 44.4 |
+| `src/shared/packages/pyforge-scribe/tests/meta/test_public_contract.py` | meta | 31.1, 44.4, 52.1 |
 | `src/shared/packages/pyforge-scribe/tests/meta/test_secret_scan_reads_the_declared_table.py` | meta | none observed |
 | `src/shared/packages/pyforge-scribe/tests/meta/test_sentinel_intake.py` | meta | 40.1, 44.11 |
 | `src/shared/packages/pyforge-scribe/tests/meta/test_skf_skill_ownership.py` | meta | 33.1, 44.11 |
@@ -282,7 +282,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 50.2 | the other four packs, and `.claude/docs/` is empty | none observed |
 | 51.1 | the registry and the check hold every pack to the tree | none observed |
 | 51.2 | the runbook, one set of marks, and the pages the check found behind | none observed |
-| 52.1 | recall answers from the packs | none observed |
+| 52.1 | recall answers from the packs | `src/shared/packages/pyforge-scribe/tests/meta/test_public_contract.py` |
 | 52.2 | the docs site publishes the catalog, each card and each snapshot | none observed |
 | 52.3 | the catalog says which tools have no pack | none observed |
 | 53.1 | Claude Code reads a nested `AGENTS.md` | none observed |

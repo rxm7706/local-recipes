@@ -2121,6 +2121,13 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: B-only
     note: built 2026-12-12 by Story 139.1 (done on the execution branch), so modes.md rule 10 replaces rule 7 in the landing change
+  - id: CORE-CAP-18
+    spec: pyforge-core
+    station: pyforge-marshal
+    heading: the front door runs a roster station that is not installed here in its own environment
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+    mode: rebuild
+    state: planned
   - id: MARSHL-CAP-1
     spec: pyforge-marshal
     station: pyforge-marshal
