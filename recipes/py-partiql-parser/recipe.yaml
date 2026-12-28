@@ -9,7 +9,7 @@ package:
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/p/py-partiql-parser/py_partiql_parser-${{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/p/py-partiql-parser/py_partiql_parser-${{ version }}.tar.gz
   sha256: 09cecf916ce6e3da2c050f0cb6106166de42c33d34a078ec2eb19377ea70389a
 
 build:
@@ -36,6 +36,7 @@ tests:
 
 about:
   homepage: https://github.com/getmoto/py-partiql-parser
+  repository: https://github.com/getmoto/py-partiql-parser
   license: MIT
   license_file: LICENSE
   summary: Pure Python PartiQL Parser
@@ -64,16 +65,18 @@ extra:
   cfe-on-conda-forge-feedstock: none
   cfe-forge-recipe-updates-needed: none
   cfe-forge-blocker-list: []
-  cfe-last-checked: 2026-08-16T18:55:43Z
-  cfe-generated-by-version: 8.81.0
-  cfe-generated-at-datetime: 2026-08-16T18:55:43Z
-  cfe-local-build-status: not-attempted
-  cfe-local-build-datetime: none
-  cfe-local-build-platform: none
-  cfe-local-build-tool: none
+  cfe-last-checked: 2026-12-28T09:55:11Z
+  cfe-generated-by-version: 8.110.4
+  cfe-generated-at-datetime: 2026-12-28T09:55:11Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-28T09:57:08Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
 ####
 # CFE comments
 # Header:
-#    # (agent rationale parks here, organized by recipe location — never
-#    # inline in the body; see SKILL.md "Never Add AI Comments Inline")
+#    # governed-analytics desktop profile (2026-12-28): not on conda-forge.
+#    # moto 5.2.7's `server` extra pins py-partiql-parser==0.6.3 (the latest),
+#    # so recipes/moto's moto-with-server output needs it. Pure Python, no
+#    # runtime dependencies (pyproject dependencies = []).
 ####

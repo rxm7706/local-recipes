@@ -4,7 +4,7 @@ schema_version: 1
 context:
   version: "5.2.7"
 
-package:
+recipe:
   name: moto
   version: ${{ version }}
 
@@ -15,40 +15,100 @@ source:
 build:
   number: 0
   noarch: python
-  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
-requirements:
-  host:
-    - python ${{ python_min }}.*
-    - pip
-    - setuptools >=40.6.0
-  run:
-    - python >=${{ python_min }}
-    - boto3 >=1.9.201
-    - botocore !=1.35.45,!=1.35.46,>=1.20.88
-    - cryptography >=35.0.0
-    - requests >=2.5
-    - xmltodict
-    - werkzeug !=2.2.0,!=2.2.1,>=0.5
-    - responses !=0.25.5,>=0.15.0
+outputs:
+  - package:
+      name: moto
+    build:
+      noarch: python
+      script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+        - pip
+        - setuptools >=40.6.0
+      run:
+        - python >=${{ python_min }}
+        - boto3 >=1.9.201
+        - botocore !=1.35.45,!=1.35.46,>=1.20.88
+        - cryptography >=35.0.0
+        - requests >=2.5
+        - xmltodict
+        - werkzeug !=2.2.0,!=2.2.1,>=0.5
+        - responses !=0.25.5,>=0.15.0
 
-    - aws-xray-sdk
-    - flask
-    - flask-cors
-    - jinja2
-    - joserfc
-    - jsondiff
-    - openapi-spec-validator
-    - pyparsing
-    - python-dateutil
-tests:
-  - python:
-      imports:
-        - moto
-      pip_check: true
-      python_version:
-        - ${{ python_min }}.*
-        - "*"
+        - aws-xray-sdk
+        - flask
+        - flask-cors
+        - jinja2
+        - joserfc
+        - jsondiff
+        - openapi-spec-validator
+        - pyparsing
+        - python-dateutil
+    tests:
+      - python:
+          imports:
+            - moto
+          pip_check: true
+          python_version:
+            - ${{ python_min }}.*
+            - "*"
+
+  - package:
+      name: moto-with-server
+    build:
+      noarch: python
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+      run:
+        - python >=${{ python_min }}
+        - ${{ pin_subpackage("moto", exact=True) }}
+        - antlr4-python3-runtime
+        - joserfc >=0.9.0
+        - jsonpath-ng
+        - docker-py >=3.0.0
+        - graphql-core
+        - pyyaml >=5.1
+        - cfn-lint >=0.40.0
+        - openapi-spec-validator >=0.5.0
+        - pyparsing >=3.0.7
+        - py-partiql-parser ==0.6.3
+        - aws-xray-sdk >=2.10.0
+        - flask !=2.2.0,!=2.2.1
+        - flask-cors
+    tests:
+      - requirements:
+          run:
+            - python ${{ python_min }}.*
+            - pip
+        script:
+          - moto_server --help
+          - pip check
+      - requirements:
+          run:
+            - python
+            - pip
+        script:
+          - moto_server --help
+          - pip check
+          - |
+            export AWS_ACCESS_KEY_ID=testing AWS_SECRET_ACCESS_KEY=testing AWS_DEFAULT_REGION=us-east-1
+            python - <<'PY'
+            import boto3
+            from moto.server import ThreadedMotoServer
+
+            server = ThreadedMotoServer(ip_address="127.0.0.1", port=5123)
+            server.start()
+            try:
+                s3 = boto3.client("s3", endpoint_url="http://127.0.0.1:5123")
+                s3.create_bucket(Bucket="desktop-profile")
+                s3.put_object(Bucket="desktop-profile", Key="probe", Body=b"ok")
+                assert s3.get_object(Bucket="desktop-profile", Key="probe")["Body"].read() == b"ok"
+            finally:
+                server.stop()
+            PY
 
 about:
   homepage: https://github.com/getmoto/moto
@@ -57,6 +117,9 @@ about:
   summary: A library that allows you to easily mock out tests based on AWS infrastructure
   description: |
     A library that allows you to easily mock out tests based on AWS infrastructure
+
+    moto-with-server adds the dependencies of moto's `server` extra, for
+    running `moto_server` as a standalone AWS endpoint.
   documentation: http://docs.getmoto.org/en/latest/
 
 extra:
@@ -65,6 +128,7 @@ extra:
     - johanneskoester
     - mariusvniekerk
     - hajapy
+    - rxm7706
 
 #### CFE metadata AND comments
 # CFE metadata
@@ -82,17 +146,31 @@ extra:
   cfe-pip-check: "true"
   cfe-on-conda-forge-status: confirmed-on-conda-forge
   cfe-on-conda-forge-feedstock: https://github.com/conda-forge/moto-feedstock
-  cfe-forge-recipe-updates-needed: [dependency-fix]
+  cfe-forge-recipe-updates-needed: [dependency-fix, new-upstream-extras]
   cfe-forge-blocker-list: []
-  cfe-last-checked: 2026-12-15T04:32:35Z
+  cfe-last-checked: 2026-12-28T10:00:00Z
   cfe-generated-by-version: 8.81.0
   cfe-generated-at-datetime: 2026-08-18T10:13:39Z
   cfe-local-build-status: success
-  cfe-local-build-datetime: 2026-12-15T21:53:16Z
+  cfe-local-build-datetime: 2026-12-28T09:57:35Z
   cfe-local-build-platform: linux-64
   cfe-local-build-tool: rattler-build
 ####
 # CFE comments
 # Header:
 #    # 2026-12-15 refresh_wave A-ot-conda-lob-2026-12-14: needs-review, dependency-fix (run +aws-xray-sdk +flask +flask-cors +jinja2 +joserfc +jsondiff +openapi-spec-validator +pyparsing +python-dateutil; run pin responses (responses !=0.25.5,>=0.15.0 vs responses >=0.15.0))
+#    # 2026-12-28 governed-analytics desktop profile: moto_server stands in for
+#    # NetApp S3 on a laptop, which needs moto's `server` extra. conda has no
+#    # extras and the feedstock (5.2.7, single output) carries only part of it,
+#    # so a moto-with-server output adds the rest (antlr4-python3-runtime,
+#    # jsonpath-ng, docker-py, graphql-core, pyyaml, cfn-lint and
+#    # py-partiql-parser ==0.6.3, which is not on conda-forge; see
+#    # recipes/py-partiql-parser). The base output is unchanged.
+# outputs:
+#  moto-with-server:
+#    tests:
+#      # The second leg starts ThreadedMotoServer on 127.0.0.1 and round-trips an
+#      # object through S3, the desktop profile's use. AWS_* are moto's
+#      # documented dummy credentials. Single-leg network test only, to keep
+#      # the two legs from racing for one port.
 ####
