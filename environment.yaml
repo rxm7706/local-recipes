@@ -5,7 +5,7 @@ channels:
 - nodefaults
 dependencies:
 - python 3.14.11.*
-- nodejs 24.24.0.*
+- nodejs 26.15.1.*
 - pixi >=0.87.0
 - gh >=2.108.0
 - gitpython >=3.2.1

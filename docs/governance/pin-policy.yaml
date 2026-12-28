@@ -351,19 +351,19 @@ holds:
   until: unknown
 - package: nodejs
   hold: exact
-  exact: 24.24.0.*
+  exact: 26.15.1.*
   features:
   - node
-  reason: The estate's one nodejs, the newest 24.x LTS release (docs/foundry/upstream-todos.yaml lists what holds the 26.x line; the operator's range is >=24.19.0,<27.0,!=25.*); every estate environment that carries nodejs composes the node feature (steward Story 149.2). local-recipes holds 24.22.3 on lab-node until its own blockers clear.
-  authority: spec-149-2
+  reason: The estate's one nodejs, the newest 26.x LTS release (the operator's range is >=24.19.0,<27.0,!=25.*); every estate environment that carries nodejs composes the node feature (steward Story 149.2). local-recipes holds 24.22.3 on lab-node until its own blockers clear.
+  authority: spec-149-2; operator ruling 2026-12-27, the estate moves to nodejs 26 in pull request 60
   owner: pyforge-steward
-  until: every docs/foundry/upstream-todos.yaml item sourced finding:nodejs-26-lts is resolved or retired
+  until: a newer 26.x LTS release
 - package: nodejs
   hold: exact
   exact: 24.22.3.*
   features:
   - lab-node
-  reason: The operator lab stays on nodejs 24.22.3 while estate nodejs is 24.24.0; local-recipes cannot take the newer nodejs until its own blockers clear.
+  reason: The operator lab stays on nodejs 24.22.3 while estate nodejs is 26.15.1; local-recipes cannot take the newer nodejs until its own blockers clear.
   authority: operator ruling 2026-12-27, local-recipes stays separate from the estate environments
   owner: pyforge-steward
   until: local-recipes can take the estate nodejs

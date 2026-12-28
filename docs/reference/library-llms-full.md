@@ -152,7 +152,7 @@ is in its own `spec-kit` feature, which every one of those environments composes
   (moved from `local-recipes`, one declaration), so it reaches the laptop SBOM.
 - **uv** (>=0.13.9) — Rust-based, very fast pip/pip-tools replacement: `uv pip install`,
   `uv venv`, `uv pip compile` for lock-style resolution.
-- **nodejs** (24.24.0.*) — `node` / `npm` / `npx`; runtime for the JS tools below. Declared once, in the `node` feature every estate environment that carries nodejs composes (steward Story 149.2): the newest 24.x LTS release, inside the operator's range `>=24.19.0,<27.0,!=25.*`. `local-recipes` holds 24.22.3 on `lab-node`. Guild `marp-cli` is `>=4.5.1` on this nodejs; the lab floor stays `>=4.2.3`.
+- **nodejs** (>=26.15.1) — `node` / `npm` / `npx`; runtime for the JS tools below. Declared once, in the `node` feature every estate environment that carries nodejs composes (steward Story 149.2): the newest 24.x LTS release, inside the operator's range `>=24.19.0,<27.0,!=25.*`. `local-recipes` holds 24.22.3 on `lab-node`. Guild `marp-cli` is `>=4.5.1` on this nodejs; the lab floor stays `>=4.2.3`.
 - **gh** (>=2.108.0) — GitHub CLI: PRs, issues, releases, `gh api` for raw REST/GraphQL,
   `gh pr checks`, workflow dispatch. The repo's primary GitHub automation surface.
 - **gitpython** (>=3.2.1) — `import git`; programmatic Git (repos, diffs, commits,

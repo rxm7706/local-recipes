@@ -21,13 +21,13 @@ platforms = [
     "linux-64", "win-64",
     # "osx-arm64-min" = the osx-arm64 subdir with a declared minimum macOS
     # (a virtual-package FLOOR, not a pin: it states the oldest Mac the lock
-    # must support; newer macOS always satisfies it). Currently 14.5 (Sonoma),
-    # the exact minimum demanded by mlx 0.31.2+ (__osx >=14.5); bump only when
-    # a dependency requires it. This named-entry form is the pixi 0.71+
+    # must support; newer macOS always satisfies it). Currently 26.0 (Tahoe),
+    # operator ruling 2026-12-27; mlx 0.31.2+ needs only __osx >=14.5, and the
+    # newer mupdf and mesalib builds want __osx >=15.0. This named-entry form is the pixi 0.71+
     # replacement for the deprecated [system-requirements] table; feature
     # `platforms` lists must reference it by name — a plain "osx-arm64"
     # entry would error.
-    { name = "osx-arm64-min", subdir = "osx-arm64", macos = "14.5" },  # `subdir`, not the `platform` key pixi 0.85.0 deprecates
+    { name = "osx-arm64-min", subdir = "osx-arm64", macos = "26.0" },  # `subdir`, not the `platform` key pixi 0.85.0 deprecates
     # TODO: add osx-64 / linux-aarch64 / win-arm64 (+ in the features below)
     # when the full dep set resolves on them.
 ]
@@ -41,20 +41,21 @@ platforms = [
 [feature.interpreter.dependencies]
 python = "3.14.11.*"
 
-# The estate's nodejs, declared once (steward Story 149.2): the newest 24.x LTS release. The operator's range is
+# The estate's nodejs, declared once (steward Story 149.2): the newest 26.x LTS release. The operator's range is
 # >=24.19.0,<27.0,!=25.* (the 24.x and 26.x LTS lines, never 25.x, Node's odd non-LTS release). One version serves
-# every estate environment, and it stays on the 24 line while docs/foundry/upstream-todos.yaml holds an open item with
-# `source: finding:nodejs-26-lts`: that list says what blocks 26.x and what each blocker waits for.
+# every estate environment. docs/foundry/upstream-todos.yaml's items with `source: finding:nodejs-26-lts` say what
+# held 26.x until 2026-12-27; each stays proposed until the operator resolves or retires it.
 # Every environment that carries nodejs, except `local-recipes`, lists the `node` feature, and no other feature
 # names nodejs except the lab's `lab-node`; docs-site/.nvmrc and docs-site/package.json's engines name the estate
 # version, and target-version-check holds all of them to this line. To move it: change this line, then re-lock.
 [feature.node.dependencies]
-nodejs = "24.24.0.*"
+nodejs = "26.15.1.*"
 
 # The operator lab stays on the previous runtime pins until its own blockers clear. Measured 2026-12-27 on
-# osx-arm64-min: local-recipes cannot take Python 3.14.11 or nodejs 24.24.0 while it still carries pymupdf
-# (mupdf/mesalib want macOS 15 once zstd is 1.6), google-cloud-bigquery (storage caps pandas <3), and the dbt
-# trio (protobuf <7, while the zstd 1.6 arrow builds want libprotobuf 7). Nothing the estate runs invokes
+# osx-arm64-min with the macOS 14.5 minimum: local-recipes could not take Python 3.14.11 or nodejs 24.24.0 while it
+# carried pymupdf (mupdf/mesalib want macOS 15 once zstd is 1.6; the 26.0 minimum lifts that hold),
+# google-cloud-bigquery (storage caps pandas <3), and the dbt trio (protobuf <7, while the zstd 1.6 arrow builds
+# want libprotobuf 7). Nothing the estate runs invokes
 # `local-recipes`.
 [feature.lab-interpreter.dependencies]
 python = "3.14.10.*"
@@ -210,6 +211,7 @@ dependencies.google-cloud-sdk = ">=596.0.2"
 platforms = ["linux-64", "osx-arm64-min"]
 
 [feature.python-agent-platform.dependencies]
+markitdown = ">=0.1.8"            # floor: without it the platform re-solve of 2026-12-27 took 0.1.7 (lfx allows >=0.1.4,<2)
 langflow = ">=1.14.1"             # agentic engine 1/3 (langflow-suite feedstock, python_min 3.11 -- compatible with our 3.14 floor)
 dbgpt = ">=0.8.3"                 # agentic engine 2/3 (db-gpt feedstock)
 dbgpt-serve = ">=0.8.3"           # agentic engine 3/3 (db-gpt feedstock)
@@ -1029,12 +1031,12 @@ pytest = ">=9.2.0"                # pyforge-station-coverage-gates' scripts/cove
 pytest-cov = ">=7.1.0"
 pytest-xdist = ">=3.9.0"          # steward Story 117.16 / mason Story 48.1 (STEWRD-CAP-175): scripts-lib-test and test-ci-meta run -n auto in the Guild environment; execnet is its one new package there
 pptxgenjs-plus = ">=4.4.2"       # Story 32.1 (CAP-57): from conda-forge since 2026-12-04 (operator ruling), which builds every 4.3.x for node 24 (nodejs >=24.22.3,<25) on linux-64, osx-arm64 and win-64; the SelfExplainML 4.2.1 channel pin it replaces existed because 4.3.4 then came only for node 26
-marp-cli = ">=4.5.1"              # Story 63.8 (STEWRD-CAP-5, a fix under Story 63.1): `deck-export` -- which herald `deck sync-all` shells as `pixi run -e pyforge-guild deck-export <slug>` -- needs the `marp` binary, and only [feature.local-recipes.dependencies] declared it, so under the Guild env scripts/deck_export.py exited 1 ('marp' not on PATH) and the session hook refuses the `-e local-recipes` form. conda-forge's 4.5.1 build for nodejs >=24.24.0,<25 fits the estate's nodejs 24.24.0. The local-recipes line stays at 4.2.3 while the lab nodejs is 24.22.3.
+marp-cli = ">=4.5.1"              # Story 63.8 (STEWRD-CAP-5, a fix under Story 63.1): `deck-export` -- which herald `deck sync-all` shells as `pixi run -e pyforge-guild deck-export <slug>` -- needs the `marp` binary, and only [feature.local-recipes.dependencies] declared it, so under the Guild env scripts/deck_export.py exited 1 ('marp' not on PATH) and the session hook refuses the `-e local-recipes` form. conda-forge's 4.5.1 build for nodejs >=26.15.1,<27 fits the estate's nodejs 26.15.1. The local-recipes line stays at 4.2.3 while the lab nodejs is 24.22.3.
 
 [feature.pyforge-guild.target.linux-64.dependencies]
 tmux = ">=3.8a_"                    # bmad-loop's spin multiplexer (see feature.pyforge-marshal.target.linux-64 for the 2026-09-10 incident)
-codegraph = ">=1.6.7"             # Story 77.1 (MARSHL-CAP-282): `marshal factory dispatch` runs in this env and seeds each worktree's `structure-graph` index from the primary checkout's `.codegraph/` (`codegraph sync -q`), or builds one (`codegraph init -y`) when there is no base -- without the binary here the layer the policy enables fleet-wide never engaged on the dispatch path. Mirrors [feature.local-recipes.target.linux-64.dependencies]'s pin; conda-forge, no channel pin. linux-64 only here for now. Its conda build depends on `nodejs >=24.21.0,<25.0a0`, which is why this pin moved nodejs 26.10.0 to 24.21.0 in pyforge-guild, pyforge-foundry-full and pyforge-foundry-full-stack (consistent with the caveman-installer nodejs-24 variant note beside it).
-caveman-installer = ">=5.1.0"     # Claude Code output-token compression skill installer (~65% output-token cut), formerly `caveman` (conda-forge graduated this package under its correct name, confirmed live at 2.7.0, 2026-09-24). `caveman-install` is what `marshal seed kit`'s caveman-skill item probes for (kit.py KIT_ITEMS) and what `MRS-DISP-042` names when absent -- resolved by binary name, not package name, so this rename is transparent to marshal (see detect/kit.py). Previously left off this env on purpose (CAP-5, 2026-09-16: "caveman is a per-harness skill") on the theory the `output` layer's graceful skip made it safe to omit -- but that leaves every `marshal factory dispatch` running unwrapped by default with no local way to get the token savings. linux-64 only here for now. From conda-forge: build 2 (2026-09-25) ships a nodejs-24 variant on every platform, which is what `pyforge-foundry-full` needs -- that env unions pyforge-atlas's dagster/protobuf chain (libabseil 20260107), and conda-forge's nodejs >=26.4 builds link libabseil 20260526.
+codegraph = ">=1.6.7"             # Story 77.1 (MARSHL-CAP-282): `marshal factory dispatch` runs in this env and seeds each worktree's `structure-graph` index from the primary checkout's `.codegraph/` (`codegraph sync -q`), or builds one (`codegraph init -y`) when there is no base -- without the binary here the layer the policy enables fleet-wide never engaged on the dispatch path. Mirrors [feature.local-recipes.target.linux-64.dependencies]'s pin; conda-forge, no channel pin. linux-64 only here for now. Build 1 of 1.6.7 (2026-12-27) carries a nodejs 26 variant on linux-64; build 0 required `nodejs >=24.22.3,<25.0a0` and held the estate on nodejs 24 until then.
+caveman-installer = ">=5.1.0"     # Claude Code output-token compression skill installer (~65% output-token cut), formerly `caveman` (conda-forge graduated this package under its correct name, confirmed live at 2.7.0, 2026-09-24). `caveman-install` is what `marshal seed kit`'s caveman-skill item probes for (kit.py KIT_ITEMS) and what `MRS-DISP-042` names when absent -- resolved by binary name, not package name, so this rename is transparent to marshal (see detect/kit.py). Previously left off this env on purpose (CAP-5, 2026-09-16: "caveman is a per-harness skill") on the theory the `output` layer's graceful skip made it safe to omit -- but that leaves every `marshal factory dispatch` running unwrapped by default with no local way to get the token savings. linux-64 only here for now. From conda-forge: 5.1.0 ships nodejs 24 and nodejs 26 variants; since 2026-12-27 `pyforge-foundry-full` takes the nodejs 26 one, with nodejs 26.15.1 and libabseil 20260817 across pyforge-atlas's dagster/protobuf chain.
 
 # The Detectors workflow's environment (operator decision 2026-09-04, PR #1043): pixi
 # first, pip only as the documented fallback in .github/workflows/detectors.yml.
@@ -2664,7 +2666,7 @@ graphviz2drawio = ">=1.2.0"       # Convert Graphviz .dot files to draw.io .draw
 ## (skip rule: "win or match(python,'<3.9') or (osx and x86_64)" — excludes Windows + Intel Mac).
 ## Primary value is on osx-arm64 (Metal-accelerated, 2-3x over llama.cpp for some workloads).
 ## On linux-64 mlx runs against libblas/lapack — usable for experimentation, no perf advantage over the existing pytorch path.
-## macOS minimum 14.5 (Sonoma) — required by mlx 0.31.2+ — is declared on the
+## mlx 0.31.2+ needs macOS 14.5 (Sonoma) or newer; the workspace minimum, 26.0, is declared on the
 ## `osx-arm64-min` workspace platform entry (see [workspace] platforms).
 
 [feature.local-recipes.target.linux-64.dependencies]
@@ -2833,6 +2835,8 @@ depends-on = ["pyforge-warden-build-conda", "pyforge-warden-build-dist"]
 # AC-8) into the dedicated lean `pyforge-atlas` env.
 # Spec: docs/specs/cfe-atlas-datapipeline-kedro-migration.md § 9 Story A1.
 [feature.pyforge-atlas.dependencies]
+graphene = ">=3.4.3"             # floor: without it the estate re-solve of 2026-12-27 took the older 3.4 build on win-64 (dagster-graphql allows >=3,<4)
+cachetools = ">=8.0.5"            # floor: litellm 1.115.1 caps cachetools <8, and the estate solve-group would take that cap into atlas; this keeps litellm at 1.112.1
 # steward Story 131.1: the browsers Playwright drives come from the lock (channel SelfExplainML, recipes/playwright-*),
 # not from a `playwright install` download at run time. Steward Story 117.32: the headless shell alone, as
 # `playwright install --only-shell chromium` fetches -- every launch here is headless, which runs the shell, never
