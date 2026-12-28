@@ -372,12 +372,12 @@ def _write_mcp_fixture(root: Path) -> None:
     _write(
         root,
         "src/platform/mcp_host/app.py",
-        'DEFAULT_STATIONS = (\n    "alpha",\n    "flags",\n)\n',
+        'DEFAULT_STATIONS = (\n    "alpha",\n    "beta",\n    "flags",\n)\n',
     )
     _write(
         root,
         "src/platform/mcp_host/settings.py",
-        'INSTALLED_APPS = [\n    "django_pyforge",\n]\n',
+        'INSTALLED_APPS = [\n    "django_pyforge",\n    "django_alpha_portal",\n]\n',
     )
     _write(
         root,
@@ -400,10 +400,14 @@ def _write_mcp_fixture(root: Path) -> None:
         "def _extra(server):\n"
         "    @server.tool(name=HELD_TOOL)\n"
         "    def held():\n"
-        '        """Hold a run."""\n\n'
+        '        """Hold a run\n        until it ends."""\n\n'
         "    @server.tool()\n"
         "    def plain():\n"
         '        """Plain tool.\n\n        More words."""\n\n'
+        "    @server.tool(name=make_name())\n"
+        "    def dynamic():\n"
+        '        """Named at run time."""\n\n'
+        "    server.add_tool(plain)\n"
         "    return server\n",
     )
     _write(root, f"{_DP}/supervisor.py", 'HELD_TOOL = "held_run"\n')
@@ -436,12 +440,27 @@ def _write_mcp_fixture(root: Path) -> None:
     _write(
         root,
         f"{_DP}/station_cli.py",
-        'GUILD_ENVIRONMENT = "pyforge-guild"\n\n\n'
+        'GUILD_ENVIRONMENT = "pyforge-guild"\n\n'
+        'DUTIES: dict[str, tuple[str, ...]] = {"one": ("ci", "status", "--json"), "two": ("estate", "plan")}\n\n\n'
         "def _alpha_scan(target, _root):\n"
         '    return ("scan", "--target", _token(target), "--json")\n\n\n'
+        "def _duty(target, _root):\n"
+        "    try:\n"
+        "        return DUTIES[target]\n"
+        "    except KeyError:\n"
+        "        raise ValueError(target) from None\n\n\n"
+        "def _recipe(slug, root):\n"
+        '    recipe = f"recipes/{slug}"\n'
+        "    return recipe\n\n\n"
+        "def _build(target, root):\n"
+        '    return ("recipe", "build", _recipe(target, root), "--format", "json")\n\n\n'
         "STATION_VERBS = {\n"
         "    (verb.station, verb.run_tool): verb\n"
-        '    for verb in (StationVerb("alpha", "run_x", "start_x", GUILD_ENVIRONMENT, _alpha_scan),)\n'
+        "    for verb in (\n"
+        '        StationVerb("alpha", "run_x", "start_x", GUILD_ENVIRONMENT, _alpha_scan),\n'
+        '        StationVerb("delta", "run_d", "start_d", GUILD_ENVIRONMENT, _duty),\n'
+        '        StationVerb("epsilon", "run_e", "start_e", "pyforge-epsilon", _build),\n'
+        "    )\n"
         "}\n",
     )
     _write_station(
@@ -479,16 +498,20 @@ def test_mcp_inventory_reads_each_tool_form_from_source(tmp_path: Path):
 
     servers = {s.name: s for s in m.mcp_inventory(tmp_path)}
 
-    assert list(servers) == ["alpha", "flags", "alpha-mcp", "kb"]
+    assert list(servers) == ["alpha", "beta", "flags", "alpha-mcp", "kb"]
     alpha = servers["alpha"]
     assert (alpha.kind, alpha.where, alpha.sidecar) == (
         "face",
         "POST /stations/alpha/mcp",
-        False,
+        True,
+    )
+    assert alpha.unread == (
+        "`dynamic`, named at run time",
+        "an `add_tool` call in `_extra`",
     )
     assert [(t.name, t.description, t.runs) for t in alpha.tools] == [
         ("get_x", "Fetch a run.", ""),
-        ("held_run", "Hold a run.", ""),
+        ("held_run", "Hold a run until it ends.", ""),
         ("plain", "Plain tool.", ""),
         (
             "start_x",
@@ -496,14 +519,18 @@ def test_mcp_inventory_reads_each_tool_form_from_source(tmp_path: Path):
             "`alpha scan --target <target> --json` in `pyforge-guild`",
         ),
     ]
+    beta = servers["beta"]
+    assert (beta.kind, beta.tools, beta.resolved) == ("face", (), False)
     flags = servers["flags"]
     assert (
         flags.kind,
         flags.sidecar,
+        flags.unread,
         [(t.name, t.description) for t in flags.tools],
     ) == (
         "face",
-        True,
+        False,
+        (),
         [("get_flag", "")],
     )
     stdio = servers["alpha-mcp"]
@@ -535,7 +562,15 @@ def test_render_writes_the_mcp_section_from_the_inventory(tmp_path: Path):
         in content
     )
     assert "| `get_flag` | -- |" in content
-    assert "the mcp-host sidecar serves `flags` for real" in content
+    assert "the mcp-host sidecar serves `alpha` for real" in content
+    assert (
+        "_Not listed, as this page does not read their form: `dynamic`, named at run time; "
+        "an `add_tool` call in `_extra`._" in content
+    )
+    assert (
+        "### `beta` -- `POST /stations/beta/mcp`\n\n_Its builder could not be read from source: no tool is listed._"
+        in content
+    )
     assert (
         "### `kb` -- `pixi run python .agents/mcp/kb_server.py` (`.agents/mcp/servers.toml`)"
         in content
@@ -545,47 +580,64 @@ def test_render_writes_the_mcp_section_from_the_inventory(tmp_path: Path):
     )
 
 
-def test_mcp_inventory_of_the_live_tree_names_the_eleven_servers_and_their_tools():
-    """Every server and tool the tree declares today; a server or tool that comes or goes reds this test."""
-    servers = {s.name: [t.name for t in s.tools] for s in m.mcp_inventory(REPO_ROOT)}
-    faces = (
-        ("start_scan", "get_scan"),
-        ("start_notice", "get_notice"),
-        ("start_build", "get_build"),
+def test_station_verb_runs_expands_a_table_lookup_and_follows_a_path_helper(
+    tmp_path: Path,
+):
+    _write_mcp_fixture(tmp_path)
+
+    runs = m._station_verb_runs(m._Sources(tmp_path))
+
+    assert runs[("delta", "start_d")] == (
+        "one of `delta ci status --json` or `delta estate plan` in `pyforge-guild`"
     )
+    assert runs[("epsilon", "start_e")] == (
+        "`epsilon recipe build recipes/<target> --format json` in `pyforge-epsilon`"
+    )
+
+
+def test_mcp_inventory_of_the_live_tree_names_the_eleven_servers_and_their_tools():
+    """Every server, and every tool but the manifest server's 46, which are counted; a face or a marshal-mcp tool that
+    comes, goes or is renamed reds this test, and so does a tool registered in a form the reader does not read."""
+    inventory = m.mcp_inventory(REPO_ROOT)
+    servers = {s.name: sorted(t.name for t in s.tools) for s in inventory}
     assert list(servers) == [
         "atlas", "doctor", "herald", "marshal", "mason", "scribe", "steward", "warden", "flags",
         "marshal-mcp", "conda_forge_server",
     ]  # fmt: skip
-    assert sum(len(tools) for tools in servers.values()) == 92
-    assert len(servers["atlas"]) == 15 and {
-        "start_run_pipeline",
-        "get_run",
-        "list_atlas_pipelines",
-    } <= set(servers["atlas"])
-    for station, pair in zip(("doctor", "herald", "mason"), faces, strict=True):
-        assert sorted(servers[station]) == sorted(pair)
-    assert sorted(servers["marshal"]) == sorted(
-        [
-            "start_loop", "get_loop", "publish_loop_run", "heartbeat_loop_run", "complete_loop_run",
-            "list_loop_story_tasks", "marshal_watch",
-        ]
-    )  # fmt: skip
-    assert servers["flags"] == ["get_flag"]
-    assert (
-        len(servers["marshal-mcp"]) == 11 and "marshal_status" in servers["marshal-mcp"]
-    )
-    assert len(servers["conda_forge_server"]) == 46
-    runs = {
-        t.name: t.runs for s in m.mcp_inventory(REPO_ROOT) for t in s.tools if t.runs
-    }
-    assert (
-        runs["start_scan"]
-        == "`doctor diagnose --target <target> --json` in `pyforge-guild`"
-    )
-    assert (
-        runs["start_audit"] == "`warden scan <path> --format json` in `pyforge-warden`"
-    )
-    assert set(runs) == {
-        "start_scan", "start_notice", "start_loop", "start_build", "start_recall", "start_duty", "start_audit"
+    assert [(s.name, s.unread) for s in inventory if s.unread or not s.resolved] == []
+    assert [s.name for s in inventory if s.sidecar] == ["marshal"]
+    assert servers["atlas"] == [
+        "get_run", "list_atlas_datasets", "list_atlas_pipelines", "query_trending_candidates", "query_vizro_ai",
+        "read_atlas_dataset", "run_core_pipeline", "run_derived_artifacts_pipeline", "run_pypi_intelligence_pipeline",
+        "run_seed_gaps_pipeline", "run_universal_sbom_pipeline", "run_upstream_discovery_pipeline",
+        "run_vcs_health_pipeline", "run_vulnerability_pipeline", "start_run_pipeline",
+    ]  # fmt: skip
+    pairs = {
+        "doctor": "scan", "herald": "notice", "mason": "build", "scribe": "recall", "steward": "duty",
+        "warden": "audit",
     }  # fmt: skip
+    for station, noun in pairs.items():
+        assert servers[station] == [f"get_{noun}", f"start_{noun}"]
+    assert servers["marshal"] == [
+        "complete_loop_run", "get_loop", "heartbeat_loop_run", "list_loop_story_tasks", "marshal_watch",
+        "publish_loop_run", "start_loop",
+    ]  # fmt: skip
+    assert servers["flags"] == ["get_flag"]
+    assert servers["marshal-mcp"] == [
+        "list_marshal_tools", "marshal_check", "marshal_homes", "marshal_preflight", "marshal_preserve_list",
+        "marshal_preserve_push", "marshal_preserve_retire", "marshal_refresh", "marshal_status", "marshal_upstream",
+        "marshal_watch",
+    ]  # fmt: skip
+    assert len(servers["conda_forge_server"]) == 46
+    assert sum(len(tools) for tools in servers.values()) == 92
+    runs = {t.name: t.runs for s in inventory for t in s.tools if t.runs}
+    assert runs == {
+        "start_scan": "`doctor diagnose --target <target> --json` in `pyforge-guild`",
+        "start_notice": "`herald notice get <target>` in `pyforge-guild`",
+        "start_loop": "`marshal factory dispatch <slug> <story> --format json` in `pyforge-guild`",
+        "start_build": "`mason recipe build recipes/<target> --format json` in `pyforge-mason`",
+        "start_recall": "`scribe recall -- <query>` in `pyforge-guild`",
+        "start_duty": "one of `steward ci status --json`, `steward estate plan --json` or "
+        "`steward estate status --json` in `pyforge-guild`",
+        "start_audit": "`warden scan <path> --format json` in `pyforge-warden`",
+    }

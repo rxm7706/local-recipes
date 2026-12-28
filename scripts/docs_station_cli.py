@@ -227,7 +227,7 @@ def _command_rows(script: str, tree: cli_tree.Command) -> list[str]:
 
 @dataclass(frozen=True)
 class McpTool:
-    """One MCP tool: its name, its docstring's first line, and for a face's start tool the command it runs."""
+    """One MCP tool: its name, its docstring's first paragraph, and for a face's start tool the command it runs."""
 
     name: str
     description: str
@@ -236,13 +236,18 @@ class McpTool:
 
 @dataclass(frozen=True)
 class McpServer:
-    """One MCP server: a platform-host station face or a stdio server, where a client reaches it, and its tools."""
+    """One MCP server: a platform-host station face or a stdio server, where a client reaches it, and its tools.
+
+    ``unread`` names each tool registration the reader saw but could not list; ``resolved`` is false for a face whose
+    builder could not be read at all."""
 
     name: str
     kind: str
     where: str
     tools: tuple[McpTool, ...]
     sidecar: bool = False
+    unread: tuple[str, ...] = ()
+    resolved: bool = True
 
 
 _FUNCTION_NODES = (ast.FunctionDef, ast.AsyncFunctionDef)
@@ -355,9 +360,9 @@ def _string(node: ast.expr | None, constants: dict[str, str]) -> str | None:
     return constants.get(node.id) if isinstance(node, ast.Name) else None
 
 
-def _first_line(text: str | None) -> str:
-    stripped = (text or "").strip()
-    return stripped.splitlines()[0].strip() if stripped else ""
+def _summary(text: str | None) -> str:
+    """A docstring's first paragraph, on one line."""
+    return " ".join((text or "").strip().split("\n\n")[0].split())
 
 
 def _in_order(scope: ast.AST, kind: type | tuple[type, ...]) -> list:
@@ -379,14 +384,19 @@ def _tool_name_node(
     return False, None
 
 
-def _decorated_tools(scope: ast.AST, constants: dict[str, str]) -> list[McpTool]:
-    """The tools registered by a decorator inside ``scope``; one named by a value read at run time is skipped."""
+def _decorated_tools(
+    scope: ast.AST, constants: dict[str, str], unread: list[str] | None = None
+) -> list[McpTool]:
+    """The tools registered by a decorator inside ``scope``; one named by a value read at run time is not listed, and
+    goes on ``unread``."""
     tools = []
     for function in _in_order(scope, _FUNCTION_NODES):
         is_tool, name_node = _tool_name_node(function)
         name = function.name if name_node is None else _string(name_node, constants)
         if is_tool and name:
-            tools.append(McpTool(name, _first_line(ast.get_docstring(function))))
+            tools.append(McpTool(name, _summary(ast.get_docstring(function))))
+        elif is_tool and unread is not None:
+            unread.append(f"`{function.name}`, named at run time")
     return tools
 
 
@@ -401,7 +411,7 @@ def _parameter_docs(
     for inner in _in_order(function, _FUNCTION_NODES):
         is_tool, name_node = _tool_name_node(inner)
         if is_tool and isinstance(name_node, ast.Name) and name_node.id in params:
-            docs[name_node.id] = _first_line(ast.get_docstring(inner))
+            docs[name_node.id] = _summary(ast.get_docstring(inner))
     for call in _in_order(function, ast.Call):
         target = (
             sources.resolve(dotted, call.func.id)
@@ -422,16 +432,23 @@ def _parameter_docs(
 
 
 def _face_tools(
-    sources: _Sources, dotted: str, function: ast.AST, seen: set[int]
+    sources: _Sources,
+    dotted: str,
+    function: ast.FunctionDef | ast.AsyncFunctionDef,
+    seen: set[int],
+    unread: list[str],
 ) -> list[McpTool]:
     """The tools a face's builder registers: its own decorated functions, a start/get pair it names, and those of
-    each function of the tree it calls, followed once each."""
+    each function of the tree it calls, followed once each. An ``add_tool`` call goes on ``unread``."""
     if id(function) in seen:
         return []
     seen.add(id(function))
     constants = sources.constants(dotted)
-    tools = _decorated_tools(function, constants)
+    tools = _decorated_tools(function, constants, unread)
     for call in _in_order(function, ast.Call):
+        if isinstance(call.func, ast.Attribute) and call.func.attr == "add_tool":
+            unread.append(f"an `add_tool` call in `{function.name}`")
+            continue
         target = (
             sources.resolve(dotted, call.func.id)
             if isinstance(call.func, ast.Name)
@@ -450,7 +467,7 @@ def _face_tools(
                 for p in ("start_tool", "get_tool")
             ]
         else:
-            tools += _face_tools(sources, *target, seen)
+            tools += _face_tools(sources, *target, seen, unread)
     return tools
 
 
@@ -467,9 +484,13 @@ def _tuple_strings(module: ast.Module | None, name: str) -> list[str]:
     return []
 
 
-def _face_builders(sources: _Sources) -> dict[str, tuple[str, str]]:
-    """Each station's face builder: a portal's ``mcp_asgi_app`` import, and the host's own faces in ``mcp_http``."""
+def _face_builders(
+    sources: _Sources,
+) -> tuple[dict[str, tuple[str, str]], dict[str, str]]:
+    """Each station's face builder: a portal's ``mcp_asgi_app`` import, and the host's own faces in ``mcp_http``; and
+    for each portal face, its portal's package, which the mcp-host sidecar discovers when it installs it."""
     builders: dict[str, tuple[str, str]] = {}
+    portals: dict[str, str] = {}
     for apps in sorted((sources.root / STATIONS_DIR).glob("django-*/src/*/apps.py")):
         module = _parse(apps)
         for cls in (
@@ -493,6 +514,7 @@ def _face_builders(sources: _Sources) -> dict[str, tuple[str, str]]:
             )
             if station and imported:
                 builders[station] = imported[0]
+                portals[station] = apps.parent.name
     host = sources.module("django_pyforge.mcp_http")
     for function in _functions(host).values() if host else []:
         for node in ast.walk(function):
@@ -512,17 +534,70 @@ def _face_builders(sources: _Sources) -> dict[str, tuple[str, str]]:
                 )
                 if imported:
                     builders[station] = imported[0]
-    return builders
+    return builders, portals
 
 
-def _argv_part(node: ast.expr) -> str:
+def _helper_text(
+    call: ast.Call, functions: dict[str, ast.FunctionDef | ast.AsyncFunctionDef]
+) -> str | None:
+    """What a call to a module function returns when that is an f-string of its first parameter, the caller's
+    argument standing in: ``recipes/<target>``."""
+    function = functions.get(call.func.id) if isinstance(call.func, ast.Name) else None
+    if function is None or not call.args or not function.args.args:
+        return None
+    param, label = function.args.args[0].arg, _argv_part(call.args[0], {})
+    assigned = {
+        t.id: n.value
+        for n in ast.walk(function)
+        if isinstance(n, ast.Assign)
+        for t in n.targets
+        if isinstance(t, ast.Name)
+    }
+    for node in ast.walk(function):
+        value = node.value if isinstance(node, ast.Return) else None
+        value = assigned.get(value.id, value) if isinstance(value, ast.Name) else value
+        if isinstance(value, ast.JoinedStr):
+            return "".join(
+                label
+                if isinstance(v, ast.FormattedValue)
+                and isinstance(v.value, ast.Name)
+                and v.value.id == param
+                else str(v.value)
+                if isinstance(v, ast.Constant)
+                else f"<{ast.unparse(v)}>"
+                for v in value.values
+            )
+    return None
+
+
+def _argv_part(
+    node: ast.expr, functions: dict[str, ast.FunctionDef | ast.AsyncFunctionDef]
+) -> str:
     if isinstance(node, ast.Constant) and isinstance(node.value, str):
         return node.value
     if isinstance(node, ast.Name):
         return f"<{node.id}>"
+    if isinstance(node, ast.Call) and (text := _helper_text(node, functions)):
+        return text
     if isinstance(node, ast.Call) and node.args and isinstance(node.args[0], ast.Name):
         return f"<{node.args[0].id}>"
     return f"<{ast.unparse(node)}>"
+
+
+def _dict_values(module: ast.Module, name: str) -> list[ast.expr]:
+    """The values of the module-level dict literal ``name``."""
+    for node in module.body:
+        target = node.target if isinstance(node, ast.AnnAssign) else None
+        if isinstance(node, ast.Assign) and len(node.targets) == 1:
+            target = node.targets[0]
+        value = getattr(node, "value", None)
+        if (
+            isinstance(target, ast.Name)
+            and target.id == name
+            and isinstance(value, ast.Dict)
+        ):
+            return list(value.values)
+    return []
 
 
 def _station_verb_runs(sources: _Sources) -> dict[tuple[str, str], str]:
@@ -558,12 +633,33 @@ def _station_verb_runs(sources: _Sources) -> dict[tuple[str, str], str]:
         )
         if not (station and start and environment and returned is not None):
             continue
-        parts = (
-            [_argv_part(e) for e in returned.elts]
-            if isinstance(returned, ast.Tuple)
-            else [_argv_part(returned)]
+        choices = (
+            _dict_values(module, returned.value.id)
+            if isinstance(returned, ast.Subscript)
+            and isinstance(returned.value, ast.Name)
+            else [returned]
         )
-        runs[(station, start)] = f"`{' '.join((station, *parts))}` in `{environment}`"
+        commands = [
+            "`"
+            + " ".join(
+                (
+                    station,
+                    *(
+                        _argv_part(e, functions)
+                        for e in (c.elts if isinstance(c, ast.Tuple) else [c])
+                    ),
+                )
+            )
+            + "`"
+            for c in choices
+        ]
+        if commands:
+            said = (
+                commands[0]
+                if len(commands) == 1
+                else f"one of {_listed(commands, 'or')}"
+            )
+            runs[(station, start)] = f"{said} in `{environment}`"
     return runs
 
 
@@ -603,38 +699,41 @@ def mcp_inventory(root: Path) -> list[McpServer]:
     then each station's stdio console script, then each server of the one MCP manifest."""
     sources = _Sources(root)
     stations = _tuple_strings(sources.module("mcp_host.app"), "DEFAULT_STATIONS")
-    sidecar_apps = set(
-        _tuple_strings(sources.module("mcp_host.settings"), "INSTALLED_APPS")
-    )
-    builders, runs = _face_builders(sources), _station_verb_runs(sources)
+    sidecar_apps = {
+        app.partition(".")[0]
+        for app in _tuple_strings(sources.module("mcp_host.settings"), "INSTALLED_APPS")
+    }
+    (builders, portals), runs = _face_builders(sources), _station_verb_runs(sources)
     servers = []
     for station in stations:
         dotted, name = builders.get(station, ("", ""))
         target = sources.resolve(dotted, name) if dotted else None
+        where = f"POST /stations/{station}/mcp"
         if target is None:
+            servers.append(McpServer(station, "face", where, (), resolved=False))
             continue
-        found = {t.name: t for t in _face_tools(sources, *target, set())}
+        unread: list[str] = []
+        found = {t.name: t for t in _face_tools(sources, *target, set(), unread)}
         tools = tuple(
             McpTool(t.name, t.description, runs.get((station, t.name), ""))
             for _, t in sorted(found.items())
         )
-        where = f"POST /stations/{station}/mcp"
-        servers.append(
-            McpServer(
-                station, "face", where, tools, dotted.partition(".")[0] in sidecar_apps
-            )
-        )
+        sidecar = portals.get(station) in sidecar_apps
+        servers.append(McpServer(station, "face", where, tools, sidecar, tuple(unread)))
     servers.extend(_stdio_servers(root, sources))
     return servers
 
 
-def _and(names: list[str]) -> str:
-    quoted = [f"`{n}`" for n in names]
+def _listed(items: list[str], conjunction: str) -> str:
     return (
-        " and ".join(quoted)
-        if len(quoted) < 3
-        else f"{', '.join(quoted[:-1])} and {quoted[-1]}"
+        f" {conjunction} ".join(items)
+        if len(items) < 3
+        else f"{', '.join(items[:-1])} {conjunction} {items[-1]}"
     )
+
+
+def _and(names: list[str]) -> str:
+    return _listed([f"`{n}`" for n in names], "and")
 
 
 def _mcp_section(servers: list[McpServer]) -> list[str]:
@@ -643,24 +742,27 @@ def _mcp_section(servers: list[McpServer]) -> list[str]:
     lines = [
         "## MCP servers",
         "",
-        "Every MCP server the tree declares, and each of its tools with the first line of its docstring, read from",
-        "source: no server is started to list them. The platform host serves one face per station at",
-        "`POST /stations/<name>/mcp` (`DEFAULT_STATIONS`, `src/platform/mcp_host/app.py`); a face's start tool runs",
-        "one row of the closed verb table (`STATION_VERBS`, `django_pyforge/station_cli.py`), named beside it. Of the",
-        f"faces, the mcp-host sidecar serves {_and(real) if real else 'none'} for real (its `INSTALLED_APPS`,",
-        "`src/platform/mcp_host/settings.py`); every other face there answers one `station_face` tool.",
+        "Every MCP server the tree declares, and each of its tools with the first paragraph of its docstring, read",
+        "from source: no server is started to list them. The platform host serves one face per station at",
+        "`POST /stations/<name>/mcp` (`DEFAULT_STATIONS`, `src/platform/mcp_host/app.py`); where a face's start tool",
+        "runs a row of the closed verb table (`STATION_VERBS`, `django_pyforge/station_cli.py`), that command is named",
+        f"beside it. Of the faces, the mcp-host sidecar serves {_and(real) if real else 'none'} for real (a portal's",
+        "`mcp_asgi_app` whose package its `INSTALLED_APPS` lists, `src/platform/mcp_host/settings.py`); every other",
+        "face there answers one `station_face` tool.",
         "",
     ]
     if not servers:
         lines += ["_No MCP server is declared in this tree._", ""]
     for server in servers:
         where = f"`{server.where}`" if server.kind == "face" else server.where
-        lines += [
-            f"### `{server.name}` -- {where}",
-            "",
-            "| Tool | What it does |",
-            "|---|---|",
-        ]
+        lines += [f"### `{server.name}` -- {where}", ""]
+        if not server.resolved:
+            lines += [
+                "_Its builder could not be read from source: no tool is listed._",
+                "",
+            ]
+            continue
+        lines += ["| Tool | What it does |", "|---|---|"]
         for tool in server.tools:
             text = " ".join(
                 p
@@ -672,6 +774,12 @@ def _mcp_section(servers: list[McpServer]) -> list[str]:
             )
             lines.append(f"| `{tool.name}` | {text or '--'} |")
         lines.append("")
+        if server.unread:
+            said = "; ".join(server.unread)
+            lines += [
+                f"_Not listed, as this page does not read their form: {said}._",
+                "",
+            ]
     return lines
 
 
