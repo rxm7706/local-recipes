@@ -4463,3 +4463,23 @@ So:
 - **A change that takes a dated record out of the tree is named**: a deleted record file, or a lost memlog entry, deferral row or Dream section. With `--strict`, any changed or removed record line is named too.
 
 Owner `spec-pyforge-doctor` (DOCTOR-CAP-117 and DOCTOR-CAP-118; Epic 91).
+
+## 2026-12-28 — The cheat sheet lists every command and every MCP tool, and doctor's one actuator answers in JSON
+
+The operator said on 2026-12-27 that a cheat sheet without every command "is not helpful", and approved a design that
+rebuilds it in the same pull request as the command contract (steward Dream, entries of 2026-12-27 and 2026-12-28).
+Today `docs/reference/station-cheat-sheet.md` shows each console script's top-level `--help` and nothing below it, and
+names no MCP server. The walker the contract added, `pyforge.core.cli_tree`, reaches every command of every console
+script in `pyforge-guild`, and every MCP tool is declared in source by a name and a docstring.
+
+So:
+
+- **Every command is listed**: for each station's console scripts, every command below the script, with its help line
+  and its long options, walked live in a fresh child process, before the top-level `--help`.
+- **Every MCP server and tool is listed**, read from source without starting a server: the platform host's station
+  faces, each tool with its one-line description, the command each face's start tool runs from the closed verb table,
+  which faces the sidecar serves for real, and the stdio servers (`marshal-mcp` and those of the one MCP manifest).
+- **`doctor flags kill-switch` takes `--json` and `--format json`**: one object of what its result line prints, and a
+  refusal as one JSON line on stderr, its text unchanged. The output check's known-gaps list is then empty.
+
+Owner `spec-pyforge-doctor` (DOCTOR-CAP-84, Epic 30, Story 30.7; no requirement changes).
