@@ -19,6 +19,7 @@ from pyforge.core.dispatch import (
     dispatch_argv,
     main,
     primary_console_script,
+    resolve_script_map,
 )
 from pyforge.core.process import ProcessError, ProcessResult
 
@@ -444,3 +445,36 @@ def test_the_rerun_child_carries_the_guard_and_its_exit_code(tmp_path):
     assert done.returncode == 7, done.stderr
     assert done.stdout.startswith("1 yes run --as-is -x --manifest-path ")
     assert done.stdout.rstrip().endswith("-e pyforge-atlas pyforge atlas run")
+
+
+def _no_station_dist(name: str):
+    raise dispatch_module.PackageNotFoundError(name)
+
+
+def _an_environment_carrying(monkeypatch, bin_dir: Path, *scripts: str) -> None:
+    """An environment with no station distribution installed, its interpreter in ``bin_dir`` beside ``scripts``."""
+    bin_dir.mkdir(parents=True, exist_ok=True)
+    for script in scripts:
+        (bin_dir / script).write_text("#!/bin/sh\n", encoding="utf-8")
+    monkeypatch.setattr(sys, "executable", str(bin_dir / "python"))
+    monkeypatch.setattr(dispatch_module, "script_map_from_installed", dict)
+    monkeypatch.setattr(dispatch_module, "distribution", _no_station_dist)
+
+
+def test_the_source_tree_fallback_maps_only_the_stations_this_environment_carries(tmp_path, monkeypatch):
+    """marshal bug 71.3: with no station distribution installed, a station of the source tree whose console script is
+    not beside the interpreter is not installed here (CORE-CAP-11)."""
+    _an_environment_carrying(monkeypatch, tmp_path / "env" / "bin", "doctor")
+    assert resolve_script_map() == {"doctor": "doctor"}
+
+
+def test_an_environment_carrying_no_station_reruns_a_roster_station(tmp_path, monkeypatch):
+    """marshal bug 71.3: `-e pyforge-core` carries no station, so `pyforge atlas` re-runs in `-e pyforge-atlas`
+    (CORE-CAP-18), never another environment's `pyforge-atlas` off `PATH`."""
+    _an_environment_carrying(monkeypatch, tmp_path / "env" / "bin")
+    environ = _workspace(tmp_path, "pyforge-atlas")
+    proc = _FakeProcess(ProcessResult(returncode=0, stdout="", stderr=""))
+    assert main(["pyforge", "atlas", "--help"], process=proc, cwd=tmp_path, environ=environ) == 0
+    [(argv, _cwd)] = proc.calls
+    assert argv[:3] == ["/opt/pixi/bin/pixi", "run", "--as-is"]
+    assert argv[-4:] == ["pyforge-atlas", "pyforge", "atlas", "--help"]

@@ -22,3 +22,14 @@ covers = ["CORE-CAP-18", "MARSHL-REQ-272", "MARSHL-REQ-226"]
 after = [1]
 hitl = false
 risk = "medium"
+
+[[entry]]
+id = 3
+type = "bug"
+title = "The front door treats every station as installed in an environment that installs none"
+description = "In `-e pyforge-core`, which installs no station, `pyforge atlas --help` exits 127 (`executable not found: 'pyforge-atlas'`), or runs another environment's `pyforge-atlas` when that environment's `bin` is on `PATH`; CORE-CAP-11 says it is refused, CORE-CAP-18 that it runs in `-e pyforge-atlas`. Operator's ask of 2026-12-27 (the marshal Dream's entry of that date)."
+verify = "with a clean `PATH`, `pixi run -e pyforge-core pyforge atlas --help` re-runs in `-e pyforge-atlas` and exits 0 (127 before); with the guild's `bin` on `PATH` it still names `-e pyforge-atlas`; a station this environment carries still dispatches directly"
+covers = ["CORE-CAP-11", "CORE-CAP-18", "MARSHL-REQ-226"]
+after = [2]
+hitl = false
+risk = "medium"

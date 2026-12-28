@@ -171,9 +171,12 @@ def resolve_script_map(
         return installed
     # Editable/source checkouts may not expose sibling dists; fall back to
     # the packages tree next to this leaf so local `pyforge` still maps.
+    # The tree lists every station, so only one whose script sits beside
+    # the running interpreter is installed here (marshal bug 71.3).
     inferred = Path(__file__).resolve().parents[4]
     if inferred.name == "packages":
-        return script_map_from_packages_root(inferred)
+        tree = script_map_from_packages_root(inferred)
+        return {station: script for station, script in tree.items() if _beside_interpreter(script) != script}
     return {}
 
 
