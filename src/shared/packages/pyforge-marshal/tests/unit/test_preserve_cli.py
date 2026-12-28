@@ -203,6 +203,7 @@ def test_preserve_tag_rejects_non_worktree(tmp_path: Path, monkeypatch: pytest.M
             source="",
             run="",
             journal="",
+            format="text",
         )
     )
     assert code == EXIT_USAGE
@@ -223,6 +224,7 @@ def test_preserve_tag_unbound_and_head_fallback(git_repo: Path, monkeypatch: pyt
             source="",
             run="",
             journal="",
+            format="text",
         )
     )
     assert code == 0
@@ -265,6 +267,7 @@ def test_preserve_tag_maps_core_errors(
             source="",
             run="",
             journal="",
+            format="text",
         )
     )
     assert code == expected
@@ -421,3 +424,96 @@ def test_preserve_list_json_pipe_close(monkeypatch: pytest.MonkeyPatch):
         )
         == 0
     )
+
+
+def _secret_preserve_tag(git_repo: Path) -> str:
+    purge = git_repo / "docs" / "governance" / "preserve-purge-list.json"
+    purge.parent.mkdir(parents=True, exist_ok=True)
+    purge.write_text('{"schema_version":1,"commit_shas":[],"paths":[]}', encoding="utf-8")
+    (git_repo / "tracked.txt").write_text("sk-ant-api03-SYNTHETICTEST0000000000000000\n", encoding="utf-8")
+    _git(git_repo, "add", "tracked.txt")
+    _git(git_repo, "commit", "-m", "secret")
+    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=git_repo, text=True).strip()
+    _git(
+        git_repo,
+        "tag",
+        "-a",
+        "-m",
+        "Preserve-Producer: hand\nPreserve-Provenance: human\nPreserve-Reason: hand\n"
+        "Preserve-Source: test\nPreserve-Run: r\nPreserve-Journal: j\n"
+        f"Preserve-Commit: {commit}\n",
+        "preserve/pyforge-marshal/87.15/hand-deadbeef",
+        commit,
+    )
+    return "refs/tags/preserve/pyforge-marshal/87.15/hand-deadbeef"
+
+
+@pytest.mark.parametrize("spelling", [["--format", "json"], ["--json"]])
+def test_preserve_tag_json_is_one_envelope_and_its_default_output_is_unchanged(
+    git_repo: Path, monkeypatch: pytest.MonkeyPatch, capsys, spelling: list[str]
+):
+    """steward Story 22.6: the default output stays the one JSON line it was; ``--format json`` wraps the same data
+    in marshal's envelope."""
+    _flag_on(monkeypatch, git_repo)
+    monkeypatch.setattr(preserve_module, "repo_root", lambda: git_repo)
+    argv = ["preserve", "tag", "--producer", "hand", "--from", str(git_repo)]
+    assert main(argv) == 0
+    default = json.loads(capsys.readouterr().out)
+    assert set(default) == {"refname", "commit", "noop"}
+
+    assert main([*argv, *spelling]) == 0
+    envelope = json.loads(capsys.readouterr().out)
+    assert envelope["command"] == "preserve tag"
+    assert envelope["verdict"] == "clean"
+    assert envelope["data"] == {**default, "noop": True}
+
+
+@pytest.mark.parametrize("spelling", [["--format", "json"], ["--json"]])
+def test_preserve_retire_json_is_one_envelope_and_its_default_output_is_unchanged(
+    git_repo: Path, monkeypatch: pytest.MonkeyPatch, capsys, spelling: list[str]
+):
+    _flag_on(monkeypatch, git_repo)
+    monkeypatch.setattr(preserve_module, "repo_root", lambda: git_repo)
+    monkeypatch.setattr(preserve_module, "retirements_path", lambda root: root / "preserve-retirements.yaml")
+    evidence = "story pyforge-marshal 87.15 done deadbeef"
+    first = "refs/tags/preserve/pyforge-marshal/87.15/hand-deadbeef"
+    assert main(["preserve", "retire", first, "--evidence", evidence]) == 0
+    out = capsys.readouterr().out
+    default = json.loads(out)
+    assert out == json.dumps(default, sort_keys=True) + "\n"
+    assert set(default) == {"tag", "evidence", "retired_at"}
+
+    second = "refs/tags/preserve/pyforge-marshal/87.16/hand-deadbeef"
+    assert main(["preserve", "retire", second, "--evidence", evidence, *spelling]) == 0
+    envelope = json.loads(capsys.readouterr().out)
+    assert envelope["command"] == "preserve retire"
+    assert envelope["verdict"] == "clean"
+    assert set(envelope["data"]) == {"tag", "evidence", "retired_at"}
+    assert envelope["data"]["tag"] == second
+
+
+def test_preserve_push_json_names_the_refused_tag_and_the_gate_finding(
+    git_repo: Path, monkeypatch: pytest.MonkeyPatch, capsys
+):
+    _flag_on(monkeypatch, git_repo)
+    monkeypatch.setattr(preserve_module, "repo_root", lambda: git_repo)
+    ref = _secret_preserve_tag(git_repo)
+
+    rc = main(["preserve", "push", ref, "--format", "json"])
+
+    assert rc == exit_code_for(Verdict.GATE_FAILED)
+    envelope = json.loads(capsys.readouterr().out)
+    assert envelope["command"] == "preserve push"
+    assert envelope["verdict"] == "gate-failed"
+    assert envelope["data"] == {"pushed": [], "refused": [ref]}
+    assert [f["code"] for f in envelope["findings"]] == ["MRS-PRESERVE-002"]
+
+
+def test_preserve_push_default_output_is_unchanged(git_repo: Path, monkeypatch: pytest.MonkeyPatch, capsys):
+    _flag_on(monkeypatch, git_repo)
+    monkeypatch.setattr(preserve_module, "repo_root", lambda: git_repo)
+    ref = _secret_preserve_tag(git_repo)
+
+    main(["preserve", "push", ref])
+
+    assert capsys.readouterr().out == json.dumps({"pushed": [], "refused": [ref]}, sort_keys=True) + "\n"

@@ -61,8 +61,8 @@ verbs are the rows under it. A verb whose kill switch is off stays listed and re
 | `marshal factory` | — |
 | `marshal factory attach` | — |
 | `marshal factory challenge` | `--project`, `--stage`, `--target`, `--section`, `--dream-section`, `--epic`, `--audit`, `--force`, `--format`, `--json` |
-| `marshal factory challenge resolve` | `--project`, `--report`, `--accept`, `--reject` |
-| `marshal factory checkpoint` | — |
+| `marshal factory challenge resolve` | `--project`, `--report`, `--accept`, `--reject`, `--format`, `--json` |
+| `marshal factory checkpoint` | `--format`, `--json` |
 | `marshal factory dispatch` | `--stories`, `--format`, `--harness`, `--hold-landing`, `--json` |
 | `marshal factory dispatch-attach` | — |
 | `marshal factory dispatch-resume` | `--format`, `--json` |
@@ -78,9 +78,9 @@ verbs are the rows under it. A verb whose kill switch is off stays listed and re
 | `marshal preflight` | `--acknowledge`, `--check`, `--format`, `--json` |
 | `marshal preserve` | — |
 | `marshal preserve list` | `--format`, `--station`, `--story`, `--producer`, `--state`, `--json` |
-| `marshal preserve push` | `--pending` |
-| `marshal preserve retire` | `--evidence` |
-| `marshal preserve tag` | `--story`, `--producer`, `--from`, `--provenance`, `--reason`, `--source`, `--run`, `--journal` |
+| `marshal preserve push` | `--pending`, `--format`, `--json` |
+| `marshal preserve retire` | `--evidence`, `--format`, `--json` |
+| `marshal preserve tag` | `--story`, `--producer`, `--from`, `--provenance`, `--reason`, `--source`, `--run`, `--journal`, `--format`, `--json` |
 | `marshal refresh` | `--project`, `--base`, `--format`, `--json` |
 | `marshal retire` | `--project`, `--execute`, `--format`, `--json` |
 | `marshal seed` | — |

@@ -22,11 +22,6 @@ herald success list
 herald success publish
 herald success review
 herald success validate
-marshal factory challenge resolve
-marshal factory checkpoint
-marshal preserve push
-marshal preserve retire
-marshal preserve tag
 scribe capture
 scribe catalog bmad-estate
 scribe graph compile

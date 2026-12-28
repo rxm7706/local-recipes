@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -11,7 +12,7 @@ from pyforge.core.process import PosixProcess, ProcessPort
 from ..adapters.fs_local import LocalFs
 from ..adapters.vcs_git import GitVcs, VcsCommandError
 from ..core.commit_vcs import CommittingVcs
-from ..core.model import Finding, Severity
+from ..core.model import Finding, Severity, Verdict, build_envelope
 from ..core.verdict import compute_verdict, exit_code_for
 from ..core.worktree_checkpoint import WorktreeCheckpointResult, commit_worktree_checkpoint
 from ..ports.fs import FsPort
@@ -25,6 +26,7 @@ def run_factory_checkpoint(args: argparse.Namespace) -> int:
         fs=LocalFs(),
         vcs=GitVcs(),
         process=PosixProcess(),
+        fmt=args.format,
     )
 
 
@@ -34,6 +36,7 @@ def _run_factory_checkpoint(
     fs: FsPort | None = None,
     vcs: CommittingVcs | None = None,
     process: ProcessPort | None = None,
+    fmt: str = "text",
 ) -> int:
     """Checkpoint the in-flight dispatch or loop worktree for ``slug``."""
     fs = fs if fs is not None else LocalFs()
@@ -52,7 +55,7 @@ def _run_factory_checkpoint(
                     message=f"no dispatch worktree to checkpoint for station {slug!r}",
                 )
             )
-            return exit_code_for(compute_verdict(tuple(findings)))
+            return _refuse(findings, fmt=fmt)
 
         worktree = Path(journal.worktree_path)
         result = commit_worktree_checkpoint(
@@ -61,7 +64,7 @@ def _run_factory_checkpoint(
             worktree=worktree,
             story_key=journal.story_key,
         )
-        return _emit_checkpoint_result(result, worktree=worktree)
+        return _emit_checkpoint_result(result, worktree=worktree, fmt=fmt)
 
     try:
         repo_root = vcs.repo_common_root(Path.cwd())
@@ -73,7 +76,7 @@ def _run_factory_checkpoint(
                 message=f"not inside a git repository: {exc}",
             )
         )
-        return exit_code_for(compute_verdict(tuple(findings)))
+        return _refuse(findings, fmt=fmt)
 
     home = _home_path(slug)
     if not home.is_dir():
@@ -84,7 +87,7 @@ def _run_factory_checkpoint(
                 message=(f"no in-flight dispatch or loop worktree to checkpoint for station {slug!r}"),
             )
         )
-        return exit_code_for(compute_verdict(tuple(findings)))
+        return _refuse(findings, fmt=fmt)
 
     result = commit_worktree_checkpoint(
         vcs,
@@ -92,16 +95,40 @@ def _run_factory_checkpoint(
         worktree=home,
         story_key=slug,
     )
-    return _emit_checkpoint_result(result, worktree=home)
+    return _emit_checkpoint_result(result, worktree=home, fmt=fmt)
 
 
-def _emit_checkpoint_result(result: WorktreeCheckpointResult, *, worktree: Path) -> int:
-    if result.committed:
+def _print_envelope(data: dict[str, object], findings: tuple[Finding, ...], verdict: Verdict) -> None:
+    envelope = build_envelope(
+        command="factory checkpoint", verdict=verdict, data=data, data_version=1, findings=findings
+    )
+    print(json.dumps(envelope.to_json_dict(), indent=2, sort_keys=True))
+
+
+def _refuse(findings: list[Finding], *, fmt: str) -> int:
+    verdict = compute_verdict(tuple(findings))
+    if fmt == "json":
+        data: dict[str, object] = {"worktree": None, "committed": False, "head_sha": None, "skipped_reason": None}
+        _print_envelope(data, tuple(findings), verdict)
+    return exit_code_for(verdict)
+
+
+def _emit_checkpoint_result(result: WorktreeCheckpointResult, *, worktree: Path, fmt: str = "text") -> int:
+    reason = None if result.committed else (result.skipped_reason or "nothing to commit")
+    code = 0 if reason in (None, "clean worktree") else 1
+    if fmt == "json":
+        data: dict[str, object] = {
+            "worktree": str(worktree),
+            "committed": result.committed,
+            "head_sha": result.head_sha if result.committed else None,
+            "skipped_reason": reason,
+        }
+        _print_envelope(data, (), Verdict.CLEAN if code == 0 else Verdict.ERROR)
+    elif result.committed:
         print(
             f"checkpointed {worktree} at {result.head_sha}",
             file=sys.stdout,
         )
-        return 0
-    reason = result.skipped_reason or "nothing to commit"
-    print(f"checkpoint skipped for {worktree}: {reason}", file=sys.stderr)
-    return 0 if reason == "clean worktree" else 1
+    if reason is not None:
+        print(f"checkpoint skipped for {worktree}: {reason}", file=sys.stderr)
+    return code
