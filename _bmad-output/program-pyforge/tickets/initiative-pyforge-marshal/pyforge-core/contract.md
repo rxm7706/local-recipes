@@ -98,7 +98,8 @@ Public names: `DispatchError`, `EXIT_NOT_FOUND`, `EXIT_USAGE`, `FRONT_DOOR_ENVIR
 
 Estate-bound constants: `resolve_script_map`, whose packages-root arithmetic holds this estate's layout: with no script
 map, no packages root and no installed station distribution, it takes `Path(__file__).resolve().parents[4]` as the
-packages root, and only when that directory is named packages (the `src/shared/packages/` tree).
+packages root, and only when that directory is named packages (the `src/shared/packages/` tree). From that tree it keeps
+only a station whose console script is a file beside the running interpreter (marshal bug 71.3).
 
 ### `pyforge.core.roster`
 

@@ -478,3 +478,20 @@ def test_an_environment_carrying_no_station_reruns_a_roster_station(tmp_path, mo
     [(argv, _cwd)] = proc.calls
     assert argv[:3] == ["/opt/pixi/bin/pixi", "run", "--as-is"]
     assert argv[-4:] == ["pyforge-atlas", "pyforge", "atlas", "--help"]
+
+
+def test_an_environment_carrying_no_station_never_runs_a_decoy_off_path(tmp_path, monkeypatch, capfd):
+    """marshal bug 71.3 BUG-03: another environment's `pyforge-atlas` on `PATH` is not this environment's atlas."""
+    _an_environment_carrying(monkeypatch, tmp_path / "env" / "bin")
+    decoys = tmp_path / "other-env" / "bin"
+    decoys.mkdir(parents=True)
+    decoy = decoys / "pyforge-atlas"
+    decoy.write_text(f"#!{REAL_PYTHON}\nprint('decoy')\nraise SystemExit(9)\n", encoding="utf-8")
+    decoy.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{decoys}{os.pathsep}{os.environ.get('PATH', '')}")
+    (tmp_path / "pixi-bin").mkdir()
+    fake_pixi = _child_script(tmp_path / "pixi-bin", "print('pixi')\n")
+    environ = _workspace(tmp_path, "pyforge-atlas") | {"PIXI_EXE": str(fake_pixi), "PATH": str(decoys)}
+    code = main(["pyforge", "atlas", "--help"], cwd=tmp_path, environ=environ)
+    out = capfd.readouterr().out
+    assert (code, out.split()) == (0, ["pixi"])

@@ -176,7 +176,7 @@ def resolve_script_map(
     inferred = Path(__file__).resolve().parents[4]
     if inferred.name == "packages":
         tree = script_map_from_packages_root(inferred)
-        return {station: script for station, script in tree.items() if _beside_interpreter(script) != script}
+        return {station: script for station, script in tree.items() if _carried_here(script)}
     return {}
 
 
@@ -236,6 +236,11 @@ def _beside_interpreter(script: str) -> str:
         return script
     candidate = Path(sys.executable).parent / script
     return str(candidate) if candidate.is_file() else script
+
+
+def _carried_here(script: str) -> bool:
+    """True when the console script ``script`` is a file beside the running interpreter."""
+    return _beside_interpreter(script) != script
 
 
 def rerun_argv(station: str, rest: Sequence[str], environ: Mapping[str, str] | None = None) -> list[str] | None:
