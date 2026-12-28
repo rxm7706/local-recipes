@@ -296,7 +296,7 @@ def run_preserve_push(args: argparse.Namespace) -> int:
             )
         except (PreserveRefError, PreserveGitError) as exc:
             print(f"marshal preserve push: {exc}", file=sys.stderr)
-            payload = {"pushed": pushed, "refused": [t for t in tags if t not in pushed]}
+            payload: dict[str, object] = {"pushed": pushed, "refused": [t for t in tags if t not in pushed]}
             _print_error(args, "preserve push", payload, exc)
             return exit_code_for(Verdict.ERROR)
         for gate in result.findings:
