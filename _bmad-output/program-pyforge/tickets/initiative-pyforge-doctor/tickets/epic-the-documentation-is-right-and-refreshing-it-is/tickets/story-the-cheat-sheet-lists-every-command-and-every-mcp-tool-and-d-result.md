@@ -1,7 +1,7 @@
 ---
 title: "The cheat sheet lists every command and every MCP tool, and doctor's kill switch takes --format and --json"
 ticket: 7
-status: built
+status: done
 baseline_revision: "3609c0951"
 ---
 
@@ -22,7 +22,7 @@ leaves `tests/scripts/fixtures/command_output/known-gaps.txt`, which now holds o
 
 The generator walks each station console script with `pyforge.core.cli_tree` in a fresh child process (`walk_tree`,
 `G:201`) and writes one table row per command, giving its help line and long options (`_command_rows`, `G:215`), before
-the script's `--help` block. A script the walker refuses gets a note instead of a table (`render`, `G:678`). It then
+the script's `--help` block. A script the walker refuses gets a note instead of a table (`render`, `G:786`). It then
 writes an MCP section read from source without starting a server (`mcp_inventory`, `G:697`; `_mcp_section`, `G:739`).
 That section covers:
 
@@ -61,7 +61,7 @@ failed: no command table, no `walk_tree` and no `mcp_inventory`. The review fix'
 | The page regenerates | `docs/reference/station-cheat-sheet.md` | `pixi run --frozen -e pyforge-guild docs-station-cli`, then `python scripts/docs_station_cli.py --check` | exit 0, then exit 0 (no change on a second run) |
 | Kill switch under JSON: one object with named keys; text unchanged | `D/__main__.py:339`, `:345`, `:936`–`:945` | `K:262` (both spellings; pins the text line exactly) | passed |
 | A kill-switch refusal under JSON is one JSON line on stderr; text unchanged | `D/__main__.py:902` | `K:292` (missing flag, missing file; both spellings) | passed |
-| The known-gaps list is empty; the contract names both flags | `tests/scripts/fixtures/command_output/known-gaps.txt` (header only); `C:130`, `C:131` | `pixi run --frozen -e pyforge-guild python -m pytest tests/scripts/test_station_command_trees.py tests/scripts/test_json_output_spellings.py tests/scripts/test_docs_station_cli.py` | exit 0: 47 passed |
+| The known-gaps list is empty; the contract names both flags | `tests/scripts/fixtures/command_output/known-gaps.txt` (header only); `C:130`, `C:131` | `pixi run --frozen -e pyforge-guild python -m pytest tests/scripts/test_station_command_trees.py tests/scripts/test_json_output_spellings.py tests/scripts/test_docs_station_cli.py` | exit 0: 48 passed |
 | docs-currency | the five pages citing a changed file, re-verified in `e35bf5933` (the doctor how-to's kill-switch tip names the JSON output); the roadmap regenerated in `b87c6bce3` | `pixi run --frozen -e pyforge-guild docs-currency-check` | exit 0 |
 | Doctor's suites | — | `pixi run --frozen -e pyforge-doctor pyforge-doctor-test`; `pyforge-doctor-live-test` | exit 0: 3680 passed; the live half's two skill-anchor cases pass after `5d5759b1b` (7 passed), and the epic-status case reads Epic 30 `done` against this Story until it is `done` |
 | The generator's lanes | — | `pixi run --frozen -e pyforge-guild docs-gen-test`; `pixi run --frozen -e pyforge-ci pyforge-doctor-scripts-test` | exit 0: 107 passed; exit 0: 2737 passed, 127 skipped |
@@ -81,9 +81,19 @@ two refusals.
 | `docs-currency` exited 2: the roadmap was not regenerated, though this file said it was | medium | Fixed: `b87c6bce3`; `docs-currency-check` exits 0 |
 | The page said the sidecar serves `flags` for real; it takes only portal `mcp_asgi_app` faces, so `flags` is a stub there, and the fixture pinned the wrong claim | medium | Fixed: a face is sidecar-real only when it comes from a portal's `mcp_asgi_app` and its package is installed (`G:487`, `G:721`); the fixture now installs `alpha`'s portal and expects `alpha`, not `flags` (`GT:496`, `GT:547`); the live test pins `marshal` alone (`GT:598`); red first |
 | `start_duty` read `steward <STEWARD_DUTIES[target]>`, and `start_build` `mason recipe build <target>`, not `recipes/<target>` | low | Fixed: `_dict_values` and `_helper_text` (`G:587`, `G:540`); `GT:583` and the live test pin all seven commands; red first |
-| A face with no readable builder, an `add_tool` call and a tool named at run time vanished with no note | low | Fixed: a note in place of the table, and a note under it (`G:713`, `G:387`, `G:449`); the live test fails on any note, so a tool added in an unread form reds it. A tool reached only through an attribute call (`helpers.attach(server)`) is still not followed, and nothing in the tree registers one |
+| A face with no readable builder, an `add_tool` call and a tool named at run time vanished with no note | low | Fixed: a note in place of the table, and a note under it (`G:713`, `G:387`, `G:449`); the live test fails on any note, so a face tool added in an unread form reds it. A stdio server is read for its decorated tools only, and a tool reached only through an attribute call (`helpers.attach(server)`) is not followed; nothing in the tree registers either |
 | The live test said a tool that comes or goes reds it, but named few tools | low | Fixed: it names every face's and `marshal-mcp`'s tools and counts `conda_forge_server`'s 46, as its docstring now says |
 | Tool descriptions were cut mid-sentence at a wrapped docstring's first line | low | Fixed: the first paragraph, joined (`_summary`, `G:363`) |
 | The section said every face's start tool runs a `STATION_VERBS` row; atlas's does not | info | Fixed: "where a face's start tool runs a row … that command is named beside it" |
 | This file named the manifest server `conda-forge-expert` | info | Fixed: `conda_forge_server` |
 | Three refusal paths are untested under JSON; a usage error stays plain text | info | Left as it is: all five go through one `refuse` (`D/__main__.py:902`) whose only branch is `args.json`, and a usage error is argparse's, not a refusal, as the contract says |
+
+Review 2, in a separate session, passed the Story. Eleven revert-to-red mutations of the fix, run on copies, were all
+caught; the four new cases fail against the generator at `5457ac39c`.
+
+| Finding | Severity | Answer |
+| --- | --- | --- |
+| A stdio server's tool named at run time or added by `add_tool` is dropped with no note; the live test's docstring and this file's Review row claimed that for every server | low | The claim is narrowed to faces, in the docstring (`GT:599`) and the Review row above; nothing in the tree registers a stdio tool that way |
+| This file cited `render` at `G:678` and said 47 passed | low | Fixed: `G:786`, 48 passed |
+| A `DEFAULT_STATIONS` station with no portal face at all would read "could not be read" though it has no builder | info | Left as it is: every live station has a builder, and the live test fails on that note |
+| `_station_verb_runs` would raise on a `StationVerb` whose fifth argument is not a local function name | info | Left as it is: every row of the table names a local function, and the page's generator runs in `docs-currency` and the generator tests, which would go red |
