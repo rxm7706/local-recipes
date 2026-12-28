@@ -2020,3 +2020,32 @@ def test_index_refresh_declared_in_json_names_its_index(tmp_path: Path, monkeypa
     assert payload["refreshed"] == ["marshal:demo:epic-1-context", "marshal:demo:epic-1-continuity"]
     assert payload["skipped"] == [] and payload["counts"] == {}
     assert payload["index_path"].endswith("declared-artifacts-index.json")
+
+
+def test_index_refresh_incremental_in_json_names_what_it_skipped(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("SCRIBE_COCOINDEX_EXTRA", "1")
+    monkeypatch.setattr(cocoindex_module, "_import_cocoindex", lambda: _FakeCocoindexModule())
+    target = tmp_path / "src" / "shared" / "packages"
+    target.mkdir(parents=True)
+    (target / "example.py").write_text("x = 1\n", encoding="utf-8")
+    fake_nodes = {"python:example": {"label": "example", "source_file": "src/shared/packages/example.py"}}
+    monkeypatch.setattr(graphify_module, "_import_graphify", lambda: _FakeGraphifyModule(fake_nodes))
+
+    text = runner.invoke(app, ["index", "refresh"])
+    payload = _one_object(runner.invoke(app, ["index", "refresh", "--json"]))
+
+    assert payload == {
+        "mode": "incremental",
+        "refreshed": [],
+        "skipped": ["move-list", "graphify-ingest"],
+        "counts": {},
+        "index_path": payload["index_path"],
+        "warnings": [],
+    }
+    assert text.stdout == (
+        "refreshed: move-list (0 finding(s)), graphify-ingest (1 node(s)); skipped (unchanged): (none) -> "
+        f"{payload['index_path']}\n"
+    )
