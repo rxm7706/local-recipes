@@ -447,18 +447,26 @@ def test_the_rerun_child_carries_the_guard_and_its_exit_code(tmp_path):
     assert done.stdout.rstrip().endswith("-e pyforge-atlas pyforge atlas run")
 
 
+SOURCE_DISPATCH = Path(__file__).resolve().parents[2] / "src" / "pyforge" / "core" / "dispatch.py"
+
+
 def _no_station_dist(name: str):
     raise dispatch_module.PackageNotFoundError(name)
 
 
 def _an_environment_carrying(monkeypatch, bin_dir: Path, *scripts: str) -> None:
-    """An environment with no station distribution installed, its interpreter in ``bin_dir`` beside ``scripts``."""
+    """An environment with no station distribution installed, its interpreter in ``bin_dir`` beside ``scripts``.
+
+    The fallback reads the packages tree beside ``dispatch.py``; a non-editable install (the pip-install lane) puts that
+    file in site-packages, so it is pinned to its place in the source tree.
+    """
     bin_dir.mkdir(parents=True, exist_ok=True)
     for script in scripts:
         (bin_dir / script).write_text("#!/bin/sh\n", encoding="utf-8")
     monkeypatch.setattr(sys, "executable", str(bin_dir / "python"))
     monkeypatch.setattr(dispatch_module, "script_map_from_installed", dict)
     monkeypatch.setattr(dispatch_module, "distribution", _no_station_dist)
+    monkeypatch.setattr(dispatch_module, "__file__", str(SOURCE_DISPATCH))
 
 
 def test_the_source_tree_fallback_maps_only_the_stations_this_environment_carries(tmp_path, monkeypatch):
