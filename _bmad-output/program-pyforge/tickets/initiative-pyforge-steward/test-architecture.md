@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: 9964a8b804775069
-story_count: 1098
+source_fingerprint: f8294bc5fd5e1aea
+story_count: 1101
 test_file_count: 216
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 1098
+- **Stories parsed:** 1101
 - **Epics parsed:** 225
 - **Test files inventoried:** 216 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `9964a8b804775069`
+- **Source fingerprint:** `f8294bc5fd5e1aea`
 
 ## Risk Assessment
 
@@ -591,6 +591,9 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 21.6 | A start tool with no work behind it says so | none observed |
 | 22.1 | pyforge dispatches without reimplementing | none observed |
 | 22.2 | Warden runs from the session default environment | `src/shared/packages/pyforge-steward/tests/meta/test_guild_environment_stations.py` |
+| 22.3 | The command tree walker lives in core and the parity matrix walks the live trees | none observed |
+| 22.4 | Every station command follows one grammar, held by a check | none observed |
+| 22.5 | Every station command takes --format and --json, held by a check that starts ... | none observed |
 | 23.1 | Same URL, different rows | none observed |
 | 24.1 | CloudEvents on redis-broker | none observed |
 | 24.2 | Cascades halt; adapters validate | none observed |

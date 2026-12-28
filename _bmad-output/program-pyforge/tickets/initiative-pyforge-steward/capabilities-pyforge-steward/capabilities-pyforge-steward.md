@@ -1020,9 +1020,9 @@ Each station exposes its capabilities to programmatic and agent callers over a c
 
 A single entry point dispatches `pyforge <station> <noun> <verb>` to the eight existing station CLIs without reimplementing their logic. Success: A generated parity matrix shows every station verb reachable through both the unified entry point and its own binary, and the build fails when the two diverge.
 
-  - **verified:** CI parity matrix over all station CLIs live in
-    `src/shared/packages/pyforge-core/tests/meta/test_cli_parity_matrix.py:1-170`; per-verb
-    runtime dispatch outside matrix not exercised.
+  - **verified:** the parity matrix walks every station's live command tree in `pyforge-guild`
+    (`tests/scripts/test_station_command_trees.py:38`, through `pyforge.core.cli_tree`, steward Story 22.3) and
+    reaches each top-level command through `pyforge <station>`; per-verb runtime dispatch is not exercised.
 
 ## UNIFY-CAP-6
 

@@ -562,9 +562,9 @@ sections:
     - The leaf test reads static imports. `core.flags` loads `openfeature` through `importlib` when it is installed,
       and reads the same flag tree itself when it is not; that test does not see the import. The dependency stays
       optional and undeclared.
-    - 'One station is a declared exception to the check that compares a station''s CLI with its MCP tools: Atlas''s
-      CLI is Kedro''s and cannot be introspected the same way. The waiver, `PREPARATORY_UNINTROSPECTABLE` in
-      `pyforge.core.dispatch`, names the Atlas story that ruled it.'
+    - 'No station is exempt from the walk of its commands. Atlas''s front prints a fixed listing rather than parsing
+      its arguments, so the walker, `pyforge.core.cli_tree`, reads Atlas''s commands from the table its entry module
+      binds to `PYFORGE_CLI_VERBS`.'
 - id: atlas
   kind: station
   mark: A

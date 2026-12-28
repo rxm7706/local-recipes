@@ -8,7 +8,10 @@ from typing import Any
 from . import __version__, cli_front
 from .cli_front import EXIT_USAGE
 
-__all__ = ["EXIT_USAGE", "main"]
+__all__ = ["EXIT_USAGE", "PYFORGE_CLI_VERBS", "main"]
+
+# The front prints a fixed listing, so the command walker (pyforge.core.cli_tree) reads its commands from here.
+PYFORGE_CLI_VERBS = cli_front.VERBS
 
 
 def main(*args, **kwargs) -> Any:

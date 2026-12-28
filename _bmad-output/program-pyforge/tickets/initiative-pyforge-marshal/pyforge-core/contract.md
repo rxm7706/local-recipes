@@ -91,7 +91,7 @@ when that environment is installed in the same pixi workspace, and is otherwise 
 in. No station duty logic lives here.
 
 Public names: `DispatchError`, `EXIT_NOT_FOUND`, `EXIT_USAGE`, `FRONT_DOOR_ENVIRONMENT_FLAG_KEY`,
-`FRONT_DOOR_RERUN_FLAG_KEY`, `NOUN_ALIASES`, `NotInstalledError`, `PREPARATORY_UNINTROSPECTABLE`, `RERUN_GUARD_ENV`,
+`FRONT_DOOR_RERUN_FLAG_KEY`, `NOUN_ALIASES`, `NotInstalledError`, `RERUN_GUARD_ENV`,
 `SKIP_DISTRIBUTIONS`, `dispatch_argv`, `main`, `primary_console_script`, `rerun_argv`, `resolve_script_map`,
 `script_map_from_installed`, `script_map_from_packages_root`, `scripts_from_pyproject`,
 `station_token_from_dist_name`.
@@ -100,6 +100,18 @@ Estate-bound constants: `resolve_script_map`, whose packages-root arithmetic hol
 map, no packages root and no installed station distribution, it takes `Path(__file__).resolve().parents[4]` as the
 packages root, and only when that directory is named packages (the `src/shared/packages/` tree). From that tree it keeps
 only a station whose console script is a file beside the running interpreter (marshal bug 71.3).
+
+### `pyforge.core.cli_tree`
+
+Governed by: spec-pyforge-unifying-strategy:UNIFY-CAP-5.
+
+The command tree walker (steward Story 22.3): it walks one console script, or a `module:function`, in a fresh child
+process (`python -m pyforge.core.cli_tree <target>`), intercepting the help action at each level for argparse and for
+click alike, so no command runs, and returns the tree of commands with each one's help line and long options. A front
+that prints a fixed listing names its commands in a mapping bound to `PYFORGE_CLI_VERBS` on its entry point's module.
+The parity matrix and the grammar and output checks of the station command trees read it in `pyforge-guild`.
+
+Public names: `CliTreeError`, `Command`, `MAX_DEPTH`, `VERB_TABLE_HOOK`, `main`, `walk_entry`, `walk_script`.
 
 ### `pyforge.core.roster`
 

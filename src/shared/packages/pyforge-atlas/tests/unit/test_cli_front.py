@@ -254,3 +254,12 @@ def test_the_package_imports_without_pandas(monkeypatch) -> None:
         monkeypatch.undo()
         importlib.reload(atlas)
     assert atlas._pd is not None
+
+
+def test_the_entry_module_names_its_commands_for_the_command_walker() -> None:
+    """Steward Story 22.3: the walker reads a fixed-listing front through this hook, not through its printed text."""
+    from pyforge.core.cli_tree import VERB_TABLE_HOOK
+
+    from pyforge.atlas import __main__ as atlas_main
+
+    assert getattr(atlas_main, VERB_TABLE_HOOK) is cli_front.VERBS

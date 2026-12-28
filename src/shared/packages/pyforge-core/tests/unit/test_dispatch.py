@@ -495,3 +495,10 @@ def test_an_environment_carrying_no_station_never_runs_a_decoy_off_path(tmp_path
     code = main(["pyforge", "atlas", "--help"], cwd=tmp_path, environ=environ)
     out = capfd.readouterr().out
     assert (code, out.split()) == (0, ["pixi"])
+
+
+def test_dispatch_module_does_not_copy_station_duty_tables() -> None:
+    """Story 22.1, carried here when the core parity matrix moved to the guild (steward Story 22.3)."""
+    source = Path(dispatch_module.__file__).read_text(encoding="utf-8")
+    for needle in ("encrypt a file", "find_run_command", "DUTIES", "ComplianceReport", "Kedro"):
+        assert needle not in source, f"station logic leaked into dispatch: {needle}"

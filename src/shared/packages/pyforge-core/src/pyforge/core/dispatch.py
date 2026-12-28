@@ -36,15 +36,6 @@ EXIT_NOT_FOUND = 127
 
 SKIP_DISTRIBUTIONS = frozenset({"pyforge-core", "pyforge-testing-kit"})
 
-# Stations whose CLI cannot be AST-introspected. Values are tracked story
-# spec stems under each owning station's planning-artifacts/specs/. A station
-# with neither verbs nor an entry here is a silent skip -- CI must fail.
-PREPARATORY_UNINTROSPECTABLE: dict[str, str] = {
-    # Atlas story 24.3 (ledger key 24-3-…); was mistyped as 25-3 and broke
-    # pip-install's parity-matrix gate when the prep-spec path 404'd.
-    "atlas": "spec-24-3-atlas-s-mcp-tools-pass-the-cli-tool-parity-gate",
-}
-
 # Bare-noun aliases (marshal Story 46.1, MARSHL-CAP-192): a
 # token that is NOT a station but names a noun one station owns. The noun is
 # forwarded, not consumed, so ``pyforge context bootstrap`` runs
