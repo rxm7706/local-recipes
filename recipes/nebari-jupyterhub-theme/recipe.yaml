@@ -2,15 +2,14 @@
 schema_version: 1
 
 context:
-  name: nebari-jupyterhub-theme
-  version: 2024.7.1
+  version: "2024.7.1"
 
 package:
-  name: ${{ name|lower }}
+  name: nebari-jupyterhub-theme
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/nebari_jupyterhub_theme-${{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/n/nebari-jupyterhub-theme/nebari_jupyterhub_theme-${{ version }}.tar.gz
   sha256: b131e520f4df91dc868bddc4467af5667da0dfad1819fb430c84ca5a6dd87e4a
 
 build:
@@ -20,11 +19,11 @@ build:
 
 requirements:
   host:
-    - python >=3.8
+    - python ${{ python_min }}.*
     - hatchling
     - pip
   run:
-    - python >=3.8
+    - python >=${{ python_min }}
     - jupyterhub >=5.0.0
 
 tests:
@@ -32,8 +31,18 @@ tests:
       imports:
         - nebari_jupyterhub_theme
       pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - package_contents:
+      site_packages:
+        - nebari_jupyterhub_theme/templates/page.html
+        - nebari_jupyterhub_theme/templates/login.html
+        - nebari_jupyterhub_theme/custom/images/Nebari-logo-square.svg
 
 about:
+  homepage: https://nebari.dev
+  repository: https://github.com/nebari-dev/nebari-jupyterhub-theme
   summary: Nebari JupyterHub theme
   license: BSD-3-Clause
   license_file: LICENSE
@@ -50,24 +59,37 @@ extra:
   cfe-purls:
     - pkg:conda/nebari-jupyterhub-theme@${{ version }}?channel=conda-forge
     - pkg:pypi/nebari-jupyterhub-theme@${{ version }}
-  cfe-upstream-repo: none
-  cfe-upstream-homepage: none
+  cfe-upstream-repo: https://github.com/nebari-dev/nebari-jupyterhub-theme
+  cfe-upstream-homepage: https://nebari.dev
   cfe-import-names: [nebari_jupyterhub_theme]
   cfe-source-kind: pypi-sdist
   cfe-noarch: python
   cfe-pip-check: true
-  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
   cfe-on-conda-forge-feedstock: none
   cfe-forge-recipe-updates-needed: none
-  cfe-forge-blocker-list: []
-  cfe-last-checked: 2026-12-16T17:42:34Z
+  cfe-forge-blocker-list: [bundled-font-licence-text-missing]
+  cfe-last-checked: 2026-12-28T10:00:00Z
   cfe-generated-by-version: 8.110.0
   cfe-generated-at-datetime: 2026-12-16T17:42:34Z
-  cfe-local-build-status: not-attempted
-  cfe-local-build-datetime: none
-  cfe-local-build-platform: none
-  cfe-local-build-tool: none
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-28T09:45:04Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
 ####
 # CFE comments
 # Header:
+#    # governed-analytics Wave 1A (2026-12-28): not on conda-forge; 2024.7.1 is
+#    # still the latest on PyPI. Brought to the canonical form:
+#    # files.pythonhosted.org URL, literal name, python_min, CFEP-25 test triad.
+# tests:
+#    # The package is templates and static assets for JupyterHub's
+#    # template_paths and extra_handlers; package_contents checks they ship.
+# about:
+#    # license: BSD-3-Clause per pyproject.toml and LICENSE. The package also
+#    # bundles the Atkinson Hyperlegible and Poppins fonts (custom/css/*.ttf),
+#    # normally distributed under the SIL Open Font License 1.1, and the sdist
+#    # ships no font licence text. Before staged-recipes, get the OFL text
+#    # shipped upstream (or add it beside the recipe) and widen the licence to
+#    # BSD-3-Clause AND OFL-1.1; the blocker list records this.
 ####

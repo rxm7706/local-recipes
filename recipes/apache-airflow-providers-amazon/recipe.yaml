@@ -1,0 +1,682 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: apache-airflow-providers-amazon
+  version: "9.43.0"
+  latest_airflow: 3.4.1
+
+recipe:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/a/apache-airflow-providers-amazon/apache_airflow_providers_amazon-${{ version }}.tar.gz
+  sha256: 9f0236090e196176dd5e5940242fd15b4e035ff3296af9e0d307bedf39a2dfb4
+
+build:
+  noarch: python
+  number: 0
+
+outputs:
+  - package:
+      name: ${{ name }}
+    build:
+      noarch: python
+      script: python -m pip install . -vv --no-deps --no-build-isolation
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+        - pip
+        - flit-core ==4.2.0
+      run:
+        - python >=${{ python_min }}
+        - apache-airflow >=2.11.0
+        - apache-airflow-providers-common-compat >=1.24.0
+        - apache-airflow-providers-common-sql >=1.32.0
+        - apache-airflow-providers-http
+        - boto3 >=1.43.26
+        - botocore >=1.43.26
+        - inflection >=0.5.1
+        - watchtower >=3.3.1,<4
+        - jsonpath-ng >=1.5.3
+        - redshift_connector >=2.1.13
+        - asgiref >=3.11.1
+        - pyathena >=3.28.0
+        - jmespath >=0.7.0
+        - sagemaker-studio >=1.0.25,<1.1.0
+        - marshmallow >=3
+        - python-slugify >=5.0
+    tests:
+      - requirements:
+          run:
+            - python ${{ python_min }}.*
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+      - requirements:
+          run:
+            - python
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+
+  - package:
+      name: ${{ name }}-with-aiobotocore
+    build:
+      noarch: python
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+      run:
+        - python >=${{ python_min }}
+        - ${{ pin_subpackage(name, exact=True) }}
+        - aiobotocore >=3.0.0
+        # start aiobotocore[boto3]
+        # end aiobotocore[boto3]
+    tests:
+      - requirements:
+          run:
+            - python ${{ python_min }}.*
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+      - requirements:
+          run:
+            - python
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+
+  - package:
+      name: ${{ name }}-with-apache-hive
+    build:
+      noarch: python
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+      run:
+        - python >=${{ python_min }}
+        - ${{ pin_subpackage(name, exact=True) }}
+        - apache-airflow-providers-apache-hive
+    tests:
+      - requirements:
+          run:
+            - python ${{ python_min }}.*
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+      - requirements:
+          run:
+            - python
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+
+  - package:
+      name: ${{ name }}-with-cncf-kubernetes
+    build:
+      noarch: python
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+      run:
+        - python >=${{ python_min }}
+        - ${{ pin_subpackage(name, exact=True) }}
+        - apache-airflow-providers-cncf-kubernetes >=11.0.0
+    tests:
+      - requirements:
+          run:
+            - python ${{ python_min }}.*
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+      - requirements:
+          run:
+            - python
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+
+  - package:
+      name: ${{ name }}-with-common-messaging
+    build:
+      noarch: python
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+      run:
+        - python >=${{ python_min }}
+        - ${{ pin_subpackage(name, exact=True) }}
+        - apache-airflow-providers-common-messaging >=2.0.0
+    tests:
+      - requirements:
+          run:
+            - python ${{ python_min }}.*
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+      - requirements:
+          run:
+            - python
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+
+  - package:
+      name: ${{ name }}-with-exasol
+    build:
+      noarch: python
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+      run:
+        - python >=${{ python_min }}
+        - ${{ pin_subpackage(name, exact=True) }}
+        - apache-airflow-providers-exasol
+        # temporary constraint because of bad pyexasol dependencies
+        - packaging >=24.1.0,<26.0.0
+    tests:
+      - requirements:
+          run:
+            - python ${{ python_min }}.*
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+      - requirements:
+          run:
+            - python
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+
+  - package:
+      name: ${{ name }}-with-fab
+    build:
+      noarch: python
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+      run:
+        - python >=${{ python_min }}
+        - ${{ pin_subpackage(name, exact=True) }}
+        - apache-airflow-providers-fab >=2.2.0
+    tests:
+      - requirements:
+          run:
+            - python ${{ python_min }}.*
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+      - requirements:
+          run:
+            - python
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+
+  - package:
+      name: ${{ name }}-with-ftp
+    build:
+      noarch: python
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+      run:
+        - python >=${{ python_min }}
+        - ${{ pin_subpackage(name, exact=True) }}
+        - apache-airflow-providers-ftp
+    tests:
+      - requirements:
+          run:
+            - python ${{ python_min }}.*
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+      - requirements:
+          run:
+            - python
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+
+  - package:
+      name: ${{ name }}-with-google
+    build:
+      noarch: python
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+      run:
+        - python >=${{ python_min }}
+        - ${{ pin_subpackage(name, exact=True) }}
+        - apache-airflow-providers-google
+    tests:
+      - requirements:
+          run:
+            - python ${{ python_min }}.*
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+      - requirements:
+          run:
+            - python
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+
+  - package:
+      name: ${{ name }}-with-imap
+    build:
+      noarch: python
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+      run:
+        - python >=${{ python_min }}
+        - ${{ pin_subpackage(name, exact=True) }}
+        - apache-airflow-providers-imap
+    tests:
+      - requirements:
+          run:
+            - python ${{ python_min }}.*
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+      - requirements:
+          run:
+            - python
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+
+  - package:
+      name: ${{ name }}-with-microsoft-azure
+    build:
+      noarch: python
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+      run:
+        - python >=${{ python_min }}
+        - ${{ pin_subpackage(name, exact=True) }}
+        - apache-airflow-providers-microsoft-azure
+      run_constraints:
+        - python-dateutil <3
+        - msal_extensions >=1.2
+    tests:
+      - requirements:
+          run:
+            - python ${{ python_min }}.*
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+      - requirements:
+          run:
+            - python
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+
+  - package:
+      name: ${{ name }}-with-mongo
+    build:
+      noarch: python
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+      run:
+        - python >=${{ python_min }}
+        - ${{ pin_subpackage(name, exact=True) }}
+        - apache-airflow-providers-mongo
+    tests:
+      - requirements:
+          run:
+            - python ${{ python_min }}.*
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+      - requirements:
+          run:
+            - python
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+
+  - package:
+      name: ${{ name }}-with-openlineage
+    build:
+      noarch: python
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+      run:
+        - python >=${{ python_min }}
+        - ${{ pin_subpackage(name, exact=True) }}
+        - apache-airflow-providers-openlineage >=2.3.0
+    tests:
+      - requirements:
+          run:
+            - python ${{ python_min }}.*
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+      - requirements:
+          run:
+            - python
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+
+  - package:
+      name: ${{ name }}-with-pandas
+    build:
+      noarch: python
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+      run:
+        - python >=${{ python_min }}
+        - ${{ pin_subpackage(name, exact=True) }}
+        # conditional for python <3.13
+        - pandas >=2.1.2
+        # conditional for python >=3.13
+        - pandas >=2.2.3
+        - pandas >=2.3.3
+    tests:
+      - requirements:
+          run:
+            - python ${{ python_min }}.*
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+      - requirements:
+          run:
+            - python
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+
+  - package:
+      name: ${{ name }}-with-python3-saml
+    build:
+      noarch: python
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+      run:
+        - python >=${{ python_min }},<3.13
+        - ${{ pin_subpackage(name, exact=True) }}
+        # conditional for python <3.13
+        - python3-saml >=1.16.0
+        - xmlsec >=1.3.14
+        - lxml >=6.0.0
+    tests:
+      - requirements:
+          run:
+            - python ${{ python_min }}.*
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+
+  - package:
+      name: ${{ name }}-with-s3fs
+    build:
+      noarch: python
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+      run:
+        - python >=${{ python_min }}
+        - ${{ pin_subpackage(name, exact=True) }}
+        - s3fs >=2023.10.0
+    tests:
+      - requirements:
+          run:
+            - python ${{ python_min }}.*
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+      - requirements:
+          run:
+            - python
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+
+  - package:
+      name: ${{ name }}-with-salesforce
+    build:
+      noarch: python
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+      run:
+        - python >=${{ python_min }}
+        - ${{ pin_subpackage(name, exact=True) }}
+        - apache-airflow-providers-salesforce
+    tests:
+      - requirements:
+          run:
+            - python ${{ python_min }}.*
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+      - requirements:
+          run:
+            - python
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+
+  - package:
+      name: ${{ name }}-with-ssh
+    build:
+      noarch: python
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+      run:
+        - python >=${{ python_min }}
+        - ${{ pin_subpackage(name, exact=True) }}
+        - apache-airflow-providers-ssh
+    tests:
+      - requirements:
+          run:
+            - python ${{ python_min }}.*
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+      - requirements:
+          run:
+            - python
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+
+  - package:
+      name: ${{ name }}-with-standard
+    build:
+      noarch: python
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+      run:
+        - python >=${{ python_min }}
+        - ${{ pin_subpackage(name, exact=True) }}
+        - apache-airflow-providers-standard
+    tests:
+      - requirements:
+          run:
+            - python ${{ python_min }}.*
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+      - requirements:
+          run:
+            - python
+            - pip
+            - apache-airflow ${{ latest_airflow }}.*
+        script:
+          - python -c "import airflow.providers.amazon"
+          - pip check
+
+about:
+  homepage: https://github.com/apache/airflow/
+  summary: Provider package apache-airflow-providers-amazon for Apache Airflow
+  license: Apache-2.0
+  license_file:
+    - LICENSE
+    - NOTICE
+  documentation: https://airflow.apache.org/docs/apache-airflow-providers-amazon/stable/index.html
+  repository: https://github.com/apache/airflow/
+
+extra:
+  recipe-maintainers:
+    - xylar
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: apache-airflow-providers-amazon
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: apache-airflow-providers-amazon
+  cfe-purls:
+    - pkg:conda/apache-airflow-providers-amazon@${{ version }}?channel=conda-forge
+    - pkg:pypi/apache-airflow-providers-amazon@${{ version }}
+  cfe-upstream-repo: https://github.com/apache/airflow
+  cfe-upstream-homepage: https://airflow.apache.org/docs/apache-airflow-providers-amazon/stable/index.html
+  cfe-import-names: [airflow.providers.amazon]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/apache-airflow-providers-amazon-feedstock
+  cfe-forge-recipe-updates-needed: [version-bump-9.23.0-to-9.43.0, dependency-fix, new-upstream-extras]
+  cfe-forge-blocker-list:
+    - sagemaker-studio >=1.0.25,<1.1.0 has no conda-forge build (its 1.0.x line stops at 1.0.23)
+  cfe-last-checked: 2026-12-28T10:00:00Z
+  cfe-generated-by-version: 8.110.4
+  cfe-generated-at-datetime: 2026-12-28T10:00:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-28T09:39:28Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # governed-analytics Wave 0 (2026-12-28): conda-forge's latest build is 9.23.0
+#    # (2026-03-14), which OSV lists as affected by CVE-2026-42526 (fixed 9.28.0)
+#    # and CVE-2026-68872 (fixed 9.34.0). This is the feedstock's multi-output v1
+#    # recipe bumped to 9.43.0, the newest release, with the base run list moved
+#    # to 9.43.0's Requires-Dist (G96: feedstock recipe plus the upstream diff).
+#    # The generator's flat recipe was replaced by this mirror of the feedstock
+#    # layout. The source URL moved to the predictable files.pythonhosted.org form.
+# context:
+#    # latest_airflow follows conda-forge's newest apache-airflow (3.4.1).
+#  run:
+#    # Dropped from the base output, as 9.43.0 does not require them: the
+#    # feedstock's pydynamodb, sqlean.py, pyiceberg and pynacl <1.6.1 lines, which
+#    # were constraints for the sagemaker-studio 1.1.x dependency tree; 9.43.0
+#    # caps sagemaker-studio below 1.1, and its 1.0.28 build needs none of them.
+#    # redshift_connector and asgiref carry upstream's python >=3.14 floors on all
+#    # Pythons, the feedstock's "more restrictive" convention for noarch; the
+#    # -with-pandas output adds 9.43.0's pandas >=2.3.3 (python >=3.14) the same way.
+#    # sagemaker-studio >=1.0.25,<1.1.0 resolves only against the local
+#    # recipes/sagemaker-studio 1.0.28 build until the feedstock publishes 1.0.x.
+# outputs:
+#    # The -with-<extra> outputs are the feedstock's set; aiobotocore and
+#    # cncf-kubernetes floors moved to 9.43.0's extras (>=3.0.0, >=11.0.0).
+#    # 9.43.0 adds extras the feedstock does not carry (datafusion, msk, parquet,
+#    # common.ai, duckdb, sqlalchemy); they are left out here.
+#    # -with-python3-saml caps python below 3.13 to match upstream's
+#    # python_version < '3.13' markers, so its test runs on python_min only.
+#    # -with-microsoft-azure run_constraints python-dateutil <3 (G36/G77, local
+#    # deviation): conda-forge adal 1.2.7 (pyhd8ed1ab_0) declares
+#    # python-dateutil >=2.1.0 while its wheel requires <3, so the test env took
+#    # python-dateutil 4.0.0 and pip check failed (build of 2026-12-28). Revert
+#    # once adal's conda-forge metadata carries the <3 cap (repodata patch) or the
+#    # microsoft-azure provider stops pulling adal.
+#    # -with-microsoft-azure run_constraints msal_extensions >=1.2 (G36/G77,
+#    # local deviation): conda-forge msal_extensions 0.3.0 (noarch) declares
+#    # portalocker with no cap while its wheel requires portalocker~=1.0; the
+#    # rattler solve took portalocker 4.5.0, which rules out msal_extensions
+#    # 1.3.1 (portalocker <4), fell back to 0.3.0 and pip check failed (build of
+#    # 2026-12-28). >=1.2 is azure-identity's own floor. Revert once 0.3.0's
+#    # metadata carries the cap (repodata patch).
+# tests:
+#    # Every other output tests on python_min and on the newest Python (two
+#    # script blocks, since a script test cannot carry the python_version list).
+####
