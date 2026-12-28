@@ -597,7 +597,7 @@ def test_station_verb_runs_expands_a_table_lookup_and_follows_a_path_helper(
 
 def test_mcp_inventory_of_the_live_tree_names_the_eleven_servers_and_their_tools():
     """Every server, and every tool but the manifest server's 46, which are counted; a face or a marshal-mcp tool that
-    comes, goes or is renamed reds this test, and so does a tool registered in a form the reader does not read."""
+    comes, goes or is renamed reds this test, and so does a face tool registered in a form the reader does not read."""
     inventory = m.mcp_inventory(REPO_ROOT)
     servers = {s.name: sorted(t.name for t in s.tools) for s in inventory}
     assert list(servers) == [
