@@ -1311,3 +1311,35 @@ Entries through 2026-08-31: [archive § Realization log (historical)](<https://g
   name is registered twice; the conformance check reds a bare or repeated name. canopy:FR-43 gains the consequence.
   Steward Epic 146, one story (146.1), adds the check and renames core's dummy and steward's six; marshal Epic 125 and
   mason Epic 45 rename theirs. No behaviour changes and no flag.
+
+- **2026-12-27 (every station installs as its front alone, and a heavy part is an extra)** — Atlas Story 33.3
+  (ATLAS-CAP-74) set the pattern on atlas: the base install is the station's front on `pyforge-core`, which answers
+  `--version`, `--help` and its listing and imports no heavy library; the heavy part is an extra, the same in
+  `pyproject.toml` (`[project.optional-dependencies]`) and the member `pixi.toml` (`[package.extra-dependencies]`);
+  one adapter module is the only CLI module that imports it; `[tool.pyforge.install-split]` names the base modules,
+  and the dependency gate (`tests/packaging/test_dependency_completeness.py`) holds them to the base dependencies.
+  The operator asked on 2026-12-27 whether the rest of the environments, CLIs and MCP faces should follow, and ruled
+  the scope: "Finish Atlas in PR 60; plan the rest as one new cross-station epic with its own PR". The survey that
+  day, in `-e pyforge-guild` (`python -X importtime` on each console script with `--help`; packages counted from
+  `pixi.lock` on linux-64):
+
+  | Station | `--help` | Modules | Heavy imports at `--help` | Heavy base dependencies |
+  |---|---|---|---|---|
+  | marshal | 4.1 s | 1,178 | copier, jinja2, pydantic, psutil | copier, bmad-loop, mcp |
+  | herald | 1.6 s | 663 | PIL, pptx, httpx2 | playwright, python-pptx, pillow, boto3, fastapi |
+  | scribe | 1.4 s | 714 | pydantic, typer, rich | none |
+  | steward | 1.0 s | 499 | jsonschema, yaml | none (Django is the pip-only `dashboard` extra) |
+  | warden | 0.9 s | 417 | cyclonedx | osv-scanner, deptry: its engine |
+  | doctor | 0.5 s | 355 | jsonschema | mcp |
+  | mason | 0.3 s | 237 | packaging | pixi, conda-lock, twine, gh: its engine |
+  | atlas, after 33.3 | 0.14 s | 163 | none | pyforge-core |
+
+  `pyforge-guild` holds 347 packages, `-e pyforge-atlas` 482, `pyforge-foundry-full` 745. Pip-only extras with no
+  conda twin, so a conda install cannot reach them: scribe's `postgres`, `graphify` and `cocoindex`, steward's
+  `dashboard`, herald's `webhook-host` (whose `fastapi` sits in herald's conda base), and doctor's and atlas's `gate`.
+  The new epic, in this order: (a) every station's `--help` imports no heavy library, one shared test over all
+  eight, no packaging change; (b) herald installs as its front alone, its rendering, slide, publishing and webhook
+  parts extras; (c) each pip-only extra gets its conda twin, and the parity test reads both directions; (d) measure
+  whether `mcp` should be an extra of doctor and marshal, then decide. Not split: warden's and mason's engines, which
+  are what those stations are for. Its Dream-to-Story chain (capability, requirement lines, epic and Stories through
+  `bmad-agent-po`) is minted in its own PR, branched after PR 60 merges, since it builds on 33.3's gate rule.
