@@ -22,15 +22,6 @@ herald success list
 herald success publish
 herald success review
 herald success validate
-scribe capture
-scribe catalog bmad-estate
-scribe graph compile
-scribe index build
-scribe index move-list
-scribe index refresh
-scribe index report
-scribe promotion-lag
-scribe recall
 steward budget check
 steward budget set
 steward ci pause

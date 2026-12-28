@@ -17,6 +17,7 @@ from __future__ import annotations
 import json
 import sys
 from dataclasses import replace
+from enum import Enum
 from pathlib import Path
 
 import typer
@@ -114,6 +115,23 @@ def _main(
     pass
 
 
+class OutputFormat(str, Enum):
+    text = "text"
+    json = "json"
+
+
+_FORMAT_OPTION = typer.Option(OutputFormat.text, "--format", help="Output format; `--format json` is `--json`.")
+_JSON_OPTION = typer.Option(False, "--json", help="`--format json`: print one JSON object.")
+
+
+def _wants_json(output_format: OutputFormat, as_json: bool) -> bool:
+    return as_json or output_format is OutputFormat.json
+
+
+def _echo_json(payload: dict[str, object]) -> None:
+    typer.echo(json.dumps(payload, sort_keys=True))
+
+
 @app.command("capture")
 def capture_cmd(
     capture_type: CaptureType | None = typer.Option(
@@ -163,6 +181,8 @@ def capture_cmd(
             "(--promote) or session-transcript directory (--transcripts)."
         ),
     ),
+    output_format: OutputFormat = _FORMAT_OPTION,
+    as_json: bool = _JSON_OPTION,
 ) -> None:
     """Append a new record directly into `.agents/memory/<type>/` (AD-1), its index line
     under a hub (`--hub`, default the type's own), or
@@ -170,6 +190,10 @@ def capture_cmd(
     with `--transcripts`, scan raw session transcripts and propose captures."""
     if promote and transcripts:
         typer.echo("--transcripts is mutually exclusive with --promote", err=True)
+        raise typer.Exit(code=2)
+    json_out = _wants_json(output_format, as_json)
+    if json_out and (promote or transcripts):
+        typer.echo("--format json is for a direct capture: --promote and --transcripts are interactive", err=True)
         raise typer.Exit(code=2)
 
     if transcripts:
@@ -223,6 +247,9 @@ def capture_cmd(
     except (ValueError, TimeoutError) as exc:
         typer.echo(str(exc), err=True)
         raise typer.Exit(code=2) from exc
+    if json_out:
+        _echo_json({"captured": str(result.path)})
+        return
     typer.echo(f"captured: {result.path}")
 
 
@@ -278,6 +305,8 @@ def promotion_lag_cmd(
     limit: int = typer.Option(
         10, "--limit", min=0, help="List the oldest N notes; 0 lists every note (the summary line always counts all)."
     ),
+    output_format: OutputFormat = _FORMAT_OPTION,
+    as_json: bool = _JSON_OPTION,
 ) -> None:
     """Report how long each private note awaiting promotion has waited (Story 46.2, SCRIBE-CAP-40).
 
@@ -292,6 +321,9 @@ def promotion_lag_cmd(
                 err=True,
             )
             raise typer.Exit(code=2)
+        if _wants_json(output_format, as_json):
+            _echo_json(_lag_payload(source_root, None, limit))
+            return
         typer.echo(f"promotion lag: no private auto-memory folder at {source_root}; nothing to report")
         return
     try:
@@ -299,6 +331,9 @@ def promotion_lag_cmd(
     except (ValueError, OSError) as exc:
         typer.echo(str(exc), err=True)
         raise typer.Exit(code=2) from exc
+    if _wants_json(output_format, as_json):
+        _echo_json(_lag_payload(source_root, report, limit))
+        return
     typer.echo(render_promotion_lag(report, limit=limit))
 
 
@@ -414,6 +449,8 @@ def _render_transcript_proposal(proposal: TranscriptScanProposal) -> str:
 @graph_app.command("compile")
 def graph_compile(
     nightly: bool = typer.Option(False, "--nightly", help="Run in unattended nightly mode."),
+    output_format: OutputFormat = _FORMAT_OPTION,
+    as_json: bool = _JSON_OPTION,
 ) -> None:
     """Rebuild the compiled knowledge graph from `.agents/memory/`, git history,
     CHANGELOGs (Story 2.2/2.3), the planning store read as the BMAD v7 ticket tree
@@ -429,12 +466,17 @@ def graph_compile(
         # must not produce a non-zero exit / red cron mail -- mirror the
         # runbook cron line's own `flock -n` skip semantics.
         typer.echo(f"skipped: {exc}", err=True)
+        if _wants_json(output_format, as_json):
+            _echo_json(_compile_payload(None, skipped=str(exc)))
         raise typer.Exit(code=0) from exc
     except (ValueError, PluginError, TimeoutError) as exc:
         typer.echo(str(exc), err=True)
         raise typer.Exit(code=2) from exc
     for warning in result.warnings:
         typer.echo(f"warning: {warning}", err=True)
+    if _wants_json(output_format, as_json):
+        _echo_json(_compile_payload(result))
+        return
     typer.echo(
         f"compiled {result.node_count} node(s), {result.invalidated_count} invalidated, "
         f"{result.stale_count} stale -> {result.store_path}"
@@ -478,6 +520,8 @@ def recall_cmd(
             "Exclusive with --kind. Distinct from --semantic ranking."
         ),
     ),
+    output_format: OutputFormat = _FORMAT_OPTION,
+    as_json: bool = _JSON_OPTION,
 ) -> None:
     """Answer from the compiled graph with a resolvable citation, or report
     no grounded coverage (Story 2.4, AD-8) -- zero network calls (AD-6)."""
@@ -498,6 +542,16 @@ def recall_cmd(
     except (ValueError, PluginError) as exc:
         typer.echo(str(exc), err=True)
         raise typer.Exit(code=2) from exc
+    if _wants_json(output_format, as_json):
+        grounded = bool(result.grounded)
+        _echo_json(
+            {
+                "grounded": grounded,
+                "answer": result.text if grounded else None,
+                "citation": result.citation if grounded else None,
+            }
+        )
+        return
     if result.grounded:
         typer.echo(result.text)
         typer.echo(f"[source: {result.citation}]")
@@ -533,7 +587,11 @@ _DECLARE_OPTION = typer.Option(
 
 
 @index_app.command("build")
-def index_build(target: Path | None = _TARGET_OPTION) -> None:
+def index_build(
+    target: Path | None = _TARGET_OPTION,
+    output_format: OutputFormat = _FORMAT_OPTION,
+    as_json: bool = _JSON_OPTION,
+) -> None:
     """Ingest `target` with graphifyy and write GraphNodes through the
     persist port (`open_graph_store`) -- never a parallel store (Story 6.1,
     AC2). Omit `--target` to walk the named list (Story 15.1). Explicit
@@ -548,11 +606,18 @@ def index_build(target: Path | None = _TARGET_OPTION) -> None:
         raise typer.Exit(code=2) from exc
     for warning in warnings:
         typer.echo(f"warning: {warning}", err=True)
+    if _wants_json(output_format, as_json):
+        _echo_json({"indexed": count, "store_path": str(default_store_path(repo_root)), "warnings": warnings})
+        return
     typer.echo(f"indexed {count} code node(s) -> {default_store_path(repo_root)}")
 
 
 @index_app.command("report")
-def index_report(target: Path | None = _TARGET_OPTION) -> None:
+def index_report(
+    target: Path | None = _TARGET_OPTION,
+    output_format: OutputFormat = _FORMAT_OPTION,
+    as_json: bool = _JSON_OPTION,
+) -> None:
     """Write a GRAPH_REPORT-style summary (incl. God-node findings) to a
     derived, gitignored artifact (Story 6.1, AC3)."""
     repo_root = Path.cwd()
@@ -563,17 +628,23 @@ def index_report(target: Path | None = _TARGET_OPTION) -> None:
         raise typer.Exit(code=2) from exc
     report_path = _index_artifact_path(repo_root, "graph-report.md")
     atomic_write_text(report_path, report_text)
+    if _wants_json(output_format, as_json):
+        _echo_json({"wrote": str(report_path)})
+        return
     typer.echo(f"wrote {report_path}")
 
 
 @index_app.command("move-list")
-def index_move_list() -> None:
+def index_move_list(output_format: OutputFormat = _FORMAT_OPTION, as_json: bool = _JSON_OPTION) -> None:
     """Scan for the foundry-cutover move-list signals (host `import
     pyforge.*` sites, `sys.path` inserts, `five_tier` roots, CFE callers)
     and write the result to a derived, gitignored artifact (Story 6.1, AC3).
     Does not require graphifyy or `SCRIBE_GRAPHIFY_EXTRA`."""
     repo_root = Path.cwd()
     count = _write_move_list(repo_root)
+    if _wants_json(output_format, as_json):
+        _echo_json({"wrote": str(_index_artifact_path(repo_root, "move-list.json")), "findings": count})
+        return
     typer.echo(f"wrote {_index_artifact_path(repo_root, 'move-list.json')} ({count} finding(s))")
 
 
@@ -611,7 +682,12 @@ def _write_graph_index(repo_root: Path, target: Path | None, warnings: list[str]
 
 
 @index_app.command("refresh")
-def index_refresh(target: Path | None = _TARGET_OPTION, declare: Path | None = _DECLARE_OPTION) -> None:
+def index_refresh(
+    target: Path | None = _TARGET_OPTION,
+    declare: Path | None = _DECLARE_OPTION,
+    output_format: OutputFormat = _FORMAT_OPTION,
+    as_json: bool = _JSON_OPTION,
+) -> None:
     """Incrementally refresh Story 6.1's two derived artifacts -- the
     graphify-ingested code graph and the foundry-cutover move list -- via
     the cocoindex `compile_surface` extra (Story 6.2): an artifact whose
@@ -634,9 +710,10 @@ def index_refresh(target: Path | None = _TARGET_OPTION, declare: Path | None = _
     `default_cocoindex_index_path` owns."""
     repo_root = Path.cwd()
     warnings: list[str] = []
+    json_out = _wants_json(output_format, as_json)
 
     if declare is not None:
-        _index_refresh_declared(repo_root, declare, warnings)
+        _index_refresh_declared(repo_root, declare, warnings, json_out=json_out)
         return
 
     if not cocoindex_extra_enabled():
@@ -648,6 +725,10 @@ def index_refresh(target: Path | None = _TARGET_OPTION, declare: Path | None = _
         move_count = _write_move_list(repo_root)
         for warning in warnings:
             typer.echo(f"warning: {warning}", err=True)
+        if json_out:
+            counts_off = {"graphify-ingest": graph_count, "move-list": move_count}
+            _echo_json(_refresh_payload("full-rebuild", list(counts_off), [], counts_off, None, warnings))
+            return
         typer.echo(
             f"refreshed: graphify-ingest ({graph_count} node(s)), "
             f"move-list ({move_count} finding(s)) -- cocoindex extra off, full rebuild"
@@ -665,13 +746,13 @@ def index_refresh(target: Path | None = _TARGET_OPTION, declare: Path | None = _
     # derive() closure as it actually runs -- kept CLI-local (never threaded
     # through `DerivedArtifact`/`RefreshResult`, which stay opaque per the
     # Design Notes: the generic engine must not special-case its callers).
-    counts: dict[str, str] = {}
+    counts: dict[str, int] = {}
 
     def _derive_move_list() -> None:
-        counts["move-list"] = f"{_write_move_list(repo_root)} finding(s)"
+        counts["move-list"] = _write_move_list(repo_root)
 
     def _derive_graph_index() -> None:
-        counts["graphify-ingest"] = f"{_write_graph_index(repo_root, target, warnings)} node(s)"
+        counts["graphify-ingest"] = _write_graph_index(repo_root, target, warnings)
 
     artifacts = [
         DerivedArtifact(
@@ -692,7 +773,17 @@ def index_refresh(target: Path | None = _TARGET_OPTION, declare: Path | None = _
         raise typer.Exit(code=2) from exc
     for warning in warnings:
         typer.echo(f"warning: {warning}", err=True)
-    refreshed_desc = ", ".join(f"{name} ({counts[name]})" if name in counts else name for name in result.refreshed)
+    if json_out:
+        _echo_json(
+            _refresh_payload(
+                "incremental", list(result.refreshed), list(result.skipped), counts, str(result.index_path), warnings
+            )
+        )
+        return
+    units = {"move-list": "finding(s)", "graphify-ingest": "node(s)"}
+    refreshed_desc = ", ".join(
+        f"{name} ({counts[name]} {units[name]})" if name in counts else name for name in result.refreshed
+    )
     typer.echo(
         f"refreshed: {refreshed_desc or '(none)'}; "
         f"skipped (unchanged): {', '.join(result.skipped) or '(none)'} "
@@ -707,7 +798,7 @@ def _declared_artifacts_index_path(repo_root: Path) -> Path:
     return _index_artifact_path(repo_root, "declared-artifacts-index.json")
 
 
-def _index_refresh_declared(repo_root: Path, manifest_path: Path, warnings: list[str]) -> None:
+def _index_refresh_declared(repo_root: Path, manifest_path: Path, warnings: list[str], *, json_out: bool) -> None:
     """`index refresh --declare <manifest_path>` -- see `index_refresh`'s
     own docstring for the contract. Never raises past this function: a
     malformed manifest or an unavailable cocoindex both exit(2) with a
@@ -760,6 +851,13 @@ def _index_refresh_declared(repo_root: Path, manifest_path: Path, warnings: list
         raise typer.Exit(code=2) from exc
     for warning in warnings:
         typer.echo(f"warning: {warning}", err=True)
+    if json_out:
+        _echo_json(
+            _refresh_payload(
+                "declared", list(result.refreshed), list(result.skipped), {}, str(result.index_path), warnings
+            )
+        )
+        return
     typer.echo(
         f"refreshed: {', '.join(result.refreshed) or '(none)'}; "
         f"skipped (unchanged): {', '.join(result.skipped) or '(none)'} "
@@ -811,6 +909,8 @@ def catalog_bmad_estate(
         "--pipeline-truth",
         help="Optional `steward suite pipeline-truth --json` output to add the six-stage columns.",
     ),
+    output_format: OutputFormat = _FORMAT_OPTION,
+    as_json: bool = _JSON_OPTION,
 ) -> None:
     """Render (or check) the derived BMAD-estate catalog (Story 24.1, CAP-32).
 
@@ -825,9 +925,15 @@ def catalog_bmad_estate(
     if write and check:
         typer.echo("choose one of --write or --check", err=True)
         raise typer.Exit(code=2)
+    json_out = _wants_json(output_format, as_json)
     try:
         if check:
             findings = estate_catalog.check(root, catalog=output, pipeline_truth=pipeline_truth)
+            if json_out:
+                _echo_json({"mode": "check", "current": not findings, "findings": [str(f) for f in findings]})
+                if findings:
+                    raise typer.Exit(code=1)
+                return
             for finding in findings:
                 typer.echo(f"[bmad-estate] {finding}")
             if findings:
@@ -836,9 +942,16 @@ def catalog_bmad_estate(
             return
         if write:
             target = estate_catalog.write(root, output=output, pipeline_truth=pipeline_truth)
+            if json_out:
+                _echo_json({"mode": "write", "wrote": str(target)})
+                return
             typer.echo(f"wrote {target}")
             return
-        typer.echo(estate_catalog.render(estate_catalog.derive(root, pipeline_truth=pipeline_truth)))
+        rendered = estate_catalog.render(estate_catalog.derive(root, pipeline_truth=pipeline_truth))
+        if json_out:
+            _echo_json({"mode": "render", "catalog": rendered})
+            return
+        typer.echo(rendered)
     except estate_catalog.CatalogSourceError as exc:
         typer.echo(f"[bmad-estate] could-not-run: {exc}", err=True)
         raise typer.Exit(code=2) from exc
@@ -847,6 +960,63 @@ def catalog_bmad_estate(
 # The docstring body `mark_retrofit_help` keeps below the (possibly marked) first line.
 _BMAD_ESTATE_DOC_BODY = (catalog_bmad_estate.__doc__ or "").partition("\n")[2]
 _BMAD_ESTATE_DOC_BODY = "\n" + _BMAD_ESTATE_DOC_BODY if _BMAD_ESTATE_DOC_BODY else ""
+
+
+def _lag_payload(source_root: Path, report, limit: int) -> dict[str, object]:
+    """`promotion-lag --format json`: the report `render` prints, its notes capped by `--limit` as its lines are."""
+    entries = report.entries if report is not None else ()
+    shown = entries[:limit] if limit > 0 else entries
+    return {
+        "source": str(source_root),
+        "folder_exists": report is not None,
+        "scanned": report.scanned if report is not None else 0,
+        "awaiting_count": len(entries),
+        "median_age_days": report.median_age_days if report is not None else None,
+        "notes": [
+            {
+                "name": entry.path.name,
+                "path": str(entry.path),
+                "age_days": entry.age_days,
+                "capture_type": entry.capture_type,
+                "hub": entry.hub,
+            }
+            for entry in shown
+        ],
+        "receipts": report.receipts if report is not None else 0,
+        "spent": report.spent if report is not None else 0,
+        "unreadable": list(report.unreadable) if report is not None else [],
+    }
+
+
+def _compile_payload(result, *, skipped: str | None = None) -> dict[str, object]:
+    """`graph compile --format json`: the counts and store its text line names, or why an overlapping run skipped."""
+    return {
+        "node_count": result.node_count if result is not None else None,
+        "invalidated_count": result.invalidated_count if result is not None else None,
+        "stale_count": result.stale_count if result is not None else None,
+        "store_path": str(result.store_path) if result is not None else None,
+        "warnings": list(result.warnings) if result is not None else [],
+        "skipped": skipped,
+    }
+
+
+def _refresh_payload(
+    mode: str,
+    refreshed: list[str],
+    skipped: list[str],
+    counts: dict[str, int],
+    index_path: str | None,
+    warnings: list[str],
+) -> dict[str, object]:
+    """`index refresh --format json`: what it refreshed and skipped, each count it took, and its index."""
+    return {
+        "mode": mode,
+        "refreshed": refreshed,
+        "skipped": skipped,
+        "counts": counts,
+        "index_path": index_path,
+        "warnings": warnings,
+    }
 
 
 def main(argv: list[str] | None = None) -> int | None:

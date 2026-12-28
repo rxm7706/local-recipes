@@ -1073,3 +1073,26 @@ def test_the_register_and_the_cadence_are_steward_s_companions_in_the_steward_in
     companions = planning_store.initiative_dir(Path(), "steward") / "pyforge-steward"
     assert catalog.REGISTER_RELPATH == companions / "adoption-register.md"
     assert catalog.CADENCE_RELPATH == companions / "release-cadence.md"
+
+
+@pytest.mark.parametrize("spelling", [["--format", "json"], ["--json"]])
+def test_cli_in_json_prints_one_object_for_each_mode(estate_root: Path, spelling: list[str]) -> None:
+    """steward Story 22.7: each mode's JSON is the data its text prints; the text is unchanged."""
+    base = ["catalog", "bmad-estate", "--root", str(estate_root)]
+
+    printed = runner.invoke(app, base)
+    rendered = json.loads(runner.invoke(app, [*base, *spelling]).stdout)
+    assert rendered == {"mode": "render", "catalog": printed.stdout.removesuffix("\n")}
+
+    written = json.loads(runner.invoke(app, [*base, "--write", *spelling]).stdout)
+    assert written == {"mode": "write", "wrote": str(estate_root / catalog.CATALOG_RELPATH)}
+
+    clean = runner.invoke(app, [*base, "--check", *spelling])
+    assert clean.exit_code == 0 and json.loads(clean.stdout) == {"mode": "check", "current": True, "findings": []}
+
+    (estate_root / catalog.HARNESS_RELPATH).write_text(_HARNESS.replace("<0.13", "<0.14"), encoding="utf-8")
+    drifted_text = runner.invoke(app, [*base, "--check"])
+    drifted = runner.invoke(app, [*base, "--check", *spelling])
+    payload = json.loads(drifted.stdout)
+    assert drifted.exit_code == 1 and payload["mode"] == "check" and payload["current"] is False
+    assert drifted_text.stdout == "".join(f"[bmad-estate] {finding}\n" for finding in payload["findings"])

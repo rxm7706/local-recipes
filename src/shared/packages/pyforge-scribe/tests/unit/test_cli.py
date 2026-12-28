@@ -1834,3 +1834,189 @@ def test_capture_promote_with_a_bad_enforcement_line_in_one_note_exits_2_naming_
     assert "feedback_b_bad.md" in _combined_output(result)
     assert _memory_tree(memory) == before
     assert {p.name: p.read_bytes() for p in source_root.glob("*.md")} == sources_before
+
+
+# --- steward Story 22.7: every scribe command takes --format and --json ------------------------------------------
+
+
+_JSON_SPELLINGS = pytest.mark.parametrize("spelling", [["--format", "json"], ["--json"]])
+
+
+def _one_object(result) -> dict:
+    assert result.exit_code == 0, _combined_output(result)
+    payload = json.loads(result.stdout)
+    assert isinstance(payload, dict)
+    return payload
+
+
+@_JSON_SPELLINGS
+def test_capture_in_json_names_the_record_written(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, spelling: list[str]
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    _scaffold_memory_root(tmp_path)
+    argv = ["capture", "--type", "project", "--text", "ADR-005b: in-house gateway replaces LiteLLM"]
+
+    text = runner.invoke(app, argv)
+    payload = _one_object(
+        runner.invoke(app, ["capture", "--type", "project", "--text", "ADR-006: a second", *spelling])
+    )
+
+    written = sorted((tmp_path / ".agents" / "memory" / "project").glob("*.md"))
+    assert len(written) == 2
+    assert set(payload) == {"captured"}
+    assert (tmp_path / payload["captured"]).resolve() in written
+    assert "ADR-006" in Path(payload["captured"]).read_text(encoding="utf-8")
+    first = text.stdout.removeprefix("captured: ").removesuffix("\n")
+    assert text.stdout == f"captured: {first}\n" and (tmp_path / first).resolve() in written
+
+
+@_JSON_SPELLINGS
+def test_capture_in_json_refuses_the_interactive_flows(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, spelling: list[str]
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    _scaffold_memory_root(tmp_path)
+
+    for flow in ("--promote", "--transcripts"):
+        result = runner.invoke(app, ["capture", flow, "--source", str(tmp_path), *spelling])
+        assert result.exit_code == 2
+        assert "interactive" in _combined_output(result)
+
+
+@_JSON_SPELLINGS
+def test_graph_compile_in_json_names_its_counts_and_store(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, spelling: list[str]
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    _scaffold_memory_root(tmp_path)
+    (tmp_path / ".agents" / "memory" / "feedback" / "one.md").write_text(
+        '---\nname: "one"\ndescription: "d"\nmetadata:\n  type: feedback\n---\nBody text.\n',
+        encoding="utf-8",
+    )
+
+    text = runner.invoke(app, ["graph", "compile", "--nightly"])
+    payload = _one_object(runner.invoke(app, ["graph", "compile", "--nightly", *spelling]))
+
+    assert set(payload) == {"node_count", "invalidated_count", "stale_count", "store_path", "warnings", "skipped"}
+    assert payload["node_count"] == 1 and payload["skipped"] is None
+    assert text.stdout == (
+        f"compiled {payload['node_count']} node(s), 0 invalidated, {payload['stale_count']} stale -> "
+        f"{payload['store_path']}\n"
+    )
+
+
+def test_graph_compile_in_json_reports_an_overlapping_run_as_skipped(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    _scaffold_memory_root(tmp_path)
+    from pyforge.scribe import compile as compile_module
+
+    store_path = tmp_path / ".claude" / "data" / "pyforge-scribe" / "graph.json"
+    with compile_module._compile_lock(store_path):
+        payload = _one_object(runner.invoke(app, ["graph", "compile", "--json"]))
+
+    assert payload["skipped"] and payload["node_count"] is None
+
+
+@_JSON_SPELLINGS
+def test_recall_in_json_carries_the_answer_and_its_citation(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, spelling: list[str]
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    _scaffold_memory_root(tmp_path)
+    (tmp_path / ".agents" / "memory" / "project" / "kuzu-drop.md").write_text(
+        '---\nname: "kuzu-drop"\ndescription: "d"\nmetadata:\n  type: project\n---\n'
+        "We dropped Kuzu because it was archived upstream after an acquisition.\n",
+        encoding="utf-8",
+    )
+    assert runner.invoke(app, ["graph", "compile", "--nightly"]).exit_code == 0
+
+    text = runner.invoke(app, ["recall", "why did we drop Kuzu"])
+    payload = _one_object(runner.invoke(app, ["recall", "why did we drop Kuzu", *spelling]))
+    missing = _one_object(runner.invoke(app, ["recall", "zzz qqq unrelated", *spelling]))
+
+    assert payload == {"grounded": True, "answer": payload["answer"], "citation": ".agents/memory/project/kuzu-drop.md"}
+    assert text.stdout == f"{payload['answer']}\n[source: {payload['citation']}]\n"
+    assert missing == {"grounded": False, "answer": None, "citation": None}
+
+
+@_JSON_SPELLINGS
+def test_index_build_in_json_names_the_count_and_the_store(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, spelling: list[str]
+) -> None:
+    monkeypatch.chdir(tmp_path)
+
+    text = runner.invoke(app, ["index", "build"])
+    payload = _one_object(runner.invoke(app, ["index", "build", *spelling]))
+
+    assert set(payload) == {"indexed", "store_path", "warnings"}
+    assert text.stdout == f"indexed {payload['indexed']} code node(s) -> {payload['store_path']}\n"
+
+
+@_JSON_SPELLINGS
+def test_index_report_in_json_names_the_file_written(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, spelling: list[str]
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "src" / "shared" / "packages").mkdir(parents=True)
+    fake_nodes = {"a": {"label": "A", "source_file": "src/shared/packages/a.py"}}
+    monkeypatch.setattr(graphify_module, "_import_graphify", lambda: _FakeGraphifyModule(fake_nodes))
+
+    text = runner.invoke(app, ["index", "report"])
+    payload = _one_object(runner.invoke(app, ["index", "report", *spelling]))
+
+    assert set(payload) == {"wrote"}
+    assert text.stdout == f"wrote {payload['wrote']}\n"
+
+
+@_JSON_SPELLINGS
+def test_index_move_list_in_json_names_the_file_and_the_count(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, spelling: list[str]
+) -> None:
+    monkeypatch.chdir(tmp_path)
+
+    text = runner.invoke(app, ["index", "move-list"])
+    payload = _one_object(runner.invoke(app, ["index", "move-list", *spelling]))
+
+    assert payload == {"wrote": payload["wrote"], "findings": 0}
+    assert text.stdout == f"wrote {payload['wrote']} (0 finding(s))\n"
+
+
+@_JSON_SPELLINGS
+def test_index_refresh_in_json_names_what_it_refreshed_and_skipped(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, spelling: list[str]
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("SCRIBE_COCOINDEX_EXTRA", raising=False)
+    (tmp_path / "src" / "shared" / "packages").mkdir(parents=True)
+    monkeypatch.setattr(graphify_module, "_import_graphify", lambda: _FakeGraphifyModule({}))
+
+    text = runner.invoke(app, ["index", "refresh"])
+    payload = _one_object(runner.invoke(app, ["index", "refresh", *spelling]))
+
+    assert payload == {
+        "mode": "full-rebuild",
+        "refreshed": ["graphify-ingest", "move-list"],
+        "skipped": [],
+        "counts": {"graphify-ingest": 0, "move-list": 0},
+        "index_path": None,
+        "warnings": [],
+    }
+    assert text.stdout == (
+        "refreshed: graphify-ingest (0 node(s)), move-list (0 finding(s)) -- cocoindex extra off, full rebuild\n"
+    )
+
+
+def test_index_refresh_declared_in_json_names_its_index(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(cocoindex_module, "_import_cocoindex", lambda: _FakeCocoindexModule())
+    manifest_path = _write_declare_manifest(tmp_path)
+
+    payload = _one_object(runner.invoke(app, ["index", "refresh", "--declare", str(manifest_path), "--json"]))
+
+    assert payload["mode"] == "declared"
+    assert payload["refreshed"] == ["marshal:demo:epic-1-context", "marshal:demo:epic-1-continuity"]
+    assert payload["skipped"] == [] and payload["counts"] == {}
+    assert payload["index_path"].endswith("declared-artifacts-index.json")
