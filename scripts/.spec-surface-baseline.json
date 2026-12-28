@@ -2922,7 +2922,7 @@
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/login.py": "4359a638e89c2a058dd7740db9bf47e4702c3847",
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py": "d4b9a70a62a3d19a73199e17448a9820956311fd",
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/main.py": "63e4595cbb9cfceadff7ef85cae21bc1d183e1dc",
-   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/preserve.py": "ad853fec20fae25a45a52f280c7c66784633c58c",
+   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/preserve.py": "9d3b2d7c5487324f7a35dbbb2ec6025d8e3a1240",
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/preserve_retirements.py": "88bcf56fa184cc9fa0878e245138bfd18b94c93b",
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/retire.py": "97dd7c0fff29d3eb393609ed6954360dee2bfe41",
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/retrofit_flags.py": "0a5bad724828e98b03f8026ffc828c3079647fd8",
@@ -3463,7 +3463,7 @@
    "src/shared/packages/pyforge-marshal/tests/unit/ticket_dispatch_fixture.py": "c5e6ef561695a926c4f50935bfd5c95b9365796c",
    "tests/scripts/test_tea_playwright_check.py": "f9ade4441b625b74b2a8bb53145646184b42ac6f"
   },
-  "memlog": "0dae00bb548a345e8ff00bd4e36266e88b795109"
+  "memlog": "d64f5638bb6fa91e5298445d7354f2c714c7c1f6"
  },
  "marshal/pyforge-testing-charter": {
   "files": {
