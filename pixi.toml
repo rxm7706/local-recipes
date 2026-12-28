@@ -1379,6 +1379,14 @@ cmd = "python scripts/record_loss_check.py"
 description = "Names, by file and line, every tracked file that holds a term docs/governance/canonical-names.toml rules out; a dated record keeps the names of its day. Exit 0 no match, 1 a match, 2 cannot judge."
 cmd = "python scripts/canonical_names_check.py"
 
+[feature.guild-tasks.tasks.story-covers-check]
+description = "Detector (doctor Story 92.1, DOCTOR-CAP-119): names each Story cover that its own initiative declares and its epic does not cover. A cover of another initiative's id is not judged. Exit 0 clean, 1 findings, 2 cannot judge."
+cmd = "python scripts/story_covers_check.py"
+
+[feature.guild-tasks.tasks.mint-lint-check]
+description = "Detector (doctor Story 92.1, DOCTOR-CAP-120): fails when the Product Owner facts do not require Doctor's specification linter on the initiative ticket before a requirement line is written. Exit 0 clean, 1 finding, 2 cannot judge."
+cmd = "python scripts/mint_lint_check.py"
+
 [feature.guild-tasks.tasks.bmad-drift-check]
 description = "Detector: report drift between the _bmad-output/pyforge-marshal factory-doc artifacts and the live factory (pins, counts, coverage completeness, baseline, stale rules). Exits 2 on a HARD finding and 0 otherwise, drift warnings (surface-changed, stale-rule, spec-status-stale and the like) included, since Doctor maps a drift finding to warn (steward Story 100.16). Ported into pyforge-doctor (Story 6.9); --fix/--write-baseline are mutation, outside Doctor's read-only-gather scope, so they were not ported -- run them via `python scripts/bmad_drift_check.py` instead. See _bmad-output/projects/pyforge-marshal/SYNC-RUNBOOK.md."
 cmd = "python -m pyforge.doctor.sources bmad-drift"

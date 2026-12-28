@@ -4483,3 +4483,16 @@ So:
   refusal as one JSON line on stderr, its text unchanged. The output check's known-gaps list is then empty.
 
 Owner `spec-pyforge-doctor` (DOCTOR-CAP-84, Epic 30, Story 30.7; no requirement changes).
+
+## 2026-12-28 — A Story's covers sit inside its epic's covers, and a mint runs the specification linter first
+
+The Epic 33 retrospective, accepted on 2026-12-27, found two gaps the merge bar did not close. Atlas Story 33.3 covered ATLAS-CAP-74 and ATLAS-REQ-83 while its epic still covered only ATLAS-CAP-9. Doctor's `ticket-trace` source relays `tickets.py trace`, and that trace calls an id uncovered only when no epic covers it, so a Story that covered the id hid the gap. The same Story's requirement ATLAS-REQ-83 was minted at 33 words. `spec-lint` named the length only after the line was written.
+
+The operator ruled on 2026-12-28: accept a check that a Story's covers sit inside its epic's covers, and do not edit `_bmad/method/scripts/tickets.py` by hand; accept that a mint runs `spec-lint` on the initiative ticket before the memlog decision. A rejected ruff ban on `subprocess` and a rejected new cheat-sheet rule need no check. A Story may cover an id another initiative declares, so the cover check judges only an id the Story's own initiative declares. On this tree every such cover already sits in its epic's covers.
+
+So:
+
+- **A Story cover its own initiative declares is also a cover of its epic.** The check names the Story and the id, and a pull request fails on it.
+- **A mint runs the specification linter on the initiative ticket before the memlog decision.** The Product Owner's facts say so, and a check fails a tree whose facts do not.
+
+Owner `spec-pyforge-doctor` (DOCTOR-CAP-119 and DOCTOR-CAP-120; Epic 92).
