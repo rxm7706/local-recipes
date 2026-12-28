@@ -36,7 +36,7 @@ from pyforge.core import planning_store
 
 DETECTOR = {"scope": "repo"}
 
-DECLARED = re.compile(r"^- ([A-Z][A-Z0-9]{0,5}-(?:CAP|REQ)-\d+):")
+DECLARED = re.compile(r"^- ([A-Z][A-Z0-9]{0,5}-(?:CAP|REQ)-\d+)(?: \([^)]+\))?:")
 COVERS = re.compile(r"^covers:\s*\[(.*)\]\s*$", re.MULTILINE)
 STORY_ID = re.compile(r"^id:\s*(\S+)\s*$", re.MULTILINE)
 

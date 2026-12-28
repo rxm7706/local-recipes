@@ -74,6 +74,27 @@ def test_a_declared_cover_the_epic_lacks_fails(tmp_path: Path) -> None:
     assert "1.1" in out
 
 
+def test_a_declared_req_cover_the_epic_lacks_fails(tmp_path: Path) -> None:
+    tree(
+        tmp_path,
+        story_covers='"DOCTOR-CAP-1", "DOCTOR-REQ-83"',
+        epic_covers='"DOCTOR-CAP-1"',
+    )
+    ticket = (
+        tmp_path
+        / "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor"
+        / "initiative-pyforge-doctor.md"
+    )
+    ticket.write_text(
+        ticket.read_text(encoding="utf-8") + "- DOCTOR-REQ-83 (FR-83): the live form.\n",
+        encoding="utf-8",
+    )
+    code, out = run(tmp_path)
+    assert code == 1, out
+    assert "DOCTOR-REQ-83" in out
+    assert "1.1" in out
+
+
 def test_a_cover_of_another_initiative_is_not_judged(tmp_path: Path) -> None:
     tree(
         tmp_path,
