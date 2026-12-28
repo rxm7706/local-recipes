@@ -127,6 +127,8 @@ the current working directory (it takes no target), which the `*-check` pixi tas
 | `doctor flags kill-switch` | `--flag` | option, required | the flag key to disable |
 | `doctor flags kill-switch` | `--reason` | option, required | the operator's reason, printed on the result line (on one line) and recorded on the metric label |
 | `doctor flags kill-switch` | `--flags-path` | option | absent; the tree `django_pyforge.flags.resolve_tree_path()` names |
+| `doctor flags kill-switch` | `--json` | flag | the result line's data as one object on stdout (`flag`, `path`, `previous`, `new`, `reason`); a refusal is one `{"tool": "doctor", "error": "KillSwitchRefused", "message": …}` line on stderr, exit 2 (doctor Story 30.7) |
+| `doctor flags kill-switch` | `--format` | option (`text`, `json`) | `--format json` is `--json` (steward Story 144.1) |
 
 ### Sources dispatcher options
 
