@@ -1,5 +1,7 @@
 # Version History
 
+Recorded 2026-12-27. The estate lock moved conda-forge-pinning from 2026.09.25.23.22.04 to 2026.12.27.17.47.02. The dated snapshot already held its global pins from upstream `main`; its `verified-against:` record now names 2026.12.27.17.47.02, with a dated addendum that also notes the Windows compiler key form (`vs` with version 2022). `reference/conda-forge-yml-reference.md` cites the new pinning for `alma10`. No skill guidance changed. No version number moved.
+
 Recorded 2026-12-27. Two living cites no longer name a retired BMAD 6 skill. The flyte-2 closure note in `SKILL.md` says the recipes came from a build run, and `reference/atlas-phase-engineering.md` names the build skill's step-04 review. No skill guidance changed. No version number moved.
 
 Recorded 2026-12-27. The estate lock moved rattler-build from 0.81.0 to 0.82.0. The dated snapshot already held the 0.82.0 facts; its `verified-against:` record now names 0.82.0, with a dated addendum. No skill guidance changed; existing guidance held for this pin move. No version number moved.
