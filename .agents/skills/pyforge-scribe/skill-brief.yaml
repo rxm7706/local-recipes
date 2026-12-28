@@ -102,7 +102,9 @@ scope:
     UNIFY-CAP-5): no export added or removed, and 10 exports of cli.py moved.
     Carry: every verb takes --format text|json and --json and prints one
     JSON object of the data its text prints; the text is unchanged; capture
-    refuses JSON with --promote or --transcripts.
+    refuses JSON with --promote or --transcripts. Re-anchored again the same
+    day after the Story's review (e9779501f2): under JSON, graphify's own
+    progress print goes to stderr; 10 exports moved, none added or removed.
   rationale:
     recommended: specific-modules
     chosen: specific-modules

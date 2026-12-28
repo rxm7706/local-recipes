@@ -3,12 +3,12 @@
   "skill_name": "pyforge-scribe",
   "skill_type": "single",
   "source_repo": "src/shared/packages/pyforge-scribe",
-  "source_commit": "eba288f4917cded8ec43c7214bf78db00fdb264f",
+  "source_commit": "e9779501f296257153efc738217ef041cbd7c854",
   "source_ref": "local",
   "generated_at": "2026-11-28T00:00:00Z",
   "grounding": {
     "date": "2026-12-28",
-    "commit_short": "eba288f491",
+    "commit_short": "e9779501f2",
     "station": "scribe",
     "spec": "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/contract.md",
     "path_base": "repository root; the tool's own map (gitignored forge data) is relative to source_repo, and this tracked copy is that map with source_repo prefixed to each source_file",
@@ -26,11 +26,13 @@
         "transcripts: bool = typer.Option(False, \"--transcripts\", help=(\"Scan raw session transcripts for un-curated decision/fact \" \"sentences and propose captures -- proposal-then-confirm \" \"(Story 3.1).\"))",
         "hub: str | None = typer.Option(None, \"--hub\", help=\"Hub under .agents/memory/hubs/ that lists the record (default: the type's own hub).\")",
         "description: str | None = typer.Option(None, \"--description\", help=f\"The rule the hub line states, at most {_DESCRIPTION_MAX_LEN} characters (default: the start of --text).\")",
-        "source: Path | None = typer.Option(None, \"--source\", help=(\"Override the auto-detected user-local auto-memory directory \" \"(--promote) or session-transcript directory (--transcripts).\"))"
+        "source: Path | None = typer.Option(None, \"--source\", help=(\"Override the auto-detected user-local auto-memory directory \" \"(--promote) or session-transcript directory (--transcripts).\"))",
+        "output_format: OutputFormat = _FORMAT_OPTION",
+        "as_json: bool = _JSON_OPTION"
       ],
       "return_type": "None",
       "source_file": "src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py",
-      "source_line": 136,
+      "source_line": 143,
       "confidence": "T1",
       "extraction_method": "ast-grep",
       "ast_node_type": "function_definition",
@@ -41,11 +43,13 @@
       "export_type": "function",
       "source_library": "pyforge-scribe",
       "params": [
-        "nightly: bool = typer.Option(False, \"--nightly\", help=\"Run in unattended nightly mode.\")"
+        "nightly: bool = typer.Option(False, \"--nightly\", help=\"Run in unattended nightly mode.\")",
+        "output_format: OutputFormat = _FORMAT_OPTION",
+        "as_json: bool = _JSON_OPTION"
       ],
       "return_type": "None",
       "source_file": "src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py",
-      "source_line": 450,
+      "source_line": 457,
       "confidence": "T1",
       "extraction_method": "ast-grep",
       "ast_node_type": "function_definition",
@@ -60,11 +64,13 @@
         "semantic: bool = typer.Option(False, \"--semantic\", help=(\"Opt-in: rank by SHA-256 bag-of-concepts similarity (pgvector driver only; not embedding-model recall).\"))",
         "scope: str = typer.Option(None, \"--scope\", help=(\"Restrict candidates to one station's initiative in the \" \"program store (the folder pyforge.core.planning_store names \" \"for pyforge-<station>) plus that slug's Herald fact ledger \" \"(presentations/<scope>/facts.yaml). Lexical token-overlap alone has no \" \"notion of project (marshal Story 28.27; scribe Stories 9.1, 44.2).\"))",
         "kind: list[str] = typer.Option(None, \"--kind\", help=(\"Restrict candidates to these GraphNode kinds (repeatable). \" \"Default omits code. Pass --kind code to search AST nodes only; \" \"combine kinds explicitly when you want more than one. \" \"Exclusive with --mode.\"))",
-        "surface: str | None = typer.Option(None, \"--mode\", help=(\"Named candidate bag: planning (doc+memlog), memory, or code. \" \"Exclusive with --kind. Distinct from --semantic ranking.\"))"
+        "surface: str | None = typer.Option(None, \"--mode\", help=(\"Named candidate bag: planning (doc+memlog), memory, or code. \" \"Exclusive with --kind. Distinct from --semantic ranking.\"))",
+        "output_format: OutputFormat = _FORMAT_OPTION",
+        "as_json: bool = _JSON_OPTION"
       ],
       "return_type": "None",
       "source_file": "src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py",
-      "source_line": 487,
+      "source_line": 495,
       "confidence": "T1",
       "extraction_method": "ast-grep",
       "ast_node_type": "function_definition",
@@ -79,11 +85,13 @@
         "check: bool = typer.Option(False, \"--check\", help=\"Compare the committed catalog's per-section digests against a fresh derive; exit 1 on drift.\")",
         "root: Path = typer.Option(Path(\".\"), \"--root\", help=\"Repository root (default: the current directory).\")",
         "output: Path | None = typer.Option(None, \"--output\", help=\"Write/check this file instead of the default path.\")",
-        "pipeline_truth: Path | None = typer.Option(None, \"--pipeline-truth\", help=\"Optional `steward suite pipeline-truth --json` output to add the six-stage columns.\")"
+        "pipeline_truth: Path | None = typer.Option(None, \"--pipeline-truth\", help=\"Optional `steward suite pipeline-truth --json` output to add the six-stage columns.\")",
+        "output_format: OutputFormat = _FORMAT_OPTION",
+        "as_json: bool = _JSON_OPTION"
       ],
       "return_type": "None",
       "source_file": "src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py",
-      "source_line": 898,
+      "source_line": 911,
       "confidence": "T1",
       "extraction_method": "ast-grep",
       "ast_node_type": "function_definition",
@@ -98,7 +106,7 @@
       ],
       "return_type": "int | None",
       "source_file": "src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py",
-      "source_line": 1022,
+      "source_line": 1035,
       "confidence": "T1",
       "extraction_method": "ast-grep",
       "ast_node_type": "function_definition",
@@ -108,7 +116,9 @@
       "export_type": "function",
       "source_library": "pyforge-scribe",
       "params": [
-        "target: Path | None = _TARGET_OPTION"
+        "target: Path | None = _TARGET_OPTION",
+        "output_format: OutputFormat = _FORMAT_OPTION",
+        "as_json: bool = _JSON_OPTION"
       ],
       "return_type": "None",
       "confidence": "T1",
@@ -117,13 +127,15 @@
       "signature_source": "T1",
       "export_name": "index_build",
       "source_file": "src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py",
-      "source_line": 590
+      "source_line": 598
     },
     {
       "export_type": "function",
       "source_library": "pyforge-scribe",
       "params": [
-        "target: Path | None = _TARGET_OPTION"
+        "target: Path | None = _TARGET_OPTION",
+        "output_format: OutputFormat = _FORMAT_OPTION",
+        "as_json: bool = _JSON_OPTION"
       ],
       "return_type": "None",
       "confidence": "T1",
@@ -132,12 +144,15 @@
       "signature_source": "T1",
       "export_name": "index_report",
       "source_file": "src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py",
-      "source_line": 616
+      "source_line": 625
     },
     {
       "export_type": "function",
       "source_library": "pyforge-scribe",
-      "params": [],
+      "params": [
+        "output_format: OutputFormat = _FORMAT_OPTION",
+        "as_json: bool = _JSON_OPTION"
+      ],
       "return_type": "None",
       "confidence": "T1",
       "extraction_method": "ast-grep",
@@ -145,14 +160,16 @@
       "signature_source": "T1-low",
       "export_name": "index_move_list",
       "source_file": "src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py",
-      "source_line": 638
+      "source_line": 648
     },
     {
       "export_type": "function",
       "source_library": "pyforge-scribe",
       "params": [
         "target: Path | None = _TARGET_OPTION",
-        "declare: Path | None = _DECLARE_OPTION"
+        "declare: Path | None = _DECLARE_OPTION",
+        "output_format: OutputFormat = _FORMAT_OPTION",
+        "as_json: bool = _JSON_OPTION"
       ],
       "return_type": "None",
       "confidence": "T1",
@@ -161,7 +178,7 @@
       "signature_source": "T1",
       "export_name": "index_refresh",
       "source_file": "src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py",
-      "source_line": 685
+      "source_line": 695
     },
     {
       "export_name": "mark_retrofit_help",
@@ -170,7 +187,7 @@
       "params": [],
       "return_type": "None",
       "source_file": "src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py",
-      "source_line": 885,
+      "source_line": 898,
       "confidence": "T1",
       "extraction_method": "ast-grep",
       "ast_node_type": "function_definition",

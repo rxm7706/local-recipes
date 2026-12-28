@@ -82,26 +82,26 @@ stations and `src/platform/` do not import them: the CLI is the contract (§ *Us
 ### `cli.py`
 
 - `capture_cmd` — the `scribe capture` command; its options are the ones § *CLI* lists.
-  [AST:src/pyforge/scribe/cli.py:L136]
+  [AST:src/pyforge/scribe/cli.py:L143]
 - `catalog_bmad_estate` — the `scribe catalog bmad-estate` command; its options are the ones §
-  *CLI* lists. [AST:src/pyforge/scribe/cli.py:L898]
+  *CLI* lists. [AST:src/pyforge/scribe/cli.py:L911]
 - `graph_compile` — the `scribe graph compile` command; its options are the ones § *CLI* lists.
-  [AST:src/pyforge/scribe/cli.py:L450]
+  [AST:src/pyforge/scribe/cli.py:L457]
 - `index_build` — the `scribe index build` command; its options are the ones § *CLI* lists.
-  [AST:src/pyforge/scribe/cli.py:L590]
-- `index_move_list() -> None` — the retired `scribe index move-list` command
-  (spec-pyforge-scribe:CAP-34); it takes no option. [AST:src/pyforge/scribe/cli.py:L638]
+  [AST:src/pyforge/scribe/cli.py:L598]
+- `index_move_list(output_format, as_json) -> None` — the retired `scribe index move-list` command
+  (spec-pyforge-scribe:CAP-34); its options are `--format` and `--json`. [AST:src/pyforge/scribe/cli.py:L648]
 - `index_refresh` — the `scribe index refresh` command; its options are the ones § *CLI* lists.
-  [AST:src/pyforge/scribe/cli.py:L685]
+  [AST:src/pyforge/scribe/cli.py:L695]
 - `index_report` — the `scribe index report` command; its options are the ones § *CLI* lists.
-  [AST:src/pyforge/scribe/cli.py:L616]
+  [AST:src/pyforge/scribe/cli.py:L625]
 - `main(argv: list[str] | None = None) -> int | None` — Run the CLI on `argv` (`sys.argv[1:]`
   when None); Click exits through `SystemExit`; the entry behind the `scribe` console script.
-  [AST:src/pyforge/scribe/cli.py:L1022]
+  [AST:src/pyforge/scribe/cli.py:L1035]
 - `mark_retrofit_help() -> None` — Mark `catalog bmad-estate` disabled in `--help` while its
-  switch reads OFF (called from `main`). [AST:src/pyforge/scribe/cli.py:L885]
+  switch reads OFF (called from `main`). [AST:src/pyforge/scribe/cli.py:L898]
 - `recall_cmd` — the `scribe recall` command; its options are the ones § *CLI* lists.
-  [AST:src/pyforge/scribe/cli.py:L487]
+  [AST:src/pyforge/scribe/cli.py:L495]
 
 ### `compile.py`
 

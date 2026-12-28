@@ -70,6 +70,9 @@ every verb takes `--format text|json` and `--json` and prints one JSON object of
 unchanged (`capture` refuses JSON with `--promote` or `--transcripts`, which ask before they write); 10 exports moved
 in `cli.py`, none added or removed (`OutputFormat`, the two options' choice type, is not an export), and every
 citation into that file follows them.
+Re-anchored again in place the same day, from the source at `e9779501f2`, after the Story's review: under JSON the
+graphify- and cocoindex-backed work runs with stdout sent to stderr, so graphify's own progress line cannot precede the
+object; 10 exports moved, none added or removed, and the eight commands' `params` name `output_format` and `as_json`.
 62 exports documented (42 functions, 20 classes; T1 by ast-grep, with `GraphSchemaMissing`
 read by eye at T1-low): the nine CLI functions
 (`capture_cmd`, `graph_compile`, `recall_cmd`, `index_build`, `index_report`,
@@ -103,7 +106,7 @@ differ, the contract and the code win.
 flags and exit codes (`contract.md` § *CLI verbs and flags*). This skill writes `scribe …`.
 
 Run from the repository root (never a hardcoded absolute path)
-[SRC:src/pyforge/scribe/cli.py:L89-L92]. `scribe capture`, `scribe recall` and
+[SRC:src/pyforge/scribe/cli.py:L90-L93]. `scribe capture`, `scribe recall` and
 `scribe catalog` run from the session default environment, `pyforge-guild`,
 which carries the core package; `scribe graph compile` with an extra, `scribe
 index …` and the station suite run in `-e pyforge-scribe`, which adds the heavy
@@ -126,12 +129,12 @@ read the verb's paragraph there before you run a verb you have not run.
 
 | Verb | What it does | Gotcha |
 |---|---|---|
-| `capture --type feedback\|project\|reference --text TEXT [--hub NAME] [--description RULE] [--enforcement "TIER — ENFORCER"]`, or `--promote`, or `--transcripts` | Writes one record under `.agents/memory/<type>/` and appends its index line under `## Entries` in a hub [SRC:src/pyforge/scribe/cli.py:L135-L253] | An unknown hub, a hub with no `## Entries` heading, or a `--description` that is blank or over 120 characters exits `2` before any write [SRC:src/pyforge/scribe/capture.py:L283-L291] [SRC:src/pyforge/scribe/cli.py:L235-L249]; a feedback record ends with one `Enforcement: <detector|hook|prose> — <enforcer>` line (`--enforcement` names it, else `prose — <description>`; an invalid tier exits `2`); a `--text` or `--description` that holds a secret-shaped value (a token, a key, a password assignment, a private-key block) exits `2` before any write, naming the pattern, never the value [SRC:src/pyforge/scribe/capture.py:L131]; `MEMORY.md` is never read or written [SRC:src/pyforge/scribe/capture.py:L3-L10] |
-| `promotion-lag [--source PATH] [--limit N]` | Lists the private auto-memory notes `capture --promote` would propose, with their age in days, oldest first (advisory) [SRC:src/pyforge/scribe/cli.py:L298-L337] | Writes nothing and exits `0` however long a note has waited, or when this clone has no auto-memory folder; an explicit `--source` that is not a directory exits `2`; the pre-push hook runs it after a green `pr-preflight` |
-| `graph compile [--nightly]` | Rebuilds the whole graph from team memory, git history, CHANGELOGs, Herald fact ledgers, transcripts and the planning store as the BMAD v7 ticket tree [SRC:src/pyforge/scribe/cli.py:L449-L483] | Never prompts; an overlapping run against the same store skips with exit `0`; the planning store is reached only through `pyforge.core.planning_store` and `pyforge.core.ticket_tree` [SRC:src/pyforge/scribe/compile.py:L440-L470]; sets `stale: true` by a git-timestamp comparison, no LLM call [SRC:src/pyforge/scribe/compile.py:L61-L73] |
-| `recall <query> [--semantic] [--scope SLUG] [--kind KIND]... [--mode planning\|memory\|code]` | Prints the answer plus `[source: ...]` when grounded, else `no grounded answer found` [SRC:src/pyforge/scribe/cli.py:L486] | Never serves a stale node, and withholds a node whose source gained a commit after the store's `compiled_at` [SRC:src/pyforge/scribe/recall.py:L295-L302]; `--mode` and `--kind` are exclusive; `--scope` takes a `pyforge-<station>` slug and admits that station's initiative [SRC:src/pyforge/scribe/recall.py:L134-L159] |
-| `index build\|report\|refresh [--target PATH]` | The graphify extra's explicit verbs: `build` writes `code`-kind nodes, `report` writes the graph report, `refresh` recomputes both derived artifacts, or skips an unchanged one behind `SCRIBE_COCOINDEX_EXTRA` [SRC:src/pyforge/scribe/cli.py:L589-L616] | Need the `pyforge-scribe[graphify]` extra and exit `2` without it; `index move-list` is retired with spec-pyforge-scribe:CAP-34: do not build on it |
-| `catalog bmad-estate [--write \| --check]` | Prints, writes or checks the derived BMAD-estate catalog `docs/reference/bmad-estate-llms-full.md` [SRC:src/pyforge/scribe/cli.py:L897-L957] | `--check` is exit `1` on drift and `--write` with `--check` is exit `2`; behind the kill switch `pyforge.scribe.bmad_estate_catalog` [SRC:src/pyforge/scribe/cli.py:L868-L871]; a station skill whose frontmatter `description` moves reds `bmad-estate-check` until the catalog is re-rendered |
+| `capture --type feedback\|project\|reference --text TEXT [--hub NAME] [--description RULE] [--enforcement "TIER — ENFORCER"]`, or `--promote`, or `--transcripts` | Writes one record under `.agents/memory/<type>/` and appends its index line under `## Entries` in a hub [SRC:src/pyforge/scribe/cli.py:L142-L260] | An unknown hub, a hub with no `## Entries` heading, or a `--description` that is blank or over 120 characters exits `2` before any write [SRC:src/pyforge/scribe/capture.py:L283-L291] [SRC:src/pyforge/scribe/cli.py:L242-L256]; a feedback record ends with one `Enforcement: <detector|hook|prose> — <enforcer>` line (`--enforcement` names it, else `prose — <description>`; an invalid tier exits `2`); a `--text` or `--description` that holds a secret-shaped value (a token, a key, a password assignment, a private-key block) exits `2` before any write, naming the pattern, never the value [SRC:src/pyforge/scribe/capture.py:L131]; `MEMORY.md` is never read or written [SRC:src/pyforge/scribe/capture.py:L3-L10] |
+| `promotion-lag [--source PATH] [--limit N]` | Lists the private auto-memory notes `capture --promote` would propose, with their age in days, oldest first (advisory) [SRC:src/pyforge/scribe/cli.py:L305-L344] | Writes nothing and exits `0` however long a note has waited, or when this clone has no auto-memory folder; an explicit `--source` that is not a directory exits `2`; the pre-push hook runs it after a green `pr-preflight` |
+| `graph compile [--nightly]` | Rebuilds the whole graph from team memory, git history, CHANGELOGs, Herald fact ledgers, transcripts and the planning store as the BMAD v7 ticket tree [SRC:src/pyforge/scribe/cli.py:L456-L491] | Never prompts; an overlapping run against the same store skips with exit `0`; the planning store is reached only through `pyforge.core.planning_store` and `pyforge.core.ticket_tree` [SRC:src/pyforge/scribe/compile.py:L440-L470]; sets `stale: true` by a git-timestamp comparison, no LLM call [SRC:src/pyforge/scribe/compile.py:L61-L73] |
+| `recall <query> [--semantic] [--scope SLUG] [--kind KIND]... [--mode planning\|memory\|code]` | Prints the answer plus `[source: ...]` when grounded, else `no grounded answer found` [SRC:src/pyforge/scribe/cli.py:L494] | Never serves a stale node, and withholds a node whose source gained a commit after the store's `compiled_at` [SRC:src/pyforge/scribe/recall.py:L295-L302]; `--mode` and `--kind` are exclusive; `--scope` takes a `pyforge-<station>` slug and admits that station's initiative [SRC:src/pyforge/scribe/recall.py:L134-L159] |
+| `index build\|report\|refresh [--target PATH]` | The graphify extra's explicit verbs: `build` writes `code`-kind nodes, `report` writes the graph report, `refresh` recomputes both derived artifacts, or skips an unchanged one behind `SCRIBE_COCOINDEX_EXTRA` [SRC:src/pyforge/scribe/cli.py:L597-L625] | Need the `pyforge-scribe[graphify]` extra and exit `2` without it; `index move-list` is retired with spec-pyforge-scribe:CAP-34: do not build on it |
+| `catalog bmad-estate [--write \| --check]` | Prints, writes or checks the derived BMAD-estate catalog `docs/reference/bmad-estate-llms-full.md` [SRC:src/pyforge/scribe/cli.py:L910-L970] | `--check` is exit `1` on drift and `--write` with `--check` is exit `2`; behind the kill switch `pyforge.scribe.bmad_estate_catalog` [SRC:src/pyforge/scribe/cli.py:L881-L884]; a station skill whose frontmatter `description` moves reds `bmad-estate-check` until the catalog is re-rendered |
 
 <!-- [MANUAL:additional-notes] -->
 Frame store (steward Story 53.2 pointer only): Company + eight station Frames live in `docs/foundry/frames/` in git — do not graph-ingest them unless a later Spec says so.
@@ -162,31 +165,31 @@ before a run starts. The runner runs `scribe recall` and nothing else: no `captu
 ## Common Workflows
 
 **Direct capture:** `scribe capture --type <t> --text "…" [--hub <name>] [--description "…"] [--enforcement "<tier> — <enforcer>"]`
-→ `capture_cmd` [AST:src/pyforge/scribe/cli.py:L136] → one file under `.agents/memory/<type>/`
+→ `capture_cmd` [AST:src/pyforge/scribe/cli.py:L143] → one file under `.agents/memory/<type>/`
 and its index line appended under `## Entries` in the hub `--hub` names, by default
 `.agents/memory/hubs/<type>.md` [SRC:src/pyforge/scribe/capture.py:L158-L159]. `MEMORY.md`
 is never written.
 
 **Promote user-local memory:** `scribe capture --promote` → proposal, then
-`typer.confirm`, then the promotion [SRC:src/pyforge/scribe/cli.py:L256-L295].
+`typer.confirm`, then the promotion [SRC:src/pyforge/scribe/cli.py:L263-L302].
 The default source is the auto-memory folder of the repository's primary checkout, so it works
 from any worktree. Each note is `team-relevant`, `personal`, `already-promoted`, `stale`,
 `receipt` or `spent`; only a `team-relevant` one is proposed (a note's `hub:` or `promote: true` skips the two checks). Zero writes before confirm; the
 proposal names the topic hub each promotion files under, and why, and the line it adds there
-[SRC:src/pyforge/scribe/cli.py:L351]. A note that holds a secret-shaped value refuses the whole
-promotion with exit `2` before the proposal is shown [SRC:src/pyforge/scribe/cli.py:L273]. The
+[SRC:src/pyforge/scribe/cli.py:L358]. A note that holds a secret-shaped value refuses the whole
+promotion with exit `2` before the proposal is shown [SRC:src/pyforge/scribe/cli.py:L280]. The
 note's stub keeps its original body below the pointer line.
 
 **Transcript harvest:** `scribe capture --transcripts` → proposal, then confirm, then
-one capture per candidate [SRC:src/pyforge/scribe/cli.py:L366-L428]. Does not mutate
+one capture per candidate [SRC:src/pyforge/scribe/cli.py:L373-L435]. Does not mutate
 transcript files.
 
 **Rebuild then query:** `scribe graph compile` → `graph_compile`
-[AST:src/pyforge/scribe/cli.py:L450], then `scribe recall "<query>"` → `recall_cmd`
-[AST:src/pyforge/scribe/cli.py:L487].
+[AST:src/pyforge/scribe/cli.py:L457], then `scribe recall "<query>"` → `recall_cmd`
+[AST:src/pyforge/scribe/cli.py:L495].
 
 **Estate catalog:** `scribe catalog bmad-estate --check` → `catalog_bmad_estate`
-[AST:src/pyforge/scribe/cli.py:L898]; on drift, `--write` re-renders it.
+[AST:src/pyforge/scribe/cli.py:L911]; on drift, `--write` re-renders it.
 
 ## Key API Summary
 
@@ -302,7 +305,7 @@ scribe catalog bmad-estate [--write | --check] [--root PATH] [--output PATH] [--
 ```
 
 `--promote` and `--transcripts` are mutually exclusive with each other and with
-`--type`/`--text`/`--hub`/`--description`/`--enforcement` (exit 2) [SRC:src/pyforge/scribe/cli.py:L191-L225].
+`--type`/`--text`/`--hub`/`--description`/`--enforcement` (exit 2) [SRC:src/pyforge/scribe/cli.py:L198-L232].
 
 `scribe index build`/`report` exit 2 if graphifyy is not installed
 (`GraphifyUnavailableError`); `scribe index move-list` never depends on
