@@ -139,6 +139,8 @@ scope:
     main and dispatch moved, no export added or removed. Carry: every deck, success and notice
     verb takes --json and --format json and prints one JSON object of the data its text prints
     (success list one per claim per line); a prompt goes to stderr under JSON; the text is unchanged.
+    Re-anchored again from 4cc3fd03a3 after the Story 22.8 review: a flag-off refusal under --json is one
+    JSON line on stderr (_flag_off), deck exports errors render as JSON, dispatch moved.
   rationale:
     recommended: specific-modules
     chosen: specific-modules

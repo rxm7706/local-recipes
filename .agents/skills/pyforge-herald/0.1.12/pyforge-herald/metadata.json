@@ -6,7 +6,7 @@
   "source_authority": "internal",
   "source_repo": "src/shared/packages/pyforge-herald",
   "source_root": "src/shared/packages/pyforge-herald",
-  "source_commit": "a41241d16937640478ce1486d7bea631a8cfda70",
+  "source_commit": "4cc3fd03a30816bf1a9bdf0c70e099dc93bbe39e",
   "source_ref": "local",
   "confidence_tier": "Forge",
   "spec_version": "1.3",

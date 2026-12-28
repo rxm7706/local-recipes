@@ -28,8 +28,8 @@ unless a line says otherwise.
   role (`progress --update`; `success publish`; `notice author`, `publish`, `close`
   and `archive`) ran without a verified `operator` role, or with no auth context.
   [AST:src/pyforge/herald/errors.py:L33]
-  [SRC:src/pyforge/herald/cli.py:L1298] [SRC:src/pyforge/herald/cli.py:L1495]
-  [SRC:src/pyforge/herald/cli.py:L1662-L1799]
+  [SRC:src/pyforge/herald/cli.py:L1303] [SRC:src/pyforge/herald/cli.py:L1503]
+  [SRC:src/pyforge/herald/cli.py:L1670-L1807]
 - `class InvalidDateRangeError(HeraldError)` — `--date-range` did not parse as
   `<start>..<end>`. [AST:src/pyforge/herald/errors.py:L45]
 - `class EvidenceLinkError(HeraldError)` — a publish-time evidence link is unreachable

@@ -12,7 +12,7 @@ and `src/platform/` do not import them: the CLI is the contract (§ *Usage*).
 - `dispatch(operation: Callable[[], None], *, json_output: bool = False) -> int` — runs
   `operation`; on a `HeraldError` writes one line to stderr (one JSON object when
   `json_output`) and returns `exit_code_for`'s code, else `0`.
-  [AST:src/pyforge/herald/cli.py:L1907]
+  [AST:src/pyforge/herald/cli.py:L1915]
 
 ### `currency.py`
 
