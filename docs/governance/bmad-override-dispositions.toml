@@ -8,7 +8,7 @@
 #     it; `item`, when given, the `id` of an entry of that array), checked against the installed skill by
 #     `pixi run -e pyforge-guild bmad-override-check`;
 #   - or dropped: `reason` it ends and `owner`, who carries what replaces it ("none" when nothing does).
-# `subject` names the 6.x file that carried the rule (a path, then what in it); `source` names the Spec text a row
+# `subject` names the former skill file that carried the rule (a path, then what in it); `source` names the Spec text a row
 # is written from. The check holds the table: every row names an override or a reason, never both, never neither,
 # and every override in `_bmad/custom/` has a row.
 
