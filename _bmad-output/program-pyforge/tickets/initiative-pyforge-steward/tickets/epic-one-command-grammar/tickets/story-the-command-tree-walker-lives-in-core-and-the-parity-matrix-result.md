@@ -27,7 +27,7 @@ collect before `W` existed.
 | No silent skip; the waiver is gone | `C/src/pyforge/core/dispatch.py` (the waiver removed); `C/tests/meta/test_cli_parity_matrix.py` removed | `tests/scripts/test_station_command_trees.py:58`, `:67` | passed |
 | The guard against station logic in dispatch is kept | `C/tests/unit/test_dispatch.py:500` | the core package half | passed |
 | The leaf's contract | `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-core/contract.md:104` (the module), the dispatch names | `C/tests/meta/test_public_contract.py` | passed |
-| Living citations | the foundry case list (`k-core-parity-verbs`), the steward capabilities page (UNIFY-CAP-5), the dossier's core note; `flag-inventory` regenerated | — | updated; dated records left as written |
+| Living citations | the foundry case list (`k-core-parity-verbs` now cites core's walker test, `C/tests/unit/test_cli_tree.py:59`, since a case row names a package test), the steward capabilities page (UNIFY-CAP-5), the dossier's core note; `flag-inventory` regenerated | — | updated; dated records left as written |
 | Suites | — | `pyforge-core-package-test`, `pyforge-core-live-test` in `-e pyforge-core`; `test_cli_front.py` in `-e pyforge-atlas` | exit 0 (671 and 2,310 passed); 17 passed |
 | Coverage | — | `test_cli_tree.py` under `--cov` in `-e pyforge-guild` (no gate judges `pyforge-core`) | `W` 89% |
 
