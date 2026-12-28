@@ -484,7 +484,7 @@
    "docs/explanation/pyforge-ecosystem-architecture.md": "287df2e7251791cbc958dd9e5e0688e4a7428d33",
    "docs/explanation/pyforge-estate-overview.md": "992c1ff0ba23034185d942b44a7401ba7d4f1eea",
    "docs/explanation/the-detector-framework.md": "33d470b16fb7c636dbdf2ed8c0e71045830b4b4f",
-   "docs/explanation/the-tier-model-and-data-flow.md": "92d2701e184ce25619d37ac117ca69cd33536921",
+   "docs/explanation/the-tier-model-and-data-flow.md": "4c8c7277d37e081325208884b0456e19af2c94f5",
    "docs/how-to/README.md": "0ef4acf540a10706c0940b040de2a78d02645faf",
    "docs/how-to/adopt-the-operating-model-with-marshal-seed.md": "6f0b0df5215ac052d2b5ccddb411235e9ef99464",
    "docs/how-to/ai-engine-operations.md": "306eeb756994d34af3c661e3000a26bf0553a293",
@@ -862,7 +862,7 @@
    "tests/scripts/test_record_loss_check.py": "dcbe1b795dd28fe101ebeed44018ed1e756281da",
    "tests/scripts/test_story_covers_check.py": "2d125873bec27685b4720541e24b8a0d374629f1"
   },
-  "memlog": "ef66e834641a03d0acc3f7fcc4f1eb2a09439f38"
+  "memlog": "2c622bc54fb38e8062081d09a08cc6499caa8f8a"
  },
  "guild/coverage-gate-independence": {
   "files": {
