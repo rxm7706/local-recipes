@@ -5,7 +5,7 @@ sources:
   - src/shared/packages/pyforge-steward/src/pyforge/steward/guards.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/track.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py
-verified: 2026-12-27
+verified: 2026-12-28
 ---
 
 # How to read steward's registers

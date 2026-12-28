@@ -10,7 +10,7 @@ sources:
   - scripts/platform-ci-local.sh
   - src/platform/compose/compose.yml
   - pixi.toml
-verified: 2026-12-27
+verified: 2026-12-28
 ---
 
 # Onboard a machine
