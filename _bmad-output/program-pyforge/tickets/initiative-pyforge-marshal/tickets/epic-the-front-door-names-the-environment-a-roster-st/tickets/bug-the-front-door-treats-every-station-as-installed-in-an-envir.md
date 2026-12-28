@@ -42,8 +42,8 @@ script, so `dispatch_argv` never raises the refusal that the re-run starts from.
 
 - **BUG-01 — Expected behavior:** WHEN the front door runs in an environment that does not carry a roster station, the front
   door shall treat that station as not installed.
-- **BUG-02 — Re-run:** WHEN such a station's own environment is installed in the same pixi workspace, the front door shall run
-  it there and return its exit code, as CORE-CAP-18 says.
+- **BUG-02 — Re-run:** WHEN that station's own environment is installed in this pixi workspace, the front door shall run it
+  there with its exit code (CORE-CAP-18).
 - **BUG-03 — No borrowed script:** WHEN another environment's `bin` is on `PATH`, the front door shall not run that
   environment's console script for a station this environment does not carry.
 - **BUG-04 — Carried stations:** WHEN the environment carries a station, the front door shall dispatch to it directly, as

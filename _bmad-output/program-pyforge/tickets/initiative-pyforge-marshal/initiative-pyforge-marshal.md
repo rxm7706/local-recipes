@@ -262,7 +262,7 @@ pyforge-marshal, converted from its v6 planning folder.
 - MARSHL-REQ-223 (FR-223): The landing shall publish its ledger promotion to `origin/main` and never fail silently ← MARSHL-CAP-277
 - MARSHL-REQ-224 (FR-224): WHEN the scope primitive will not load, `scripts/bmad-switch` shall re-execute itself once under the Guild environment ← MARSHL-CAP-278
 - MARSHL-REQ-225 (FR-225): `seed check` shall render `{{ slug }}` with the project it already resolves, so it judges the paths the manifest means ← MARSHL-CAP-279
-- MARSHL-REQ-226 (FR-226): The front door shall refuse a roster token that is not installed and that it cannot run in its own environment as not installed here, naming its environment ← spec-pyforge-core CORE-CAP-11
+- MARSHL-REQ-226 (FR-226): The front door shall refuse a roster token it cannot run here or in its own environment, naming that environment ← spec-pyforge-core CORE-CAP-11
 - MARSHL-REQ-227 (FR-227): `gather_dispatch_git_facts` shall read `branch_merged` and `story_merged_on_main` from `origin/main` ← MARSHL-CAP-280
 - MARSHL-REQ-228 (FR-228): A drain shall treat a run on a `done` spec whose `followup_review_recommended` is true as a follow-up review run ← MARSHL-CAP-281
 - MARSHL-REQ-229 (FR-229): Marshal shall open every dispatch session on the shared codegraph index ← MARSHL-CAP-282
@@ -308,7 +308,7 @@ pyforge-marshal, converted from its v6 planning folder.
 - MARSHL-REQ-269 (FR-269): WHEN a build records a deferral, Marshal shall carry it to the initiative's deferred-work ledger from the file v7.3.0 writes ← MARSHL-CAP-314
 - MARSHL-REQ-270 (FR-270): WHEN a result file carries `## Verification & AC Proof`, Marshal's verification shall bind to the commands that table records ← MARSHL-CAP-314
 - MARSHL-REQ-271 (FR-271): `marshal seed` shall verify `pyforge-knowledge-packs` without installing it, tell an adopter its first command, and lay no registry, template, check or runbook ← MARSHL-CAP-315
-- MARSHL-REQ-272 (FR-272): WHERE a roster station is not installed here and its own environment is installed in the same pixi workspace, the front door shall run it there with its exit code ← spec-pyforge-core:CORE-CAP-18
+- MARSHL-REQ-272 (FR-272): WHERE only its own environment in this pixi workspace installs a roster station, the front door shall run it there ← spec-pyforge-core:CORE-CAP-18
 - MARSHL-CAP-1: Marshal shall let an operator create an isolated, policy-composed, preflight-verified loop home and prove that several homes are isolated
 - MARSHL-CAP-2: Marshal shall let an operator launch or resume a gated run that something outside the session watches and the session cannot disable
 - MARSHL-CAP-3: Marshal shall let an operator or CI evaluate the gate standalone, with no run in flight, and get a verdict that never false-greens
@@ -641,7 +641,7 @@ pyforge-marshal, converted from its v6 planning folder.
 - CORE-CAP-15: `pyforge.core.loop_home` shall answer where bmad-loop homes live, through `loop_home_root_override(environ=None)` and the `BMAD_LOOP_HOME_ROOT` value
 - CORE-CAP-16: `pyforge.core.planning_store` shall answer where the estate's BMAD v7 planning store lives, for a checkout root the caller passes
 - CORE-CAP-17: `pyforge.core.ticket_tree` shall be the one place the estate reads the ticket tree, in two ways
-- CORE-CAP-18: WHERE a roster station is not installed in the running environment and its own environment is installed in the same pixi workspace, `pyforge.core.dispatch.main` shall run it there through `pixi run --as-is`, passing its exit code through
+- CORE-CAP-18: WHERE only its own environment in this pixi workspace installs a roster station, `pyforge.core.dispatch.main` shall run it there and return its exit code
 - TEST-CAP-1: Marshal shall let an operator or the dashboard tell, per station, whether real test coverage exists, without a planning-scaffold directory misleading them
 - TEST-CAP-2: `bmad_tea_playwright.py` shall be the single generator for a station's test-architecture document
 - TEST-CAP-3: The testing kit shall spare a station author from hand-rolling CLI runner fixtures, DB factories or mocks that another station already wrote

@@ -498,7 +498,7 @@ id = 71
 slug = "epic-the-front-door-names-the-environment-a-roster-st"
 title = "The front door names the environment a roster station runs in (spec-pyforge-core CAP-11)"
 description = "Minted 2026-09-28 (evening) from the marshal Dream's entry of the same name (`spec-pyforge-core` is hosted here, as Epics 14, 52 and 63 were; its own Dream is archived into the marshal Dream)."
-covers = ["CORE-CAP-11", "MARSHL-REQ-226"]
+covers = ["CORE-CAP-11", "MARSHL-REQ-226", "CORE-CAP-18", "MARSHL-REQ-272"]
 
 [[epic]]
 id = 72
