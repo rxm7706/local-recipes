@@ -1478,7 +1478,7 @@
    "presentations/pyforge-genesis/vite.config.js": "9555726e7036b6116ae26d3197fb36df3c37def0",
    "presentations/pyforge-governed-analytics/.gitignore": "025335f219a16bba8d557392b778c394782c01d4",
    "presentations/pyforge-governed-analytics/README.md": "a2b8c6221403327d48e4fb018d9ddf7f62211818",
-   "presentations/pyforge-governed-analytics/facts.yaml": "bbdfc405ceafb3a06899e6af7422e4eef03b12f8",
+   "presentations/pyforge-governed-analytics/facts.yaml": "8cdfe2104f961da384ba96536a9014e4fc4dd6c5",
    "presentations/pyforge-governed-analytics/index.html": "c84d0cade4e2f7876229ddf7da1e4344d712e8aa",
    "presentations/pyforge-governed-analytics/package-lock.json": "a35e6ac19d17961eb562be8049aa0eb0f883a1b6",
    "presentations/pyforge-governed-analytics/package.json": "3bf506472080c7fbabf80728a271809e46064174",
@@ -2087,7 +2087,7 @@
    "src/shared/packages/pyforge-herald/web/vite.config.js": "bcd53f517a2d51fe2992404dd852b2599b15d84f",
    "tests/scripts/test_deck_currency.py": "3bb4d33d1f30973e949880bd38cdf7eb7663e0ff"
   },
-  "memlog": "c730c9f0668823eacce14f634c991aea2407f4e0"
+  "memlog": "f37c5ffc6ede9fc86d055ca3d74025921877672c"
  },
  "marshal/pyforge-core": {
   "files": {
