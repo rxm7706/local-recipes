@@ -883,10 +883,10 @@
  },
  "guild/pyforge-charter": {
   "files": {
-   "docs/dreams/README.md": "734491e9cc268ec4da0da54abea3622685d02515",
+   "docs/dreams/README.md": "b074647dcf2e9630c2547f3bff99e0aa66966ee5",
    "docs/dreams/pyforge-charter.md": "f3ec90e9b5c98682669a43123f8f96b9dd1ffd72"
   },
-  "memlog": "10e39ba8ab33531808d9132538889a03460bda96"
+  "memlog": "846ba6d88836c2bb45adb7632633c4c539dce81b"
  },
  "herald/pyforge-herald": {
   "files": {

@@ -9,8 +9,9 @@ producing-skill: "bmad-agent-po (implementation readiness, sprint and wave plan,
 The bar is on the shared page, [How to plan and build a pyforge product](../../../../../docs/how-to/plan-and-build-a-pyforge-product.md),
 in its section *When building may start*. This file holds what a session needs to carry release v1 from here, in any harness.
 
-**Today the plan is written, has had one closing review and one independent review, and is not yet buildable.** The operator's brief of 2026-12-28 asks for
-"planning only", ending in one draft pull request; nothing is built, no image is made and no recipe is written by this plan.
+**Today the plan is written, has had one closing review and one independent review, and is not yet buildable.** Release v1's 40 Stories are approved.
+The operator's brief of 2026-12-28 asks for "planning only", ending in one draft pull request; nothing is built, no image is made and no recipe is written by this plan.
+Building still waits on the open asks below, including the name, estate confirmations and the one yes for the release.
 
 ## Release v1 and the follow-ons
 
@@ -43,14 +44,14 @@ design's (*Gates*); G4 is the release trace and G5 the run after a deploy to the
 | Level 1, line | Today |
 |---|---|
 | 1 Scope frozen | Listed above; frozen by the approval. The three Stories minted on 2026-12-28 (226.6, 227.6, 236.2) cite the operator's F-01 and F-02 |
-| 2 Documents and their reviews | Written: brief, press release, PRD, design system, spine, threat model, package inventory, test design, framework, NFR assessment, trace, test review, 42 Stories. One same-session closing review and one independent review stand in `reviews/`. **Open as a named exception the operator must confirm:** the shared check asks for a review file for each of the PRD, press release, naming study, spine, design system, test design and Stories. This package uses the single-review form. **No naming study** (exception, below) |
-| 3 Gates, rehearsal, publication | Gates: 227.1 (harness) and 226.5 (`make verify` runs every check, including the scans 226.6 lands). Rehearsal: 227.6. Publication: 236.2, which prepares the tag, image promotion and the `oc apply -k` runbook; publishing stays the operator's act. Stories 227.6 and 236.2 stay `refined: false` until the operator approves their wording |
+| 2 Documents and their reviews | Written: brief, press release, PRD, design system, spine, threat model, package inventory, test design, framework, NFR assessment, trace, test review, 42 Stories. One same-session closing review and one independent review stand in `reviews/`. **Holds as a named exception:** the operator accepted one independent review of the whole package (ask 12). **No naming study** (exception, below) |
+| 3 Gates, rehearsal, publication | Gates: 227.1 (harness) and 226.5 (`make verify` runs every check, including the scans 226.6 lands). Rehearsal: 227.6. Publication: 236.2, which prepares the tag, image promotion and the `oc apply -k` runbook; publishing stays the operator's act. Stories 227.6 and 236.2 read `refined: true` after the operator approved their wording |
 | 4 Every Story names its check | Yes: a command with exit 0, red first, and its scenarios |
 | 5 Nothing blocked, every `unknown` has its answerer | Yes for the Stories; the open questions are listed below with their answerers |
-| 6 The operator approved every Story | **Open in part.** The 37 v1 Stories that stood at commit `5722db13c` are approved. Wording changes on 227.1, 226.3, 226.5, 231.1 and 236.1, and the three new Stories 226.6, 227.6 and 236.2, stay `refined: false` until the operator approves them. Follow-on Stories 237.1 and 238.1 stay unapproved |
+| 6 The operator approved every Story | **Holds for release v1.** All 40 v1 Stories are approved at commit `f70651f5b` and read `refined: true`. Follow-on Stories 237.1 and 238.1 stay unapproved outlines |
 | 7 The shared rules are followed | The exceptions are named below |
-| 8 What every first release carries | Written: security report address GitHub private vulnerability reporting on `rxm7706/local-recipes`; Story 226.6 for the licence rule, the dependency vulnerability scan and the static scan, wired into `make verify` by 226.5; CSRF rule, CSRF test and 12-hour sign-in session on Story 231.1. Story 226.6 stays `refined: false` until the operator approves its wording |
-| 9 Compared with the other products, and the operator chose what to fix | **Compared.** Independent review `reviews/review-independent-2026-12-28.md` compared this plan with the shared page and with pyforge-knowledge-packs, pyforge-pipeline-workbench and pyforge-machine-setup. The operator chose the fixes of 2026-12-28: add rehearsal, publication and scan Stories; name the report address; add CSRF, its test and session lifetime; keep the product a Spec unit under steward; keep the infographic on the Pages gallery; install Superset from the local recipe. Line 2's single-review form still needs the operator's confirmation |
+| 8 What every first release carries | Written: security report address GitHub private vulnerability reporting on `rxm7706/local-recipes`; Story 226.6 for the licence rule, the dependency vulnerability scan and the static scan, wired into `make verify` by 226.5; CSRF rule, CSRF test and 12-hour sign-in session on Story 231.1. Story 226.6 reads `refined: true` after the operator approved its wording |
+| 9 Compared with the other products, and the operator chose what to fix | **Compared.** Independent review `reviews/review-independent-2026-12-28.md` compared this plan with the shared page and with pyforge-knowledge-packs, pyforge-pipeline-workbench and pyforge-machine-setup. The operator chose the fixes of 2026-12-28: add rehearsal, publication and scan Stories; name the report address; add CSRF, its test and session lifetime; keep the product a Spec unit under steward; keep the infographic on the Pages gallery; install Superset from the local recipe. The operator accepted the single-review form of line 2 as a named exception |
 
 ## What the operator is asked, before the first Story
 
@@ -63,13 +64,13 @@ design's (*Gates*); G4 is the release trace and G5 the run after a deploy to the
 6. TB-2: test users and a client-credentials client from IAM for `deployed`.
 7. Each feedstock bump where conda-forge lags a pinned floor (package inventory, *Feedstock bumps*). Until then the companion PR
    carries a local recipe at the pin (operator ruling of 2026-12-28).
-8. **Answered 2026-12-28:** add a rehearsal Story (227.6) and a publication Story (236.2). The new Stories still need wording approval.
-9. **Answered 2026-12-28:** the 37 v1 Stories that stood at `5722db13c` are approved. Stories whose wording later changed, and the three new Stories, need approval.
+8. **Answered 2026-12-28:** add a rehearsal Story (227.6) and a publication Story (236.2). Their wording is approved (ask 13).
+9. **Answered 2026-12-28:** the 37 v1 Stories that stood at `5722db13c` are approved. The later wording and the three new Stories are approved at `f70651f5b` (ask 13).
 10. The one yes for the release, and the harness that builds it.
 11. The desktop profile (operator steer 5, Epic 239): is option B, the portal as a local OIDC provider behind
     `enable_portal_local_oidc_provider`, wanted beside option A (dummy sign-in), and is WSL2 the only Windows path (NFR-14)?
-12. Confirm the single-review form of Level 1 line 2 as a named exception.
-13. Approve the wording of Stories 226.6, 227.6 and 236.2, and re-approve 227.1, 226.3, 226.5, 231.1 and 236.1.
+12. **Answered 2026-12-28:** the single independent review of the whole package is the named exception for Level 1 line 2. Operator: "accepting one independent review of the whole package - I accept."
+13. **Answered 2026-12-28:** wording of 226.6, 227.6 and 236.2 approved, and 227.1, 226.3, 226.5, 231.1 and 236.1 re-approved, so all 40 v1 Stories are approved. Operator: "Approve the new stories. The first release grows from 37 stories to about 40 -I Approve." Wave 3 Stories 237.1 and 238.1 stay unapproved outlines.
 
 ## The first Story
 
@@ -143,8 +144,8 @@ the dependency vulnerability scan and the static scan; Story 226.5 wires them in
 | The feedstock bumps PR #61 names (django-waffle, providers-amazon, superset) and the new-package submissions | The operator | No; the local recipes build |
 | Do skillsctl and nebi run on the desktop without an OIDC issuer, or only with option B? (spine, open questions) | Story 239.5 | Only 239.5 |
 | jhub-apps under the local spawner: which features work, which gaps are recorded | Story 239.4 | Only 239.4 |
-| Level 1 line 2 single-review form | The operator (ask 12) | Yes, before building starts |
-| Wording of the three new Stories and the five reworded Stories | The operator (ask 13) | Yes, before those Stories dispatch |
+| Level 1 line 2 single-review form | Answered 2026-12-28: named exception accepted | No |
+| Wording of the three new Stories and the five reworded Stories | Answered 2026-12-28: all 40 v1 Stories approved | No |
 
 ## Course correction: risks to the plan
 
@@ -168,7 +169,7 @@ The product's risks are the test design's register (R-01 to R-17) and the PRD's 
 ## Exceptions to the shared page
 
 - **No naming study.** The working name came with the brief; the operator rules on it (above, 2).
-- **Single-review form** (Level 1, line 2): one closing review and one independent review, not a review file per named document. The operator must confirm this exception.
+- **Single-review form** (Level 1, line 2): one closing review and one independent review, not a review file per named document. The operator accepted this exception on 2026-12-28.
 - A capability line states its outcome and names the PRD's epic, as the three products before it do.
 - Story 226.1 is built outside this tree, by the companion PR, and shows no failing test here.
 - Epic 239's Stories fill the gate with a profile exemption (the desktop is chosen by `GA_PROFILE`, never a runtime flag), except

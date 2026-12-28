@@ -8,7 +8,7 @@ invariants: [INV-1, INV-5, INV-6, INV-12]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md]
 after: [5]
 surface: ["src/domains/pyforge-governed-analytics/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json"]
-refined: false
+refined: true
 hitl: true
 risk: high
 flag-exempt: standalone-product   # this Story builds a product that stands alone
@@ -103,4 +103,4 @@ $RUN acceptance -- --target deployed --base-url https://app.<domain> -m "story_2
 
 ## Notes
 
-- This Story's ticket after is 227.5 so Epic 227 does not wait on later Epic 236. The operator runs it after Waves 1 and 2 (236.1 landed) and 227.5, and after approving its wording. `refined: false` until that approval. The operator provides TB-2 identities for `deployed`. HITL: the operator runs the rehearsal.
+- This Story's ticket after is 227.5 so Epic 227 does not wait on later Epic 236. The operator runs it after Waves 1 and 2 (236.1 landed) and 227.5. The operator provides TB-2 identities for `deployed`. HITL: the operator runs the rehearsal.

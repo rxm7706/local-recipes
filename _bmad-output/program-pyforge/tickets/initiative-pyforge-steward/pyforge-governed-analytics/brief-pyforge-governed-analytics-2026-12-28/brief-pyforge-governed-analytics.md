@@ -111,7 +111,7 @@ estate-only tests.
 **Out of v1:** Wave 3 (nebari-frames, provenance collector) is planned, not committed; Marquez; a lineage graph UI in Django; Helm
 charts of any kind; GPU scheduling; multi-cluster federation; any in-cluster database or broker.
 
-**Planning only today:** this package plans; nothing is built until the operator approves the Stories.
+**Planning only today:** this package plans. The operator approved all 40 v1 Stories at commit `f70651f5b`. Nothing is built until the operator says yes to the release. Wave 3 Stories 237.1 and 238.1 stay unapproved outlines.
 
 ## Vision
 

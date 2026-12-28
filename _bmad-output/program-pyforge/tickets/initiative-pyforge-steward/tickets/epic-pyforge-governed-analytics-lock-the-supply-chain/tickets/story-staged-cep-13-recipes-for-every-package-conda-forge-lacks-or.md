@@ -8,7 +8,7 @@ invariants: [INV-3, INV-8, INV-9]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md]
 after: []
 surface: ["src/domains/pyforge-governed-analytics/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json"]
-refined: false
+refined: true
 hitl: false
 risk: high
 flag-exempt: standalone-product   # this Story builds a product that stands alone
@@ -101,4 +101,4 @@ gh pr checks <companion PR> --repo rxm7706/local-recipes
 
 ## Notes
 
-- Delivered by the companion recipes PR `recipes(governed-analytics): conda-forge supply-chain recipes for the 48-package inventory`, [#61](https://github.com/rxm7706/local-recipes/pull/61) (operator steer 4); this planning PR touches nothing under `recipes/`. PR #61 (draft) builds three local higher-pin recipes and five new ones, plus three supporting recipes, each with exit 0 for `linux-64`; 40 of the 48 consume conda-forge (the package inventory's counts). The Story waits for the operator’s approval of its wording and for the Stories named in `after`.
+- Delivered by the companion recipes PR `recipes(governed-analytics): conda-forge supply-chain recipes for the 48-package inventory`, [#61](https://github.com/rxm7706/local-recipes/pull/61) (operator steer 4); this planning PR touches nothing under `recipes/`. PR #61 (draft) builds three local higher-pin recipes and five new ones, plus three supporting recipes, each with exit 0 for `linux-64`; 40 of the 48 consume conda-forge (the package inventory's counts). The Story waits for the companion recipes PR #61.

@@ -100,6 +100,8 @@ spine (ADR-01 to ADR-11).
     settings and holds no desktop branch. What only the estate can prove (restricted-v2, the namespace split,
     KubernetesExecutor, KubeSpawner, multi-user isolation, S3 semantics, SQLite at load) stays estate-only.
     (Operator steer 5, 2026-12-28)
+11. **Single-review form.** The operator, 2026-12-28 at 16:06 and 17:02: "accepting one independent review of the whole package - I accept." That is the named exception for Level 1 line 2.
+12. **Approval of release v1's Stories.** The operator, 2026-12-28 at 16:06 and 17:02: "Approve the new stories. The first release grows from 37 stories to about 40 -I Approve." The wording that stood at commit `f70651f5b` is approved for all 40 v1 Stories; each then reads `refined: true`. Wave 3 Stories 237.1 and 238.1 stay unapproved outlines. Building still needs the separate release yes.
 
 ## What it looks like when real
 
@@ -151,3 +153,4 @@ spine (ADR-01 to ADR-11).
 - 2026-12-28: The Spec unit `pyforge-governed-analytics` joins steward's initiative with GOVANL-CAP-1 to GOVANL-CAP-13 and Epics 226 to 238 (31 Stories, each refined: false until the operator approves its wording). Story 226.1 is delivered by the companion recipes PR.
 - 2026-12-28: Operator steer 5 adds the desktop developer profile (ruling 10): GOVANL-CAP-14 and Epic 239 (Stories 239.1 to 239.8, Waves 1A to 2D), INV-13 in the PRD and pyforge-governed-analytics:AD-25 to pyforge-governed-analytics:AD-28 in the spine.
 - 2026-12-28: Review-fix pass after the independent review of PR #62. The unit now holds Epics 226 to 239, 42 Stories, 40 in release v1. Stories 226.6, 227.6 and 236.2 are new and stay `refined: false` until the operator approves their wording. The 37 v1 Stories that stood at commit `5722db13c` are approved; wording changes on 227.1, 226.3, 226.5, 231.1 and 236.1 stay `refined: false` until re-approved. The operator still confirms the single-review form of Level 1 line 2. AD-8 installs Superset from the local `superset` 6.1.0 recipe, hybrid lock as fallback. The security report address is GitHub private vulnerability reporting on `rxm7706/local-recipes`.
+- 2026-12-28: Operator answers at 16:06 and 17:02. "Approve the new stories. The first release grows from 37 stories to about 40 -I Approve. accepting one independent review of the whole package - I accept." All 40 v1 Stories are approved at commit `f70651f5b` and read `refined: true`. Wave 3 Stories 237.1 and 238.1 stay unapproved outlines. The single independent review of the whole package is the named exception for Level 1 line 2. Building still needs the release yes.

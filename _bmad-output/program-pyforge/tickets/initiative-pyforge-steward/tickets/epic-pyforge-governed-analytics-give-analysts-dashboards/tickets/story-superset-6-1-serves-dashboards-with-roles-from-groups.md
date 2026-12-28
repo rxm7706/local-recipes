@@ -8,7 +8,7 @@ invariants: [INV-10, INV-11]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md]
 after: ['226.3', '229.1']
 surface: ["src/domains/pyforge-governed-analytics/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json"]
-refined: false
+refined: true
 hitl: false
 risk: medium
 flag-exempt: standalone-product   # this Story builds a product that stands alone
@@ -122,4 +122,4 @@ $RUN acceptance -- --target deployed --base-url https://app.<domain> -m "story_2
 
 ## Notes
 
-- This Story waits on 226.3 and 229.1, and on the operator’s approval of its wording. Install source is the local `superset` 6.1.0 recipe (pyforge-governed-analytics:AD-8); the hybrid lock is the fallback.
+- This Story waits on 226.3 and 229.1. Install source is the local `superset` 6.1.0 recipe (pyforge-governed-analytics:AD-8); the hybrid lock is the fallback.

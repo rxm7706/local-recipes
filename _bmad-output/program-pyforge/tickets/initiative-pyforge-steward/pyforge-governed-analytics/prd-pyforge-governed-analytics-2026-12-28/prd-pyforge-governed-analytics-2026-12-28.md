@@ -128,7 +128,7 @@ in E09 are built and ship OFF.
 
 ### Planning only
 
-Nothing is built until the operator approves the Stories' wording (`refined: false` until then).
+The operator approved the wording of all 40 v1 Stories at commit `f70651f5b`; those Stories now read `refined: true`. Wave 3 Stories 237.1 and 238.1 stay unapproved outlines. Nothing is built until the operator says yes to the release.
 
 ## Invariants
 
@@ -1149,5 +1149,7 @@ PRD line `E01-L09`. The product shall name GitHub private vulnerability reportin
 *Chain-currency cascade (spec → PRD): the steward initiative minted GOVANL-REQ-1 to GOVANL-REQ-79 on 2026-12-28 from the 69 epic-map lines, Wave 2 hand-off: "refresh from main, regenerate ticket IDs, clear conflicts, and revisit the PRD, architecture, and stories." Ten PRD lines that held two `shall` clauses each minted two REQ ids. FR-99 to FR-177 are registered above; each FR keeps the PRD line's detail and names its GOVANL-REQ id. Epic and Story covers now cite those REQ ids. GOVANL-CAP-1 to GOVANL-CAP-14 and Epics 226 to 239 are unchanged. Locked ADRs, the desktop profile, the companion recipes PR #61 inventory facts and the Feature Flag Pre-Build Gates stay. `updated:` stays 2026-12-28.*
 
 *Chain-currency cascade (spec → PRD), 2026-12-28 review fixes: GOVANL-REQ-9 and GOVANL-REQ-61 restated; GOVANL-REQ-80 to GOVANL-REQ-88 minted; FR-178 to FR-186 registered. Epics 226, 227, 231 and 236 gain Stories 226.6, 227.6 and 236.2, each `refined: false` until the operator approves its wording.*
+
+*Approval, 2026-12-28: the operator approved all 40 v1 Stories at commit `f70651f5b`. Those Stories now read `refined: true`. Wave 3 Stories 237.1 and 238.1 stay unapproved outlines. No requirement line moves.*
 
 **Content changed:** FR register; epic-map citations; this section.
