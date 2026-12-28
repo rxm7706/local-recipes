@@ -23,6 +23,9 @@ stands on `b61859615c`: no export was added, moved or removed. Quick Start keeps
 points, the grammar and one line per verb with its gotcha; the verb-by-verb contracts
 (§ *Full Verb Contracts*), § *Full API Reference* and § *Full Type Definitions* are in
 `references/`, each linked from the body, which fits 500 lines and 5000 tokens.
+Re-anchored in place on 2026-12-28 after steward Story 22.8 (UNIFY-CAP-5), from `a41241d169`: eighteen
+deck, success and notice verbs take `--json` and `--format json`, each printing one JSON object (`success list`
+one per claim per line), a prompt on stderr; `main` and `dispatch` moved, no export added or removed.
 73 exports documented (46 functions, 27 classes; all T1): `main` and `dispatch` in
 `cli.py`, the rest in `currency.py`, `deck_pipeline.py`, `errors.py`, `history.py`,
 `published.py`, `refresh.py` and `sync_all.py`.
@@ -34,7 +37,7 @@ via the CLI, never by importing internal modules [SRC:src/pyforge/herald/__init_
 Herald's CLI derives, checks, publishes and exports the decks tracked under
 `presentations/` through the `herald deck` subcommands [SRC:pyproject.toml:L8]; it is
 also the Herald Moments 2-4 CLI (`progress`, `success`, `notice`) and the `scheduler`
-[SRC:src/pyforge/herald/cli.py:L210-L228].
+[SRC:src/pyforge/herald/cli.py:L230-L248].
 
 **The repository is the only source of every deck.** Each deck's sources are tracked
 under `presentations/<slug>/`, and every derived file derives from them in the
@@ -53,7 +56,7 @@ win.
 ## Quick Start
 
 Run from the repository root (never a hardcoded absolute path)
-[SRC:src/pyforge/herald/cli.py:L268-L364]:
+[SRC:src/pyforge/herald/cli.py:L289-L388]:
 
 ```bash
 pixi run -e pyforge-herald herald deck sync-all --dry-run
@@ -69,21 +72,21 @@ read the verb's paragraph there before you run a verb you have not run.
 
 | Verb | What it does | Gotcha |
 |---|---|---|
-| `sync-all [--slug SLUG] [--repo-root PATH] [--dry-run]` | Refresh then derive every deck under `presentations/`, or one `--slug` [SRC:src/pyforge/herald/cli.py:L268-L290] | One deck's failure is on its own line and the run still exits `0`; only an unknown `--slug` is exit `1` [SRC:src/pyforge/herald/sync_all.py:L36-L49]. It has no pull, push or publish leg [SRC:src/pyforge/herald/sync_all.py:L31-L34] |
-| `qa <slug> [--repo-root PATH]` | Runs the visual-QA gates on a deck on disk, prints one JSON report [SRC:src/pyforge/herald/cli.py:L291-L301] | A gate's findings and errors are in the report, not in the exit code [SRC:src/pyforge/herald/cli.py:L1014-L1026] |
-| `currency [--deck SLUG ...] [--root PATH] [--json]` | Judges every deck and herald's docs pages for structural drift [SRC:src/pyforge/herald/cli.py:L341-L364] | A `drifted` verdict is exit `0`: read `verdict` and `findings`; exit `2` is that the check could not run [SRC:src/pyforge/herald/currency.py:L38-L40]; never a pull-request gate |
-| `history <slug> [--kind KIND] [--json]`, and `history <slug> --at COMMIT --out DIR` | Lists every commit that changed a deck's tracked outputs, or writes them as they were at one commit [SRC:src/pyforge/herald/cli.py:L365-L395] | Behind `pyforge.herald.deck_history`; `--out` is never `presentations/` or inside it; a git failure is exit `1` |
-| `hand-merge <slug> [--fetched DIR] [--json]` | Names each artifact `published.json` records `unchanged`, `edited` or `not-fetched` [SRC:src/pyforge/herald/cli.py:L302-L340] | Behind `pyforge.herald.deck_refresh`; herald never calls claude.ai: publishing a deck as a Claude artifact is the operator's act [SRC:src/pyforge/herald/published.py:L1-L8] |
-| `record-publish <slug> --artifact NAME --source PATH --url URL --version ID` | Records a published artifact in `presentations/<slug>/published.json` [SRC:src/pyforge/herald/cli.py:L996-L1011] | `--url` is a plain `https://claude.ai/<path>`: a query, fragment, credentials, port or whitespace is exit `2` and nothing is written [SRC:src/pyforge/herald/published.py:L18-L23] |
-| `publish <slug> [--repo-root PATH] [--dry-run]` | Uploads a deck's current exports to object storage [SRC:src/pyforge/herald/cli.py:L233-L249] | Behind `pyforge.herald.deck_publish`; an unknown slug is exit `2`, an unconfigured or unreachable store exit `1` |
-| `exports <slug> --json` | Reads a deck's published export records from the store [SRC:src/pyforge/herald/cli.py:L250-L267] | `--json` (or `--format json`) is required today: without it the verb exits `2` [SRC:src/pyforge/herald/cli.py:L901-L926] |
-| `pptx-spec`, `pptx-fill`, `pptx-native <slug>` | Parse a `.pptx`/`.potx` template, fill a `content_plan.json` into one, export a deck's Marp source as an editable `.pptx` [SRC:src/pyforge/herald/cli.py:L396-L451] | `pptx-native` is behind `pyforge.herald.deck_export_native` |
+| `sync-all [--slug SLUG] [--repo-root PATH] [--dry-run]` | Refresh then derive every deck under `presentations/`, or one `--slug` [SRC:src/pyforge/herald/cli.py:L289-L312] | One deck's failure is on its own line and the run still exits `0`; only an unknown `--slug` is exit `1` [SRC:src/pyforge/herald/sync_all.py:L36-L49]. It has no pull, push or publish leg [SRC:src/pyforge/herald/sync_all.py:L31-L34] |
+| `qa <slug> [--repo-root PATH]` | Runs the visual-QA gates on a deck on disk, prints one JSON report [SRC:src/pyforge/herald/cli.py:L313-L324] | A gate's findings and errors are in the report, not in the exit code [SRC:src/pyforge/herald/cli.py:L1079-L1091] |
+| `currency [--deck SLUG ...] [--root PATH] [--json]` | Judges every deck and herald's docs pages for structural drift [SRC:src/pyforge/herald/cli.py:L365-L388] | A `drifted` verdict is exit `0`: read `verdict` and `findings`; exit `2` is that the check could not run [SRC:src/pyforge/herald/currency.py:L38-L40]; never a pull-request gate |
+| `history <slug> [--kind KIND] [--json]`, and `history <slug> --at COMMIT --out DIR` | Lists every commit that changed a deck's tracked outputs, or writes them as they were at one commit [SRC:src/pyforge/herald/cli.py:L389-L419] | Behind `pyforge.herald.deck_history`; `--out` is never `presentations/` or inside it; a git failure is exit `1` |
+| `hand-merge <slug> [--fetched DIR] [--json]` | Names each artifact `published.json` records `unchanged`, `edited` or `not-fetched` [SRC:src/pyforge/herald/cli.py:L325-L364] | Behind `pyforge.herald.deck_refresh`; herald never calls claude.ai: publishing a deck as a Claude artifact is the operator's act [SRC:src/pyforge/herald/published.py:L1-L8] |
+| `record-publish <slug> --artifact NAME --source PATH --url URL --version ID` | Records a published artifact in `presentations/<slug>/published.json` [SRC:src/pyforge/herald/cli.py:L1057-L1076] | `--url` is a plain `https://claude.ai/<path>`: a query, fragment, credentials, port or whitespace is exit `2` and nothing is written [SRC:src/pyforge/herald/published.py:L18-L23] |
+| `publish <slug> [--repo-root PATH] [--dry-run]` | Uploads a deck's current exports to object storage [SRC:src/pyforge/herald/cli.py:L253-L270] | Behind `pyforge.herald.deck_publish`; an unknown slug is exit `2`, an unconfigured or unreachable store exit `1` |
+| `exports <slug> --json` | Reads a deck's published export records from the store [SRC:src/pyforge/herald/cli.py:L271-L288] | `--json` (or `--format json`) is required today: without it the verb exits `2` [SRC:src/pyforge/herald/cli.py:L950-L975] |
+| `pptx-spec`, `pptx-fill`, `pptx-native <slug>` | Parse a `.pptx`/`.potx` template, fill a `content_plan.json` into one, export a deck's Marp source as an editable `.pptx` [SRC:src/pyforge/herald/cli.py:L420-L478] | `pptx-native` is behind `pyforge.herald.deck_export_native` |
 
 A verb whose flag is off (`publish`, `exports`, `pptx-native`, `hand-merge`,
 `record-publish`, `history`) stays listed in
-`--help`, marked disabled, and exits `2` [SRC:src/pyforge/herald/cli.py:L843-L849]
-[SRC:src/pyforge/herald/cli.py:L959-L965] [SRC:src/pyforge/herald/cli.py:L1121-L1127]
-[SRC:src/pyforge/herald/cli.py:L1056-L1060].
+`--help`, marked disabled, and exits `2` [SRC:src/pyforge/herald/cli.py:L882-L888]
+[SRC:src/pyforge/herald/cli.py:L1020-L1026] [SRC:src/pyforge/herald/cli.py:L1191-L1197]
+[SRC:src/pyforge/herald/cli.py:L1121-L1125].
 
 <!-- [MANUAL:additional-notes] -->
 <!-- Add custom notes here. This section is preserved during skill updates. -->
@@ -138,8 +141,8 @@ and read the JSON report.
 
 | Function | Purpose | Key params |
 |---|---|---|
-| `main` | Argparse entry (`herald` console script) [AST:src/pyforge/herald/cli.py:L754] | `argv` |
-| `dispatch` | Sole `HeraldError` catch point (AD-6) [AST:src/pyforge/herald/cli.py:L1776] | `operation`, `json_output` |
+| `main` | Argparse entry (`herald` console script) [AST:src/pyforge/herald/cli.py:L793] | `argv` |
+| `dispatch` | Sole `HeraldError` catch point (AD-6) [AST:src/pyforge/herald/cli.py:L1907] | `operation`, `json_output` |
 | `sync_all` | Refresh then derive every deck, or one; per-deck failures are reported, not raised [AST:src/pyforge/herald/sync_all.py:L370] | `slug`, `repo_root`, `dry_run`, `facts_refresher`, `deriver` |
 | `deck_slugs` | The decks `sync-all` runs over without `--slug` [AST:src/pyforge/herald/sync_all.py:L310] | `repo_root` |
 | `select_exporter` | Pick a deck's derive path (`.potx` template fill or `deck-export`) [AST:src/pyforge/herald/deck_pipeline.py:L222] | `slug`, `repo_root` |
@@ -154,12 +157,12 @@ and read the JSON report.
 
 ## Key Exports
 
-Public SKF extract (`skf-extract-public-api`, ast-grep): `main` [AST:src/pyforge/herald/cli.py:L754]
-and `dispatch` [AST:src/pyforge/herald/cli.py:L1776] in `cli.py`; the other 71 exports are in
+Public SKF extract (`skf-extract-public-api`, ast-grep): `main` [AST:src/pyforge/herald/cli.py:L793]
+and `dispatch` [AST:src/pyforge/herald/cli.py:L1907] in `cli.py`; the other 71 exports are in
 § *Full API Reference* and § *Full Type Definitions*. Console script:
 `herald = pyforge.herald.cli:main` [SRC:pyproject.toml:L64-L65].
 Top-level commands: `deck`, `progress`, `success`, `notice`, `scheduler`
-[SRC:src/pyforge/herald/cli.py:L90].
+[SRC:src/pyforge/herald/cli.py:L91].
 
 ## Usage
 
@@ -187,14 +190,14 @@ station; `deck currency` when
 `scripts/deck_currency.py` cannot run, its own `2` passed through). That is the closed set
 [SRC:src/pyforge/herald/errors.py:L106].
 A `KeyboardInterrupt` returns `130`, outside the closed set
-[SRC:src/pyforge/herald/cli.py:L781-L784]. `dispatch` writes one line to stderr (one
-JSON object with `--json`) and returns the code [AST:src/pyforge/herald/cli.py:L1776].
+[SRC:src/pyforge/herald/cli.py:L820-L823]. `dispatch` writes one line to stderr (one
+JSON object with `--json`) and returns the code [AST:src/pyforge/herald/cli.py:L1907].
 
 ## Key Types
 
-**`TOOL_NAME`** [SRC:src/pyforge/herald/cli.py:L88] — `"herald"`.
+**`TOOL_NAME`** [SRC:src/pyforge/herald/cli.py:L89] — `"herald"`.
 
-**`TOP_LEVEL_COMMANDS`** [SRC:src/pyforge/herald/cli.py:L90] —
+**`TOP_LEVEL_COMMANDS`** [SRC:src/pyforge/herald/cli.py:L91] —
 `deck`, `progress`, `success`, `notice`, `scheduler`.
 
 **`DeckSyncReport`** [AST:src/pyforge/herald/sync_all.py:L99] — one deck's `sync-all`
@@ -225,7 +228,7 @@ of a deck's outputs; off, the verb stays listed in `--help`, marked disabled, an
 - **Deck** — eleven verbs, none of them publishing to claude.ai: publish /
   exports / sync-all / qa / hand-merge / record-publish / currency / history /
   pptx-spec / pptx-fill / pptx-native
-  [SRC:src/pyforge/herald/cli.py:L231-L456].
+  [SRC:src/pyforge/herald/cli.py:L251-L483].
 - **Refresh run** — `sync_all`: refresh, then derive, per deck, each through an
   injectable seam whose real implementation shells a pixi task in `pyforge-guild`
   (spec-pyforge-herald:CAP-51) [SRC:src/pyforge/herald/sync_all.py:L1-L16].
@@ -265,13 +268,13 @@ herald deck pptx-native <slug> [--repo-root PATH]
 herald progress|success|notice|scheduler …
 ```
 
-Parser `prog` is `herald` [SRC:src/pyforge/herald/cli.py:L212]. The deck group's help
+Parser `prog` is `herald` [SRC:src/pyforge/herald/cli.py:L232]. The deck group's help
 lists its verbs from the parser, `manage decks (publish/exports/sync-all/qa/hand-merge/record-publish/currency/history/pptx-spec/pptx-fill/pptx-native)`
-[SRC:src/pyforge/herald/cli.py:L452-L456].
+[SRC:src/pyforge/herald/cli.py:L479-L483].
 
 Every verb that takes `--json` also takes `--format {text,json}`, and `--format json`
 is `--json`: the parser gains the twin spelling once it is built (pyforge-core's
-`align_json_options`, Story 144.1) [SRC:src/pyforge/herald/cli.py:L750].
+`align_json_options`, Story 144.1) [SRC:src/pyforge/herald/cli.py:L789].
 
 <!-- [MANUAL:api-notes] -->
 <!-- Add custom notes here. This section is preserved during skill updates. -->

@@ -135,6 +135,10 @@ scope:
     Set to b61859615c on 2026-12-25, after a later change of the source; nothing else moved.
     Rebuilt 2026-12-27 as 0.1.12: the body names the current deck verbs and the closed exit set;
     no export was added, moved or removed. Carry: everything the 0.1.11 note carries.
+    Re-anchored in place 2026-12-28 at 0.1.12 (steward Story 22.8, UNIFY-CAP-5), from a41241d169:
+    main and dispatch moved, no export added or removed. Carry: every deck, success and notice
+    verb takes --json and --format json and prints one JSON object of the data its text prints
+    (success list one per claim per line); a prompt goes to stderr under JSON; the text is unchanged.
   rationale:
     recommended: specific-modules
     chosen: specific-modules

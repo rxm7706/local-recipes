@@ -8,11 +8,11 @@ and `src/platform/` do not import them: the CLI is the contract (§ *Usage*).
 - `main(argv: list[str] | None = None) -> int` — the `herald` console-script entry;
   returns the exit code: argparse's own (`0` for `--help`/`--version`, `2` for a usage
   error), `1` when no command is given, `130` on a `KeyboardInterrupt`, else the verb's.
-  [AST:src/pyforge/herald/cli.py:L754]
+  [AST:src/pyforge/herald/cli.py:L793]
 - `dispatch(operation: Callable[[], None], *, json_output: bool = False) -> int` — runs
   `operation`; on a `HeraldError` writes one line to stderr (one JSON object when
   `json_output`) and returns `exit_code_for`'s code, else `0`.
-  [AST:src/pyforge/herald/cli.py:L1776]
+  [AST:src/pyforge/herald/cli.py:L1907]
 
 ### `currency.py`
 
