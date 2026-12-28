@@ -78,4 +78,4 @@ Planned and reviewed once. Nothing is built, published or deployed until the ope
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-12-28</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">656/771</span> · <span data-fact="fleet_stories_done_total">2382/2942</span>
+<span data-fact="tree_commit_date">2026-12-28</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">657/773</span> · <span data-fact="fleet_stories_done_total">2395/2958</span>
