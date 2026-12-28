@@ -3,12 +3,12 @@
   "skill_name": "pyforge-steward",
   "skill_type": "single",
   "source_repo": "src/shared/packages/pyforge-steward",
-  "source_commit": "5668161ec0c81538e0b7a1cb1fbf62a823556a77",
+  "source_commit": "4f7bfb3fab929359236017b88a5748bc36e2406a",
   "source_ref": "local",
   "generated_at": "2026-11-28T00:00:00Z",
   "grounding": {
     "date": "2026-12-16",
-    "commit_short": "5668161ec0",
+    "commit_short": "4f7bfb3fab",
     "station": "steward",
     "spec": "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-what-moves-bmad-and-what-reads-the-store-read-v7/tickets/story-the-upgrade-duty-moves-bmad-by-pinned-refs-its-p-plan.md",
     "path_base": "repository root; the tool's own map (gitignored forge data) is relative to source_repo, and this tracked copy is that map with source_repo prefixed to each source_file"
@@ -127,7 +127,7 @@
       ],
       "return_type": "int",
       "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py",
-      "source_line": 2123,
+      "source_line": 2129,
       "confidence": "T1",
       "extraction_method": "ast-grep",
       "ast_node_type": "function_definition",

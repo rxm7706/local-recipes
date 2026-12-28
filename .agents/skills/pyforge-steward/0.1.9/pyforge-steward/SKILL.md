@@ -16,7 +16,7 @@ description: >
 
 Compiles `src/shared/packages/pyforge-steward/` (PyPI `pyforge-steward` 0.1.0) as an
 agentskills.io content skill for the **steward** station. Source: local path
-`src/shared/packages/pyforge-steward` @ commit `5668161ec0` (`source_ref: local`).
+`src/shared/packages/pyforge-steward` @ commit `4f7bfb3fab` (`source_ref: local`).
 Forge tier: **Forge** (SKF `skf-extract-public-api` over ast-grep 0.45.3; T1).
 First compiled from `865b95dc951` (Story 33.1); recompiled in place at 0.1.0 on
 2026-11-01 (steward Story 29.4) and again on 2026-11-12 (steward Story 29.5, the
@@ -92,6 +92,8 @@ Updated to 0.1.9 on 2026-12-27 by `skf-update-skill` at the same tier, from the 
 Re-anchored in place at 0.1.9 on 2026-12-28 after steward Story 22.9 (UNIFY-CAP-5), from `5668161ec0`:
 every leaf takes `--json` and `--format json`; 14 exports moved in `cli.py`, `ci.py`, `estate.py`,
 `interfaces.py` and `preflight_verify.py`, none added or removed, and every citation follows them.
+Re-anchored again the same day after the Story 22.9 review fix, from `4f7bfb3fab`: `main` moved in
+`cli.py`, no export was added or removed, and the failure paths under `--json` are restated.
 
 ## Description
 
@@ -262,7 +264,7 @@ other target is refused before anything runs.
 
 ## Common Workflows
 
-**Dispatch:** `main(argv)` [AST:src/pyforge/steward/cli.py:L2123] parses with
+**Dispatch:** `main(argv)` [AST:src/pyforge/steward/cli.py:L2129] parses with
 `build_parser()` [AST:src/pyforge/steward/cli.py:L350] then
 `resolve_duty(ns.duty).run(ns)` [AST:src/pyforge/steward/cli.py:L1968]. A duty
 returns `DutyResult` and never calls `sys.exit()` [SRC:src/pyforge/steward/interfaces.py:L7-L9].
@@ -382,7 +384,7 @@ of `contract.md` § *Exit codes*:
 `steward deploy nic` and `steward keys exec` pass their child's own non-zero exit
 through.
 
-Every leaf takes `--json`, and a verb that takes `--json` also takes
+Every leaf but `keys exec` takes `--json`, and a verb that takes `--json` also takes
 `--format json`: the parser gains the twin spelling once it is built
 (pyforge-core's `align_json_options`, Story 144.1) [SRC:src/pyforge/steward/cli.py:L494].
 `ledger-query --format` and `glass export --format` name other formats, so they
@@ -390,9 +392,12 @@ get no twin and take `--json` beside them (`ledger-query --json` is `--format
 json`); `contract.md` § *CLI verbs and flags* lists each verb's flags. Under
 JSON a verb prints the data its text prints as one object on stdout, and what a
 child process prints goes to stderr; a failure is one line on stderr,
-`{"tool": "steward", "error": "DutyFailed", "message": …}` (`"FlagOff"` for a
-kill switch), and a failing verdict prints its object on stdout with the failing
-exit code (steward Story 22.9) [SRC:src/pyforge/steward/cli.py:L2110-L2176].
+`{"tool": "steward", "error": "DutyFailed", "message": …}`, or the verb's own
+failure object on that line (`load`, `passport`, `quarantine`, `glass`);
+`"FlagOff"` names a kill switch that is off and `"FlagConfigError"` an unreadable
+flags tree. A failing verdict, `deploy nic` and `sync reconcile` runs among them,
+prints its object on stdout with the failing exit code (steward Story 22.9)
+[SRC:src/pyforge/steward/cli.py:L2110-L2192].
 
 ## Key Types
 
@@ -405,7 +410,7 @@ only `main()` acts on it.
 
 **`NullDuty`** [AST:src/pyforge/steward/interfaces.py:L44] — seam for an
 unregistered name; registered duties are real implementations
-[SRC:src/pyforge/steward/cli.py:L2123].
+[SRC:src/pyforge/steward/cli.py:L2129].
 
 ## Architecture at a Glance
 

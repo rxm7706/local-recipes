@@ -104,6 +104,8 @@ scope:
     Re-anchored in place at 0.1.9 on 2026-12-28 after steward Story 22.9: every leaf takes
     --json and --format json; 14 exports moved, none added or removed, and the citations
     follow the source at 5668161ec0.
+    Re-anchored again on 2026-12-28 after the Story 22.9 review fix: main moved in cli.py, no
+    export added or removed; the citations follow the source at 4f7bfb3fab.
   rationale:
     recommended: specific-modules
     chosen: specific-modules
