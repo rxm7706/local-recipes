@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 from .bootstrap import repo_root
-from .interfaces import DutyResult
+from .interfaces import DutyResult, json_requested, render, stdout_to_stderr, verdict_details
 
 
 def _load_postgres_backup_module():
@@ -45,7 +45,8 @@ class RestoreDuty:
         backup_path = Path(ns.backup_path).resolve()
         try:
             backup_mod = _load_postgres_backup_module()
-            result = backup_mod.run_restore_drill(backup_path=backup_path)
+            with stdout_to_stderr(json_requested(ns)):
+                result = backup_mod.run_restore_drill(backup_path=backup_path)
         except Exception as exc:  # noqa: BLE001 — duty boundary
             return DutyResult(
                 ok=False,
@@ -56,6 +57,6 @@ class RestoreDuty:
         summary = "restore drill: counts match manifest" if ok else "restore drill: count mismatch"
         return DutyResult(
             ok=ok,
-            summary=summary,
-            details=result,
+            summary=render(ns, summary, {"backup_path": str(backup_path), **result}),
+            details={**result, **verdict_details(ns)},
         )

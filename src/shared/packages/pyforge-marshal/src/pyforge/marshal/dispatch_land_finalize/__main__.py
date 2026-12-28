@@ -29,7 +29,6 @@ from pyforge.marshal.cli.config import repo_root
 from pyforge.marshal.cli.deploy import _deploy_writer_id, _DeployRun
 from pyforge.marshal.cli.land import _resync_home_branch
 from pyforge.marshal.core import deferred_work
-from pyforge.marshal.core import dispatch as dispatch_core
 from pyforge.marshal.core.commit_vcs import CommittingVcs
 from pyforge.marshal.core.egress import to_redacted_text
 from pyforge.marshal.core.identity import MalformedStoryKeyError, StoryKey, normalize
@@ -453,16 +452,13 @@ def _local_spec_rel_path(root: Path, worktree: Path | None, project_slug: str, k
     """Story 66.1 (Story 79.1): the landed story's plan path, repo-relative, resolved against ``root`` and then the
     dispatch ``worktree`` -- the primary's local tree may not hold a plan the merged PR added until the resync later in
     a finalize run. ``None`` when neither does. Marshal Story 139.6: on the ticket tree it is the ticket's plan
-    (``pyforge.core.ticket_tree``); a checkout from before the move resolves its tracked v6 spec as before."""
+    (``pyforge.core.ticket_tree``). A station whose initiative holds no breakdown has none."""
     for base in (root, worktree):
         if base is None:
             continue
         found = ticket_plan_row(base, project_slug, str(key))
         if found is not None and found.plan is not None and found.plan.is_relative_to(base):
             return found.plan.relative_to(base).as_posix()
-        rel = dispatch_core.story_spec_rel_path(base, project_slug, str(key))
-        if rel is not None:
-            return rel
     return None
 
 

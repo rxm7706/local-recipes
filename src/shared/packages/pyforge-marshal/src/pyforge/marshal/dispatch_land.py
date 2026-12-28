@@ -1438,7 +1438,7 @@ def _carry_followup_review_on_branch_before_push(
     spec_rel = dispatch_core.story_spec_rel_path(worktree, project_slug, feed_story)
     if spec_rel is None:
         return False
-    candidate = deferred_work.followup_review_candidate(story_spec_text or None, key, spec_rel)
+    candidate = deferred_work.landing_followup_review_candidate(story_spec_text or None, key, spec_rel)
     if candidate is None:
         return False
     ledger_rel = _deferred_work_ledger_rel(project_slug)
@@ -1478,7 +1478,7 @@ def _carry_followup_review_on_branch_before_push(
         row,
         promoted_date=date.today().isoformat(),
         landing_evidence=(
-            f"Story {key} reads `status: done` with `followup_review_recommended: true` on the dispatch "
+            f"Story {key} reads a landable plan with `followup_review_recommended: true` on the dispatch "
             "branch; dispatch land carried the recommendation before push."
         ),
         promoted_label="dispatch land",
@@ -1618,11 +1618,26 @@ def execute_dispatch_land(
     git_repo_root = dispatch_core.canonical_repo_root(repo_root)
     # Marshal Story 139.6 (CAP-229): on the ticket tree the landing reads the ticket's plan in the dispatch worktree
     # (through `pyforge.core.ticket_tree`) for what it read from a v6 story spec, refuses a ticket it may not land
-    # before anything is pushed, and judges `origin/main` by the plan there. A checkout from before the move (no
-    # breakdown in the station's initiative) has no plan and reads its tracked v6 spec as before.
+    # before anything is pushed, and judges `origin/main` by the plan there. A station whose initiative holds no
+    # breakdown has no plan.
     ticket_ref = str(key)
     ticket_mode = dispatch_core.ticket_initiative(repo_root, project_slug) is not None
     plan_row = ticket_plan_row(worktree, project_slug, ticket_ref) if ticket_mode else None
+    if not ticket_mode:
+        findings.append(
+            Finding(
+                code="MRS-DISP-005",
+                severity=Severity.ERROR,
+                message=f"station {project_slug!r} holds no ticket breakdown",
+            )
+        )
+        envelope = build_envelope(
+            command="dispatch land",
+            verdict=compute_verdict(tuple(findings)),
+            data=data,
+            findings=tuple(findings),
+        )
+        return DispatchLandingResult(verdict=DispatchLandingVerdict.REFUSED), envelope
     if ticket_mode:
         refusals = ticket_landability_findings(
             plan_row, ticket_ref, project_slug, followup_review=followup_review is not None
@@ -1644,14 +1659,7 @@ def execute_dispatch_land(
         else None
     )
     if story_spec_text is None:
-        spec_path = dispatch_core.resolve_story_spec_path(worktree, project_slug, feed_story)
-        if spec_path is not None:
-            try:
-                story_spec_text = spec_path.read_text(encoding="utf-8")
-            except OSError:
-                story_spec_text = ""
-        else:
-            story_spec_text = ""
+        story_spec_text = ""
     # Marshal bug 142.7 (MARSHL-REQ-267): a file whose own review did not pass is refused at the end of its run, as
     # it is at a relaunch.
     review_gate = evaluate_landing_review_gate(

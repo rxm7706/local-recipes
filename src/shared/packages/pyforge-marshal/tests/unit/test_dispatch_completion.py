@@ -358,8 +358,11 @@ class FakeVcs:
         return None
 
     def add_worktree(self, repo_root: Path, home: Path, branch: str, *, base: str) -> None:
+        from ticket_dispatch_fixture import copy_store_into_worktree
+
         self.added.append((repo_root, home, branch, base))
         home.mkdir(parents=True, exist_ok=True)
+        copy_store_into_worktree(repo_root, home)
 
     def worktree_head_sha(self, _worktree: Path) -> str:
         return self.head_sha
@@ -413,6 +416,11 @@ class FakeProcess:
 
     def run(self, argv, *, cwd: Path, timeout_s: float | None = None) -> ProcessResult:
         self.run_calls.append(list(argv))
+        from ticket_dispatch_fixture import answer_tickets
+
+        answered = answer_tickets(list(argv), cwd)
+        if answered is not None:
+            return answered
         return ProcessResult(returncode=self.session_check_returncode, stdout="", stderr="")
 
 
@@ -422,12 +430,10 @@ def test_run_dispatch_spawns_completion_supervisor_without_waiting(
     _init_git_repo(tmp_path)
     slug = "pyforge-marshal"
     story = "22-2-completion-is-judged-from-git-and-process-facts-and-a-zombie-is-never-redispatched"
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True)
-    spec = specs / f"spec-{story}.md"
     from dispatch_spec_fixtures import BINDING_VERIFICATION_TAIL
+    from ticket_dispatch_fixture import plant_story
 
-    spec.write_text(f"---\ndifficulty: medium\n---\n# spec\n{BINDING_VERIFICATION_TAIL}", encoding="utf-8")
+    plant_story(tmp_path, slug, story, f"---\ndifficulty: medium\n---\n# spec\n{BINDING_VERIFICATION_TAIL}")
 
     fs = FakeFs()
     vcs = FakeVcs(tmp_path, head_sha="deadbeef0001")

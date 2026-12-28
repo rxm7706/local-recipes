@@ -79,12 +79,13 @@ def station_run_deps() -> dict[str, set[str]]:
     """name -> set of version-spec strings, from every pyforge-* station's own
     pixi.toml [package.run-dependencies] table (STATION_MANIFESTS) -- the
     manifest pixi-build-python actually builds that station's conda package
-    from, invisible to a root-pixi.toml-only walk."""
+    from, invisible to a root-pixi.toml-only walk. Each [package.extra-dependencies.<group>]
+    counts too: an extra is part of what the package installs (atlas Story 33.3)."""
     deps: dict[str, set[str]] = {}
     for manifest_path in STATION_MANIFESTS:
-        data = tomllib.loads(manifest_path.read_text())
-        run_deps = data.get("package", {}).get("run-dependencies", {})
-        for name, spec in run_deps.items():
+        package = tomllib.loads(manifest_path.read_text()).get("package", {})
+        tables = [package.get("run-dependencies", {}), *package.get("extra-dependencies", {}).values()]
+        for name, spec in (item for table in tables for item in table.items()):
             if isinstance(spec, dict):  # {path = "..."} path deps
                 spec = str(spec.get("version", "*"))
             deps.setdefault(name, set()).add(str(spec))

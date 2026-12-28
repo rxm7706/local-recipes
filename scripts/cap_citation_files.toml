@@ -80,10 +80,6 @@
 "src/shared/packages/pyforge-steward/tests/meta/test_cap_citations.py" = "steward's citation test: its text names the forms it reads"
 "tests/durations/*.json" = "test durations, keyed by test id: the timing tool writes them"
 
-[kept."scripts/bmad_v7_fold_guild.py"]
-reason = "the guild fold: its comments show a list a Spec's name at a line's end begins, and the bare form judgment G03 reads"
-lines = ["`spec-pyforge-testing-charter` at a line's end qualifies the `CAP-4` that starts the next", "a bare `CAP-n` right after a word that names another Spec (`doctor CAP-92`, `vocabulary CAP-6`)"]
-
 [kept."scripts/bmad_v7_fold.py"]
 reason = "the fold: its judgment F11 comment shows the form the fold writes inside the store, qualifier and prefixed id"
 lines = ["the qualifier stays as written and the id after it takes the prefix (`fcl:CAPBLT-CAP-2`)"]

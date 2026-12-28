@@ -8,11 +8,11 @@ from pathlib import Path
 
 import pytest
 from test_dispatch import FakeBuildHarness, FakeFs, FakeProcess, FakeVcs, _init_git_repo
+from ticket_dispatch_fixture import plant_story
 
 from pyforge.marshal.adapters.scribe_cli import ScribeRecallOutcome
 from pyforge.marshal.cli import dispatch as dispatch_module
 from pyforge.marshal.cli.dispatch import run_dispatch
-from pyforge.marshal.core import dispatch as dispatch_core
 from pyforge.marshal.core import policy
 from pyforge.marshal.core.recall_feedback import RECALL_FEEDBACK_HEADER
 from pyforge.marshal.core.verdict import EXIT_OK
@@ -39,12 +39,7 @@ def _compose_with_recall(monkeypatch: pytest.MonkeyPatch, slug: str, *, enabled:
 
 def _setup_story(tmp_path: Path, slug: str) -> None:
     _init_git_repo(tmp_path, scope_slug=slug)
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True)
-    (specs / f"spec-{_STORY}.md").write_text(
-        f"---\ndifficulty: medium\n---\n# spec\n{_BINDING}",
-        encoding="utf-8",
-    )
+    plant_story(tmp_path, slug, _STORY, f"---\ndifficulty: medium\n---\n# spec\n{_BINDING}")
 
 
 def test_dispatch_appends_grounded_recall_and_journals_disposition(

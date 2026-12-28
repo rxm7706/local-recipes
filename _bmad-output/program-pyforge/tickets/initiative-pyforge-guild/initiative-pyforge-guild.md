@@ -59,7 +59,7 @@ Each station reads its shared rules from one initiative of the program.
 - CHNSTN-CAP-1: Each station chain shall take new work as a dated Dream section, memlog append, `CAP-n` and Story, and a new folder only with `fold-exemption:`.
 - CHNSTN-CAP-2: A doctor source shall fail, in `detectors-ci`, any new Dream or Spec folder that lacks a valid `fold-exemption:`, judged against a dated baseline.
 - CHNSTN-CAP-3: Each station fold shall rebase its chain to one current state across the four BMAD phases, numbered from 1 with no gaps.
-- CHNSTN-CAP-4: The station Spec's memlog shall be a per-CAP-range shard set that `memlog.py append` routes by CAP.
+- CHNSTN-CAP-4: The station Spec's memlog shall be a per-CAP-range shard set that `memlog.py append` routes by CAP. Retired 2026-12-27: v7's `memlog.py` has `init`, `append` and `set` only.
 - CHNSTN-CAP-5: Every PRD requirement shall cite one or more defined capabilities, never a Constraint, a Charter clause, an AD or a decision id.
 - CHNSTN-CAP-6: Each of the eight station initiatives shall stay `in-progress`, `done` belonging to its epics, its Stories and its capabilities.
 - CHNSTN-CAP-7: The memlog of `spec-foundry-regenerate-not-fold` shall name the eight folded station Specs and this standard as B's starting five-fields and discipline.
@@ -140,3 +140,4 @@ Each station reads its shared rules from one initiative of the program.
 - Parked: GLDCHR-CAP-1, GLDCHR-CAP-2, GLDCHR-CAP-4, GLDCHR-CAP-5, GLDCHR-CAP-6, GLDCHR-CAP-7, GLDCHR-CAP-8 — operator ruling 2026-12-19 (dx), 'Guild epics per Spec (Recommended)': no station Story enforces these document-integrity properties of the Charter, doctor Story 21.1 ruled "do not mint a Charter epic", and the Guildhall half of GLDCHR-CAP-7 waits on the Section 7 referent.
 - Dropped: CHNSTN-CAP-4 — operator ruling 2026-12-19 (dy), 'Dropped (Recommended)': its mechanism, a per-CAP-range shard set that `memlog.py append` routes, belonged to the v6 Spec memlog and retired with it; v7's `memlog.py` has `init`, `append` and `set` only.
 - Decision: 2026-12-26 — canonical alignment: the ticket's lines take the ruled names; the memlog holds the decision.
+- Decision: 2026-12-27 — CHNSTN-CAP-4 retires; the Dropped line of 2026-12-19 stands, and the id-map marker and ledger row now say retired.

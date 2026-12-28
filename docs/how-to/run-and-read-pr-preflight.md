@@ -13,7 +13,7 @@ sources:
   - scripts/platform-ci-local.sh
   - scripts/precommit_ruff_fix.py
   - .pre-commit-config.yaml
-verified: 2026-12-26
+verified: 2026-12-28
 ---
 
 # How to run and read the pre-push preflight

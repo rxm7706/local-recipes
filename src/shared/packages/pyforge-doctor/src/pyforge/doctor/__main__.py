@@ -336,6 +336,11 @@ def _build_parser() -> tuple[
         default=None,
         help="path to flags.json (default: resolve via django_pyforge.flags)",
     )
+    kill_switch_parser.add_argument(
+        "--json",
+        action="store_true",
+        help="print the result line's data as one JSON object; a refusal is one JSON line on stderr",
+    )
 
     align_json_options(parser)  # every verb that takes --json also takes --format json, and the reverse (Story 144.1)
     return parser, check, monitor, diagnose, backlog_intake_parser, flags_parser
@@ -894,6 +899,13 @@ def _run_flags(args: argparse.Namespace) -> int:
         return 2
     from pyforge.doctor.actuators.flag_kill_switch import kill_switch
 
+    def refuse(message: str) -> int:
+        line = f"doctor flags kill-switch: {message}"
+        if args.json:
+            line = json.dumps({"tool": "doctor", "error": "KillSwitchRefused", "message": line})
+        _stderr(line)
+        return 2
+
     if args.flags_path:
         flags_path = Path(args.flags_path)
     else:
@@ -902,32 +914,37 @@ def _run_flags(args: argparse.Namespace) -> int:
             # (Story 76.1): the kill switch edits the source, not a materialised copy.
             from django_pyforge.flags import resolve_tree_path
         except ImportError:
-            _stderr("doctor flags kill-switch: --flags-path is required when django_pyforge is not importable")
-            return 2
+            return refuse("--flags-path is required when django_pyforge is not importable")
         resolved = resolve_tree_path()
         if resolved is None:
-            _stderr("doctor flags kill-switch: could not resolve flags.json")
-            return 2
+            return refuse("could not resolve flags.json")
         flags_path = resolved
     if not flags_path.is_file():
-        _stderr(f"doctor flags kill-switch: flags file not found: {flags_path}")
-        return 2
+        return refuse(f"flags file not found: {flags_path}")
     try:
         result = kill_switch(flags_path, args.flag, args.reason)
     except KeyError as exc:
-        _stderr(f"doctor flags kill-switch: {exc}")
-        return 2
+        return refuse(str(exc))
     except OSError as exc:
         # Story 62.1: the tree is replaced, not rewritten in place, so its directory must take a new file. Where
         # it cannot (or the tree cannot be read), that is a named refusal with the tree untouched, never the
         # last-resort net's "internal error".
-        _stderr(f"doctor flags kill-switch: cannot replace {flags_path}: {exc}")
-        return 2
+        return refuse(f"cannot replace {flags_path}: {exc}")
     # Story 62.1: the reason is on the result line -- the counter dies with this one-shot process. Whitespace
     # runs (a newline included) fold to one space, so the result stays one line whatever the reason holds.
+    reason = " ".join(args.reason.split())
+    if args.json:
+        payload = {
+            "flag": result.flag,
+            "path": str(result.path),
+            "previous": result.previous_state,
+            "new": result.new_state,
+            "reason": reason,
+        }
+        _write_stdout(json.dumps(payload) + "\n")
+        return 0
     _write_stdout(
-        f"disabled {result.flag} in {result.path} ({result.previous_state} -> {result.new_state}); "
-        f"reason: {' '.join(args.reason.split())}\n"
+        f"disabled {result.flag} in {result.path} ({result.previous_state} -> {result.new_state}); reason: {reason}\n"
     )
     return 0
 

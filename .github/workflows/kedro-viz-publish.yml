@@ -110,7 +110,7 @@ jobs:
 
       - uses: prefix-dev/setup-pixi@v0.11.3
         with:
-          pixi-version: v0.85.0
+          pixi-version: v0.87.0
           environments: >-
             pyforge-atlas
           locked: true
@@ -181,7 +181,7 @@ jobs:
       # (over 10 GB) is the recipe factory's env, never a station job's (orchestrator ruling 2026-10-15).
       - uses: prefix-dev/setup-pixi@v0.11.3
         with:
-          pixi-version: v0.85.0
+          pixi-version: v0.87.0
           environments: >-
             pyforge-atlas
           locked: true

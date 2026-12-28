@@ -48,7 +48,7 @@ every launch-slice step that has an A test.
 | k-core-dispatch-argv | core | `…/test_dispatch.py::test_dispatch_argv_forwards_noun_and_verb` | pass | — | — |
 | k-core-dispatch-unknown | core | `…/test_dispatch.py::test_dispatch_argv_unknown_station_raises` | pass | — | — |
 | k-core-dispatch-usage | core | `…/test_dispatch.py::test_main_unknown_station_is_usage_and_does_not_run` | pass | — | — |
-| k-core-parity-verbs | core | `…/meta/test_cli_parity_matrix.py::test_ci_generates_parity_matrix_and_every_verb_is_reachable` | pass | — | live tree: reads `_bmad-output/projects` (core-kit Story 117.1), so it runs in core's live-tree half |
+| k-core-parity-verbs | core | `…/test_cli_tree.py::test_an_argparse_cli_is_walked_to_every_command_with_its_help_and_options` | pass | — | core's command walker reads every verb of a CLI (steward Story 22.3); the walk of all eight stations' live trees needs them installed, so it runs in `pyforge-guild` (`tests/scripts/test_station_command_trees.py`) |
 | k-steward-version | steward | `pyforge-steward/tests/unit/test_cli.py::test_version_exits_zero` | pass (54.3) | — | — |
 | k-steward-help | steward | `…/test_cli.py::test_help_lists_all_duties` | pass (54.3) | — | — |
 | k-steward-fail-1 | steward | `…/test_cli.py::test_failing_duty_projects_to_exit_1` | pass (54.3) | — | — |

@@ -425,21 +425,13 @@
       "skillPath": "skills/mcp-builder/SKILL.md",
       "computedHash": "120223cb85b2a2ac976a40a0bf06e7ffeb63a8d151909cabae7082174b6c1151"
     },
-    "multi-repo-git-ops": {
-      "source": "bmad-labs/skills",
-      "ref": "81fe19ede7ad5c40191267fe455248eed0a06f97",
-      "commit": "81fe19ede7ad5c40191267fe455248eed0a06f97",
-      "sourceType": "github",
-      "skillPath": "skills/multi-repo-git-ops/SKILL.md",
-      "computedHash": "d099047350bcce1dce666a9d599f6dd3f63cf41e1519879df98ca6bf28334a60"
-    },
     "release-please": {
       "source": "bmad-labs/skills",
       "ref": "81fe19ede7ad5c40191267fe455248eed0a06f97",
       "commit": "81fe19ede7ad5c40191267fe455248eed0a06f97",
       "sourceType": "github",
       "skillPath": "skills/release-please/SKILL.md",
-      "computedHash": "d4a961d91459e9c259265b9a401d79bbf796003859a3db9d24399402b6df5511"
+      "computedHash": "e038876f0b39195fa85436a301605e0f61fb7ac7cb8995f12324589a43192722"
     },
     "skf-analyze-source": {
       "source": "armelhbobdad/bmad-module-skill-forge",

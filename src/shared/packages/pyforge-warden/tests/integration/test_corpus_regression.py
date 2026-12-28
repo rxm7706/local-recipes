@@ -39,8 +39,9 @@ Two things are asserted per file:
   ``extraction_mode`` is ``RAW_MALFORMED``/``NAME_ONLY`` (the E1 degrade
   ladder's two "something went badly enough to guess" tiers —
   ``UNION_MARKED`` is a clean, fully-resolved selector-union leaf, not a
-  degrade, and is deliberately excluded). Measured this story:
-  931/1987 files (~46.85%) — a real-world number, not a design target: this
+  degrade, and is deliberately excluded). Measured 2026-12-27 after the
+  mixed-case corpus twin left:
+  930/1984 files (~46.88%) — a real-world number, not a design target: this
   repo's own conda-forge recipes lean heavily on ``pin_compatible()``/
   ``compiler()``/expression-version Jinja the non-executing extractor
   correctly declines to guess at. The baseline exists to catch a
@@ -86,7 +87,7 @@ _MINIMUM_EXPECTED_CORPUS_SIZE = 1900
 # changes the corpus, citing the new measurement (follow-up review
 # finding: the committed slack over the measured rate is deliberately
 # ~0 files, so essentially ANY corpus change requires this re-measure).
-CORPUS_UNPARSEABLE_RATE_BASELINE = 0.4686
+CORPUS_UNPARSEABLE_RATE_BASELINE = 0.4688
 
 _DEGRADED_MODES = (ExtractionMode.RAW_MALFORMED, ExtractionMode.NAME_ONLY)
 

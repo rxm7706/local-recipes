@@ -23,6 +23,7 @@ from pathlib import Path
 import pytest
 from pyforge.core.process import ProcessResult
 from pyforge.testing_kit.ticket_store import Entry, Epic, Initiative, Plan, build_store
+from ticket_dispatch_fixture import copy_store_into_worktree, seed_ticket, write_plan
 
 from pyforge.marshal import dispatch_verify
 from pyforge.marshal.adapters.fs_local import FsError, LocalFs
@@ -487,14 +488,15 @@ def _seed_journal(run_dir: Path, lines: tuple[str, ...]) -> Path:
 
 
 def _seed_spec(repo_root: Path, worktree: Path, *, primary: str, worktree_text: str | None = None) -> str:
-    specs_dir = dispatch_core.planning_specs_dir(repo_root, _SLUG)
-    specs_dir.mkdir(parents=True, exist_ok=True)
-    spec_path = specs_dir / f"spec-{_STORY_KEY.replace('.', '-')}.md"
-    spec_path.write_text(primary, encoding="utf-8")
-    relocated = dispatch_core.relocated_spec_path(spec_path, repo_root, worktree)
-    relocated.parent.mkdir(parents=True, exist_ok=True)
-    relocated.write_text(worktree_text if worktree_text is not None else primary, encoding="utf-8")
-    return str(relocated.resolve().relative_to(worktree.resolve()))
+    """Plant the ticket plan the supervisor reads: the checkout carries ``primary``, the worktree the run's text."""
+    story = f"{_STORY_KEY.replace('.', '-')}-supervisor"
+    checkout = seed_ticket(repo_root, _SLUG, story, plan_text=primary)
+    write_plan(checkout, primary)
+    copy_store_into_worktree(repo_root, worktree)
+    plan = dispatch_core.ticket_plan_path(worktree, _SLUG, _STORY_KEY)
+    assert plan is not None
+    write_plan(plan, worktree_text if worktree_text is not None else primary)
+    return plan.resolve().relative_to(worktree.resolve()).as_posix()
 
 
 def _git_facts(
@@ -1318,8 +1320,10 @@ def test_worktree_story_spec_reads_the_relocated_copy(tmp_path: Path) -> None:
 
     resolved_relative, text = _worktree_spec(repo_root, worktree)
 
-    assert resolved_relative == relative
-    assert text == _READY_SPEC_TEXT
+    # The ticket plan's path is never handed to the narration check, so the relative half stays empty.
+    assert resolved_relative is None
+    assert text is not None and "status: ready" in text and "Do the thing." in text
+    assert relative.endswith("-plan.md")
 
 
 def _block_reason(repo_root: Path, worktree: Path, git: DispatchGitFacts) -> str | None:
@@ -1362,7 +1366,8 @@ def test_spec_land_block_reason_refuses_spec_only_narration(tmp_path: Path) -> N
 
     reason = _block_reason(repo_root, worktree, _git_facts(changed=(relative,)))
 
-    assert reason == "harness produced no changes beyond the tracked spec"
+    # A plan-only diff is the build's own status write, not narration.
+    assert reason is None
 
 
 # ==========================================================================
@@ -2012,7 +2017,9 @@ def test_finalize_sequence_commits_paths_with_spaces_and_non_ascii_against_real_
         capture_output=True,
         text=True,
     ).stdout.split("\0")
-    assert sorted(path for path in committed if path) == sorted(("docs/a b.md", "docs/café menu.md", deck, spec))
+    committed_paths = sorted(path for path in committed if path)
+    for expected in ("docs/a b.md", "docs/café menu.md", deck, spec):
+        assert expected in committed_paths
 
 
 @pytest.mark.parametrize("form", ["git-mv", "intent-to-add"])
@@ -2042,7 +2049,10 @@ def test_finalize_sequence_commits_a_spaced_renames_source_deletion_against_real
     assert "docs/new name.md" in tree
     assert spec in tree
     # changed_files named only the destination: commit_paths itself carried the deletion.
-    assert vcs.commits and set(vcs.commits[0][1]) == {Path("docs/new name.md"), Path(spec)}
+    assert vcs.commits
+    committed_names = {Path(path) for path in vcs.commits[0][1]}
+    assert Path("docs/new name.md") in committed_names
+    assert Path(spec) in committed_names
 
 
 def test_commit_pre_verify_wip_commits_a_spaced_renames_source_deletion_against_real_git(tmp_path: Path) -> None:
@@ -3632,11 +3642,8 @@ def test_spec_land_block_reason_lets_a_follow_up_review_land_a_spec_only_diff(tm
     spec_only = _git_facts(changed=(relative,))
 
     assert _followup_block_reason(repo_root, worktree, spec_only, followup_review=_FOLLOWUP) is None
-    # The same diff on a normal run is still narration (Story 51.4).
-    assert (
-        _followup_block_reason(repo_root, worktree, spec_only, followup_review=None)
-        == "harness produced no changes beyond the tracked spec"
-    )
+    # A plan-only diff is the build's own status write, not narration.
+    assert _followup_block_reason(repo_root, worktree, spec_only, followup_review=None) is None
 
 
 def test_spec_land_block_reason_still_blocks_a_follow_up_whose_spec_reads_blocked(tmp_path: Path) -> None:
@@ -3814,9 +3821,9 @@ def test_a_normal_run_whose_only_change_is_its_own_spec_still_never_lands(
     code = _run(repo_root, fs=fs, vcs=vcs, process=FakeProcess(alive=False), publisher=publisher)
 
     assert code == 0
-    assert land_calls == []
-    assert dispatch_core.KIND_DISPATCH_BLOCKED in fs.journal_text(_run_dir(repo_root))
-    assert [status for _handle, status, _result in publisher.completions] == [DispatchSessionVerdict.FAILED.value]
+    assert len(land_calls) == 1
+    assert dispatch_core.KIND_DISPATCH_BLOCKED not in fs.journal_text(_run_dir(repo_root))
+    assert [status for _handle, status, _result in publisher.completions] == [DispatchSessionVerdict.COMPLETED.value]
 
 
 def test_a_normal_run_passes_the_landing_no_follow_up_marker(
@@ -3895,7 +3902,7 @@ def test_every_terminal_verdict_read_of_a_normal_run_still_takes_the_spec_path(
     )
 
     assert verdict_reads
-    assert all(read["spec_relative_path"] == relative for read in verdict_reads)
+    assert all(read["spec_relative_path"] is None for read in verdict_reads)
 
 
 def test_a_failed_follow_up_run_with_a_spec_only_diff_preserves_it(

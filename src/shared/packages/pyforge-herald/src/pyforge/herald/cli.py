@@ -53,6 +53,7 @@ was added for Epic 6.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import re
 import sys
@@ -207,6 +208,25 @@ def _global_flags_parent_for_nested_subparser() -> argparse.ArgumentParser:
     return parent
 
 
+def _json_flag_for_nested_subparser() -> argparse.ArgumentParser:
+    """``--json`` alone, suppressed as in ``_global_flags_parent_for_nested_subparser``, for a verb under
+    ``success`` or ``notice`` (steward Story 22.8): the verb's own ``--json`` and its group's both ask for JSON."""
+    parent = argparse.ArgumentParser(add_help=False)
+    parent.add_argument(
+        "--json",
+        "-j",
+        action="store_true",
+        default=argparse.SUPPRESS,
+        help="machine-readable JSON output (no colorization)",
+    )
+    return parent
+
+
+def _prompts_to_stderr(as_json: bool) -> contextlib.AbstractContextManager[object]:
+    """Under JSON a prompt, and its retry line, goes to stderr, so stdout holds the one object."""
+    return contextlib.redirect_stdout(sys.stderr) if as_json else contextlib.nullcontext()
+
+
 def _build_parser() -> _HeraldArgumentParser:
     parser = _HeraldArgumentParser(
         prog=TOOL_NAME,
@@ -247,6 +267,7 @@ def _build_parser() -> _HeraldArgumentParser:
         action="store_true",
         help="print what would upload; write nothing to the store",
     )
+    publish.add_argument("--json", "-j", action="store_true", help="machine-readable JSON output")
     _exports_help = disabled_help(
         "read a deck's published export records from the store (CAP-54)",
         deck_publish.DECK_PUBLISH_FLAG,
@@ -288,6 +309,7 @@ def _build_parser() -> _HeraldArgumentParser:
         action="store_true",
         help="list the decks a run would sync (per deck: would-sync, or would-sync (facts)) without writing anything",
     )
+    sync_all_parser.add_argument("--json", "-j", action="store_true", help="machine-readable JSON output")
     qa = deck_subparsers.add_parser(
         "qa",
         help="run visual-QA gates against a deck and print the report, JSON (Story 14.1)",
@@ -299,6 +321,7 @@ def _build_parser() -> _HeraldArgumentParser:
         default=None,
         help="repo root containing presentations/<slug>/ (default: cwd)",
     )
+    qa.add_argument("--json", "-j", action="store_true", help="the same one JSON report the text prints")
     _hand_merge_help = disabled_help(
         "list what changed on each published artifact since its recorded version, given the "
         "files an operator session fetched; the refresh run's first step (CAP-66)",
@@ -338,6 +361,7 @@ def _build_parser() -> _HeraldArgumentParser:
         default=None,
         help="repo root containing presentations/<slug>/ (default: cwd)",
     )
+    record_publish.add_argument("--json", "-j", action="store_true", help="machine-readable JSON output")
     currency_help = (
         "judge every deck and herald docs page for structural drift; runs scripts/deck_currency.py "
         "and exits with its code (CAP-66)"
@@ -411,6 +435,7 @@ def _build_parser() -> _HeraldArgumentParser:
         default=None,
         help="write spec.json here (default: print to stdout)",
     )
+    pptx_spec.add_argument("--json", "-j", action="store_true", help="machine-readable JSON output")
     pptx_fill = deck_subparsers.add_parser(
         "pptx-fill",
         help=(
@@ -433,6 +458,7 @@ def _build_parser() -> _HeraldArgumentParser:
         required=True,
         help="output .pptx path",
     )
+    pptx_fill.add_argument("--json", "-j", action="store_true", help="machine-readable JSON output")
     _pptx_native_help = disabled_help(
         "export the deck's current Marp source as a native editable .pptx (CAP-57)",
         pptx_native.DECK_EXPORT_NATIVE_FLAG,
@@ -449,6 +475,7 @@ def _build_parser() -> _HeraldArgumentParser:
         default=None,
         help="repo root containing presentations/<slug>/ (default: cwd)",
     )
+    pptx_native_parser.add_argument("--json", "-j", action="store_true", help="machine-readable JSON output")
     # Story 50.3: the deck group's help lists its verbs from the parser, so it cannot fall behind a new verb.
     deck_verbs = "/".join(deck_subparsers.choices)
     for choice in subparsers._choices_actions:
@@ -549,8 +576,10 @@ def _build_parser() -> _HeraldArgumentParser:
         help="repo root containing .herald/herald.db (default: cwd)",
     )
     success_subparsers = success.add_subparsers(dest="success_command", required=False, metavar="success_command")
+    verb_json = _json_flag_for_nested_subparser()
     success_create = success_subparsers.add_parser(
         "create",
+        parents=[verb_json],
         help=(
             "create a draft success claim from CLI flags (Story 9.2 -- "
             "scaled down from a CI webhook to an operator-run command)"
@@ -590,9 +619,13 @@ def _build_parser() -> _HeraldArgumentParser:
             "(Story 11.3 cross-Moment backlink; must already exist)"
         ),
     )
-    success_review = success_subparsers.add_parser("review", help="show a draft claim's evidence before publishing")
+    success_review = success_subparsers.add_parser(
+        "review", parents=[verb_json], help="show a draft claim's evidence before publishing"
+    )
     success_review.add_argument("claim_id", help="the claim id to review")
-    publish = success_subparsers.add_parser("publish", help="publish a success claim (requires operator role)")
+    publish = success_subparsers.add_parser(
+        "publish", parents=[verb_json], help="publish a success claim (requires operator role)"
+    )
     publish.add_argument("claim_id", help="the claim id to publish")
     publish.add_argument(
         "--thesis",
@@ -600,7 +633,7 @@ def _build_parser() -> _HeraldArgumentParser:
         help="the published thesis text (required if the claim has none yet)",
     )
     success_list = success_subparsers.add_parser(
-        "list", help="list success claims (same as `herald success` with no subcommand)"
+        "list", parents=[verb_json], help="list success claims (same as `herald success` with no subcommand)"
     )
     success_list.add_argument(
         "--status",
@@ -608,10 +641,11 @@ def _build_parser() -> _HeraldArgumentParser:
         default=None,
         help="filter to one status (default: every status)",
     )
-    success_get = success_subparsers.add_parser("get", help="show full detail for one claim")
+    success_get = success_subparsers.add_parser("get", parents=[verb_json], help="show full detail for one claim")
     success_get.add_argument("claim_id", help="the claim id")
     success_validate = success_subparsers.add_parser(
         "validate",
+        parents=[verb_json],
         help=(
             "re-check evidence links for one claim or every claim (Story "
             "9.5 -- scaled down from a weekly cron to an operator-run check)"
@@ -663,7 +697,7 @@ def _build_parser() -> _HeraldArgumentParser:
     )
 
     author = notice_subparsers.add_parser(
-        "author", help="author (or re-author a draft) notice (requires operator role)"
+        "author", parents=[verb_json], help="author (or re-author a draft) notice (requires operator role)"
     )
     author.add_argument("--type", dest="notice_type", choices=notices.NOTICE_TYPES, default=None)
     author.add_argument("--component", default=None, help="the notice's component name")
@@ -683,20 +717,25 @@ def _build_parser() -> _HeraldArgumentParser:
         help="publish immediately instead of leaving it a draft",
     )
 
-    notice_publish = notice_subparsers.add_parser("publish", help="publish a draft notice (requires operator role)")
+    notice_publish = notice_subparsers.add_parser(
+        "publish", parents=[verb_json], help="publish a draft notice (requires operator role)"
+    )
     notice_publish.add_argument("component", help="the notice's component name")
 
     notice_get = notice_subparsers.add_parser(
-        "get", help="show one notice's full detail, following any rename redirect"
+        "get", parents=[verb_json], help="show one notice's full detail, following any rename redirect"
     )
     notice_get.add_argument("component", help="the notice's component name")
 
-    notice_close = notice_subparsers.add_parser("close", help="close a published notice (requires operator role)")
+    notice_close = notice_subparsers.add_parser(
+        "close", parents=[verb_json], help="close a published notice (requires operator role)"
+    )
     notice_close.add_argument("component", help="the notice's component name")
     notice_close.add_argument("--reason", default=None, help="why it was closed (optional)")
 
     notice_archive = notice_subparsers.add_parser(
         "archive",
+        parents=[verb_json],
         help="archive bookkeeping: record a rename redirect (requires operator role)",
     )
     notice_archive.add_argument(
@@ -840,17 +879,25 @@ def _route(args: argparse.Namespace) -> int:
     return 0
 
 
-def _deck_publish_flag_or_exit() -> int | None:
+def _flag_off(exc: FlagOff, as_json: bool) -> int:
+    """A flag-off refusal is exit 2 on stderr; under JSON it is the one object ``dispatch`` prints for an error."""
+    if as_json:
+        print(json.dumps({"tool": TOOL_NAME, "error": type(exc).__name__, "message": str(exc)}), file=sys.stderr)
+    else:
+        print(f"{TOOL_NAME}: {exc}", file=sys.stderr)
+    return 2
+
+
+def _deck_publish_flag_or_exit(as_json: bool) -> int | None:
     try:
         require(deck_publish.DECK_PUBLISH_FLAG)
     except FlagOff as exc:
-        print(f"{TOOL_NAME}: {exc}", file=sys.stderr)
-        return 2
+        return _flag_off(exc, as_json)
     return None
 
 
 def _run_deck_publish(args: argparse.Namespace) -> int:
-    blocked = _deck_publish_flag_or_exit()
+    blocked = _deck_publish_flag_or_exit(args.json)
     if blocked is not None:
         return blocked
     repo_root = args.repo_root if args.repo_root is not None else Path.cwd()
@@ -882,6 +929,16 @@ def _run_deck_publish(args: argparse.Namespace) -> int:
             raise errors.DeckPublishError(str(exc)) from exc
         except RuntimeError as exc:
             raise errors.DeckPublishError(str(exc)) from exc
+        if args.json:
+            payload = {
+                "slug": args.slug,
+                "dry_run": args.dry_run,
+                "uploads": report.uploads,
+                "skipped_objects": report.skipped_objects,
+                "manifest_written": report.manifest_written,
+            }
+            print(json.dumps(payload))
+            return
         verb = "would upload" if args.dry_run else "uploaded"
         manifest_note = (
             "manifest would change"
@@ -895,11 +952,11 @@ def _run_deck_publish(args: argparse.Namespace) -> int:
             f"{report.skipped_objects} unchanged; {manifest_note}"
         )
 
-    return dispatch(operation)
+    return dispatch(operation, json_output=args.json)
 
 
 def _run_deck_exports(args: argparse.Namespace) -> int:
-    blocked = _deck_publish_flag_or_exit()
+    blocked = _deck_publish_flag_or_exit(args.json)
     if blocked is not None:
         return blocked
     if not args.json:
@@ -923,7 +980,7 @@ def _run_deck_exports(args: argparse.Namespace) -> int:
             raise errors.DeckPublishError(str(exc)) from exc
         print(text, end="")
 
-    return dispatch(operation)
+    return dispatch(operation, json_output=args.json)
 
 
 def _run_deck_sync_all(args: argparse.Namespace) -> int:
@@ -943,6 +1000,18 @@ def _run_deck_sync_all(args: argparse.Namespace) -> int:
 
     def operation() -> None:
         report = sync_all.sync_all(slug=args.slug, repo_root=repo_root, dry_run=args.dry_run)
+        if args.json:
+            decks = [
+                {
+                    "slug": deck.slug,
+                    "labels": list(deck.labels()),
+                    "published": [{"name": a.name, "version": a.version, "url": a.url} for a in deck.published],
+                    "error": deck.error,
+                }
+                for deck in report.decks
+            ]
+            print(json.dumps({"decks": decks}))
+            return
         if not report.decks:
             print("no decks found under presentations/")
             return
@@ -953,15 +1022,14 @@ def _run_deck_sync_all(args: argparse.Namespace) -> int:
             if deck.error is not None:
                 print(f"  error: {deck.error}")
 
-    return dispatch(operation)
+    return dispatch(operation, json_output=args.json)
 
 
-def _refresh_flag_or_exit() -> int | None:
+def _refresh_flag_or_exit(as_json: bool) -> int | None:
     try:
         require(refresh.DECK_REFRESH_FLAG)
     except FlagOff as exc:
-        print(f"{TOOL_NAME}: {exc}", file=sys.stderr)
-        return 2
+        return _flag_off(exc, as_json)
     return None
 
 
@@ -971,7 +1039,7 @@ def _run_deck_hand_merge(args: argparse.Namespace) -> int:
     ``unchanged`` since its recorded version, ``edited`` (with a diff from the
     repository source to the fetched copy) or ``not-fetched``. It reads only the
     files an operator session saved; herald never calls claude.ai."""
-    blocked = _refresh_flag_or_exit()
+    blocked = _refresh_flag_or_exit(args.json)
     if blocked is not None:
         return blocked
     repo_root = args.repo_root if args.repo_root is not None else Path.cwd()
@@ -997,7 +1065,7 @@ def _run_deck_record_publish(args: argparse.Namespace) -> int:
     """``herald deck record-publish <slug> --artifact NAME --source PATH --url URL
     --version ID`` (CAP-66): after the operator publishes a deck source, record its
     url, version id and published hash in ``presentations/<slug>/published.json``."""
-    blocked = _refresh_flag_or_exit()
+    blocked = _refresh_flag_or_exit(args.json)
     if blocked is not None:
         return blocked
     repo_root = args.repo_root if args.repo_root is not None else Path.cwd()
@@ -1006,9 +1074,13 @@ def _run_deck_record_publish(args: argparse.Namespace) -> int:
         row = published.record_publish(
             repo_root, args.slug, name=args.artifact, source=args.source, url=args.url, version=args.version
         )
+        if args.json:
+            payload = {"slug": args.slug, "artifact": row.name, "version": row.version, "url": row.url}
+            print(json.dumps({**payload, "source": row.source}))
+            return
         print(f"{args.slug}: recorded {row.name} version {row.version} ({row.url}) from {row.source}")
 
-    return dispatch(operation)
+    return dispatch(operation, json_output=args.json)
 
 
 def _run_deck_qa(args: argparse.Namespace) -> int:
@@ -1023,7 +1095,7 @@ def _run_deck_qa(args: argparse.Namespace) -> int:
         report = deck_qa.run(slug=args.slug, repo_root=repo_root)
         print(json.dumps(deck_qa.to_dict(report)))
 
-    return dispatch(operation)
+    return dispatch(operation, json_output=args.json)
 
 
 def _run_deck_currency(args: argparse.Namespace) -> int:
@@ -1056,8 +1128,7 @@ def _run_deck_history(args: argparse.Namespace) -> int:
     try:
         require(history.DECK_HISTORY_FLAG)
     except FlagOff as exc:
-        print(f"{TOOL_NAME}: {exc}", file=sys.stderr)
-        return 2
+        return _flag_off(exc, args.json)
     repo_root = args.repo_root if args.repo_root is not None else Path.cwd()
 
     def operation() -> None:
@@ -1095,12 +1166,14 @@ def _run_deck_pptx_spec(args: argparse.Namespace) -> int:
 
     def operation() -> None:
         spec = pptx_pipeline.run_spec(template_path, out_path=args.out_path)
-        if args.out_path is not None:
-            print(f"wrote {args.out_path}")
-        else:
+        if args.out_path is None:
             print(json.dumps(pptx_pipeline.spec_to_dict(spec)))
+        elif args.json:
+            print(json.dumps({"wrote": str(args.out_path)}))
+        else:
+            print(f"wrote {args.out_path}")
 
-    return dispatch(operation)
+    return dispatch(operation, json_output=args.json)
 
 
 def _run_deck_pptx_fill(args: argparse.Namespace) -> int:
@@ -1113,31 +1186,37 @@ def _run_deck_pptx_fill(args: argparse.Namespace) -> int:
 
     def operation() -> None:
         pptx_pipeline.run_fill(template_path, args.content_plan, args.out_path)
+        if args.json:
+            print(json.dumps({"wrote": str(args.out_path)}))
+            return
         print(f"wrote {args.out_path}")
 
-    return dispatch(operation)
+    return dispatch(operation, json_output=args.json)
 
 
-def _deck_pptx_native_flag_or_exit() -> int | None:
+def _deck_pptx_native_flag_or_exit(as_json: bool) -> int | None:
     try:
         require(pptx_native.DECK_EXPORT_NATIVE_FLAG)
     except FlagOff as exc:
-        print(f"{TOOL_NAME}: {exc}", file=sys.stderr)
-        return 2
+        return _flag_off(exc, as_json)
     return None
 
 
 def _run_deck_pptx_native(args: argparse.Namespace) -> int:
-    blocked = _deck_pptx_native_flag_or_exit()
+    blocked = _deck_pptx_native_flag_or_exit(args.json)
     if blocked is not None:
         return blocked
     repo_root = args.repo_root if args.repo_root is not None else Path.cwd()
 
     def operation() -> None:
         result = pptx_native.export_native_pptx(args.slug, repo_root)
+        if args.json:
+            payload = {"wrote": str(result.output_path), "slide_count": result.slide_count}
+            print(json.dumps({**payload, "marp_source": str(result.marp_source)}))
+            return
         print(f"wrote {result.output_path} ({result.slide_count} slide(s) from {result.marp_source.name})")
 
-    return dispatch(operation)
+    return dispatch(operation, json_output=args.json)
 
 
 def _parse_date_range(raw: str) -> tuple[date, date]:
@@ -1224,9 +1303,12 @@ def _run_progress_update(args: argparse.Namespace, station: str) -> None:
     auth.require_operator_role(auth.resolve_auth_context(), action="herald progress --update")
     _validate_station(station)
     on_date = datetime.now(UTC).date().isoformat()
-    narrative = (
-        args.unblock_narrative if args.unblock_narrative is not None else _prompt_unblock_narrative(station, on_date)
-    )
+    with _prompts_to_stderr(args.json):
+        narrative = (
+            args.unblock_narrative
+            if args.unblock_narrative is not None
+            else _prompt_unblock_narrative(station, on_date)
+        )
     record = progress.upsert(
         _progress_path(),
         station=station,
@@ -1367,10 +1449,13 @@ def _run_success_create(args: argparse.Namespace) -> int:
             shipped_date=args.shipped_date,
             evidence=evidence,
         )
+        if args.json:
+            print(json.dumps({"id": claim.id, "project_name": claim.project_name, "status": claim.status}))
+            return
         print(f"created draft claim {claim.id} for {claim.project_name!r}")
         print(f"review with: herald success review {claim.id}")
 
-    return dispatch(operation)
+    return dispatch(operation, json_output=args.json)
 
 
 def _run_success_review(args: argparse.Namespace) -> int:
@@ -1384,6 +1469,9 @@ def _run_success_review(args: argparse.Namespace) -> int:
 
     def operation() -> None:
         claim = claims.read_one(claims_path, args.claim_id)
+        if args.json:
+            print(json.dumps(claims.to_dict(claim)))
+            return
         print(f"claim {claim.id}: {claim.project_name} (status={claim.status})")
         print(f"shipped: {claim.shipped_date or '(unset)'}")
         print(f"thesis: {claim.thesis or '(none yet)'}")
@@ -1397,7 +1485,7 @@ def _run_success_review(args: argparse.Namespace) -> int:
         if claim.status == "draft":
             print(f'to publish: herald success publish {claim.id} --thesis "..."')
 
-    return dispatch(operation)
+    return dispatch(operation, json_output=args.json)
 
 
 def _run_success_publish(args: argparse.Namespace) -> int:
@@ -1413,13 +1501,22 @@ def _run_success_publish(args: argparse.Namespace) -> int:
 
     def operation() -> None:
         auth.require_operator_role(auth.resolve_auth_context(), action="herald success publish")
-        if not auth.confirm("Continue? [Y/n] "):
+        with _prompts_to_stderr(args.json):
+            confirmed = auth.confirm("Continue? [Y/n] ")
+        if not confirmed:
+            if args.json:
+                print(json.dumps({"id": args.claim_id, "published": False}))
+                return
             print("aborted: publish not confirmed")
             return
         claim = claims.publish(claims_path, args.claim_id, thesis=args.thesis)
+        if args.json:
+            payload = {"id": claim.id, "project_name": claim.project_name, "shipped_date": claim.shipped_date}
+            print(json.dumps({**payload, "published": True}))
+            return
         print(f"published claim {claim.id} for {claim.project_name} on {claim.shipped_date}")
 
-    return dispatch(operation)
+    return dispatch(operation, json_output=args.json)
 
 
 def _run_success_list(args: argparse.Namespace) -> int:
@@ -1492,14 +1589,23 @@ def _run_success_validate(args: argparse.Namespace) -> int:
             raise errors.HeraldError("herald success validate: supply exactly one of <claim-id> or --all")
         if args.all:
             updated = claims.revalidate_all(claims_path)
+        else:
+            updated = [claims.revalidate(claims_path, args.claim_id)]
+        if args.json:
+            rows = [
+                {"id": c.id, "valid": sum(1 for item in c.evidence if item.validated), "total": len(c.evidence)}
+                for c in updated
+            ]
+            print(json.dumps({"claims": rows}))
+        elif args.all:
             print(f"revalidated evidence for {len(updated)} claim(s)")
         else:
-            claim = claims.revalidate(claims_path, args.claim_id)
+            (claim,) = updated
             broken = sum(1 for item in claim.evidence if not item.validated)
             total = len(claim.evidence)
             print(f"revalidated claim {claim.id}: {total - broken}/{total} evidence link(s) valid")
 
-    return dispatch(operation)
+    return dispatch(operation, json_output=args.json)
 
 
 def _notice_summary_line(notice: notices.Notice) -> str:
@@ -1562,18 +1668,23 @@ def _run_notice_author(args: argparse.Namespace) -> int:
 
     def operation() -> None:
         auth.require_operator_role(auth.resolve_auth_context(), action="herald notice author")
-        notice_type = args.notice_type or _prompt(
-            f"type ({'/'.join(notices.NOTICE_TYPES)})",
-            validate=lambda v: v in notices.NOTICE_TYPES,
-        )
-        component = args.component or _prompt("component")
-        what = args.what or _prompt("what")
-        why = args.why or _prompt("why")
-        migration = args.migration or _prompt("migration")
-        deadline = args.deadline if args.deadline else _prompt("deadline (YYYY-MM-DD, optional)", required=False)
+        with _prompts_to_stderr(args.json):
+            notice_type = args.notice_type or _prompt(
+                f"type ({'/'.join(notices.NOTICE_TYPES)})",
+                validate=lambda v: v in notices.NOTICE_TYPES,
+            )
+            component = args.component or _prompt("component")
+            what = args.what or _prompt("what")
+            why = args.why or _prompt("why")
+            migration = args.migration or _prompt("migration")
+            deadline = args.deadline if args.deadline else _prompt("deadline (YYYY-MM-DD, optional)", required=False)
+            confirmed = auth.confirm("Continue? [Y/n] ")
         reason_link = args.reason_link
 
-        if not auth.confirm("Continue? [Y/n] "):
+        if not confirmed:
+            if args.json:
+                print(json.dumps({"authored": False}))
+                return
             print("aborted: notice not authored")
             return
         notice = notices.author_notice(
@@ -1587,9 +1698,13 @@ def _run_notice_author(args: argparse.Namespace) -> int:
             reason_link=reason_link,
             publish=args.publish,
         )
+        if args.json:
+            payload = {"authored": True, "component": notice.component, "status": notice.status}
+            print(json.dumps({**payload, "path": notice.path}))
+            return
         print(f"authored notice {notice.component!r} ({notice.status}) -> {notice.path}")
 
-    return dispatch(operation)
+    return dispatch(operation, json_output=args.json)
 
 
 def _run_notice_publish(args: argparse.Namespace) -> int:
@@ -1598,13 +1713,21 @@ def _run_notice_publish(args: argparse.Namespace) -> int:
 
     def operation() -> None:
         auth.require_operator_role(auth.resolve_auth_context(), action="herald notice publish")
-        if not auth.confirm("Continue? [Y/n] "):
+        with _prompts_to_stderr(args.json):
+            confirmed = auth.confirm("Continue? [Y/n] ")
+        if not confirmed:
+            if args.json:
+                print(json.dumps({"component": args.component, "published": False}))
+                return
             print("aborted: notice not published")
             return
         notice = notices.publish_notice(Path.cwd(), args.component)
+        if args.json:
+            print(json.dumps({"component": notice.component, "published": True}))
+            return
         print(f"published notice {notice.component!r}")
 
-    return dispatch(operation)
+    return dispatch(operation, json_output=args.json)
 
 
 def _run_notice_get(args: argparse.Namespace) -> int:
@@ -1653,7 +1776,12 @@ def _run_notice_close(args: argparse.Namespace) -> int:
 
     def operation() -> None:
         context = auth.require_operator_role(auth.resolve_auth_context(), action="herald notice close")
-        if not auth.confirm("Continue? [Y/n] "):
+        with _prompts_to_stderr(args.json):
+            confirmed = auth.confirm("Continue? [Y/n] ")
+        if not confirmed:
+            if args.json:
+                print(json.dumps({"component": args.component, "closed": False}))
+                return
             print("aborted: notice not closed")
             return
         notice = notices.close_notice(
@@ -1662,9 +1790,12 @@ def _run_notice_close(args: argparse.Namespace) -> int:
             reason=args.reason,
             closed_by=f"{context.role}:{context.source}",
         )
+        if args.json:
+            print(json.dumps({"component": notice.component, "closed": True}))
+            return
         print(f"closed notice {notice.component!r}")
 
-    return dispatch(operation)
+    return dispatch(operation, json_output=args.json)
 
 
 def _run_notice_archive(args: argparse.Namespace) -> int:
@@ -1675,13 +1806,21 @@ def _run_notice_archive(args: argparse.Namespace) -> int:
     def operation() -> None:
         auth.require_operator_role(auth.resolve_auth_context(), action="herald notice archive")
         old_component, new_component = args.rename
-        if not auth.confirm(f"Redirect {old_component!r} -> {new_component!r}? [Y/n] "):
+        with _prompts_to_stderr(args.json):
+            confirmed = auth.confirm(f"Redirect {old_component!r} -> {new_component!r}? [Y/n] ")
+        if not confirmed:
+            if args.json:
+                print(json.dumps({"old": old_component, "new": new_component, "recorded": False}))
+                return
             print("aborted: redirect not recorded")
             return
         notices.archive_rename(Path.cwd(), old_component, new_component)
+        if args.json:
+            print(json.dumps({"old": old_component, "new": new_component, "recorded": True}))
+            return
         print(f"redirect recorded: {old_component!r} -> {new_component!r}")
 
-    return dispatch(operation)
+    return dispatch(operation, json_output=args.json)
 
 
 def _run_scheduler_run(args: argparse.Namespace) -> int:
@@ -1792,9 +1931,9 @@ def dispatch(operation: Callable[[], None], *, json_output: bool = False) -> int
     pass ``args.json`` through so a ``HeraldError`` on those paths renders
     as one JSON object on stderr instead of the plain-text line -- a
     ``--json`` caller parsing stderr as JSON on failure would otherwise get
-    a parse error instead of the real one. Subcommands with no ``--json``
-    flag (``deck qa``, ``success publish``, ``notice author``) never
-    pass it, so their error rendering is unchanged."""
+    a parse error instead of the real one. Every verb takes ``--json``
+    (steward Story 22.8) and passes it, ``deck exports`` among them, and a
+    flag-off refusal renders the same way (``_flag_off``)."""
     try:
         operation()
     except errors.HeraldError as exc:

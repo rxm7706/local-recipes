@@ -4,14 +4,16 @@
 ruff / mypy targets and project floors (steward Story 66.1 / 93.1 / 95.1 / 124.3 / 148.1 / 148.3,
 STEWRD-CAP-153).
 
-Reads the one Python ``pixi.toml`` declares, ``[feature.interpreter.dependencies] python = "X.Y.Z.*"`` (steward
+Reads the estate Python ``pixi.toml`` declares, ``[feature.interpreter.dependencies] python = "X.Y.Z.*"`` (steward
 Story 148.1), then holds every copy of it:
 
-- ``pixi.toml`` itself: no other feature and no ``[dependencies]`` names ``python``, and every environment lists the
-  ``interpreter`` feature, so each one resolves the declared version (Story 148.1);
-- ``pixi.lock``: every environment, on every platform, resolves exactly ``X.Y.Z`` (Story 148.1), and so do its
+- ``pixi.toml`` itself: no other feature and no ``[dependencies]`` names ``python``, except the operator lab's
+  ``lab-interpreter`` feature, and every environment other than ``local-recipes`` lists the ``interpreter`` feature
+  (Story 148.1). ``local-recipes`` lists ``lab-interpreter`` when that feature is declared, so the lab can stay on
+  its own Python while the estate moves;
+- ``pixi.lock``: every estate environment, on every platform, resolves exactly ``X.Y.Z`` (Story 148.1), and so do its
   ``libpython``, ``cpython`` and ``python-gil`` and the host environment pixi-build solves for each station package
-  (Story 149.1);
+  (Story 149.1). ``local-recipes`` locks the lab Python when ``lab-interpreter`` is declared;
 - ``.github/workflows`` and ``.github/actions``: Python is set up only through ``./.github/actions/setup-estate-python``,
   which reads the declaration, never by another ``actions/setup-python`` step; and no step starts a ``python``
   command before its job has an interpreter from that action, an activated pixi environment or a container
@@ -34,8 +36,9 @@ Then, against the declared ``X.Y`` (the minor version):
   124.3, decision D6). A drift names the file.
 
 And the platform's other two runtimes, the same way (Stories 149.2 and 149.3): ``[feature.node.dependencies]
-nodejs = "X.Y.Z.*"`` is the one nodejs declaration, every environment that locks nodejs lists the ``node``
-feature and locks that version, ``docs-site/.nvmrc`` and ``docs-site/package.json``'s ``engines.node`` name it,
+nodejs = "X.Y.Z.*"`` is the estate nodejs declaration, every environment that locks nodejs lists the ``node``
+feature (or, for ``local-recipes``, ``lab-node`` when that feature is declared) and locks that version,
+``docs-site/.nvmrc`` and ``docs-site/package.json``'s ``engines.node`` name the estate nodejs,
 and no workflow uses ``actions/setup-node``; every environment that locks pixi locks the ``requires-pixi``
 version, the one ``pixi-version-check`` holds every pin site to.
 
@@ -63,6 +66,9 @@ _REQ_RE = re.compile(r">=?(\d+)\.(\d+)")
 
 INTERPRETER_FEATURE = "interpreter"
 NODE_FEATURE = "node"
+LAB_ENV = "local-recipes"
+LAB_INTERPRETER_FEATURE = "lab-interpreter"
+LAB_NODE_FEATURE = "lab-node"
 _REQUIRES_PIXI_RE = re.compile(r"^>=(\d+\.\d+\.\d+)$")
 ESTATE_PYTHON_ACTION = "./.github/actions/setup-estate-python"
 _DECLARED_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)\.\*$")
@@ -75,12 +81,37 @@ _JOB_RE = re.compile(r"^  ([A-Za-z0-9_-]+):\s*$")
 _RUNS_PYTHON_RE = re.compile(r"^(?:python3?)(?:\s|$)")
 
 
-def declared_python(data: dict) -> str | None:
-    """``X.Y.Z`` from ``[feature.interpreter.dependencies] python = "X.Y.Z.*"``, or ``None``."""
-    feature = data.get("feature", {}).get(INTERPRETER_FEATURE, {})
+def _env_features(body: object) -> list[str]:
+    if isinstance(body, list):
+        return body
+    if isinstance(body, dict):
+        features = body.get("features", [])
+        return features if isinstance(features, list) else []
+    return []
+
+
+def _declared_python_in(data: dict, feature_name: str) -> str | None:
+    feature = data.get("feature", {}).get(feature_name, {})
     spec = _python_spec(feature.get("dependencies") if isinstance(feature, dict) else None)
     m = _DECLARED_RE.match(spec or "")
     return ".".join(m.groups()) if m else None
+
+
+def declared_python(data: dict) -> str | None:
+    """``X.Y.Z`` from ``[feature.interpreter.dependencies] python = "X.Y.Z.*"``, or ``None``."""
+    return _declared_python_in(data, INTERPRETER_FEATURE)
+
+
+def declared_lab_python(data: dict) -> str | None:
+    """``X.Y.Z`` from the lab interpreter, when that feature is declared."""
+    return _declared_python_in(data, LAB_INTERPRETER_FEATURE)
+
+
+def expected_python(data: dict, env: str, estate: str) -> str:
+    lab = declared_lab_python(data)
+    if env == LAB_ENV and lab:
+        return lab
+    return estate
 
 
 def interpreter_minor() -> tuple[int, int] | None:
@@ -220,19 +251,36 @@ def _dependency_tables(name: str, table: dict) -> list[tuple[str, object]]:
 
 
 def findings_for_workspace(data: dict) -> list[str]:
-    """``python`` is declared once, in the interpreter feature, and every environment takes it (Story 148.1)."""
+    """``python`` is declared in the interpreter feature, and every estate environment takes it (Story 148.1)."""
     out: list[str] = []
+    lab = declared_lab_python(data)
+    allowed = {INTERPRETER_FEATURE}
+    if LAB_INTERPRETER_FEATURE in data.get("feature", {}):
+        allowed.add(LAB_INTERPRETER_FEATURE)
+        if lab is None:
+            out.append(
+                f'pixi.toml has no python = "X.Y.Z.*" under [feature.{LAB_INTERPRETER_FEATURE}.dependencies]'
+            )
     tables = _dependency_tables("", data)
     for feature, body in data.get("feature", {}).items():
-        if feature != INTERPRETER_FEATURE and isinstance(body, dict):
+        if feature not in allowed and isinstance(body, dict):
             tables.extend(_dependency_tables(f"feature.{feature}.", body))
     for label, table in tables:
         if _python_spec(table) is not None:
-            out.append(f"{label} declares python; only [feature.{INTERPRETER_FEATURE}.dependencies] may")
+            extra = f" or [feature.{LAB_INTERPRETER_FEATURE}.dependencies]" if LAB_INTERPRETER_FEATURE in allowed else ""
+            out.append(f"{label} declares python; only [feature.{INTERPRETER_FEATURE}.dependencies]{extra} may")
     for env, body in data.get("environments", {}).items():
-        features = body if isinstance(body, list) else body.get("features", []) if isinstance(body, dict) else []
+        features = _env_features(body)
+        if env == LAB_ENV and lab:
+            if LAB_INTERPRETER_FEATURE not in features:
+                out.append(f"environment {env!r} does not list the {LAB_INTERPRETER_FEATURE!r} feature")
+            if INTERPRETER_FEATURE in features:
+                out.append(f"environment {env!r} lists the {INTERPRETER_FEATURE!r} feature beside {LAB_INTERPRETER_FEATURE!r}")
+            continue
         if INTERPRETER_FEATURE not in features:
             out.append(f"environment {env!r} does not list the {INTERPRETER_FEATURE!r} feature")
+        if LAB_INTERPRETER_FEATURE in features:
+            out.append(f"environment {env!r} lists the {LAB_INTERPRETER_FEATURE!r} feature")
     return out
 
 
@@ -258,21 +306,26 @@ def lock_pythons(lock_text: str) -> dict[tuple[str, str], str]:
     return out
 
 
-def findings_for_lock(lock_text: str, version: str, environments: list[str]) -> list[str]:
+def findings_for_lock(
+    lock_text: str, version: str, environments: list[str], data: dict | None = None
+) -> list[str]:
     """Every environment resolves the declared python on every platform it locks (Story 148.1)."""
+    workspace = data or {}
     resolved = lock_pythons(lock_text)
-    out = [
-        f"{env} on {platform} resolves python {got}, pixi.toml declares {version}"
-        for (env, platform), got in sorted(resolved.items())
-        if got != version
-    ]
+    out = []
+    for (env, platform), got in sorted(resolved.items()):
+        want = expected_python(workspace, env, version)
+        if got != want:
+            out.append(f"{env} on {platform} resolves python {got}, pixi.toml declares {want}")
     locked = {env for env, _ in resolved}
     out.extend(f"environment {env!r} has no python in pixi.lock" for env in environments if env not in locked)
     for (env, platform), package, got in lock_python_family(lock_text):
-        if got != version:
+        want = expected_python(workspace, env, version)
+        if got != want:
+            feature = LAB_INTERPRETER_FEATURE if env == LAB_ENV and declared_lab_python(workspace) else INTERPRETER_FEATURE
             out.append(
-                f"{env} on {platform} locks {package} {got}, not {version}: lock once with "
-                f'{package} = "{version}.*" in [feature.{INTERPRETER_FEATURE}.dependencies], then once without it'
+                f"{env} on {platform} locks {package} {got}, not {want}: lock once with "
+                f'{package} = "{want}.*" in [feature.{feature}.dependencies], then once without it'
             )
     for record, got in sorted(lock_build_hosts(lock_text).items()):
         if got != version:
@@ -405,13 +458,29 @@ def findings_for_workflow(path: Path, rel: str, activating: set[str]) -> list[st
     return out
 
 
-def declared_node(data: dict) -> str | None:
-    """``X.Y.Z`` from ``[feature.node.dependencies] nodejs = "X.Y.Z.*"``, or ``None`` (Story 149.2)."""
-    feature = data.get("feature", {}).get(NODE_FEATURE, {})
+def _declared_node_in(data: dict, feature_name: str) -> str | None:
+    feature = data.get("feature", {}).get(feature_name, {})
     deps = feature.get("dependencies") if isinstance(feature, dict) else None
     spec = deps.get("nodejs") if isinstance(deps, dict) else None
     m = _DECLARED_RE.match(str(spec) if spec is not None else "")
     return ".".join(m.groups()) if m else None
+
+
+def declared_node(data: dict) -> str | None:
+    """``X.Y.Z`` from ``[feature.node.dependencies] nodejs = "X.Y.Z.*"``, or ``None`` (Story 149.2)."""
+    return _declared_node_in(data, NODE_FEATURE)
+
+
+def declared_lab_node(data: dict) -> str | None:
+    """``X.Y.Z`` from the lab node feature, when that feature is declared."""
+    return _declared_node_in(data, LAB_NODE_FEATURE)
+
+
+def expected_node(data: dict, env: str, estate: str) -> str:
+    lab = declared_lab_node(data)
+    if env == LAB_ENV and lab:
+        return lab
+    return estate
 
 
 def declared_pixi(data: dict) -> str | None:
@@ -450,25 +519,43 @@ def findings_for_runtimes(data: dict, lock_text: str, root: Path) -> list[str]:
     if node is None:
         out.append(f'pixi.toml has no nodejs = "X.Y.Z.*" under [feature.{NODE_FEATURE}.dependencies]')
     else:
+        lab_node = declared_lab_node(data)
+        allowed_node = {NODE_FEATURE}
+        if LAB_NODE_FEATURE in data.get("feature", {}):
+            allowed_node.add(LAB_NODE_FEATURE)
+            if lab_node is None:
+                out.append(f'pixi.toml has no nodejs = "X.Y.Z.*" under [feature.{LAB_NODE_FEATURE}.dependencies]')
         tables = _dependency_tables("", data)
         for feature, body in data.get("feature", {}).items():
-            if feature != NODE_FEATURE and isinstance(body, dict):
+            if feature not in allowed_node and isinstance(body, dict):
                 tables.extend(_dependency_tables(f"feature.{feature}.", body))
         for label, table in tables:
             if isinstance(table, dict) and "nodejs" in table:
-                out.append(f"pixi.toml: {label} declares nodejs; only [feature.{NODE_FEATURE}.dependencies] may")
+                extra = f" or [feature.{LAB_NODE_FEATURE}.dependencies]" if LAB_NODE_FEATURE in allowed_node else ""
+                out.append(f"pixi.toml: {label} declares nodejs; only [feature.{NODE_FEATURE}.dependencies]{extra} may")
         locked = lock_versions(lock_text, "nodejs")
         out.extend(
-            f"pixi.lock: {env} on {platform} resolves nodejs {got}, pixi.toml declares {node}"
+            f"pixi.lock: {env} on {platform} resolves nodejs {got}, pixi.toml declares {expected_node(data, env, node)}"
             for (env, platform), got in sorted(locked.items())
-            if got != node
+            if got != expected_node(data, env, node)
         )
         environments = data.get("environments", {})
         for env in sorted({env for env, _ in locked}):
-            body = environments.get(env)
-            features = body if isinstance(body, list) else body.get("features", []) if isinstance(body, dict) else []
+            features = _env_features(environments.get(env))
+            if env == LAB_ENV and lab_node:
+                if LAB_NODE_FEATURE not in features:
+                    out.append(
+                        f"pixi.toml: environment {env!r} locks nodejs but does not list the {LAB_NODE_FEATURE!r} feature"
+                    )
+                if NODE_FEATURE in features:
+                    out.append(
+                        f"pixi.toml: environment {env!r} lists the {NODE_FEATURE!r} feature beside {LAB_NODE_FEATURE!r}"
+                    )
+                continue
             if NODE_FEATURE not in features:
                 out.append(f"pixi.toml: environment {env!r} locks nodejs but does not list the {NODE_FEATURE!r} feature")
+            if LAB_NODE_FEATURE in features:
+                out.append(f"pixi.toml: environment {env!r} lists the {LAB_NODE_FEATURE!r} feature")
         nvmrc = root / "docs-site" / ".nvmrc"
         if nvmrc.is_file() and nvmrc.read_text(encoding="utf-8").strip() != node:
             out.append(f"docs-site/.nvmrc names {nvmrc.read_text(encoding='utf-8').strip()!r}, pixi.toml declares {node}")
@@ -551,7 +638,7 @@ def main() -> int:
     for f in findings_for_workspace(workspace):
         print(f"[target-version] drift -- pixi.toml: {f}")
         total += 1
-    for f in findings_for_lock(lock.read_text(encoding="utf-8"), version, environments):
+    for f in findings_for_lock(lock.read_text(encoding="utf-8"), version, environments, workspace):
         print(f"[target-version] drift -- pixi.lock: {f}")
         total += 1
     for f in findings_for_runtimes(workspace, lock.read_text(encoding="utf-8"), ROOT):
@@ -574,8 +661,8 @@ def main() -> int:
         )
         return 1
     print(
-        f"[target-version] ok -- python {version} is declared once and every one of {len(environments)} "
-        f"environments locks it, as it does nodejs {declared_node(workspace)} and pixi {declared_pixi(workspace)}; "
+        f"[target-version] ok -- python {version} is declared once for the estate and every one of {len(environments)} "
+        f"environments locks its declared Python, as it does nodejs {declared_node(workspace)} and pixi {declared_pixi(workspace)}; "
         f"{len(workflow_files)} workflow and action files set Python up only through "
         f"{ESTATE_PYTHON_ACTION}; {len(pyforge_pkgs)} pyforge-*, {len(django_pkgs)} django-*, "
         f"and src/platform target py{minor[0]}{minor[1]} / {minor[0]}.{minor[1]}, and "

@@ -1,7 +1,7 @@
 name: Test Linux Builds
 
 # Only run on manual trigger or when called by another workflow
-# Automatic triggers disabled to preserve GitHub Actions quota
+# Automatic triggers disabled
 on:
   workflow_call:
     inputs:

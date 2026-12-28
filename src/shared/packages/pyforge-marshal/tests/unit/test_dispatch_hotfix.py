@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+from ticket_dispatch_fixture import plant_story
 
 from pyforge.marshal.core import dispatch as dispatch_core
 from pyforge.marshal.core import dispatch_re_preflight as re_preflight
@@ -263,26 +264,22 @@ def test_spec_fingerprint_missing_when_no_spec(tmp_path: Path) -> None:
 
 def test_spec_fingerprint_changes_when_spec_lands(tmp_path: Path) -> None:
     slug = "pyforge-marshal"
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True)
     before = re_preflight.spec_fingerprint(tmp_path, slug, "22-7-fleet")
-    (specs / "spec-22-7-fleet.md").write_text("---\ndifficulty: medium\n---\n")
+    plant_story(tmp_path, slug, "22-7-fleet", "---\ndifficulty: medium\n---\n")
     after = re_preflight.spec_fingerprint(tmp_path, slug, "22-7-fleet")
     assert before == "spec:missing"
-    assert after.startswith("spec:spec-22-7-fleet.md:")
+    assert after.startswith("ticket:22.7:")
 
 
 def test_reconcile_clears_missing_spec_block_when_spec_appears(tmp_path: Path) -> None:
     slug = "pyforge-marshal"
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True)
-    detail = f"MRS-DISP-005: no tracked spec found for story '22.7' under {specs!r}"
+    detail = "MRS-DISP-005: no tracked spec found for story '22.7'"
     prior = re_preflight.RefusePredicate(
         gate="MRS-DISP-005",
         spec_fingerprint="spec:missing",
         verify_fingerprint=re_preflight.verify_commands_fingerprint(()),
     )
-    (specs / "spec-22-7-fleet.md").write_text("---\ndifficulty: medium\n---\n")
+    plant_story(tmp_path, slug, "22-7-fleet", "---\ndifficulty: medium\n---\n")
     kept, results = re_preflight.reconcile_station_re_preflight(
         repo_root=tmp_path,
         slug=slug,
@@ -389,8 +386,6 @@ def test_reconcile_rate_limits_verify_refuse_when_only_spec_changes(
     tmp_path: Path,
 ) -> None:
     slug = "pyforge-marshal"
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True)
     detail = "MRS-GATE-001: verify failed"
     verify_cmds = ("pytest -q",)
     prior = re_preflight.compute_refuse_predicate(
@@ -400,7 +395,7 @@ def test_reconcile_rate_limits_verify_refuse_when_only_spec_changes(
         gate="MRS-GATE-001",
         verify_commands=verify_cmds,
     )
-    (specs / "spec-22-7-fleet.md").write_text("---\ndifficulty: medium\n---\n")
+    plant_story(tmp_path, slug, "22-7-fleet", "---\ndifficulty: medium\n---\n")
     kept, results = re_preflight.reconcile_station_re_preflight(
         repo_root=tmp_path,
         slug=slug,
@@ -461,7 +456,7 @@ def test_expected_story_spec_glob_names_the_tracked_specs_path(tmp_path: Path) -
     slug = "pyforge-marshal"
     glob = dispatch_core.expected_story_spec_glob(tmp_path, slug, "22.7")
     assert glob is not None
-    assert glob.endswith("/planning-artifacts/specs/spec-22-7-*.md")
+    assert glob.endswith("/tickets/**/*-plan.md")
 
 
 def _missing_spec_campaign(tmp_path: Path, plan_status: str | None) -> dict:
@@ -523,7 +518,7 @@ def test_gather_fleet_missing_spec_escalations_reads_latest_campaign(
     slug = "pyforge-marshal"
     assert slug in escalations
     assert escalations[slug].story == "22.7"
-    assert escalations[slug].expected_spec_glob.endswith("spec-22-7-*.md")
+    assert escalations[slug].expected_spec_glob.endswith("/tickets/**/*-plan.md")
 
 
 def test_a_missing_spec_escalation_names_only_a_ticket_not_yet_started(tmp_path: Path) -> None:

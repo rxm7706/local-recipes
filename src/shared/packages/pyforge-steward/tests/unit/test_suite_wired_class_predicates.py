@@ -323,10 +323,10 @@ def test_baseline_json_names_install_class_for_the_six(capsys):
 # ── Story 46.9: wired fixes -- labs, bmb, tea/cis/utility-skills, manticore ─
 
 
-def test_labs_wired_when_all_four_consented_skills_present(tmp_path: Path):
+def test_labs_wired_when_all_three_consented_skills_present(tmp_path: Path):
     skills = tmp_path / ".agents" / "skills"
     skills.mkdir(parents=True)
-    for name in ("mcp-builder", "slides-generator", "multi-repo-git-ops", "release-please"):
+    for name in ("mcp-builder", "slides-generator", "release-please"):
         (skills / name).mkdir()
     probe = probe_wired(tmp_path, _by_name()["bmad-labs-skills"])
     assert probe.value == "wired"

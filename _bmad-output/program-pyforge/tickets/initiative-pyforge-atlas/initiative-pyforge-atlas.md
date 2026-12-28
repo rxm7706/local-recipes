@@ -111,6 +111,7 @@ pyforge-atlas, converted from its v6 planning folder.
 - ATLAS-REQ-80 (FR-80): Atlas shall run its pipelines and its MCP runner on the `kedro` the lock holds, with no deprecated Kedro call ← ATLAS-CAP-9
 - ATLAS-REQ-81 (FR-81): Where a PyForge Pipeline Workbench address and token are set, atlas shall report each Kedro run there through the product's client ← ATLAS-CAP-12
 - ATLAS-REQ-82 (FR-82): When a Kedro run of atlas starts, atlas shall add one line to a count file of its own, without the workbench ← ATLAS-CAP-12
+- ATLAS-REQ-83 (FR-83): Where atlas's engine is not installed, atlas's CLI shall answer version, help and verbs, and run a verb in `-e pyforge-atlas` or name the install ← ATLAS-CAP-74
 - ATLAS-CAP-1: Atlas shall run each unit of ingestion or compute as a pure function with declared inputs and outputs, ordered by the dependency graph
 - ATLAS-CAP-2: Atlas shall keep data-access logic out of node functions and send each credential only to the host it belongs to
 - ATLAS-CAP-3: Atlas shall make freshness, resumption and re-fetch decisions in its dataset classes, never in a node
@@ -184,6 +185,7 @@ pyforge-atlas, converted from its v6 planning folder.
 - ATLAS-CAP-71: Atlas shall commit an explicit adopt-or-defer decision on `vscode-kedro`, with its reason, where the next reader finds it
 - ATLAS-CAP-72: An operator or agent shall provision every atlas component from conda-forge through `pixi.toml`, scaffolded by `nebi`, on the Python 3.14 floor, including air-gapped
 - ATLAS-CAP-73: Atlas's Spec folder shall let a reader who has only that folder name everything that atlas exposes
+- ATLAS-CAP-74: Atlas shall install as its front alone, with its pipeline engine as an extra beside it
 
 ## Constraints
 

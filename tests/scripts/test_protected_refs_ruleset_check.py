@@ -254,14 +254,13 @@ def test_the_protected_ref_list_is_declared_once_in_the_roster() -> None:
     assert "protected_refs" not in tomllib.loads(policy.read_text(encoding="utf-8"))
 
 
-def test_the_cutover_tag_is_one_exact_ref_in_the_tag_ruleset() -> None:
-    """Story 165.9 (STEWRD-CAP-199; operator ruling 2026-12-07 (at)): the tag `pre-bmad-v7` joins protected_refs, and
-    the tracked tag ruleset names it as the one ref, not as a namespace (`refs/tags/pre-bmad-v7/**` would leave the
-    tag itself unprotected on GitHub). Applying the ruleset on GitHub is the operator's act."""
+def test_the_missing_cutover_tag_is_absent_from_the_tag_ruleset() -> None:
+    """2026-12-27: the tag `pre-bmad-v7` is absent, so the tracked tag ruleset names neither the ref nor a namespace
+    of that name. Applying a live GitHub ruleset change stays the operator's act."""
     tracked = json.loads(DOCUMENT_PATH.read_text(encoding="utf-8"))
     tags = next(rs for rs in tracked["rulesets"] if rs["name"] == "protected-refs-tags")
     include = tags["conditions"]["ref_name"]["include"]
-    assert "refs/tags/pre-bmad-v7" in include
+    assert "refs/tags/pre-bmad-v7" not in include
     assert "refs/tags/pre-bmad-v7/**" not in include
 
 

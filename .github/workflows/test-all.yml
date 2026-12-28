@@ -1,6 +1,6 @@
 name: Test All Platforms
 
-# Only run on manual trigger to preserve GitHub Actions quota
+# Only run on manual trigger
 on:
   workflow_dispatch:
     inputs:

@@ -105,10 +105,10 @@ def test_pyforge_warden_absent_returns_one_fail_finding_no_exception(monkeypatch
     assert finding.status is DoctorStatus.FAIL
     # DW-FU-1-2: warden is not on PyPI; the hint names the pixi envs that carry it.
     assert "pip install" not in finding.message
-    assert "pixi run -e pyforge-doctor" in finding.message
-    # Story 60.1: the hint names only environments that carry warden; the
-    # guild env does not (`pixi.toml`: no `pyforge-warden` feature in it).
-    assert "pyforge-guild" not in finding.message
+    # Story 60.1: the hint names only environments that carry warden; steward
+    # Story 22.2 put it in the session default, the guild, which comes first.
+    assert "pixi run -e pyforge-guild doctor check" in finding.message
+    assert "-e pyforge-doctor" in finding.message
     assert "-e pyforge-foundry-full" in finding.message
 
 
@@ -167,10 +167,10 @@ def test_genuine_absence_shape_names_parent_and_gets_install_hint(monkeypatch, t
     assert finding.status is DoctorStatus.FAIL
     # DW-FU-1-2: warden is not on PyPI; the hint names the pixi envs that carry it.
     assert "pip install" not in finding.message
-    assert "pixi run -e pyforge-doctor" in finding.message
-    # Story 60.1: the hint names only environments that carry warden; the
-    # guild env does not (`pixi.toml`: no `pyforge-warden` feature in it).
-    assert "pyforge-guild" not in finding.message
+    # Story 60.1: the hint names only environments that carry warden; steward
+    # Story 22.2 put it in the session default, the guild, which comes first.
+    assert "pixi run -e pyforge-guild doctor check" in finding.message
+    assert "-e pyforge-doctor" in finding.message
     assert "-e pyforge-foundry-full" in finding.message
 
 

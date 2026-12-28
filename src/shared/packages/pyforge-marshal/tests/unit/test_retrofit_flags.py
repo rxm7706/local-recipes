@@ -17,6 +17,7 @@ from types import SimpleNamespace
 
 import pytest
 from pyforge.core.dispatch import DispatchError, dispatch_argv
+from pyforge.core.dispatch import main as dispatch_main
 from pyforge.core.flags import FlagOff
 from pyforge.testing_kit.cli_runner import invoke_cli
 from pyforge.testing_kit.flags import flag_states, flagd_tree
@@ -444,6 +445,42 @@ def test_pyforge_marshal_front_door_environment(
     else:
         assert "unknown station 'warden'" in message
         assert "not installed in this environment" not in message
+
+
+@flag_states("pyforge.marshal.front_door_rerun")
+def test_pyforge_marshal_front_door_rerun(
+    flag_provider: dict[str, bool], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """CORE-CAP-18 (Story 71.2): ON runs an uninstalled roster station in its installed environment; OFF refuses it."""
+    on = flag_provider["pyforge.marshal.front_door_rerun"]
+    _tree(tmp_path, monkeypatch, "pyforge.marshal.front_door_rerun", on)
+    (tmp_path / "pixi.toml").write_text("[workspace]\n", encoding="utf-8")
+    (tmp_path / ".pixi" / "envs" / "pyforge-warden" / "conda-meta").mkdir(parents=True)
+    environ = {
+        "PIXI_WORKSPACE_ROOT": str(tmp_path),
+        "PIXI_WORKSPACE_MANIFEST": str(tmp_path / "pixi.toml"),
+        "PIXI_EXE": "pixi",
+    }
+    calls: list[list[str]] = []
+
+    class _Process:
+        def run(self, argv, *, cwd, timeout_s=None):
+            calls.append(list(argv))
+            return SimpleNamespace(returncode=0, stdout="", stderr="")
+
+    code = dispatch_main(
+        ["pyforge", "warden", "scan"],
+        process=_Process(),
+        script_map={"marshal": "marshal"},
+        cwd=tmp_path,
+        environ=environ,
+    )
+    if on:
+        assert code == 0
+        assert calls and calls[0][-5:] == ["-e", "pyforge-warden", "pyforge", "warden", "scan"]
+    else:
+        assert code == 2
+        assert calls == []
 
 
 @flag_states("pyforge.marshal.context_pipeline")

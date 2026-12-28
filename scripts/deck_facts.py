@@ -433,8 +433,8 @@ def tests_collected(root: Path, station: str) -> str | None:
 
 
 def help_command(station: str, entry: str) -> list[str]:
-    """The station's own top-level --help, in its own env (atlas and warden are not
-    in the Guild env) -- the command a ``<station>_verbs`` row names as its source."""
+    """The station's own top-level --help, in its own env -- the command a
+    ``<station>_verbs`` row names as its source."""
     return ["pixi", "run", "--frozen", "-e", f"pyforge-{station}", entry, "--help"]
 
 

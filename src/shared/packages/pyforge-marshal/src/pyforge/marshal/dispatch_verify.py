@@ -787,13 +787,7 @@ def resolve_spec_text_for_story(
             return plan.read_text(encoding="utf-8")
         except OSError, UnicodeDecodeError:
             return None
-    spec_path = dispatch_core.resolve_story_spec_path(repo_root, project_slug, render_feed_key(story_key))
-    if spec_path is None:
-        return None
-    try:
-        return spec_path.read_text(encoding="utf-8")
-    except OSError, UnicodeDecodeError:
-        return None
+    return None
 
 
 def _ticket_file_name(repo_root: Path, project_slug: str, story_key: StoryKey, worktree: Path) -> str | None:

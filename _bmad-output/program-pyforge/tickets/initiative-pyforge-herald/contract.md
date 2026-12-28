@@ -26,32 +26,32 @@ names.
 |---|---|---|
 | `herald` | `--version` | — |
 | `herald deck` | — | — |
-| `herald deck publish` | `<slug>` `--repo-root` `--dry-run` | HERALD-CAP-54, HERALD-CAP-55 |
+| `herald deck publish` | `<slug>` `--repo-root` `--dry-run` `--json/-j` `--format` | HERALD-CAP-54, HERALD-CAP-55 |
 | `herald deck exports` | `<slug>` `--repo-root` `--json/-j` `--format` | HERALD-CAP-54 |
-| `herald deck sync-all` | `--slug` `--repo-root` `--dry-run` | HERALD-CAP-36, HERALD-CAP-66 |
+| `herald deck sync-all` | `--slug` `--repo-root` `--dry-run` `--json/-j` `--format` | HERALD-CAP-36, HERALD-CAP-66 |
 | `herald deck hand-merge` | `<slug>` `--fetched` `--repo-root` `--json/-j` `--format` | HERALD-CAP-66 |
-| `herald deck record-publish` | `<slug>` `--artifact` `--source` `--url` `--version` `--repo-root` | HERALD-CAP-66 |
-| `herald deck qa` | `<slug>` `--repo-root` | HERALD-CAP-26..HERALD-CAP-28 |
+| `herald deck record-publish` | `<slug>` `--artifact` `--source` `--url` `--version` `--repo-root` `--json/-j` `--format` | HERALD-CAP-66 |
+| `herald deck qa` | `<slug>` `--repo-root` `--json/-j` `--format` | HERALD-CAP-26..HERALD-CAP-28 |
 | `herald deck currency` | `--deck` `--root` `--json/-j` `--format` | HERALD-CAP-66 |
 | `herald deck history` | `<slug>` `--kind` `--at` `--out` `--repo-root` `--json/-j` `--format` | HERALD-CAP-67 |
-| `herald deck pptx-spec` | `--template` `-o/--out` | HERALD-CAP-41 |
-| `herald deck pptx-fill` | `<content_plan>` `--template` `-o/--out` | HERALD-CAP-40, HERALD-CAP-41 |
-| `herald deck pptx-native` | `<slug>` `--repo-root` | HERALD-CAP-57 |
+| `herald deck pptx-spec` | `--template` `-o/--out` `--json/-j` `--format` | HERALD-CAP-41 |
+| `herald deck pptx-fill` | `<content_plan>` `--template` `-o/--out` `--json/-j` `--format` | HERALD-CAP-40, HERALD-CAP-41 |
+| `herald deck pptx-native` | `<slug>` `--repo-root` `--json/-j` `--format` | HERALD-CAP-57 |
 | `herald progress` | `[station]` `--json/-j` `--date-range` `--station/-s` `--update` `--list` `--shipped` `--compute-hours` `--token-spend` `--wall-clock-hours` `--unblock-narrative` `--format` | HERALD-CAP-11 |
 | `herald success` | `--json/-j` `--date-range` `--station/-s` `--repo-root` `--format` | HERALD-CAP-12 |
-| `herald success create` | `<project_name>` `--shipped-date` `--evidence-test-results` `--evidence-metrics` `--evidence-adoption` `--evidence-notice` | HERALD-CAP-12 |
-| `herald success review` | `<claim_id>` | HERALD-CAP-12 |
-| `herald success publish` | `<claim_id>` `--thesis` | HERALD-CAP-12 |
-| `herald success list` | `--status` | HERALD-CAP-12 |
-| `herald success get` | `<claim_id>` | HERALD-CAP-12 |
-| `herald success validate` | `[claim_id]` `--all` | HERALD-CAP-12 |
+| `herald success create` | `<project_name>` `--shipped-date` `--evidence-test-results` `--evidence-metrics` `--evidence-adoption` `--evidence-notice` `--json/-j` `--format` | HERALD-CAP-12 |
+| `herald success review` | `<claim_id>` `--json/-j` `--format` | HERALD-CAP-12 |
+| `herald success publish` | `<claim_id>` `--thesis` `--json/-j` `--format` | HERALD-CAP-12 |
+| `herald success list` | `--status` `--json/-j` `--format` | HERALD-CAP-12 |
+| `herald success get` | `<claim_id>` `--json/-j` `--format` | HERALD-CAP-12 |
+| `herald success validate` | `[claim_id]` `--all` `--json/-j` `--format` | HERALD-CAP-12 |
 | `herald notice` | `--json/-j` `--date-range` `--station/-s` `--format` | HERALD-CAP-13 |
 | `herald notice list` | `--json/-j` `--date-range` `--station/-s` `--category` `--status` `--format` | HERALD-CAP-13 |
-| `herald notice author` | `--type` `--component` `--what` `--why` `--migration` `--deadline` `--reason-link` `--publish` | HERALD-CAP-13 |
-| `herald notice publish` | `<component>` | HERALD-CAP-13 |
-| `herald notice get` | `<component>` | HERALD-CAP-13 |
-| `herald notice close` | `<component>` `--reason` | HERALD-CAP-13 |
-| `herald notice archive` | `--rename` | HERALD-CAP-13 |
+| `herald notice author` | `--type` `--component` `--what` `--why` `--migration` `--deadline` `--reason-link` `--publish` `--json/-j` `--format` | HERALD-CAP-13 |
+| `herald notice publish` | `<component>` `--json/-j` `--format` | HERALD-CAP-13 |
+| `herald notice get` | `<component>` `--json/-j` `--format` | HERALD-CAP-13 |
+| `herald notice close` | `<component>` `--reason` `--json/-j` `--format` | HERALD-CAP-13 |
+| `herald notice archive` | `--rename` `--json/-j` `--format` | HERALD-CAP-13 |
 | `herald scheduler` | — | — |
 | `herald scheduler run` | `--repo-root` `--out-dir` `--json/-j` `--format` | HERALD-CAP-39 |
 

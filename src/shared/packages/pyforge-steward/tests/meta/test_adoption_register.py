@@ -28,18 +28,16 @@ case.
 
 Story 46.5 update: `release-please` (labs) is now provisioned AND routed
 (`bmad-agent-steward`), so it is the first REAL row to exercise the
-single-station positive branch. Its three sibling labs skills
-(`mcp-builder`, `slides-generator`, `multi-repo-git-ops`) were provisioned by
-the same story; `mcp-builder` has since been routed by atlas 24.1
-(`bmad-agent-atlas`), `slides-generator` by herald 18.3
-(`bmad-agent-herald`), and `multi-repo-git-ops` by marshal 31.6
-(`bmad-agent-marshal`) -- all three siblings now routed, none remaining in
-`_ROUTING_STORY_NOT_YET_LANDED` below;
+single-station positive branch. Its sibling labs skills
+(`mcp-builder`, `slides-generator`) were provisioned by the same story;
+`mcp-builder` has since been routed by atlas 24.1 (`bmad-agent-atlas`) and
+`slides-generator` by herald 18.3 (`bmad-agent-herald`) -- both siblings now
+routed, none remaining in `_ROUTING_STORY_NOT_YET_LANDED` below;
 `test_no_labs_skill_outside_the_consent_list_is_present` guards the
-separate CAP-35 invariant that only the operator's four-name 2026-09-06
-consent list ever lands under `.claude/skills/`; since the move to BMAD v7
-(Story 164.6) it reads the committed Skills CLI lock, the labs skills' one
-source (Story 164.1).
+separate CAP-35 invariant that only the operator's three-name consent list
+ever lands under `.claude/skills/`; since the move to BMAD v7 (Story 164.6)
+it reads the committed Skills CLI lock, the labs skills' one source
+(Story 164.1).
 """
 
 from __future__ import annotations
@@ -273,16 +271,15 @@ def _other_personas_silent(root: Path, station: str, name: str) -> list[str]:
     return [other for other in ALL_STATIONS if other != station and _persona_mentions(root, other, name)]
 
 
-# Story 46.5 landed all four consented `bmad-labs-skills` directories
+# Story 46.5 landed the consented `bmad-labs-skills` directories
 # unconditionally (its own AC), but is scoped to route ONLY `release-please`
-# -- the other three names' routing lines were each a DIFFERENT,
+# -- the other names' routing lines were each a DIFFERENT,
 # not-yet-landed station story named directly in the register's own § 2
-# rows (`mcp-builder` -> atlas 24.1, `slides-generator` -> herald 18.3,
-# `multi-repo-git-ops` -> marshal 31.6; epics.md Epic 46's own boundary
-# text: "Station-side halves are their own stories ... and are named in
-# each story's acceptance, never restated here"). All three now have their
-# persona mention landed (`bmad-agent-atlas`, `bmad-agent-herald`,
-# `bmad-agent-marshal` respectively, all 2026-09-07), so this carve-out is
+# rows (`mcp-builder` -> atlas 24.1, `slides-generator` -> herald 18.3;
+# epics.md Epic 46's own boundary text: "Station-side halves are their own
+# stories ... and are named in each story's acceptance, never restated
+# here"). Both now have their persona mention landed (`bmad-agent-atlas`,
+# `bmad-agent-herald` respectively, all 2026-09-07), so this carve-out is
 # empty -- the single-station routing assertion below now runs
 # unconditionally for every labs skill, carved out or not (review finding:
 # an earlier draft's `continue` skipped both the positive and exclusivity
@@ -749,7 +746,7 @@ def _labs_consent_violations(locked_labs: set[str], consent: tuple[str, ...]) ->
 
 
 def test_no_labs_skill_outside_the_consent_list_is_present():
-    """Story 46.5 CAP-35: only the operator's four-name 2026-09-06 consent
+    """Story 46.5 CAP-35: only the operator's three-name consent
     list (read from `provision.py`'s own `_LABS_CONSENT_SKILLS` -- never
     re-declared here, avoiding a second, divergent copy of the same list)
     may ever land from `bmad-labs/skills`, whose repository holds 22 skills.
@@ -773,7 +770,7 @@ def test_labs_consent_violation_check_is_not_vacuous(tmp_path):
     actually RED when a fifth, non-consented labs skill is locked -- never a
     check that only ever reports clean. Since the move to BMAD v7 (Story
     164.6) the names are the lock's labs entries."""
-    consent = ("mcp-builder", "slides-generator", "multi-repo-git-ops", "release-please")
+    consent = ("mcp-builder", "slides-generator", "release-please")
     locked = {"mcp-builder", "release-please"}
 
     # Positive: no non-consented entry locked yet -- clean.

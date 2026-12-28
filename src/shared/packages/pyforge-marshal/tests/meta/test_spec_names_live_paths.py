@@ -121,8 +121,6 @@ ALLOW: tuple[tuple[str, str, str], ...] = (
     ("MARSHL-CAP-69", "src/pyforge_genesis", "the pre-split installer tree, named as what was removed"),
     ("MARSHL-CAP-72", "project-context.md", "the per-station rulebooks this capability regenerated, since retired"),
     ("MARSHL-CAP-74", "product-brief-pyforge-marshal.md", "the loose name of the brief this capability moved, history"),
-    ("MARSHL-CAP-105", "orphans.json", "a consolidation run's output under its run folder"),
-    ("MARSHL-CAP-105", "orphans.md", "a consolidation run's output under its run folder"),
     ("MARSHL-CAP-132", ".bmad-loop/policy.toml", "a loop home's rendered bmad-loop policy, gitignored"),
     ("MARSHL-CAP-134", ".bmad-loop/policy.toml", "a loop home's rendered bmad-loop policy, gitignored"),
     ("MARSHL-CAP-134", "policy.toml", "a loop home's rendered bmad-loop policy, a runtime file never tracked"),
@@ -255,16 +253,6 @@ ALLOW: tuple[tuple[str, str, str], ...] = (
         "MARSHL-CAP-201",
         "scripts/bmad-switch",
         "named as what marshal Story 139.17 removes, in the capability that records the removal",
-    ),
-    (
-        "MARSHL-CAP-278",
-        "scripts/bmad-switch",
-        "removed by marshal Story 139.17 (MARSHL-CAP-201); this line still names it: amend through the memlog",
-    ),
-    (
-        "MARSHL-CAP-278",
-        "tests/scripts/test_bmad_switch_hard_fail.py",
-        "a test module removed with the launcher by marshal Story 139.17: amend through the memlog",
     ),
 )
 

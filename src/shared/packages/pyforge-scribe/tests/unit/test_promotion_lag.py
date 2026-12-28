@@ -7,6 +7,7 @@ its age in days, and exits 0 however long the notes have waited. Every test buil
 
 from __future__ import annotations
 
+import json
 import os
 import re
 from datetime import datetime, timedelta, timezone
@@ -303,3 +304,62 @@ def test_promotion_lag_with_an_unreadable_note_still_exits_0_and_names_it(
     assert result.exit_code == 0
     assert "unreadable, skipped: feedback_binary.md" in _output(result)
     assert "feedback_young.md" in _output(result)
+
+
+@pytest.mark.parametrize("spelling", [["--format", "json"], ["--json"]])
+def test_promotion_lag_in_json_names_each_note_and_the_counts(
+    folder: Path, memory_root: Path, monkeypatch: pytest.MonkeyPatch, spelling: list[str]
+) -> None:
+    """steward Story 22.7: the JSON is the report the text renders; `--limit` caps the notes as it caps the lines."""
+    monkeypatch.chdir(memory_root.parent.parent)
+    now = datetime.now(timezone.utc)
+    _note(folder, "feedback_old.md", age=400, now=now)
+    _note(folder, "feedback_young.md", age=3, now=now)
+
+    text = runner.invoke(app, ["promotion-lag", "--source", str(folder), "--limit", "1"])
+    result = runner.invoke(app, ["promotion-lag", "--source", str(folder), "--limit", "1", *spelling])
+
+    assert result.exit_code == 0
+    payload = json.loads(result.stdout)
+    assert payload == {
+        "source": str(folder),
+        "folder_exists": True,
+        "scanned": 2,
+        "awaiting_count": 2,
+        "median_age_days": payload["median_age_days"],
+        "notes": [
+            {
+                "name": "feedback_old.md",
+                "path": str(folder / "feedback_old.md"),
+                "age_days": 400,
+                "capture_type": "feedback",
+                "hub": "feedback",
+            }
+        ],
+        "receipts": 0,
+        "spent": 0,
+        "unreadable": [],
+    }
+    expected = render(measure(folder, memory_root, memory_root.parent.parent), limit=1)
+    assert text.stdout == expected + "\n"
+
+
+def test_promotion_lag_in_json_with_no_private_folder_says_so(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.chdir(tmp_path)
+    absent = tmp_path / "no-folder"
+    monkeypatch.setattr("pyforge.scribe.cli.default_user_local_root", lambda: absent)
+
+    result = runner.invoke(app, ["promotion-lag", "--json"])
+
+    assert result.exit_code == 0
+    assert json.loads(result.stdout) == {
+        "source": str(absent),
+        "folder_exists": False,
+        "scanned": 0,
+        "awaiting_count": 0,
+        "median_age_days": None,
+        "notes": [],
+        "receipts": 0,
+        "spent": 0,
+        "unreadable": [],
+    }

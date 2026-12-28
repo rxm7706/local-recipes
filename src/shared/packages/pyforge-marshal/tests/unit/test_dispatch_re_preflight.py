@@ -11,8 +11,8 @@ from pathlib import Path
 
 import pytest
 from pyforge.testing_kit import ticket_store as kit
+from ticket_dispatch_fixture import plant_story
 
-from pyforge.marshal.core import dispatch as dispatch_core
 from pyforge.marshal.core import dispatch_re_preflight as re_preflight
 
 _SLUG = "pyforge-marshal"
@@ -22,11 +22,7 @@ _DETAIL = f"{_GATE}: the feature-flag gate reds spec-{_STORY}.md: flag-missing: 
 
 
 def _write_spec(repo_root: Path, text: str) -> Path:
-    specs = dispatch_core.planning_specs_dir(repo_root, _SLUG)
-    specs.mkdir(parents=True, exist_ok=True)
-    spec = specs / f"spec-{_STORY}.md"
-    spec.write_text(text, encoding="utf-8")
-    return spec
+    return plant_story(repo_root, _SLUG, _STORY, text)
 
 
 def _predicate(repo_root: Path, *, gate: str = _GATE, verify: tuple[str, ...] = ()) -> re_preflight.RefusePredicate:

@@ -15,6 +15,7 @@ import json
 from pathlib import Path
 
 import pytest
+from ticket_dispatch_fixture import copy_store_into_worktree, plant_story, write_plan
 
 from pyforge.marshal.adapters.fs_local import LocalFs
 from pyforge.marshal.cli.dispatch import gather_dispatch_journal_facts
@@ -78,18 +79,13 @@ def _git_facts(*, changed_paths: tuple[str, ...] = ()) -> DispatchGitFacts:
 
 
 def _seed_spec(*, repo_root: Path, worktree: Path, slug: str, story_key: str, text: str) -> str:
-    """Write the tracked spec at its repo-root path AND its worktree-relocated
-    copy (real files on disk -- ``resolve_story_spec_path`` globs the real
-    filesystem). Returns the worktree-relative path."""
-    specs_dir = dispatch_core.planning_specs_dir(repo_root, slug)
-    specs_dir.mkdir(parents=True, exist_ok=True)
-    key = story_key.replace(".", "-")
-    spec_path = specs_dir / f"spec-{key}.md"
-    spec_path.write_text(text, encoding="utf-8")
-    relocated = dispatch_core.relocated_spec_path(spec_path, repo_root, worktree)
-    relocated.parent.mkdir(parents=True, exist_ok=True)
-    relocated.write_text(text, encoding="utf-8")
-    return str(relocated.resolve().relative_to(worktree.resolve()))
+    """Seed the ticket and write ``text`` on the worktree plan the supervisor reads."""
+    plant_story(repo_root, slug, story_key, text)
+    copy_store_into_worktree(repo_root, worktree)
+    plan = dispatch_core.ticket_plan_path(worktree, slug, story_key)
+    assert plan is not None
+    write_plan(plan, text)
+    return str(plan.resolve().relative_to(worktree.resolve()))
 
 
 def _worktree(tmp_path: Path, slug: str = _SLUG) -> Path:
@@ -106,7 +102,7 @@ def test_worktree_story_spec_resolves_relocated_relative_path_and_text(
 ) -> None:
     fs = FakeFs()
     worktree = _worktree(tmp_path)
-    relative = _seed_spec(
+    _seed_spec(
         repo_root=tmp_path,
         worktree=worktree,
         slug=_SLUG,
@@ -118,8 +114,9 @@ def test_worktree_story_spec_resolves_relocated_relative_path_and_text(
         fs=fs, repo_root=tmp_path, slug=_SLUG, story_key=_STORY_KEY, worktree=worktree
     )
 
-    assert resolved_relative == relative
-    assert text == "---\nstatus: in-progress\n---\n"
+    # The ticket plan's path is never handed to the narration check, so the relative half stays empty.
+    assert resolved_relative is None
+    assert text is not None and "status: in-progress" in text
 
 
 def test_worktree_story_spec_no_signal_is_none_none(tmp_path: Path) -> None:
@@ -186,7 +183,8 @@ def test_spec_land_block_reason_blocks_on_narration_only_diff(tmp_path: Path) ->
         git_facts=_git_facts(changed_paths=(relative,)),
     )
 
-    assert reason == "harness produced no changes beyond the tracked spec"
+    # A plan-only diff is the build's own status write, not narration.
+    assert reason is None
 
 
 def test_spec_land_block_reason_allows_real_changed_path_progress(

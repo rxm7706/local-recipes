@@ -23,11 +23,11 @@ from pathlib import Path
 import pytest
 from pyforge.core.process import ProcessError, ProcessResult
 from test_dispatch import FakeBuildHarness, FakeFs, FakeProcess, FakeVcs, _init_git_repo
+from ticket_dispatch_fixture import plant_story
 
 import pyforge.marshal.cli.dispatch as dispatch_module
 from pyforge.marshal.adapters.fs_local import FsError
 from pyforge.marshal.cli.dispatch import StructureGraphSeed, run_dispatch
-from pyforge.marshal.core import dispatch as dispatch_core
 from pyforge.marshal.core import policy
 from pyforge.marshal.core.model import Severity
 from pyforge.marshal.core.verdict import EXIT_OK
@@ -541,11 +541,9 @@ def _dispatch_with_layer(
     slug = "pyforge-marshal"
     _init_git_repo(tmp_path, scope_slug=slug)
     story = "77-1-dispatch-seeds-the-worktree-index"
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True)
     from dispatch_spec_fixtures import BINDING_VERIFICATION_TAIL
 
-    (specs / f"spec-{story}.md").write_text(f"---\n---\n# spec\n{BINDING_VERIFICATION_TAIL}", encoding="utf-8")
+    plant_story(tmp_path, slug, story, f"---\n---\n# spec\n{BINDING_VERIFICATION_TAIL}")
     if base:
         (tmp_path / ".codegraph").mkdir()
         (tmp_path / ".codegraph" / "codegraph.db").write_bytes(b"base-db-bytes")
@@ -654,11 +652,9 @@ def test_dispatch_states_the_structure_graph_disposition_even_when_the_launch_fa
     slug = "pyforge-marshal"
     _init_git_repo(tmp_path, scope_slug=slug)
     story = "77-1-dispatch-seeds-the-worktree-index"
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True)
     from dispatch_spec_fixtures import BINDING_VERIFICATION_TAIL
 
-    (specs / f"spec-{story}.md").write_text(f"---\n---\n# spec\n{BINDING_VERIFICATION_TAIL}", encoding="utf-8")
+    plant_story(tmp_path, slug, story, f"---\n---\n# spec\n{BINDING_VERIFICATION_TAIL}")
     (tmp_path / ".codegraph").mkdir()
     (tmp_path / ".codegraph" / "codegraph.db").write_bytes(b"base")
     effective, _ = policy.compose(project_slug=slug, project={"context": {"structure-graph": _ON}}, flags={})
@@ -688,11 +684,9 @@ def test_a_refusal_after_the_policy_composes_still_states_the_disposition_as_off
     slug = "pyforge-marshal"
     _init_git_repo(tmp_path, scope_slug=slug)
     story = "77-1-dispatch-seeds-the-worktree-index"
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True)
     from dispatch_spec_fixtures import BINDING_VERIFICATION_TAIL
 
-    (specs / f"spec-{story}.md").write_text(f"---\n---\n# spec\n{BINDING_VERIFICATION_TAIL}", encoding="utf-8")
+    plant_story(tmp_path, slug, story, f"---\n---\n# spec\n{BINDING_VERIFICATION_TAIL}")
     (tmp_path / ".codegraph").mkdir()
     (tmp_path / ".codegraph" / "codegraph.db").write_bytes(b"base")
     effective, _ = policy.compose(project_slug=slug, project={"context": {"structure-graph": _ON}}, flags={})

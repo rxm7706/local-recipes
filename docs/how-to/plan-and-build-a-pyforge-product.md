@@ -5,7 +5,7 @@ sources:
   - docs/dreams/pyforge-pipeline-workbench.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/pyforge-knowledge-packs/test-design-pyforge-knowledge-packs-2026-12-25/test-design-pyforge-knowledge-packs.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/pyforge-knowledge-packs/research/t3-publishing-channels.md
-verified: 2026-12-27
+verified: 2026-12-28
 ---
 
 # How to plan and build a pyforge product

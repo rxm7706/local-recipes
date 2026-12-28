@@ -1,7 +1,7 @@
 ---
 story: 25-3-every-spec-folder-accepts-a-6-11-bmad-spec-update
 epic: 25
-status: done
+status: dropped
 completion_path: not-loop-native
 date: 2026-08-22
 type: chore

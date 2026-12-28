@@ -1,6 +1,5 @@
 ---
 sources:
-  - scripts/bmad_v7_cutover.py
   - docs/governance/guild-roster.json
   - docs/governance/rulesets/protected-refs.json
   - scripts/pre_push_preflight.sh
@@ -8,12 +7,14 @@ sources:
   - scripts/fresh_clone_proof.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/refresh.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/status.py
-verified: 2026-12-26
+verified: 2026-12-27
 ---
 
 # Cut over to BMAD v7, and the way back
 
 The order around the one merge that brings the move to BMAD v7 into `main`, and the way back from it. This is the runbook of steward Story 165.9; STEWRD-CAP-199 is its capability. How each Story of the move was built and judged on the execution branch is [Build a Story on the BMAD v7 execution branch](build-a-story-on-the-bmad-v7-execution-branch.md); how BMAD moves after the cutover is [How to upgrade BMAD core](upgrade-bmad-core.md).
+
+2026-12-27: the tag `pre-bmad-v7` is absent from this repository and from origin. Its protection rows left the roster and the tracked tag ruleset. Do not recreate the tag. The steps below stay the record of the 2026-12-18 merge.
 
 ## Who does each step
 
@@ -28,22 +29,16 @@ Each step below names who does it. The operator's steps are:
 
 No agent creates a tag, pushes to `main`, changes a repository setting, acts in the primary checkout, touches a loop home or writes to B. The lead session runs the checks on the branch's head and the trial of the way back, and reports each result to the operator.
 
-Every command on this page runs from the repository root of the checkout it names. `scripts/bmad_v7_cutover.py` is on the execution branch and, after the merge, on `main`; the reverted tree no longer holds it. Run it from a worktree at the branch's head before the merge, or at the merge commit after it, and name the primary checkout with `--root`.
+Every command on this page runs from the repository root of the checkout it names. The one-shot cutover script that checked Deps and copied, verified and restored the Tier-3 folders left the tree on 2026-12-27. The order below stays the record of the merge and the way back; a step that named that script now says so, and names the living check that remains.
 
 ## 1. Check that every Dep reads done
 
-**Lead session, read-only.** In a worktree at the head of `refs/heads/bmad-v7-execution-2026-12-11`:
-
-```bash
-pixi run -e pyforge-guild python scripts/bmad_v7_cutover.py deps
-```
-
-The check reads Story 165.9's own entry in steward's ticket tree: its `after` list (steward's Stories of Epics 164 and 165) and its `needs:` notes (marshal's Epic 139, doctor's Epic 83 and scribe's Epic 44 whole, and herald's Stories 74.1 to 74.5). It exits 0 when every Story they name reads `done`, and 1 naming each that does not. Two Stories run after the merge, each as its own Story, and the check names each with its gate instead of a finding (lead decision L1 of 2026-12-18):
+**Lead session, read-only.** The Deps check that read Story 165.9's own entry left with the cutover script. The living read of a ticket tree is `uv run _bmad/method/scripts/tickets.py status`, run from the initiative folder. The Deps the check held were Story 165.9's `after` list (steward's Stories of Epics 164 and 165) and its `needs:` notes (marshal's Epic 139, doctor's Epic 83 and scribe's Epic 44 whole, and herald's Stories 74.1 to 74.5). Two Stories run after the merge, each as its own Story, and the former check named each with its gate instead of a finding (lead decision L1 of 2026-12-18):
 
 - **marshal Story 139.24** is gated outside this repository on a released bmad-loop whose ticket mode marshal has verified against its harness range and which drives `bmad-agent-dev` (the un-park condition (1) of marshal's `core/status.py`, as marshal Story 141.3 leaves it). Grounds: the operator's direction of 2026-12-17, "i want to complete everything not blocked and merge it in", and ruling (cu), under which doctor's Story 83.12 closed on a written exemption naming Story 139.24.
 - **herald Story 74.6** is its own run after the merge (operator ruling 2026-12-07 (av): 'Own run after the merge (Recommended)'). It is no Dep of Story 165.9.
 
-On an exit 1 the merge waits. On an exit 2 the check could not read a ticket tree, or a Story the entry names is missing; read the reason it printed.
+While any Dep the lists name is not `done`, the merge waits. A ticket tree `tickets.py status` cannot read is the same wait.
 
 ## 2. Tag the last v6 commit
 
@@ -61,17 +56,7 @@ The pre-push hook (`scripts/pre_push_preflight.sh`) skips only a push of `preser
 
 ## 3. Copy each Tier-3 folder
 
-**Operator.** Neither a clone nor a revert carries the gitignored Tier-3 folder of each station, `_bmad-output/projects/pyforge-<station>/implementation-artifacts/`: its run records, its deferred work and its feeds. Stop every loop run and dispatch first, so nothing writes there, then copy from a worktree at the branch's head:
-
-```bash
-pixi run -e pyforge-guild python scripts/bmad_v7_cutover.py copy --root <primary checkout>
-```
-
-The copy goes to `~/pyforge-tier3-copies/<today>/` (`--into` names another parent and `--date` another day's name), outside every checkout and every other git work tree, with a `MANIFEST.json` that holds each file's path, size and digest. The script verifies the copy against the source by file count and digest and exits 0 only when they match; it exits 1 naming each difference and 2 when it cannot run (a destination inside any git work tree among them, or a dated directory that already holds files). A second copy on the same day therefore exits 2 until you give it another `--date` (or another `--into`); nothing is written over an earlier copy. It writes nothing inside either checkout. Check it again at any time:
-
-```bash
-pixi run -e pyforge-guild python scripts/bmad_v7_cutover.py verify --copy ~/pyforge-tier3-copies/<date> --root <primary checkout>
-```
+**Operator.** Neither a clone nor a revert carries the gitignored Tier-3 folder of each station, `_bmad-output/projects/pyforge-<station>/implementation-artifacts/`: its run records, its deferred work and its feeds. Stop every loop run and dispatch first, so nothing writes there. The copy, verify and restore commands of the cutover script left with that script. A later copy, if one is needed, is an ordinary directory copy of each Tier-3 folder to `~/pyforge-tier3-copies/<today>/`, outside every checkout and every other git work tree, with a manifest of each file's path, size and digest.
 
 For the way back, also copy the Skills CLI's global lock into the same dated directory, if it exists (§ *The Skills CLI's state outside the repository*). The loop homes keep their own state, and their procedure needs no copy.
 
@@ -146,13 +131,7 @@ None of these rides the execution pull request, and no step before the merge wai
 The way back holds only until the first v7 write on `main` after the merge (the first plan, ticket or memlog line written on the v7 store). After that write it would lose the write: the way forward is a fix.
 
 1. **Revert the merge, by pull request.** On a branch cut from `origin/main`, `git revert -m 1 <merge commit>`, push it, open the pull request, and the operator merges it with `gh pr merge --merge`. Then `git diff --stat pre-bmad-v7 origin/main` is empty.
-2. **Restore the Tier-3 copy (operator).** From a worktree at the merge commit, which still holds the script:
-
-   ```bash
-   pixi run -e pyforge-guild python scripts/bmad_v7_cutover.py restore --copy ~/pyforge-tier3-copies/<date> --root <primary checkout>
-   ```
-
-   It verifies the copy against its manifest first and restores nothing if they differ. It moves each live Tier-3 folder aside into `<copy>/displaced-<UTC time>/`, so anything written after the copy is kept beside it, puts the copy in its place and verifies the result by file count and digest.
+2. **Restore the Tier-3 copy (operator).** The restore command left with the cutover script. Verify the copy against its manifest first and restore nothing if they differ. Move each live Tier-3 folder aside into `<copy>/displaced-<UTC time>/`, so anything written after the copy is kept beside it, put the copy in its place and verify the result by file count and digest.
 3. **Install the environments again from the reverted lock (operator, in the primary checkout).** After `git pull --ff-only origin main`, run `pixi install --frozen -e <env>` for each environment in use, `pyforge-guild` first.
 4. **Run each procedure below once (operator).** A revert restores only what git tracks; each of these lies outside it.
 
@@ -171,7 +150,7 @@ What: the render output v7's setup and its skills write under `_bmad/render/`, i
 
 1. Move the folder into the dated directory: `mv _bmad/render ~/pyforge-tier3-copies/<date>/displaced-render`.
    <!-- governance-currency:ignore-start (the reverted v6 tree carries these two skills; the estate no longer does: steward Story 170.5) -->
-2. Run one v6 skill that renders, `bmad-build` or `bmad-build-auto` (v6's other skills render nothing), which renders afresh.
+2. Run one former build skill that renders (the other former skills render nothing), which renders afresh.
    <!-- governance-currency:ignore-end -->
 3. Done when every file under `_bmad/render/` is newer than the revert.
 
@@ -196,7 +175,7 @@ What: the Skills CLI keeps a global lock, `$XDG_STATE_HOME/skills/.skill-lock.js
 
 What: each home under `~/.bmad-loops/` is a worktree on its own `loop/<slug>` branch, fast-forwarded to the merge by `marshal refresh`. The revert is a commit after the merge, so each home fast-forwards to it.
 
-1. After the revert is on `main`, run `pixi run -e pyforge-guild marshal refresh` from the primary checkout. The reverted tree's marshal is the v6 one: it fast-forwards each clean home, pushes its branch and renders its policy again. Its feed sync also rewrites each station's restored `sprint-status.yaml` from the v6 ledger, so a `verify --root` of the copy run after it names those files.
+1. After the revert is on `main`, run `pixi run -e pyforge-guild marshal refresh` from the primary checkout. The reverted tree's marshal is the v6 one: it fast-forwards each clean home, pushes its branch and renders its policy again. Its feed sync also rewrites each station's restored `sprint-status.yaml` from the v6 ledger, so a later comparison of the copy against the restored folders names those files.
 2. A dirty home is refused by name: clean it, then run the refresh for it with `--project <slug>`.
 3. In a home where v7's setup ran, run the procedures for setup's personal answers file and for `_bmad/render/` there too.
 4. Done when a second `pixi run -e pyforge-guild marshal refresh` reports each home 0 commits behind `origin/main`.

@@ -44,7 +44,7 @@ pyforge-doctor, converted from its v6 planning folder.
 - DOCTOR-REQ-13 (FR-13): WHEN `diagnose --prescribe` runs, Doctor shall name one next-safe-version target for a package, single-hop and without a dependency-graph resolver. ← DOCTOR-CAP-8
 - DOCTOR-REQ-14 (FR-14): Doctor shall report the Marshal's durability: whether each tracked plan that read `done` at HEAD still reads `done`. ← DOCTOR-CAP-9
 - DOCTOR-REQ-15 (FR-15): Doctor shall hold the verdict for every conformance detector whose subject is another station's artifact. ← DOCTOR-CAP-93
-- DOCTOR-REQ-16 (FR-16): Doctor's `classify()` shall recognize a design spike's PASS/FAIL report at a project's `planning-artifacts/` root, so `detectors-ci` does not fail it. ← DOCTOR-CAP-11, DOCTOR-CAP-12
+- DOCTOR-REQ-16 (FR-16): Doctor's `classify()` shall recognize a design spike's PASS/FAIL report named `spike-<n>-<slug>-report.md` at an initiative folder's root, so `detectors-ci` does not fail it. ← DOCTOR-CAP-11, DOCTOR-CAP-12
 - DOCTOR-REQ-17 (FR-17): Doctor shall judge whether the documentation is right and make its refresh repeatable. (spec-pyforge-doctor DOCTOR-CAP-83, DOCTOR-CAP-84)
 - DOCTOR-REQ-18 (FR-18): Doctor shall name each git ref it judges by its full refname. (spec-pyforge-doctor DOCTOR-CAP-85)
 - DOCTOR-REQ-19 (FR-19): Doctor shall check on every PR that each done story's recommended follow-up review is carried in the deferred-work ledger. (spec-pyforge-doctor DOCTOR-CAP-86)
@@ -84,7 +84,7 @@ pyforge-doctor, converted from its v6 planning folder.
 - DOCTOR-CAP-8: Doctor shall name a specific next-safe-version target in a prescription from `diagnose --prescribe`.
 - DOCTOR-CAP-9: Doctor shall judge independently whether the Marshal's durability guarantee holds, so the station that owns the ledger does not grade itself.
 - DOCTOR-CAP-10: WHEN a story or spec is drafted for an epic, Doctor shall surface tracked deferred-work entries that name that epic as candidate acceptance criteria.
-- DOCTOR-CAP-11: Doctor's `classify()` shall recognize a design-spike report at a project's `planning-artifacts/` root, so `check_coverage` does not fail it as `uncovered`.
+- DOCTOR-CAP-11: Doctor's `classify()` shall recognize a design-spike report named `spike-<n>-<slug>-report.md` at an initiative folder's root, so `check_coverage` does not fail it as `uncovered`.
 - DOCTOR-CAP-12: Doctor shall ship the spike-report fix as one classification rule and leave `check_coverage`'s fail-closed default for other files unchanged.
 - DOCTOR-CAP-13: Doctor shall report when `pixi.toml`'s declared `bmad-method` floor and the installed BMAD version disagree.
 - DOCTOR-CAP-14: Doctor shall report, from one live npm registry query, when the installed `bmad-method` core is behind the latest published upstream release.
@@ -262,3 +262,4 @@ pyforge-doctor, converted from its v6 planning folder.
 - Decision: 2026-12-26 — canonical alignment: the ticket's lines take the ruled names; the memlog holds the decision.
 - Decision: 2026-12-26 — DOCTOR-CAP-117 and DOCTOR-CAP-118 are minted with Epic 91 for the name check and the record check, on the operator's ruling "Add the Story". Their four files join this ticket's surface.
 - Decision: 2026-12-26 — the lines of DOCTOR-CAP-117 and DOCTOR-CAP-118 follow what the independent reviews of Story 91.1 found; the memlog holds the decision.
+- Decision: 2026-12-27 — DOCTOR-CAP-11 and DOCTOR-REQ-16 name the initiative-folder spike report the v7 store keeps; the memlog holds the decision.

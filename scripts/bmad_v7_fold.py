@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Fold each station's Specs into its v7 initiative, repair every id, and write the capability id map.
 
-steward Story 164.4 (STEWRD-CAP-195). The step after `scripts/bmad_v7_convert.py` (Story 164.3): run it
-with `bmad_v7_convert.py --fold`, or alone once the conversion has run. Upstream's fold (`migrate_v6.py
+steward Story 164.4 (STEWRD-CAP-195). The conversion that preceded this fold has left the tree. Upstream's fold (`migrate_v6.py
 --fold-specs`, `.agents/skills/bmad/scripts/`) is called as shipped and never copied; this script prepares its
 input and repairs its output. A run copies the store and the map aside, folds in place, and writes them back from
 the copy when any initiative it names is refused. For each station initiative under `_bmad-output/program-pyforge/tickets/`, in the order
@@ -36,10 +35,12 @@ itself (a named exemption of marshal's guard on `program-pyforge`, `initiative-p
 `method/scripts/tickets.py`).
 
     python scripts/bmad_v7_fold.py --root . [--station <name> ...] [--id-form prefix|fold|plain]
-    python scripts/bmad_v7_fold.py --root . --check --before <revision or folder> [--station <name> ...]
     python scripts/bmad_v7_fold.py --root . --repair [--station <name> ...]
     python scripts/bmad_v7_fold.py --root . --append-row <PREFIX>-CAP-<n> [--append-row <PREFIX>-CAP-<n> ...]
     python scripts/bmad_v7_fold.py --root . --ship <PREFIX>-CAP-<n> [--ship <PREFIX>-CAP-<n> ...]
+
+`--check` and the guild step left with `bmad_v7_fold_check.py` and `bmad_v7_fold_guild.py`. `--append-row` and
+`--ship` stay the live modes AGENTS.md names.
 
 `--repair` reads only the tree, the map's `cited_as` forms and the homes records under `migration-v6-v7/`: a
 qualified or continued v6-form citation the map lists takes its prefixed id, a bare one only in a plan (judgment
@@ -159,7 +160,7 @@ REQ_LINE = re.compile(r"^- R(?P<m>\d+) \((?P<src>CAP-\d+|FR-[^)]*)\):(?P<text>.*
 EPIC_REQ = re.compile(r"^- R(?P<k>\d+) \(parent R(?P<r>\d+)\):(?P<text>.*)$")
 COVERS_TOML = re.compile(r"^covers = \[(?P<body>[^\]]*)\]$", re.MULTILINE)
 DONE_WHEN = re.compile(r"^(- Every story of this epic is done and requirements )(?P<ids>.+?)( hold\.)$", re.MULTILINE)
-OWN_CAPS = r"((?:CAP-\d+)(?:\s*(?:,|and|,\s*and)\s*CAP-\d+)*)"  # bmad_v7_convert.py `own_caps`, J13
+OWN_CAPS = r"((?:CAP-\d+)(?:\s*(?:,|and|,\s*and)\s*CAP-\d+)*)"  # judgment J13's own-capability form
 FR_AD = re.compile(r"\*\*FR/AD:\*\*\s*([^\n]*)")
 LOCATION = re.compile(r"^\s*(?:-\s+)?location:")
 # a bare id an arrow points at: a PRD line's `← CAP-n`, a re-key's `→ CAP-n`
@@ -1863,8 +1864,7 @@ def main(argv: list[str] | None = None) -> int:
     stations = sorted(args.station or STATIONS)
     try:
         if args.check:
-            check = load_module(Path(__file__).with_name("bmad_v7_fold_check.py"), "bmad_v7_fold_check")
-            return int(check.main(["--root", str(root), "--before", args.before, *sum((["--station", s] for s in stations), [])]))
+            raise Refusal("the fold check left with scripts/bmad_v7_fold_check.py")
         if args.repair:
             print(json.dumps(repair(root, stations if args.station else [*STATIONS, "guild"]), indent=1, sort_keys=True))
             return 0
@@ -1874,10 +1874,9 @@ def main(argv: list[str] | None = None) -> int:
         if args.ship:
             print(json.dumps({"shipped": ship_markers(root, args.ship)}, indent=1, sort_keys=True))
             return 0
-        summary = run(root, [s for s in stations if s != "guild"], args.id_form)
         if "guild" in stations:
-            guild = load_module(Path(__file__).with_name("bmad_v7_fold_guild.py"), "bmad_v7_fold_guild")
-            summary["guild"] = guild.run(root, args.id_form, sys.modules[__name__])
+            raise Refusal("the guild fold left with scripts/bmad_v7_fold_guild.py")
+        summary = run(root, [s for s in stations if s != "guild"], args.id_form)
     except Refusal as exc:
         print(f"refused: {exc}", file=sys.stderr)
         return 1

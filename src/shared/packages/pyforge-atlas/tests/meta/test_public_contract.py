@@ -6,7 +6,7 @@ feature-flag key, every environment variable and every exit code the package has
 from the code, never declared here, and every derived name must appear as a code token in its own section of
 ``contract.md``:
 
-- verbs: Kedro's project command group (``__main__.discover_cli_verbs``) plus the first-token flags ``main``
+- verbs: Kedro's project command group (``engine_kedro.discover_cli_verbs``) plus the first-token flags ``main``
   answers before Kedro loads (``--version``);
 - options: each Click command's params for the Kedro group, and the literal ``add_argument`` names of every
   ``python -m`` entry point under ``src/`` and every ``tools/`` script;
@@ -243,7 +243,7 @@ def missing_by_entry(derived: Mapping[str, set[str]], blocks: Mapping[str, set[s
 
 
 def derive_verbs() -> set[str]:
-    from pyforge.atlas.__main__ import discover_cli_verbs
+    from pyforge.atlas.engine_kedro import discover_cli_verbs
 
     verbs = {f"pyforge atlas {name}" for name in discover_cli_verbs()}
     main = _module(_package_dir() / "__main__.py").functions["main"]
@@ -270,7 +270,7 @@ def derive_options() -> dict[str, set[str]]:
     import click
     from kedro.framework.cli.project import project_group
 
-    from pyforge.atlas.__main__ import discover_cli_verbs
+    from pyforge.atlas.engine_kedro import discover_cli_verbs
 
     options: dict[str, set[str]] = {}
     for verb in sorted(discover_cli_verbs()):

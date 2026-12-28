@@ -221,11 +221,10 @@ _TICKETS_TOML = "tickets.toml"
 
 
 def ticket_initiative(repo_root: Path, slug: str) -> Path | None:
-    """The station's initiative folder in the canonical checkout when the ticket tree holds it, else ``None`` (a
-    checkout from before the move, whose dispatch still reads a tracked v6 story spec). Marshal Stories 139.4 and
-    139.2: the tree decides, no flag. The initiative holds the station's tickets when it holds a breakdown -- its own
-    ``tickets/tickets.toml`` or an epic's -- since ``tickets.py find`` resolves a reference only through one; a folder
-    with none (a plan written before any breakdown) leaves the v6 path in place."""
+    """The station's initiative folder in the canonical checkout when the ticket tree holds it, else ``None``.
+    Marshal Stories 139.4 and 139.2: the tree decides, no flag. The initiative holds the station's tickets when it
+    holds a breakdown -- its own ``tickets/tickets.toml`` or an epic's -- since ``tickets.py find`` resolves a
+    reference only through one. A folder with none is refused; dispatch reads no v6 story spec."""
     try:
         folder = planning_store.initiative_dir(canonical_repo_root(repo_root), slug)
     except planning_store.PlanningStoreError:
@@ -306,17 +305,27 @@ def resolve_story_spec_path(repo_root: Path, slug: str, story: str) -> Path | No
 
 
 def story_spec_rel_path(repo_root: Path, slug: str, story: str) -> str | None:
-    """A story's tracked spec path as a repo-relative POSIX string (Story 79.1) -- the path half of
-    ``spec_text_at_ref``, for a caller that publishes the spec rather than reads it.
+    """A story's tracked file path as a repo-relative POSIX string (Story 79.1) -- the path half of
+    ``spec_text_at_ref``, for a caller that publishes the file rather than reads it.
 
-    Resolves against ``repo_root``'s LOCAL working tree through ``resolve_story_spec_path`` and
-    performs no writes. ``None`` when ``story`` does not parse as a story key, no local candidate
-    resolves, or the resolved path is not under ``repo_root``."""
-    path = resolve_story_spec_path(repo_root, slug, story)
+    On a station whose initiative holds a breakdown this is the ticket's plan. A station whose initiative holds no
+    breakdown has none. A slug that names no station still resolves a v6 story spec. ``None`` when ``story`` does
+    not parse, no file resolves, or the resolved path is not under ``repo_root``."""
+    root = canonical_repo_root(repo_root)
+    if ticket_initiative(repo_root, slug) is not None:
+        row = ticket_row(repo_root, slug, story)
+        path = row.plan if row is not None else None
+    else:
+        try:
+            planning_store.initiative_dir(root, slug)
+        except planning_store.PlanningStoreError:
+            path = resolve_story_spec_path(repo_root, slug, story)
+        else:
+            path = None
     if path is None:
         return None
     try:
-        return path.relative_to(canonical_repo_root(repo_root)).as_posix()
+        return path.relative_to(root).as_posix()
     except ValueError:
         return None
 
@@ -402,23 +411,21 @@ def rewrite_worktree_spec_status_for_bmad_build_auto(text: str) -> tuple[str, di
 
 
 def expected_story_spec_glob(repo_root: Path, slug: str, story: str) -> str | None:
-    """The tracked spec glob operators must author (Story 28.19, CAP-2).
+    """The ticket file operators must author (Story 28.19, CAP-2).
 
-    Returns a repo-root-relative ``spec-<e>-<n>-*.md`` path under the
-    station's ``planning-artifacts/specs/`` tree, or ``None`` when ``story``
-    does not parse as a story key.
+    Returns the station initiative's ticket plan glob, or ``None`` when ``story`` does not parse as a story key
+    or ``slug`` names no station.
     """
     try:
-        key = normalize(story)
-    except ValueError:
+        normalize(story)
+        initiative = planning_store.initiative_dir(canonical_repo_root(repo_root), slug)
+    except ValueError, planning_store.PlanningStoreError:
         return None
-    specs = planning_specs_dir(repo_root, slug)
-    rel_root = canonical_repo_root(repo_root)
     try:
-        rel_specs = specs.relative_to(rel_root)
+        rel = initiative.relative_to(canonical_repo_root(repo_root))
     except ValueError:
-        rel_specs = specs
-    return f"{rel_specs.as_posix()}/spec-{render_filename_slug(key)}-*.md"
+        rel = initiative
+    return f"{rel.as_posix()}/tickets/**/*-plan.md"
 
 
 _DIFFICULTY_RE = re.compile(r"^difficulty:\s*['\"]?([A-Za-z0-9_-]+)['\"]?\s*$", re.MULTILINE)

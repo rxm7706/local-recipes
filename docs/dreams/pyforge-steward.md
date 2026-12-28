@@ -13646,3 +13646,69 @@ So:
 Out of scope: syncing Claude memory (the entry above), and everything the product's Dream holds.
 
 Owner `spec-pyforge-steward` (STEWRD-CAP-217, Epic 211; a Spec unit `pyforge-machine-setup` joins the station).
+
+## 2026-12-27 — Every station's commands run from the session default, follow one contract, and the cheat sheet lists them all
+
+The operator, reading the station cheat sheet the same day: "the station cheat sheet - not having all the commands is not
+helpful", and "we should figure out how to fix it, update it and make a real cheat sheet". Then: "is it strange that
+pyforge-warden and pyforge-atlas need a full enviornment for their CLI - while all the rest need only the thin pyforge-guild -
+is a redesign needed", and "since we are making changes to CLIs - we should do the required analysis, research, design and
+architecture overview to fix all CLI, MCP and the cheapseeet". The lead measured the surface: ten console scripts with 185 leaf
+commands, eleven MCP servers, and a cheat sheet that showed seven top-level help blocks and no leaf, no MCP tool, and a
+placeholder for warden and atlas. From `pyforge-guild`, `pyforge warden` and `pyforge atlas` exit 2.
+
+The operator approved the design on 2026-12-27 and ruled on each choice:
+
+- **Warden's runtime joins `pyforge-guild`.** Its reason to stay out (a 2026-09-16 clash of `osv-scanner` ranges with the old
+  factory environment) no longer holds: warden and the guild share the `estate` solve group, and the lock moves no version.
+- **The front door runs a roster station that is not installed here in that station's own environment,** as a kill switch that
+  is on unless the flags tree turns it off ("on_guarded"): only an environment already installed, `--frozen`, the station's exit
+  code passed through, one line naming the environment, never a second re-run.
+- **Atlas's command line loads without Kedro,** and Atlas's heavy run-dependencies leave its package ("split"), so the guild
+  carries its front alone; the work still runs in `-e pyforge-atlas`.
+- **One command contract, held by a check:** `<station> <verb>` or `<station> <noun> <verb>`, which every command already
+  follows, and every command takes `--format text|json` with `--json` as its alias, but for a command whose output is another
+  program's. All of it in pull request 60, the roughly seventy commands that lack the flags included ("why not do them both
+  here -- making things consistent for CLI, MCP and the station is good cleanup while we are touching CLI, MCP and
+  Enviornments right now").
+- **The cheat sheet lists every command of every station and every MCP server's tools,** rendered live in `pyforge-guild`.
+
+Not changed: no command is renamed; all of Atlas does not join the guild (the operator's decision of 2026-09-28 stands).
+
+Owner `spec-pyforge-steward` (UNIFY-CAP-5, Epic 22) for the guild and the contract; the front door's re-run is marshal's
+(CORE-CAP-11), Atlas's front is atlas's, each station's flags its own, and the cheat sheet doctor's (DOCTOR-CAP-84, Epic 30).
+Each station's Dream records its part.
+
+## 2026-12-28 — One command contract: where it runs, how it reads atlas, and its three Stories
+
+The operator ruled on 2026-12-28 on the three choices the contract of 2026-12-27 left open:
+
+- **It runs where every station is installed.** The parity matrix and the grammar and output checks walk the live command
+  trees, one fresh child process per console script, in a test module under `tests/scripts` that `pyforge-guild` runs (the
+  `scripts-lib-test` lane). The core meta-test that read `add_parser` calls from source in `-e pyforge-core`, which carries no
+  station, is removed, and its citations move with it.
+- **Atlas is read through its own table.** The walker reads a front that prints a fixed listing through one small named hook,
+  atlas's verb table, not by parsing the text it prints; `PREPARATORY_UNINTROSPECTABLE` ends.
+- **Three Stories under Epic 22.** 22.3 moves the walker into `pyforge.core.cli_tree` and rests the parity matrix on it; 22.4
+  holds the grammar; 22.5 holds the output flags, starting from a list of the commands that lack them, which only shrinks as
+  each station's Story converts its own.
+
+Owner `spec-pyforge-steward` (UNIFY-CAP-5, Epic 22, Stories 22.3 to 22.5; no requirement changes).
+
+## 2026-12-28 — Every station command answers in JSON: four conversion Stories
+
+The output check of Story 22.5 starts from 72 commands that take neither `--format text|json` nor `--json` (marshal 5,
+scribe 9, herald 18, steward 39, doctor 1). The operator ruled on 2026-12-27 that the conversions land in the same pull
+request as the check. They come as one Story per station, under Epic 22, so one command contract stays under one
+requirement line:
+
+- **Each leaf gains both spellings.** On an argparse station the leaf gains `--format text|json`, and the station's
+  `align_json_options` call (steward Story 144.1) gives it `--json`; a station that does not call it yet starts to. A
+  typer station declares both.
+- **Its JSON is the data its text prints**, as one object, and a test per leaf holds it parseable with its keys named.
+- **Its text output stays byte-identical**: refusal and finding text is quoted elsewhere.
+- **Its rows leave the known-gaps list** in the same Story, which the check holds.
+
+Marshal is 22.6, scribe 22.7, herald 22.8 and steward 22.9. Doctor's one command goes with its cheat-sheet Story, 30.7.
+
+Owner `spec-pyforge-steward` (UNIFY-CAP-5, Epic 22, Stories 22.6 to 22.9; no requirement changes).

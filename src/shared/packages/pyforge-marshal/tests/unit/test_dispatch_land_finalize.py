@@ -16,6 +16,7 @@ import pytest
 from pyforge.core.planning_store import initiative_dir
 from pyforge.core.process import ProcessError, ProcessResult
 from pyforge.testing_kit.flags import flag_states, flagd_tree
+from ticket_dispatch_fixture import seed_ticket, write_plan
 
 from pyforge.marshal.adapters.fs_local import FsError, LocalFs
 from pyforge.marshal.adapters.vcs_git import VcsCommandError
@@ -606,10 +607,10 @@ def _write_feed_79(root: Path, text: str = _FEED_BACKLOG_79) -> Path:
 
 
 def _write_tracked_spec_79(root: Path, text: str = _TRACKED_SPEC_79, name: str = _SPEC_NAME_79) -> Path:
-    path = root / "_bmad-output" / "projects" / _SLUG_79 / "planning-artifacts" / "specs" / name
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text, encoding="utf-8")
-    return path
+    story = name.removeprefix("spec-").removesuffix(".md")
+    plan = seed_ticket(root, _SLUG_79, story, status="done", plan_text=text)
+    write_plan(plan, text)
+    return plan
 
 
 class _Plan79:
@@ -862,9 +863,11 @@ def _frr_ledger_path(root: Path) -> Path:
 
 
 def _frr_setup(root: Path, ledger: str | None = _FRR_BASE_LEDGER, *, spec: bool = True) -> Path:
-    """The primary checkout's own files: the story's tracked spec (so the path resolves locally) and the ledger."""
+    """The primary checkout's own files: the story's ticket plan (so the path resolves locally) and the ledger."""
+    global _FRR_SPEC_REL
     if spec:
-        _write_tracked_spec_79(root, text=_FRR_SPEC, name=_FRR_NAME)
+        plan = _write_tracked_spec_79(root, text=_FRR_SPEC, name=_FRR_NAME)
+        _FRR_SPEC_REL = plan.relative_to(root).as_posix()
     path = _frr_ledger_path(root)
     if ledger is not None:
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -923,7 +926,7 @@ def test_finalize_publishes_one_followup_review_row_for_a_flagged_landing(tmp_pa
     assert published.startswith(_FRR_BASE_LEDGER)
     assert published.count(f"### {_FRR_ID}:") == 1
     row = published[len(_FRR_BASE_LEDGER) :]
-    assert f"- source_spec: `planning-artifacts/specs/{_FRR_NAME}`" in row
+    assert f"- source_spec: `{_FRR_SPEC_REL}`" in row
     assert f"  location: {_FRR_SPEC_REL}" in row
     assert "  origin: dispatch-followup-review" in row
     assert "  severity: low" in row
@@ -1442,7 +1445,9 @@ def test_against_real_git_the_row_is_published_onto_origin_mains_ledger_while_th
     _git_79(tmp_path, "clone", str(origin), str(landing))
     _configure_git_79(landing)
     remote_ledger = stale + _FRR_CONCURRENT_ROW
-    for rel, text in ((_SPEC_REL_79, flagged), (twin_rel, _DONE_LEDGER_79), (ledger_rel, remote_ledger)):
+    spec_rel = _write_tracked_spec_79(landing, text=flagged).relative_to(landing).as_posix()
+    _git_79(landing, "add", spec_rel)
+    for rel, text in ((twin_rel, _DONE_LEDGER_79), (ledger_rel, remote_ledger)):
         (landing / rel).parent.mkdir(parents=True, exist_ok=True)
         (landing / rel).write_text(text, encoding="utf-8")
         _git_79(landing, "add", rel)
@@ -1469,7 +1474,7 @@ def test_against_real_git_the_row_is_published_onto_origin_mains_ledger_while_th
     assert published.startswith(remote_ledger.rstrip("\n"))
     assert "### DW-CONCURRENT-1:" in published
     assert published.count("### DW-FRR-79-1:") == 1
-    assert "  origin: dispatch-followup-review" in published and f"  location: {_SPEC_REL_79}" in published
+    assert "  origin: dispatch-followup-review" in published and f"  location: {spec_rel}" in published
     assert _git_79(origin, "rev-parse", "main~1").strip() == landing_sha
     assert _git_79(origin, "diff", "--name-only", "main~1", "main").split() == [ledger_rel]
     assert _observation_79(primary)["followup_review_promoted_id"] == "DW-FRR-79-1"
@@ -1839,7 +1844,7 @@ def test_against_real_git_the_closure_is_published_onto_origin_mains_ledger(tmp_
     from pyforge.marshal.core import deferred_work
 
     candidate = deferred_work.followup_review_candidate(
-        reviewed.replace("recommended: false", "recommended: true"), normalize("79.1"), _SPEC_REL_79
+        reviewed.replace("recommended: false", "recommended: true"), normalize("79.1"), "plan"
     )
     assert candidate is not None
     open_row = deferred_work.render_followup_review_entry(candidate, promoted_date="2026-09-28")
@@ -1862,7 +1867,9 @@ def test_against_real_git_the_closure_is_published_onto_origin_mains_ledger(tmp_
     landing = tmp_path / "landing"
     _git_79(tmp_path, "clone", str(origin), str(landing))
     _configure_git_79(landing)
-    for rel, text in ((_SPEC_REL_79, reviewed), (twin_rel, _DONE_LEDGER_79), (ledger_rel, remote_ledger)):
+    spec_rel = _write_tracked_spec_79(landing, text=reviewed).relative_to(landing).as_posix()
+    _git_79(landing, "add", spec_rel)
+    for rel, text in ((twin_rel, _DONE_LEDGER_79), (ledger_rel, remote_ledger)):
         (landing / rel).parent.mkdir(parents=True, exist_ok=True)
         (landing / rel).write_text(text, encoding="utf-8")
         _git_79(landing, "add", rel)
