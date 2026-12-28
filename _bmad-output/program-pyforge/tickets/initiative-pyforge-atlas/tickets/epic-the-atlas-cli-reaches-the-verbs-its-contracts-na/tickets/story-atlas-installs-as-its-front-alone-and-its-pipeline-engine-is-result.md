@@ -24,6 +24,8 @@ the guild thin, "go"; and, that evening, the Kedro launch moved into one adapter
 | Readers of member dependencies read extras | `scripts/llms_full_check.py` (`station_run_deps`), `scripts/pin_policy_lib.py` (`station_package_ranges`), steward `test_atlas_environments_lock.py` | `tests/scripts/test_llms_full_check.py`, `tests/scripts/test_pin_policy_check.py` (both new tests red first); `llms-full-check`, `pin-policy-check` | exit 0 each (`llms-full-check` was 1 after the split) |
 | Live | — | `pixi run --frozen -e pyforge-guild pyforge-atlas --help`; `… pyforge atlas run --help` | exit 0 listing `ipython`, `package`, `run`; the verb re-runs in `-e pyforge-atlas` with one stderr line |
 | Suites | — | `pyforge-atlas-test`, `pyforge-atlas-live-test` in `-e pyforge-atlas`; `pyforge-steward-test`, `pyforge-steward-live-test` in `-e pyforge-steward`; `lint-types` | exit 0 each, but steward's live half reds `test_capability_ledger_live.py` (rule 7) for ATLAS-CAP-74 and CORE-CAP-18 until Stories 33.3 and 71.2 read done |
+| The lock installs from a clean clone | — | `pixi install --locked -e pyforge-guild` and `-e pyforge-atlas` in a `git clone --shared` at `3d58bbb9e` | exit 0 each |
+| Generated pages | — | `docs_station_cli.py --check` and `docs-currency-check` after the build | exit 1 and 2: the cheat sheet still said atlas is not on PATH in the guild, and the roadmap lacked ATLAS-CAP-74; both regenerated in `77903a5c8`, then exit 0 each |
 
 ## Review
 
