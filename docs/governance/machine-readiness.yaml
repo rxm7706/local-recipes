@@ -223,7 +223,7 @@ checks:
     class: usable
     severity: required
     needs: [env-guild]
-    what: the Guild station CLIs answer (steward, marshal, scribe, herald, doctor, mason).
+    what: the Guild station CLIs answer (steward, marshal, scribe, herald, doctor, mason, warden, atlas's front).
     probe:
       - {kind: command, env: pyforge-guild, argv: [steward, --version]}
       - {kind: command, env: pyforge-guild, argv: [marshal, --version]}
@@ -231,6 +231,8 @@ checks:
       - {kind: command, env: pyforge-guild, argv: [herald, --version]}
       - {kind: command, env: pyforge-guild, argv: [pyforge, doctor, --version]}
       - {kind: command, env: pyforge-guild, argv: [pyforge, mason, self-check]}
+      - {kind: command, env: pyforge-guild, argv: [warden, --version]}
+      - {kind: command, env: pyforge-guild, argv: [pyforge, atlas, --version]}
     remedy:
       command: pixi install --frozen -e pyforge-guild
       who: agent

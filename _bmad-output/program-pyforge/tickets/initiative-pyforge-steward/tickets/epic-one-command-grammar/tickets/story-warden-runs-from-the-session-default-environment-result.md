@@ -16,7 +16,7 @@ steward Dream's entry of that date). `T` is `src/shared/packages/pyforge-steward
 | --- | --- | --- | --- |
 | The guild carries warden | `pixi.toml:975-978` | `T:41`, `T:57`, run red before the change (3 failed, 2 passed), then `pixi run --frozen -e pyforge-steward python -m pytest -m live_tree T` | 5 passed |
 | The lock agrees | `pixi.lock`, re-locked with `pixi lock` (pixi 0.87.0) | `T:49`; a per-environment comparison of the lock's package sets before and after | Only `default` and `pyforge-guild` gain packages (13 on linux-64, 12 on osx-arm64-min and win-64: pyforge-warden, deptry, osv-scanner, cyclonedx-python-lib and their dependencies); no package leaves or changes version in any environment |
-| `pyforge warden` answers in the session default | the router, unchanged | `pixi run --frozen -e pyforge-guild pyforge warden --help`; `… warden scan --help`; `… pyforge --help` | exit 0, 0 (2 and 127 before); the router lists warden under stations and only atlas as not installed |
+| `pyforge warden` answers in the session default | the router, unchanged | `pixi run --frozen -e pyforge-guild pyforge warden --help`; `… warden scan --help`; `… pyforge --help` | exit 0, 0 (2 and 127 before) and 2, the router's usage exit; the router lists warden under stations and only atlas as not installed (none since atlas Story 33.3) |
 | Doctor's warden seam evaluates | `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/warden.py:84`, unchanged | `pixi run --frozen -e pyforge-guild doctor check --json` | warden's own checks report (deptry and osv-scanner ok, osv-db fail: no offline database on this machine); before, one finding said warden was absent. Exit 2 either way. No detector reads this seam (`scripts/detectors.py`, `docs/reference/detectors.md`), so `detectors-ci` does not move |
 | `environment.yaml` | regenerated | `pixi workspace export conda-environment -e build` | byte-identical: it exports the `build` feature, which this change does not touch |
 | Generated pages | `docs/reference/station-cheat-sheet.md`, `docs/reference/roadmap.md`, the env matrix of `docs/dreams/pyforge-unifying-strategy.md` | `docs-station-cli`, `docs-roadmap`, `python scripts/pixi_env_matrix.py --update --dream docs/dreams/pyforge-unifying-strategy.md` | the cheat sheet prints warden's help in place of its placeholder; the matrix reads 325 packages for `default` and 337 for `pyforge-guild` |
@@ -46,4 +46,17 @@ too, so each answer states today's guild:
 | `scripts/deck_facts.py:436-437` says atlas and warden are not in the Guild env | low | the aside dropped |
 | `.agents/memory/feedback/never-importorskip-a-station-module-in-repo-scripts-tests.md` and its hub line say the guild lacks atlas and warden | low | corrected to atlas's engine; the record gains its Enforcement line, its kept-list row goes and `KEPT_ROW_LIMIT` falls to 272 |
 
-Owed: review 3 by a session that did not build this Story.
+**Review 3, 2026-12-27, an independent session: FAIL.** Every verify clause, every earlier answer and every check
+command held; one more page split the stations by environment. Each finding and what it got:
+
+| Finding | Severity | Answer |
+| --- | --- | --- |
+| `docs/how-to/station-cli-operations.md:42-43` runs six stations in the guild and atlas and warden in their own | medium | one line: any of the eight stations in `-e pyforge-guild` |
+| `docs/governance/machine-readiness.yaml` `station-clis` probes six guild CLIs, none for warden or atlas; `docs/tutorials/onboard-a-machine.md:136` samples the same | low | the row probes `warden --version` and `pyforge atlas --version` in the guild too (both exit 0); the sample shows them; `station-clis-own-env` stays for their own environments |
+| `tests/scripts/test_json_output_spellings.py:5` lists six stations as the guild's | low | the guild carries all eight; the file names the five parsers it builds |
+| `src/shared/packages/pyforge-core/tests/unit/test_dispatch.py:63` calls `GUILD_FIVE` the guild | low | now a synthetic five-station map |
+| This file's row for `pyforge warden` gives two exit codes for three commands | low | `pyforge --help`'s 2, its usage exit, added |
+
+The sweep after it also found `pixi.toml`'s guild banner listing six stations; it now says all eight.
+
+Owed: review 4 by a session that did not build this Story.

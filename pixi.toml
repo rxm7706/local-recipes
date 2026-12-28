@@ -953,7 +953,7 @@ cmd = "python -m pytest tests/scripts -q -n auto --dist loadgroup"
 # --- pyforge-guild: the Guild's session environment (steward Story 63.1, STEWRD-CAP-5) ---
 # The DEFAULT environment for every agent and harness doing planning-chain work -- Claude,
 # Cursor (IDE + Cloud Agents), Copilot, Gemini, Marshal dispatch/loop. Carries the current
-# state of PyForge (core, doctor, marshal, steward, herald, scribe, mason, testing-kit) and NOTHING
+# state of PyForge (core, all eight stations -- atlas as its front alone -- and testing-kit) and NOTHING
 # of the recipe factory, which runs in `cfe` (steward Story 159.2; `local-recipes` is the operator's
 # personal lab and runs no task). Tasks MOVE, never duplicate (Spec Constraint CAP-5): a task name
 # exists in one feature. Deps live HERE, not in guild-tasks -- see the banner at the task blocks.

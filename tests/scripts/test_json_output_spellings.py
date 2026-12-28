@@ -2,8 +2,8 @@
 
 ``pyforge.core.cli_output.align_json_options`` gives a parser that accepts ``--json`` the twin ``--format {text,json}``
 and the reverse. Each station calls it once on its built parser. This file holds the result on the real parsers, each
-where its package is installed (the guild environment carries doctor, herald, marshal, mason, steward and warden;
-warden's own suite holds warden, in ``tests/meta/test_json_output_spellings.py``): no parser may accept exactly one of the two
+where its package is installed (the guild environment carries all eight stations; this file builds doctor's, herald's,
+marshal's, mason's and steward's, and warden's own suite holds warden, in ``tests/meta/test_json_output_spellings.py``): no parser may accept exactly one of the two
 spellings, every twin writes the destination of the option it mirrors, and no abbreviation that resolved before the
 twins were added turns ambiguous.
 """

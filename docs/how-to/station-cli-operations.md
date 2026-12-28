@@ -39,8 +39,7 @@ pixi run -e pyforge-guild pyforge steward keys list
 Each station defines its own duties (subcommands). To see what a station can do, run its root help command:
 
 ```bash
-pixi run -e pyforge-guild pyforge <station> --help        # doctor, herald, marshal, mason, scribe, steward
-pixi run -e pyforge-<station> pyforge <station> --help    # atlas, warden
+pixi run -e pyforge-guild pyforge <station> --help        # any of the eight stations
 ```
 
 For example, `pixi run -e pyforge-guild pyforge mason --help` lists `recipe` (new / validate / build / diagnose / optimize / scan / submit / update, wrapping `conda-forge-expert`), `package`, `environment` and `self-check` (Mason's own diagnosis; `doctor` is the fleet doctor station's name).

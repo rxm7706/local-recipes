@@ -60,7 +60,7 @@ MAP = {
     "marshal": "marshal",
 }
 
-# Guild env without atlas, mason, or warden (marshal Story 71.1).
+# A synthetic five-station map, without atlas, mason or warden (marshal Story 71.1).
 GUILD_FIVE = {
     "doctor": "doctor",
     "herald": "herald",
