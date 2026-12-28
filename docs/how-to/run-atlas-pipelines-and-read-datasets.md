@@ -25,7 +25,7 @@ Use the `pyforge atlas` CLI to build atlas's conda-forge intelligence datasets o
 - You are changing atlas's code. Read `src/shared/packages/pyforge-atlas/AGENTS.md` first; it holds the subtree's own rules.
 
 :::note
-**Prerequisites.** Run every command from the repository root. Atlas lives in its own pixi environment, `-e pyforge-atlas`; the session default `pyforge-guild` does not carry it, and `pyforge atlas …` there runs the command in `-e pyforge-atlas` when that environment is installed. A pipeline run writes under the data root and may fetch public sources, so run one in your own worktree, not as a read-only check.
+**Prerequisites.** Run every command from the repository root. Atlas's pipelines run in its own pixi environment, `-e pyforge-atlas`, which installs `pyforge-atlas` with its pipeline engine, the `kedro` extra. The session default `pyforge-guild` carries atlas's front alone: `pyforge atlas --help` answers there, and a verb runs in `-e pyforge-atlas` when that environment is installed. A pipeline run writes under the data root and may fetch public sources, so run one in your own worktree, not as a read-only check.
 :::
 
 ## Steps

@@ -20,8 +20,13 @@ repository root.
 ## CLI verbs
 
 `pyforge atlas …` is the unified dispatch onto the console script `pyforge-atlas`
-(`pyforge.atlas.__main__:main`, also `python -m pyforge.atlas`). `--version` is answered first; any other argv goes
-to Kedro's project command group, which `__main__.discover_cli_verbs` reads. Each command runs with the member as its
+(`pyforge.atlas.__main__:main`, also `python -m pyforge.atlas`). `--version` is answered first. Without the `kedro`
+extra (a plain `pyforge-atlas` install, as in `-e pyforge-guild`; Story 33.3, ATLAS-CAP-74) the front, `cli_front.py`,
+answers `--help` and the bare listing from its verb table, which a test holds to Kedro's, and runs a verb in
+`-e pyforge-atlas` through the front door's re-run (CORE-CAP-18, kill switch `pyforge.marshal.front_door_rerun`), or
+refuses with exit `2` naming that command and `pyforge-atlas[kedro]`. With the extra, any other argv goes through the
+one adapter that imports Kedro, `engine_kedro.py`, to Kedro's project command group, which
+`engine_kedro.discover_cli_verbs` reads. Each command runs with the member as its
 working directory, and the caller's directory comes back afterwards, so a relative path passed to `run` resolves
 against the member. A bare `pyforge atlas` lists the commands and runs nothing.
 
@@ -381,7 +386,7 @@ nothing synced, `4` on a local read or write error. Every argparse entry point a
 
 | Entry point | Codes | Meaning |
 |---|---|---|
-| `pyforge atlas` | `0` `1` `2` | `0` success, and `--version`; `2` a kill-switch refusal before Kedro runs; otherwise Click's own codes (`1` a failed or aborted command, `2` usage). |
+| `pyforge atlas` | `0` `1` `2` | `0` success, and `--version`; `2` a kill-switch refusal before Kedro runs, or, without the `kedro` extra, an unknown verb or a verb that cannot re-run in `-e pyforge-atlas` (a re-run returns that run's code); otherwise Click's own codes (`1` a failed or aborted command, `2` usage). |
 | `python -m pyforge.atlas.trending_candidates` | `0` `1` `2` | `1` a bad filter value or a closed stdout pipe; `2` any other error; each failure but the closed pipe is one stderr line. |
 | `python -m pyforge.atlas.trending_candidates.handoff_main` | `0` `1` `2` `130` | `1` an ineligible candidate, a missing or failing health screen, or a dataset not yet ingested; `2` any other error. |
 | `python -m pyforge.atlas.query_plane_boot` | `0` `1` `2` `130` | `1` a typed refusal (a second writer, or `duckdb-server` not provisioned); `130` also on SIGTERM while supervising. |

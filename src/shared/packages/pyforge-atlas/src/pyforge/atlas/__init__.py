@@ -1,12 +1,17 @@
 """pyforge-atlas
 
 Importing this package (or any of its submodules) pins pandas' process-wide
-``future.infer_string`` option to ``False`` — see AUD-ATLAS-011 below.
+``future.infer_string`` option to ``False`` — see AUD-ATLAS-011 below — wherever
+pandas is installed. A plain install, without the ``kedro`` extra, has no pandas
+and nothing to pin (Story 33.3, ATLAS-CAP-74).
 """
 
 import warnings
 
-import pandas as _pd
+try:
+    import pandas as _pd
+except ImportError:
+    _pd = None
 
 # AUD-ATLAS-011: pandas 3.0's default `str` dtype uses `NaN` as its missing-value sentinel
 # instead of `None`, breaking None-identity (dict-key lookups, `is None`, `in` membership)
@@ -20,15 +25,16 @@ import pandas as _pd
 # not necessarily survive a future pandas release, per its own docstring) -- guard against
 # that so a routine dependency bump degrades to the pre-fix pandas-3.0 default rather than
 # crashing this package's import.
-try:
-    _pd.set_option("future.infer_string", False)
-except _pd.errors.OptionError, ValueError:  # pragma: no cover - only if a future pandas removes/locks it
-    warnings.warn(
-        "pyforge.atlas could not pin pandas' future.infer_string option off; "
-        "string-like columns will use NaN (not None) as their missing-value sentinel, "
-        "re-exposing the AUD-ATLAS-011 NULL-identity regressions.",
-        RuntimeWarning,
-        stacklevel=2,
-    )
+if _pd is not None:
+    try:
+        _pd.set_option("future.infer_string", False)
+    except _pd.errors.OptionError, ValueError:  # pragma: no cover - only if a future pandas removes/locks it
+        warnings.warn(
+            "pyforge.atlas could not pin pandas' future.infer_string option off; "
+            "string-like columns will use NaN (not None) as their missing-value sentinel, "
+            "re-exposing the AUD-ATLAS-011 NULL-identity regressions.",
+            RuntimeWarning,
+            stacklevel=2,
+        )
 
 __version__ = "0.1.0"  # keep in sync with pyproject.toml / pixi.toml [package] version

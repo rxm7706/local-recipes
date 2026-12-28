@@ -23,6 +23,13 @@ and `tests/unit/test_pipeline_inventory.py` reds when the two drift (it carried
 
 ## Run
 
+A plain `pyforge-atlas` install is its front alone, on `pyforge-core`; the pipeline engine (Kedro and the libraries
+the pipelines import) is the `kedro` extra, `pyforge-atlas[kedro]` for pip and `extras = ["kedro"]` for pixi, which
+`-e pyforge-atlas` installs. Without it, `--version`, `--help` and the bare listing still answer, and a verb runs in
+`-e pyforge-atlas` or names it (Story 33.3). `cli_front.py` is that front and `engine_kedro.py` the one adapter that
+imports Kedro; `[tool.pyforge.install-split]` in `pyproject.toml` names the base modules the dependency gate holds
+to the base dependencies.
+
 `pyforge atlas …` (or the `pyforge-atlas` binary) is Kedro's project command
 group for this project: `run`, `ipython` and `package` (Story 33.1). Run it
 from the repository root, like every pixi task here (the package is

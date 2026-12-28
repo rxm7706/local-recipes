@@ -61,9 +61,23 @@ def test_guild_dependencies_comment_no_longer_excludes_warden() -> None:
     assert "pyforge-warden is deliberately NOT here" not in guild_block
 
 
-def test_guild_dependencies_comment_documents_atlas_exclusion() -> None:
-    text = (ROOT / "pixi.toml").read_text(encoding="utf-8")
-    guild_start = text.index("[feature.pyforge-guild.dependencies]")
-    guild_block = text[guild_start : text.index("\n[feature.", guild_start + 1)]
-    assert "pyforge-atlas is deliberately NOT here" in guild_block
-    assert "spec-pyforge-steward/.memlog.md" in guild_block
+def test_atlas_is_a_thin_guild_feature_dependency() -> None:
+    """Atlas Story 33.3 (ATLAS-CAP-74): `pyforge-atlas` answers in the session default as its front alone; its
+    `kedro` extra, the closure the 2026-09-28 exclusion was of, stays in `-e pyforge-atlas`."""
+    feature = _pixi()["feature"]
+    assert feature["pyforge-guild"]["dependencies"].get("pyforge-atlas") == {
+        "path": "src/shared/packages/pyforge-atlas"
+    }, "pyforge-atlas must be a [feature.pyforge-guild.dependencies] member without extras (Story 33.3)"
+    assert feature["pyforge-atlas"]["dependencies"]["pyforge-atlas"].get("extras") == ["kedro"]
+
+
+_ATLAS_ENGINE_CLOSURE = ("kedro", "kedro-datasets", "dagster", "pandas", "pyarrow", "duckdb", "ibis-framework", "vizro")
+
+
+def test_guild_lock_carries_atlas_without_its_engine() -> None:
+    """The lock agrees: the guild's linux-64 packages hold atlas, and none of its engine's closure."""
+    head = (ROOT / "pixi.lock").read_text(encoding="utf-8").split("\npackages:\n", 1)[0]
+    entries = yaml.safe_load(head)["environments"]["pyforge-guild"]["packages"]["linux-64"]
+    assert any(str(entry.get("conda_source", "")).startswith("pyforge-atlas[") for entry in entries)
+    names = {str(entry.get("conda", "")).rsplit("/", 1)[-1].rsplit("-", 2)[0] for entry in entries}
+    assert not names & set(_ATLAS_ENGINE_CLOSURE), sorted(names & set(_ATLAS_ENGINE_CLOSURE))

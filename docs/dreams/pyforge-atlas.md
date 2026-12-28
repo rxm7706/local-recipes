@@ -3189,3 +3189,14 @@ So Epic 60 has two Stories. They are built after the product's Story 177.3, whic
 Not done here: a run that Dagster starts gets no line from the counter, since Kedro's pipeline hooks do not fire for the jobs atlas defines (`DW-atlas-6-3`), and the workbench reads such a run as lost (ruling 39).
 
 Owner `spec-pyforge-atlas` (Epic 60; ATLAS-REQ-81 and ATLAS-REQ-82, under ATLAS-CAP-12).
+
+## 2026-12-27 — Atlas installs as its front alone, and its pipeline engine is an extra
+
+The operator ruled on 2026-12-27 to keep the environments as thin as they can be while every station's CLI answers where a session runs, and said atlas may one day run on a pipeline library other than Kedro, or on more than one. Until now atlas's package carried its whole engine (Kedro, Dagster, DuckDB, pandas, pyarrow, ibis, Vizro and the rest, about 257 packages and 841 MB on linux-64), so the session default could not install it at all and `pyforge-atlas` answered only in `-e pyforge-atlas`.
+
+- **The package's base is its front.** `pyforge-atlas` alone installs `pyforge-core` and a front that knows the engine's verbs, answers `--version` and `--help`, and runs a verb in `-e pyforge-atlas` when the engine is missing (the front door's re-run, CORE-CAP-18), or says how to get it where that cannot happen.
+- **The engine is an extra.** `pyforge-atlas[kedro]` adds it, as a pip extra and as a conda extra (`[package.extra-dependencies.kedro]`, pixi 0.70 and later), and `-e pyforge-atlas` installs it that way, so its lock does not move. A second engine would be a second extra beside it.
+- **The gate holds the split.** A package that names an install split in its `pyproject.toml` keeps its base modules to its base dependencies, and each conda extra matches the pip extra of the same name.
+- **The session default carries atlas thin.** `pyforge-guild` gains the front and none of the engine; the 2026-09-28 exclusion was of that closure, and it stays out.
+
+Owner `spec-pyforge-atlas` (Epic 33, Story 33.3; ATLAS-REQ-83 under ATLAS-CAP-74).

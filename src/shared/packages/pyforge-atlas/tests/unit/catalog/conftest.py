@@ -46,7 +46,7 @@ ATLAS_PKG = SRC_DIR / "pyforge" / "atlas"
 # Files exempt from the whole-package no-inline-IO scan (review-pass P3:
 # the scan is now ``ATLAS_PKG.rglob('*.py')`` minus THIS set — coverage is
 # complete by construction; a new module anywhere in the package is scanned
-# automatically). Paths are relative to ATLAS_PKG; only the five known
+# automatically). Paths are relative to ATLAS_PKG; only the six known
 # root-level framework files are exempt — subpackage __init__.py files ARE
 # scanned (they can carry imports).
 NO_INLINE_IO_EXEMPT = {
@@ -60,6 +60,10 @@ NO_INLINE_IO_EXEMPT = {
     # code, not a data-access node; its launch surface is gated explicitly by
     # tests/unit/singularity/test_one_duckdb_server_launch_site.py.
     "query_plane_boot.py",
+    # Story 33.3 (ATLAS-CAP-74): the CLI's front without the pipeline engine. It runs a verb in
+    # `-e pyforge-atlas` as a child process (subprocess, on the denylist), the same re-run the
+    # `pyforge` front door makes (CORE-CAP-18). Entry-point framework code, like `__main__.py`.
+    "cli_front.py",
 }
 
 LAYERS = {"raw", "intermediate", "primary", "derived"}

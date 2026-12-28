@@ -976,10 +976,11 @@ pyforge-doctor = { path = "src/shared/packages/pyforge-doctor" }      # run-deps
 # session default. Its 2026-09-16 exclusion (warden's `osv-scanner >=2.4.0,<2.5` against the old factory env's `>=2.5.1`)
 # ended with that env; warden and the Guild share the estate solve-group. Warden's test oracles stay `-e pyforge-warden`.
 pyforge-warden = { path = "src/shared/packages/pyforge-warden" }
-# pyforge-atlas is deliberately NOT here (operator decision 2026-09-28, spec-pyforge-steward/.memlog.md): it solves in
-# pyforge-foundry-full but its closure (kedro, dagster, duckdb, pandas, pyarrow, ibis, vizro, bokeh, …) adds ~257
-# packages / ~841 MB on linux-64 and moves the Guild's pins (libabseil, nodejs, protobuf, filelock via ibis); the atlas
-# seam stays `-e pyforge-atlas`.
+# atlas Story 33.3 (ATLAS-CAP-74; operator ruling 2026-12-27): atlas joins thin, its CLI's front and pyforge-core,
+# without the `kedro` extra. The 2026-09-28 exclusion (spec-pyforge-steward/.memlog.md) was of that extra's closure
+# (kedro, dagster, duckdb, pandas, pyarrow, ibis, vizro, bokeh, …: ~257 packages, ~841 MB on linux-64), which stays in
+# `-e pyforge-atlas`; a verb run from here re-runs there (CORE-CAP-18).
+pyforge-atlas = { path = "src/shared/packages/pyforge-atlas" }
 pyforge-marshal = { path = "src/shared/packages/pyforge-marshal" }    # dispatch / spin / seed check; run-dep bmad-loop
 bmad-loop = ">=0.13.2"  # the harness every loop home runs from this env; floor follows the published build (conda-forge, __unix + __win variants since 0.12.0 build 1). Keep in step with the pyforge-marshal + local-recipes sites; the pyforge-marshal site says why the floor stays at 0.12.0 for now (marshal Story 1.13).
 pyforge-steward = { path = "src/shared/packages/pyforge-steward" }    # workspace start/clean, frame-preflight; run-dep age
@@ -2829,7 +2830,7 @@ depends-on = ["pyforge-warden-build-conda", "pyforge-warden-build-dist"]
 #   * conda pkg  -> pixi-build-python wraps the hatchling wheel  (pyforge-atlas-build-conda)
 #   * wheel+sdist-> `python -m build` from the same pyproject     (pyforge-atlas-build-dist)
 # The path dependency below builds the CONDA package and installs it (plus
-# run-deps, incl. pyforge-warden — the [gate] extra default-installed in-repo,
+# its `kedro` extra and run-deps, incl. pyforge-warden — the [gate] extra default-installed in-repo,
 # AC-8) into the dedicated lean `pyforge-atlas` env.
 # Spec: docs/specs/cfe-atlas-datapipeline-kedro-migration.md § 9 Story A1.
 [feature.pyforge-atlas.dependencies]
@@ -2842,7 +2843,7 @@ cachetools = ">=8.0.5"            # floor: litellm 1.115.1 caps cachetools <8, a
 # `playwright-full-chromium` feature.
 playwright-chromium-headless-shell = ">=156.0.8078.4,<157"
 playwright-ffmpeg = ">=1013"
-pyforge-atlas = { path = "src/shared/packages/pyforge-atlas" }  # -> built conda pkg
+pyforge-atlas = { path = "src/shared/packages/pyforge-atlas", extras = ["kedro"] }  # -> built conda pkg with its pipeline engine (Story 33.3)
 pyforge-warden = { path = "src/shared/packages/pyforge-warden" }  # AC-8: the [gate] extra default-installed IN-REPO at feature level (A1-A5 alternative route) — NOT a pyforge-atlas package run-dep, so external conda installs stay warden-optional
 pyforge-core = { path = "src/shared/packages/pyforge-core" }  # Story 14.2, CAP-2: admission.py/lasuite.py/basilisk.py/migration_status.py/refresh.py's mandatory run-dep (atomic_write)
 pyforge-testing-kit = { path = "src/shared/packages/pyforge-testing-kit" }  # retro-2026-09-04 action item 11: branch_diff_guard.py shared by tests/meta/*.py (test-time only; not a package run-dep)
