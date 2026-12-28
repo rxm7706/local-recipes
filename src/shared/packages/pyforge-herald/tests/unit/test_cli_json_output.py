@@ -14,7 +14,7 @@ from pathlib import Path
 import pytest
 from pyforge.testing_kit.flags import flagd_tree
 
-from pyforge.herald import auth, claims, cli, deck_qa, evidence, notices, pptx_native, refresh
+from pyforge.herald import auth, claims, cli, deck_qa, errors, evidence, history, notices, pptx_native, refresh
 from pyforge.herald import sync_all as sync_all_module
 from pyforge.herald.deck_publish import DECK_PUBLISH_FLAG
 from pyforge.herald.deck_store import MemoryDeckStore
@@ -549,3 +549,123 @@ def test_notice_write_json_declined_names_the_verb_false(
         "new": "b",
         "recorded": False,
     }
+
+
+# --- error, refusal and prompt paths under JSON (the Story 22.8 review) -------------------------------------------
+
+_ALL_DECK_FLAGS = {DECK_PUBLISH_FLAG: "on", DECK_EXPORT_NATIVE_FLAG: "on", refresh.DECK_REFRESH_FLAG: "on"}
+
+_VERBS_BY_DISPATCH = [
+    ["deck", "sync-all"],
+    ["deck", "record-publish", "demo", "--artifact", "a", "--source", "s", "--url", "https://x", "--version", "v1"],
+    ["deck", "qa", "demo"],
+    ["deck", "pptx-spec"],
+    ["deck", "pptx-fill", "plan.yaml", "-o", "out.pptx"],
+    ["deck", "pptx-native", "demo"],
+    ["deck", "exports", "demo"],
+    ["success", "create", "proj"],
+    ["success", "review", "an-id"],
+    ["success", "list"],
+    ["success", "get", "an-id"],
+    ["success", "validate", "an-id"],
+    ["notice", "author"],
+    ["notice", "publish", "auth-api-v1"],
+    ["notice", "get", "auth-api-v1"],
+    ["notice", "close", "auth-api-v1"],
+    ["notice", "archive", "--rename", "a", "b"],
+]
+
+
+@pytest.mark.parametrize("spelling", SPELLINGS)
+@pytest.mark.parametrize("verb", _VERBS_BY_DISPATCH, ids=" ".join)
+def test_every_verb_renders_a_herald_error_as_one_json_line_on_stderr(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    verb: list[str],
+    spelling: tuple[str, ...],
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("PYFORGE_FLAGS_PATH", str(flagd_tree(tmp_path, _ALL_DECK_FLAGS)))
+    real_dispatch = cli.dispatch
+
+    def boom() -> None:
+        raise errors.HeraldError("boom")
+
+    monkeypatch.setattr(cli, "dispatch", lambda _op, **kw: real_dispatch(boom, **kw))
+    code, out, err = _run([*verb, *spelling], capsys)
+    assert code == errors.exit_code_for(errors.HeraldError("boom"))
+    assert out == ""
+    assert json.loads(err.splitlines()[-1]) == {"tool": "herald", "error": "HeraldError", "message": "boom"}
+
+
+_FLAG_GATED = [
+    (DECK_PUBLISH_FLAG, ["deck", "publish", "demo"]),
+    (DECK_PUBLISH_FLAG, ["deck", "exports", "demo"]),
+    (refresh.DECK_REFRESH_FLAG, ["deck", "hand-merge", "demo"]),
+    (refresh.DECK_REFRESH_FLAG, ["deck", "record-publish", "demo", "--artifact", "a", "--source", "s", "--url", "u"]),
+    (DECK_EXPORT_NATIVE_FLAG, ["deck", "pptx-native", "demo"]),
+    (history.DECK_HISTORY_FLAG, ["deck", "history", "demo"]),
+]
+
+
+@pytest.mark.parametrize(("flag", "verb"), _FLAG_GATED, ids=lambda v: " ".join(v) if isinstance(v, list) else v)
+def test_a_flag_off_refusal_under_json_is_one_json_line_and_the_text_is_unchanged(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], flag: str, verb: list[str]
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("PYFORGE_FLAGS_PATH", str(flagd_tree(tmp_path, {flag: "off"})))
+    argv = [*verb, "--version", "v1"] if verb[1] == "record-publish" else verb
+    code, out, err = _run([*argv, "--json"], capsys)
+    assert code == 2
+    assert out == ""
+    payload = json.loads(err.splitlines()[-1])
+    assert payload["tool"] == "herald" and payload["error"] == "FlagOff" and flag in payload["message"]
+
+    code, out, err = _run(argv, capsys)
+    assert code == 2
+    assert out == ""
+    assert err.splitlines()[-1] == f"herald: {payload['message']}"
+
+
+@pytest.mark.parametrize(
+    ("verb", "prompt", "declined"),
+    [
+        (["notice", "publish", "auth-api-v1"], "Continue? [Y/n] ", {"component": "auth-api-v1", "published": False}),
+        (["notice", "close", "auth-api-v1"], "Continue? [Y/n] ", {"component": "auth-api-v1", "closed": False}),
+        (
+            ["notice", "archive", "--rename", "auth-api-v1", "auth-api-v2"],
+            "Redirect 'auth-api-v1' -> 'auth-api-v2'? [Y/n] ",
+            {"old": "auth-api-v1", "new": "auth-api-v2", "recorded": False},
+        ),
+    ],
+    ids=lambda v: v[1] if isinstance(v, list) else None,
+)
+def test_a_notice_write_under_json_prompts_on_stderr_and_stdout_holds_the_declined_object(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    verb: list[str],
+    prompt: str,
+    declined: dict[str, object],
+) -> None:
+    monkeypatch.setenv(auth.TOKEN_ENV_VAR, "operator:tok")
+    monkeypatch.setattr("sys.stdin", io.StringIO("y\n"))
+    _authored(tmp_path, monkeypatch, capsys, "--publish")
+    monkeypatch.setattr("sys.stdin", io.StringIO("n\n"))
+    code, out, err = _run([*verb, "--json"], capsys)
+    assert code == 0
+    assert _one_object(out) == declined
+    assert prompt in err
+
+
+def test_progress_update_under_json_prompts_for_the_narrative_on_stderr(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv(auth.TOKEN_ENV_VAR, "operator:tok")
+    monkeypatch.setattr("sys.stdin", io.StringIO("all clear\n"))
+    code, out, err = _run(["progress", "warden", "--update", "--json"], capsys)
+    assert code == 0
+    assert _one_object(out)["unblock_narrative"] == "all clear"
+    assert "Unblock narrative for warden on " in err

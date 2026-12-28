@@ -879,17 +879,25 @@ def _route(args: argparse.Namespace) -> int:
     return 0
 
 
-def _deck_publish_flag_or_exit() -> int | None:
+def _flag_off(exc: FlagOff, as_json: bool) -> int:
+    """A flag-off refusal is exit 2 on stderr; under JSON it is the one object ``dispatch`` prints for an error."""
+    if as_json:
+        print(json.dumps({"tool": TOOL_NAME, "error": type(exc).__name__, "message": str(exc)}), file=sys.stderr)
+    else:
+        print(f"{TOOL_NAME}: {exc}", file=sys.stderr)
+    return 2
+
+
+def _deck_publish_flag_or_exit(as_json: bool) -> int | None:
     try:
         require(deck_publish.DECK_PUBLISH_FLAG)
     except FlagOff as exc:
-        print(f"{TOOL_NAME}: {exc}", file=sys.stderr)
-        return 2
+        return _flag_off(exc, as_json)
     return None
 
 
 def _run_deck_publish(args: argparse.Namespace) -> int:
-    blocked = _deck_publish_flag_or_exit()
+    blocked = _deck_publish_flag_or_exit(args.json)
     if blocked is not None:
         return blocked
     repo_root = args.repo_root if args.repo_root is not None else Path.cwd()
@@ -948,7 +956,7 @@ def _run_deck_publish(args: argparse.Namespace) -> int:
 
 
 def _run_deck_exports(args: argparse.Namespace) -> int:
-    blocked = _deck_publish_flag_or_exit()
+    blocked = _deck_publish_flag_or_exit(args.json)
     if blocked is not None:
         return blocked
     if not args.json:
@@ -972,7 +980,7 @@ def _run_deck_exports(args: argparse.Namespace) -> int:
             raise errors.DeckPublishError(str(exc)) from exc
         print(text, end="")
 
-    return dispatch(operation)
+    return dispatch(operation, json_output=args.json)
 
 
 def _run_deck_sync_all(args: argparse.Namespace) -> int:
@@ -1017,12 +1025,11 @@ def _run_deck_sync_all(args: argparse.Namespace) -> int:
     return dispatch(operation, json_output=args.json)
 
 
-def _refresh_flag_or_exit() -> int | None:
+def _refresh_flag_or_exit(as_json: bool) -> int | None:
     try:
         require(refresh.DECK_REFRESH_FLAG)
     except FlagOff as exc:
-        print(f"{TOOL_NAME}: {exc}", file=sys.stderr)
-        return 2
+        return _flag_off(exc, as_json)
     return None
 
 
@@ -1032,7 +1039,7 @@ def _run_deck_hand_merge(args: argparse.Namespace) -> int:
     ``unchanged`` since its recorded version, ``edited`` (with a diff from the
     repository source to the fetched copy) or ``not-fetched``. It reads only the
     files an operator session saved; herald never calls claude.ai."""
-    blocked = _refresh_flag_or_exit()
+    blocked = _refresh_flag_or_exit(args.json)
     if blocked is not None:
         return blocked
     repo_root = args.repo_root if args.repo_root is not None else Path.cwd()
@@ -1058,7 +1065,7 @@ def _run_deck_record_publish(args: argparse.Namespace) -> int:
     """``herald deck record-publish <slug> --artifact NAME --source PATH --url URL
     --version ID`` (CAP-66): after the operator publishes a deck source, record its
     url, version id and published hash in ``presentations/<slug>/published.json``."""
-    blocked = _refresh_flag_or_exit()
+    blocked = _refresh_flag_or_exit(args.json)
     if blocked is not None:
         return blocked
     repo_root = args.repo_root if args.repo_root is not None else Path.cwd()
@@ -1121,8 +1128,7 @@ def _run_deck_history(args: argparse.Namespace) -> int:
     try:
         require(history.DECK_HISTORY_FLAG)
     except FlagOff as exc:
-        print(f"{TOOL_NAME}: {exc}", file=sys.stderr)
-        return 2
+        return _flag_off(exc, args.json)
     repo_root = args.repo_root if args.repo_root is not None else Path.cwd()
 
     def operation() -> None:
@@ -1188,17 +1194,16 @@ def _run_deck_pptx_fill(args: argparse.Namespace) -> int:
     return dispatch(operation, json_output=args.json)
 
 
-def _deck_pptx_native_flag_or_exit() -> int | None:
+def _deck_pptx_native_flag_or_exit(as_json: bool) -> int | None:
     try:
         require(pptx_native.DECK_EXPORT_NATIVE_FLAG)
     except FlagOff as exc:
-        print(f"{TOOL_NAME}: {exc}", file=sys.stderr)
-        return 2
+        return _flag_off(exc, as_json)
     return None
 
 
 def _run_deck_pptx_native(args: argparse.Namespace) -> int:
-    blocked = _deck_pptx_native_flag_or_exit()
+    blocked = _deck_pptx_native_flag_or_exit(args.json)
     if blocked is not None:
         return blocked
     repo_root = args.repo_root if args.repo_root is not None else Path.cwd()
@@ -1298,9 +1303,12 @@ def _run_progress_update(args: argparse.Namespace, station: str) -> None:
     auth.require_operator_role(auth.resolve_auth_context(), action="herald progress --update")
     _validate_station(station)
     on_date = datetime.now(UTC).date().isoformat()
-    narrative = (
-        args.unblock_narrative if args.unblock_narrative is not None else _prompt_unblock_narrative(station, on_date)
-    )
+    with _prompts_to_stderr(args.json):
+        narrative = (
+            args.unblock_narrative
+            if args.unblock_narrative is not None
+            else _prompt_unblock_narrative(station, on_date)
+        )
     record = progress.upsert(
         _progress_path(),
         station=station,
@@ -1924,8 +1932,8 @@ def dispatch(operation: Callable[[], None], *, json_output: bool = False) -> int
     as one JSON object on stderr instead of the plain-text line -- a
     ``--json`` caller parsing stderr as JSON on failure would otherwise get
     a parse error instead of the real one. Every verb takes ``--json``
-    (steward Story 22.8) and passes it, except ``deck exports``, whose
-    output is JSON already; its error rendering is the plain line."""
+    (steward Story 22.8) and passes it, ``deck exports`` among them, and a
+    flag-off refusal renders the same way (``_flag_off``)."""
     try:
         operation()
     except errors.HeraldError as exc:

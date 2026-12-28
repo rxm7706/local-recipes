@@ -162,7 +162,7 @@ $ herald progress --date-range "2026-08-01"
 herald: InvalidDateRangeError: Invalid date format: '2026-08-01'; expected <start>..<end> as YYYY-MM-DD..YYYY-MM-DD
 ```
 
-`--json`/`-j` (on `progress`, `success` and each of its verbs, `notice` and each of its verbs, `scheduler run`, and the `deck` verbs; `--format json` is the same switch) switches output to machine-readable JSON: NDJSON for list-shaped output, a single JSON object for single-record output, and a single JSON object on stderr for any error on those paths:
+`--json`/`-j` (on `progress`, `success` and each of its verbs, `notice` and each of its verbs, `scheduler run`, and the `deck` verbs; `--format json` is the same switch) switches output to machine-readable JSON: one JSON object per command, except three listings (`progress --list` and `success list` print one object per line, NDJSON, and `notice list` prints one JSON array), and a single JSON object on stderr for any error on those paths, a flag-off refusal included:
 
 ```
 $ herald progress --date-range "2026-08-01" --json

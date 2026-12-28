@@ -41,7 +41,7 @@ Every write subcommand (`progress <station> --update`, `success publish`, `notic
 1. **`HERALD_TOKEN` env var**, format `<role>:<opaque-token>` (a single `:` splits the two), e.g. `export HERALD_TOKEN=operator:x`. Any non-empty opaque token works: the gate checks the role, not a credential (see the `auth.py` module docstring). A value with no `:` is ignored.
 2. **`~/.herald/config`** — a JSON file `{"role": "operator"}`.
 
-`success publish` and `notice author`/`publish`/`close` also prompt `Continue? [Y/n]` before writing, and `notice archive` asks you to confirm the redirect (`Redirect 'OLD' -> 'NEW'? [Y/n]`). Answering anything but blank/`y`/`yes` aborts with no write and exit 0 (e.g. `aborted: publish not confirmed`). With `--json` the prompts go to stderr, so stdout holds only the one JSON object (a declined publish or author prints `{"published": false}` or `{"authored": false}`). `progress <station> --update` has no confirmation prompt; it asks only for the unblock narrative, and only when `--unblock-narrative` is omitted.
+`success publish` and `notice author`/`publish`/`close` also prompt `Continue? [Y/n]` before writing, and `notice archive` asks you to confirm the redirect (`Redirect 'OLD' -> 'NEW'? [Y/n]`). Answering anything but blank/`y`/`yes` aborts with no write and exit 0 (e.g. `aborted: publish not confirmed`). With `--json` the prompts, the unblock-narrative prompt among them, go to stderr, so stdout holds only the one JSON object; a declined write prints an object whose verb flag (`published`, `authored`, `closed` or `recorded`) is false. `progress <station> --update` has no confirmation prompt; it asks only for the unblock narrative, and only when `--unblock-narrative` is omitted.
 
 ### 2. Record progress
 
