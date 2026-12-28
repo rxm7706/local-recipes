@@ -2136,6 +2136,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: rebuild
     state: planned
+    note: built by marshal Story 71.2 (done 2026-12-27); modes.md rule 10
   - id: MARSHL-CAP-1
     spec: pyforge-marshal
     station: pyforge-marshal

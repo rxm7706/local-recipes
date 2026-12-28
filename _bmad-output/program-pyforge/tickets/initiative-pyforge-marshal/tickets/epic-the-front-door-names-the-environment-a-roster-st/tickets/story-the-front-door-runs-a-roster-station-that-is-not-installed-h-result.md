@@ -1,7 +1,7 @@
 ---
 title: "The front door runs a roster station that is not installed here in its own environment"
 ticket: 2
-status: in-review
+status: done
 baseline_revision: "eabffb79eebb0fe28cbbfc3e4651dcfd76e5c5c8"
 ---
 
@@ -43,3 +43,17 @@ and the live atlas check exit 0. Each finding and what it gets:
 
 After the answers: `pyforge-core-package-test` 655 passed and `pyforge-core-live-test` 2,315 passed in `-e pyforge-core`;
 doctor's suite 3,673 passed in `-e pyforge-doctor`; the marshal front-door retrofit tests 4 passed; `lint-types` exit 0.
+
+**Review 2, 2026-12-27, an independent session: PASS** (of the answers in `e76bdf8e1`). The real re-run under pixi 0.87.0
+forwards every argument and passes the exit code through; removing the inner catch is safe (`flags.py` validates the
+environment before any key); the scanner finds a superset; each mutation reds a test but one. Each finding and what it got:
+
+| Finding | Severity | Answer |
+| --- | --- | --- |
+| Reverting the child environment's spread to `os.environ` reds no test | low | `test_the_rerun_child_carries_the_guard_and_its_exit_code` injects a marker the fake pixi prints; red with the spread reverted |
+| Doctor's hint reads `(no stderr)` when only the re-run notice is on stderr and steward's error is on stdout | low | the filter runs on stderr, then falls back to stdout (`test_a_re_run_notice_alone_on_stderr_leaves_the_hint_to_stdout`, red first) |
+| In `-e pyforge-core`, `pyforge atlas --help` exits 127: the packages-root fallback maps every station | info | kept: older than this Story, and no station runs from `-e pyforge-core`; the cross-station front epic (the unifying-strategy Dream's entry of 2026-12-27) meets it |
+| Other flag-config errors from either switch read print a traceback | info | kept: older than this Story |
+| Bound names are not tracked per scope in the scanner; it follows them only for `.get` | info | kept: over-reports, never under |
+
+Done 2026-12-27: CORE-CAP-18 shipped (`scripts/bmad_v7_fold.py --ship`).

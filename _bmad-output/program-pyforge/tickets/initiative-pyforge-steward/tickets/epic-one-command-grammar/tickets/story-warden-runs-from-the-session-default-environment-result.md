@@ -1,7 +1,7 @@
 ---
 title: "Warden runs from the session default environment"
 ticket: 2
-status: in-review
+status: done
 baseline_revision: "81be35933bd52c2097e62b9e38ad185f3d1148c6"
 ---
 
@@ -59,4 +59,13 @@ command held; one more page split the stations by environment. Each finding and 
 
 The sweep after it also found `pixi.toml`'s guild banner listing six stations; it now says all eight.
 
-Owed: review 4 by a session that did not build this Story.
+**Review 4, 2026-12-27, an independent session: PASS.** Every earlier answer held; the verify line and every check
+command exited as expected; the sweep, by phrasing and by station-name list, found no live line that leaves warden or
+atlas's front out of the guild. Each finding and what it gets:
+
+| Finding | Severity | Answer |
+| --- | --- | --- |
+| Doctor's warden install hint (`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/warden.py:44-48`) names `-e pyforge-doctor` and `-e pyforge-foundry-full`, not the session default | low | names `pixi run -e pyforge-guild doctor check` first; `test_sources_warden.py` asserted twice that the hint leaves the guild out, the last such claim, and now asserts it names it (red against the old hint) |
+| `src/shared/packages/pyforge-core/tests/unit/test_dispatch.py:64,199` still names the synthetic map `GUILD_FIVE` | low | renamed `SYNTHETIC_FIVE` |
+
+Done 2026-12-27: UNIFY-CAP-5 carries no ready marker, so nothing ships.

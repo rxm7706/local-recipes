@@ -8565,7 +8565,7 @@ capabilities:
     ledger: "pyforge-core:CAP-18"
     cited_as: ["spec-pyforge-core CAP-18", "spec-pyforge-core:CAP-18", "pyforge-core:CAP-18"]
     handle: "the front door runs a roster station that is not installed here in its own environment."
-    marker: "(ready 2026-12-27)"
+    marker: "(shipped 2026-12-27)"
     provenance: ""
   - id: "TEST-CAP-1"
     spec: "pyforge-testing-charter"

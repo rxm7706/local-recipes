@@ -61,7 +61,7 @@ MAP = {
 }
 
 # A synthetic five-station map, without atlas, mason or warden (marshal Story 71.1).
-GUILD_FIVE = {
+SYNTHETIC_FIVE = {
     "doctor": "doctor",
     "herald": "herald",
     "marshal": "marshal",
@@ -171,7 +171,7 @@ def test_primary_console_script_prefers_dist_name_for_atlas():
 
 def test_roster_station_not_installed_names_environment():
     with pytest.raises(DispatchError) as exc:
-        dispatch_argv(["pyforge", "warden", "--help"], script_map=GUILD_FIVE)
+        dispatch_argv(["pyforge", "warden", "--help"], script_map=SYNTHETIC_FIVE)
     msg = str(exc.value)
     assert "station 'warden' is not installed in this environment" in msg
     assert "-e pyforge-warden" in msg
@@ -187,17 +187,17 @@ def test_roster_station_not_installed_names_environment():
 )
 def test_roster_station_not_installed_atlas_and_mason(token: str, env: str):
     with pytest.raises(DispatchError, match=f"-e {env}"):
-        dispatch_argv(["pyforge", token, "--help"], script_map=GUILD_FIVE)
+        dispatch_argv(["pyforge", token, "--help"], script_map=SYNTHETIC_FIVE)
 
 
 def test_off_roster_unknown_station_message_unchanged():
     with pytest.raises(DispatchError) as exc:
-        dispatch_argv(["pyforge", "nosuch"], script_map=GUILD_FIVE)
+        dispatch_argv(["pyforge", "nosuch"], script_map=SYNTHETIC_FIVE)
     assert str(exc.value) == ("unknown station 'nosuch'; known: doctor, herald, marshal, scribe, steward")
 
 
 def test_context_alias_still_works_in_guild_five():
-    assert dispatch_argv(["pyforge", "context", "bootstrap"], script_map=GUILD_FIVE) == [
+    assert dispatch_argv(["pyforge", "context", "bootstrap"], script_map=SYNTHETIC_FIVE) == [
         "marshal",
         "context",
         "bootstrap",
@@ -211,7 +211,7 @@ def test_installed_warden_still_dispatches():
 def test_main_roster_not_installed_is_usage(capsys):
     """Outside a pixi workspace (an empty environment), so the re-run of Story 71.2 cannot apply."""
     proc = _FakeProcess()
-    code = main(["pyforge", "warden", "--help"], process=proc, script_map=GUILD_FIVE, environ={})
+    code = main(["pyforge", "warden", "--help"], process=proc, script_map=SYNTHETIC_FIVE, environ={})
     assert code == EXIT_USAGE
     assert proc.calls == []
     err = capsys.readouterr().err
@@ -221,7 +221,7 @@ def test_main_roster_not_installed_is_usage(capsys):
 
 def test_help_lists_installed_and_missing_roster_stations():
     with pytest.raises(DispatchError) as exc:
-        dispatch_argv(["pyforge", "--help"], script_map=GUILD_FIVE)
+        dispatch_argv(["pyforge", "--help"], script_map=SYNTHETIC_FIVE)
     msg = str(exc.value)
     assert "stations: doctor, herald, marshal, scribe, steward" in msg
     assert "not installed here:" in msg
@@ -321,7 +321,7 @@ def test_main_bad_environment_is_one_line_and_the_usage_code(tmp_path, monkeypat
     monkeypatch.setenv("PYFORGE_FLAGS_PATH", str(tree))
     monkeypatch.setenv("PYFORGE_ENVIRONMENT", "bogus")
     proc = _FakeProcess()
-    code = main(["pyforge", "warden", "scan"], process=proc, script_map=GUILD_FIVE)
+    code = main(["pyforge", "warden", "scan"], process=proc, script_map=SYNTHETIC_FIVE)
     assert code == EXIT_USAGE
     assert proc.calls == []
     err = capsys.readouterr().err
@@ -353,7 +353,7 @@ def test_main_reruns_a_station_whose_environment_is_installed(tmp_path, capsys):
     code = main(
         ["pyforge", "atlas", "run", "--pipelines", "x"],
         process=proc,
-        script_map=GUILD_FIVE,
+        script_map=SYNTHETIC_FIVE,
         cwd=tmp_path,
         environ=environ,
     )
@@ -394,7 +394,7 @@ def test_main_reruns_a_station_whose_environment_is_installed(tmp_path, capsys):
 def test_main_refuses_as_before_when_it_cannot_rerun(tmp_path, capsys, why, installed, drop, extra):
     environ = {k: v for k, v in _workspace(tmp_path, *installed).items() if k not in drop} | extra
     proc = _FakeProcess()
-    code = main(["pyforge", "atlas", "run"], process=proc, script_map=GUILD_FIVE, cwd=tmp_path, environ=environ)
+    code = main(["pyforge", "atlas", "run"], process=proc, script_map=SYNTHETIC_FIVE, cwd=tmp_path, environ=environ)
     assert code == EXIT_USAGE, why
     assert proc.calls == [], why
     assert "station 'atlas' is not installed in this environment" in capsys.readouterr().err
@@ -406,7 +406,7 @@ def test_main_refuses_when_no_pixi_can_be_found(tmp_path):
     (tmp_path / "empty-path").mkdir()
     environ["PATH"] = str(tmp_path / "empty-path")
     proc = _FakeProcess()
-    assert main(["pyforge", "atlas", "run"], process=proc, script_map=GUILD_FIVE, environ=environ) == EXIT_USAGE
+    assert main(["pyforge", "atlas", "run"], process=proc, script_map=SYNTHETIC_FIVE, environ=environ) == EXIT_USAGE
     assert proc.calls == []
 
 
@@ -417,18 +417,24 @@ def test_main_refuses_when_the_rerun_switch_is_off(tmp_path, monkeypatch):
     monkeypatch.setenv("PYFORGE_FLAGS_PATH", str(tree))
     proc = _FakeProcess()
     code = main(
-        ["pyforge", "atlas", "run"], process=proc, script_map=GUILD_FIVE, environ=_workspace(tmp_path, "pyforge-atlas")
+        ["pyforge", "atlas", "run"],
+        process=proc,
+        script_map=SYNTHETIC_FIVE,
+        environ=_workspace(tmp_path, "pyforge-atlas"),
     )
     assert code == EXIT_USAGE
     assert proc.calls == []
 
 
 def test_the_rerun_child_carries_the_guard_and_its_exit_code(tmp_path):
+    """The child's environment is the injected one, with the guard added."""
     fake_pixi = _child_script(
         tmp_path,
-        "import os, sys\nprint(os.environ.get('PYFORGE_FRONT_DOOR_RERUN'), *sys.argv[1:])\nraise SystemExit(7)\n",
+        "import os, sys\n"
+        "print(os.environ.get('PYFORGE_FRONT_DOOR_RERUN'), os.environ.get('PYFORGE_TEST_INJECTED'), *sys.argv[1:])\n"
+        "raise SystemExit(7)\n",
     )
-    environ = _workspace(tmp_path, "pyforge-atlas") | {"PIXI_EXE": str(fake_pixi)}
+    environ = _workspace(tmp_path, "pyforge-atlas") | {"PIXI_EXE": str(fake_pixi), "PYFORGE_TEST_INJECTED": "yes"}
     code = (
         "import json, sys\n"
         "from pyforge.core.dispatch import main\n"
@@ -436,5 +442,5 @@ def test_the_rerun_child_carries_the_guard_and_its_exit_code(tmp_path):
     )
     done = subprocess.run([REAL_PYTHON, "-c", code, json.dumps(environ)], capture_output=True, text=True, check=False)
     assert done.returncode == 7, done.stderr
-    assert done.stdout.startswith("1 run --as-is -x --manifest-path ")
+    assert done.stdout.startswith("1 yes run --as-is -x --manifest-path ")
     assert done.stdout.rstrip().endswith("-e pyforge-atlas pyforge atlas run")

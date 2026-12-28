@@ -144,6 +144,21 @@ def test_refusal_or_unknown_exit_yields_unobserved(
     assert not any(f.status == DoctorStatus.OK for f in findings)
 
 
+def test_a_re_run_notice_alone_on_stderr_leaves_the_hint_to_stdout(monkeypatch, tmp_path: Path) -> None:
+    """marshal Story 71.2 (CORE-CAP-18): with only the front door's notice on stderr, steward's stdout line is the hint."""
+
+    def _run(argv, *, cwd, timeout=120.0):
+        return (
+            3,
+            "ci: refused — flag pyforge.steward.ci_pause_control is off\n",
+            ("pyforge: steward is not installed here; running it in -e pyforge-steward\n"),
+        )
+
+    monkeypatch.setattr(cli_bridge, "run_argv", _run)
+    findings = ci_pause_drift.gather(tmp_path)
+    assert "ci: refused" in findings[0].message
+
+
 def test_bridge_timeout_yields_unobserved(monkeypatch, tmp_path: Path) -> None:
     def _timeout(argv, *, cwd, timeout=120.0):
         raise CliBridgeError("timed out after 120s")
