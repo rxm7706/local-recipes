@@ -6,7 +6,7 @@ sources:
   - src/shared/packages/pyforge-atlas/tools/bootstrap.py
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/contract.md
   - src/shared/packages/pyforge-core/src/pyforge/core/dispatch.py
-verified: 2026-12-26
+verified: 2026-12-27
 ---
 
 # How to run the atlas pipelines and read their datasets
@@ -25,7 +25,7 @@ Use the `pyforge atlas` CLI to build atlas's conda-forge intelligence datasets o
 - You are changing atlas's code. Read `src/shared/packages/pyforge-atlas/AGENTS.md` first; it holds the subtree's own rules.
 
 :::note
-**Prerequisites.** Run every command from the repository root. Atlas lives in its own pixi environment, `-e pyforge-atlas`; the session default `pyforge-guild` does not carry it. A pipeline run writes under the data root and may fetch public sources, so run one in your own worktree, not as a read-only check.
+**Prerequisites.** Run every command from the repository root. Atlas lives in its own pixi environment, `-e pyforge-atlas`; the session default `pyforge-guild` does not carry it, and `pyforge atlas …` there runs the command in `-e pyforge-atlas` when that environment is installed. A pipeline run writes under the data root and may fetch public sources, so run one in your own worktree, not as a read-only check.
 :::
 
 ## Steps

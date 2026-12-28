@@ -2,7 +2,7 @@
 sources:
   - src/platform/compose/compose.yml
   - src/shared/packages/pyforge-core/src/pyforge/core/dispatch.py
-verified: 2026-12-17
+verified: 2026-12-27
 ---
 
 # PyForge Ecosystem Architecture
@@ -37,7 +37,7 @@ When you run a command like:
 ```bash
 pixi run -e pyforge-guild pyforge steward workspace start my-project
 ```
-You are executing a CLI entry point defined within `src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py`. The `pyforge` executable (`src/shared/packages/pyforge-core/src/pyforge/core/dispatch.py`) acts as a router, mapping the station token to that distribution's own console script (`steward`, `marshal`, `scribe`, `doctor`, …) and forwarding the remaining arguments. `pyforge-guild` is the session default environment; it carries the `doctor`, `herald`, `marshal`, `mason`, `scribe` and `steward` console scripts, so `pyforge --help` there lists those six and names the two it lacks with their environments. `warden` and `pyforge-atlas` run in their own `pyforge-warden` and `pyforge-atlas` environments; asked for one of them in the Guild env, the router names the environment to use rather than calling it unknown. Each station's test and build tasks live in its own `pyforge-<station>` environment, and the laptop install `pyforge-foundry-full` carries all eight. One bare noun is routed too: `pyforge context …` runs `marshal context …`.
+You are executing a CLI entry point defined within `src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py`. The `pyforge` executable (`src/shared/packages/pyforge-core/src/pyforge/core/dispatch.py`) acts as a router, mapping the station token to that distribution's own console script (`steward`, `marshal`, `scribe`, `doctor`, …) and forwarding the remaining arguments. `pyforge-guild` is the session default environment; it carries the `doctor`, `herald`, `marshal`, `mason`, `scribe`, `steward` and `warden` console scripts, so `pyforge --help` there lists those seven and names the one it lacks, `pyforge-atlas`, with its environment. Atlas runs in its own `pyforge-atlas` environment; asked for it in the Guild env, the router runs it there when that environment is installed, saying so in one line on stderr, and otherwise names the environment to use rather than calling it unknown. Each station's test and build tasks live in its own `pyforge-<station>` environment, and the laptop install `pyforge-foundry-full` carries all eight. One bare noun is routed too: `pyforge context …` runs `marshal context …`.
 
 ## AI Engines
 The PyForge Estate supports direct integration with AI orchestration engines. Langflow mounts inside the platform image as a pluggable Django app; DB-GPT runs as a sidecar container beside the Canopy (`src/platform/compose/compose.yml`). Either can invoke the PyForge Station CLIs or interact with the platform's API to perform automated tasks.
