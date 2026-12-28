@@ -162,3 +162,95 @@ def test_one_adapter_is_the_cli_module_that_imports_the_engine() -> None:
     assert not _imports_the_engine(package / "__main__.py")
     assert not _imports_the_engine(package / "cli_front.py")
     assert _imports_the_engine(package / "engine_kedro.py")
+
+
+# In-process: the child-interpreter cases above prove the engine never loads but are invisible to coverage, so the
+# branches of `answer` and `engine_installed` are driven here as well, with the re-run's collaborators replaced.
+
+
+class _Ran:
+    def __init__(self, returncode: int = 0, error: Exception | None = None) -> None:
+        self.returncode, self.error, self.calls = returncode, error, []
+
+    def __call__(self):
+        return self
+
+    def run(self, argv, *, cwd, inherit_stdio, env):
+        self.calls.append((list(argv), env[cli_front.RERUN_GUARD_ENV]))
+        if self.error is not None:
+            raise self.error
+        return self
+
+
+def _rerun(monkeypatch, argv: list[str] | None, *, switch: bool = True) -> None:
+    monkeypatch.setattr(cli_front, "kill_switch_on", lambda key: switch)
+    monkeypatch.setattr(cli_front, "rerun_argv", lambda station, rest: argv)
+
+
+def test_engine_installed_reads_the_import_system(monkeypatch) -> None:
+    assert cli_front.engine_installed() is True
+    monkeypatch.setattr(cli_front.importlib.util, "find_spec", lambda name: None)
+    assert cli_front.engine_installed() is False
+
+    def _broken(name):
+        raise ValueError(name)
+
+    monkeypatch.setattr(cli_front.importlib.util, "find_spec", _broken)
+    assert cli_front.engine_installed() is False
+
+
+def test_answer_lists_and_refuses_in_process(monkeypatch, capsys) -> None:
+    assert cli_front.answer([]) == cli_front.EXIT_USAGE
+    assert cli_front.answer(["--help"]) == 0
+    assert cli_front.answer(["nope"]) == cli_front.EXIT_USAGE
+    _rerun(monkeypatch, None)
+    assert cli_front.answer(["run"]) == cli_front.EXIT_USAGE
+    out, err = capsys.readouterr()
+    assert out.count("Commands:") == 2
+    assert "no such command 'nope'" in err
+    assert "pixi run -e pyforge-atlas pyforge atlas run" in err
+
+
+def test_answer_skips_the_re_run_when_its_switch_is_off(monkeypatch, capsys) -> None:
+    _rerun(monkeypatch, ["pixi", "run"], switch=False)
+    assert cli_front.answer(["run"]) == cli_front.EXIT_USAGE
+    assert "needs the pipeline engine" in capsys.readouterr().err
+
+
+def test_answer_names_a_bad_flag_environment(monkeypatch, capsys) -> None:
+    def _bad(key):
+        raise cli_front.UnknownEnvironmentError("unknown environment 'qa'")
+
+    monkeypatch.setattr(cli_front, "kill_switch_on", _bad)
+    assert cli_front.answer(["run"]) == cli_front.EXIT_USAGE
+    assert "unknown environment 'qa'" in capsys.readouterr().err
+
+
+def test_answer_re_runs_and_passes_the_exit_code(monkeypatch, capsys) -> None:
+    ran = _Ran(returncode=5)
+    _rerun(monkeypatch, ["pixi", "run", "-e", "pyforge-atlas", "pyforge", "atlas", "run"])
+    monkeypatch.setattr(cli_front, "PosixProcess", ran)
+    assert cli_front.answer(["run"]) == 5
+    assert ran.calls == [(["pixi", "run", "-e", "pyforge-atlas", "pyforge", "atlas", "run"], "1")]
+    assert "running it in -e pyforge-atlas" in capsys.readouterr().err
+
+
+def test_answer_reports_a_re_run_that_cannot_launch(monkeypatch, capsys) -> None:
+    _rerun(monkeypatch, ["pixi", "run"])
+    monkeypatch.setattr(cli_front, "PosixProcess", _Ran(error=cli_front.ProcessError("cannot start pixi")))
+    assert cli_front.answer(["run"]) == 1
+    assert capsys.readouterr().err.splitlines()[-1] == "pyforge-atlas: cannot start pixi"
+
+
+def test_the_package_imports_without_pandas(monkeypatch) -> None:
+    import importlib
+
+    import pyforge.atlas as atlas
+
+    monkeypatch.setitem(sys.modules, "pandas", None)
+    try:
+        assert importlib.reload(atlas)._pd is None
+    finally:
+        monkeypatch.undo()
+        importlib.reload(atlas)
+    assert atlas._pd is not None

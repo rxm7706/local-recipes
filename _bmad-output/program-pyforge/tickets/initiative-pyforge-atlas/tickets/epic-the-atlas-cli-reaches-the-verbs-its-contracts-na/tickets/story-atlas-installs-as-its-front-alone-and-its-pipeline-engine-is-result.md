@@ -55,3 +55,8 @@ skill's anchors read right; the eleven commands exit 0. Each finding and what it
 | Kedro's INFO banner precedes `run --help` | info | kept: Kedro's own behaviour |
 
 Done 2026-12-27: ATLAS-CAP-74 shipped (`scripts/bmad_v7_fold.py --ship`).
+
+Coverage, 2026-12-27 (the full pre-flight's `pyforge-atlas-coverage-gate`): `cli_front.py` read 31.6% and `__init__.py`
+72.7% in the unit report, under the 80% floor, since the front's cases run in a child interpreter coverage does not see.
+In-process cases of `answer`, `engine_installed` and the package's import without pandas now hold both at 100%
+(`src/shared/packages/pyforge-atlas/tests/unit/test_cli_front.py`, 16 passed).
