@@ -430,3 +430,10 @@ slug = "epic-atlas-reports-its-runs-to-the-pipeline-workbench"
 title = "Atlas reports its runs to PyForge Pipeline Workbench, and counts them itself (ATLAS-REQ-81, ATLAS-REQ-82)"
 description = "Minted from the station Dream's entry of 2026-12-26, \"Atlas reports its runs to PyForge Pipeline Workbench, and counts them itself\", on the operator's rulings 105 and 106 of `docs/dreams/pyforge-pipeline-workbench.md`: \"One new epic in atlas with two Stories: the reporting hook in its lock and settings, and the counter of ruling 105.\""
 covers = ["ATLAS-REQ-81", "ATLAS-REQ-82"]
+
+[[epic]]
+id = 61
+slug = "epic-atlas-s-unit-suite-holds-every-module-over-its-c"
+title = "Atlas's unit suite holds every module over its coverage floor"
+description = "Minted from the station Dream's entry of 2026-12-27, \"Atlas's unit suite holds every module over its coverage floor\", on the operator's ruling of that day: raise the seven atlas modules under the 80% unit floor with new tests."
+covers = ["ATLAS-REQ-5", "ATLAS-REQ-17", "ATLAS-REQ-68", "ATLAS-REQ-76"]

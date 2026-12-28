@@ -3200,3 +3200,21 @@ The operator ruled on 2026-12-27 to keep the environments as thin as they can be
 - **The session default carries atlas thin.** `pyforge-guild` gains the front and none of the engine; the 2026-09-28 exclusion was of that closure, and it stays out.
 
 Owner `spec-pyforge-atlas` (Epic 33, Story 33.3; ATLAS-REQ-83 under ATLAS-CAP-74).
+
+## 2026-12-27 — Atlas's unit suite holds every module over its coverage floor
+
+Pull request 60's full pre-flight judged all of atlas against the 80% unit floor, because Story 33.3 touched the package's
+`__init__.py` and the coverage gate reads a touched package as every module under it. Seven modules atlas's unit suite had
+never measured over the floor came to light: `publish/__init__.py`, `publish/__main__.py` and `publish/emitter.py` (0%, tested
+only by the integration suite the gate does not read), `query_plane_vectors.py` (31%, its tests skip without DuckDB's `vss`
+extension), `parity/legacy_surface.py` (72%), `pipelines/query_plane_cache/nodes.py` (75%) and
+`trending_candidates/handoff_main.py` (76%).
+
+The operator ruled on 2026-12-27: raise the seven over the floor with new tests, as an atlas Story, rather than change the
+gate or add dated floor exceptions.
+
+- **Unit tests, not a lower bar.** Each module gains unit cases that run without the network and without the `vss`
+  extension; no threshold moves and no module gains a floor exception.
+- **No behaviour changes.** The Story adds tests only; a defect a new test finds is a finding of its own.
+
+Owner `spec-pyforge-atlas` (Epic 61, Story 61.1; no requirement changes).
