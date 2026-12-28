@@ -223,7 +223,7 @@ checks:
     class: usable
     severity: required
     needs: [env-guild]
-    what: the Guild station CLIs answer (steward, marshal, scribe, herald, doctor, mason, warden, atlas's front).
+    what: every Guild station CLI answers, atlas's through its front alone.
     probe:
       - {kind: command, env: pyforge-guild, argv: [steward, --version]}
       - {kind: command, env: pyforge-guild, argv: [marshal, --version]}
