@@ -1,0 +1,5 @@
+# The station commands that do not yet take both --format text|json and --json (steward Story 22.5, UNIFY-CAP-5).
+# Each station's conversion Story removes its own rows. tests/scripts/test_station_command_trees.py fails for a row
+# whose command now takes both flags, for a command that lacks them and is neither here nor exempt, and for a row
+# that is repeated or out of order. A new command takes the flags or an exemption, never a row here: the check cannot
+# tell a new row from an old one, so that much is the reviewer's. One "station command" per line, sorted.

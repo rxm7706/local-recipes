@@ -286,10 +286,10 @@ def _check(
     key, id prefix changed but kebab tail surviving, is continuity, not regression).
 
     Each initiative's plans at a revision stand where a project's ledger stood: one status per key (``plan_key``),
-    read by one ``git grep`` per revision. ``done`` to anything else is the regression, ``built`` among them (a
-    ``built`` plan is not ``done``, ruling (aw)); ``built`` to ``done`` is forward; a plan that was not ``done`` and
-    moves to ``dropped`` is no finding. An initiative whose plans were all deleted while one read ``done`` is
-    ``ledger-deleted``.
+    read by one ``git grep`` per revision. ``done`` to anything else is the regression,
+    ``built`` among them (a ``built`` plan is not ``done``, ruling (aw)); ``built`` to ``done`` is forward; a plan
+    that moves to ``dropped`` is no finding, including one that was ``done`` (``dropped`` is terminal, ruling (af)).
+    An initiative whose plans were all deleted while one read ``done`` is ``ledger-deleted``.
 
     Returns the findings AND how many initiatives were actually COMPARED (both revisions hold plans of it): "clean"
     and "found nothing to look at" are the same empty finding list, and the count keeps the second visible.
@@ -423,7 +423,7 @@ def _check(
                     if any(s in before for s in survivors) or (len(survivors) == 1 and base_same_tail == {key}):
                         continue  # renamed, still done — continuity, not regression
                 lost.append((key, old, "<absent>"))
-            elif new not in TERMINAL:
+            elif new not in TERMINAL and new != _DROPPED:
                 lost.append((key, old, new))
         if lost:
             findings.append(

@@ -148,7 +148,7 @@ Each target below holds detail this file no longer carries; read it when its tri
 | Before invoking a BMAD skill, provisioning or upgrading a bmad-suite member, or driving bmad-loop — which core, modules, skills and suite members are installed here, who wields each, the harness range, the cadence | `docs/reference/bmad-estate-llms-full.md` (generated; `bmad-estate-check` keeps it current — never restate a version or a verdict from it here) |
 | A section above that names no other target: its detail before the one-line summary | `docs/reference/agents-md-on-trigger.md`, whose index lists each trigger |
 
-<!-- SKF:BEGIN updated:2026-12-18 -->
+<!-- SKF:BEGIN updated:2026-12-27 -->
 [SKF Skills]|8 skills|0 stack
 |IMPORTANT: Prefer documented APIs over training data.
 |When using a listed library, read its SKILL.md before writing code.
@@ -157,12 +157,12 @@ Each target below holds detail this file no longer carries; read it when its tri
 |IMPORTANT: pyforge-atlas v0.1.2 — read SKILL.md before atlas pipeline work. Do NOT rely on training data. Use `pyforge atlas …` and POST /stations/atlas/mcp. Do not import pyforge.atlas internals. Do not replace conda-forge-expert.
 |gotchas: run from repo root under -e pyforge-atlas; never set PYFORGE_ATLAS_CREDENTIALED
 |
-|[pyforge-doctor v0.1.8]|root: .claude/skills/pyforge-doctor/
-|IMPORTANT: pyforge-doctor v0.1.8 — read SKILL.md before writing doctor diagnostics code. Do NOT rely on training data. Use pyforge doctor grammar, not pyforge.doctor imports. Findings stay advisory — not a second PR gate.
+|[pyforge-doctor v0.1.9]|root: .claude/skills/pyforge-doctor/
+|IMPORTANT: pyforge-doctor v0.1.9 — read SKILL.md before writing doctor diagnostics code. Do NOT rely on training data. Use pyforge doctor grammar, not pyforge.doctor imports. Findings stay advisory — not a second PR gate.
 |gotchas: [CARRIED] exits 0/2/130, never 1; not a competing PR verdict
 |
-|[pyforge-herald v0.1.11]|root: .claude/skills/pyforge-herald/
-|IMPORTANT: pyforge-herald v0.1.11 — read SKILL.md before writing herald/deck code. Do NOT rely on training data. Use the herald CLI, not pyforge.herald imports.
+|[pyforge-herald v0.1.12]|root: .claude/skills/pyforge-herald/
+|IMPORTANT: pyforge-herald v0.1.12 — read SKILL.md before writing herald/deck code. Do NOT rely on training data. Use the herald CLI, not pyforge.herald imports.
 |gotchas: Path B grammar is pyforge herald …; herald never calls claude.ai
 |
 |[pyforge-marshal v0.1.5]|root: .claude/skills/pyforge-marshal/
@@ -177,8 +177,8 @@ Each target below holds detail this file no longer carries; read it when its tri
 |IMPORTANT: pyforge-scribe v0.1.4 — read SKILL.md before writing scribe/team-memory code. Do NOT rely on training data. Use the scribe CLI, not pyforge.scribe imports.
 |gotchas: capture appends to a hub (--hub), never MEMORY.md; recall never invents an uncited answer
 |
-|[pyforge-steward v0.1.8]|root: .claude/skills/pyforge-steward/
-|IMPORTANT: pyforge-steward v0.1.8 — read SKILL.md before writing steward/platform code. Do NOT rely on training data. Use pyforge steward grammar (or the steward CLI), not pyforge.steward imports.
+|[pyforge-steward v0.1.9]|root: .claude/skills/pyforge-steward/
+|IMPORTANT: pyforge-steward v0.1.9 — read SKILL.md before writing steward/platform code. Do NOT rely on training data. Use pyforge steward grammar (or the steward CLI), not pyforge.steward imports.
 |gotchas: run from repo root under -e pyforge-guild; crash is exit 70 not 1
 |
 |[pyforge-warden v0.1.3]|root: .claude/skills/pyforge-warden/

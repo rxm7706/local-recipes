@@ -96,6 +96,7 @@ from dataclasses import dataclass
 from .dispatch_harness_done import followup_review_recommended, is_followup_review_spec, parse_spec_status
 from .identity import MalformedStoryKeyError, StoryKey, normalize, render_filename_slug
 from .promotion import SPEC_STATUS_DONE
+from .ticket_status import BUILT, IN_REVIEW
 
 _ORIGIN_VALUE = "review-budget-followup"
 
@@ -364,6 +365,27 @@ def followup_review_candidate(
     spec is read ``done`` here as it is there. Missing, ``false``, unreadable text and any other status are
     not candidates."""
     if spec_text is None or parse_spec_status(spec_text) != SPEC_STATUS_DONE:
+        return None
+    if not followup_review_recommended(spec_text):
+        return None
+    _, marker, tail = spec_path.partition(_PLANNING_ARTIFACTS_MARKER)
+    source_spec = f"planning-artifacts/{tail}" if marker else spec_path
+    return FollowupReviewCandidate(story_key=story_key, spec_path=spec_path, source_spec=source_spec)
+
+
+def landing_followup_review_candidate(
+    spec_text: str | None, story_key: StoryKey, spec_path: str
+) -> FollowupReviewCandidate | None:
+    """The follow-up a landing carries before push.
+
+    ``origin/main`` qualifies only when the plan reads ``done`` (``followup_review_candidate``). A ticket
+    plan on the dispatch branch is still ``built`` or ``in-review`` at that landing: the mark to ``done``
+    happens on ``origin/main`` after the merge. A landable plan whose flag is an explicit truthy is the
+    same recommendation."""
+    found = followup_review_candidate(spec_text, story_key, spec_path)
+    if found is not None or spec_text is None:
+        return found
+    if parse_spec_status(spec_text) not in {BUILT, IN_REVIEW}:
         return None
     if not followup_review_recommended(spec_text):
         return None

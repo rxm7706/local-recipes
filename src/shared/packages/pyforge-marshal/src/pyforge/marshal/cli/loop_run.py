@@ -1278,6 +1278,7 @@ def add_factory_subparser(subparsers: argparse._SubParsersAction) -> None:
         "slug",
         help="The BMAD project slug whose in-flight worktree to checkpoint.",
     )
+    checkpoint_parser.add_argument("--format", choices=("text", "json"), default="text")
     checkpoint_parser.set_defaults(handler=run_factory_checkpoint)
 
     from .challenge import add_factory_challenge_subparser

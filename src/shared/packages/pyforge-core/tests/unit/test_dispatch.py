@@ -19,6 +19,7 @@ from pyforge.core.dispatch import (
     dispatch_argv,
     main,
     primary_console_script,
+    resolve_script_map,
 )
 from pyforge.core.process import ProcessError, ProcessResult
 
@@ -60,8 +61,8 @@ MAP = {
     "marshal": "marshal",
 }
 
-# Guild env without atlas, mason, or warden (marshal Story 71.1).
-GUILD_FIVE = {
+# A synthetic five-station map, without atlas, mason or warden (marshal Story 71.1).
+SYNTHETIC_FIVE = {
     "doctor": "doctor",
     "herald": "herald",
     "marshal": "marshal",
@@ -171,7 +172,7 @@ def test_primary_console_script_prefers_dist_name_for_atlas():
 
 def test_roster_station_not_installed_names_environment():
     with pytest.raises(DispatchError) as exc:
-        dispatch_argv(["pyforge", "warden", "--help"], script_map=GUILD_FIVE)
+        dispatch_argv(["pyforge", "warden", "--help"], script_map=SYNTHETIC_FIVE)
     msg = str(exc.value)
     assert "station 'warden' is not installed in this environment" in msg
     assert "-e pyforge-warden" in msg
@@ -187,17 +188,17 @@ def test_roster_station_not_installed_names_environment():
 )
 def test_roster_station_not_installed_atlas_and_mason(token: str, env: str):
     with pytest.raises(DispatchError, match=f"-e {env}"):
-        dispatch_argv(["pyforge", token, "--help"], script_map=GUILD_FIVE)
+        dispatch_argv(["pyforge", token, "--help"], script_map=SYNTHETIC_FIVE)
 
 
 def test_off_roster_unknown_station_message_unchanged():
     with pytest.raises(DispatchError) as exc:
-        dispatch_argv(["pyforge", "nosuch"], script_map=GUILD_FIVE)
+        dispatch_argv(["pyforge", "nosuch"], script_map=SYNTHETIC_FIVE)
     assert str(exc.value) == ("unknown station 'nosuch'; known: doctor, herald, marshal, scribe, steward")
 
 
 def test_context_alias_still_works_in_guild_five():
-    assert dispatch_argv(["pyforge", "context", "bootstrap"], script_map=GUILD_FIVE) == [
+    assert dispatch_argv(["pyforge", "context", "bootstrap"], script_map=SYNTHETIC_FIVE) == [
         "marshal",
         "context",
         "bootstrap",
@@ -209,8 +210,9 @@ def test_installed_warden_still_dispatches():
 
 
 def test_main_roster_not_installed_is_usage(capsys):
+    """Outside a pixi workspace (an empty environment), so the re-run of Story 71.2 cannot apply."""
     proc = _FakeProcess()
-    code = main(["pyforge", "warden", "--help"], process=proc, script_map=GUILD_FIVE)
+    code = main(["pyforge", "warden", "--help"], process=proc, script_map=SYNTHETIC_FIVE, environ={})
     assert code == EXIT_USAGE
     assert proc.calls == []
     err = capsys.readouterr().err
@@ -220,7 +222,7 @@ def test_main_roster_not_installed_is_usage(capsys):
 
 def test_help_lists_installed_and_missing_roster_stations():
     with pytest.raises(DispatchError) as exc:
-        dispatch_argv(["pyforge", "--help"], script_map=GUILD_FIVE)
+        dispatch_argv(["pyforge", "--help"], script_map=SYNTHETIC_FIVE)
     msg = str(exc.value)
     assert "stations: doctor, herald, marshal, scribe, steward" in msg
     assert "not installed here:" in msg
@@ -320,7 +322,7 @@ def test_main_bad_environment_is_one_line_and_the_usage_code(tmp_path, monkeypat
     monkeypatch.setenv("PYFORGE_FLAGS_PATH", str(tree))
     monkeypatch.setenv("PYFORGE_ENVIRONMENT", "bogus")
     proc = _FakeProcess()
-    code = main(["pyforge", "warden", "scan"], process=proc, script_map=GUILD_FIVE)
+    code = main(["pyforge", "warden", "scan"], process=proc, script_map=SYNTHETIC_FIVE)
     assert code == EXIT_USAGE
     assert proc.calls == []
     err = capsys.readouterr().err
@@ -328,3 +330,183 @@ def test_main_bad_environment_is_one_line_and_the_usage_code(tmp_path, monkeypat
     assert "PYFORGE_ENVIRONMENT 'bogus'" in err
     assert "Traceback" not in err
     assert os.environ["PYFORGE_ENVIRONMENT"] == "bogus"
+
+
+# --- marshal Story 71.2 (CORE-CAP-18): a roster station that is not installed here runs in its own environment ------
+
+
+def _workspace(tmp_path: Path, *installed: str) -> dict[str, str]:
+    """A pixi workspace with each named environment installed, and the variables ``pixi run`` sets inside it."""
+    manifest = tmp_path / "pixi.toml"
+    manifest.write_text("[workspace]\n", encoding="utf-8")
+    for env in installed:
+        (tmp_path / ".pixi" / "envs" / env / "conda-meta").mkdir(parents=True)
+    return {
+        "PIXI_WORKSPACE_ROOT": str(tmp_path),
+        "PIXI_WORKSPACE_MANIFEST": str(manifest),
+        "PIXI_EXE": "/opt/pixi/bin/pixi",
+    }
+
+
+def test_main_reruns_a_station_whose_environment_is_installed(tmp_path, capsys):
+    environ = _workspace(tmp_path, "pyforge-atlas")
+    proc = _FakeProcess(ProcessResult(returncode=5, stdout="", stderr=""))
+    code = main(
+        ["pyforge", "atlas", "run", "--pipelines", "x"],
+        process=proc,
+        script_map=SYNTHETIC_FIVE,
+        cwd=tmp_path,
+        environ=environ,
+    )
+    assert code == 5, "the station's exit code passes through"
+    assert proc.calls == [
+        (
+            [
+                "/opt/pixi/bin/pixi",
+                "run",
+                "--as-is",
+                "-x",
+                "--manifest-path",
+                str(tmp_path / "pixi.toml"),
+                "-e",
+                "pyforge-atlas",
+                "pyforge",
+                "atlas",
+                "run",
+                "--pipelines",
+                "x",
+            ],
+            tmp_path,
+        )
+    ]
+    err = capsys.readouterr().err
+    assert err.count("\n") == 1
+    assert "-e pyforge-atlas" in err
+
+
+@pytest.mark.parametrize(
+    ("why", "installed", "drop", "extra"),
+    [
+        ("its environment is not installed", (), (), {}),
+        ("outside a pixi workspace", ("pyforge-atlas",), ("PIXI_WORKSPACE_ROOT", "PIXI_WORKSPACE_MANIFEST"), {}),
+        ("already a re-run", ("pyforge-atlas",), (), {"PYFORGE_FRONT_DOOR_RERUN": "1"}),
+    ],
+)
+def test_main_refuses_as_before_when_it_cannot_rerun(tmp_path, capsys, why, installed, drop, extra):
+    environ = {k: v for k, v in _workspace(tmp_path, *installed).items() if k not in drop} | extra
+    proc = _FakeProcess()
+    code = main(["pyforge", "atlas", "run"], process=proc, script_map=SYNTHETIC_FIVE, cwd=tmp_path, environ=environ)
+    assert code == EXIT_USAGE, why
+    assert proc.calls == [], why
+    assert "station 'atlas' is not installed in this environment" in capsys.readouterr().err
+
+
+def test_main_refuses_when_no_pixi_can_be_found(tmp_path):
+    environ = _workspace(tmp_path, "pyforge-atlas")
+    del environ["PIXI_EXE"]
+    (tmp_path / "empty-path").mkdir()
+    environ["PATH"] = str(tmp_path / "empty-path")
+    proc = _FakeProcess()
+    assert main(["pyforge", "atlas", "run"], process=proc, script_map=SYNTHETIC_FIVE, environ=environ) == EXIT_USAGE
+    assert proc.calls == []
+
+
+def test_main_refuses_when_the_rerun_switch_is_off(tmp_path, monkeypatch):
+    tree = tmp_path / "flags.json"
+    off = {"state": "ENABLED", "variants": {"on": True, "off": False}, "defaultVariant": "off"}
+    tree.write_text(json.dumps({"flags": {dispatch_module.FRONT_DOOR_RERUN_FLAG_KEY: off}}), encoding="utf-8")
+    monkeypatch.setenv("PYFORGE_FLAGS_PATH", str(tree))
+    proc = _FakeProcess()
+    code = main(
+        ["pyforge", "atlas", "run"],
+        process=proc,
+        script_map=SYNTHETIC_FIVE,
+        environ=_workspace(tmp_path, "pyforge-atlas"),
+    )
+    assert code == EXIT_USAGE
+    assert proc.calls == []
+
+
+def test_the_rerun_child_carries_the_guard_and_its_exit_code(tmp_path):
+    """The child's environment is the injected one, with the guard added."""
+    fake_pixi = _child_script(
+        tmp_path,
+        "import os, sys\n"
+        "print(os.environ.get('PYFORGE_FRONT_DOOR_RERUN'), os.environ.get('PYFORGE_TEST_INJECTED'), *sys.argv[1:])\n"
+        "raise SystemExit(7)\n",
+    )
+    environ = _workspace(tmp_path, "pyforge-atlas") | {"PIXI_EXE": str(fake_pixi), "PYFORGE_TEST_INJECTED": "yes"}
+    code = (
+        "import json, sys\n"
+        "from pyforge.core.dispatch import main\n"
+        "raise SystemExit(main(['pyforge', 'atlas', 'run'], script_map={}, environ=json.loads(sys.argv[1])))\n"
+    )
+    done = subprocess.run([REAL_PYTHON, "-c", code, json.dumps(environ)], capture_output=True, text=True, check=False)
+    assert done.returncode == 7, done.stderr
+    assert done.stdout.startswith("1 yes run --as-is -x --manifest-path ")
+    assert done.stdout.rstrip().endswith("-e pyforge-atlas pyforge atlas run")
+
+
+SOURCE_DISPATCH = Path(__file__).resolve().parents[2] / "src" / "pyforge" / "core" / "dispatch.py"
+
+
+def _no_station_dist(name: str):
+    raise dispatch_module.PackageNotFoundError(name)
+
+
+def _an_environment_carrying(monkeypatch, bin_dir: Path, *scripts: str) -> None:
+    """An environment with no station distribution installed, its interpreter in ``bin_dir`` beside ``scripts``.
+
+    The fallback reads the packages tree beside ``dispatch.py``; a non-editable install (the pip-install lane) puts that
+    file in site-packages, so it is pinned to its place in the source tree.
+    """
+    bin_dir.mkdir(parents=True, exist_ok=True)
+    for script in scripts:
+        (bin_dir / script).write_text("#!/bin/sh\n", encoding="utf-8")
+    monkeypatch.setattr(sys, "executable", str(bin_dir / "python"))
+    monkeypatch.setattr(dispatch_module, "script_map_from_installed", dict)
+    monkeypatch.setattr(dispatch_module, "distribution", _no_station_dist)
+    monkeypatch.setattr(dispatch_module, "__file__", str(SOURCE_DISPATCH))
+
+
+def test_the_source_tree_fallback_maps_only_the_stations_this_environment_carries(tmp_path, monkeypatch):
+    """marshal bug 71.3: with no station distribution installed, a station of the source tree whose console script is
+    not beside the interpreter is not installed here (CORE-CAP-11)."""
+    _an_environment_carrying(monkeypatch, tmp_path / "env" / "bin", "doctor")
+    assert resolve_script_map() == {"doctor": "doctor"}
+
+
+def test_an_environment_carrying_no_station_reruns_a_roster_station(tmp_path, monkeypatch):
+    """marshal bug 71.3: `-e pyforge-core` carries no station, so `pyforge atlas` re-runs in `-e pyforge-atlas`
+    (CORE-CAP-18), never another environment's `pyforge-atlas` off `PATH`."""
+    _an_environment_carrying(monkeypatch, tmp_path / "env" / "bin")
+    environ = _workspace(tmp_path, "pyforge-atlas")
+    proc = _FakeProcess(ProcessResult(returncode=0, stdout="", stderr=""))
+    assert main(["pyforge", "atlas", "--help"], process=proc, cwd=tmp_path, environ=environ) == 0
+    [(argv, _cwd)] = proc.calls
+    assert argv[:3] == ["/opt/pixi/bin/pixi", "run", "--as-is"]
+    assert argv[-4:] == ["pyforge-atlas", "pyforge", "atlas", "--help"]
+
+
+def test_an_environment_carrying_no_station_never_runs_a_decoy_off_path(tmp_path, monkeypatch, capfd):
+    """marshal bug 71.3 BUG-03: another environment's `pyforge-atlas` on `PATH` is not this environment's atlas."""
+    _an_environment_carrying(monkeypatch, tmp_path / "env" / "bin")
+    decoys = tmp_path / "other-env" / "bin"
+    decoys.mkdir(parents=True)
+    decoy = decoys / "pyforge-atlas"
+    decoy.write_text(f"#!{REAL_PYTHON}\nprint('decoy')\nraise SystemExit(9)\n", encoding="utf-8")
+    decoy.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{decoys}{os.pathsep}{os.environ.get('PATH', '')}")
+    (tmp_path / "pixi-bin").mkdir()
+    fake_pixi = _child_script(tmp_path / "pixi-bin", "print('pixi')\n")
+    environ = _workspace(tmp_path, "pyforge-atlas") | {"PIXI_EXE": str(fake_pixi), "PATH": str(decoys)}
+    code = main(["pyforge", "atlas", "--help"], cwd=tmp_path, environ=environ)
+    out = capfd.readouterr().out
+    assert (code, out.split()) == (0, ["pixi"])
+
+
+def test_dispatch_module_does_not_copy_station_duty_tables() -> None:
+    """Story 22.1, carried here when the core parity matrix moved to the guild (steward Story 22.3)."""
+    source = Path(dispatch_module.__file__).read_text(encoding="utf-8")
+    for needle in ("encrypt a file", "find_run_command", "DUTIES", "ComplianceReport", "Kedro"):
+        assert needle not in source, f"station logic leaked into dispatch: {needle}"

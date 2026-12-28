@@ -121,6 +121,12 @@ def test_a_plan_moved_from_in_review_to_dropped_is_no_regression(tmp_path: Path)
     assert [(f.check, f.status) for f in findings] == [("ledger-regression", DoctorStatus.OK)]
 
 
+def test_a_plan_moved_from_done_to_dropped_is_no_regression(tmp_path: Path) -> None:
+    """``dropped`` is terminal (ruling (af)): a finished story the operator drops stays settled."""
+    findings = _regression(tmp_path, "done", "dropped")
+    assert [(f.check, f.status) for f in findings] == [("ledger-regression", DoctorStatus.OK)]
+
+
 def _unkeyed_plan_regression(tmp_path: Path) -> tuple[ledger.Finding, ...]:
     """One plan with no ``story`` key (a Story minted on the v7 tree has no v6 ledger key) that leaves ``done``."""
     repo = _repo(tmp_path)

@@ -82,21 +82,36 @@ Public names: `BytesProcessResult`, `PosixProcess`, `ProcessError`, `ProcessPort
 
 ### `pyforge.core.dispatch`
 
-Governed by: spec-pyforge-unifying-strategy:UNIFY-CAP-5 and spec-pyforge-core:CORE-CAP-11; the bare-noun aliases are
+Governed by: spec-pyforge-unifying-strategy:UNIFY-CAP-5, spec-pyforge-core:CORE-CAP-11 and CORE-CAP-18; the bare-noun aliases are
 spec-pyforge-marshal:MARSHL-CAP-192's, and the front-door kill switch is spec-feature-flag-governance:FTFLAG-CAP-7's.
 
 The `pyforge <station> <noun> <verb>` front door: it maps a station token to that distribution's primary console script
-and forwards the rest of argv through `PosixProcess`; a roster station that is not installed is refused naming the
-environment it runs in. No station duty logic lives here.
+and forwards the rest of argv through `PosixProcess`; a roster station that is not installed is run in its own environment
+when that environment is installed in the same pixi workspace, and is otherwise refused naming the environment it runs
+in. No station duty logic lives here.
 
-Public names: `DispatchError`, `EXIT_NOT_FOUND`, `EXIT_USAGE`, `FRONT_DOOR_ENVIRONMENT_FLAG_KEY`, `NOUN_ALIASES`,
-`PREPARATORY_UNINTROSPECTABLE`, `SKIP_DISTRIBUTIONS`, `dispatch_argv`, `main`, `primary_console_script`,
-`resolve_script_map`, `script_map_from_installed`, `script_map_from_packages_root`, `scripts_from_pyproject`,
+Public names: `DispatchError`, `EXIT_NOT_FOUND`, `EXIT_USAGE`, `FRONT_DOOR_ENVIRONMENT_FLAG_KEY`,
+`FRONT_DOOR_RERUN_FLAG_KEY`, `NOUN_ALIASES`, `NotInstalledError`, `RERUN_GUARD_ENV`,
+`SKIP_DISTRIBUTIONS`, `dispatch_argv`, `main`, `primary_console_script`, `rerun_argv`, `resolve_script_map`,
+`script_map_from_installed`, `script_map_from_packages_root`, `scripts_from_pyproject`,
 `station_token_from_dist_name`.
 
 Estate-bound constants: `resolve_script_map`, whose packages-root arithmetic holds this estate's layout: with no script
 map, no packages root and no installed station distribution, it takes `Path(__file__).resolve().parents[4]` as the
-packages root, and only when that directory is named packages (the `src/shared/packages/` tree).
+packages root, and only when that directory is named packages (the `src/shared/packages/` tree). From that tree it keeps
+only a station whose console script is a file beside the running interpreter (marshal bug 71.3).
+
+### `pyforge.core.cli_tree`
+
+Governed by: spec-pyforge-unifying-strategy:UNIFY-CAP-5.
+
+The command tree walker (steward Story 22.3): it walks one console script, or a `module:function`, in a fresh child
+process (`python -m pyforge.core.cli_tree <target>`), intercepting the help action at each level for argparse and for
+click alike, so no command runs, and returns the tree of commands with each one's help line and long options. A front
+that prints a fixed listing names its commands in a mapping bound to `PYFORGE_CLI_VERBS` on its entry point's module.
+The parity matrix and the grammar and output checks of the station command trees read it in `pyforge-guild`.
+
+Public names: `CliTreeError`, `Command`, `MAX_DEPTH`, `VERB_TABLE_HOOK`, `main`, `walk_entry`, `walk_script`.
 
 ### `pyforge.core.roster`
 
@@ -355,6 +370,15 @@ A role is `read` (the leaf reads it) or `set` (the leaf sets it in its own envir
 | `GIT_COMMITTER_EMAIL` | `set` | `pyforge.core.preserve_refs` | The snapshot commit's committer email, as the author's. |
 | `PYTHONUNBUFFERED` | `set` | `pyforge.core.process` | `1` in a detached child's environment, so its output reaches its log as written. |
 | `PYTHONSAFEPATH` | `set` | `pyforge.core.process` | `1` in a detached child's environment, so the interpreter's installed packages run, never a module in the working directory. |
+| `PYTHONPATH` | `read` | `pyforge.core.process` | Inherited by a detached child with its empty entries dropped, since a trailing empty entry is the child's working directory. |
+| `PYFORGE_FRONT_DOOR_RERUN` | `set` | `pyforge.core.dispatch` | `1` in the environment of the front door's re-run of a station in its own environment (CORE-CAP-18). |
+| `PYFORGE_FRONT_DOOR_RERUN` | `read` | `pyforge.core.dispatch` | `rerun_argv` never re-runs when it is set, so a re-run cannot loop. |
+| `PIXI_WORKSPACE_ROOT` | `read` | `pyforge.core.dispatch` | The pixi workspace the front door runs in; `rerun_argv` looks for the station's environment under its `.pixi/envs/`. |
+| `PIXI_PROJECT_ROOT` | `read` | `pyforge.core.dispatch` | The older pixi's name for `PIXI_WORKSPACE_ROOT`, read when that is unset. |
+| `PIXI_WORKSPACE_MANIFEST` | `read` | `pyforge.core.dispatch` | That workspace's manifest, handed to `pixi run --manifest-path`. |
+| `PIXI_PROJECT_MANIFEST` | `read` | `pyforge.core.dispatch` | The older pixi's name for `PIXI_WORKSPACE_MANIFEST`, read when that is unset. |
+| `PIXI_EXE` | `read` | `pyforge.core.dispatch` | The `pixi` that started the running environment; `rerun_argv` falls back to a `pixi` on the path. |
+| `PATH` | `read` | `pyforge.core.dispatch` | The path `rerun_argv` searches for `pixi` when `PIXI_EXE` is unset. |
 | `BMAD_LOOP_HOME_ROOT` | `read` | `pyforge.core.loop_home` | Where loop homes live. `loop_home_root_override` answers it (stripped, `~` expanded, a relative value anchored at the working directory); `loop_home_root` falls back to the home directory's `.bmad-loops` when it is unset or empty. |
 | `BMAD_ACTIVE_PROJECT` | `read` | `pyforge.core.planning_store` | The station a checkout's automation runs as (`pyforge-<station>`, or the short name). `active_station` answers it, stripped; unset or empty answers `None`, and a value that names no station, the guild initiative among them, raises `PlanningStoreError`. |
 
@@ -363,7 +387,8 @@ A role is `read` (the leaf reads it) or `set` (the leaf sets it in its own envir
 | Key | Modules | Meaning |
 |---|---|---|
 | `pyforge.cutover_root` | `pyforge.core.cutover_root` | The writer lock and root of record (fnd:CUTOVR-CAP-8): `local-recipes` or `foundry`. The operator flips it by hand; nothing flips it automatically. |
-| `pyforge.marshal.front_door_environment` | `pyforge.core.dispatch` | The kill switch of the front door's environment-naming refusal (spec-pyforge-core:CORE-CAP-11): off reads an uninstalled roster station as an unknown station. |
+| `pyforge.marshal.front_door_environment` | `pyforge.core.dispatch` | The kill switch of the front door's environment-naming refusal (spec-pyforge-core:CORE-CAP-11): off reads an uninstalled roster station as an unknown station, and so turns off the re-run of CORE-CAP-18 too, which starts from that refusal. |
+| `pyforge.marshal.front_door_rerun` | `pyforge.core.dispatch` | The kill switch of the front door's re-run of an uninstalled roster station in its own installed environment (spec-pyforge-core:CORE-CAP-18): off refuses it as CORE-CAP-11 says. |
 
 A string in the leaf's own `pyforge.core` namespace is not a flag key: `pyforge.core.hooks` is the entry-point group,
 and `pyforge.core.example` the example hook spec's name.

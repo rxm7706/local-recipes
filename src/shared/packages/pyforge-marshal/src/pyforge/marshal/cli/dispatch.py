@@ -1143,13 +1143,20 @@ def _deferred_work_ledger_rel(slug: str) -> str:
 
 
 def _derive_followup_review(
-    *, vcs: VcsPort, repo_root: Path, slug: str, story_key: StoryKey, spec_text: str
+    *,
+    vcs: VcsPort,
+    repo_root: Path,
+    slug: str,
+    story_key: StoryKey,
+    spec_text: str,
+    ticket_followup: bool = False,
 ) -> FollowupReview | None:
     """Story 73.1 (MARSHL-CAP-281): the follow-up review marker of a launch, or ``None``.
 
     A launch is a follow-up review run when the story's tracked spec (``spec_text``, the primary's) reads
     ``status: done`` with ``followup_review_recommended`` an explicit truthy -- the pairing Story 29.2 lets
-    through to a fresh review. The marker is derived, never declared, from two ``origin/main`` reads made
+    through to a fresh review. A ticket's launch is one when ``ticket_followup`` is true: its worktree plan is
+    ``built`` and asks for the one review (``plan_followup_review_requested``). The marker is derived, never declared, from two ``origin/main`` reads made
     after the launch's own fetch (best effort, as ``dispatch land`` and the supervisor fetch it; a stale
     remote-tracking ref reads an older tip and ledger, never a newer one):
 
@@ -1159,7 +1166,7 @@ def _derive_followup_review(
     * ``dw_id`` -- the open ``DW-FRR-<story>`` row the station's deferred-work ledger holds AT
       ``origin/main``, not the primary's working copy, which lags a carry's publish until the next resync.
       ``None`` when it holds none or cannot be read -- the launch proceeds either way."""
-    if not is_followup_review_spec(spec_text):
+    if not ticket_followup and not is_followup_review_spec(spec_text):
         return None
     try:
         vcs.fetch(repo_root, "origin", "main")
@@ -1328,11 +1335,12 @@ def _consider_verdict_reuse(
 
     lines = (_read(_JOURNAL_FILENAME) or "").splitlines()
     sidecars = sidecar_texts_for_lines(lines, read_sidecar=_read)
-    # Marshal Story 139.2: on the ticket tree the story's own spec is the ticket's plan in the worktree.
+    # Marshal Story 139.2: the story's own spec is the ticket's plan in the worktree. A station with no
+    # breakdown has no plan, and the reuse declines.
     spec_path = (
         dispatch_core.ticket_plan_path(worktree, slug, render_feed_key(story_key))
         if dispatch_core.ticket_initiative(repo_root, slug) is not None
-        else dispatch_core.resolve_story_spec_path(worktree, slug, render_feed_key(story_key))
+        else None
     )
     story_spec_rel: str | None = None
     if spec_path is not None:
@@ -3156,53 +3164,33 @@ def dispatch_once(
         findings.append(scope_refusal)
         return _done()
 
-    # Marshal Story 139.2 (MARSHL-CAP-159): on the ticket tree a story is a ticket of its station's
-    # initiative. `find` resolves it and the feed lists it as startable before any worktree exists, in place of a
-    # tracked story spec; `spec_path` is the plan `find` names (the build writes it) and `spec_text` the file the
-    # ticket declares its surface, difficulty and flag block in. A checkout with no initiative folder keeps the v6
-    # story spec below, unchanged.
+    # Marshal Story 139.2 (MARSHL-CAP-159): a story is a ticket of its station's initiative.
+    # `find` resolves it and the feed lists it as startable before any worktree exists; `spec_path` is the plan
+    # `find` names (the build writes it) and `spec_text` the file the ticket declares its surface, difficulty and
+    # flag block in. A station whose initiative holds no breakdown is refused. The launch reads no v6 story spec.
     ticket: DispatchTicket | None = None
-    if station_initiative(repo_root, slug) is not None:
-        ticket, ticket_refusal = resolve_dispatch_ticket(repo_root, slug, story, process=process)
-        if ticket_refusal is not None or ticket is None:
-            if ticket_refusal is not None:
-                findings.append(ticket_refusal)
-            return _done()
-        story_key = ticket.key
-        data["story_key"] = ticket.ref
-        data["station"] = slug
-        data["ticket"] = ticket.ref
-        spec_path = ticket.plan
-        spec_text = ticket.declared_text
-        data["spec_path"] = str(spec_path)
-    else:
-        resolved_spec = dispatch_core.resolve_story_spec_path(repo_root, slug, story)
-        if resolved_spec is None:
-            findings.append(
-                Finding(
-                    code="MRS-DISP-005",
-                    severity=Severity.ERROR,
-                    message=(
-                        f"no tracked spec found for story {render_feed_key(story_key)!r} "
-                        f"under {dispatch_core.planning_specs_dir(repo_root, slug)!r}"
-                    ),
-                )
+    if station_initiative(repo_root, slug) is None:
+        _breakdown, missing = station_feed_path(repo_root, slug)
+        findings.append(
+            Finding(
+                code="MRS-DISP-005",
+                severity=Severity.ERROR,
+                message=missing or f"station {slug!r} holds no ticket breakdown",
             )
-            return _done()
-        spec_path = resolved_spec
-        data["spec_path"] = str(spec_path)
-
-        try:
-            spec_text = spec_path.read_text(encoding="utf-8")
-        except OSError as exc:
-            findings.append(
-                Finding(
-                    code="MRS-DISP-005",
-                    severity=Severity.ERROR,
-                    message=f"cannot read spec {spec_path!r}: {exc}",
-                )
-            )
-            return _done()
+        )
+        return _done()
+    ticket, ticket_refusal = resolve_dispatch_ticket(repo_root, slug, story, process=process)
+    if ticket_refusal is not None or ticket is None:
+        if ticket_refusal is not None:
+            findings.append(ticket_refusal)
+        return _done()
+    story_key = ticket.key
+    data["story_key"] = ticket.ref
+    data["station"] = slug
+    data["ticket"] = ticket.ref
+    spec_path = ticket.plan
+    spec_text = ticket.declared_text
+    data["spec_path"] = str(spec_path)
 
     # Story 74.2 (FTFLAG-CAP-3): the Guild's flag gate is
     # consulted before the policy composes and before any worktree or harness
@@ -3786,7 +3774,12 @@ def dispatch_once(
     # every other reader of the run's merge facts.
     try:
         followup_review = _derive_followup_review(
-            vcs=vcs, repo_root=repo_root, slug=slug, story_key=story_key, spec_text=spec_text
+            vcs=vcs,
+            repo_root=repo_root,
+            slug=slug,
+            story_key=story_key,
+            spec_text=live_spec_text if ticket is not None else spec_text,
+            ticket_followup=ticket is not None and followup and spec_status == BUILT_STATUS,
         )
     except VcsCommandError as exc:
         findings.append(
@@ -4804,7 +4797,8 @@ def gather_fleet_missing_spec_escalations(
             gate = dispatch_re_preflight.parse_refuse_gate(detail)
             if gate != "MRS-DISP-005":
                 continue
-            if dispatch_core.resolve_story_spec_path(repo_root, slug, story) is not None:
+            row = dispatch_core.ticket_row(repo_root, slug, story)
+            if row is not None and row.plan is not None:
                 continue
             expected = dispatch_core.expected_story_spec_glob(repo_root, slug, story)
             if expected is None:
@@ -5623,33 +5617,25 @@ def ticket_declaring_file(story_file: Path | None, plan: Path | None) -> tuple[P
 
 
 def story_declared_text(repo_root: Path, slug: str, story: str) -> str | None:
-    """The text ``story`` declares its ``surface``, ``difficulty`` and flag block in: on the ticket tree the file the
-    launch reads (``ticket_declaring_file`` over the ticket's story file and plan, from the row
-    ``dispatch_core.ticket_row`` gives); on a checkout whose initiative holds no breakdown, the tracked v6 story spec.
-    ``None`` when there is nothing to read. Starts no process. Marshal Story 139.28 (DW-marshal-139-2-2)."""
-    if dispatch_core.ticket_initiative(repo_root, slug) is not None:
-        row = dispatch_core.ticket_row(repo_root, slug, story)
-        declaring = ticket_declaring_file(row.story, row.plan) if row is not None else None
-        return declaring[1] if declaring is not None else None
-    spec = dispatch_core.resolve_story_spec_path(repo_root, slug, story)
-    return _read_ticket_text(spec)
+    """The text ``story`` declares its ``surface``, ``difficulty`` and flag block in: the file the launch reads
+    (``ticket_declaring_file`` over the ticket's story file and plan, from the row ``dispatch_core.ticket_row``
+    gives). A station whose initiative holds no breakdown declares nothing. ``None`` when there is nothing to read.
+    Starts no process. Marshal Story 139.28 (DW-marshal-139-2-2)."""
+    if dispatch_core.ticket_initiative(repo_root, slug) is None:
+        return None
+    row = dispatch_core.ticket_row(repo_root, slug, story)
+    declaring = ticket_declaring_file(row.story, row.plan) if row is not None else None
+    return declaring[1] if declaring is not None else None
 
 
 def _story_spec_in_worktree(repo_root: Path, slug: str, story: str, worktree: Path) -> Path | None:
-    """Where a story's run records its status in its dispatch ``worktree``: on the ticket tree the ticket's plan, read
-    in the worktree where the build writes it (``dispatch_core.ticket_plan_path``, as the supervisor reads it); on a
-    checkout whose initiative holds no breakdown, the tracked v6 story spec relocated into the worktree. ``None``
-    when there is none. Marshal Story 139.28."""
-    if dispatch_core.ticket_initiative(repo_root, slug) is not None:
-        row = dispatch_core.ticket_row(repo_root, slug, story)
-        return dispatch_core.ticket_plan_path(worktree, slug, row.ref) if row is not None else None
-    spec_path = dispatch_core.resolve_story_spec_path(repo_root, slug, story)
-    if spec_path is None:
+    """Where a story's run records its status in its dispatch ``worktree``: the ticket's plan, read in the worktree
+    where the build writes it (``dispatch_core.ticket_plan_path``, as the supervisor reads it). A station whose
+    initiative holds no breakdown has none. ``None`` when there is none. Marshal Story 139.28."""
+    if dispatch_core.ticket_initiative(repo_root, slug) is None:
         return None
-    try:
-        return dispatch_core.relocated_spec_path(spec_path, repo_root, worktree)
-    except ValueError:
-        return None
+    row = dispatch_core.ticket_row(repo_root, slug, story)
+    return dispatch_core.ticket_plan_path(worktree, slug, row.ref) if row is not None else None
 
 
 def _ticket_declaration(initiative: Path, row: Mapping[str, object]) -> dispatch_fleet.TicketDeclaration:
@@ -5764,7 +5750,13 @@ def resolve_dispatch_ticket(
         feed = read_station_ticket_feed(root, slug, process=process)
     except (ticket_tree.TicketTreeError, ticket_tree.TicketStoreRefused) as exc:
         return refuse(TICKET_NOT_STARTABLE_CODE, f"cannot read the feed of {str(initiative)!r}: {exc}")
-    if resolved not in feed.startable:
+    plan_text = _read_ticket_text(plan) or ""
+    # A follow-up review launches a ticket the feed does not list as startable: the plan already reads
+    # ``done`` with the flag (Story 73.1), or it reads ``built`` and asks for the one review (Story 139.2).
+    followup_launch = is_followup_review_spec(plan_text) or plan_followup_review_requested(
+        plan_text, followup_pass_ran=False
+    )
+    if resolved not in feed.startable and not followup_launch:
         return refuse(
             TICKET_NOT_STARTABLE_CODE,
             f"ticket {slug}:{resolved} is not startable: {_not_startable_reason(feed, resolved)}",
@@ -5868,12 +5860,41 @@ def plan_station_cycle(
     statuses = feed.statuses
     resolved_skips, skip_findings = dispatch_fleet.resolve_station_skips(slug, station_skips, feed.v6_keys)
     resolved_override, override_findings = dispatch_fleet.resolve_queue_keys(slug, order_override, feed.v6_keys)
+    resolved_blocked: dict[str, str] = {}
+    blocked_findings: list[Finding] = []
+    for raw, reason in campaign_blocked.items():
+        try:
+            resolved_blocked[dispatch_fleet.resolve_queue_key(slug, raw, feed.v6_keys)] = reason
+        except MalformedStoryKeyError:
+            # A campaign journal already names the feed reference (``22.7``). ``resolve_queue_key`` takes a
+            # ``v6_key`` or ``<station>:<epic>.<entry>``, so a bare dotted reference is read as that key.
+            try:
+                resolved_blocked[render_feed_key(normalize(raw))] = reason
+            except (MalformedStoryKeyError, ValueError) as exc:
+                blocked_findings.append(dispatch_fleet.unresolved_reference_finding(raw, f"campaign block: {exc}"))
+    campaign_blocked = resolved_blocked
     station_skips = resolved_skips
     order_override = resolved_override if order_override is not None else None
-    feed_findings = (*feed.findings, *skip_findings, *override_findings)
+    feed_findings = (*feed.findings, *skip_findings, *override_findings, *blocked_findings)
+    resolved_explicit = explicit_stories
+    if explicit_stories is not None:
+        # ``--stories`` may name the v6 key; the backlog the cycle walks is the feed reference.
+        dotted: list[str] = []
+        explicit_findings: list[Finding] = []
+        for raw in explicit_stories:
+            try:
+                dotted.append(dispatch_fleet.resolve_queue_key(slug, raw, feed.v6_keys))
+            except MalformedStoryKeyError:
+                try:
+                    dotted.append(render_feed_key(normalize(raw)))
+                except (MalformedStoryKeyError, ValueError) as exc:
+                    explicit_findings.append(dispatch_fleet.unresolved_reference_finding(raw, f"--stories: {exc}"))
+                    dotted.append(raw)
+        resolved_explicit = tuple(dotted)
+        feed_findings = (*feed_findings, *explicit_findings)
     backlog = (
-        dispatch_fleet.explicit_story_backlog(statuses, explicit_stories)
-        if explicit_stories is not None
+        dispatch_fleet.explicit_story_backlog(statuses, resolved_explicit)
+        if resolved_explicit is not None
         else dispatch_fleet.ticket_backlog(feed.startable, order_override)
     )
     followup_stories: tuple[str, ...] = ()

@@ -490,15 +490,17 @@ def _fan_out_candidate(package: str, spec: str) -> bool:
 
 
 def station_package_ranges(root: Path = REPO_ROOT) -> list[tuple[str, Path, str, str]]:
-    """(station, file, package, range_spec) for capped station-level pins."""
+    """(station, file, package, range_spec) for capped station-level pins, an extra's among them."""
     out: list[tuple[str, Path, str, str]] = []
     for pkg_dir in sorted((root / "src/shared/packages").glob("pyforge-*/")):
         station = pkg_dir.name
         pyproject = pkg_dir / "pyproject.toml"
         if pyproject.is_file():
-            data = tomllib.loads(pyproject.read_text(encoding="utf-8"))
-            deps = (data.get("project") or {}).get("dependencies") or []
-            if isinstance(deps, list):
+            project = tomllib.loads(pyproject.read_text(encoding="utf-8")).get("project") or {}
+            extras = project.get("optional-dependencies") or {}
+            for deps in [project.get("dependencies") or [], *extras.values()]:
+                if not isinstance(deps, list):
+                    continue
                 for req in deps:
                     if not isinstance(req, str) or "@" in req:
                         continue
@@ -507,9 +509,11 @@ def station_package_ranges(root: Path = REPO_ROOT) -> list[tuple[str, Path, str,
                         out.append((station, pyproject, parsed[0], parsed[1]))
         pixi = pkg_dir / "pixi.toml"
         if pixi.is_file():
-            data = tomllib.loads(pixi.read_text(encoding="utf-8"))
-            run_deps = (data.get("package") or {}).get("run-dependencies") or {}
-            if isinstance(run_deps, dict):
+            package = tomllib.loads(pixi.read_text(encoding="utf-8")).get("package") or {}
+            extras = package.get("extra-dependencies") or {}
+            for run_deps in [package.get("run-dependencies") or {}, *extras.values()]:
+                if not isinstance(run_deps, dict):
+                    continue
                 for name, spec in run_deps.items():
                     spec_str = _spec_to_str(spec) if not isinstance(spec, str) else spec
                     pkg = _normalize_pkg(name)

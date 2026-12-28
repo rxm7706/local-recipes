@@ -11,3 +11,97 @@ after = []
 hitl = false
 risk = "low"
 v6_key = "22-1-pyforge-dispatches-without-reimplementing"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Warden runs from the session default environment"
+description = "Warden's runtime joins `pyforge-guild`, so `pyforge warden …` and `warden` reach it from the session default as the other six stations do. Its reason to stay out, a 2026-09-16 clash of `osv-scanner` ranges with the old factory environment (`pixi.toml`, the guild feature's comment), no longer holds: warden and the guild share the `estate` solve group. Operator ruling of 2026-12-27 (the steward Dream's entry of that date)."
+verify = "`pixi run --frozen -e pyforge-guild pyforge warden --help` and `warden scan --help` exit 0 (2 and 127 before); the lock's `pyforge-guild` environment gains pyforge-warden and its run-dependencies and no locked package changes version in any environment; doctor's warden source evaluates in `pyforge-guild` instead of reporting warden absent; `environment.yaml` is regenerated in the same change"
+covers = ["UNIFY-CAP-5"]
+after = []
+risk = "medium"
+notes = ["from: operator rulings of 2026-12-27 (design approved; warden joins the guild in pull request 60)"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "The command tree walker lives in core and the parity matrix walks the live trees"
+description = "The research walker becomes `pyforge.core.cli_tree`: it walks one console script in a fresh child process, intercepting the help action at each level for argparse and click alike, and reads a front that prints a fixed listing through one named hook (atlas's verb table). The parity matrix moves from the core meta-tests, where `-e pyforge-core` carries no station, to a test module under `tests/scripts` that `pyforge-guild` runs, and walks every roster station's primary console script there; `PREPARATORY_UNINTROSPECTABLE` ends."
+verify = "a unit test walks a fixture argparse CLI and a fixture click CLI and a fixture front with a verb table, and gets each tree; the guild parity test walks all eight stations and reaches each top-level command through `pyforge <station>`, and fails for a roster station whose console script is missing or cannot be walked; `PREPARATORY_UNINTROSPECTABLE` no longer exists in `pyforge.core.dispatch`"
+covers = ["UNIFY-CAP-5"]
+hitl = false
+risk = "medium"
+notes = ["from: operator rulings of 2026-12-27 (design) and 2026-12-28 (guild tests, the hook, three Stories)"]
+
+[[entry]]
+id = 4
+type = "story"
+title = "Every station command follows one grammar, held by a check"
+description = "A check over the walked trees: each command is `<station> <verb>` or `<station> <noun> <verb>`, at most three levels below the station, its name kebab-case, with a help line. It codifies what the commands already follow; no command is renamed."
+verify = "the guild test passes on today's trees and fails on a fixture tree with a fourth level, a snake_case name, or a command without a help line, naming each"
+covers = ["UNIFY-CAP-5"]
+after = [3]
+hitl = false
+risk = "low"
+notes = ["from: operator rulings of 2026-12-27 and 2026-12-28"]
+
+[[entry]]
+id = 5
+type = "story"
+title = "Every station command takes --format and --json, held by a check that starts from the commands that lack them"
+description = "A check over the walked trees: every leaf takes `--format text|json` and `--json`, or is exempt with a reason sentence in one table (output that is another program's stream, an interactive login, a server). The leaves that lack them today are listed in a known-gaps file that only shrinks; each station's conversion Story removes its own rows."
+verify = "the guild test passes on today's trees; it fails for a leaf that is neither conforming, exempt nor listed, for a listed leaf that now conforms (the list must shrink), and for an exempt entry with no reason"
+covers = ["UNIFY-CAP-5"]
+after = [3]
+hitl = false
+risk = "low"
+notes = ["from: operator rulings of 2026-12-27 and 2026-12-28"]
+
+[[entry]]
+id = 6
+type = "story"
+title = "Marshal's five remaining commands take --format and --json"
+description = "`marshal factory checkpoint`, `factory challenge resolve`, `preserve tag`, `preserve push` and `preserve retire` each gain `--format text|json`; marshal's `align_json_options` call gives `--json`. The JSON is the data the text prints, as one object; the text stays byte-identical. Marshal's five rows leave the known-gaps list."
+verify = "a test per converted command: with --json its output parses as one object whose keys are named, and with neither flag its text is byte-identical to before; the station's rows are gone from the known-gaps list and the guild output check passes"
+covers = ["UNIFY-CAP-5"]
+after = [5]
+hitl = false
+risk = "low"
+notes = ["from: operator rulings of 2026-12-27 and 2026-12-28; the steward Dream's entry of 2026-12-28 (four conversion Stories)"]
+
+[[entry]]
+id = 7
+type = "story"
+title = "Scribe's nine commands take --format and --json"
+description = "`scribe capture`, `catalog bmad-estate`, `graph compile`, `index build`, `index move-list`, `index refresh`, `index report`, `promotion-lag` and `recall` each declare `--format text|json` and `--json` (scribe is a typer CLI, so both are declared). The JSON is the data the text prints, as one object; the text stays byte-identical. Scribe's nine rows leave the known-gaps list."
+verify = "a test per converted command: with --json its output parses as one object whose keys are named, and with neither flag its text is byte-identical to before; the station's rows are gone from the known-gaps list and the guild output check passes"
+covers = ["UNIFY-CAP-5"]
+after = [5]
+hitl = false
+risk = "low"
+notes = ["from: operator rulings of 2026-12-27 and 2026-12-28; the steward Dream's entry of 2026-12-28 (four conversion Stories)"]
+
+[[entry]]
+id = 8
+type = "story"
+title = "Herald's eighteen commands take --format and --json"
+description = "Herald's `deck`, `success` and `notice` commands without the flags each gain `--format text|json`; herald's `align_json_options` call gives `--json`. The JSON is the data the text prints, as one object; the text stays byte-identical. Herald's eighteen rows leave the known-gaps list."
+verify = "a test per converted command: with --json its output parses as one object whose keys are named, and with neither flag its text is byte-identical to before; the station's rows are gone from the known-gaps list and the guild output check passes"
+covers = ["UNIFY-CAP-5"]
+after = [5]
+hitl = false
+risk = "low"
+notes = ["from: operator rulings of 2026-12-27 and 2026-12-28; the steward Dream's entry of 2026-12-28 (four conversion Stories)"]
+
+[[entry]]
+id = 9
+type = "story"
+title = "Steward's thirty-nine commands take --format and --json"
+description = "Steward's commands without both flags (keys, deploy, budget, sync, restore, revoke, track, guards, cutover, ledger-query, load, passport, glass export, quarantine, estate, ci, pages, preflight) each gain `--format text|json`, and steward calls `align_json_options` so each takes `--json`. The JSON is the data the text prints, as one object; the text stays byte-identical. A `--format` that already takes other choices keeps them and gains `json` only where the command can print JSON. Steward's thirty-nine rows leave the known-gaps list."
+verify = "a test per converted command: with --json its output parses as one object whose keys are named, and with neither flag its text is byte-identical to before; the station's rows are gone from the known-gaps list and the guild output check passes"
+covers = ["UNIFY-CAP-5"]
+after = [5]
+hitl = false
+risk = "low"
+notes = ["from: operator rulings of 2026-12-27 and 2026-12-28; the steward Dream's entry of 2026-12-28 (four conversion Stories)"]

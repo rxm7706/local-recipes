@@ -460,14 +460,11 @@ def fleet_cycle_lock_path(repo_root: Path) -> Path:
 def queue_config_path(repo_root: Path) -> Path:
     """The optional in-repo order-override / skip-policy file.
 
-    Marshal Story 139.4: in marshal's initiative once the ticket tree holds it
-    (``pyforge.core.planning_store.initiative_dir``); a checkout from before the
-    move keeps the file in marshal's v6 planning folder."""
+    Marshal Story 139.4: in marshal's initiative
+    (``pyforge.core.planning_store.initiative_dir``). A checkout with no initiative folder has no queue config."""
     root = canonical_repo_root(repo_root)
     initiative = planning_store.initiative_dir(root, FLEET_JOURNAL_SLUG)
-    if initiative.is_dir():
-        return initiative / QUEUE_CONFIG_FILENAME
-    return root / "_bmad-output" / "projects" / FLEET_JOURNAL_SLUG / "planning-artifacts" / QUEUE_CONFIG_FILENAME
+    return initiative / QUEUE_CONFIG_FILENAME
 
 
 def normalize_station_slug(raw: str) -> str:

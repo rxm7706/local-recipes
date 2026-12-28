@@ -16283,3 +16283,42 @@ So:
 - **A cited path under `.agents/` is checked** by the governance currency check.
 
 Owner `spec-pyforge-marshal`.
+
+## 2026-12-27 — The front door runs a roster station that is not installed here in its own environment
+
+The operator approved on 2026-12-27 the design for the estate's commands (the steward Dream's entry of that date): from the
+session default, `pyforge atlas` exits 2, because Atlas's environment is too heavy for the guild. Asked whether the front door
+should run such a station in its own environment by default, the operator asked "why should this be off, and not on - which one
+is better for design and long term -- consistency, resiliency and stabillity", and chose, shown that the estate's retrofit
+switches are kill switches that read on unless the flags tree turns them off, "On by default, with the guards".
+
+So:
+
+- **`pyforge <station> …` for a roster station that is not installed here runs it in its own environment** through
+  `pixi run --as-is`, which changes no environment and no lock, when that environment is already installed in the same pixi
+  workspace. The station's exit code is the front door's, and one line on stderr names the environment.
+- **Otherwise the refusal of CORE-CAP-11 stands, word for word:** outside a pixi workspace, with the environment not installed,
+  with no `pixi` to run, or when the front door is itself such a re-run.
+- **A kill switch, `pyforge.marshal.front_door_rerun`,** on in every environment from this day; off, the front door refuses as
+  before.
+
+Out of scope: installing an environment; reading `pixi.toml` (the environment is the roster's long form, as for CORE-CAP-11).
+
+Owner `spec-pyforge-core` (hosted by marshal; CORE-CAP-18, Story 71.2).
+
+## 2026-12-27 — The front door refuses or re-runs a station the environment does not install, even with no station installed
+
+Marshal Story 71.2's second review found that `pixi run -e pyforge-core pyforge atlas --help` exits 127 with
+`executable not found: 'pyforge-atlas'`. With another environment's `bin` on `PATH` it is worse: the command runs that
+environment's `pyforge-atlas`, not the one the front door names. In an environment that installs no station the front door
+reads the source tree's packages as installed, so neither the refusal of CORE-CAP-11 nor the re-run of CORE-CAP-18 is
+reached. The operator asked, the same day, "lets fix that old gap - unless its a better fit for later"; it is the front door's
+own defect, so it is fixed now, in pull request 60.
+
+So:
+
+- **A station is installed here only when this environment carries it.** In every other case the front door refuses it as
+  CORE-CAP-11 says, or runs it in its own environment as CORE-CAP-18 says.
+- **No command runs another environment's console script** because that environment's `bin` happens to be on `PATH`.
+
+Owner `spec-pyforge-core` (hosted by marshal; CORE-CAP-11 and CORE-CAP-18, bug 71.3).

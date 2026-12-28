@@ -499,3 +499,75 @@ def test_pause_respects_ci_pause_control_flag(tmp_path: Path, flag_provider: dic
 def test_no_live_scribe_in_tests() -> None:
     """AC6 — tests use fakes only (smoke: no accidental live subprocess in this module)."""
     assert EXIT_FAILED == 1
+
+
+def _main_with_fake_gh(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, reg: dict | None = None) -> list[list[str]]:
+    monkeypatch.chdir(tmp_path)
+    reg_path = _write_registry(tmp_path, reg)
+    recorded: list[list[str]] = []
+
+    def runner(argv: list[str], cwd: Path) -> _FakeProc:
+        recorded.append(list(argv))
+        return _FakeProc(argv)
+
+    monkeypatch.setattr(
+        "pyforge.steward.ci._production_deps",
+        lambda root: CiDeps(
+            root=root,
+            runner=runner,
+            registry_path=reg_path,
+            flag_on=lambda: True,
+            now=lambda: datetime(2026, 10, 13, tzinfo=timezone.utc),
+        ),
+    )
+    return recorded
+
+
+_PAUSE_ARGV = ["ci", "pause", "live.guild-container", "--reason", "r", "--review-by", "2026-11-01"]
+
+
+@pytest.mark.parametrize("spelling", [("--json",), ("--format", "json")])
+def test_main_pause_dry_run_json_names_the_switch_surfaces_and_argv(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], spelling: tuple[str, ...]
+) -> None:
+    """Steward Story 22.9: the dry run's lines become one object; its text is unchanged."""
+    _main_with_fake_gh(tmp_path, monkeypatch)
+    assert main([*_PAUSE_ARGV, *spelling]) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["ok"] is True and payload["dry_run"] is True
+    assert payload["switch"] == "PAUSE_CONTAINER_BUILDS"
+    assert payload["surfaces"] == ["live.guild-container"]
+    assert payload["gh_argv"][:3] == ["gh", "variable", "set"]
+    lines = payload["message"].splitlines()
+    assert lines[0] == "ci pause (dry run):"
+    assert lines[1] == "gh: " + " ".join(payload["gh_argv"])
+    assert lines[-1] == "scribe: " + " ".join(payload["scribe_argv"])
+    assert payload["registry_diff"] == lines[2:-1]
+
+    assert main(_PAUSE_ARGV) == 0
+    assert capsys.readouterr().out == f"{payload['message']}\n"
+
+
+@pytest.mark.parametrize("spelling", [("--json",), ("--format", "json")])
+def test_main_pause_then_resume_with_yes_json_names_what_was_applied(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], spelling: tuple[str, ...]
+) -> None:
+    recorded = _main_with_fake_gh(tmp_path, monkeypatch)
+    assert main([*_PAUSE_ARGV, "--yes", *spelling]) == 0
+    paused = json.loads(capsys.readouterr().out)
+    assert {k: paused[k] for k in ("ok", "dry_run", "switch", "surfaces")} == {
+        "ok": True,
+        "dry_run": False,
+        "switch": "PAUSE_CONTAINER_BUILDS",
+        "surfaces": ["live.guild-container"],
+    }
+    assert paused["message"].startswith("ci pause: set PAUSE_CONTAINER_BUILDS on GitHub;")
+
+    assert main(["ci", "resume", "live.guild-container", *spelling]) == 0
+    dry = json.loads(capsys.readouterr().out)
+    assert dry["dry_run"] is True and dry["message"].startswith("ci resume (dry run):")
+    assert main(["ci", "resume", "live.guild-container", "--yes", *spelling]) == 0
+    resumed = json.loads(capsys.readouterr().out)
+    assert resumed["dry_run"] is False and resumed["surfaces"] == ["live.guild-container"]
+    assert resumed["message"].startswith("ci resume: deleted PAUSE_CONTAINER_BUILDS on GitHub;")
+    assert any(cmd[:3] == ["gh", "variable", "delete"] for cmd in recorded)

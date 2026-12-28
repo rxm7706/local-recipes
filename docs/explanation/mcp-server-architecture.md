@@ -148,7 +148,9 @@ pixi run -e cfe update-mapping-cache
 The eight stations each serve a separate MCP face from the platform host, at
 `POST /stations/<station>/mcp`. Each face is built by the `mcp_asgi.py` module of its `django-*`
 package under `src/shared/packages/`, and `src/platform/config/asgi.py` routes to it through
-`django_pyforge.mcp_http.dispatch_station_mcp`.
+`django_pyforge.mcp_http.dispatch_station_mcp`. The
+[station cheat sheet](../reference/station-cheat-sheet.md#mcp-servers) lists every face, every stdio
+server and each of their tools, generated from source.
 
 The atlas face is the one that overlaps this page's subject. Its server,
 `MCPServer("pyforge-atlas-atlas")` at

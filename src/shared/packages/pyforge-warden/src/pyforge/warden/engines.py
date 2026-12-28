@@ -183,8 +183,8 @@ OSV_SCANNER_VERSION_ARGV = ["osv-scanner", "--version"]
 # tests/integration/test_fix_solver_real_pixi.py. Its floor is pixi.toml's
 # ``requires-pixi`` floor -- tests/meta/test_engine_version_range_sync.py reds the
 # two drifting apart -- and it still closes before the next untested minor.
-# Story 34.1: 0.85.x, with the estate's move to pixi 0.85.0 (steward Story 148.2).
-PIXI_VERSION_RANGE = SpecifierSet(">=0.85.0,<0.86")
+# 0.87.x, with the estate's move to pixi 0.87.0 (canonical follow-up, 2026-12-27).
+PIXI_VERSION_RANGE = SpecifierSet(">=0.87.0,<0.88")
 OPENGREP_VERSION_RANGE = SpecifierSet(">=1.30.2,<1.31")
 PIXI_VERSION_PATTERN = re.compile(r"pixi (\d+\.\d+\.\d+)")
 # The default per-solve ``pixi lock`` budget; ``run_pixi_lock(timeout=...)``

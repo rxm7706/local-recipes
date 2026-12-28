@@ -12,6 +12,7 @@ from pyforge.core.process import ProcessResult
 from pyforge.testing_kit import ticket_store as kit
 from pyforge.testing_kit.flags import flag_states, flagd_tree
 from scope_triangle import point_scope_triangle
+from ticket_dispatch_fixture import plant_story
 
 from pyforge.marshal.adapters.fs_local import FsError
 from pyforge.marshal.cli.dispatch import (
@@ -122,8 +123,11 @@ class FakeVcs:
         return None
 
     def add_worktree(self, repo_root: Path, home: Path, branch: str, *, base: str) -> None:
+        from ticket_dispatch_fixture import copy_store_into_worktree
+
         self.added.append((repo_root, home, branch, base))
         home.mkdir(parents=True, exist_ok=True)
+        copy_store_into_worktree(repo_root, home)
 
     def worktree_head_sha(self, _worktree: Path) -> str:
         return self.head_sha
@@ -164,6 +168,11 @@ class FakeProcess:
 
     def run(self, argv, *, cwd: Path, timeout_s: float | None = None) -> ProcessResult:
         self.run_calls.append(list(argv))
+        from ticket_dispatch_fixture import answer_tickets
+
+        answered = answer_tickets(list(argv), cwd)
+        if answered is not None:
+            return answered
         return ProcessResult(returncode=self.session_check_returncode, stdout="", stderr="")
 
 
@@ -424,20 +433,12 @@ def test_surface_overlap_refuses_second_dispatch(tmp_path: Path) -> None:
 
     slug = "pyforge-marshal"
     fs = FakeFs()
-    specs = tmp_path / "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs"
-    specs.mkdir(parents=True)
-    live_spec = specs / "spec-22-1-live.md"
-    live_spec.write_text(
-        '---\nsurface: ["src/shared/packages/pyforge-marshal/**"]\n---\n' + _BV,
-        encoding="utf-8",
-    )
-    cand_spec = specs / "spec-22-5-candidate.md"
     # AD-27 effective surface is policy ∩ spec (exact glob strings). The
     # candidate must declare a glob that survives intersection with the
     # auto-derived default so overlap is judged on effective surfaces.
-    cand_spec.write_text(
-        '---\nsurface: ["src/shared/packages/pyforge-marshal/**"]\n---\n' + _BV,
-        encoding="utf-8",
+    plant_story(tmp_path, slug, "22-1-live", '---\nsurface: ["src/shared/packages/pyforge-marshal/**"]\n---\n' + _BV)
+    cand_spec = plant_story(
+        tmp_path, slug, "22-5-candidate", '---\nsurface: ["src/shared/packages/pyforge-marshal/**"]\n---\n' + _BV
     )
     _seed_live_dispatch_journal(tmp_path, fs, slug=slug, run_id="run-live", story_key="22.1")
 
@@ -548,12 +549,7 @@ def test_cross_station_dispatch_allowed_when_other_station_busy(
 
     story = "22-5-one-story-in-flight-per-station-stations-in-parallel-overlap-is-loud"
     for slug in (busy_slug, free_slug):
-        specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-        specs.mkdir(parents=True, exist_ok=True)
-        (specs / f"spec-{story}.md").write_text(
-            '---\ndifficulty: medium\nsurface: ["src/free/**"]\n---\n' + _BV,
-            encoding="utf-8",
-        )
+        plant_story(tmp_path, slug, story, '---\ndifficulty: medium\nsurface: ["src/free/**"]\n---\n' + _BV)
     (tmp_path / "_bmad-output" / "projects" / free_slug).mkdir(parents=True, exist_ok=True)
 
     class LiveVcs(FakeVcs):
@@ -606,12 +602,7 @@ def test_a_stale_run_on_the_station_warns_mrs_disp_065_and_dispatch_proceeds(
     fs.dirs.discard(stale_worktree)
 
     story = "22-5-one-story-in-flight-per-station-stations-in-parallel-overlap-is-loud"
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True, exist_ok=True)
-    (specs / f"spec-{story}.md").write_text(
-        '---\ndifficulty: medium\nsurface: ["src/free/**"]\n---\n' + _BV,
-        encoding="utf-8",
-    )
+    plant_story(tmp_path, slug, story, '---\ndifficulty: medium\nsurface: ["src/free/**"]\n---\n' + _BV)
     point_scope_triangle(tmp_path, slug)
     monkeypatch.setenv("BMAD_ACTIVE_PROJECT", slug)
     monkeypatch.chdir(tmp_path)
@@ -763,12 +754,7 @@ def test_overlap_advisory_is_warn_and_dispatch_proceeds(tmp_path: Path, monkeypa
         (slug_a, in_flight_story),
         (slug_b, requested_story),
     ):
-        specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-        specs.mkdir(parents=True, exist_ok=True)
-        (specs / f"spec-{story_name}.md").write_text(
-            f"---\ndifficulty: medium\n{shared_surface}\n---\n{_BV}",
-            encoding="utf-8",
-        )
+        plant_story(tmp_path, slug, story_name, f"---\ndifficulty: medium\n{shared_surface}\n---\n{_BV}")
         (tmp_path / "_bmad-output" / "projects" / slug).mkdir(parents=True, exist_ok=True)
 
     class LiveVcs(FakeVcs):
@@ -984,21 +970,9 @@ def test_refused_story_with_open_pr_blocks_overlapping_dispatch(tmp_path: Path) 
 
     slug = "pyforge-marshal"
     fs = FakeFs()
-    specs = tmp_path / "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs"
-    specs.mkdir(parents=True)
-
-    # Create spec for refused story
-    refused_spec = specs / "spec-82-4-refused.md"
-    refused_spec.write_text(
-        '---\nsurface: ["src/shared/packages/pyforge-marshal/**"]\n---\n' + _BV,
-        encoding="utf-8",
-    )
-
-    # Create spec for candidate story with overlapping surface
-    cand_spec = specs / "spec-82-5-candidate.md"
-    cand_spec.write_text(
-        '---\nsurface: ["src/shared/packages/pyforge-marshal/**"]\n---\n' + _BV,
-        encoding="utf-8",
+    plant_story(tmp_path, slug, "82-4-refused", '---\nsurface: ["src/shared/packages/pyforge-marshal/**"]\n---\n' + _BV)
+    cand_spec = plant_story(
+        tmp_path, slug, "82-5-candidate", '---\nsurface: ["src/shared/packages/pyforge-marshal/**"]\n---\n' + _BV
     )
 
     run_dir = _seed_live_dispatch_journal(tmp_path, fs, slug=slug, run_id="run-refused", story_key="82.4")
@@ -1043,18 +1017,9 @@ def test_held_for_review_story_with_open_pr_does_not_block_overlapping_dispatch(
 
     slug = "pyforge-marshal"
     fs = FakeFs()
-    specs = tmp_path / "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs"
-    specs.mkdir(parents=True)
-
-    held_spec = specs / "spec-83-18-held.md"
-    held_spec.write_text(
-        '---\nsurface: ["src/shared/packages/pyforge-marshal/**"]\n---\n' + _BV,
-        encoding="utf-8",
-    )
-    cand_spec = specs / "spec-83-19-candidate.md"
-    cand_spec.write_text(
-        '---\nsurface: ["src/shared/packages/pyforge-marshal/**"]\n---\n' + _BV,
-        encoding="utf-8",
+    plant_story(tmp_path, slug, "83-18-held", '---\nsurface: ["src/shared/packages/pyforge-marshal/**"]\n---\n' + _BV)
+    cand_spec = plant_story(
+        tmp_path, slug, "83-19-candidate", '---\nsurface: ["src/shared/packages/pyforge-marshal/**"]\n---\n' + _BV
     )
 
     run_dir = _seed_live_dispatch_journal(tmp_path, fs, slug=slug, run_id="run-held", story_key="83.18")
@@ -1095,21 +1060,9 @@ def test_refused_story_with_closed_pr_allows_overlapping_dispatch(tmp_path: Path
 
     slug = "pyforge-marshal"
     fs = FakeFs()
-    specs = tmp_path / "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs"
-    specs.mkdir(parents=True)
-
-    # Create spec for refused story
-    refused_spec = specs / "spec-82-4-refused.md"
-    refused_spec.write_text(
-        '---\nsurface: ["src/shared/packages/pyforge-marshal/**"]\n---\n' + _BV,
-        encoding="utf-8",
-    )
-
-    # Create spec for candidate story with overlapping surface
-    cand_spec = specs / "spec-82-6-candidate.md"
-    cand_spec.write_text(
-        '---\nsurface: ["src/shared/packages/pyforge-marshal/**"]\n---\n' + _BV,
-        encoding="utf-8",
+    plant_story(tmp_path, slug, "82-4-refused", '---\nsurface: ["src/shared/packages/pyforge-marshal/**"]\n---\n' + _BV)
+    cand_spec = plant_story(
+        tmp_path, slug, "82-6-candidate", '---\nsurface: ["src/shared/packages/pyforge-marshal/**"]\n---\n' + _BV
     )
 
     run_dir = _seed_live_dispatch_journal(tmp_path, fs, slug=slug, run_id="run-refused-closed", story_key="82.4")
@@ -1160,21 +1113,9 @@ def test_refused_story_with_disjoint_surfaces_allows_dispatch(tmp_path: Path) ->
 
     slug = "pyforge-marshal"
     fs = FakeFs()
-    specs = tmp_path / "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs"
-    specs.mkdir(parents=True)
-
-    # Create spec for refused story
-    refused_spec = specs / "spec-82-4-refused.md"
-    refused_spec.write_text(
-        '---\nsurface: ["src/shared/packages/pyforge-marshal/**"]\n---\n' + _BV,
-        encoding="utf-8",
-    )
-
-    # Create spec for candidate story with disjoint surface
-    cand_spec = specs / "spec-82-7-candidate.md"
-    cand_spec.write_text(
-        '---\nsurface: ["src/shared/packages/pyforge-doctor/**"]\n---\n' + _BV,
-        encoding="utf-8",
+    plant_story(tmp_path, slug, "82-4-refused", '---\nsurface: ["src/shared/packages/pyforge-marshal/**"]\n---\n' + _BV)
+    cand_spec = plant_story(
+        tmp_path, slug, "82-7-candidate", '---\nsurface: ["src/shared/packages/pyforge-doctor/**"]\n---\n' + _BV
     )
 
     run_dir = _seed_live_dispatch_journal(tmp_path, fs, slug=slug, run_id="run-refused-disjoint", story_key="82.4")
@@ -1219,12 +1160,8 @@ def test_verification_refused_without_landing_does_not_block_overlapping_dispatc
 
     slug = "pyforge-marshal"
     fs = FakeFs()
-    specs = tmp_path / "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs"
-    specs.mkdir(parents=True)
-    cand_spec = specs / "spec-82-8-candidate.md"
-    cand_spec.write_text(
-        '---\nsurface: ["src/shared/packages/pyforge-marshal/**"]\n---\n' + _BV,
-        encoding="utf-8",
+    cand_spec = plant_story(
+        tmp_path, slug, "82-8-candidate", '---\nsurface: ["src/shared/packages/pyforge-marshal/**"]\n---\n' + _BV
     )
     run_dir = _seed_live_dispatch_journal(tmp_path, fs, slug=slug, run_id="run-verif-only", story_key="82.4")
     journal_path = run_dir / "journal.jsonl"
@@ -1284,16 +1221,9 @@ def test_serial_station_refused_landing_disjoint_does_not_mrs_disp_021(tmp_path:
 
     slug = "pyforge-marshal"
     fs = FakeFs()
-    specs = tmp_path / "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs"
-    specs.mkdir(parents=True)
-    (specs / "spec-82-4-refused.md").write_text(
-        '---\nsurface: ["src/shared/packages/pyforge-marshal/**"]\n---\n' + _BV,
-        encoding="utf-8",
-    )
-    cand_spec = specs / "spec-82-9-candidate.md"
-    cand_spec.write_text(
-        '---\nsurface: ["src/shared/packages/pyforge-doctor/**"]\n---\n' + _BV,
-        encoding="utf-8",
+    plant_story(tmp_path, slug, "82-4-refused", '---\nsurface: ["src/shared/packages/pyforge-marshal/**"]\n---\n' + _BV)
+    cand_spec = plant_story(
+        tmp_path, slug, "82-9-candidate", '---\nsurface: ["src/shared/packages/pyforge-doctor/**"]\n---\n' + _BV
     )
     run_dir = _seed_live_dispatch_journal(tmp_path, fs, slug=slug, run_id="run-serial-disjoint", story_key="82.4")
     journal_path = run_dir / "journal.jsonl"
@@ -1333,11 +1263,9 @@ def test_two_refused_landing_open_pr_stories_do_not_hold_each_other(tmp_path: Pa
 
     slug = "pyforge-marshal"
     fs = FakeFs()
-    specs = tmp_path / "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs"
-    specs.mkdir(parents=True)
     shared_surface = '---\nsurface: ["src/shared/packages/pyforge-marshal/**"]\n---\n' + _BV + _BV
-    (specs / "spec-82-4-refused.md").write_text(shared_surface, encoding="utf-8")
-    (specs / "spec-82-5-refused.md").write_text(shared_surface, encoding="utf-8")
+    plant_story(tmp_path, slug, "82-4-refused", shared_surface)
+    plant_story(tmp_path, slug, "82-5-refused", shared_surface)
 
     for run_id, story in (("run-a", "82.4"), ("run-b", "82.5")):
         run_dir = _seed_live_dispatch_journal(tmp_path, fs, slug=slug, run_id=run_id, story_key=story)

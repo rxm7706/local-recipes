@@ -11,3 +11,25 @@ after = []
 hitl = false
 risk = "low"
 v6_key = "71-1-the-front-door-names-the-environment-a-roster-station-runs-in"
+
+[[entry]]
+id = 2
+type = "story"
+title = "The front door runs a roster station that is not installed here in its own environment"
+description = "`pyforge atlas …` from the session default to run in `-e pyforge-atlas` when that environment is installed, instead of exiting 2"
+verify = "inside a workspace where the station's environment is installed, the front door runs `pixi run --as-is … -e <env> pyforge <station> …` and returns its exit code; not installed, outside a workspace, no pixi, already a re-run or the switch off, it refuses as CORE-CAP-11 says"
+covers = ["CORE-CAP-18", "MARSHL-REQ-272", "MARSHL-REQ-226"]
+after = [1]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 3
+type = "bug"
+title = "The front door treats every station as installed in an environment that installs none"
+description = "In `-e pyforge-core`, which installs no station, `pyforge atlas --help` exits 127 (`executable not found: 'pyforge-atlas'`), or runs another environment's `pyforge-atlas` when that environment's `bin` is on `PATH`; CORE-CAP-11 says it is refused, CORE-CAP-18 that it runs in `-e pyforge-atlas`. Operator's ask of 2026-12-27 (the marshal Dream's entry of that date)."
+verify = "with a clean `PATH`, `pixi run -e pyforge-core pyforge atlas --help` re-runs in `-e pyforge-atlas` and exits 0 (127 before); with the guild's `bin` on `PATH` it still names `-e pyforge-atlas`; a station this environment carries still dispatches directly"
+covers = ["CORE-CAP-11", "CORE-CAP-18", "MARSHL-REQ-226"]
+after = [2]
+hitl = false
+risk = "medium"

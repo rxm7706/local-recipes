@@ -15,6 +15,7 @@ from kedro_datasets.pandas import ParquetDataset
 
 from pyforge.atlas.pipeline_registry import register_pipelines
 from pyforge.atlas.pipelines.query_plane_cache import create_pipeline
+from pyforge.atlas.pipelines.query_plane_cache.nodes import extract_estate_to_cache
 from pyforge.atlas.query_plane_cache import (
     ESTATE_CACHE_DATASET,
     PIPELINE_NAME,
@@ -112,3 +113,12 @@ def test_catalog_names_match_helper_constants() -> None:
     assert f"{ESTATE_CACHE_DATASET}:" in text
     assert "query_plane_estate_source:" in text
     assert "compression: zstd" in text
+
+
+def test_extract_node_copies_the_estate_and_answers_none_with_an_empty_frame() -> None:
+    estate = pd.DataFrame({"name": ["a"]})
+    cached = extract_estate_to_cache(estate)
+
+    assert cached.equals(estate)
+    assert cached is not estate
+    assert extract_estate_to_cache(None).empty

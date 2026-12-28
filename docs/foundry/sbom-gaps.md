@@ -11,6 +11,8 @@ derivation and this file diverge.
 | `feature:dbgpt-sidecar` | feature | won't-do | Standalone pixi feature/environment; outside pyforge-foundry-full and its stack layer | steward |
 | `feature:detectors` | feature | won't-do | Standalone pixi feature/environment; outside pyforge-foundry-full and its stack layer | steward |
 | `feature:gcloud-sdk` | feature | won't-do | Standalone pixi feature/environment; outside pyforge-foundry-full and its stack layer | steward |
+| `feature:lab-interpreter` | feature | won't-do | Lab Python pin used only by local-recipes; the estate pins Python in feature.interpreter | steward |
+| `feature:lab-node` | feature | won't-do | Lab nodejs pin used only by local-recipes; the estate pins nodejs in feature.node | steward |
 | `feature:linux` | feature | won't-do | Standalone pixi feature/environment; outside pyforge-foundry-full and its stack layer | steward |
 | `feature:local-recipes` | feature | won't-do | Recipe-factory closure at scale; never composed into the laptop SBOM | steward |
 | `feature:mcp-host` | feature | won't-do | Standalone pixi feature/environment; outside pyforge-foundry-full and its stack layer | steward |

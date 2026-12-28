@@ -6,12 +6,12 @@ sources:
   - .github/workflows/test-windows.yml
   - .github/workflows/sync-pypi-mappings.yml
   - .github/workflows/platform-deploy.yml
-verified: 2026-12-26
+verified: 2026-12-27
 ---
 
 # GitHub Actions recipe CI
 
-Task-oriented guide for on-demand recipe CI workflows. These workflows run **on-demand only** to preserve GitHub Actions quota — no automatic triggers on push/PR for recipe platform builds.
+Task-oriented guide for on-demand recipe CI workflows. These workflows run **on-demand only**: a push or a pull request does not start a recipe platform build.
 
 ## Repo workflow inventory
 
@@ -19,7 +19,7 @@ The full inventory — every workflow file under `.github/workflows/`, its trigg
 
 ### On-demand / manual workflows
 
-Manual recipe CI to preserve quota — dispatch with `gh workflow run`:
+Manual recipe CI — dispatch with `gh workflow run`:
 
 | Workflow | Command | Description |
 |----------|---------|-------------|

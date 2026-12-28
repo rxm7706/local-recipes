@@ -202,6 +202,24 @@ def test_fan_out_fixture_excludes_locked_version(tmp_path: Path, monkeypatch: py
     assert any(f.kind == "station-range-excludes" and f.package == "bmad-loop" for f in findings)
 
 
+def test_fan_out_reads_each_extra_group(tmp_path: Path) -> None:
+    """A capped pin in an extra (atlas Story 33.3) is a station range like a base one, in both manifests."""
+    station = tmp_path / "src/shared/packages/pyforge-atlas"
+    station.mkdir(parents=True)
+    (station / "pyproject.toml").write_text(
+        '[project]\nname="pyforge-atlas"\ndependencies = ["pyforge-core"]\n'
+        '[project.optional-dependencies]\nkedro = ["kedro>=1.9.0,<2"]\n',
+        encoding="utf-8",
+    )
+    (station / "pixi.toml").write_text(
+        '[package]\nname="pyforge-atlas"\n[package.run-dependencies]\npython = ">=3.14"\n'
+        '[package.extra-dependencies.kedro]\nkedro = ">=1.9.0,<2"\n',
+        encoding="utf-8",
+    )
+    ranges = {(path.name, package, spec) for _, path, package, spec in lib.station_package_ranges(tmp_path)}
+    assert ranges == {("pyproject.toml", "kedro", ">=1.9.0,<2"), ("pixi.toml", "kedro", ">=1.9.0,<2")}
+
+
 def test_render_command_main() -> None:
     monkeypatch = pytest.MonkeyPatch()
     monkeypatch.setattr(sys, "argv", ["pin-policy-check", "--render-command"])

@@ -16,6 +16,7 @@ from pyforge.core.process import ProcessError, ProcessResult
 from pyforge.testing_kit.ticket_store import Entry, Epic, Initiative, Plan, build_store
 from scope_triangle import point_scope_triangle
 from test_dispatch_fleet import FakeHarness, ticket_feed_from
+from ticket_dispatch_fixture import answer_tickets, copy_store_into_worktree, seed_ticket
 
 from pyforge.marshal.adapters.fs_local import FsError
 from pyforge.marshal.adapters.vcs_git import VcsCommandError
@@ -152,6 +153,7 @@ class FakeVcs:
         self.added.append((repo_root, home, branch, base))
         self.worktrees[branch] = home
         home.mkdir(parents=True, exist_ok=True)
+        copy_store_into_worktree(repo_root, home)
 
     def worktree_head_sha(self, _worktree: Path) -> str:
         return "baseline0001"
@@ -173,6 +175,9 @@ class FakeVcs:
 
     def merge_base(self, _repo_root: Path, a: str, b: str) -> str:
         return a
+
+    def fetch(self, _repo_root: Path, _remote: str, _ref: str) -> None:
+        return None
 
     def line_blame_facts(
         self,
@@ -239,6 +244,9 @@ class FakeProcess:
 
     def run(self, argv, *, cwd: Path, timeout_s: float | None = None) -> ProcessResult:
         self.run_calls.append(list(argv))
+        answered = answer_tickets(list(argv), cwd)
+        if answered is not None:
+            return answered
         return ProcessResult(returncode=self.session_check_returncode, stdout="", stderr="")
 
 
@@ -594,21 +602,14 @@ class _FakeVcsForSpecTextAtRef:
 def test_story_spec_rel_path_is_the_repo_relative_posix_path_of_the_resolved_spec(tmp_path: Path) -> None:
     """Story 79.1: the path half of `spec_text_at_ref`, for a caller that publishes the spec."""
     slug = "pyforge-marshal"
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True)
-    (specs / "spec-79-1-a-landing-promotes.md").write_text("---\nstatus: backlog\n---\n", encoding="utf-8")
+    plan = seed_ticket(tmp_path, slug, "79-1-a-landing-promotes", status="backlog")
 
-    assert (
-        dispatch_core.story_spec_rel_path(tmp_path, slug, "79.1")
-        == "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-79-1-a-landing-promotes.md"
-    )
+    assert dispatch_core.story_spec_rel_path(tmp_path, slug, "79.1") == plan.relative_to(tmp_path).as_posix()
 
 
 def test_story_spec_rel_path_is_none_for_a_missing_spec_a_bad_key_or_another_story(tmp_path: Path) -> None:
     slug = "pyforge-marshal"
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True)
-    (specs / "spec-79-1-a-landing-promotes.md").write_text("---\nstatus: backlog\n---\n", encoding="utf-8")
+    seed_ticket(tmp_path, slug, "79-1-a-landing-promotes", status="backlog")
 
     assert dispatch_core.story_spec_rel_path(tmp_path, slug, "79.2") is None
     assert dispatch_core.story_spec_rel_path(tmp_path, slug, "not-a-key") is None
@@ -622,10 +623,7 @@ def test_spec_text_at_ref_reads_the_resolved_path_at_the_given_ref(tmp_path: Pat
     together correctly, not just each independently correct."""
     slug = "pyforge-doctor"
     story = "27-4"
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True)
-    spec = specs / f"spec-{story}-mint.md"
-    spec.write_text("---\nstatus: ready\n---\n", encoding="utf-8")
+    spec = seed_ticket(tmp_path, slug, story)
     rel_path = spec.relative_to(dispatch_core.canonical_repo_root(tmp_path)).as_posix()
     vcs = _FakeVcsForSpecTextAtRef({("refs/remotes/origin/main", rel_path): "---\nstatus: done\n---\n"})
     assert dispatch_core.spec_text_at_ref(vcs, tmp_path, slug, story) == "---\nstatus: done\n---\n"
@@ -642,9 +640,7 @@ def test_spec_text_at_ref_none_when_ref_has_no_such_path(tmp_path: Path) -> None
     closed, never falling back to the local working tree's own copy."""
     slug = "pyforge-doctor"
     story = "27-4"
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True)
-    (specs / f"spec-{story}-mint.md").write_text("---\nstatus: ready\n---\n", encoding="utf-8")
+    seed_ticket(tmp_path, slug, story)
     vcs = _FakeVcsForSpecTextAtRef({})
     assert dispatch_core.spec_text_at_ref(vcs, tmp_path, slug, story) is None
 
@@ -670,10 +666,9 @@ def test_run_dispatch_journals_and_returns(tmp_path: Path, monkeypatch: pytest.M
     slug = "pyforge-marshal"
     _init_git_repo(tmp_path, scope_slug=slug)
     story = "22-1-the-dispatch-verb-launches-one-governed-isolated-story-session"
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True)
-    spec = specs / f"spec-{story}.md"
-    spec.write_text(f"---\ndifficulty: medium\n---\n# spec\n{_BINDING_VERIFICATION_TAIL}", encoding="utf-8")
+    seed_ticket(
+        tmp_path, slug, story, plan_text=(f"---\ndifficulty: medium\n---\n# spec\n{_BINDING_VERIFICATION_TAIL}")
+    )
 
     fs = FakeFs()
     vcs = FakeVcs(tmp_path)
@@ -714,10 +709,9 @@ def test_run_dispatch_surfaces_the_context_payload(
     slug = "pyforge-marshal"
     _init_git_repo(tmp_path, scope_slug=slug)
     story = "22-1-the-dispatch-verb-launches-one-governed-isolated-story-session"
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True)
-    spec = specs / f"spec-{story}.md"
-    spec.write_text(f"---\ndifficulty: medium\n---\n# spec\n{_BINDING_VERIFICATION_TAIL}", encoding="utf-8")
+    seed_ticket(
+        tmp_path, slug, story, plan_text=(f"---\ndifficulty: medium\n---\n# spec\n{_BINDING_VERIFICATION_TAIL}")
+    )
 
     effective, _ = policy.compose(project_slug=slug, project={}, flags={})
     monkeypatch.setattr(
@@ -793,9 +787,7 @@ def test_dispatch_hands_the_launch_seam_only_the_wire_layer(
     slug = "pyforge-marshal"
     _init_git_repo(tmp_path, scope_slug=slug)
     story = "28-2-wire-compression-at-the-harness-seam"
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True)
-    (specs / f"spec-{story}.md").write_text(f"---\n---\n# spec\n{_BINDING_VERIFICATION_TAIL}", encoding="utf-8")
+    seed_ticket(tmp_path, slug, story, plan_text=(f"---\n---\n# spec\n{_BINDING_VERIFICATION_TAIL}"))
 
     _enable_wire_layer(monkeypatch, slug)
     harness = FakeBuildHarness()
@@ -831,9 +823,7 @@ def test_dispatch_journals_and_echoes_what_the_wire_layer_did(
     slug = "pyforge-marshal"
     _init_git_repo(tmp_path, scope_slug=slug)
     story = "28-2-wire-compression-at-the-harness-seam"
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True)
-    (specs / f"spec-{story}.md").write_text(f"---\n---\n# spec\n{_BINDING_VERIFICATION_TAIL}", encoding="utf-8")
+    seed_ticket(tmp_path, slug, story, plan_text=(f"---\n---\n# spec\n{_BINDING_VERIFICATION_TAIL}"))
 
     store = str(tmp_path / "wt" / ".marshal" / "wire")
 
@@ -897,9 +887,7 @@ def test_dispatch_reports_a_degraded_wire_layer_as_a_warning(
     slug = "pyforge-marshal"
     _init_git_repo(tmp_path, scope_slug=slug)
     story = "28-2-wire-compression-at-the-harness-seam"
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True)
-    (specs / f"spec-{story}.md").write_text(f"---\n---\n# spec\n{_BINDING_VERIFICATION_TAIL}", encoding="utf-8")
+    seed_ticket(tmp_path, slug, story, plan_text=(f"---\n---\n# spec\n{_BINDING_VERIFICATION_TAIL}"))
 
     reason = "wire-compression wrapper binary 'headroom' did not resolve"
 
@@ -946,9 +934,7 @@ def test_dispatch_with_no_wire_decision_reports_the_layer_as_off(
     slug = "pyforge-marshal"
     _init_git_repo(tmp_path, scope_slug=slug)
     story = "28-2-wire-compression-at-the-harness-seam"
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True)
-    (specs / f"spec-{story}.md").write_text(f"---\n---\n# spec\n{_BINDING_VERIFICATION_TAIL}", encoding="utf-8")
+    seed_ticket(tmp_path, slug, story, plan_text=(f"---\n---\n# spec\n{_BINDING_VERIFICATION_TAIL}"))
 
     args = argparse.Namespace(slug=slug, story=story, format="json")
     monkeypatch.chdir(tmp_path)
@@ -989,9 +975,7 @@ def test_dispatch_wire_payload_has_exactly_the_single_spellings_fields(
     slug = "pyforge-marshal"
     _init_git_repo(tmp_path, scope_slug=slug)
     story = "28-2-wire-compression-at-the-harness-seam"
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True)
-    (specs / f"spec-{story}.md").write_text(f"---\n---\n# spec\n{_BINDING_VERIFICATION_TAIL}", encoding="utf-8")
+    seed_ticket(tmp_path, slug, story, plan_text=(f"---\n---\n# spec\n{_BINDING_VERIFICATION_TAIL}"))
 
     fs = FakeFs()
     args = argparse.Namespace(slug=slug, story=story, format="json")
@@ -1030,9 +1014,7 @@ def test_dispatch_states_the_wire_disposition_even_when_the_launch_fails(
     slug = "pyforge-marshal"
     _init_git_repo(tmp_path, scope_slug=slug)
     story = "28-2-wire-compression-at-the-harness-seam"
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True)
-    (specs / f"spec-{story}.md").write_text(f"---\n---\n# spec\n{_BINDING_VERIFICATION_TAIL}", encoding="utf-8")
+    seed_ticket(tmp_path, slug, story, plan_text=(f"---\n---\n# spec\n{_BINDING_VERIFICATION_TAIL}"))
 
     class FailingHarness(FakeBuildHarness):
         def dispatch(self, worktree: Path, **kwargs) -> DispatchLaunchResult:
@@ -1069,9 +1051,7 @@ def test_run_dispatch_carries_profile_and_reports_skips(
     slug = "pyforge-marshal"
     _init_git_repo(tmp_path, scope_slug=slug)
     story = "22-8-the-session-harness-is-profile-driven-across-agent-clis"
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True)
-    (specs / f"spec-{story}.md").write_text(f"---\n---\n# spec\n{_BINDING_VERIFICATION_TAIL}", encoding="utf-8")
+    seed_ticket(tmp_path, slug, story, plan_text=(f"---\n---\n# spec\n{_BINDING_VERIFICATION_TAIL}"))
 
     import json
 
@@ -1124,9 +1104,7 @@ def test_run_dispatch_journals_the_harness_session_id_only_when_the_launch_carri
     slug = "pyforge-marshal"
     _init_git_repo(tmp_path, scope_slug=slug)
     story = "22-8-the-session-harness-is-profile-driven-across-agent-clis"
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True)
-    (specs / f"spec-{story}.md").write_text(f"---\n---\n# spec\n{_BINDING_VERIFICATION_TAIL}", encoding="utf-8")
+    seed_ticket(tmp_path, slug, story, plan_text=(f"---\n---\n# spec\n{_BINDING_VERIFICATION_TAIL}"))
 
     class SessionHarness(FakeBuildHarness):
         def dispatch(self, worktree: Path, **kwargs) -> DispatchLaunchResult:
@@ -1177,9 +1155,7 @@ def test_run_dispatch_refusal_names_every_candidate_tried(
     slug = "pyforge-marshal"
     _init_git_repo(tmp_path, scope_slug=slug)
     story = "22-8-the-session-harness-is-profile-driven-across-agent-clis"
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True)
-    (specs / f"spec-{story}.md").write_text(f"---\n---\n# spec\n{_BINDING_VERIFICATION_TAIL}", encoding="utf-8")
+    seed_ticket(tmp_path, slug, story, plan_text=(f"---\n---\n# spec\n{_BINDING_VERIFICATION_TAIL}"))
 
     import json
 
@@ -1220,11 +1196,36 @@ from dispatch_spec_fixtures import BINDING_VERIFICATION_TAIL as _BINDING_VERIFIC
 
 
 def _seed_spec(repo_root: Path, slug: str, story: str) -> Path:
-    specs = dispatch_core.planning_specs_dir(repo_root, slug)
+    return seed_ticket(repo_root, slug, story)
+
+
+def test_dispatch_refuses_a_station_whose_initiative_holds_no_ticket_breakdown(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A checkout whose initiative holds no breakdown is refused. The launch does not read a tracked v6 story spec."""
+    slug = "pyforge-marshal"
+    _init_git_repo(tmp_path, scope_slug=slug)
+    story = "22-1-the-dispatch-verb-launches-one-governed-isolated-story-session"
+    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
     specs.mkdir(parents=True, exist_ok=True)
-    spec = specs / f"spec-{story}.md"
-    spec.write_text(f"---\ndifficulty: medium\n---\n# spec\n{_BINDING_VERIFICATION_TAIL}", encoding="utf-8")
-    return spec
+    (specs / f"spec-{story}.md").write_text(
+        f"---\ndifficulty: medium\n---\n# spec\n{_BINDING_VERIFICATION_TAIL}", encoding="utf-8"
+    )
+    monkeypatch.chdir(tmp_path)
+    harness = FakeBuildHarness()
+    attempt = dispatch_once(
+        slug=slug,
+        story=story,
+        fs=FakeFs(),
+        vcs=FakeVcs(tmp_path),
+        build_harness=harness,
+        process=FakeProcess(),
+    )
+    assert not attempt.launched
+    assert harness.calls == []
+    messages = [finding.message for finding in attempt.findings]
+    assert any("holds no ticket breakdown" in message for message in messages)
+    assert not any("planning-artifacts" in message for message in messages)
 
 
 def _dispatch(
@@ -1245,6 +1246,8 @@ def _dispatch(
     point_scope_triangle(repo_root, slug)
     os.environ["BMAD_ACTIVE_PROJECT"] = slug
     _seed_spec(repo_root, slug, story)
+    for home in vcs.worktrees.values():
+        copy_store_into_worktree(repo_root, home)
     monkeypatch.chdir(repo_root)
     args = argparse.Namespace(slug=slug, story=story, format="json")
     return run_dispatch(
@@ -1901,13 +1904,10 @@ _READY_SPEC = "---\nstatus: ready-for-dev\ndifficulty: medium\n---\n# spec\n" + 
 def _write_worktree_spec(repo: Path, slug: str, story: str, text: str) -> Path:
     from pyforge.marshal.core.identity import normalize, render_feed_key
 
-    specs = dispatch_core.planning_specs_dir(repo, slug)
-    specs.mkdir(parents=True, exist_ok=True)
-    spec = specs / f"spec-{story}.md"
-    spec.write_text(_READY_SPEC, encoding="utf-8")
+    plan = seed_ticket(repo, slug, story)
     feed = render_feed_key(normalize(story))
     worktree = dispatch_core.dispatch_worktree_path(repo, slug, feed)
-    dest = worktree / spec.relative_to(repo)
+    dest = worktree / plan.relative_to(repo)
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(text, encoding="utf-8")
     return worktree
@@ -1945,12 +1945,11 @@ _BLOCKED_SPEC = (
 def test_a_backlog_worktree_spec_is_rewritten_before_launch_and_journaled(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Story 83.8: worktree ``backlog`` -> ``ready-for-dev``; primary copy and ledger untouched."""
+    """A ticket plan is the build's to route: marshal writes no status into the worktree plan."""
     slug = "pyforge-marshal"
     _init_git_repo(tmp_path, scope_slug=slug)
     story = "83-8-dispatch-hands-a-session-a-story-status-bmad-build-auto-recognizes"
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    primary_spec = specs / f"spec-{story}.md"
+    primary_spec = seed_ticket(tmp_path, slug, story)
     worktree = _write_worktree_spec(tmp_path, slug, story, _BACKLOG_SPEC)
     worktree_spec = worktree / primary_spec.relative_to(tmp_path)
     monkeypatch.chdir(tmp_path)
@@ -1965,10 +1964,10 @@ def test_a_backlog_worktree_spec_is_rewritten_before_launch_and_journaled(
         process=FakeProcess(),
     )
     assert len(harness.calls) == 1
-    assert parse_spec_status(worktree_spec.read_text(encoding="utf-8")) == "ready-for-dev"
+    assert parse_spec_status(worktree_spec.read_text(encoding="utf-8")) == "backlog"
     assert parse_spec_status(primary_spec.read_text(encoding="utf-8")) == "ready-for-dev"
     intent = _launch_intent(fs)
-    assert intent["spec_status_rewrite"] == {"from": "backlog", "to": "ready-for-dev"}
+    assert "spec_status_rewrite" not in intent
 
 
 def test_launch_without_the_backlog_rewrite_leaves_the_worktree_spec_at_backlog(
@@ -1978,8 +1977,7 @@ def test_launch_without_the_backlog_rewrite_leaves_the_worktree_spec_at_backlog(
     slug = "pyforge-marshal"
     _init_git_repo(tmp_path, scope_slug=slug)
     story = "83-8-dispatch-hands-a-session-a-story-status-bmad-build-auto-recognizes"
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    primary_spec = specs / f"spec-{story}.md"
+    primary_spec = seed_ticket(tmp_path, slug, story)
     worktree = _write_worktree_spec(tmp_path, slug, story, _BACKLOG_SPEC)
     worktree_spec = worktree / primary_spec.relative_to(tmp_path)
     monkeypatch.chdir(tmp_path)
@@ -2481,15 +2479,17 @@ def test_followup_true_still_launches(tmp_path: Path, monkeypatch: pytest.Monkey
     slug = "pyforge-marshal"
     _init_git_repo(tmp_path, scope_slug=slug)
     story = "29-1-followup"
-    followup = "---\nstatus: done\nfollowup_review_recommended: true\ndifficulty: medium\n---\n# spec\n"
-    _write_worktree_spec(tmp_path, slug, story, followup)
+    followup = "---\nstatus: built\nfollowup_review_recommended: true\ndifficulty: medium\n---\n# spec\n"
+    worktree = _write_worktree_spec(tmp_path, slug, story, followup)
+    vcs = _OriginVcs(tmp_path, ledger_at_origin="# Deferred work\n\nnothing carried\n")
+    vcs.worktrees[dispatch_core.dispatch_worktree_branch(slug, "29.1")] = worktree
     monkeypatch.chdir(tmp_path)
     harness = FakeBuildHarness()
     dispatch_once(
         slug=slug,
         story=story,
         fs=FakeFs(),
-        vcs=FakeVcs(tmp_path),
+        vcs=vcs,
         build_harness=harness,
         process=FakeProcess(),
     )
@@ -2558,12 +2558,25 @@ class _OriginVcs(FakeVcs):
         return self.ledger_at_origin if path == _FOLLOWUP_LEDGER_REL else None
 
 
+def _plant_ticket_worktree(repo: Path, slug: str, story: str, plan_text: str) -> Path:
+    """A reused dispatch worktree whose plan carries ``plan_text``. The checkout plan stays startable."""
+    from pyforge.marshal.core.identity import normalize, render_feed_key
+
+    plan = seed_ticket(repo, slug, story)
+    feed = render_feed_key(normalize(story))
+    worktree = dispatch_core.dispatch_worktree_path(repo, slug, feed)
+    copy_store_into_worktree(repo, worktree)
+    dest = worktree / plan.relative_to(repo)
+    dest.write_text(plan_text, encoding="utf-8")
+    return worktree
+
+
 def _seed_followup_spec(repo: Path, text: str = _FOLLOWUP_SPEC) -> Path:
-    """The story's tracked spec in the primary checkout; returns the station's planning-artifacts dir."""
-    specs = dispatch_core.planning_specs_dir(repo, _FOLLOWUP_SLUG)
-    specs.mkdir(parents=True, exist_ok=True)
-    (specs / f"spec-{_FOLLOWUP_STORY}.md").write_text(text, encoding="utf-8")
-    return specs.parent
+    """A startable checkout ticket and a reused worktree whose plan is ``text``. Returns the initiative folder."""
+    # Ticket follow-up is a ``built`` plan. The v6 fixtures still say ``done``.
+    planted = text.replace("status: done", "status: built", 1) if "status: done" in text else text
+    _plant_ticket_worktree(repo, _FOLLOWUP_SLUG, _FOLLOWUP_STORY, planted)
+    return planning_store.initiative_dir(repo, _FOLLOWUP_SLUG)
 
 
 def _launch_intent(fs: FakeFs) -> dict:
@@ -2581,6 +2594,12 @@ def _launch_followup_story(repo: Path, monkeypatch: pytest.MonkeyPatch, vcs: Fak
     fs = FakeFs()
     harness = FakeBuildHarness()
     vcs = vcs if vcs is not None else _OriginVcs(repo, ledger_at_origin=_followup_ledger_text())
+    from pyforge.marshal.core.identity import normalize, render_feed_key
+
+    feed = render_feed_key(normalize(_FOLLOWUP_STORY))
+    worktree = dispatch_core.dispatch_worktree_path(repo, _FOLLOWUP_SLUG, feed)
+    if worktree.is_dir():
+        vcs.worktrees[dispatch_core.dispatch_worktree_branch(_FOLLOWUP_SLUG, feed)] = worktree
     attempt = dispatch_once(
         slug=_FOLLOWUP_SLUG,
         story=_FOLLOWUP_STORY,
@@ -2937,9 +2956,15 @@ def _reader_effective():
 
 def _seed_reader_spec(tmp_path: Path) -> None:
     """The story's tracked spec, so the PR-merge subject's station branch can be corroborated against it."""
-    specs = dispatch_core.planning_specs_dir(tmp_path, _FOLLOWUP_SLUG)
-    specs.mkdir(parents=True, exist_ok=True)
-    (specs / "spec-51-11-halt.md").write_text(_DONE_SPEC, encoding="utf-8")
+    plan = seed_ticket(tmp_path, _FOLLOWUP_SLUG, "51-11-halt")
+    _plant_ticket_worktree(
+        tmp_path, _FOLLOWUP_SLUG, "51-11-halt", _DONE_SPEC.replace("status: done", "status: built", 1)
+    )
+    journal_worktree = tmp_path / "wt"
+    journal_worktree.mkdir(parents=True, exist_ok=True)
+    copy_store_into_worktree(tmp_path, journal_worktree)
+    global _READER_SPEC_REL
+    _READER_SPEC_REL = plan.relative_to(tmp_path).as_posix()
 
 
 def _reader_journal(tmp_path: Path, followup_review: FollowupReview | None):
@@ -3288,12 +3313,19 @@ def _dispatch_cap4_retry(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, *, fol
 
     monkeypatch.setattr(dispatch_module, "_attempt_harness_done_cap4", _fake_cap4)
     monkeypatch.chdir(tmp_path)
+    from pyforge.marshal.core.identity import normalize, render_feed_key
+
+    feed = render_feed_key(normalize(story))
+    vcs = _ReaderVcs(tmp_path)
+    vcs.worktrees[dispatch_core.dispatch_worktree_branch(_FOLLOWUP_SLUG, feed)] = dispatch_core.dispatch_worktree_path(
+        tmp_path, _FOLLOWUP_SLUG, feed
+    )
 
     attempt = dispatch_once(
         slug=_FOLLOWUP_SLUG,
         story=story,
         fs=FakeFs(),
-        vcs=_ReaderVcs(tmp_path),
+        vcs=vcs,
         build_harness=FakeBuildHarness(),
         process=FakeProcess(alive=False),
     )
@@ -3439,9 +3471,7 @@ def test_dispatch_escalates_model_after_prior_failed_attempts(tmp_path: Path, mo
     _init_git_repo(tmp_path, scope_slug=slug)
     story = "33-6-adaptive-tiering"
     feed = render_feed_key(normalize(story))
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True, exist_ok=True)
-    (specs / f"spec-{story}.md").write_text(_READY_SPEC, encoding="utf-8")
+    seed_ticket(tmp_path, slug, story, plan_text=(_READY_SPEC))
 
     effective, _ = policy.compose(
         project_slug=slug,
@@ -3505,9 +3535,7 @@ def test_dispatch_does_not_escalate_on_first_attempt(tmp_path: Path, monkeypatch
     slug = "pyforge-marshal"
     _init_git_repo(tmp_path, scope_slug=slug)
     story = "33-6-first-attempt"
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True, exist_ok=True)
-    (specs / f"spec-{story}.md").write_text(_READY_SPEC, encoding="utf-8")
+    seed_ticket(tmp_path, slug, story, plan_text=(_READY_SPEC))
 
     effective, _ = policy.compose(
         project_slug=slug,
@@ -3558,9 +3586,7 @@ def test_dispatch_drops_a_tier_mapped_model_catalogued_under_a_different_provide
     slug = "pyforge-marshal"
     _init_git_repo(tmp_path, scope_slug=slug)
     story = "33-6-cross-provider-mismatch"
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True, exist_ok=True)
-    (specs / f"spec-{story}.md").write_text(_READY_SPEC, encoding="utf-8")
+    seed_ticket(tmp_path, slug, story, plan_text=(_READY_SPEC))
 
     effective, _ = policy.compose(
         project_slug=slug,
@@ -3628,9 +3654,7 @@ def test_dispatch_drops_a_tier_mapped_model_catalogued_under_no_provider(
     slug = "pyforge-marshal"
     _init_git_repo(tmp_path, scope_slug=slug)
     story = "51-5-uncatalogued-model"
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True, exist_ok=True)
-    (specs / f"spec-{story}.md").write_text(_READY_SPEC, encoding="utf-8")
+    seed_ticket(tmp_path, slug, story, plan_text=(_READY_SPEC))
 
     effective, _ = policy.compose(
         project_slug=slug,
@@ -3697,9 +3721,7 @@ def test_dispatch_tier_mapped_model_with_no_declared_catalog_at_all_is_preserved
     slug = "pyforge-atlas"
     _init_git_repo(tmp_path, scope_slug=slug)
     story = "51-5-no-catalog-preserved"
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True, exist_ok=True)
-    (specs / f"spec-{story}.md").write_text(_READY_SPEC, encoding="utf-8")
+    seed_ticket(tmp_path, slug, story, plan_text=(_READY_SPEC))
 
     effective, _ = policy.compose(
         project_slug=slug,
@@ -3742,9 +3764,7 @@ def test_dispatch_hands_the_readiness_hook_its_resolved_launch_model(
     slug = "pyforge-atlas"
     _init_git_repo(tmp_path, scope_slug=slug)
     story = "113-9-launch-model"
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True, exist_ok=True)
-    (specs / f"spec-{story}.md").write_text(_READY_SPEC, encoding="utf-8")
+    seed_ticket(tmp_path, slug, story, plan_text=(_READY_SPEC))
     effective, _ = policy.compose(
         project_slug=slug,
         project={
@@ -3784,9 +3804,7 @@ def test_a_timed_out_readiness_review_warns_and_the_launch_proceeds(
     slug = "pyforge-marshal"
     _init_git_repo(tmp_path, scope_slug=slug)
     story = "113-14-ceiling"
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True, exist_ok=True)
-    (specs / f"spec-{story}.md").write_text(_READY_SPEC, encoding="utf-8")
+    seed_ticket(tmp_path, slug, story, plan_text=(_READY_SPEC))
     effective, _ = policy.compose(
         project_slug=slug, project={"model_tier_map": {"medium": {"dev": "sonnet"}}}, flags={}
     )
@@ -3822,9 +3840,7 @@ def test_dispatch_tier_mapped_sonnet_on_claude_is_byte_identical(
     slug = "pyforge-marshal"
     _init_git_repo(tmp_path, scope_slug=slug)
     story = "51-5-sonnet-byte-identical"
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True, exist_ok=True)
-    (specs / f"spec-{story}.md").write_text(_READY_SPEC, encoding="utf-8")
+    seed_ticket(tmp_path, slug, story, plan_text=(_READY_SPEC))
 
     effective, _ = policy.compose(
         project_slug=slug,
@@ -3868,9 +3884,7 @@ def test_dispatch_tier_mapped_haiku_on_claude_is_byte_identical(
     slug = "pyforge-marshal"
     _init_git_repo(tmp_path, scope_slug=slug)
     story = "51-5-haiku-byte-identical"
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True, exist_ok=True)
-    (specs / f"spec-{story}.md").write_text(_READY_SPEC, encoding="utf-8")
+    seed_ticket(tmp_path, slug, story, plan_text=(_READY_SPEC))
 
     effective, _ = policy.compose(
         project_slug=slug,
@@ -3922,9 +3936,7 @@ def test_dispatch_explicit_harness_flag_outranks_tier_map_harness(
     slug = "pyforge-marshal"
     _init_git_repo(tmp_path, scope_slug=slug)
     story = "50-3-explicit-harness-flag"
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True, exist_ok=True)
-    (specs / f"spec-{story}.md").write_text(_READY_SPEC, encoding="utf-8")
+    seed_ticket(tmp_path, slug, story, plan_text=(_READY_SPEC))
 
     effective, _ = policy.compose(
         project_slug=slug,
@@ -4000,9 +4012,7 @@ def test_dispatch_tier_map_leads_without_an_explicit_harness_flag(
     slug = "pyforge-marshal"
     _init_git_repo(tmp_path, scope_slug=slug)
     story = "50-3-tier-map-still-leads"
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True, exist_ok=True)
-    (specs / f"spec-{story}.md").write_text(_READY_SPEC, encoding="utf-8")
+    seed_ticket(tmp_path, slug, story, plan_text=(_READY_SPEC))
 
     effective, _ = policy.compose(
         project_slug=slug,
@@ -4101,9 +4111,7 @@ def test_dispatch_failure_count_resets_after_completed_run(tmp_path: Path, monke
     _init_git_repo(tmp_path, scope_slug=slug)
     story = "33-6-reset-after-complete"
     feed = render_feed_key(normalize(story))
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True, exist_ok=True)
-    (specs / f"spec-{story}.md").write_text(_READY_SPEC, encoding="utf-8")
+    seed_ticket(tmp_path, slug, story, plan_text=(_READY_SPEC))
 
     _seed_run("run-1-fail", DispatchSessionVerdict.FAILED)
     _seed_run("run-2-complete", DispatchSessionVerdict.COMPLETED)
@@ -4272,18 +4280,21 @@ def test_dispatch_neither_reads_nor_rewrites_a_v6_marker_a_reused_worktree_still
     worktree = dispatch_core.dispatch_worktree_path(tmp_path, slug, "64.1")
     worktree.mkdir(parents=True)
     point_scope_triangle(worktree, "pyforge-steward")
+    vcs = FakeVcs(tmp_path)
+    vcs.worktrees[dispatch_core.dispatch_worktree_branch(slug, "64.1")] = worktree
     worktree_marker = worktree / "_bmad" / "custom" / ".active-project"
     marker_before = worktree_marker.read_text(encoding="utf-8")
     implementation_link = worktree / "_bmad-output" / "implementation-artifacts"
     link_before = implementation_link.readlink()
     _seed_spec(tmp_path, slug, story)
+    copy_store_into_worktree(tmp_path, worktree)
     monkeypatch.chdir(tmp_path)
     fake_fs = FakeFs()
     attempt = dispatch_once(
         slug=slug,
         story=story,
         fs=fake_fs,
-        vcs=FakeVcs(tmp_path),
+        vcs=vcs,
         build_harness=FakeBuildHarness(),
         process=FakeProcess(),
     )
@@ -4400,9 +4411,9 @@ def _seed_flag_gate_repo(tmp_path: Path, *, with_gate: bool = True) -> tuple[str
     slug = "pyforge-marshal"
     _init_git_repo(tmp_path, scope_slug=slug)
     spec = _seed_spec(tmp_path, slug, _FLAG_STORY)
-    spec.write_text(
-        f"---\ntype: feature\ndifficulty: medium\n---\n# spec\n{_BINDING_VERIFICATION_TAIL}", encoding="utf-8"
-    )
+    story = spec.with_name(spec.name.replace("-plan.md", ".md"))
+    global _FLAG_SPEC_REL
+    _FLAG_SPEC_REL = story.relative_to(tmp_path).as_posix()
     if with_gate:
         (tmp_path / "scripts").mkdir()
         (tmp_path / "scripts" / "flag_gate_check.py").write_text("# stand-in; the gate is faked\n", encoding="utf-8")
@@ -4631,9 +4642,7 @@ def _seed_binding_dispatch_repo(
     tmp_path: Path, *, body: str, slug: str = "pyforge-marshal", story: str = "65-2-binding"
 ) -> None:
     _init_git_repo(tmp_path, scope_slug=slug)
-    specs = dispatch_core.planning_specs_dir(tmp_path, slug)
-    specs.mkdir(parents=True, exist_ok=True)
-    (specs / f"spec-{story}.md").write_text(f"---\ndifficulty: medium\n---\n{body}", encoding="utf-8")
+    seed_ticket(tmp_path, slug, story, plan_text=(f"---\ndifficulty: medium\n---\n{body}"))
 
 
 def test_dispatch_once_refuses_an_unbound_spec_before_harness_or_worktree(
@@ -4790,9 +4799,7 @@ def _trust_dispatch(
     repo = tmp_path / "repo"
     repo.mkdir()
     _init_git_repo(repo, scope_slug=_TRUST_SLUG)
-    specs = dispatch_core.planning_specs_dir(repo, _TRUST_SLUG)
-    specs.mkdir(parents=True)
-    (specs / f"spec-{_TRUST_STORY}.md").write_text(f"---\n---\n# spec\n{_BINDING_VERIFICATION_TAIL}", encoding="utf-8")
+    seed_ticket(repo, _TRUST_SLUG, _TRUST_STORY, plan_text=(f"---\n---\n# spec\n{_BINDING_VERIFICATION_TAIL}"))
     monkeypatch.chdir(repo)
     harness = harness if harness is not None else _AntigravityHarness()
     import io

@@ -23,3 +23,14 @@ after = []
 hitl = false
 risk = "low"
 v6_key = "33-2-the-spine-counts-twelve-pipelines-and-the-mcp-face-names-its-eight"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Atlas installs as its front alone, and its pipeline engine is an extra"
+description = "`pyforge-atlas --help` and `pyforge atlas run …` to answer in the session default without Kedro's closure, and `pyforge-atlas[kedro]` to bring the engine"
+verify = "a plain `pyforge-atlas` install carries pyforge-core alone and answers `--version`, `--help` and the verb list with no engine module loaded, runs a verb in `-e pyforge-atlas` through CORE-CAP-18's re-run or refuses naming it and `pyforge-atlas[kedro]`; the `kedro` extra is the same in pyproject.toml and the member pixi.toml; `engine_kedro.py` is the one CLI module that imports Kedro; the dependency gate reds a base module that imports the engine; the guild's lock holds `pyforge-atlas` and no kedro or pandas, and `-e pyforge-atlas` is unchanged"
+covers = ["ATLAS-CAP-74", "ATLAS-REQ-83"]
+after = [1]
+hitl = false
+risk = "medium"

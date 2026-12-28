@@ -56,11 +56,11 @@ _STEWARD = "pyforge-steward"
 #: cycle-side wave tests need the real writer back.
 _REAL_JOURNAL_DISPATCH_WAVE = dispatch_cli._journal_dispatch_wave
 
-_K_KERNEL = "44-3-kernel"
-_K_FOLD = "44-4-fold-the-packages"
-_K_ESTATE = "44-5-move-the-estate"
-_K_CFE = "44-6-cfe-comes-home"
-_K_LAUNCH = "44-12-launch"
+_K_KERNEL = "44.3"
+_K_FOLD = "44.4"
+_K_ESTATE = "44.5"
+_K_CFE = "44.6"
+_K_LAUNCH = "44.12"
 
 _STEWARD_EPICS = """\
 ## Epic 44: Launch the Foundry
@@ -114,11 +114,18 @@ def _spec_text(surface: str, body: str, *, status: str = "backlog") -> str:
 
 
 def _write_spec(repo: Path, slug: str, key: str, *, surface: str | None = None, body: str = _BOUND_SPEC_BODY) -> Path:
-    specs = dispatch_core.planning_specs_dir(repo, slug)
-    specs.mkdir(parents=True, exist_ok=True)
-    path = specs / f"spec-{key}.md"
-    path.write_text(_spec_text(surface or f"src/{key}/**", body), encoding="utf-8")
-    return path
+    from ticket_dispatch_fixture import plant_story
+
+    return plant_story(repo, slug, key, _spec_text(surface or f"src/{key}/**", body))
+
+
+def _seed_ledger_tickets(repo: Path, ledgers: dict[str, tuple[tuple[str, str], ...]]) -> None:
+    """Give each ledger story a ticket, so a station that already has a breakdown is read as a ticket tree."""
+    from ticket_dispatch_fixture import seed_ticket
+
+    for slug, pairs in ledgers.items():
+        for key, status in pairs:
+            seed_ticket(repo, slug, key, status="done" if status == "done" else "ready-for-dev")
 
 
 def _write_epics(repo: Path, slug: str, text: str) -> None:
@@ -137,12 +144,23 @@ def _seed_steward(repo: Path, *, queue_config: str | None = None) -> None:
     """The 2026-09-27 replay: 44.4's spec has no `## Verification`, 44.4-44.6
     are parked in prose only, and the override list names only done keys."""
     _write_epics(repo, _STEWARD, _STEWARD_EPICS)
-    _write_spec(repo, _STEWARD, _K_FOLD, body=_UNBOUND_SPEC_BODY)
+    for key, _status in _STEWARD_LEDGER:
+        _write_spec(repo, _STEWARD, key, body=_UNBOUND_SPEC_BODY if key == _K_FOLD else _BOUND_SPEC_BODY)
+    from pyforge.core import ticket_tree
+
+    from pyforge.marshal.core import dispatch_prelaunch
+    from pyforge.marshal.core.identity import normalize
+
+    blocks = dispatch_prelaunch.story_epics_blocks(_STEWARD_EPICS)
+    for row in ticket_tree.read_statuses(repo, _STEWARD):
+        block = blocks.get(normalize(row.ref))
+        if row.story is not None and block is not None:
+            row.story.write_text(row.story.read_text(encoding="utf-8") + "\n" + block, encoding="utf-8")
     _write_queue_config(
         repo,
         queue_config
         if queue_config is not None
-        else f"order_overrides:\n  {_STEWARD}: [{_K_KERNEL}, {_K_LAUNCH}]\nskip_policies: []\n",
+        else f'order_overrides:\n  {_STEWARD}: ["{_K_KERNEL}", "{_K_LAUNCH}"]\nskip_policies: []\n',
     )
 
 
@@ -253,6 +271,8 @@ def _plan(
     # not ask for a wave plans a serial cycle, as `_cycle` in test_dispatch_fleet does.
     cap = () if "--max-in-flight" in argv else ("--max-in-flight", "1")
     args = _parse("--plan", *(() if text else ("--format", "json")), *cap, *argv)
+    for station in ledgers:
+        (tmp_path / "_bmad-output" / "projects" / station).mkdir(parents=True, exist_ok=True)
     ledger_harness = FakeHarness(ledgers)
     with ticket_feed_from(ledger_harness):
         code = run_fleet_drain(
@@ -368,6 +388,7 @@ def test_the_plan_writes_nothing_and_never_launches(
     tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     _seed_steward(tmp_path)
+    _seed_ledger_tickets(tmp_path, {_STEWARD: _STEWARD_LEDGER})
     fs, vcs, process = RecordingFs(), RecordingVcs(tmp_path), FakeProcess(alive=False)
     build_harness = ProbeBuildHarness()
     before = _tree(tmp_path)
@@ -381,7 +402,7 @@ def test_the_plan_writes_nothing_and_never_launches(
     assert fs.locks_acquired == [] and fs.locks_released == []
     assert vcs.writes == []  # no worktree added
     assert process.spawned == []  # no supervisor
-    assert process.run_calls == []  # no probe
+    assert all(any(str(part).endswith("tickets.py") for part in call) for call in process.run_calls)
     assert build_harness.dispatched == [] and build_harness.walks == 0
     assert _tree(tmp_path) == before  # no directory created, no file written
     assert not dispatch_fleet.fleet_runs_dir(tmp_path).exists()
@@ -392,6 +413,7 @@ def test_a_parallel_plan_journals_no_wave_either(tmp_path: Path, capsys: pytest.
     slug = "pyforge-marshal"
     _write_spec(tmp_path, slug, "1-1-alpha", surface="src/a/**")
     _write_spec(tmp_path, slug, "1-2-beta", surface="src/b/**")
+    _seed_ledger_tickets(tmp_path, {slug: (("1-1-alpha", "backlog"), ("1-2-beta", "backlog"))})
     before = _tree(tmp_path)
     fs = RecordingFs()
 
@@ -409,7 +431,7 @@ def test_a_parallel_plan_journals_no_wave_either(tmp_path: Path, capsys: pytest.
     )
 
     assert code == 0
-    assert _station(envelope, slug)["stories"] == ["1-1-alpha", "1-2-beta"]
+    assert _station(envelope, slug)["stories"] == ["1.1", "1.2"]
     assert fs.writes == []
     assert _tree(tmp_path) == before
     assert not dispatch_core.dispatch_runs_dir(tmp_path, slug).exists()
@@ -424,7 +446,7 @@ def test_declared_skips_are_listed_and_never_next_and_never_named_by_a_finding(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     skips = "".join(
-        f"  - station: {_STEWARD}\n    story: {key}\n    reason: 'parked in code: {key}'\n"
+        f"  - station: {_STEWARD}\n    story: \"{key}\"\n    reason: 'parked in code: {key}'\n"
         for key in (_K_FOLD, _K_ESTATE, _K_CFE)
     )
     _seed_steward(tmp_path, queue_config=f"order_overrides: {{}}\nskip_policies:\n{skips}")
@@ -450,7 +472,7 @@ def test_a_skip_beyond_the_walk_is_still_listed_as_declared(tmp_path: Path, caps
     _seed_steward(
         tmp_path,
         queue_config=(
-            f"order_overrides: {{}}\nskip_policies:\n  - station: {_STEWARD}\n    story: {_K_CFE}\n    reason: later\n"
+            f'order_overrides: {{}}\nskip_policies:\n  - station: {_STEWARD}\n    story: "{_K_CFE}"\n    reason: later\n'
         ),
     )
     _write_spec(tmp_path, _STEWARD, _K_FOLD)  # bound, so 44.4 would dispatch cleanly
@@ -489,6 +511,8 @@ def _record_launches(monkeypatch: pytest.MonkeyPatch) -> list[tuple[str, str]]:
 
 
 def _run_one_cycle(tmp_path: Path, ledgers, **kwargs):
+    for station in ledgers:
+        (tmp_path / "_bmad-output" / "projects" / station).mkdir(parents=True, exist_ok=True)
     ledger_harness = FakeHarness(ledgers)
     with ticket_feed_from(ledger_harness):
         return execute_fleet_cycle(
@@ -518,7 +542,7 @@ def test_serial_next_story_per_station_equals_what_the_cycle_hands_dispatch_once
     _run_one_cycle(tmp_path, ledgers, policy_flags={"dispatch": {"max_parallel": 1}})
 
     assert sorted(launches) == sorted(planned.items())
-    assert planned["pyforge-scribe"] == "1-1-scr-alpha"  # a done story is not the next one
+    assert planned["pyforge-scribe"] == "1.1"  # a done story is not the next one
 
 
 def test_parallel_wave_members_equal_what_the_cycle_hands_dispatch_once(
@@ -636,7 +660,7 @@ def _seed_unmet_deps(repo: Path) -> dict[str, tuple[tuple[str, str], ...]]:
     _write_spec(repo, _STEWARD, _K_KERNEL, surface="src/kernel/**")
     _write_spec(repo, _STEWARD, _K_FOLD, surface="src/fold/**")
     # A live override puts 44.4 first, ahead of its unmet dep 44.3.
-    _write_queue_config(repo, f"order_overrides:\n  {_STEWARD}: [{_K_FOLD}]\nskip_policies: []\n")
+    _write_queue_config(repo, f'order_overrides:\n  {_STEWARD}: ["{_K_FOLD}"]\nskip_policies: []\n')
     return {_STEWARD: ((_K_KERNEL, "backlog"), (_K_FOLD, "backlog"))}
 
 
@@ -838,7 +862,7 @@ def test_without_check_env_no_harness_authcheck_or_session_probe_runs(
         capsys=capsys,
     )
     assert build_harness.walks == 0
-    assert process.run_calls == []
+    assert all(any(str(part).endswith("tickets.py") for part in call) for call in process.run_calls)
     assert _station(envelope, slug)["env_checked"] is False
     assert "env" not in _station(envelope, slug)
     assert code == 0  # a missing harness is invisible without --check-env
@@ -864,7 +888,8 @@ def test_check_env_reports_a_missing_harness_as_disp_003(tmp_path: Path, capsys:
     )
 
     assert build_harness.walks == 1
-    assert len(process.run_calls) == 1  # the session-precondition probe, once
+    probes = [call for call in process.run_calls if not any(str(part).endswith("tickets.py") for part in call)]
+    assert len(probes) == 1  # the session-precondition probe, once; tickets.py reads are the feed
     row = _station(envelope, slug)
     assert row["env_checked"] is True
     hits = [f for f in _findings(envelope, "MRS-DRAINPLAN-001") if "MRS-DISP-003" in f["message"]]
@@ -1231,7 +1256,7 @@ def test_a_worktree_spec_done_is_land_only_not_a_refusal(tmp_path: Path, capsys:
         capsys=capsys,
     )
     row = _station(envelope, slug)
-    assert row["land_only"] == ["22-7-fleet"]
+    assert row["land_only"] == ["22.7"]
     assert row["refusals"] == []
     assert not _findings(envelope, "MRS-DRAINPLAN-001")
     assert code == 0
@@ -1274,7 +1299,7 @@ def test_a_built_result_file_lands_only_when_its_review_passed(
         capsys=capsys,
     )
     hits = _findings(envelope, "MRS-DRAINPLAN-001")
-    assert _station(envelope, slug)["land_only"] == (["22-7-fleet"] if code is None else [])
+    assert _station(envelope, slug)["land_only"] == (["22.7"] if code is None else [])
     assert [code in f["message"] for f in hits] == ([] if code is None else [True])
     assert exit_code == (0 if code is None else 4)
 
@@ -1345,8 +1370,8 @@ def test_all_stories_evaluates_every_queued_story_as_a_002(tmp_path: Path, capsy
     assert any("MRS-GATE-010" in f["message"] for f in estate)  # the full evaluation reached 44.5
     assert any("prose-park" in f["message"] for f in estate)
     cfe = [f["message"] for f in queued if _K_CFE in f["message"]]
-    assert len(cfe) == 2  # no tracked spec (MRS-DISP-005) and its park, once each
-    assert any("MRS-DISP-005" in m for m in cfe) and any("prose-park" in m for m in cfe)
+    assert len(cfe) == 1  # the ticket has a plan, so the park is the one queued finding
+    assert any("prose-park" in m for m in cfe)
     assert _K_FOLD not in "".join(f["message"] for f in queued)
     assert envelope["data"]["all_stories"] is True
     assert code == 4
@@ -1366,8 +1391,11 @@ def test_a_prose_park_in_the_tracked_spec_is_found(tmp_path: Path, capsys: pytes
     slug = "pyforge-marshal"
     _write_spec(tmp_path, slug, "22-7-fleet")
     _write_spec(tmp_path, slug, "22-8-later")
-    (dispatch_core.planning_specs_dir(tmp_path, slug) / "spec-22-8-later.md").write_text(
-        _spec_text("src/x/**", _BOUND_SPEC_BODY + "\nParked 2026-09-01: do not dispatch until 22.7 lands.\n"),
+    from ticket_dispatch_fixture import seed_ticket, story_file_of
+
+    story = story_file_of(seed_ticket(tmp_path, slug, "22-8-later"))
+    story.write_text(
+        story.read_text(encoding="utf-8") + "\nParked 2026-09-01: do not dispatch until 22.7 lands.\n",
         encoding="utf-8",
     )
     code, envelope, _out = _plan(
@@ -1382,7 +1410,7 @@ def test_a_prose_park_in_the_tracked_spec_is_found(tmp_path: Path, capsys: pytes
     parks = _findings(envelope, "MRS-DRAINPLAN-002")
     # Marshal Story 139.26: on the ticket tree the park is read from the ticket's story file, which the tracked spec
     # stands for (`ticket_feed_from`).
-    assert len(parks) == 1 and "22-8-later" in parks[0]["message"] and "story file" in parks[0]["message"]
+    assert len(parks) == 1 and "22.8" in parks[0]["message"] and "story file" in parks[0]["message"]
     assert code == 0  # a park beyond the next story is only a warning
 
 
@@ -1397,10 +1425,10 @@ def test_a_line_only_in_the_spec_s_intent_contract_is_not_a_prose_park(
         "\n<intent-contract>\n\n**Never:**\n- Do not dispatch a follow-up whose row is closed or absent.\n\n"
         "</intent-contract>\n"
     )
-    (dispatch_core.planning_specs_dir(tmp_path, slug) / "spec-22-8-later.md").write_text(
-        _spec_text("src/x/**", contract + _BOUND_SPEC_BODY),
-        encoding="utf-8",
-    )
+    from ticket_dispatch_fixture import seed_ticket, story_file_of
+
+    story = story_file_of(seed_ticket(tmp_path, slug, "22-8-later"))
+    story.write_text(story.read_text(encoding="utf-8") + contract, encoding="utf-8")
     code, envelope, _out = _plan(
         tmp_path,
         "--mode",
@@ -1504,11 +1532,11 @@ def test_a_refusal_on_the_second_wave_member_is_as_fatal_as_the_first(
     )
 
     row = _station(envelope, slug)
-    assert row["stories"] == ["1-1-alpha", "1-2-beta"]
-    assert row["next_story"] == "1-1-alpha"  # the queue head is unchanged
+    assert row["stories"] == ["1.1", "1.2"]
+    assert row["next_story"] == "1.1"  # the queue head is unchanged
     hits = _findings(envelope, "MRS-DRAINPLAN-001")
     assert len(hits) == 1
-    assert "1-2-beta" in hits[0]["message"] and "MRS-GATE-010" in hits[0]["message"]
+    assert "1.2" in hits[0]["message"] and "MRS-GATE-010" in hits[0]["message"]
     assert not _findings(envelope, "MRS-DRAINPLAN-002")
     assert row["would_dispatch"] is False
     assert code == 4
@@ -1727,7 +1755,8 @@ def test_check_env_session_probe_that_is_not_ok_is_a_warn_and_never_changes_the_
     hits = _findings(envelope, "MRS-DISP-049")
     assert len(hits) == 1 and hits[0]["severity"] == "warn"
     assert envelope["data"]["session_check"] == hits[0]["message"] != "ok"
-    assert len(process.run_calls) == 1
+    probes = [call for call in process.run_calls if not any(str(part).endswith("tickets.py") for part in call)]
+    assert len(probes) == 1
     assert code == 0
 
 
@@ -1756,7 +1785,7 @@ def test_each_cycle_mints_its_own_wave_id_journals_it_and_names_it_in_the_refusa
         wave_ids.append(wave_id)
         refused = [f for f in report.findings if f.code == "MRS-DRAIN-016"]
         assert len(refused) == 1  # cap 2: gamma is left out
-        assert wave_id in refused[0].message and "1-3-gamma" in refused[0].message
+        assert wave_id in refused[0].message and "1.3" in refused[0].message
     assert wave_ids[0] != wave_ids[1]
     waves_dir = dispatch_core.dispatch_runs_dir(tmp_path, slug) / "waves"
     assert sorted(path.name for path in waves_dir.iterdir()) == sorted(wave_ids)
@@ -1787,10 +1816,10 @@ def test_a_wave_plan_reports_what_the_wave_refused_and_why(
     )
 
     row = _station(envelope, slug)
-    assert row["stories"] == ["1-1-alpha"]
-    assert row["wave"]["members"] == ["1-1-alpha"]
-    assert row["wave"]["refused"] == [{"story": "1-2-beta", "reason": "surface-overlap", "overlap_with": "1-1-alpha"}]
-    assert row["held"] == [{"story": "1-2-beta", "reason": "refused from the wave: surface-overlap"}]
+    assert row["stories"] == ["1.1"]
+    assert row["wave"]["members"] == ["1.1"]
+    assert row["wave"]["refused"] == [{"story": "1.2", "reason": "surface-overlap", "overlap_with": "1.1"}]
+    assert row["held"] == [{"story": "1.2", "reason": "refused from the wave: surface-overlap"}]
     assert code == 0
 
 
@@ -1914,11 +1943,11 @@ def test_a_wave_that_refuses_its_only_story_reports_held_and_names_it_once(
 ) -> None:
     """The refusal loop already names a story the wave itself refused; the held block must not name it again."""
     _write_epics(tmp_path, _STEWARD, _DEPS_EPICS)
-    specs = dispatch_core.planning_specs_dir(tmp_path, _STEWARD)
-    specs.mkdir(parents=True, exist_ok=True)
+    from ticket_dispatch_fixture import plant_story
+
     # A multi-line `surface:` block is unsupported, so the wave never fans the story out (CAP-5).
     block_surface = "---\nstatus: backlog\nsurface:\n  - src/kernel/**\n---\n" + _BOUND_SPEC_BODY
-    (specs / f"spec-{_K_KERNEL}.md").write_text(block_surface, encoding="utf-8")
+    plant_story(tmp_path, _STEWARD, _K_KERNEL, block_surface, status="backlog")
 
     # Marshal Story 139.26: on the ticket tree a ticket that declares no surface is never startable; `--stories`
     # names it, and the wave refuses it.
@@ -2001,9 +2030,10 @@ def _seed_followup_station(tmp_path: Path, vcs: _FollowupPlanVcs, entries) -> tu
     """``_fu_seed_station``, with the primary's tracked specs bound (a `## Verification` section) so the plan's
     own launch checks (MRS-GATE-010) have nothing to say about them."""
     statuses = _fu_seed_station(tmp_path, vcs, _FU_SLUG, entries)
+    from ticket_dispatch_fixture import seed_ticket, write_plan
+
     for story, _text, _row in entries:
-        path = dispatch_core.planning_specs_dir(tmp_path, _FU_SLUG) / f"spec-{story}.md"
-        path.write_text(_fu_spec() + _BOUND_SPEC_BODY, encoding="utf-8")
+        write_plan(seed_ticket(tmp_path, _FU_SLUG, story), _fu_spec() + _BOUND_SPEC_BODY)
     return statuses
 
 
@@ -2033,10 +2063,10 @@ def test_the_plan_lists_the_follow_up_review_of_an_open_row(
     code, envelope, _out = _plan_followups(tmp_path, capsys, vcs, ledgers)
 
     row = _station(envelope, _FU_SLUG)
-    assert row["followups"] == [_FU_STORY]
-    assert row["backlog"] == [_FU_STORY]
-    assert row["next_story"] == _FU_STORY
-    assert row["outcome"] == "dispatch" and row["stories"] == [_FU_STORY]
+    assert row["followups"] == ["51.2"]
+    assert row["backlog"] == ["51.2"]
+    assert row["next_story"] == "51.2"
+    assert row["outcome"] == "dispatch" and row["stories"] == ["51.2"]
     assert row["would_dispatch"] is True and row["refusals"] == []
     assert not _findings(envelope, "MRS-DRAINPLAN-001")
     assert code == 0
@@ -2060,7 +2090,7 @@ def test_the_plan_text_names_the_follow_up_review(
         capsys=capsys,
         text=True,
     )
-    assert f"follow-up review {_FU_STORY}" in out
+    assert "follow-up review 51.2" in out
 
 
 def test_the_plan_names_a_stale_row_and_how_many_follow_ups_wait(
@@ -2087,7 +2117,7 @@ def test_the_plan_names_a_stale_row_and_how_many_follow_ups_wait(
     code, envelope, _out = _plan_followups(tmp_path, capsys, vcs, ledgers)
 
     row = _station(envelope, _FU_SLUG)
-    assert row["followups"] == ["60-2-newest"]  # the cap (1), newest landing first
+    assert row["followups"] == ["60.2"]  # the cap (1), newest landing first
     (stale,) = _findings(envelope, "MRS-DRAIN-018")
     assert "DW-FRR-60-4" in stale["message"] and "followup_review_recommended" in stale["message"]
     (waiting,) = _findings(envelope, "MRS-DRAIN-019")
@@ -2106,7 +2136,7 @@ def test_the_plan_with_no_follow_up_rows_is_unchanged(
     _code, envelope, _out = _plan_followups(tmp_path, capsys, vcs, (("52-1-implementable", "backlog"),))
 
     row = _station(envelope, _FU_SLUG)
-    assert row["followups"] == [] and row["backlog"] == ["52-1-implementable"]
+    assert row["followups"] == [] and row["backlog"] == ["52.1"]
     assert not _findings(envelope, "MRS-DRAIN-018") and not _findings(envelope, "MRS-DRAIN-019")
 
 
@@ -2123,7 +2153,7 @@ def test_the_plan_never_lists_a_follow_up_under_stories(
     )
 
     row = _station(envelope, _FU_SLUG)
-    assert row["followups"] == [] and row["backlog"] == ["52-1-implementable"]
+    assert row["followups"] == [] and row["backlog"] == ["52.1"]
     assert not _findings(envelope, "MRS-DRAIN-019")
 
 
@@ -2133,6 +2163,7 @@ def test_the_plan_reads_but_never_writes_for_a_follow_up(
     _pin_repository_layers(monkeypatch, tmp_path)
     vcs = _FollowupPlanVcs(tmp_path)
     ledgers = _seed_followup_station(tmp_path, vcs, [(_FU_STORY, _fu_spec(), "open")])
+    _seed_ledger_tickets(tmp_path, {_FU_SLUG: ledgers})
     before = _tree(tmp_path)
 
     _plan_followups(tmp_path, capsys, vcs, ledgers)
@@ -2177,7 +2208,7 @@ def test_the_plan_row_carries_the_followups_key_on_an_unevaluable_station_too(
         capsys=capsys,
     )
     assert _station(envelope, _FU_OTHER_SLUG)["followups"] == []
-    assert _station(envelope, _FU_SLUG)["followups"] == [_FU_STORY]
+    assert _station(envelope, _FU_SLUG)["followups"] == ["51.2"]
 
 
 def test_the_plan_lists_the_follow_ups_a_two_wide_wave_would_launch(
@@ -2189,20 +2220,21 @@ def test_the_plan_lists_the_follow_ups_a_two_wide_wave_would_launch(
     vcs = _FollowupPlanVcs(tmp_path)
     stories = ("70-1-oldest-review", "70-2-middle-review", "70-3-newest-review")
     statuses = _fu_seed_station(tmp_path, vcs, _FU_SLUG, [(story, _fu_spec(), "open") for story in stories])
-    specs = dispatch_core.planning_specs_dir(tmp_path, _FU_SLUG)
+    from ticket_dispatch_fixture import seed_ticket, write_plan
+
     for story, surface in zip(stories, ("pixi.toml", "pixi.lock", "environment.yaml"), strict=True):
         # Each spec declares its own glob, one marshal's default policy surface carries literally (the wave's
         # effective surface is the intersection of the two), so the surfaces are real and disjoint; it binds trivially.
-        (specs / f"spec-{story}.md").write_text(
+        write_plan(
+            seed_ticket(tmp_path, _FU_SLUG, story),
             f'---\nstatus: done\nfollowup_review_recommended: true\nsurface: ["{surface}"]\n---\n' + _BOUND_SPEC_BODY,
-            encoding="utf-8",
         )
     vcs.subjects = tuple(_fu_subject(_FU_SLUG, story) for story in reversed(stories))
 
     code, envelope, _out = _plan_followups(tmp_path, capsys, vcs, statuses, "--max-in-flight", "2")
 
     row = _station(envelope, _FU_SLUG)
-    newest_two = ["70-3-newest-review", "70-2-middle-review"]
+    newest_two = ["70.3", "70.2"]
     assert row["parallel_cap"] == 2
     assert row["followups"] == newest_two  # the cap (2), newest landing first
     assert row["stories"] == newest_two

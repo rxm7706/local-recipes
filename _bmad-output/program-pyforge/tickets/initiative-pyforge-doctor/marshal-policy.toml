@@ -935,7 +935,7 @@ verify_commands = [
   "src/shared/packages/pyforge-doctor/tests/unit/**",
   "src/shared/packages/pyforge-doctor/tests/meta/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md",
-  ".agents/skills/pyforge-doctor/0.1.8/**",
+  ".agents/skills/pyforge-doctor/0.1.9/**",
   ".agents/skills/pyforge-doctor/skill-brief.yaml",
   "pixi.toml",
   "pixi.lock",

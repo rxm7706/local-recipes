@@ -119,8 +119,14 @@ def test_unregistered_drift_owner_none(monkeypatch, tmp_path: Path) -> None:
             "station 'steward' is not installed in this environment; it runs in -e pyforge-steward: "
             "pixi run -e pyforge-steward pyforge steward <noun> <verb>",
         ),
+        # marshal Story 71.2 (CORE-CAP-18): the front door's re-run notice comes first; the hint is steward's own line.
+        (
+            3,
+            "pyforge: steward is not installed here; running it in -e pyforge-steward\n"
+            "ci: refused — flag pyforge.steward.ci_pause_control is off",
+        ),
     ],
-    ids=["steward-refused", "console-script-failed-to-launch", "no-steward-distribution"],
+    ids=["steward-refused", "console-script-failed-to-launch", "no-steward-distribution", "re-run-notice-first"],
 )
 def test_refusal_or_unknown_exit_yields_unobserved(
     monkeypatch, tmp_path: Path, exit_code: int, stderr_line: str
@@ -133,8 +139,24 @@ def test_refusal_or_unknown_exit_yields_unobserved(
     findings = ci_pause_drift.gather(tmp_path)
     assert _warn_checks(findings) == ["ci-pause-unobserved"]
     assert f"exit {exit_code}" in findings[0].message
-    assert stderr_line.splitlines()[0] in findings[0].message
+    assert stderr_line.splitlines()[-1] in findings[0].message
+    assert "running it in" not in findings[0].message
     assert not any(f.status == DoctorStatus.OK for f in findings)
+
+
+def test_a_re_run_notice_alone_on_stderr_leaves_the_hint_to_stdout(monkeypatch, tmp_path: Path) -> None:
+    """marshal Story 71.2 (CORE-CAP-18): with only the front door's notice on stderr, steward's stdout line is the hint."""
+
+    def _run(argv, *, cwd, timeout=120.0):
+        return (
+            3,
+            "ci: refused — flag pyforge.steward.ci_pause_control is off\n",
+            ("pyforge: steward is not installed here; running it in -e pyforge-steward\n"),
+        )
+
+    monkeypatch.setattr(cli_bridge, "run_argv", _run)
+    findings = ci_pause_drift.gather(tmp_path)
+    assert "ci: refused" in findings[0].message
 
 
 def test_bridge_timeout_yields_unobserved(monkeypatch, tmp_path: Path) -> None:

@@ -54,7 +54,7 @@ from pathlib import Path
 import yaml
 from pyforge.core.atomic_write import atomic_write
 
-from .interfaces import DutyResult
+from .interfaces import DutyResult, render
 
 # ── Repo-root resolution (mirrors `provision.py`'s own walk-up precedent,
 # keyed on `scripts/bmad-loop-worktree` — the one marker path that exists
@@ -295,13 +295,13 @@ _NOT_CONFIGURED_MESSAGE = (
 )
 
 
-def _run_check(ns: argparse.Namespace) -> DutyResult:  # noqa: ARG001 -- no flags yet
+def _run_check(ns: argparse.Namespace) -> DutyResult:
     """`budget check` (Story 4.3) — see module-level "budget check" note."""
     from .cli import EXIT_BUDGET_NOT_CONFIGURED
 
     return DutyResult(
         ok=True,
-        summary=_NOT_CONFIGURED_MESSAGE,
+        summary=render(ns, _NOT_CONFIGURED_MESSAGE, {"configured": False, "message": _NOT_CONFIGURED_MESSAGE}),
         details={"exit_code": EXIT_BUDGET_NOT_CONFIGURED},
     )
 
@@ -349,13 +349,12 @@ class BudgetDuty:
             if verb == "set":
                 path = default_budget_path()
                 ceiling = set_ceiling(path, ns.cap)
-                return DutyResult(
-                    ok=True,
-                    summary=(
-                        f"budget set: ceiling declared — {ceiling.amount:g} "
-                        f"{ceiling.currency}/{ceiling.period} (written to {path})"
-                    ),
+                text = (
+                    f"budget set: ceiling declared — {ceiling.amount:g} "
+                    f"{ceiling.currency}/{ceiling.period} (written to {path})"
                 )
+                payload = {"ceiling": _ceiling_to_dict(ceiling), "path": str(path)}
+                return DutyResult(ok=True, summary=render(ns, text, payload))
             if verb == "show":
                 path = default_budget_path()
                 ceilings = load_budget(path)

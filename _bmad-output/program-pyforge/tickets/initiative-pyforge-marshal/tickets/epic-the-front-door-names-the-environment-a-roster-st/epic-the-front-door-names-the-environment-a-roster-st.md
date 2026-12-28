@@ -2,7 +2,7 @@
 type: epic
 title: "The front door names the environment a roster station runs in (spec-pyforge-core CAP-11)"
 parent: initiative-pyforge-marshal
-covers: [CORE-CAP-11, MARSHL-REQ-226]
+covers: [CORE-CAP-11, MARSHL-REQ-226, CORE-CAP-18, MARSHL-REQ-272]
 sources: []
 companions: []
 after: []

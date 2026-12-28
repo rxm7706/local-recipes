@@ -16,6 +16,7 @@ import json
 from pathlib import Path
 
 import pytest
+from ticket_dispatch_fixture import copy_store_into_worktree, plant_story, write_plan
 
 from pyforge.marshal.adapters.fs_local import FsError
 from pyforge.marshal.adapters.vcs_git import VcsCommandError
@@ -120,15 +121,12 @@ def _git_facts(*, baseline_head_sha: str = _BASELINE) -> DispatchGitFacts:
 
 
 def _seed_spec(*, repo_root: Path, worktree: Path, slug: str, story_key: str, text: str) -> str:
-    specs_dir = dispatch_core.planning_specs_dir(repo_root, slug)
-    specs_dir.mkdir(parents=True, exist_ok=True)
-    key = story_key.replace(".", "-")
-    spec_path = specs_dir / f"spec-{key}.md"
-    spec_path.write_text(text, encoding="utf-8")
-    relocated = dispatch_core.relocated_spec_path(spec_path, repo_root, worktree)
-    relocated.parent.mkdir(parents=True, exist_ok=True)
-    relocated.write_text(text, encoding="utf-8")
-    return str(relocated.resolve().relative_to(worktree.resolve()))
+    plant_story(repo_root, slug, story_key, text)
+    copy_store_into_worktree(repo_root, worktree)
+    plan = dispatch_core.ticket_plan_path(worktree, slug, story_key)
+    assert plan is not None
+    write_plan(plan, text)
+    return str(plan.resolve().relative_to(worktree.resolve()))
 
 
 def _worktree(tmp_path: Path, slug: str = _SLUG) -> Path:
@@ -274,7 +272,7 @@ def test_blocked_halt_reason_no_signal_without_auto_run_result(tmp_path: Path, r
         text=f"---\nstatus: blocked\n{reason}baseline_revision: '{_BASELINE}'\n---\n",
     )
 
-    reason, stale = _blocked_halt_reason(
+    halt, stale = _blocked_halt_reason(
         fs=fs,
         repo_root=tmp_path,
         slug=_SLUG,
@@ -283,7 +281,11 @@ def test_blocked_halt_reason_no_signal_without_auto_run_result(tmp_path: Path, r
         git_facts=_git_facts(),
     )
 
-    assert reason is None
+    # A ticket plan's ``blocked_reason`` is the halt signal even without an Auto Run Result (Story 142.6).
+    if "blocked_reason" in reason:
+        assert halt == "waits on a ruling"
+    else:
+        assert halt is None
     assert stale is False
 
 

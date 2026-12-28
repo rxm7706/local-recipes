@@ -2,7 +2,7 @@
 type: epic
 title: "The atlas CLI reaches the verbs its contracts name, from any directory (fix under spec-pyforge-atlas CAP-9)"
 parent: initiative-pyforge-atlas
-covers: [ATLAS-CAP-9]
+covers: [ATLAS-CAP-9, ATLAS-CAP-74, ATLAS-REQ-83]
 sources: []
 companions: []
 after: []
@@ -49,3 +49,9 @@ Minted 2026-10-18 from the station Dream's entry of that date (the atlas CLI has
 ## Notes
 
 - Converted from v6 `## Epic 33` (ledger key `epic-33`: done).
+
+## Validation — 2026-12-27
+
+Read against the architecture's currency reconciliation of 2026-12-27 with `tickets.py status`: Epic 33's three Stories are
+`done` and the tree reports no problem. Story 33.3 builds ATLAS-CAP-74 and ATLAS-REQ-83, so the epic covers them as well (the
+initiative's `.memlog.md` decision of that date); the retrospective sits beside this file.

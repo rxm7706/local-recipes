@@ -79,10 +79,8 @@ KEPT: dict[str, dict[str, int]] = {
         "guild_dreams": 1,
         "spec_statuses_ready_or_beyond": 1,
     },
-    # The tools that moved the planning store from BMAD v6 to v7, and the check of that move.
-    "scripts/bmad_v7_convert.py": {"stations": 1},
+    # The fold that still appends a minted capability's map row and ships a ready marker.
     "scripts/bmad_v7_fold.py": {"stations": 2},
-    "scripts/bmad_v7_verify.py": {"stations": 1},
     # Tests: an expected value the test states for itself, or a roster written into a made-up tree.
     "src/platform/tests/test_station_portal_shells.py": {"stations": 1},
     f"{_PKG}/pyforge-core/tests/unit/test_dispatch.py": {"stations": 1},
@@ -127,7 +125,6 @@ KEPT: dict[str, dict[str, int]] = {
     f"{_PKG}/pyforge-steward/tests/meta/test_guild_covers_name_enforcing_work.py": {"stations": 1},
     f"{_PKG}/pyforge-steward/tests/meta/test_station_tests_trigger_map.py": {"stations": 1},
     f"{_PKG}/pyforge-steward/tests/meta/test_steward_persona.py": {"stations": 1},
-    f"{_PKG}/pyforge-steward/tests/unit/test_bmad_v7_fold_guild.py": {"guild_dreams": 1},
     f"{_PKG}/pyforge-steward/tests/unit/test_preflight_selection.py": {"stations": 1},
     "tests/packaging/test_containerfile_gates_present.py": {"stations": 1},
     "tests/packaging/test_dependency_completeness.py": {"stations": 1},

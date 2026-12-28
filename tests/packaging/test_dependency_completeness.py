@@ -318,6 +318,35 @@ def _conda_only(package: str) -> frozenset[str]:
     return CONDA_ONLY_RUN_DEPS["*"] | CONDA_ONLY_RUN_DEPS.get(package, frozenset())
 
 
+def _install_split(package: str) -> dict:
+    """`[tool.pyforge.install-split]`: the modules a plain install loads, and the extra the rest may import.
+
+    Empty when the package declares none: then every module is held to `[project.dependencies]` alone.
+    """
+    return _load(package, "pyproject.toml").get("tool", {}).get("pyforge", {}).get("install-split", {})
+
+
+def _project_extra(package: str, extra: str) -> dict[str, frozenset[str]]:
+    optional = _load(package, "pyproject.toml")["project"].get("optional-dependencies", {})
+    return {
+        _requirement_name(spec): _pin_set(spec[len(_requirement_name(spec)) :])
+        for spec in optional.get(extra, [])
+    }
+
+
+def _conda_extra(package: str, extra: str) -> dict[str, frozenset[str]]:
+    """`[package.extra-dependencies.<extra>]` of the member pixi.toml, keyed by the PyPI name."""
+    group = _load(package, "pixi.toml").get("package", {}).get("extra-dependencies", {}).get(extra, {})
+    return {
+        CONDA_TO_PYPI.get(_normalize(name), _normalize(name)): _pin_set(_run_dep_spec_str(spec))
+        for name, spec in group.items()
+    }
+
+
+def _conda_extra_names(package: str) -> set[str]:
+    return set(_load(package, "pixi.toml").get("package", {}).get("extra-dependencies", {}))
+
+
 def _is_type_checking_guard(node: ast.If) -> bool:
     """`if TYPE_CHECKING:` — the body never executes at runtime, so an import
     there is an annotation-only reference, not a runtime dependency."""
@@ -505,15 +534,17 @@ def test_conda_only_entries_are_still_conda_run_deps():
 
 def test_conda_to_pypi_entries_are_still_conda_run_deps():
     """The same ratchet for `CONDA_TO_PYPI`: a renaming for a conda package no
-    package declares any more renames nothing and must not sit there."""
-    declared = {
-        _normalize(name)
-        for package in PACKAGES
-        for name in _load(package, "pixi.toml").get("package", {}).get("run-dependencies", {})
-    }
+    package declares any more renames nothing and must not sit there. An extra's group counts (Story 33.3)."""
+    declared = set()
+    for package in PACKAGES:
+        manifest = _load(package, "pixi.toml").get("package", {})
+        declared |= {_normalize(name) for name in manifest.get("run-dependencies", {})}
+        for group in manifest.get("extra-dependencies", {}).values():
+            declared |= {_normalize(name) for name in group}
     stale = sorted(set(CONDA_TO_PYPI) - declared)
     assert not stale, (
-        f"CONDA_TO_PYPI names conda packages no pixi.toml [package.run-dependencies] declares: {stale}"
+        "CONDA_TO_PYPI names conda packages no pixi.toml [package.run-dependencies] or "
+        f"[package.extra-dependencies] declares: {stale}"
     )
 
 
@@ -588,11 +619,18 @@ def test_every_hard_import_is_a_declared_dependency(package):
     declared = set(_project_dependencies(package))
     extras = _project_extras(package)
     baselined = BASELINE_UNDECLARED_IMPORTS.get(package, {})
+    split = _install_split(package)
+    base_files = set(split.get("base-modules", []))
+    beyond_base = declared | set(_project_extra(package, split["extra"])) if split else declared
+
+    def covered(module: str, files: set[str]) -> bool:
+        allowed = declared if files & base_files else beyond_base
+        return bool(_candidate_distributions(module) & allowed)
 
     undeclared = {
         module: sorted(files)
         for module, files in hard.items()
-        if not (_candidate_distributions(module) & declared)
+        if not covered(module, files)
         and module not in baselined
     }
     if not undeclared:
@@ -673,3 +711,64 @@ def test_conda_package_version_matches_pyproject(package):
         _load(package, "pixi.toml")["package"]["version"]
         == _load(package, "pyproject.toml")["project"]["version"]
     )
+
+
+# --------------------------------------------------------------------------
+# 3. Install split — a plain install loads its base modules; the rest needs one extra
+# --------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("package", PACKAGES)
+def test_an_install_split_names_real_modules_and_an_extra_both_manifests_declare(package):
+    """atlas Story 33.3 (ATLAS-CAP-74): the split is checkable only when its names resolve."""
+    split = _install_split(package)
+    if not split:
+        return
+    source_root = PACKAGES_DIR / package / "src"
+    missing = [name for name in split.get("base-modules", []) if not (source_root / name).is_file()]
+    assert split.get("base-modules") and not missing, f"{package}: base-modules missing or not files: {missing}"
+    extra = split.get("extra", "")
+    assert _project_extra(package, extra), f"{package}: install-split extra {extra!r} is not a pyproject extra"
+    assert extra in _conda_extra_names(package), (
+        f"{package}: install-split extra {extra!r} is not a [package.extra-dependencies] group of pixi.toml"
+    )
+
+
+@pytest.mark.parametrize("package", PACKAGES)
+def test_base_modules_import_only_base_dependencies(package):
+    """What a plain install loads imports nothing an extra brings (ATLAS-CAP-74)."""
+    split = _install_split(package)
+    if not split:
+        return
+    hard, _ = _scan_imports(PACKAGES_DIR / package / "src")
+    declared = set(_project_dependencies(package))
+    base_files = set(split["base-modules"])
+    beyond = {
+        module: sorted(files & base_files)
+        for module, files in hard.items()
+        if files & base_files and not (_candidate_distributions(module) & declared)
+    }
+    assert not beyond, f"{package}: base modules import what [project.dependencies] lacks: {beyond}"
+
+
+@pytest.mark.parametrize("package", PACKAGES)
+def test_each_conda_extra_matches_its_pyproject_extra(package):
+    """`[package.extra-dependencies.<x>]` (the .conda) and `[project.optional-dependencies].<x>` (the wheel)
+    require the same things at the same pins: the AUD-WARDEN-010 parity, for extras."""
+    for extra in sorted(_conda_extra_names(package)):
+        conda = _conda_extra(package, extra)
+        wheel = _project_extra(package, extra)
+        assert conda == wheel, (
+            f"{package}: extra {extra!r} differs: only in pixi.toml {sorted(set(conda) - set(wheel))}, "
+            f"only in pyproject.toml {sorted(set(wheel) - set(conda))}, "
+            f"pins {[n for n in set(conda) & set(wheel) if conda[n] != wheel[n]]}"
+        )
+
+
+def test_atlas_base_install_is_its_front_alone():
+    """Operator ruling 2026-12-27 (AUD-ATLAS-010): a plain pyforge-atlas install carries pyforge-core and the CLI's
+    front; the pipeline engine and its libraries are the `kedro` extra, in both manifests."""
+    assert set(_project_dependencies("pyforge-atlas")) == {"pyforge-core"}
+    assert set(_run_dependencies("pyforge-atlas")) == {"python", "pyforge-core"}
+    assert _install_split("pyforge-atlas").get("extra") == "kedro"
+    assert {"kedro", "pandas"} <= set(_project_extra("pyforge-atlas", "kedro"))

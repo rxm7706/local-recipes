@@ -10,6 +10,8 @@ parity set fails here.
 
 from __future__ import annotations
 
+import pytest
+
 from pyforge.atlas.parity import (
     EXCLUDED_NEW_SIGNAL_DATASETS,
     LEGACY_SURFACE_VIEWS,
@@ -18,6 +20,7 @@ from pyforge.atlas.parity import (
 from pyforge.atlas.parity.legacy_surface import (
     NEW_SIGNAL_DATASETS,
     parity_scoped_kedro_datasets,
+    view_by_name,
 )
 
 # The Q1 legacy-surface family (archive/docs/specs/cfe-atlas-datapipeline-kedro-migration.md §3.3 view discipline).
@@ -64,3 +67,10 @@ def test_every_view_has_backing_datasets_and_scope_note():
     for v in LEGACY_SURFACE_VIEWS:
         assert v.kedro_datasets, f"{v.view} has no backing Kedro datasets"
         assert v.scope_note, f"{v.view} has no scope note"
+
+
+def test_view_by_name_finds_each_parity_view_and_refuses_any_other():
+    for name in legacy_surface_view_names():
+        assert view_by_name(name).view == name
+    with pytest.raises(KeyError, match="not a legacy-surface parity view"):
+        view_by_name("vcs_release_velocity")

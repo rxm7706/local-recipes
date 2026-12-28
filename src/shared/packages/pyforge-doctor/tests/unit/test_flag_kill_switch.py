@@ -239,3 +239,79 @@ def test_kill_switch_refuses_a_tree_in_a_directory_it_cannot_write(tmp_path: Pat
     assert "Permission denied" in captured.err
     assert "internal error" not in captured.err
     assert "Traceback" not in captured.err
+
+
+_JSON_SPELLINGS = [["--json"], ["--format", "json"]]
+
+
+def _kill(path: Path, flag: str, *extra: str) -> list[str]:
+    return [
+        "flags",
+        "kill-switch",
+        "--flag",
+        flag,
+        "--reason",
+        "incident 4711:\n bad rollout",
+        "--flags-path",
+        str(path),
+        *extra,
+    ]
+
+
+@pytest.mark.parametrize("spelling", _JSON_SPELLINGS)
+def test_kill_switch_json_is_one_object_of_its_result_line_and_its_text_is_unchanged(
+    tmp_path: Path, capsys, spelling: list[str]
+):
+    """Doctor Story 30.7 (DOCTOR-CAP-84): both spellings print the result line's data as one object on stdout; with
+    neither, the result line is byte-identical to the line Story 62.1 pinned."""
+    from pyforge.doctor.__main__ import main
+
+    path = tmp_path / "flags.json"
+    path.write_text(json.dumps(_sample_tree(), indent=2) + "\n", encoding="utf-8")
+    assert main(_kill(path, "pyforge.three_surfaces", *spelling)) == 0
+    captured = capsys.readouterr()
+    assert captured.err == ""
+    assert captured.out.count("\n") == 1
+    assert json.loads(captured.out) == {
+        "flag": "pyforge.three_surfaces",
+        "path": str(path),
+        "previous": "ENABLED",
+        "new": "DISABLED",
+        "reason": "incident 4711: bad rollout",
+    }
+
+    path.write_text(json.dumps(_sample_tree(), indent=2) + "\n", encoding="utf-8")
+    assert main(_kill(path, "pyforge.three_surfaces")) == 0
+    assert capsys.readouterr().out == (
+        f"disabled pyforge.three_surfaces in {path} (ENABLED -> DISABLED); reason: incident 4711: bad rollout\n"
+    )
+
+
+@pytest.mark.parametrize("spelling", _JSON_SPELLINGS)
+@pytest.mark.parametrize("missing", ["flag", "file"])
+def test_a_kill_switch_refusal_under_json_is_one_json_line_on_stderr_and_its_text_is_unchanged(
+    tmp_path: Path, capsys, spelling: list[str], missing: str
+):
+    """Doctor Story 30.7: a refusal under JSON is one ``{"tool", "error", "message"}`` line on stderr with exit 2 and
+    an empty stdout; its message is the refusal line printed without JSON, which is unchanged."""
+    from pyforge.doctor.__main__ import main
+
+    path = tmp_path / "flags.json"
+    if missing == "flag":
+        path.write_text(json.dumps(_sample_tree(), indent=2) + "\n", encoding="utf-8")
+    argv = _kill(path, "missing.flag" if missing == "flag" else "pyforge.three_surfaces")
+
+    assert main(argv) == 2
+    plain = capsys.readouterr()
+    assert plain.out == ""
+    assert plain.err.startswith("doctor flags kill-switch: ")
+
+    assert main([*argv, *spelling]) == 2
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert captured.err.count("\n") == 1
+    assert json.loads(captured.err) == {
+        "tool": "doctor",
+        "error": "KillSwitchRefused",
+        "message": plain.err.rstrip("\n"),
+    }

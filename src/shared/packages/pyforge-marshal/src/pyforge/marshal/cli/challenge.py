@@ -201,6 +201,7 @@ def add_factory_challenge_subparser(factory_subparsers: argparse._SubParsersActi
     resolve_p.add_argument("--report", required=True, help="Path to a challenge report.json.")
     resolve_p.add_argument("--accept", action="append", default=[], metavar="ID[:NOTE]")
     resolve_p.add_argument("--reject", action="append", default=[], metavar="ID[:REASON]")
+    resolve_p.add_argument("--format", choices=("text", "json"), default=argparse.SUPPRESS)
     resolve_p.set_defaults(handler=run_challenge)
 
 
@@ -1112,6 +1113,19 @@ def run_resolve(args: argparse.Namespace, *, root: Path) -> int:
         print(f"marshal factory challenge resolve: {exc}", file=sys.stderr)
         return EXIT_USAGE
     report_path.write_text(resolution.report.to_json() + "\n", encoding="utf-8")
+    if getattr(args, "format", "text") == "json":
+        handoff = None
+        if resolution.accepted_lines:
+            handoff = {"skill": PO_SKILL, "workspace": owner.relative_to(root).as_posix()}
+        payload = {
+            "accepted": list(resolution.accepted_lines),
+            "accepted_count": len(accept),
+            "rejected_count": len(reject),
+            "report": str(report_path),
+            "handoff": handoff,
+        }
+        print(json.dumps(payload, sort_keys=True))
+        return EXIT_OK
     for line in resolution.accepted_lines:
         print(line)
     print(f"resolved: {len(accept)} accepted, {len(reject)} rejected; the report is the one file written")

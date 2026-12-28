@@ -21,7 +21,8 @@ import click
 import pytest
 from kedro.framework.cli.project import project_group
 
-from pyforge.atlas.__main__ import PROJECT_ROOT, discover_cli_verbs, main
+from pyforge.atlas.__main__ import main
+from pyforge.atlas.engine_kedro import PROJECT_ROOT, discover_cli_verbs
 from pyforge.atlas.mcp import session as mcp_session
 from pyforge.atlas.mcp.tools import TOOL_SPECS
 

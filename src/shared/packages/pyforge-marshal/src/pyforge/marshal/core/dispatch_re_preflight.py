@@ -106,19 +106,12 @@ def spec_fingerprint(repo_root: Path, slug: str, story: str) -> str:
     Marshal Story 139.28: on the ticket tree a ticket is fingerprinted by its story file and its plan (each
     ``_file_stamp``), so an edit of either changes it; the tracked v6 story spec is read only on a checkout whose
     initiative holds no breakdown, and a story no ticket answers stays ``spec:missing``."""
-    if dispatch_core.ticket_initiative(repo_root, slug) is not None:
-        row = dispatch_core.ticket_row(repo_root, slug, story)
-        if row is None:
-            return "spec:missing"
-        return f"ticket:{row.ref}:story:{_file_stamp(row.story)}:plan:{_file_stamp(row.plan)}"
-    spec_path = dispatch_core.resolve_story_spec_path(repo_root, slug, story)
-    if spec_path is None:
+    if dispatch_core.ticket_initiative(repo_root, slug) is None:
         return "spec:missing"
-    try:
-        stat = spec_path.stat()
-    except OSError:
-        return "spec:unreadable"
-    return f"spec:{spec_path.name}:{stat.st_mtime_ns}:{stat.st_size}"
+    row = dispatch_core.ticket_row(repo_root, slug, story)
+    if row is None:
+        return "spec:missing"
+    return f"ticket:{row.ref}:story:{_file_stamp(row.story)}:plan:{_file_stamp(row.plan)}"
 
 
 def verify_commands_fingerprint(verify_commands: Sequence[str]) -> str:

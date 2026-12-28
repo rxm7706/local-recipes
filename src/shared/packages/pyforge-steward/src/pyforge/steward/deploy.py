@@ -44,7 +44,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Sequence
 
-from .interfaces import DutyResult
+from .interfaces import DutyResult, render
 
 # ── Repo-root resolution (mirrors `keys.py`'s `locate_http_module`/`repo_root`
 # walk-up precedent, keyed on a marker this duty actually cares about rather
@@ -619,6 +619,15 @@ def _run_perimeter(ns: argparse.Namespace) -> DutyResult:
             return DutyResult(ok=False, summary=f"deploy perimeter: refused — {asgi_refusal}")
 
     output_dir = getattr(ns, "output_dir", None)
+    payload: dict[str, object] = {
+        "mode": "render" if output_dir else "validate",
+        "workers": topology.worker_count,
+        "cache_backend": topology.cache_backend,
+        "channel_layer_backend": topology.channel_layer_backend,
+        "asgi_application": asgi_application_raw,
+        "output_dir": str(output_dir) if output_dir else None,
+        "written": [],
+    }
     if not output_dir:
         summary = (
             "deploy perimeter: topology valid "
@@ -629,7 +638,7 @@ def _run_perimeter(ns: argparse.Namespace) -> DutyResult:
         if asgi_application_raw is not None:
             summary += f", asgi_application={asgi_application!r}"
         summary += " — no --output-dir given, nothing written"
-        return DutyResult(ok=True, summary=summary)
+        return DutyResult(ok=True, summary=render(ns, summary, payload))
 
     trusted_addresses = tuple(getattr(ns, "trusted_address", None) or ())
     tls_cert = getattr(ns, "tls_cert", None)
@@ -730,7 +739,9 @@ def _run_perimeter(ns: argparse.Namespace) -> DutyResult:
     summary = f"deploy perimeter: rendered daphne unit + nginx edge config + audit-table grants SQL to {output_path}"
     if asgi_application_raw is not None:
         summary += f" (asgi_application={asgi_application!r})"
-    return DutyResult(ok=True, summary=summary)
+    payload["output_dir"] = str(output_path)
+    payload["written"] = [str(unit_path), str(edge_path), str(grants_path)]
+    return DutyResult(ok=True, summary=render(ns, summary, payload))
 
 
 # ── Static export (CAP-116, sld:AD-10, Story 9.7) ───────────────────────────────
@@ -1148,7 +1159,8 @@ def _run_static(ns: argparse.Namespace) -> DutyResult:
                 pass
         return DutyResult(ok=False, summary=f"deploy static: refused — could not write to {output_dir}: {exc}")
 
-    return DutyResult(ok=True, summary=f"deploy static: wrote {final_path}")
+    payload = {"board": board, "wrote": str(final_path)}
+    return DutyResult(ok=True, summary=render(ns, f"deploy static: wrote {final_path}", payload))
 
 
 # ── DeployDuty (Duty-protocol adapter) ──────────────────────────────────────

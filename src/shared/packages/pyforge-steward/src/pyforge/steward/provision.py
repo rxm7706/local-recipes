@@ -56,9 +56,9 @@ the tree's v7 install record, and `format_module_states`, which mirrors
 
 `--plugin labs --skill <name>` (Story 46.5): the plugin-path class installs
 exactly ONE named skill per invocation, from the plugin's row, gated by a
-fixed four-name operator consent list (`_LABS_CONSENT_SKILLS`, the 2026-09-06
-decision, register row 10 and its § 2) -- any other skill the row's source
-ships is refused.
+fixed three-name operator consent list (`_LABS_CONSENT_SKILLS`, the 2026-09-06
+decision as amended 2026-12-27, register row 10 and its § 2) -- any other skill
+the row's source ships is refused.
 """
 
 from __future__ import annotations
@@ -261,13 +261,13 @@ def _run_verify(ns: argparse.Namespace) -> DutyResult:  # noqa: ARG001 -- no fla
 # `provision_row` below). The 6.x way, a conda package's own installer or setup scripts run by steward, left with those
 # packages (Story 173.2, STEWRD-CAP-214): no locked package holds them, so a tree with no module set is refused.
 
-# Story 46.5: the operator's 2026-09-06 consent decision (adoption-register.md row 10 and its § 2) -- exactly these four
-# of the skills `bmad-labs/skills` ships. A fixed constant, never derived from the row or from upstream's folder
-# (deriving it would silently consent to whatever upstream ships next).
+# Story 46.5: the operator's 2026-09-06 consent decision (adoption-register.md row 10 and its § 2), amended
+# 2026-12-27 when `multi-repo-git-ops` left the estate -- exactly these three of the skills `bmad-labs/skills`
+# ships. A fixed constant, never derived from the row or from upstream's folder (deriving it would silently
+# consent to whatever upstream ships next).
 _LABS_CONSENT_SKILLS: tuple[str, ...] = (
     "mcp-builder",
     "slides-generator",
-    "multi-repo-git-ops",
     "release-please",
 )
 
