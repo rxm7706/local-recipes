@@ -14,6 +14,8 @@ verified: 2026-12-27
 
 The order around the one merge that brings the move to BMAD v7 into `main`, and the way back from it. This is the runbook of steward Story 165.9; STEWRD-CAP-199 is its capability. How each Story of the move was built and judged on the execution branch is [Build a Story on the BMAD v7 execution branch](build-a-story-on-the-bmad-v7-execution-branch.md); how BMAD moves after the cutover is [How to upgrade BMAD core](upgrade-bmad-core.md).
 
+2026-12-27: the tag `pre-bmad-v7` is absent from this repository and from origin. Its protection rows left the roster and the tracked tag ruleset. Do not recreate the tag. The steps below stay the record of the 2026-12-18 merge.
+
 ## Who does each step
 
 Each step below names who does it. The operator's steps are:
