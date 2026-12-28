@@ -6179,7 +6179,7 @@
    "docs/foundry/marketplace/skills/warden/scan/steps.md": "382d524b1fafccca8db1f3ef8255530d21dc07a7",
    "docs/foundry/marketplace/templates/SKILL.md": "69623822bf8f44ed178e4603ec34ba2972c944c0",
    "docs/foundry/marketplace/templates/steps.md": "e5756762c452b4f280acc26806fbd00eb1ffed26",
-   "docs/foundry/sbom-gaps.md": "ca8ece67811de98919421d31ee4519c4e5429eb6",
+   "docs/foundry/sbom-gaps.md": "2eb845dc383075776da8ac5d19bfaf26a74b4736",
    "docs/foundry/solve-group-edge.yaml": "425bce6a985c6b1dcef1435e9aa519400462f0e7",
    "docs/foundry/upstream-drafts/crm-parse-crash-on-valid-indentation.md": "f7d7bb3a7d77cc6996ae4e7284521ab9f0e1bc72",
    "docs/foundry/upstream-drafts/crm-sentinel-type-key-leak.md": "84e5c6fea30690a349bcc98ee56eb6f8ae31e64a",
@@ -6673,7 +6673,7 @@
    "tests/scripts/test_solve_group_edge_check.py": "e81c9175119a7a7342eac1dce6507fa37bdf1ee2",
    "tests/scripts/test_upstream_todos_check.py": "955d87c011b01513da5714093a7092ea724bf382"
   },
-  "memlog": "9d48f05d41e043170ddcfefba3abc7a792621284"
+  "memlog": "36c3a2b4199d8f501fe17cd30f9fd4b50829e7b6"
  },
  "steward/pyforge-unifying-strategy": {
   "files": {
