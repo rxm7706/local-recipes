@@ -123,7 +123,7 @@ def _emit_checkpoint_result(result: WorktreeCheckpointResult, *, worktree: Path,
             "head_sha": result.head_sha if result.committed else None,
             "skipped_reason": reason,
         }
-        _print_envelope(data, (), Verdict.CLEAN if code == 0 else Verdict.ERROR)
+        _print_envelope(data, (), Verdict.CLEAN if code == 0 else Verdict.UNEVALUABLE)
     elif result.committed:
         print(
             f"checkpointed {worktree} at {result.head_sha}",

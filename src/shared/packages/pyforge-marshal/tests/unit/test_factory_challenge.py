@@ -1854,6 +1854,9 @@ def test_resolve_in_json_prints_one_object_of_what_its_text_prints(
     args = _args(challenge_command="resolve", report=str(path), accept=["F1:fix it"], reject=["F3:out of scope"])
     assert cli.run_challenge(args, root=repo) == 0
     payload = json.loads(capsys.readouterr().out)
+    written = json.loads(path.read_text(encoding="utf-8"))
+    assert {f["id"]: f.get("resolution") for f in written["findings"]}["F1"] == "accepted"
+    assert {f["id"]: f.get("resolution") for f in written["findings"]}["F3"] == "rejected"
     assert payload == {
         "accepted": list(expected),
         "accepted_count": 1,
@@ -1875,3 +1878,26 @@ def test_resolve_takes_both_json_spellings_before_or_after_the_subverb(spelling:
     plain = parser.parse_args(["challenge", "resolve", "--report", "r.json"])
     assert after.format == before.format == "json"
     assert plain.format == "text"
+
+
+def test_resolve_with_neither_flag_prints_its_text_exactly(repo: Path, tmp_path: Path, monkeypatch, capsys) -> None:
+    """steward Story 22.6: through the real parser, resolve's default output is the text it printed before."""
+    from pyforge.core.cli_output import align_json_options
+
+    _flags(tmp_path, monkeypatch, egm_challenge=True, egm_resolve_bridge=True)
+    path = _report_file(tmp_path, spec_workspace=str(cli.initiative_folder(repo, SLUG)))
+    expected = core.resolve(
+        _report(tmp_path), accept=core.parse_id_notes(["F1:fix it"]), reject={}, report_path=str(path)
+    ).accepted_lines
+    parser = argparse.ArgumentParser()
+    cli.add_factory_challenge_subparser(parser.add_subparsers())
+    align_json_options(parser)
+    args = parser.parse_args(
+        ["challenge", "resolve", "--project", SLUG, "--report", str(path), "--accept", "F1:fix it", "--reject", "F3:no"]
+    )
+    assert cli.run_challenge(args, root=repo) == 0
+    workspace = cli.initiative_folder(repo, SLUG).relative_to(repo).as_posix()
+    assert capsys.readouterr().out == "".join(f"{line}\n" for line in expected) + (
+        "resolved: 1 accepted, 1 rejected; the report is the one file written\n"
+        f"next: hand the 1 accepted finding(s) above to {cli.PO_SKILL}, which changes the tickets of {workspace}\n"
+    )

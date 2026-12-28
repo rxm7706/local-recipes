@@ -132,6 +132,7 @@ def run_preserve_tag(args: argparse.Namespace) -> int:
         return EXIT_USAGE
     except (PreserveRefError, PreserveGitError) as exc:
         print(f"marshal preserve tag: {exc}", file=sys.stderr)
+        _print_error(args, "preserve tag", {"refname": None, "commit": None, "noop": None}, exc)
         return exit_code_for(Verdict.ERROR)
     payload = {"refname": result.refname, "commit": result.commit, "noop": result.noop}
     _print_result(args, "preserve tag", payload)
@@ -150,6 +151,13 @@ def _print_result(
         return
     envelope = build_envelope(command=command, verdict=verdict, data=payload, data_version=1, findings=findings)
     print(json.dumps(envelope.to_json_dict(), indent=2, sort_keys=True))
+
+
+def _print_error(args: argparse.Namespace, command: str, payload: dict[str, object], exc: Exception) -> None:
+    """In JSON mode a preserve or git failure is the envelope's finding; its text stays on stderr in both modes."""
+    if args.format == "json":
+        finding = Finding(code="MRS-PRESERVE-001", severity=Severity.ERROR, message=str(exc))
+        _print_result(args, command, payload, (finding,), Verdict.ERROR)
 
 
 def run_preserve_list(args: argparse.Namespace) -> int:
@@ -226,6 +234,8 @@ def run_preserve_list(args: argparse.Namespace) -> int:
 
 
 def _is_git_worktree(worktree: Path) -> bool:
+    if not worktree.is_dir():
+        return False
     if (worktree / ".git").exists():
         return True
     result = PosixProcess().run(["git", "rev-parse", "--git-dir"], cwd=worktree)
@@ -267,6 +277,7 @@ def run_preserve_push(args: argparse.Namespace) -> int:
             tags = list_pending_preserve_refs(root)
         except PreserveGitError as exc:
             print(f"marshal preserve push: {exc}", file=sys.stderr)
+            _print_error(args, "preserve push", {"pushed": [], "refused": []}, exc)
             return exit_code_for(Verdict.ERROR)
     if not tags:
         print("marshal preserve push: no tags to push", file=sys.stderr)
@@ -285,6 +296,8 @@ def run_preserve_push(args: argparse.Namespace) -> int:
             )
         except (PreserveRefError, PreserveGitError) as exc:
             print(f"marshal preserve push: {exc}", file=sys.stderr)
+            payload = {"pushed": pushed, "refused": [t for t in tags if t not in pushed]}
+            _print_error(args, "preserve push", payload, exc)
             return exit_code_for(Verdict.ERROR)
         for gate in result.findings:
             findings.append(_finding_for_gate(gate.reason, gate.message))

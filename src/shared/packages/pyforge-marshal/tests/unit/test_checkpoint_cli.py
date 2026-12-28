@@ -210,7 +210,7 @@ def test_a_skipped_checkpoint_in_json_names_its_reason_and_keeps_its_exit_code(t
     captured = capsys.readouterr()
     envelope = json.loads(captured.out)
     assert code == 1
-    assert envelope["verdict"] == "error"
+    assert envelope["verdict"] == "unevaluable"  # exit 1 is the unevaluable verdict's code
     assert envelope["data"]["committed"] is False
     assert "hook rejected" in envelope["data"]["skipped_reason"]
     assert "checkpoint skipped for" in captured.err

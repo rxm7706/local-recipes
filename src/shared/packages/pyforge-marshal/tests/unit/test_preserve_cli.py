@@ -458,7 +458,9 @@ def test_preserve_tag_json_is_one_envelope_and_its_default_output_is_unchanged(
     monkeypatch.setattr(preserve_module, "repo_root", lambda: git_repo)
     argv = ["preserve", "tag", "--producer", "hand", "--from", str(git_repo)]
     assert main(argv) == 0
-    default = json.loads(capsys.readouterr().out)
+    out = capsys.readouterr().out
+    default = json.loads(out)
+    assert out == json.dumps(default, sort_keys=True) + "\n"
     assert set(default) == {"refname", "commit", "noop"}
 
     assert main([*argv, *spelling]) == 0
@@ -517,3 +519,52 @@ def test_preserve_push_default_output_is_unchanged(git_repo: Path, monkeypatch: 
     main(["preserve", "push", ref])
 
     assert capsys.readouterr().out == json.dumps({"pushed": [], "refused": [ref]}, sort_keys=True) + "\n"
+
+
+def test_preserve_tag_from_a_missing_folder_is_a_usage_error_not_a_crash(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys
+):
+    _flag_on(monkeypatch, tmp_path)
+    rc = main(["preserve", "tag", "--producer", "hand", "--from", str(tmp_path / "absent")])
+    assert rc == EXIT_USAGE
+    assert "not a git worktree" in capsys.readouterr().err
+
+
+def test_preserve_tag_json_reports_a_git_failure_as_its_finding(
+    git_repo: Path, monkeypatch: pytest.MonkeyPatch, capsys
+):
+    _flag_on(monkeypatch, git_repo)
+
+    def boom(*_a, **_k):
+        raise PreserveGitError("git failed")
+
+    monkeypatch.setattr(preserve_module, "tag_preserve", boom)
+    rc = main(["preserve", "tag", "--producer", "hand", "--from", str(git_repo), "--json"])
+
+    assert rc == exit_code_for(Verdict.ERROR)
+    captured = capsys.readouterr()
+    envelope = json.loads(captured.out)
+    assert envelope["verdict"] == "error"
+    assert [f["code"] for f in envelope["findings"]] == ["MRS-PRESERVE-001"]
+    assert envelope["data"] == {"refname": None, "commit": None, "noop": None}
+    assert "git failed" in captured.err
+
+
+def test_preserve_push_json_reports_a_git_failure_as_its_finding(
+    git_repo: Path, monkeypatch: pytest.MonkeyPatch, capsys
+):
+    _flag_on(monkeypatch, git_repo)
+    monkeypatch.setattr(preserve_module, "repo_root", lambda: git_repo)
+
+    def boom(*_a, **_k):
+        raise PreserveGitError("git failed")
+
+    monkeypatch.setattr(preserve_module, "push_preserve_ref", boom)
+    ref = "refs/tags/preserve/pyforge-marshal/87.15/hand-deadbeef"
+    rc = main(["preserve", "push", ref, "--format", "json"])
+
+    assert rc == exit_code_for(Verdict.ERROR)
+    envelope = json.loads(capsys.readouterr().out)
+    assert envelope["verdict"] == "error"
+    assert [f["code"] for f in envelope["findings"]] == ["MRS-PRESERVE-001"]
+    assert envelope["data"] == {"pushed": [], "refused": [ref]}
