@@ -5725,6 +5725,118 @@ capabilities:
     mode: A-only
     expiry: "flip"
     note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: GOVANL-CAP-1
+    spec: pyforge-governed-analytics
+    station: pyforge-steward
+    heading: 'The product shall build every image offline from a locked package set served by the estate''s remotes and local channel, listing each image''s packages. (E01)'
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: GOVANL-CAP-2
+    spec: pyforge-governed-analytics
+    station: pyforge-steward
+    heading: 'The product shall prove every user journey by automated acceptance scenarios, admit every manifest under restricted-v2 and refuse any overlay that breaks its contract. (E02)'
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: GOVANL-CAP-3
+    spec: pyforge-governed-analytics
+    station: pyforge-steward
+    heading: 'The product shall serve its local conda channel from S3 and environment bundles from an in-cluster OCI registry. (E03)'
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: GOVANL-CAP-4
+    spec: pyforge-governed-analytics
+    station: pyforge-steward
+    heading: 'The product shall gate every route by corporate OIDC groups and catalogue team environments. (E04)'
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: GOVANL-CAP-5
+    spec: pyforge-governed-analytics
+    station: pyforge-steward
+    heading: 'The product shall register agent skills that a CLI fetches after a device-flow sign-in. (E05)'
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: GOVANL-CAP-6
+    spec: pyforge-governed-analytics
+    station: pyforge-steward
+    heading: 'The product shall give users a portal behind corporate sign-in and show operators which packages run in each pod. (E06)'
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: GOVANL-CAP-7
+    spec: pyforge-governed-analytics
+    station: pyforge-steward
+    heading: 'The product shall offer, when switched on, a git remote stored in plain PostgreSQL tables. (E07)'
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: GOVANL-CAP-8
+    spec: pyforge-governed-analytics
+    station: pyforge-steward
+    heading: 'The product shall give data scientists notebooks on pinned environments in an isolated namespace, and apps they share by group. (E08)'
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: GOVANL-CAP-9
+    spec: pyforge-governed-analytics
+    station: pyforge-steward
+    heading: 'The product shall run Airflow DAGs that the enterprise scheduler starts, with lineage written to S3. (E09)'
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: GOVANL-CAP-10
+    spec: pyforge-governed-analytics
+    station: pyforge-steward
+    heading: 'The product shall, when switched on, bridge AutoSys to Airflow so that a retried call starts one run. (E10)'
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: GOVANL-CAP-11
+    spec: pyforge-governed-analytics
+    station: pyforge-steward
+    heading: 'The product shall give analysts Superset dashboards behind corporate sign-in with roles from groups. (E11)'
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: GOVANL-CAP-12
+    spec: pyforge-governed-analytics
+    station: pyforge-steward
+    heading: 'The product shall serve agent frames over OIDC and read-only MCP. (E12)'
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: GOVANL-CAP-13
+    spec: pyforge-governed-analytics
+    station: pyforge-steward
+    heading: 'The product shall report provenance per workload using only namespace permissions. (E13)'
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: GOVANL-CAP-14
+    spec: pyforge-governed-analytics
+    station: pyforge-steward
+    heading: 'The product shall run every Wave 1–2 service on one developer computer from pixi alone, with the same core and only its settings changed. (E14)'
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
   - id: REGEN-CAP-1
     spec: foundry-regenerate-not-fold
     station: pyforge-steward

@@ -1,0 +1,74 @@
+---
+topic: governed-analytics stack and supply chain
+sources: mixed
+created: 2026-12-28T03:15
+---
+
+- (decision by lead) Headless run (references/headless.md): questions Q1-Q8 bounded from the operator brief of 2026-12-28 and steer #3 ("broad public web research"); preset standard; validation normal.
+- (decision by lead) Isolation: no fresh researcher contexts (the brief forbids subagents); the lead worked sequentially inline, disclosed under Questions.
+- (decision by lead) Web queries were generic public-technology queries only; no repository content was sent out.
+- (source by lead) Seed BRD: research/seed-brd-nebari-ocp-path-a-zero-helm.md (operator, 2026-12-28), one publisher.
+- (source by lead) Local recipes: recipes/<name>/recipe.yaml in this repository, read 2026-12-28.
+- (source by lead) Public APIs: api.anaconda.org/package/conda-forge/<name> and pypi.org/pypi/<name>/json, queried 2026-12-28.
+- (claim by lead) ref=[1] status=unverified kind=data — zot, skillsctl, jupyterlab-jhub-apps, nebari-jupyterhub-theme, apache-superset and provenance-collector are not on conda-forge (api.anaconda.org [query: /package/conda-forge/<name>]).
+- (claim by lead) ref=[2] status=unverified kind=data — django-waffle is 4.1.0 on conda-forge and 6.0.0 on PyPI (pypi.org [query: /pypi/django-waffle/json]).
+- (claim by lead) ref=[3] status=unverified kind=data — local recipes cover 40 of 48; apache-airflow 3.3.0, jupyterhub 6.2.0, apache-superset 4.1.2 (recipes/<name>/recipe.yaml [query: version line]).
+- (claim by lead) ref=[7] status=unverified kind=text class=advisory pub=2026-11 — CVE-2026-120353 affects cncf-kubernetes 10.5.0 to before 11.0.0.
+- (claim by lead) ref=[6] status=unverified kind=text class=advisory pub=2026-12 — CVE-2026-101030 is fixed in apache-airflow 3.4.1.
+- (claim by lead) ref=[9] status=unverified kind=text class=release-notes pub=2026-12 — JupyterHub 6.3.0 released 2026-12-15 and makes JupyterHub an OIDC provider.
+- (claim by lead) ref=[11] status=unverified kind=text class=advisory pub=2026-12 — Superset 6.0.0 fixes CVE-2026-23980, 23982, 23983 and 23984.
+- (claim by lead) ref=[15] status=unverified kind=text class=docs pub=2026-12 — restricted-v2 drops ALL capabilities, allows only NET_BIND_SERVICE, defaults seccomp to RuntimeDefault.
+- (claim by lead) ref=[20] status=unverified kind=text class=docs pub=2026-12 — GitLab operator CI runs MicroShift as a container and fails unless SCC admission rejects a fixed UID.
+- (claim by lead) ref=[22] status=unverified kind=text class=docs pub=2026-12 — AutoSys HTTP job type supports POST, headers and success_criteria_json.
+- (claim by lead) ref=[29] status=unverified kind=text class=docs pub=2026-12 — S3ArchiveDagBundle stages one .tar.gz with one HEAD and one GET.
+- (claim by lead) ref=[31] status=unverified kind=text class=docs pub=2026-12 — OpenLineage file transport is mainly for integration testing; use append false on S3.
+- (claim by lead) ref=[33] status=unverified kind=text class=wiki pub=2026-12 — Marquez latest release is 0.50.0 of 2024-10-24.
+- (claim by lead) ref=[40] status=unverified kind=text class=readme pub=2026-12 — nebi is alpha and not recommended for production.
+- (claim by lead) ref=[41] status=unverified kind=text class=release-notes pub=2026-12 — zot v2.1.24 was published 2026-12-06.
+- (claim by lead) ref=[48] status=unverified kind=text class=docs pub=2026-12 — rattler-index s3 writes repodata.json, zst and CEP-16 shards, with --endpoint-url.
+- (claim by lead) ref=[56] status=unverified kind=text class=blog pub=2026-09 — pytest-playwright lacks the Node runner's retries, sharding and screenshot comparison.
+- (claim by verifier) ref=[1] status=verified — cited passage re-read once by the lead acting as verifier; see Questions for the isolation note.
+- (claim by verifier) ref=[2] status=verified — cited passage re-read once by the lead acting as verifier; see Questions for the isolation note.
+- (claim by verifier) ref=[3] status=verified — cited passage re-read once by the lead acting as verifier; see Questions for the isolation note.
+- (claim by verifier) ref=[7] status=verified — cited passage re-read once by the lead acting as verifier; see Questions for the isolation note.
+- (claim by verifier) ref=[6] status=verified — cited passage re-read once by the lead acting as verifier; see Questions for the isolation note.
+- (claim by verifier) ref=[9] status=verified — cited passage re-read once by the lead acting as verifier; see Questions for the isolation note.
+- (claim by verifier) ref=[11] status=verified — cited passage re-read once by the lead acting as verifier; see Questions for the isolation note.
+- (claim by verifier) ref=[15] status=verified — cited passage re-read once by the lead acting as verifier; see Questions for the isolation note.
+- (claim by verifier) ref=[20] status=verified — cited passage re-read once by the lead acting as verifier; see Questions for the isolation note.
+- (claim by verifier) ref=[22] status=verified — cited passage re-read once by the lead acting as verifier; see Questions for the isolation note.
+- (claim by verifier) ref=[29] status=verified — cited passage re-read once by the lead acting as verifier; see Questions for the isolation note.
+- (claim by verifier) ref=[31] status=verified — cited passage re-read once by the lead acting as verifier; see Questions for the isolation note.
+- (claim by verifier) ref=[33] status=verified — cited passage re-read once by the lead acting as verifier; see Questions for the isolation note.
+- (claim by verifier) ref=[40] status=verified — cited passage re-read once by the lead acting as verifier; see Questions for the isolation note.
+- (claim by verifier) ref=[41] status=verified — cited passage re-read once by the lead acting as verifier; see Questions for the isolation note.
+- (claim by verifier) ref=[48] status=verified — cited passage re-read once by the lead acting as verifier; see Questions for the isolation note.
+- (claim by verifier) ref=[56] status=verified — cited passage re-read once by the lead acting as verifier; see Questions for the isolation note.
+- (claim by lead) ref=[62] status=unverified kind=text class=docs pub=live — process-compose orchestrates non-containerized processes from one YAML file, as one binary.
+- (claim by lead) ref=[63] status=unverified kind=text class=docs pub=live — process-compose depends_on with process_completed_successfully runs processes in order.
+- (claim by lead) ref=[65] status=unverified kind=text class=docs pub=live — Django on SQLite raises 'database is locked' when concurrency exceeds SQLite's default handling.
+- (claim by lead) ref=[67] status=unverified kind=text class=docs pub=live — SQLite is JupyterHub's default database and is ideal for testing and small deployments.
+- (claim by lead) ref=[68] status=unverified kind=text class=docs pub=live — JupyterHub officially does not support Windows.
+- (claim by lead) ref=[69] status=unverified kind=text class=docs pub=live — jhub-apps is tested with SimpleLocalProcessSpawner.
+- (claim by lead) ref=[71] status=unverified kind=text class=docs pub=live — Airflow's SQLite backend is intended for development purposes only.
+- (claim by lead) ref=[72] status=unverified kind=text class=docs pub=live — Airflow 3.0 removed SequentialExecutor because LocalExecutor supports SQLite with WAL mode.
+- (claim by lead) ref=[74] status=unverified kind=text class=docs pub=live — LocalDagBundle is for development and testing and does not support bundle versioning.
+- (claim by lead) ref=[75] status=unverified kind=text class=docs pub=live — Airflow runs on Windows only via WSL2 or Linux containers.
+- (claim by lead) ref=[76] status=unverified kind=text class=docs pub=live — Superset discourages SQLite in production for security, scalability and data integrity.
+- (claim by lead) ref=[78] status=unverified kind=text class=docs pub=live — Superset async queries need a cache shared by web and workers; NullCache makes chart requests synchronous.
+- (claim by lead) ref=[79] status=unverified kind=text class=docs pub=live — django-oauth-toolkit provides an OIDC provider with OIDC_ENABLED and an RSA private key.
+- (claim by lead) ref=[80] status=unverified kind=text class=docs pub=live — moto_server runs a local endpoint usable by any AWS SDK.
+- (claim by verifier) ref=[62] status=verified — cited passage re-read once by the lead acting as verifier; see Questions for the isolation note.
+- (claim by verifier) ref=[63] status=verified — cited passage re-read once by the lead acting as verifier; see Questions for the isolation note.
+- (claim by verifier) ref=[65] status=verified — cited passage re-read once by the lead acting as verifier; see Questions for the isolation note.
+- (claim by verifier) ref=[67] status=verified — cited passage re-read once by the lead acting as verifier; see Questions for the isolation note.
+- (claim by verifier) ref=[68] status=verified — cited passage re-read once by the lead acting as verifier; see Questions for the isolation note.
+- (claim by verifier) ref=[69] status=verified — cited passage re-read once by the lead acting as verifier; see Questions for the isolation note.
+- (claim by verifier) ref=[71] status=verified — cited passage re-read once by the lead acting as verifier; see Questions for the isolation note.
+- (claim by verifier) ref=[72] status=verified — cited passage re-read once by the lead acting as verifier; see Questions for the isolation note.
+- (claim by verifier) ref=[74] status=verified — cited passage re-read once by the lead acting as verifier; see Questions for the isolation note.
+- (claim by verifier) ref=[75] status=verified — cited passage re-read once by the lead acting as verifier; see Questions for the isolation note.
+- (claim by verifier) ref=[76] status=verified — cited passage re-read once by the lead acting as verifier; see Questions for the isolation note.
+- (claim by verifier) ref=[78] status=verified — cited passage re-read once by the lead acting as verifier; see Questions for the isolation note.
+- (claim by verifier) ref=[79] status=verified — cited passage re-read once by the lead acting as verifier; see Questions for the isolation note.
+- (claim by verifier) ref=[80] status=verified — cited passage re-read once by the lead acting as verifier; see Questions for the isolation note.

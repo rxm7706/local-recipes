@@ -15,6 +15,7 @@ surface:
   foundry-capability-ledger: []
   pyforge-pipeline-workbench: []
   pyforge-machine-setup: []
+  pyforge-governed-analytics: []
 surface-drift-exclude:
   pyforge-steward: [src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/asgi.py, src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/consumers.py, src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/routing.py, src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py, src/platform/config/asgi.py]
 owner-dream:
@@ -25,6 +26,7 @@ owner-dream:
   foundry-capability-ledger: docs/dreams/foundry-capability-ledger.md
   pyforge-pipeline-workbench: docs/dreams/pyforge-pipeline-workbench.md
   pyforge-machine-setup: docs/dreams/pyforge-machine-setup.md
+  pyforge-governed-analytics: docs/dreams/pyforge-governed-analytics.md
 covers-dreams:
   pyforge-steward: [docs/dreams/pyforge-steward.md, archive/docs/dreams/asgi-multiplexer-monolith.md, archive/docs/dreams/bmad-eval-quality.md, archive/docs/dreams/bmad-method-core-upgrade.md, archive/docs/dreams/bmad-module-provisioning.md, archive/docs/dreams/bmad-suite-channel-product.md, archive/docs/dreams/bmad-suite-install-class-wiring.md, archive/docs/dreams/bmad-suite-lifecycle.md, archive/docs/dreams/bmad-suite-metapackage.md, archive/docs/dreams/build-league-scorecard.md, archive/docs/dreams/db-gpt-django-plugin.md, archive/docs/dreams/developer-machine-bootstrap.md, archive/docs/dreams/enterprise-airgap.md, archive/docs/dreams/enterprise-multi-agent-orchestration.md, archive/docs/dreams/htap-query-plane.md, archive/docs/dreams/intelligence-hub.md, archive/docs/dreams/jira-github-projects-sync.md, archive/docs/dreams/langflow-django-plugin.md, archive/docs/dreams/local-ocp-hybrid-environment.md, archive/docs/dreams/mcp-era-isolation.md, archive/docs/dreams/mcp-host-real-station-tools.md, archive/docs/dreams/multi-repo-workspaces.md, archive/docs/dreams/ocp-as-a-portability-profile.md, archive/docs/dreams/platform-datastores-consumed-not-self-hosted.md, archive/docs/dreams/platform-dev-boots-local.md, archive/docs/dreams/platform-fifteen-factors.md, archive/docs/dreams/platform-image-one-pixi-env.md, archive/docs/dreams/platform-object-storage-kind.md, archive/docs/dreams/pyforge-steward-feedstock-maintenance.md, archive/docs/dreams/python-agent-platform.md, archive/docs/dreams/scratch-worktree-lifecycle.md, archive/docs/dreams/secure-live-dashboards.md, archive/docs/dreams/self-hosted-bmad-marketplace.md, archive/docs/dreams/suite-scaffold-and-mybmad-sidecar.md, archive/docs/dreams/unified-container.md, archive/docs/dreams/vocabulary-one-name-one-job.md, archive/docs/dreams/work-passports-dated-extracts.md]
 fold-exemption:
@@ -34,6 +36,7 @@ fold-exemption:
   foundry-capability-ledger: different-lifecycle
   pyforge-pipeline-workbench: different-lifecycle
   pyforge-machine-setup: different-lifecycle
+  pyforge-governed-analytics: different-lifecycle
 ---
 
 # pyforge-steward
@@ -465,6 +468,20 @@ pyforge-steward, converted from its v6 planning folder.
 - MCHSTP-CAP-10: WHEN a person says that a computer is lost, the product shall list what to replace and make a new lock. (E10)
 - MCHSTP-CAP-11: WHEN a person asks, the product shall show all their computers on one private page. (E11)
 - MCHSTP-CAP-12: WHERE a person names a store, the product shall put the locked archive there and fetch the newest. (E12)
+- GOVANL-CAP-1: The product shall build every image offline from a locked package set served by the estate's remotes and local channel, listing each image's packages. (E01)
+- GOVANL-CAP-2: The product shall prove every user journey by automated acceptance scenarios, admit every manifest under restricted-v2 and refuse any overlay that breaks its contract. (E02)
+- GOVANL-CAP-3: The product shall serve its local conda channel from S3 and environment bundles from an in-cluster OCI registry. (E03)
+- GOVANL-CAP-4: The product shall gate every route by corporate OIDC groups and catalogue team environments. (E04)
+- GOVANL-CAP-5: The product shall register agent skills that a CLI fetches after a device-flow sign-in. (E05)
+- GOVANL-CAP-6: The product shall give users a portal behind corporate sign-in and show operators which packages run in each pod. (E06)
+- GOVANL-CAP-7: The product shall offer, when switched on, a git remote stored in plain PostgreSQL tables. (E07)
+- GOVANL-CAP-8: The product shall give data scientists notebooks on pinned environments in an isolated namespace, and apps they share by group. (E08)
+- GOVANL-CAP-9: The product shall run Airflow DAGs that the enterprise scheduler starts, with lineage written to S3. (E09)
+- GOVANL-CAP-10: The product shall, when switched on, bridge AutoSys to Airflow so that a retried call starts one run. (E10)
+- GOVANL-CAP-11: The product shall give analysts Superset dashboards behind corporate sign-in with roles from groups. (E11)
+- GOVANL-CAP-12: The product shall serve agent frames over OIDC and read-only MCP. (E12)
+- GOVANL-CAP-13: The product shall report provenance per workload using only namespace permissions. (E13)
+- GOVANL-CAP-14: The product shall run every Wave 1–2 service on one developer computer from pixi alone, with the same core and only its settings changed. (E14)
 
 ## Constraints
 
@@ -603,6 +620,7 @@ pyforge-steward, converted from its v6 planning folder.
 - The PRD's invariants, INV-1 to INV-31, bind every epic of the `pyforge-pipeline-workbench` unit as the PRD writes them. No ticket copies one, and a change to one is a change to the PRD.
 - `pyforge-pipeline-workbench` (Dream `docs/dreams/pyforge-pipeline-workbench.md`): the product is built in this repository and gets no repository of its own (operator rulings 57 and 60 of that Dream; ruling 57 changes rulings 4, 45 and 49). The Constraints on a product, which follow the line *No package fold and no tree copy*, bind it as they stand (station Dream entry of 2026-12-25, *A product is built here, stands alone and moves as it is*). Every test lane builds the package, installs it into a clean environment and runs from there (ruling 57). The product's tests run in a CI job of their own, which starts only when the product's folder changes, and the product's lock carries test environments for Python 3.11 to 3.13 and pandas 2 and 3 (ruling 74). People are to report a security problem through GitHub's private vulnerability reporting on this repository, which the operator turns on before the first code is pushed, and a report is to be answered within 14 days (ruling 72). The unit's rows in the capability ledger stay here until the root of record moves to the foundry (ruling 57); which mode they take then is an open question in the Notes. Release Run ships its kept files with a warning that no personal data may be put in until its removal is decided (ruling 112). A signed record is a dated file that the operator commits, and a command of the product's folder checks the author of that commit (ruling 113).
 - `pyforge-machine-setup` (Dream `docs/dreams/pyforge-machine-setup.md`) is a product built in this repository: an independent, reusable package that another repository installs (operator 2026-12-27, word 10 of that Dream). The PRD's invariants, INV-1 to INV-16, bind every epic of the `pyforge-machine-setup` unit as the PRD writes them; its spine's decisions are cited `pyforge-machine-setup:AD-n`. Release Match is published nowhere (ruling 4 of that Dream). Nothing is built before the operator approves the Stories of release Match and says yes to building it.
+- `pyforge-governed-analytics` (Dream `docs/dreams/pyforge-governed-analytics.md`) is a product built in this repository, with a dual mandate: it deploys in the operator's regulated OpenShift estate and stays a reusable product whose core (`src/`, `packages/`, `recipes/`, `images/`, base `deploy/`) names no estate, every estate value standing in `deploy/overlays/estate/` (operator 2026-12-28, the brief). The PRD's invariants, INV-1 to INV-13, bind every epic of the `pyforge-governed-analytics` unit as the PRD writes them; its spine's decisions are cited `pyforge-governed-analytics:AD-n`, pyforge-governed-analytics:AD-1 to pyforge-governed-analytics:AD-11 being the operator's locked ADR-01 to ADR-11. Story 226.1 is delivered by the companion recipes PR, and no file under `recipes/` changes with the plan. Its desktop profile (operator steer 5, 2026-12-28) is a third profile over the same core, and proves nothing that only the estate can prove. Nothing is built before the operator approves the Stories.
 - In this ticket and its epics a decision of the product's architecture spine is written `pyforge-pipeline-workbench:AD-n`. A bare `AD-n` here is steward's own.
 - No file, name, credential or commit of the private concept enters the product or the `pyforge-pipeline-workbench/` folder (INV-23), and no document there says more about the concept than its Dream does. The operator runs the check for it, a script, before each push, and its list stays in a private file outside the repository (ruling 73). A session writes the script outside this repository, and only the operator writes and holds the list (ruling 75).
  The script is installed as a pre-push hook on the operator's machine, so every push from that machine runs it, an agent session's push too, and a pull request that anyone else made waits for the operator's own run (ruling 108).

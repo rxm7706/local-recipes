@@ -1,0 +1,1425 @@
+{
+  "run_key": "release-pyforge-governed-analytics-2026.12.28.0",
+  "mode": "planning",
+  "decision": "NOT_EVALUATED",
+  "planned_decision": "PASS",
+  "gate_policy": {
+    "p0_required": 100,
+    "p1_target": 90,
+    "p1_minimum": 80,
+    "overall_minimum": 80
+  },
+  "gate_sources": {
+    "p0_required": "skill defaults",
+    "p1_target": "skill defaults",
+    "p1_minimum": "skill defaults",
+    "overall_minimum": "skill defaults"
+  },
+  "planned": {
+    "p0": 100,
+    "p1": 100,
+    "overall": 100,
+    "lines": 69
+  },
+  "rows": [
+    {
+      "line": "E01-L01",
+      "priority": "P0",
+      "stories": [
+        "226.1"
+      ],
+      "scenarios": [
+        "SUP-01",
+        "SUP-02",
+        "SUP-14"
+      ],
+      "levels": [
+        "integration",
+        "contract"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "WHEN Wave 0 starts, every inventory package that conda-forge lacks or carries below its pinned floor shall have a CEP-13 recipe that builds for `linux-64`."
+    },
+    {
+      "line": "E01-L02",
+      "priority": "P0",
+      "stories": [
+        "226.2"
+      ],
+      "scenarios": [
+        "SUP-03",
+        "SUP-04",
+        "SUP-05"
+      ],
+      "levels": [
+        "integration",
+        "contract"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "The build configuration shall resolve Conda, PyPI, npm and Go only through the remotes the overlay names."
+    },
+    {
+      "line": "E01-L03",
+      "priority": "P0",
+      "stories": [
+        "226.2"
+      ],
+      "scenarios": [
+        "SUP-03",
+        "SUP-04",
+        "SUP-05"
+      ],
+      "levels": [
+        "integration",
+        "contract"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "IF a solve or fetch reaches a host outside the configured remotes, THEN the build shall fail and name the host."
+    },
+    {
+      "line": "E01-L04",
+      "priority": "P0",
+      "stories": [
+        "226.3"
+      ],
+      "scenarios": [
+        "SUP-06",
+        "SUP-07",
+        "SUP-08",
+        "SUP-15"
+      ],
+      "levels": [
+        "contract",
+        "admission"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "Every image shall build from one `Containerfile.pixi-ubi9` and a `pixi.lock`, and write `/etc/pkg-manifest.json`."
+    },
+    {
+      "line": "E01-L05",
+      "priority": "P0",
+      "stories": [
+        "226.3"
+      ],
+      "scenarios": [
+        "SUP-06",
+        "SUP-07",
+        "SUP-08",
+        "SUP-15"
+      ],
+      "levels": [
+        "contract",
+        "admission"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "Every image shall run as an arbitrary UID in group 0 with writable paths group-owned by 0."
+    },
+    {
+      "line": "E01-L06",
+      "priority": "P0",
+      "stories": [
+        "226.4"
+      ],
+      "scenarios": [
+        "SUP-09",
+        "SUP-10",
+        "SUP-11"
+      ],
+      "levels": [
+        "integration",
+        "contract"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "WHEN `bootstrap-vendor.sh` runs, each upstream in `UPSTREAM.lock.yaml` shall be vendored at its pinned commit, and `sync-upstream.sh --verify` shall fail on any direct edit under `src/`."
+    },
+    {
+      "line": "E01-L07",
+      "priority": "P1",
+      "stories": [
+        "226.5"
+      ],
+      "scenarios": [
+        "SUP-12",
+        "SUP-13"
+      ],
+      "levels": [
+        "integration",
+        "contract"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "The Makefile shall offer one target per wave image and `make verify` for boundary, lint and render checks."
+    },
+    {
+      "line": "E02-L01",
+      "priority": "P0",
+      "stories": [
+        "227.1"
+      ],
+      "scenarios": [
+        "HAR-01",
+        "HAR-02",
+        "HAR-03",
+        "HAR-04"
+      ],
+      "levels": [
+        "unit"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "The harness shall run every `.feature` file against a `--target` of `ci`, `microshift` or `deployed`."
+    },
+    {
+      "line": "E02-L02",
+      "priority": "P0",
+      "stories": [
+        "227.1"
+      ],
+      "scenarios": [
+        "HAR-01",
+        "HAR-02",
+        "HAR-03",
+        "HAR-04"
+      ],
+      "levels": [
+        "unit"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "The harness shall report every scenario that lacks a Story, level, priority or flag-state tag, and fail the run."
+    },
+    {
+      "line": "E02-L03",
+      "priority": "P0",
+      "stories": [
+        "227.2"
+      ],
+      "scenarios": [
+        "HAR-05",
+        "HAR-06",
+        "HAR-07",
+        "HAR-08",
+        "HAR-09"
+      ],
+      "levels": [
+        "integration"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "In CI, a Keycloak realm shall stand in for the IdP with a device grant, a client-credentials client and test users in named groups."
+    },
+    {
+      "line": "E02-L04",
+      "priority": "P0",
+      "stories": [
+        "227.3"
+      ],
+      "scenarios": [
+        "ADM-01",
+        "ADM-02",
+        "ADM-03",
+        "ADM-04"
+      ],
+      "levels": [
+        "admission"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "Every rendered manifest of the base and each overlay shall be admitted under `restricted-v2` on MicroShift."
+    },
+    {
+      "line": "E02-L05",
+      "priority": "P0",
+      "stories": [
+        "227.3"
+      ],
+      "scenarios": [
+        "ADM-01",
+        "ADM-02",
+        "ADM-03",
+        "ADM-04"
+      ],
+      "levels": [
+        "admission"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "IF a manifest sets a fixed UID, privilege, a capability or a cluster-scoped kind, THEN the admission tier shall fail and name it."
+    },
+    {
+      "line": "E02-L06",
+      "priority": "P0",
+      "stories": [
+        "227.4"
+      ],
+      "scenarios": [
+        "OVL-01",
+        "OVL-02",
+        "OVL-03",
+        "OVL-04"
+      ],
+      "levels": [
+        "contract"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "A schema shall list every overlay key; the pre-apply check shall refuse a missing or malformed key by name."
+    },
+    {
+      "line": "E02-L07",
+      "priority": "P0",
+      "stories": [
+        "227.4"
+      ],
+      "scenarios": [
+        "OVL-01",
+        "OVL-02",
+        "OVL-03",
+        "OVL-04"
+      ],
+      "levels": [
+        "contract"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "IF an estate-specific value appears outside `deploy/overlays/estate/`, THEN the boundary check shall fail with file and line."
+    },
+    {
+      "line": "E02-L08",
+      "priority": "P0",
+      "stories": [
+        "227.4"
+      ],
+      "scenarios": [
+        "OVL-01",
+        "OVL-02",
+        "OVL-03",
+        "OVL-04"
+      ],
+      "levels": [
+        "contract"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "The single-namespace overlay shall render the same `workload-runner` account and NetworkPolicies as the two-namespace base."
+    },
+    {
+      "line": "E02-L09",
+      "priority": "P0",
+      "stories": [
+        "227.5"
+      ],
+      "scenarios": [
+        "ADM-05",
+        "ADM-06",
+        "ADM-07"
+      ],
+      "levels": [
+        "integration",
+        "security"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "The base shall create `workload-runner` without a token mount, default-deny NetworkPolicies and the CA bundle."
+    },
+    {
+      "line": "E03-L01",
+      "priority": "P0",
+      "stories": [
+        "228.1"
+      ],
+      "scenarios": [
+        "CHN-01",
+        "CHN-02",
+        "CHN-03"
+      ],
+      "levels": [
+        "integration"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "WHEN CI publishes, `rattler-index s3` shall write repodata, its zst form and sharded index to the channel prefix."
+    },
+    {
+      "line": "E03-L02",
+      "priority": "P0",
+      "stories": [
+        "228.1"
+      ],
+      "scenarios": [
+        "CHN-01",
+        "CHN-02",
+        "CHN-03"
+      ],
+      "levels": [
+        "integration"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "pixi shall resolve the local channel from the URL the overlay names."
+    },
+    {
+      "line": "E03-L03",
+      "priority": "P0",
+      "stories": [
+        "228.2"
+      ],
+      "scenarios": [
+        "CHN-04",
+        "CHN-05",
+        "CHN-06"
+      ],
+      "levels": [
+        "integration",
+        "security",
+        "chaos"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "zot shall accept OCI pushes from nebi's account, backed by S3."
+    },
+    {
+      "line": "E03-L04",
+      "priority": "P0",
+      "stories": [
+        "228.2"
+      ],
+      "scenarios": [
+        "CHN-04",
+        "CHN-05",
+        "CHN-06"
+      ],
+      "levels": [
+        "integration",
+        "security",
+        "chaos"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "IF a client outside `platform-core` connects to zot, THEN NetworkPolicy shall refuse it."
+    },
+    {
+      "line": "E04-L01",
+      "priority": "P0",
+      "stories": [
+        "229.1"
+      ],
+      "scenarios": [
+        "GW-01",
+        "GW-02",
+        "GW-03",
+        "GW-04"
+      ],
+      "levels": [
+        "integration",
+        "e2e",
+        "security"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "WHEN an unauthenticated browser opens a gated route, the gateway shall redirect it to the IdP and admit it only in an allowed group."
+    },
+    {
+      "line": "E04-L02",
+      "priority": "P0",
+      "stories": [
+        "229.1"
+      ],
+      "scenarios": [
+        "GW-01",
+        "GW-02",
+        "GW-03",
+        "GW-04"
+      ],
+      "levels": [
+        "integration",
+        "e2e",
+        "security"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "The gateway shall admit an API call with a valid bearer JWT from the IdP."
+    },
+    {
+      "line": "E04-L03",
+      "priority": "P0",
+      "stories": [
+        "229.1"
+      ],
+      "scenarios": [
+        "GW-01",
+        "GW-02",
+        "GW-03",
+        "GW-04"
+      ],
+      "levels": [
+        "integration",
+        "e2e",
+        "security"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "IF the groups claim is missing or maps to no allowed group, THEN the gateway shall deny with 403."
+    },
+    {
+      "line": "E04-L04",
+      "priority": "P0",
+      "stories": [
+        "229.2"
+      ],
+      "scenarios": [
+        "NEB-01",
+        "NEB-02",
+        "NEB-03"
+      ],
+      "levels": [
+        "e2e",
+        "security",
+        "chaos"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "nebi shall serve behind the gateway and publish a locked workspace to zot."
+    },
+    {
+      "line": "E04-L05",
+      "priority": "P0",
+      "stories": [
+        "229.2"
+      ],
+      "scenarios": [
+        "NEB-01",
+        "NEB-02",
+        "NEB-03"
+      ],
+      "levels": [
+        "e2e",
+        "security",
+        "chaos"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "IF nebi is down, THEN image builds and notebook spawns from static images shall still succeed."
+    },
+    {
+      "line": "E05-L01",
+      "priority": "P0",
+      "stories": [
+        "230.1"
+      ],
+      "scenarios": [
+        "SKL-01",
+        "SKL-02",
+        "SKL-03",
+        "SKL-04"
+      ],
+      "levels": [
+        "integration",
+        "contract",
+        "e2e",
+        "chaos"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "skillsctl shall sign a CLI in by the device grant against the IdP."
+    },
+    {
+      "line": "E05-L02",
+      "priority": "P0",
+      "stories": [
+        "230.1"
+      ],
+      "scenarios": [
+        "SKL-01",
+        "SKL-02",
+        "SKL-03",
+        "SKL-04"
+      ],
+      "levels": [
+        "integration",
+        "contract",
+        "e2e",
+        "chaos"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "IF the IdP's discovery document lacks a device endpoint, THEN the pre-apply check shall fail and name the Keycloak overlay."
+    },
+    {
+      "line": "E05-L03",
+      "priority": "P0",
+      "stories": [
+        "230.1"
+      ],
+      "scenarios": [
+        "SKL-01",
+        "SKL-02",
+        "SKL-03",
+        "SKL-04"
+      ],
+      "levels": [
+        "integration",
+        "contract",
+        "e2e",
+        "chaos"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "Skills shall survive a pod restart on the PVC."
+    },
+    {
+      "line": "E06-L01",
+      "priority": "P0",
+      "stories": [
+        "231.1"
+      ],
+      "scenarios": [
+        "PRT-01",
+        "PRT-02",
+        "PRT-03",
+        "PRT-04"
+      ],
+      "levels": [
+        "e2e",
+        "a11y"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "WHEN `enable_nebari_oidc_sso` is ON, Django shall sign users in through the IdP; WHEN OFF, the legacy login shall work unchanged."
+    },
+    {
+      "line": "E06-L02",
+      "priority": "P0",
+      "stories": [
+        "231.2"
+      ],
+      "scenarios": [
+        "PRT-05",
+        "PRT-06",
+        "PRT-07",
+        "PRT-08"
+      ],
+      "levels": [
+        "e2e",
+        "a11y"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "WHEN `enable_nebari_portal_nav` is ON, the portal shall show only tiles the user's groups allow; WHEN OFF, the existing navigation."
+    },
+    {
+      "line": "E06-L03",
+      "priority": "P0",
+      "stories": [
+        "231.3"
+      ],
+      "scenarios": [
+        "INV-01",
+        "INV-02",
+        "INV-03",
+        "INV-04",
+        "INV-05",
+        "INV-06"
+      ],
+      "levels": [
+        "integration",
+        "e2e",
+        "perf",
+        "security"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "WHEN `enable_nebi_pkg_inventory` is ON, the inventory shall list per pod the packages of its manifest, read through a read-only API role."
+    },
+    {
+      "line": "E06-L04",
+      "priority": "P0",
+      "stories": [
+        "231.3"
+      ],
+      "scenarios": [
+        "INV-01",
+        "INV-02",
+        "INV-03",
+        "INV-04",
+        "INV-05",
+        "INV-06"
+      ],
+      "levels": [
+        "integration",
+        "e2e",
+        "perf",
+        "security"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "The inventory shall mark a pod whose manifest differs from its lock."
+    },
+    {
+      "line": "E06-L05",
+      "priority": "P0",
+      "stories": [
+        "231.3"
+      ],
+      "scenarios": [
+        "INV-01",
+        "INV-02",
+        "INV-03",
+        "INV-04",
+        "INV-05",
+        "INV-06"
+      ],
+      "levels": [
+        "integration",
+        "e2e",
+        "perf",
+        "security"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "IF the API read is denied or times out, THEN the inventory shall say so and return 200, not an error page."
+    },
+    {
+      "line": "E07-L01",
+      "priority": "P1",
+      "stories": [
+        "232.1"
+      ],
+      "scenarios": [
+        "PGG-01",
+        "PGG-02",
+        "PGG-03",
+        "PGG-04"
+      ],
+      "levels": [
+        "integration",
+        "e2e",
+        "security"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "WHEN `enable_pg_git_remote` is ON, clone and push over smart HTTP shall work against the `gitstore` schema."
+    },
+    {
+      "line": "E07-L02",
+      "priority": "P1",
+      "stories": [
+        "232.1"
+      ],
+      "scenarios": [
+        "PGG-01",
+        "PGG-02",
+        "PGG-03",
+        "PGG-04"
+      ],
+      "levels": [
+        "integration",
+        "e2e",
+        "security"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "WHEN it is OFF, the git endpoints shall return 404 and no `gitstore` object shall be created."
+    },
+    {
+      "line": "E07-L03",
+      "priority": "P1",
+      "stories": [
+        "232.1"
+      ],
+      "scenarios": [
+        "PGG-01",
+        "PGG-02",
+        "PGG-03",
+        "PGG-04"
+      ],
+      "levels": [
+        "integration",
+        "e2e",
+        "security"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "Each repository shall admit push only to its owning group via OIDC bearer."
+    },
+    {
+      "line": "E08-L01",
+      "priority": "P0",
+      "stories": [
+        "233.1"
+      ],
+      "scenarios": [
+        "HUB-01",
+        "HUB-02",
+        "HUB-03",
+        "HUB-04",
+        "HUB-05"
+      ],
+      "levels": [
+        "e2e",
+        "security",
+        "chaos"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "JupyterHub shall sign users in with GenericOAuthenticator, admit by group, and never take email as identity without `email_verified`."
+    },
+    {
+      "line": "E08-L02",
+      "priority": "P0",
+      "stories": [
+        "233.1"
+      ],
+      "scenarios": [
+        "HUB-01",
+        "HUB-02",
+        "HUB-03",
+        "HUB-04",
+        "HUB-05"
+      ],
+      "levels": [
+        "e2e",
+        "security",
+        "chaos"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "A hub restart shall leave running notebooks reachable through the split CHP."
+    },
+    {
+      "line": "E08-L03",
+      "priority": "P0",
+      "stories": [
+        "233.1"
+      ],
+      "scenarios": [
+        "HUB-01",
+        "HUB-02",
+        "HUB-03",
+        "HUB-04",
+        "HUB-05"
+      ],
+      "levels": [
+        "e2e",
+        "security",
+        "chaos"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "Spawned pods shall run in `platform-compute` as `workload-runner` and fail to reach the Kubernetes API."
+    },
+    {
+      "line": "E08-L04",
+      "priority": "P0",
+      "stories": [
+        "233.2"
+      ],
+      "scenarios": [
+        "APP-01",
+        "APP-02",
+        "APP-03",
+        "APP-04"
+      ],
+      "levels": [
+        "e2e",
+        "security",
+        "a11y"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "jhub-apps shall publish an app shared by group, with the public toggle disabled by the estate overlay."
+    },
+    {
+      "line": "E08-L05",
+      "priority": "P0",
+      "stories": [
+        "233.2"
+      ],
+      "scenarios": [
+        "APP-01",
+        "APP-02",
+        "APP-03",
+        "APP-04"
+      ],
+      "levels": [
+        "e2e",
+        "security",
+        "a11y"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "The hub pages shall carry the theme and meet WCAG 2.2 AA."
+    },
+    {
+      "line": "E08-L06",
+      "priority": "P0",
+      "stories": [
+        "233.3"
+      ],
+      "scenarios": [
+        "GIT-01",
+        "GIT-02",
+        "GIT-03"
+      ],
+      "levels": [
+        "integration",
+        "contract",
+        "e2e"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "Every user image shall include jupyterlab-git, nbdime and nbstripout, and a commit shall carry no cell output."
+    },
+    {
+      "line": "E08-L07",
+      "priority": "P1",
+      "stories": [
+        "233.4"
+      ],
+      "scenarios": [
+        "NEB-04",
+        "NEB-05",
+        "NEB-06"
+      ],
+      "levels": [
+        "e2e",
+        "chaos"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "WHEN `ENABLE_NEBI_DYNAMIC_ENVS` is ON, the spawner shall list nebi environments; WHEN OFF, the static image list."
+    },
+    {
+      "line": "E09-L01",
+      "priority": "P0",
+      "stories": [
+        "234.1"
+      ],
+      "scenarios": [
+        "AFL-01",
+        "AFL-02",
+        "AFL-03",
+        "AFL-04",
+        "AFL-05"
+      ],
+      "levels": [
+        "integration",
+        "contract",
+        "e2e",
+        "security"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "The Airflow control plane shall run in `platform-core` and every task pod in `platform-compute` as `workload-runner`."
+    },
+    {
+      "line": "E09-L02",
+      "priority": "P0",
+      "stories": [
+        "234.1"
+      ],
+      "scenarios": [
+        "AFL-01",
+        "AFL-02",
+        "AFL-03",
+        "AFL-04",
+        "AFL-05"
+      ],
+      "levels": [
+        "integration",
+        "contract",
+        "e2e",
+        "security"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "DAGs shall load from `S3ArchiveDagBundle` with credentials only in a Connection."
+    },
+    {
+      "line": "E09-L03",
+      "priority": "P0",
+      "stories": [
+        "234.1"
+      ],
+      "scenarios": [
+        "AFL-01",
+        "AFL-02",
+        "AFL-03",
+        "AFL-04",
+        "AFL-05"
+      ],
+      "levels": [
+        "integration",
+        "contract",
+        "e2e",
+        "security"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "Every DAG shall declare `schedule=None`; a DAG that does not shall fail the bundle lint."
+    },
+    {
+      "line": "E09-L04",
+      "priority": "P0",
+      "stories": [
+        "234.2"
+      ],
+      "scenarios": [
+        "LIN-01",
+        "LIN-02",
+        "LIN-03"
+      ],
+      "levels": [
+        "integration",
+        "e2e"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "Each task run shall write one OpenLineage event object to the `openlineage/` prefix."
+    },
+    {
+      "line": "E09-L05",
+      "priority": "P2",
+      "stories": [
+        "234.3"
+      ],
+      "scenarios": [
+        "LIN-04",
+        "LIN-05",
+        "LIN-06"
+      ],
+      "levels": [
+        "integration"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "WHEN `enable_openlineage_receiver` is ON, events shall also land in a partitioned JSONB table whose partitions older than 90 days are dropped."
+    },
+    {
+      "line": "E09-L06",
+      "priority": "P0",
+      "stories": [
+        "234.4"
+      ],
+      "scenarios": [
+        "AFL-06",
+        "AFL-07",
+        "AFL-08"
+      ],
+      "levels": [
+        "integration",
+        "contract",
+        "security"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "WHEN an AutoSys HTTP job posts a DAG run with a client-credentials JWT, Airflow shall start one run and return its id."
+    },
+    {
+      "line": "E09-L07",
+      "priority": "P0",
+      "stories": [
+        "234.4"
+      ],
+      "scenarios": [
+        "AFL-06",
+        "AFL-07",
+        "AFL-08"
+      ],
+      "levels": [
+        "integration",
+        "contract",
+        "security"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "IF the token is missing, expired or lacks the scheduler group, THEN the trigger shall return 401 or 403 and start nothing."
+    },
+    {
+      "line": "E10-L01",
+      "priority": "P1",
+      "stories": [
+        "235.1"
+      ],
+      "scenarios": [
+        "ASP-01",
+        "ASP-02",
+        "ASP-03",
+        "ASP-04",
+        "ASP-05"
+      ],
+      "levels": [
+        "integration",
+        "contract"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "WHEN ON, a POST with an `Idempotency-Key` shall start one DAG run and return its id."
+    },
+    {
+      "line": "E10-L02",
+      "priority": "P1",
+      "stories": [
+        "235.1"
+      ],
+      "scenarios": [
+        "ASP-01",
+        "ASP-02",
+        "ASP-03",
+        "ASP-04",
+        "ASP-05"
+      ],
+      "levels": [
+        "integration",
+        "contract"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "A repeat with the same key shall return the same run id and start nothing."
+    },
+    {
+      "line": "E10-L03",
+      "priority": "P1",
+      "stories": [
+        "235.1"
+      ],
+      "scenarios": [
+        "ASP-01",
+        "ASP-02",
+        "ASP-03",
+        "ASP-04",
+        "ASP-05"
+      ],
+      "levels": [
+        "integration",
+        "contract"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "A status call shall return the run's end state in the form AutoSys's `success_criteria_json` reads."
+    },
+    {
+      "line": "E10-L04",
+      "priority": "P1",
+      "stories": [
+        "235.1"
+      ],
+      "scenarios": [
+        "ASP-01",
+        "ASP-02",
+        "ASP-03",
+        "ASP-04",
+        "ASP-05"
+      ],
+      "levels": [
+        "integration",
+        "contract"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "WHEN OFF, the proxy routes shall return 404."
+    },
+    {
+      "line": "E11-L01",
+      "priority": "P0",
+      "stories": [
+        "236.1"
+      ],
+      "scenarios": [
+        "SST-01",
+        "SST-02",
+        "SST-03",
+        "SST-04",
+        "SST-05"
+      ],
+      "levels": [
+        "contract",
+        "e2e",
+        "perf",
+        "security"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "Superset 6.1 shall build from the hybrid lock: compiled dependencies from conda-forge, `apache-superset==6.1.0` from the JFrog PyPI remote."
+    },
+    {
+      "line": "E11-L02",
+      "priority": "P0",
+      "stories": [
+        "236.1"
+      ],
+      "scenarios": [
+        "SST-01",
+        "SST-02",
+        "SST-03",
+        "SST-04",
+        "SST-05"
+      ],
+      "levels": [
+        "contract",
+        "e2e",
+        "perf",
+        "security"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "Superset shall sign users in through the IdP and map roles from groups."
+    },
+    {
+      "line": "E11-L03",
+      "priority": "P0",
+      "stories": [
+        "236.1"
+      ],
+      "scenarios": [
+        "SST-01",
+        "SST-02",
+        "SST-03",
+        "SST-04",
+        "SST-05"
+      ],
+      "levels": [
+        "contract",
+        "e2e",
+        "perf",
+        "security"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "IF `SUPERSET_SECRET_KEY` is unset or the default, THEN Superset shall refuse to start."
+    },
+    {
+      "line": "E12-L01",
+      "priority": "P2",
+      "stories": [
+        "237.1"
+      ],
+      "scenarios": [
+        "FRM-01",
+        "FRM-02"
+      ],
+      "levels": [
+        "integration",
+        "security"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "nebari-frames shall serve over OIDC and MCP and read skills from skillsctl."
+    },
+    {
+      "line": "E13-L01",
+      "priority": "P2",
+      "stories": [
+        "238.1"
+      ],
+      "scenarios": [
+        "PRV-01",
+        "ADM-08"
+      ],
+      "levels": [
+        "e2e",
+        "admission"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "The collector shall report image digest, package manifest and lineage pointer per workload using a namespaced Role only."
+    },
+    {
+      "line": "E13-L02",
+      "priority": "P2",
+      "stories": [
+        "238.1"
+      ],
+      "scenarios": [
+        "PRV-01",
+        "ADM-08"
+      ],
+      "levels": [
+        "e2e",
+        "admission"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "IF it is given a cluster-scoped permission, THEN the admission tier shall fail."
+    },
+    {
+      "line": "E14-L01",
+      "priority": "P0",
+      "stories": [
+        "239.1"
+      ],
+      "scenarios": [
+        "DSK-01",
+        "DSK-02",
+        "DSK-03"
+      ],
+      "levels": [
+        "contract"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "Every service shall read its database, cache, storage, lineage transport and sign-in mode from settings, and the core shall hold no profile-specific branch outside its settings modules."
+    },
+    {
+      "line": "E14-L02",
+      "priority": "P0",
+      "stories": [
+        "239.1"
+      ],
+      "scenarios": [
+        "DSK-01",
+        "DSK-02",
+        "DSK-03"
+      ],
+      "levels": [
+        "contract"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "IF the profile is not `desktop` and a setting selects dummy sign-in, SQLite, a local cache or a file store, THEN the service shall refuse to start and name the setting."
+    },
+    {
+      "line": "E14-L03",
+      "priority": "P0",
+      "stories": [
+        "239.2"
+      ],
+      "scenarios": [
+        "DSK-04",
+        "DSK-05",
+        "DSK-06",
+        "DSK-07",
+        "DSK-08"
+      ],
+      "levels": [
+        "integration",
+        "e2e",
+        "security"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "WHEN a developer with only pixi runs `pixi run dev-init` and `pixi run dev-up` on Linux, macOS or WSL2, every desktop service shall be ready on `localhost`, from conda-forge and the local channel only, within OKR-8."
+    },
+    {
+      "line": "E14-L04",
+      "priority": "P0",
+      "stories": [
+        "239.3"
+      ],
+      "scenarios": [
+        "DSK-09",
+        "DSK-10",
+        "DSK-11"
+      ],
+      "levels": [
+        "integration"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "The desktop profile shall serve the local channel from a folder indexed by `rattler-index` and every store from a local folder through fsspec; OCI bundles shall be stubbed."
+    },
+    {
+      "line": "E14-L05",
+      "priority": "P0",
+      "stories": [
+        "239.4"
+      ],
+      "scenarios": [
+        "DSK-12",
+        "DSK-13",
+        "DSK-14"
+      ],
+      "levels": [
+        "integration",
+        "contract",
+        "e2e"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "Django, JupyterHub, Airflow 3 and Superset shall each migrate an empty SQLite file and pass a smoke scenario, and each limit that research Q9 records shall be stated in the developer guide."
+    },
+    {
+      "line": "E14-L06",
+      "priority": "P0",
+      "stories": [
+        "239.5"
+      ],
+      "scenarios": [
+        "DSK-15",
+        "DSK-16",
+        "DSK-17",
+        "DSK-18"
+      ],
+      "levels": [
+        "e2e",
+        "security"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "A developer shall sign in by dummy sign-in (option A), or, WHEN `enable_portal_local_oidc_provider` is on, through the portal as an OIDC provider to the hub, Airflow and Superset (option B)."
+    },
+    {
+      "line": "E14-L07",
+      "priority": "P0",
+      "stories": [
+        "239.6"
+      ],
+      "scenarios": [
+        "DSK-19",
+        "DSK-20",
+        "DSK-21",
+        "DSK-22"
+      ],
+      "levels": [
+        "integration"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "WHEN a DAG is triggered by the airflow CLI or by the AutoSys proxy pointed at local Airflow, it shall run on LocalExecutor from a LocalDagBundle and write one lineage event per task to a local folder."
+    },
+    {
+      "line": "E14-L08",
+      "priority": "P0",
+      "stories": [
+        "239.7"
+      ],
+      "scenarios": [
+        "DSK-23",
+        "DSK-24",
+        "DSK-25"
+      ],
+      "levels": [
+        "unit",
+        "integration",
+        "perf"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "The acceptance suites shall run against a `local` target that deselects every `@estate_only` scenario and lists what it deselected, and the profile shall hold NFR-13."
+    },
+    {
+      "line": "E14-L09",
+      "priority": "P1",
+      "stories": [
+        "239.8"
+      ],
+      "scenarios": [
+        "DSK-26",
+        "DSK-27"
+      ],
+      "levels": [
+        "contract"
+      ],
+      "coverage": "FULL",
+      "missing_tags": [],
+      "text": "A developer guide shall take a new developer from a fresh clone to a passing `pixi run dev-test` and say why Windows runs through WSL2."
+    }
+  ],
+  "findings": []
+}

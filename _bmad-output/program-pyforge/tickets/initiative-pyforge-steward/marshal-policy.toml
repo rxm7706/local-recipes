@@ -2630,6 +2630,93 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "scripts/.spec-surface-baseline.json",
 ]
+# Epics 226 to 239, the product `pyforge-governed-analytics` (docs/dreams/pyforge-governed-analytics.md), added 2026-12-28. Its folder
+# `src/domains/pyforge-governed-analytics/**` joins these entries on the branches that create it: a glob that matches no tracked
+# file reds marshal's policy-glob test. Each Story file names it in its own `surface`.
+"226" = [
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+]
+"227" = [
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+]
+"228" = [
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+]
+"229" = [
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+]
+"230" = [
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+]
+"231" = [
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+]
+"232" = [
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+]
+"233" = [
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+]
+"234" = [
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+]
+"235" = [
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+]
+"236" = [
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+]
+"237" = [
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+]
+"238" = [
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+]
+"239" = [
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+]
 
 [dispatch]
 max_parallel = 1

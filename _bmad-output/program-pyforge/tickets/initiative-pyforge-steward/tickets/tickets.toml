@@ -1666,3 +1666,115 @@ title = "Fetch and store the archive (pyforge-machine-setup E12; MCHSTP-CAP-12)"
 description = "A save puts the locked archive in the place that the person named, and a restore fetches the newest."
 covers = ["MCHSTP-CAP-12"]
 after = [{ epic = 221, needs = "225.1 waits on 221.1" }, { epic = 222, needs = "225.1 waits on 222.1" }, { epic = 223, needs = "225.1 waits on 223.1" }]
+
+[[epic]]
+id = 226
+slug = "epic-pyforge-governed-analytics-lock-the-supply-chain"
+title = "Lock the supply chain (pyforge-governed-analytics E01; GOVANL-CAP-1)"
+description = "Every image of Waves 1–2 builds offline from a lock against the mirrors and lists its packages."
+covers = ["GOVANL-CAP-1"]
+after = []
+
+[[epic]]
+id = 227
+slug = "epic-pyforge-governed-analytics-prove-every-journey-and-every-manifest"
+title = "Prove every journey and every manifest (pyforge-governed-analytics E02; GOVANL-CAP-2)"
+description = "An empty feature runs red against a target, every base manifest is admitted under restricted-v2, and a missing overlay key is refused by name."
+covers = ["GOVANL-CAP-2"]
+after = [{ epic = 226, needs = "227.1 waits on 226.1" }]
+
+[[epic]]
+id = 228
+slug = "epic-pyforge-governed-analytics-serve-the-local-channel-and-environment-bundles"
+title = "Serve the local channel and environment bundles (pyforge-governed-analytics E03; GOVANL-CAP-3)"
+description = "pixi solves from the S3 channel and nebi can push a bundle to zot."
+covers = ["GOVANL-CAP-3"]
+after = [{ epic = 226, needs = "228.1 waits on 226.5" }, { epic = 227, needs = "228.1 waits on 227.3" }]
+
+[[epic]]
+id = 229
+slug = "epic-pyforge-governed-analytics-gate-the-routes-and-catalogue-environments"
+title = "Gate the routes and catalogue environments (pyforge-governed-analytics E04; GOVANL-CAP-4)"
+description = "A browser and an API client each pass the gateway by group, and a team environment is locked and published."
+covers = ["GOVANL-CAP-4"]
+after = [{ epic = 227, needs = "229.1 waits on 227.2" }, { epic = 228, needs = "229.2 waits on 228.2" }]
+
+[[epic]]
+id = 230
+slug = "epic-pyforge-governed-analytics-register-agent-skills"
+title = "Register agent skills (pyforge-governed-analytics E05; GOVANL-CAP-5)"
+description = "A CLI signs in by device flow and fetches a skill."
+covers = ["GOVANL-CAP-5"]
+after = [{ epic = 227, needs = "230.1 waits on 227.2" }]
+
+[[epic]]
+id = 231
+slug = "epic-pyforge-governed-analytics-open-the-portal-and-show-what-runs"
+title = "Open the portal and show what runs (pyforge-governed-analytics E06; GOVANL-CAP-6)"
+description = "UJ-1 and UJ-6 pass with each flag ON and OFF."
+covers = ["GOVANL-CAP-6"]
+after = [{ epic = 226, needs = "231.3 waits on 226.3" }, { epic = 229, needs = "231.1 waits on 229.1" }]
+
+[[epic]]
+id = 232
+slug = "epic-pyforge-governed-analytics-offer-a-git-remote-in-postgresql"
+title = "Offer a git remote in PostgreSQL (optional) (pyforge-governed-analytics E07; GOVANL-CAP-7)"
+description = "Clone and push work with the flag ON; nothing exists with it OFF."
+covers = ["GOVANL-CAP-7"]
+after = [{ epic = 231, needs = "232.1 waits on 231.1" }]
+
+[[epic]]
+id = 233
+slug = "epic-pyforge-governed-analytics-give-data-scientists-notebooks-and-published-apps"
+title = "Give data scientists notebooks and published apps (pyforge-governed-analytics E08; GOVANL-CAP-8)"
+description = "UJ-2 and UJ-3 pass, and a hub restart drops no session."
+covers = ["GOVANL-CAP-8"]
+after = [{ epic = 227, needs = "233.1 waits on 227.5" }, { epic = 229, needs = "233.1 waits on 229.1" }]
+
+[[epic]]
+id = 234
+slug = "epic-pyforge-governed-analytics-run-pipelines-the-enterprise-scheduler-starts"
+title = "Run pipelines the enterprise scheduler starts (pyforge-governed-analytics E09; GOVANL-CAP-9)"
+description = "UJ-4 passes without the optional proxy."
+covers = ["GOVANL-CAP-9"]
+after = [{ epic = 227, needs = "234.1 waits on 227.5" }, { epic = 228, needs = "234.1 waits on 228.1" }, { epic = 229, needs = "234.1 waits on 229.1" }, { epic = 231, needs = "234.3 waits on 231.1" }]
+
+[[epic]]
+id = 235
+slug = "epic-pyforge-governed-analytics-bridge-autosys-idempotently"
+title = "Bridge AutoSys idempotently (optional) (pyforge-governed-analytics E10; GOVANL-CAP-10)"
+description = "A retried AutoSys call starts one run."
+covers = ["GOVANL-CAP-10"]
+after = [{ epic = 231, needs = "235.1 waits on 231.1" }, { epic = 234, needs = "235.1 waits on 234.4" }]
+
+[[epic]]
+id = 236
+slug = "epic-pyforge-governed-analytics-give-analysts-dashboards"
+title = "Give analysts dashboards (pyforge-governed-analytics E11; GOVANL-CAP-11)"
+description = "UJ-5 passes."
+covers = ["GOVANL-CAP-11"]
+after = [{ epic = 226, needs = "236.1 waits on 226.3" }, { epic = 229, needs = "236.1 waits on 229.1" }]
+
+[[epic]]
+id = 237
+slug = "epic-pyforge-governed-analytics-serve-agent-frames"
+title = "Serve agent frames (follow-on) (pyforge-governed-analytics E12; GOVANL-CAP-12)"
+description = "nebari-frames serves skills over OIDC and read-only MCP."
+covers = ["GOVANL-CAP-12"]
+after = [{ epic = 230, needs = "237.1 waits on 230.1" }]
+
+[[epic]]
+id = 238
+slug = "epic-pyforge-governed-analytics-report-provenance-inside-the-namespace"
+title = "Report provenance inside the namespace (follow-on) (pyforge-governed-analytics E13; GOVANL-CAP-13)"
+description = "Each workload's image digest, manifest and lineage pointer is reported from the namespace alone."
+covers = ["GOVANL-CAP-13"]
+after = [{ epic = 231, needs = "238.1 waits on 231.3" }, { epic = 234, needs = "238.1 waits on 234.2" }]
+
+[[epic]]
+id = 239
+slug = "epic-pyforge-governed-analytics-run-the-product-on-a-developers-computer"
+title = "Run the product on a developer's computer (pyforge-governed-analytics E14; GOVANL-CAP-14)"
+description = "A developer with only pixi brings every Wave 1–2 service up on Linux, macOS or WSL2, runs the local suite green, and the core holds no desktop branch."
+covers = ["GOVANL-CAP-14"]
+after = [{ epic = 226, needs = "239.2 waits on 226.2" }, { epic = 227, needs = "239.1 waits on 227.1" }, { epic = 228, needs = "239.3 waits on 228.1" }, { epic = 231, needs = "239.5 waits on 231.1" }, { epic = 233, needs = "239.4 waits on 233.1" }, { epic = 234, needs = "239.4 waits on 234.1" }, { epic = 236, needs = "239.4 waits on 236.1" }]

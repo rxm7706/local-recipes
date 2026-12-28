@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: 82a67a752cb4cc18
-story_count: 1097
+source_fingerprint: 2bde2709e68d1520
+story_count: 1136
 test_file_count: 218
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 1097
-- **Epics parsed:** 225
+- **Stories parsed:** 1136
+- **Epics parsed:** 239
 - **Test files inventoried:** 218 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `82a67a752cb4cc18`
+- **Source fingerprint:** `2bde2709e68d1520`
 
 ## Risk Assessment
 
@@ -45,6 +45,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 184: Use a project's secrets (pyforge-pipeline-workbench E20; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-15)
 - Epic 191: Export a run as evidence (pyforge-pipeline-workbench E08; PPLWKB-CAP-4, PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-22)
 - Epic 194: Let an agent work through the same door (pyforge-pipeline-workbench E10; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-21, PPLWKB-CAP-24, PPLWKB-CAP-25)
+- Epic 234: Run pipelines the enterprise scheduler starts (pyforge-governed-analytics E09; GOVANL-CAP-9)
 
 ### Medium-risk epics
 
@@ -247,6 +248,18 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 223: Recover from a lost computer (pyforge-machine-setup E10; MCHSTP-CAP-10)
 - Epic 224: Show all computers on one page (pyforge-machine-setup E11; MCHSTP-CAP-11)
 - Epic 225: Fetch and store the archive (pyforge-machine-setup E12; MCHSTP-CAP-12)
+- Epic 226: Lock the supply chain (pyforge-governed-analytics E01; GOVANL-CAP-1)
+- Epic 228: Serve the local channel and environment bundles (pyforge-governed-analytics E03; GOVANL-CAP-3)
+- Epic 229: Gate the routes and catalogue environments (pyforge-governed-analytics E04; GOVANL-CAP-4)
+- Epic 230: Register agent skills (pyforge-governed-analytics E05; GOVANL-CAP-5)
+- Epic 231: Open the portal and show what runs (pyforge-governed-analytics E06; GOVANL-CAP-6)
+- Epic 232: Offer a git remote in PostgreSQL (optional) (pyforge-governed-analytics E07; GOVANL-CAP-7)
+- Epic 233: Give data scientists notebooks and published apps (pyforge-governed-analytics E08; GOVANL-CAP-8)
+- Epic 235: Bridge AutoSys idempotently (optional) (pyforge-governed-analytics E10; GOVANL-CAP-10)
+- Epic 236: Give analysts dashboards (pyforge-governed-analytics E11; GOVANL-CAP-11)
+- Epic 237: Serve agent frames (follow-on) (pyforge-governed-analytics E12; GOVANL-CAP-12)
+- Epic 238: Report provenance inside the namespace (follow-on) (pyforge-governed-analytics E13; GOVANL-CAP-13)
+- Epic 239: Run the product on a developer's computer (pyforge-governed-analytics E14; GOVANL-CAP-14)
 
 ### Low-risk epics
 
@@ -262,6 +275,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 134: The review's open rows close (spec-pyforge-steward STEWRD-CAP-5, STEWRD-CAP-165, STEWRD-CAP-175; spec-pyforge-unifying-strategy UNIFY-CAP-15)
 - Epic 117: The preflight and a PR's CI answer within a measured budget, and a station suite runs once (spec-pyforge-steward STEWRD-CAP-175 / FR-49)
 - Epic 220: Release Match passes its gates (pyforge-machine-setup Match; MCHSTP-CAP-1, MCHSTP-CAP-2, MCHSTP-CAP-3, MCHSTP-CAP-4, MCHSTP-CAP-5, MCHSTP-CAP-6, MCHSTP-CAP-7)
+- Epic 227: Prove every journey and every manifest (pyforge-governed-analytics E02; GOVANL-CAP-2)
 
 ## Test Inventory
 
@@ -1587,6 +1601,45 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 223.1 | A lost computer gives a list to replace and a new lock | none observed |
 | 224.1 | A private page shows each computer's last save, restore and check | none observed |
 | 225.1 | A save puts the locked archive in one store and a restore fetches the newest | none observed |
+| 226.1 | Staged CEP-13 recipes for every package conda-forge lacks or lags | none observed |
+| 226.2 | Builds resolve only through the estate's remotes and respect the floors | none observed |
+| 226.3 | One Containerfile builds every image and writes its manifest | none observed |
+| 226.4 | Upstreams are vendored at pinned commits and kept pristine | none observed |
+| 226.5 | The Makefile builds each wave and verifies the tree | none observed |
+| 227.1 | The acceptance harness runs every feature against a target | none observed |
+| 227.2 | Test identities and sign-in helpers stand in for the IdP | none observed |
+| 227.3 | The admission tier proves every manifest under restricted-v2 | none observed |
+| 227.4 | The overlay contract refuses a broken overlay | none observed |
+| 227.5 | The base creates the isolation every workload needs | none observed |
+| 228.1 | The local channel is published to S3 and solvable | none observed |
+| 228.2 | zot stores environment bundles inside the namespace | none observed |
+| 229.1 | The gateway admits browsers and API clients by group | none observed |
+| 229.2 | nebi catalogues team environments behind the gateway | none observed |
+| 230.1 | skillsctl signs CLIs in by device flow and serves skills | none observed |
+| 231.1 | The portal signs users in through the corporate IdP behind a switch | none observed |
+| 231.2 | The portal shows only the tiles a user's groups allow | none observed |
+| 231.3 | The inventory shows the packages of every running pod | none observed |
+| 232.1 | A git remote in plain PostgreSQL tables behind a switch | none observed |
+| 233.1 | JupyterHub spawns isolated notebooks and survives its own restart | none observed |
+| 233.2 | Data scientists publish apps to their group under the theme | none observed |
+| 233.3 | Notebooks are committed without outputs | none observed |
+| 233.4 | The spawner offers nebi environments behind a switch | none observed |
+| 234.1 | Airflow 3 runs DAGs from an archive bundle with tasks in compute | none observed |
+| 234.2 | Each task run leaves one lineage object in S3 | none observed |
+| 234.3 | A bounded lineage table behind a switch | none observed |
+| 234.4 | AutoSys starts DAG runs with a client-credentials token | none observed |
+| 235.1 | The AutoSys proxy starts one run per idempotency key | none observed |
+| 236.1 | Superset 6.1 serves dashboards with roles from groups | none observed |
+| 237.1 | nebari-frames serves skills over read-only MCP | none observed |
+| 238.1 | The provenance collector reports from the namespace alone | none observed |
+| 239.1 | Every service reads its backing services from settings | none observed |
+| 239.2 | The desktop pixi environments and process-compose start every service | none observed |
+| 239.3 | A local channel and local stores stand in for S3 and zot | none observed |
+| 239.4 | Each service migrates and runs on SQLite | none observed |
+| 239.5 | A developer signs in locally, alone or through the portal | none observed |
+| 239.6 | Pipelines and lineage run on the desktop | none observed |
+| 239.7 | The acceptance suites run against a local target | none observed |
+| 239.8 | A developer guide takes a new developer from clone to green | none observed |
 
 ## Quality Gates
 

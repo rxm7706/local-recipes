@@ -878,10 +878,10 @@
  },
  "guild/pyforge-charter": {
   "files": {
-   "docs/dreams/README.md": "960bfb50d6a73f4e13b36fe1f5bcb1fc783d55b2",
+   "docs/dreams/README.md": "6f4ffd5886ec0883403512b2e3a96988becdd801",
    "docs/dreams/pyforge-charter.md": "f3ec90e9b5c98682669a43123f8f96b9dd1ffd72"
   },
-  "memlog": "1ed7aea2abba72cb3dea1c7ae4743759cee4e492"
+  "memlog": "a4815008475ae4805e33d77123b1f6a32c8ae5d8"
  },
  "herald/pyforge-herald": {
   "files": {
@@ -1476,6 +1476,13 @@
    "presentations/pyforge-genesis/src/slides/index.js": "c4170322cdf3f33b70bebabdef8ddbd3eadda9cf",
    "presentations/pyforge-genesis/src/slides/manifest.json": "e540ac1a9307e176ffeecdb6e6fe99285eee491c",
    "presentations/pyforge-genesis/vite.config.js": "9555726e7036b6116ae26d3197fb36df3c37def0",
+   "presentations/pyforge-governed-analytics/README.md": "408304cbfe2707f385be171b3dad79e2ab7d0f35",
+   "presentations/pyforge-governed-analytics/facts.yaml": "9866073ed2c49a79037d2ee7fb6cf765d68b7e28",
+   "presentations/pyforge-governed-analytics/src/marp/pyforge-governed-analytics-deck-2026-12-28.md": "e004ce6bd15a7c43d3b097641319762c6a4812cc",
+   "presentations/pyforge-governed-analytics/src/marp/pyforge-governed-analytics-executive-summary-2026-12-28.md": "d0564bb7d8fae465d2119ffaea9cebd806218afc",
+   "presentations/pyforge-governed-analytics/src/marp/pyforge-governed-analytics-infographic-2026-12-28.md": "b212bed936d48743aa5c992e60a7a107ce3d52dd",
+   "presentations/pyforge-governed-analytics/src/marp/pyforge-governed-analytics-infographic-standalone-2026-12-28.html": "b1867e4d6489b1e420e1fbb684f0f8b50f84db4f",
+   "presentations/pyforge-governed-analytics/src/marp/pyforge-governed-analytics-infographic-standalone-2026-12-28.html.stamp.json": "24dbc5406231d6122490ed44f50caaa5e0a1101f",
    "presentations/pyforge-herald/.gitignore": "025335f219a16bba8d557392b778c394782c01d4",
    "presentations/pyforge-herald/index.html": "3c81220bcf168a83cf4dcf818f9ab9e82ddcb1f9",
    "presentations/pyforge-herald/package-lock.json": "ea9163d2bd9d89d8f713a4db131d577d9f12fc95",
@@ -2022,7 +2029,7 @@
    "src/shared/packages/pyforge-herald/web/vite.config.js": "bcd53f517a2d51fe2992404dd852b2599b15d84f",
    "tests/scripts/test_deck_currency.py": "3bb4d33d1f30973e949880bd38cdf7eb7663e0ff"
   },
-  "memlog": "4490f1218b4354845866566ea820b474ee883130"
+  "memlog": "fdc12239424946c7a0dd5a3ad5280cae3eee34fe"
  },
  "marshal/pyforge-core": {
   "files": {
@@ -6318,6 +6325,10 @@
   "files": {},
   "memlog": "e0f5e9bb11074f94f0928701b810c80ccffc1c6d"
  },
+ "steward/pyforge-governed-analytics": {
+  "files": {},
+  "memlog": "15915dec526f6cf2101df436cffd8a1376e86e5e"
+ },
  "steward/pyforge-machine-setup": {
   "files": {},
   "memlog": "29bf9c151a5e10950e357814ac4fdbe560355f40"
@@ -6692,7 +6703,7 @@
    "src/shared/packages/pyforge-steward/tests/meta/test_workspace_lock_sentinels_are_ignored.py": "f62cd52cb1229f333bfc29d9ac5e909eca2e8be6",
    "src/shared/packages/pyforge-steward/tests/unit/marketplace_testkit.py": "c5401dc97c4b89d9854825b64e385d54f5304929",
    "src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_conversion.py": "756010e9d5742c0759e950a41141e1ae8b1f58e4",
-   "src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_fold.py": "d7ba3eba201afeaad6fd137904606893c5b87065",
+   "src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_fold.py": "a7635a4f1203ab5b6d8d7b6dc8fe2741bf1a6e61",
    "src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_fold_guild.py": "5a4c4b713eb7e24112a6a4a6a30e6b16cf142f73",
    "src/shared/packages/pyforge-steward/tests/unit/test_bootstrap.py": "2f481188970bbc2f6d60c63600de6e71668a7896",
    "src/shared/packages/pyforge-steward/tests/unit/test_bootstrap_machine_baseline.py": "86c95e9a81ab97c0046449a40322e1f079f7dd78",
@@ -6862,7 +6873,7 @@
    "tests/scripts/test_solve_group_edge_check.py": "e81c9175119a7a7342eac1dce6507fa37bdf1ee2",
    "tests/scripts/test_upstream_todos_check.py": "955d87c011b01513da5714093a7092ea724bf382"
   },
-  "memlog": "0df584a6930c5f96c869ecc290e593c58684c956"
+  "memlog": "6e422395ed068b1e37ec5b155e6f917da419e1ea"
  },
  "steward/pyforge-unifying-strategy": {
   "files": {
