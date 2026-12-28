@@ -91,7 +91,7 @@ binary name. Neither blocks a local build.
 
 **Feedstock bumps owed as operator calls:** django-waffle 4.1.0 → 6.0.0; apache-airflow-providers-amazon 9.23.0 → 9.43.0; superset
 4.1.2 → 6.1.0; and proposing zot, skillsctl, jupyterlab-jhub-apps, nebari-jupyterhub-theme, provenance-collector,
-apache-superset-core and py-partiql-parser to conda-forge. None is opened without the operator's ask.
+apache-superset-core and py-partiql-parser to conda-forge. None is opened without the operator's ask. **Held 2026-12-28 (Ask 7):** all feedstock bump submissions are held; v1 builds from the local recipes in PR #61. Feedstock bumps remain a later operator call.
 
 ## Additions the plan needs beyond the 48
 
@@ -108,7 +108,7 @@ Wave 0's locks):
 | `pytest-rerunfailures`, `pytest-xdist` | retries, parallel | cf |
 | `axe-playwright-python` | a11y | verify; local-new if absent |
 | `k6` | load | cf |
-| Keycloak, MicroShift container images | CI only (pyforge-governed-analytics:AD-14, pyforge-governed-analytics:AD-15) | internal registry mirror; never deployed to the estate |
+| Keycloak container images | CI only (pyforge-governed-analytics:AD-15) | internal registry mirror; never deployed to the estate |
 
 **Desktop profile additions (operator steer 5; pyforge-governed-analytics:AD-25 to pyforge-governed-analytics:AD-28).** Never in an estate image; only in the product's desktop pixi
 environments. Each was checked on conda-forge on 2026-12-28 (research Q9).

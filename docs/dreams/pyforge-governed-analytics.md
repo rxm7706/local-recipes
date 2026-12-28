@@ -102,6 +102,13 @@ spine (ADR-01 to ADR-11).
     (Operator steer 5, 2026-12-28)
 11. **Single-review form.** The operator, 2026-12-28 at 16:06 and 17:02: "accepting one independent review of the whole package - I accept." That is the named exception for Level 1 line 2.
 12. **Approval of release v1's Stories.** The operator, 2026-12-28 at 16:06 and 17:02: "Approve the new stories. The first release grows from 37 stories to about 40 -I Approve." The wording that stood at commit `f70651f5b` is approved for all 40 v1 Stories; each then reads `refined: true`. Wave 3 Stories 237.1 and 238.1 stay unapproved outlines. Building still needs the separate release yes.
+13. **Name.** The operator, 2026-12-28 at 17:23-17:30: YES — name `pyforge-governed-analytics`, prefix `GOVANL` confirmed.
+14. **Namespaces.** The operator, 2026-12-28 at 17:23-17:30: YES — two namespaces `platform-core` / `platform-compute`; the single-namespace overlay is kept as fallback.
+15. **Admission host.** The operator, 2026-12-28 at 17:23-17:30: NO privileged containers on CI runners; `restricted-v2` admission checks run in a client test namespace on a real cluster.
+16. **Deployed identities.** The operator, 2026-12-28 at 17:23-17:30: estate IAM issues the `deployed` test users (one per role group) and one client-credentials client, stored only as CI secrets, never committed; until issued, `deployed` scenarios stay unrun while `ci`, `microshift` and `local` run.
+17. **Feedstock bumps.** The operator, 2026-12-28 at 17:23-17:30: HOLD all feedstock bump submissions; v1 builds from the local recipes in PR #61. Feedstock bumps remain a later operator call.
+18. **Harness and the release yes.** The operator, 2026-12-28 at 17:23-17:30: the harness is `marshal factory dispatch`. The final yes for the release is HELD until CI on the head is green and PR #61 then PR #62 are merged. The release yes is not given.
+19. **Desktop sign-in.** The operator, 2026-12-28 at 17:23-17:30: option A (dummy) is the default; option B stays available behind `enable_portal_local_oidc_provider`, default FALSE; WSL2 is the only Windows path (NFR-14).
 
 ## What it looks like when real
 
@@ -138,7 +145,7 @@ spine (ADR-01 to ADR-11).
 
 1. Which estate team owns the corporate OIDC client registration, and how long does it take? (BRD OQ-01)
 2. Does the client's OIDC provider support the device authorization grant? (BRD OQ-02)
-3. Will the client's platform team grant two namespaces, or must the product start in one? (BRD OQ-04)
+3. Answered 2026-12-28: the estate uses two namespaces, `platform-core` and `platform-compute`; the single-namespace overlay stays the fallback. (BRD OQ-04)
 4. Can the client's AutoSys agents reach an HTTPS endpoint inside the cluster? (BRD OQ-05)
 5. Is the conda-forge path for nebi and jhub-apps fast enough for Wave 0, or do recipes stay staged locally?
 
@@ -154,3 +161,4 @@ spine (ADR-01 to ADR-11).
 - 2026-12-28: Operator steer 5 adds the desktop developer profile (ruling 10): GOVANL-CAP-14 and Epic 239 (Stories 239.1 to 239.8, Waves 1A to 2D), INV-13 in the PRD and pyforge-governed-analytics:AD-25 to pyforge-governed-analytics:AD-28 in the spine.
 - 2026-12-28: Review-fix pass after the independent review of PR #62. The unit now holds Epics 226 to 239, 42 Stories, 40 in release v1. Stories 226.6, 227.6 and 236.2 are new and stay `refined: false` until the operator approves their wording. The 37 v1 Stories that stood at commit `5722db13c` are approved; wording changes on 227.1, 226.3, 226.5, 231.1 and 236.1 stay `refined: false` until re-approved. The operator still confirms the single-review form of Level 1 line 2. AD-8 installs Superset from the local `superset` 6.1.0 recipe, hybrid lock as fallback. The security report address is GitHub private vulnerability reporting on `rxm7706/local-recipes`.
 - 2026-12-28: Operator answers at 16:06 and 17:02. "Approve the new stories. The first release grows from 37 stories to about 40 -I Approve. accepting one independent review of the whole package - I accept." All 40 v1 Stories are approved at commit `f70651f5b` and read `refined: true`. Wave 3 Stories 237.1 and 238.1 stay unapproved outlines. The single independent review of the whole package is the named exception for Level 1 line 2. Building still needs the release yes.
+- 2026-12-28: Operator questionnaire at 17:23-17:30. Asks 2, 4, 5, 6, 7 and 11 are answered (rulings 13 to 17 and 19). Ask 10 names `marshal factory dispatch` and holds the release yes until CI on the head is green and PR #61 then PR #62 are merged. GOVANL-REQ-12 now admits every rendered manifest in a client test namespace on a real cluster. CI starts no privileged container.

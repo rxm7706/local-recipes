@@ -112,4 +112,4 @@ $RUN admission -- --target microshift
 
 ## Notes
 
-- This Story waits on 226.1, 226.2 and 226.6. The scans of 226.6 land before the first image.
+- This Story waits on 226.1, 226.2 and 226.6. The scans of 226.6 land before the first image. Admission runs `--target microshift` against a client test namespace on a real cluster; CI starts no privileged container.

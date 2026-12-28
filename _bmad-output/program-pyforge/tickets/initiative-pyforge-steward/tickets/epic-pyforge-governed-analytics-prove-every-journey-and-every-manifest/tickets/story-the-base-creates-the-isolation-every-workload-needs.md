@@ -78,7 +78,7 @@ Filled before any code of this Story. The estate's flagd tree is out of scope (`
 | OFF state | the component not applied; `oc kustomize` of the reference overlay renders and admits without it |
 | Levels | integration: ADM-07; security: ADM-05, ADM-06 |
 | Priorities | P0: 2; P1: 1 |
-| Targets | `microshift` in CI; `deployed` after a deploy (G5) |
+| Targets | `microshift` (client test namespace); `deployed` after a deploy (G5) |
 | Identities | none (no sign-in) |
 | Features | `platform_admission.feature` |
 | Playwright | none |

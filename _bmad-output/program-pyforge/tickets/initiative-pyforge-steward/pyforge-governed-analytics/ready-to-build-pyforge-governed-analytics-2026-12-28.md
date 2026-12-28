@@ -11,7 +11,7 @@ in its section *When building may start*. This file holds what a session needs t
 
 **Today the plan is written, has had one closing review and one independent review, and is not yet buildable.** Release v1's 40 Stories are approved.
 The operator's brief of 2026-12-28 asks for "planning only", ending in one draft pull request; nothing is built, no image is made and no recipe is written by this plan.
-Building still waits on the open asks below, including the name, estate confirmations and the one yes for the release.
+The remaining questionnaire asks of 2026-12-28 at 17:23-17:30 are recorded below. Building still waits on the held release yes (ask 10), on CI green on the head, and on PR #61 then PR #62 merging.
 
 ## Release v1 and the follow-ons
 
@@ -48,7 +48,7 @@ design's (*Gates*); G4 is the release trace and G5 the run after a deploy to the
 | 3 Gates, rehearsal, publication | Gates: 227.1 (harness) and 226.5 (`make verify` runs every check, including the scans 226.6 lands). Rehearsal: 227.6. Publication: 236.2, which prepares the tag, image promotion and the `oc apply -k` runbook; publishing stays the operator's act. Stories 227.6 and 236.2 read `refined: true` after the operator approved their wording |
 | 4 Every Story names its check | Yes: a command with exit 0, red first, and its scenarios |
 | 5 Nothing blocked, every `unknown` has its answerer | Yes for the Stories; the open questions are listed below with their answerers |
-| 6 The operator approved every Story | **Holds for release v1.** All 40 v1 Stories are approved at commit `f70651f5b` and read `refined: true`. Follow-on Stories 237.1 and 238.1 stay unapproved outlines |
+| 6 The operator approved every Story | **Holds for release v1.** All 40 v1 Stories are approved at commit `f70651f5b` and read `refined: true`. Ask 5 of 2026-12-28 is the approval of the consequential admission wording. Follow-on Stories 237.1 and 238.1 stay unapproved outlines |
 | 7 The shared rules are followed | The exceptions are named below |
 | 8 What every first release carries | Written: security report address GitHub private vulnerability reporting on `rxm7706/local-recipes`; Story 226.6 for the licence rule, the dependency vulnerability scan and the static scan, wired into `make verify` by 226.5; CSRF rule, CSRF test and 12-hour sign-in session on Story 231.1. Story 226.6 reads `refined: true` after the operator approved its wording |
 | 9 Compared with the other products, and the operator chose what to fix | **Compared.** Independent review `reviews/review-independent-2026-12-28.md` compared this plan with the shared page and with pyforge-knowledge-packs, pyforge-pipeline-workbench and pyforge-machine-setup. The operator chose the fixes of 2026-12-28: add rehearsal, publication and scan Stories; name the report address; add CSRF, its test and session lifetime; keep the product a Spec unit under steward; keep the infographic on the Pages gallery; install Superset from the local recipe. The operator accepted the single-review form of line 2 as a named exception |
@@ -56,19 +56,16 @@ design's (*Gates*); G4 is the release trace and G5 the run after a deploy to the
 ## What the operator is asked, before the first Story
 
 1. **Answered 2026-12-28:** the product stays a Spec unit of steward, as written.
-2. Is the name `pyforge-governed-analytics`, with prefix `GOVANL`?
+2. **Answered 2026-12-28:** YES — the name is `pyforge-governed-analytics` and the prefix `GOVANL` is confirmed.
 3. **Answered 2026-12-28:** tag form unpadded `YYYY.M.D`; the plan writes the tag `pyforge-governed-analytics-2026.12.28`.
-4. Two namespaces, with the single-namespace fallback (ruling 4): confirmed for the estate?
-5. TB-1: may a CI runner start a privileged container, so that `microshift` admission runs in CI? If not, admission runs in a client
-   test namespace.
-6. TB-2: test users and a client-credentials client from IAM for `deployed`.
-7. Each feedstock bump where conda-forge lags a pinned floor (package inventory, *Feedstock bumps*). Until then the companion PR
-   carries a local recipe at the pin (operator ruling of 2026-12-28).
+4. **Answered 2026-12-28:** YES — two namespaces `platform-core` / `platform-compute`; the single-namespace overlay is kept as fallback.
+5. **Answered 2026-12-28:** NO privileged containers on CI runners; `restricted-v2` admission checks run in a client test namespace on a real cluster.
+6. **Answered 2026-12-28:** estate IAM issues the `deployed` test users (one per role group) and one client-credentials client, stored only as CI secrets, never committed; until issued, `deployed` scenarios stay unrun while `ci`, `microshift` and `local` run.
+7. **Answered 2026-12-28:** HOLD all feedstock bump submissions; v1 builds from the local recipes in PR #61. Feedstock bumps remain a later operator call.
 8. **Answered 2026-12-28:** add a rehearsal Story (227.6) and a publication Story (236.2). Their wording is approved (ask 13).
 9. **Answered 2026-12-28:** the 37 v1 Stories that stood at `5722db13c` are approved. The later wording and the three new Stories are approved at `f70651f5b` (ask 13).
-10. The one yes for the release, and the harness that builds it.
-11. The desktop profile (operator steer 5, Epic 239): is option B, the portal as a local OIDC provider behind
-    `enable_portal_local_oidc_provider`, wanted beside option A (dummy sign-in), and is WSL2 the only Windows path (NFR-14)?
+10. **Held 2026-12-28:** the harness is `marshal factory dispatch`. The final yes for the release is HELD until CI on the head is green and PR #61 then PR #62 are merged. The release yes is not given.
+11. **Answered 2026-12-28:** desktop sign-in option A (dummy) is the default; option B (portal local OIDC provider) stays available behind `enable_portal_local_oidc_provider`, default FALSE; WSL2 is the only Windows path (NFR-14).
 12. **Answered 2026-12-28:** the single independent review of the whole package is the named exception for Level 1 line 2. Operator: "accepting one independent review of the whole package - I accept."
 13. **Answered 2026-12-28:** wording of 226.6, 227.6 and 236.2 approved, and 227.1, 226.3, 226.5, 231.1 and 236.1 re-approved, so all 40 v1 Stories are approved. Operator: "Approve the new stories. The first release grows from 37 stories to about 40 -I Approve." Wave 3 Stories 237.1 and 238.1 stay unapproved outlines.
 
@@ -110,8 +107,8 @@ names `docs/governance/ci-surfaces.yaml`, `docs/reference/github-workflows.md`, 
 | When | Act | Who |
 |---|---|---|
 | Before 226.2 | The companion recipes PR [#61](https://github.com/rxm7706/local-recipes/pull/61) merged | The operator |
-| Before 227.4 | TB-1: a CI runner that may run a privileged container, or a client test namespace | The operator, CI admins |
-| Before 227.2 on `deployed` | TB-2: IAM test users and a client-credentials client | The operator, IAM |
+| Before 227.3 | TB-1 answered 2026-12-28: a client test namespace on a real cluster; CI starts no privileged container | The operator, CI admins |
+| Before 227.2 on `deployed` | TB-2 answered 2026-12-28: IAM issues the identities as CI secrets; until issued, `deployed` stays unrun | The operator, IAM |
 | Before 228.1 | A StorageGRID test bucket; the S3 calls `rattler-index s3` needs (spine, open question 2) | Storage |
 | Before 229.1 | The IdP's device endpoint and flat `groups` claim (BRD OQ-02) | IAM |
 | Before 233.1 | An RWX storage class, or nebi bundles by zot pull (BRD OQ-03) | Storage |
@@ -135,13 +132,18 @@ the dependency vulnerability scan and the static scan; Story 226.5 wires them in
 |---|---|---|
 | Spec unit or initiative (above, 1) | Answered 2026-12-28: Spec unit of steward | No |
 | CalVer tag form (above, 3) | Answered 2026-12-28: `pyforge-governed-analytics-2026.12.28` | No |
-| Privileged containers on CI (TB-1) | The operator, CI admins | No; the client test namespace is the fallback |
+| Privileged containers on CI (TB-1) | Answered 2026-12-28: no; admission in a client test namespace on a real cluster | No |
+| Name and prefix (above, 2) | Answered 2026-12-28: `pyforge-governed-analytics`, `GOVANL` | No |
+| Two namespaces or one (above, 4) | Answered 2026-12-28: two namespaces; single-namespace overlay as fallback | No |
+| IAM identities for `deployed` (TB-2) | Answered 2026-12-28: IAM issues them as CI secrets; until issued, `deployed` stays unrun | Only `deployed` scenarios |
+| Desktop option B and WSL2 (above, 11) | Answered 2026-12-28: option A default; option B behind the flag, default FALSE; WSL2 only Windows path | No |
+| The one yes for the release (above, 10) | Held 2026-12-28: harness is `marshal factory dispatch`; yes waits on CI green and PR #61 then PR #62 | Yes; building waits |
 | StorageGRID S3 calls for `rattler-index s3` | Storage, at Story 228.1 | Only 228.1 |
 | nebi `linux-64` on conda-forge (BRD OQ-04) | Answered by PR #61: yes | No; consumed from conda-forge |
 | Superset in Phase 1 (BRD OQ-05) | The operator | Only 236.1 |
 | Superset install source | Answered 2026-12-28: local recipe `superset` 6.1.0; hybrid lock if withdrawn | No |
 | `pyarrow` row of the inventory | Answered by PR #61: conda-forge, from pyarrow-feedstock | No |
-| The feedstock bumps PR #61 names (django-waffle, providers-amazon, superset) and the new-package submissions | The operator | No; the local recipes build |
+| The feedstock bumps PR #61 names (django-waffle, providers-amazon, superset) and the new-package submissions | Held 2026-12-28: later operator call; v1 builds from PR #61 | No; the local recipes build |
 | Do skillsctl and nebi run on the desktop without an OIDC issuer, or only with option B? (spine, open questions) | Story 239.5 | Only 239.5 |
 | jhub-apps under the local spawner: which features work, which gaps are recorded | Story 239.4 | Only 239.4 |
 | Level 1 line 2 single-review form | Answered 2026-12-28: named exception accepted | No |
@@ -168,7 +170,7 @@ The product's risks are the test design's register (R-01 to R-17) and the PRD's 
 
 ## Exceptions to the shared page
 
-- **No naming study.** The working name came with the brief; the operator rules on it (above, 2).
+- **No naming study.** The working name came with the brief; the operator confirmed `pyforge-governed-analytics` and `GOVANL` on 2026-12-28 (above, 2).
 - **Single-review form** (Level 1, line 2): one closing review and one independent review, not a review file per named document. The operator accepted this exception on 2026-12-28.
 - A capability line states its outcome and names the PRD's epic, as the three products before it do.
 - Story 226.1 is built outside this tree, by the companion PR, and shows no failing test here.

@@ -104,7 +104,7 @@ Twelve epics and forty Stories make the first release; two outline Stories follo
 
 ## What the operator decides next
 
-Approve the Stories · rule on the product's home and name · privileged CI containers or a test namespace · IAM test identities · each feedstock bump · the go-ahead for the first release.
+The Stories are approved. Name, namespaces, CI admission, IAM identities and feedstock HOLD are recorded. The release yes stays held until CI is green and the companion recipes pull request then this plan's pull request merge.
 
 Nothing is built, published or deployed until then.
 

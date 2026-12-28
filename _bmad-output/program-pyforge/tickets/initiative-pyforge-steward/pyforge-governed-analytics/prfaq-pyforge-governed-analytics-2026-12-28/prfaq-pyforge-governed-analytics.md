@@ -76,12 +76,11 @@ entry is off in production until the operator turns it on. If nebi fails, notebo
 
 **IF-1. What is the hardest technical problem?**
 Running everything under `restricted-v2` with no fixed UID and group 0 writable paths, including JupyterHub's spawner and Airflow's
-KubernetesExecutor in a second namespace. The admission tier proves it on MicroShift in CI before any client deploy.
+KubernetesExecutor in a second namespace. The admission tier proves it in a client test namespace on a real cluster before any client deploy; CI starts no privileged container.
 
 **IF-2. What does nobody yet know how to build?**
 Nothing fundamental; the unknowns are fit: whether the IdP issues a flat `groups` claim and supports the device grant, whether the client
-grants two namespaces, and whether CI runners allow a privileged container for MicroShift. Each has a fallback (claim mapping or a
-Keycloak overlay; the single-namespace overlay; a client test namespace).
+grants two namespaces (answered 2026-12-28: two, with the single-namespace overlay as fallback), and CI runners start no privileged container (answered 2026-12-28: admission in a client test namespace). Remaining fit: claim mapping or a Keycloak overlay.
 
 **IF-3. What are the dependencies outside this team?**
 The OCP team (namespaces, quotas), IAM (client registrations, groups), the DBA team (databases and roles), the storage team (buckets
@@ -132,8 +131,8 @@ flag, pin floors in one place, and keep the local-recipe path for lagging feedst
 
 ## Open questions
 
-- Will the client's CI allow a privileged container? (decides the admission tier's host)
-- Which test identities will IAM issue for post-deploy journeys?
+- Answered 2026-12-28: CI starts no privileged container; admission runs in a client test namespace on a real cluster.
+- Answered 2026-12-28: IAM issues one test user per role group and one client-credentials client, stored only as CI secrets.
 
 ## Assumptions
 

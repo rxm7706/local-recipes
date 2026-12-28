@@ -110,7 +110,7 @@
   {
     "id": "19-how-it-is-proven",
     "label": "How it is proven",
-    "notes": "One suite, five targets: ci, microshift, deployed-test, deployed and local. Local runs every scenario the desktop can prove. CI runs unit, contract and integration tests and the browser journeys against a test IdP. A MicroShift container proves real restricted-v2 admission of every render. deployed-test holds mutating runs. The deployed estate runs read-only journeys after every deploy. Every scenario carries its switch state, and is shown red before it goes green.",
+    "notes": "One suite, five targets: ci, microshift, deployed-test, deployed and local. Local runs every scenario the desktop can prove. CI runs unit, contract and integration tests and the browser journeys against a test IdP. A client test namespace on a real cluster proves real restricted-v2 admission of every render; CI starts no privileged container. deployed-test holds mutating runs. The deployed estate runs read-only journeys after every deploy. Every scenario carries its switch state, and is shown red before it goes green.",
     "bg": "#f3f2f2"
   },
   {
@@ -158,7 +158,7 @@
   {
     "id": "27-now-next-and-later",
     "label": "Now, next and later",
-    "notes": "Now: planned and reviewed: every capability ready, none shipped. Next: the operator approves each Story&#x27;s wording and rules on the product&#x27;s home, the version form, CI containers, test identities and each feedstock bump; then Wave 0 runs through marshal factory dispatch, behind the companion recipes. Later: agent frames and provenance.",
+    "notes": "Now: planned and reviewed: every capability ready, none shipped. Next: the remaining questionnaire is answered; CI starts no privileged container, and admission runs in a client test namespace on a real cluster. The release yes stays held until CI is green and the companion recipes pull request then this plan's pull request merge; then Wave 0 runs through marshal factory dispatch, behind the companion recipes. Later: agent frames and provenance.",
     "bg": "#f3f2f2"
   },
   {

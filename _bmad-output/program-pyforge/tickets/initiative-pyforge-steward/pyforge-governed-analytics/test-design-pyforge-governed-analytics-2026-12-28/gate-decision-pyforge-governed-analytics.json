@@ -264,7 +264,7 @@
       ],
       "coverage": "FULL",
       "missing_tags": [],
-      "text": "Every rendered manifest of the base and each overlay shall be admitted under restricted-v2 on MicroShift.",
+      "text": "Every rendered manifest of the base and each overlay shall be admitted under restricted-v2 in a client test namespace on a real cluster.",
       "prd_line": "E02-L04"
     },
     {

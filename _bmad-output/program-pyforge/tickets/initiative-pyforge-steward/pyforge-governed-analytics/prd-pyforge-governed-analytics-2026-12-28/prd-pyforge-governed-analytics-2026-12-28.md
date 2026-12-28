@@ -135,7 +135,7 @@ The operator approved the wording of all 40 v1 Stories at commit `f70651f5b`; th
 Each rule passes or fails. The bracket names the source.
 
 - **INV-1 — Zero privilege** (BRD mandate 4, ADR-04): Every workload shall be admitted under `restricted-v2` with no fixed UID, no
-  added capability and no cluster-scoped object. *Check: the admission tier (E02) admits every rendered manifest on MicroShift.*
+  added capability and no cluster-scoped object. *Check: the admission tier (E02) admits every rendered manifest in a client test namespace.*
 - **INV-2 — Zero Helm** (ADR-01): The product shall deploy with `oc apply -k` only. *Check: no `Chart.yaml`, no `helm` call in the tree.*
 - **INV-3 — No public pulls** (BRD mandate 1, 3): Every image shall come from the internal registry and every package from the JFrog
   remotes or the local channel. *Check: render scan for registry hosts; build with network limited to the mirrors.*
@@ -177,7 +177,7 @@ Eight managed services; nothing else is reached (BRD § 3.1, kept whole; researc
 | 1 | Managed PostgreSQL | Metadata, one DB per workload | TLS `verify-full` + CA bundle; least-privilege role per DB | Django `django`, nebi `nebi`, JupyterHub `jupyterhub`, Airflow `airflow`, Superset `superset`, optional `gitstore`, optional `lineage` (receiver) | `lineage` DB added for the optional receiver (E09) |
 | 2 | NetApp StorageGRID S3 | Artifacts, logs, DAGs, bundles, channel | HTTPS S3 with `AWS_CA_BUNDLE`; keys scoped per prefix | channel `conda-channel/`, zot `zot-oci/`, JupyterHub `notebooks/`, Airflow `airflow-dags/` `airflow-logs/`, OpenLineage `openlineage/`, Django `django/` | `rattler-index s3 --endpoint-url`; OL one object per event |
 | 3 | Managed Redis | Cache and Celery broker | `rediss://` + ACL | see Redis usage map | unchanged |
-| 4 | Red Hat OCP 4.x | Runtime | `oc apply -k`; namespace Roles; NetworkPolicy | every workload | MicroShift-in-container for admission proofs |
+| 4 | Red Hat OCP 4.x | Runtime | `oc apply -k`; namespace Roles; NetworkPolicy | every workload | client test namespace on a real cluster for admission proofs |
 | 5 | JFrog Artifactory | Conda, PyPI, npm, Go remotes; local channel option | HTTPS + token (`.netrc`, `GOPROXY`, `.npmrc`, pixi mirrors) | rattler-build, pixi lock, image builds | Go needs a virtual repo; remotes cache on demand |
 | 6 | GitHub Enterprise | Forge for the platform repo and user notebooks | HTTPS (OIDC/PAT) or SSH | repo, `jupyterlab-git`, DAG bundle CI | CI publishes a DAG archive for `S3ArchiveDagBundle` |
 | 7 | AutoSys | Enterprise clock | HTTPS M2M: client-credentials JWT (or mTLS) + `Idempotency-Key` | Airflow 2B directly (native HTTP job), or the optional 2C proxy | AutoSys `job_type: HTTP` (r12 compatibility) |
@@ -366,7 +366,7 @@ key is refused by name.
 1. `GOVANL-REQ-9` (`FR-107`). The harness shall run every `.feature` file against a `--target` of `ci`, `microshift`, `deployed-test`, `deployed` or `local`. *Check: `@story_227_1`.*
 2. `GOVANL-REQ-10` (`FR-108`). The harness shall report every scenario that lacks a Story, level, priority or flag-state tag, and fail the run. *Check: `@story_227_1 @negative`.*
 3. `GOVANL-REQ-11` (`FR-109`). In CI, a Keycloak realm shall stand in for the IdP with a device grant, a client-credentials client and test users in named groups. *Check: `@story_227_2`.*
-4. `GOVANL-REQ-12` (`FR-110`). Every rendered manifest of the base and each overlay shall be admitted under `restricted-v2` on MicroShift. *Check: `@story_227_3 @admission`.*
+4. `GOVANL-REQ-12` (`FR-110`). Every rendered manifest of the base and each overlay shall be admitted under `restricted-v2` in a client test namespace on a real cluster. *Check: `@story_227_3 @admission`.*
 5. `GOVANL-REQ-13` (`FR-111`). IF a manifest sets a fixed UID, privilege, a capability or a cluster-scoped kind, THEN the admission tier shall fail and name it. *Check: `@story_227_3 @negative`.*
 6. `GOVANL-REQ-14` (`FR-112`) / `GOVANL-REQ-15` (`FR-113`). A schema shall list every overlay key; the pre-apply check shall refuse a missing or malformed key by name. *Check: `@story_227_4`.*
 7. `GOVANL-REQ-16` (`FR-114`). IF an estate-specific value appears outside `deploy/overlays/estate/`, THEN the boundary check shall fail with file and line. *Check: `@story_227_4 @negative`.*
@@ -619,9 +619,9 @@ PRD line `E02-L03`. In CI, a Keycloak realm shall stand in for the IdP with a de
 
 ### FR-110: GOVANL-REQ-12 ← GOVANL-CAP-2
 
-PRD line `E02-L04`. Every rendered manifest of the base and each overlay shall be admitted under `restricted-v2` on MicroShift.
+PRD line `E02-L04`. Every rendered manifest of the base and each overlay shall be admitted under `restricted-v2` in a client test namespace on a real cluster.
 
-**Clause:** Every rendered manifest of the base and each overlay shall be admitted under restricted-v2 on MicroShift.
+**Clause:** Every rendered manifest of the base and each overlay shall be admitted under restricted-v2 in a client test namespace on a real cluster.
 
 ### FR-111: GOVANL-REQ-13 ← GOVANL-CAP-2
 
@@ -1100,9 +1100,9 @@ PRD line `E01-L09`. The product shall name GitHub private vulnerability reportin
 
 ### Decisions someone must take
 
-- **Operator:** two namespaces or one (BRD OQ-01); test identities from IAM; privileged containers on CI runners (decides admission host);
-  the CalVer tag form (answered 2026-12-28: unpadded `YYYY.M.D`, tag `pyforge-governed-analytics-2026.12.28`); Superset in Phase 1 (BRD OQ-05); feedstock bumps where conda-forge lags.
-- **Operator (steer 5 follow-ups):** whether option B (the portal as a local OIDC provider) is in v1 or follows option A; whether a
+- **Operator:** two namespaces or one (answered 2026-12-28: two namespaces, single-namespace overlay as fallback); test identities from IAM (answered 2026-12-28: one user per role group and one client-credentials client, CI secrets only); privileged containers on CI runners (answered 2026-12-28: no; admission in a client test namespace on a real cluster);
+  the CalVer tag form (answered 2026-12-28: unpadded `YYYY.M.D`, tag `pyforge-governed-analytics-2026.12.28`); Superset in Phase 1 (BRD OQ-05); feedstock bumps where conda-forge lags (held 2026-12-28; v1 builds from the local recipes of PR #61).
+- **Operator (steer 5 follow-ups):** option B stays available behind `enable_portal_local_oidc_provider`, default FALSE; option A dummy sign-in is the default; WSL2 is the only Windows path (answered 2026-12-28); whether a
   macOS CI runner is available for the desktop job.
 - **IAM:** device grant and flat `groups` (BRD OQ-02).
 - **Storage:** RWX storage class (BRD OQ-03); if absent, nebi bundles go by zot pull.
@@ -1117,7 +1117,7 @@ PRD line `E01-L09`. The product shall name GitHub private vulnerability reportin
 | nebi alpha regressions | medium | medium | catalogue only; static images work without it |
 | jhub-apps creator-permission apps | medium | high | public toggle off; share by group; review in threat model |
 | IdP lacks device grant or flat groups | medium | medium | claim mapping; Keycloak overlay |
-| CI cannot run MicroShift | medium | medium | admission tier on a client test namespace |
+| CI cannot start a privileged container | answered 2026-12-28 | high | admission tier in a client test namespace on a real cluster; CI starts no privileged container |
 | Superset regressions in 6.1 | medium | medium | pin 6.1.0; journey UJ-5 in both auth paths |
 | The desktop goes green where the estate goes red | medium | high | `@estate_only` scenarios never run locally; the same features run on `deployed` (G5); INV-13 |
 | SQLite locks under parallel tests | medium | low | `local` target runs without xdist; Airflow `parallelism` 2 |
@@ -1152,4 +1152,6 @@ PRD line `E01-L09`. The product shall name GitHub private vulnerability reportin
 
 *Approval, 2026-12-28: the operator approved all 40 v1 Stories at commit `f70651f5b`. Those Stories now read `refined: true`. Wave 3 Stories 237.1 and 238.1 stay unapproved outlines. No requirement line moves.*
 
-**Content changed:** FR register; epic-map citations; this section.
+*Chain-currency cascade (spec → PRD), 2026-12-28 remaining asks: GOVANL-REQ-12 restated so every rendered manifest is admitted under restricted-v2 in a client test namespace on a real cluster. CI starts no privileged container. Scenario count stays 155. `updated:` stays 2026-12-28.*
+
+**Content changed:** FR register; epic-map citations; GOVANL-REQ-12; this section.

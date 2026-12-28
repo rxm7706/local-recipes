@@ -38,7 +38,7 @@ src/domains/pyforge-governed-analytics/tests/
 │   ├── pages/                  # page objects (PortalHome, InventoryPage, AdminFlags, HubSpawner, AppsLauncher,
 │   │                           #   AirflowHome, SupersetHome, NebiHome, DeniedPage, DeviceApproval, ProvenancePage)
 │   └── support/                # auth.py (login_browser, device_login, client_token), flags.py, k8s.py, s3.py, timing.py
-├── admission/                  # render + apply to MicroShift or a test namespace; policy checks (fixed UID, capabilities, cluster kinds)
+├── admission/                  # render + apply in a client test namespace on a real cluster; policy checks (fixed UID, capabilities, cluster kinds)
 ├── perf/                       # k6 scripts (spawn, inventory, trigger) and thresholds from NFR-3
 └── fixtures/                   # keycloak realm export, sample data, DAGs, app, notebook, skill
 ```
@@ -78,13 +78,13 @@ fifty steps.
 | Target | Cluster | IdP | Backing services | Used by |
 |---|---|---|---|---|
 | `ci` | none, or kind for API-level checks | Keycloak container | PostgreSQL, Redis, MinIO containers | G1 |
-| `microshift` | MicroShift in a privileged container, `restricted-v2` enforced | Keycloak in-cluster | same containers | G1 admission, G3 nightly |
+| `microshift` | client test namespace on a real cluster, `restricted-v2` enforced; CI starts no privileged container | Keycloak in-cluster | same containers | G1 admission, G3 nightly |
 | `deployed-test` | the estate's test namespace | corporate IdP, test users | managed services, test DBs and buckets | G5 admission, mutating runs |
 | `deployed` | the estate | corporate IdP, test users | managed services | G5 post-deploy |
 | `local` | none: the desktop profile on `localhost` (pyforge-governed-analytics:AD-25) | dummy sign-in (option A) or the portal's local OIDC provider (option B), with the seeded identities | SQLite, local caches, folders, optional moto | G0 inner loop, the `desktop` CI job |
 
-The CI-only containers (Keycloak, MinIO, PostgreSQL, Redis, MicroShift) come from the internal registry mirror and are never part of
-any overlay (INV-4 holds for the product).
+The CI-only containers (Keycloak, MinIO, PostgreSQL, Redis) come from the internal registry mirror and are never part of
+any overlay (INV-4 holds for the product). CI starts no privileged container and does not start MicroShift.
 
 ## CI pipeline (spec)
 
@@ -93,7 +93,7 @@ any overlay (INV-4 holds for the product).
 | `verify` | PR | `make verify` | G1 |
 | `unit-contract` | PR | `pytest tests/unit tests/contract` | G1 |
 | `acceptance-ci` | PR | start Keycloak + services; `acceptance --target ci -m "P0 or P1"` | G1 |
-| `admission` | PR | start MicroShift; render each overlay; apply; check | G1 |
+| `admission` | PR | render each overlay; apply in the client test namespace; check; start no privileged container | G1 |
 | `nightly` | schedule | `--target microshift -m "P0 or P1 or P2" --reruns 1`; k6 | G3 |
 | `release-trace` | tag | bmad-tea-trace gate over the JUnit results | G4 |
 | `post-deploy` | after `make deploy` | `--target deployed -m "P0 and not mutating"` | G5 |

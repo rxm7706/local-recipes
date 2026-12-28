@@ -116,4 +116,4 @@ $RUN acceptance -- --target ci -m "story_227_2"
 
 ## Notes
 
-- Nothing is open. The Story waits for the Stories named in `after`.
+- Nothing is open. The Story waits for the Stories named in `after`. Until IAM issues the deployed test users and the client-credentials client as CI secrets, `deployed` scenarios stay unrun while `ci`, `microshift` and `local` run.

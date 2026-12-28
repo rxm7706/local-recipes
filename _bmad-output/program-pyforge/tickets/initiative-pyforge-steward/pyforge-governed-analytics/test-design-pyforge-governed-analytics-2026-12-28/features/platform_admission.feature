@@ -9,7 +9,7 @@ Feature: Admission under restricted-v2
   @story_227_3 @P0 @admission
   Scenario: ADM-01 Every rendered manifest is admitted under restricted-v2
     Given the base, the reference overlay and the estate overlay rendered with oc kustomize
-    When each is applied to MicroShift with the restricted-v2 SCC
+    When each is applied in the client test namespace with the restricted-v2 SCC
     Then every object is admitted
     And every pod reaches Ready
 
@@ -28,11 +28,11 @@ Feature: Admission under restricted-v2
     And the report names the ClusterRole
 
   @story_227_3 @P2 @admission
-  Scenario: ADM-04 The tier runs on a client test namespace when privilege is refused
-    Given a runner that refuses privileged containers
-    When the admission tier starts with --target deployed-test
+  Scenario: ADM-04 The admission tier runs in a client test namespace and CI starts no privileged container
+    Given a client test namespace on a real cluster
+    When the admission tier starts with --target microshift
     Then it applies the render to the named test namespace
-    And it reports the same checks
+    And the runner starts no privileged container
 
   @story_227_5 @P0 @security @estate_only
   Scenario: ADM-05 workload-runner pods hold no API token

@@ -206,22 +206,23 @@ visual diffs become required. **Test.** E02-L01 (GOVANL-REQ-9), E02-L02 (GOVANL-
 
 **Scope** core. **Binds** E02, NFR-11.
 **Rule.** The suite has five `--target` names: `ci`, `microshift`, `deployed-test`, `deployed` and `local`. `--target ci`: unit,
-contract, render and Keycloak-backed integration on a plain runner (kind for API-level checks). `--target microshift`: every rendered
-manifest applied to MicroShift in a privileged container, which enforces real SCCs (research Q8); IF the runner forbids privileged
-containers, THEN the same tier runs against a client test namespace. `--target deployed-test`: the estate's test namespace, for G5
+contract, render and Keycloak-backed integration on a plain runner (kind for API-level checks). `--target microshift`: cluster-level
+scenarios and every rendered manifest applied in a client test namespace on a real cluster, which enforces real SCCs; CI starts no
+privileged container and does not start MicroShift. `--target deployed-test`: the estate's test namespace, for G5
 admission and mutating runs. `--target deployed`: the same features against the estate after `make deploy`, read-only scenarios by
 default and `@mutating` only with `--allow-mutation`. CRC is not used in CI. `--target local` (steer 5, pyforge-governed-analytics:AD-25):
 the same features against the desktop profile on `localhost`, deselecting `@estate_only`, `@admission`, `@chaos` and `@deployed_only`
 and listing what it deselected; it is the developer's inner loop and never a release gate. **Amended 2026-12-28** (GA-04): the title
-and GOVANL-REQ-9 name the same five targets. **Test.** E02-L01 (GOVANL-REQ-9), E02-L04 (GOVANL-REQ-12), E14-L08 (GOVANL-REQ-77, GOVANL-REQ-78).
+and GOVANL-REQ-9 name the same five targets. **Amended 2026-12-28** (Ask 5): no privileged container in CI; admission runs in a client
+test namespace on a real cluster. **Test.** E02-L01 (GOVANL-REQ-9), E02-L04 (GOVANL-REQ-12), E14-L08 (GOVANL-REQ-77, GOVANL-REQ-78).
 
 ### pyforge-governed-analytics:AD-15 — Test identities [ADOPTED]
 
 **Scope** core (CI), overlay-default (deployed). **Binds** E02.
 **Rule.** CI runs a Keycloak realm (device grant enabled; users `ga-ds`, `ga-de`, `ga-bi`, `ga-ops`, `ga-none` in groups of the same
 names; a client-credentials client `ga-scheduler`); helpers `login_browser(user)`, `device_login(user)`, `client_token(client)`. For the
-deployed target, IAM issues test users and a client in the overlay's test group; their secrets come from the runner's vault, never the
-tree. mock-oauth2-server is not used: it lacks the device grant (research Q8). **Test.** E02-L03 (GOVANL-REQ-11).
+deployed target, IAM issues test users, one per role group, and one client-credentials client; their secrets are CI secrets only, never
+the tree and never committed. Until IAM issues them, `deployed` scenarios stay unrun while `ci`, `microshift` and `local` run. mock-oauth2-server is not used: it lacks the device grant (research Q8). **Amended 2026-12-28** (Ask 6). **Test.** E02-L03 (GOVANL-REQ-11).
 
 ### pyforge-governed-analytics:AD-16 — Overlay contract and boundary check [ADOPTED]
 
@@ -439,7 +440,7 @@ TypeScript visual-diff suite; Marquez (Wave 3 option); GPU profiles; multi-clust
 
 ## Open questions
 
-- Will the CI runners allow a privileged container (pyforge-governed-analytics:AD-14)?
+- Answered 2026-12-28 (Ask 5): CI runners start no privileged container; restricted-v2 admission runs in a client test namespace on a real cluster (pyforge-governed-analytics:AD-14).
 - Does the estate's StorageGRID tenant support the S3 calls `rattler-index s3` makes (multipart, conditional writes)?
 - Do skillsctl and nebi run without an OIDC issuer on the desktop, or do they need option B (pyforge-governed-analytics:AD-28)? Story 239.5 records the answer.
 

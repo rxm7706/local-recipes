@@ -155,7 +155,7 @@ One suite, five targets
 | Target | Runs | When |
 |---|---|---|
 | `ci` | unit, contract, integration; browser journeys against a test IdP | every pull request |
-| `microshift` | real `restricted-v2` admission of every render | every pull request where allowed; nightly |
+| `microshift` | real `restricted-v2` admission of every render in a client test namespace on a real cluster; CI starts no privileged container | every pull request where the namespace is granted; nightly |
 | `deployed-test` | mutating journeys and G5 admission in the estate's test namespace | after a deploy to that namespace |
 | `deployed` | read-only journeys after `make deploy` | after every deploy |
 | `local` | every scenario the desktop can prove; each estate-only one listed as skipped | a developer's inner loop; Linux and macOS jobs |
@@ -190,7 +190,7 @@ One suite, five targets
 
 ## What is decided, what is asked
 
-Twenty-eight decisions adopted · the operator approves the Stories, rules on the product's home, the version form, CI containers, test identities and each feedstock bump.
+The Stories are approved. The remaining questionnaire is answered. CI starts no privileged container; admission runs in a client test namespace. The release yes stays held until CI is green and the companion recipes pull request then this plan's pull request merge.
 
 <!-- herald-ledger-band -->
 

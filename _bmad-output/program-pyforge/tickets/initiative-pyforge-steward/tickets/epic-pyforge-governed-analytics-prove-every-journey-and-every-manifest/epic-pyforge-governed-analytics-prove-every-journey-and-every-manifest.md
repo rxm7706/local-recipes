@@ -38,7 +38,7 @@ Each line below, but the copy of the parent's line, binds the epic to what the P
 - GOVANL-REQ-9 (FR-107): The harness shall run every .feature file against a --target of ci, microshift, deployed-test, deployed or local. ← GOVANL-CAP-2
 - GOVANL-REQ-10 (FR-108): The harness shall report every scenario that lacks a Story, level, priority or flag-state tag, and fail the run. ← GOVANL-CAP-2
 - GOVANL-REQ-11 (FR-109): In CI, a Keycloak realm shall stand in for the IdP with a device grant, a client-credentials client and test users in named groups. ← GOVANL-CAP-2
-- GOVANL-REQ-12 (FR-110): Every rendered manifest of the base and each overlay shall be admitted under restricted-v2 on MicroShift. ← GOVANL-CAP-2
+- GOVANL-REQ-12 (FR-110): Every rendered manifest of the base and each overlay shall be admitted under restricted-v2 in a client test namespace on a real cluster. ← GOVANL-CAP-2
 - GOVANL-REQ-13 (FR-111): IF a manifest sets a fixed UID, privilege, a capability or a cluster-scoped kind, THEN the admission tier shall fail and name it. ← GOVANL-CAP-2
 - GOVANL-REQ-14 (FR-112): A schema shall list every overlay key. ← GOVANL-CAP-2
 - GOVANL-REQ-15 (FR-113): The pre-apply check shall refuse a missing or malformed overlay key by name. ← GOVANL-CAP-2
@@ -78,3 +78,7 @@ Each line below, but the copy of the parent's line, binds the epic to what the P
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md
 - design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md
 - test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md
+
+## Notes
+
+- Decision: 2026-12-28 — operator Ask 5: CI starts no privileged container; `--target microshift` talks to a client test namespace on a real cluster. GOVANL-REQ-12 is restated. Ask 6: until IAM issues the deployed identities, `deployed` scenarios stay unrun while `ci`, `microshift` and `local` run.

@@ -76,7 +76,7 @@ Filled before any code of this Story. The estate's flagd tree is out of scope (`
 | OFF state | the component not applied; `oc kustomize` of the reference overlay renders and admits without it |
 | Levels | integration: CHN-04; security: CHN-05; chaos: CHN-06 |
 | Priorities | P0: 2; P2: 1 |
-| Targets | `microshift` in CI; `deployed` after a deploy (G5) |
+| Targets | `microshift` (client test namespace); `deployed` after a deploy (G5) |
 | Identities | none (no sign-in) |
 | Features | `channel_registry.feature` |
 | Playwright | none |

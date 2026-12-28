@@ -67,7 +67,7 @@ The core names no estate: hosts, groups, buckets and claims sit in **one overlay
 
 ## Status
 
-Planned and reviewed once. Nothing is built, published or deployed until the operator approves the Stories.
+Planned and reviewed. The Stories are approved. Nothing is built, published or deployed until the operator gives the release yes, which stays held.
 
 </div>
 </div>

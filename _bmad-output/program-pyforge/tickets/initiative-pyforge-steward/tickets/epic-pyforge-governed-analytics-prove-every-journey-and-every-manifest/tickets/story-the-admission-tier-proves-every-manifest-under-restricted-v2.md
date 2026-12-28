@@ -18,14 +18,14 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Description
 
-Every render of the base and each overlay is applied to MicroShift in a container with real SCC admission; a fixed UID, privilege, a capability or a cluster-scoped kind is refused by name; a client test namespace is the fallback.
+Every render of the base and each overlay is applied in a client test namespace on a real cluster under restricted-v2; a fixed UID, privilege, a capability or a cluster-scoped kind is refused by name; CI starts no privileged container.
 
 ## Requirements
 
-- GOVANL-REQ-12 (FR-110): Every rendered manifest of the base and each overlay shall be admitted under restricted-v2 on MicroShift. ← GOVANL-CAP-2
+- GOVANL-REQ-12 (FR-110): Every rendered manifest of the base and each overlay shall be admitted under restricted-v2 in a client test namespace on a real cluster. ← GOVANL-CAP-2
 - GOVANL-REQ-13 (FR-111): IF a manifest sets a fixed UID, privilege, a capability or a cluster-scoped kind, THEN the admission tier shall fail and name it. ← GOVANL-CAP-2
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_227_3"` exits 0: ADM-01 (Every rendered manifest is admitted under restricted-v2); ADM-02 (A fixed UID is refused by name); ADM-03 (A cluster-scoped object is refused by name); ADM-04 (The tier runs on a client test namespace when privilege is refused); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m "story_227_3"` exits 0: ADM-01 (Every rendered manifest is admitted under restricted-v2); ADM-02 (A fixed UID is refused by name); ADM-03 (A cluster-scoped object is refused by name); ADM-04 (The admission tier runs in a client test namespace and CI starts no privileged container); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0.
 
 ## Acceptance criteria
 
@@ -36,7 +36,7 @@ Each criterion is a scenario of the feature file named, tagged `@story_227_3`; i
 `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/features/platform_admission.feature` · `@story_227_3 @P0 @admission`
 
 - **Given** the base, the reference overlay and the estate overlay rendered with oc kustomize
-- **When** each is applied to MicroShift with the restricted-v2 SCC
+- **When** each is applied in the client test namespace with the restricted-v2 SCC
 - **Then** every object is admitted
 - **And** every pod reaches Ready
 
@@ -58,14 +58,14 @@ Each criterion is a scenario of the feature file named, tagged `@story_227_3`; i
 - **Then** the tier fails
 - **And** the report names the ClusterRole
 
-### ADM-04 — The tier runs on a client test namespace when privilege is refused
+### ADM-04 — The admission tier runs in a client test namespace and CI starts no privileged container
 
 `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/features/platform_admission.feature` · `@story_227_3 @P2 @admission`
 
-- **Given** a runner that refuses privileged containers
-- **When** the admission tier starts with --target deployed-test
+- **Given** a client test namespace on a real cluster
+- **When** the admission tier starts with --target microshift
 - **Then** it applies the render to the named test namespace
-- **And** it reports the same checks
+- **And** the runner starts no privileged container
 
 ## Feature Flag Pre-Build Gate
 
@@ -88,7 +88,7 @@ Filled before any code of this Story. The estate's flagd tree is out of scope (`
 | OFF state | the component not applied; `oc kustomize` of the reference overlay renders and admits without it |
 | Levels | admission: ADM-01, ADM-02, ADM-03, ADM-04 |
 | Priorities | P0: 3; P2: 1 |
-| Targets | `ci` in CI; `deployed` after a deploy (G5) |
+| Targets | `microshift` (client test namespace) in CI; `deployed` after a deploy (G5) |
 | Identities | none (no sign-in) |
 | Features | `platform_admission.feature` |
 | Playwright | none |
@@ -116,4 +116,4 @@ $RUN acceptance -- --target deployed --base-url https://app.<domain> -m "story_2
 
 ## Notes
 
-- Nothing is open. The Story waits for the Stories named in `after`.
+- Nothing is open. The Story waits for the Stories named in `after`. `--target microshift` talks to a client test namespace on a real cluster. CI starts no privileged container and does not start MicroShift.

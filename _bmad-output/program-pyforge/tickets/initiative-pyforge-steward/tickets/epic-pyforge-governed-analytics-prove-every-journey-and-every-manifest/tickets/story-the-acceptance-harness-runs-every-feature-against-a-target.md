@@ -122,4 +122,4 @@ $RUN acceptance -- --target ci -m "story_227_1"
 
 ## Notes
 
-- This Story waits on 226.1 and PR #61. The harness registers `--target` of `ci`, `microshift`, `deployed-test`, `deployed` or `local` and scaffolds all 21 feature files, including `desktop_profile.feature`. Story 239.7 remains the deselection and footprint proof.
+- This Story waits on 226.1 and PR #61. The harness registers `--target` of `ci`, `microshift`, `deployed-test`, `deployed` or `local` and scaffolds all 21 feature files, including `desktop_profile.feature`. `--target microshift` talks to a client test namespace on a real cluster; CI starts no privileged container. Story 239.7 remains the deselection and footprint proof.

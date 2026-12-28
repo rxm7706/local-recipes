@@ -24,7 +24,7 @@ sources:
 The operator asked that "after you build you can also run automated user and functional tests." This design makes that the shape of
 the product: 21 Gherkin feature files hold 155 scenarios (73 P0, 62 P1, 20 P2), each owned by exactly one of the 42 Stories and tagged
 with its Story, priority, level and, for the 8 runtime flags, its flag state. One Python suite (pytest + pytest-bdd + pytest-playwright,
-pyforge-governed-analytics:AD-13) runs them against five targets (pyforge-governed-analytics:AD-14): `ci`, `microshift` (real `restricted-v2` admission),
+pyforge-governed-analytics:AD-13) runs them against five targets (pyforge-governed-analytics:AD-14): `ci`, `microshift` (cluster-level scenarios and real `restricted-v2` admission in a client test namespace on a real cluster; CI starts no privileged container),
 `deployed-test` (the estate's test namespace), `deployed` (the estate, after `make deploy`) and `local` (the desktop profile, the
 developer's inner loop; operator steer 5). The Wave 0 Story 227.1 scaffolds the harness before any service Story starts, and every
 service Story is built red first against its scenarios.
@@ -39,8 +39,8 @@ or an environment variable.
 
 | Id | Need | Owner | Fallback |
 |---|---|---|---|
-| TB-1 | A CI runner that may start a privileged container (MicroShift) | operator / CI admins | client test namespace (ADM-04) |
-| TB-2 | IAM-issued test users and a client-credentials client for `deployed` | IAM via operator | `deployed` runs read-only scenarios only |
+| TB-1 | A client test namespace on a real cluster for `restricted-v2` admission | operator / CI admins | none; CI starts no privileged container. Until the namespace is granted, admission stays unrun; `ci` and `local` still run |
+| TB-2 | IAM-issued test users, one per role group, and one client-credentials client for `deployed`, stored only as CI secrets, never committed | IAM via operator | until issued, `deployed` stays unrun while `ci`, `microshift` and `local` run |
 | TB-3 | A test bucket and database per run on `microshift` | storage / DBA | MinIO and PostgreSQL containers on `microshift` only, never in the estate |
 | TB-4 | An admin API to set flags in non-production | dev (Story 231.1) | env override on `ci` |
 
@@ -87,11 +87,11 @@ Score = probability (1–3) × impact (1–3); ≥ 6 is high and gets P0 scenari
 | Security | `@security` | isolation, auth negatives, secrets | all |
 | Accessibility | `@a11y` | WCAG 2.2 AA by axe | `microshift`, `deployed` |
 | Chaos | `@chaos` | a pod killed mid-journey | `microshift`, weekly on `deployed` test namespace |
-| Admission | `@admission` | `restricted-v2` admission of every render | `microshift` (or client test namespace) |
+| Admission | `@admission` | `restricted-v2` admission of every render | `microshift` (client test namespace on a real cluster; CI starts no privileged container) |
 
 ## Coverage plan
 
-**System level.** P0 = 73 (every P0 runs on every PR on `ci`/`microshift` and after every deploy on `deployed`); P1 = 62 (every PR where
+**System level.** P0 = 73 (every P0 runs on every PR on `ci`/`microshift`, with admission in the client test namespace, and after every deploy on `deployed`); P1 = 62 (every PR where
 the target allows; nightly otherwise); P2 = 20 (nightly); P3 = 0 (none needed yet; exploratory sessions per release instead).
 
 **Per epic.**
@@ -168,9 +168,9 @@ over the same features.
 
 | Gate | When | Passes when |
 |---|---|---|
-| G1 PR | every PR to the product folder | unit, contract, render, boundary, floors pass; all P0 and P1 on `ci` pass; admission tier on `microshift` passes |
+| G1 PR | every PR to the product folder | unit, contract, render, boundary, floors pass; all P0 and P1 on `ci` pass; admission tier on `microshift` in the client test namespace passes |
 | G2 Story `built` | before a Story moves to `built` | its scenarios were shown red before its change, and are green; its flag matrix is green both ways |
-| G3 Nightly | nightly on `microshift` | all P0–P2 pass; flake rate ≤ 2%; k6 profile within NFR-3 |
+| G3 Nightly | nightly on `microshift` (client test namespace; CI starts no privileged container) | all P0–P2 pass; flake rate ≤ 2%; k6 profile within NFR-3 |
 | G4 Release | before publication | trace gate (bmad-tea-trace): P0 coverage 100%, P1 ≥ 90% (minimum 80%), overall ≥ 80%; NFR assessment has no FAIL; Story 227.6 rehearsal signed; Story 236.2 prepares the tag, image promotion and the `oc apply -k` runbook |
 | G5 Post-deploy | after each `make deploy` | P0 on `deployed` pass; admission report clean; inventory shows 100% of pods listed |
 | G0 Inner loop | on a developer's computer, and the `desktop` CI job (Linux, macOS) on PRs touching E14 | `dev-test` green on `local`; footprint within NFR-13; never a release gate |
@@ -188,7 +188,7 @@ RUN="pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pi
 $RUN verify                                      # boundary, floors, render, lint (make verify)
 $RUN test                                        # unit and contract
 $RUN acceptance -- --target ci -m "P0 or P1"
-$RUN admission -- --target microshift            # restricted-v2 admission of every render
+$RUN admission -- --target microshift            # restricted-v2 admission of every render in the client test namespace
 
 # one Story, both flag states (G2)
 $RUN acceptance -- --target ci -m "story_231_3 and flag_on"
@@ -221,5 +221,6 @@ Reports: JUnit and HTML under `src/domains/pyforge-governed-analytics/.reports/<
 
 ## Open items
 
-- TB-1 and TB-2 (operator).
+- TB-1 answered 2026-12-28: no privileged container on CI; admission in a client test namespace on a real cluster.
+- TB-2 answered 2026-12-28: IAM issues the deployed identities as CI secrets; until issued, `deployed` stays unrun.
 - Whether the estate wants a P3 exploratory charter per release recorded in the result file (proposed: yes).

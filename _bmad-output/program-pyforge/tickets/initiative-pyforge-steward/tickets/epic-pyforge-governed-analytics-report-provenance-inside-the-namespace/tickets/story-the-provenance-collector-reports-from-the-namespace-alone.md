@@ -97,4 +97,4 @@ $RUN acceptance -- --target deployed --base-url https://app.<domain> -m "story_2
 
 ## Notes
 
-- Nothing is open. The Story waits for the operator’s approval of its wording and for the Stories named in `after`.
+- Nothing is open. The Story waits for the operator’s approval of its wording and for the Stories named in `after`. Admission runs `--target microshift` against a client test namespace on a real cluster; CI starts no privileged container.
