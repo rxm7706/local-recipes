@@ -58,13 +58,15 @@ root. `main()` is the sole owner of the exit code (canopy:AD-8): a duty returns 
 `sys.exit()`. A duty whose kill switch is off stays listed in `--help`, marked `[disabled: flag … is off]`, and exits
 2 (spec-feature-flag-governance:FTFLAG-CAP-7).
 
-Every leaf takes `--json` and its twin `--format json` (spec-pyforge-unifying-strategy:UNIFY-CAP-5, steward Story
-22.9); `steward ledger-query` and `steward glass export` keep a `--format` of their own choices and take `--json`
-beside it. Under either spelling a verb prints the data its text prints as one JSON object on stdout, and anything a
-child process prints goes to stderr. A failed verb prints one line on stderr instead, `{"tool": "steward", "error":
-"DutyFailed", "message": <its text>}` (`"FlagOff"` for a kill switch that is off), with its exit code; a failing
-verdict (findings, a mismatch, a red or failed run it reports on) prints its object on stdout with the failing exit
-code.
+Every leaf but `keys exec`, whose output is its child's, takes `--json` and its twin `--format json`
+(spec-pyforge-unifying-strategy:UNIFY-CAP-5, steward Story 22.9); `steward ledger-query` and `steward glass export` keep
+a `--format` of their own choices and take `--json` beside it. Under either spelling a verb prints the data its text
+prints as one JSON object on stdout, and anything a child process prints goes to stderr. A failed verb prints one line
+on stderr instead, `{"tool": "steward", "error": "DutyFailed", "message": <its text>}`, or its own failure object on
+that one line where it has one (the `load`, `passport`, `quarantine` and `glass` verbs), with its exit code;
+`"FlagOff"` names a kill switch that is off, and `"FlagConfigError"` a flags tree that cannot be read. A failing
+verdict (findings, a mismatch, a red or failed run it reports on, `deploy nic` and `sync reconcile` among them) prints
+its object on stdout with the failing exit code.
 
 | Verb path | Flags | Arguments | Capability | What it does |
 |---|---|---|---|---|

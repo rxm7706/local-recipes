@@ -59,7 +59,7 @@ from urllib.parse import quote, urlparse
 import yaml
 from pyforge.core.flags import FlagConfigError, read_boolean
 
-from .interfaces import DutyResult, render
+from .interfaces import DutyResult, render, verdict_details
 from .keys import HostScopedCredential, http_bridge, repo_root, resolve_headers
 
 _logger = logging.getLogger(__name__)
@@ -2104,4 +2104,5 @@ class SyncDuty:
             "message": result.summary,
             **result.details,
         }
-        return DutyResult(ok=result.ok, summary=render(ns, result.summary, payload), details=result.details)
+        details = {**result.details, **verdict_details(ns)}
+        return DutyResult(ok=result.ok, summary=render(ns, result.summary, payload), details=details)

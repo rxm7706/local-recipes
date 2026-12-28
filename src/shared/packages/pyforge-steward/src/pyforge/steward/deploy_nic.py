@@ -38,7 +38,7 @@ from typing import Any, Protocol
 
 import yaml
 
-from .interfaces import DutyResult, json_requested, render
+from .interfaces import DutyResult, json_requested, render, verdict_details
 
 NKP_DEPLOY_FLAG = "pyforge.steward.nkp_deploy"
 NKP_GITOPS_BRANCH_FLAG = "pyforge.steward.nkp_gitops_branch"
@@ -686,4 +686,5 @@ def run_deploy_nic(ns: Any) -> DutyResult:
         "seconds": record["seconds"],
         "message": result.summary,
     }
-    return DutyResult(ok=result.ok, summary=render(ns, result.summary, payload), details=result.details)
+    details = {**result.details, **verdict_details(ns)}
+    return DutyResult(ok=result.ok, summary=render(ns, result.summary, payload), details=details)

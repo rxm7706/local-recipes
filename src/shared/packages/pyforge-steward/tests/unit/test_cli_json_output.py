@@ -78,6 +78,36 @@ def test_a_kill_switch_refusal_under_json_is_one_json_line_and_its_text_is_uncha
     assert out == "" and err.splitlines()[-1] == f"steward: {payload['message']}"
 
 
+@pytest.mark.parametrize("spelling", [("--json",), ("--format", "json"), ("--format=json",)])
+def test_a_bad_flag_environment_under_json_is_one_json_line_and_its_text_is_unchanged(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], spelling: tuple[str, ...]
+) -> None:
+    monkeypatch.setenv("PYFORGE_ENVIRONMENT", "no-such-environment")
+    code, out, err = _run(["budget", "check", *spelling], capsys)
+    assert (code, out) == (cli.EXIT_USAGE, "")
+    payload = _error_line(err)
+    assert payload["tool"] == "steward" and payload["error"] == "FlagConfigError"
+    assert "no-such-environment" in str(payload["message"])
+
+    code, out, err = _run(["budget", "check"], capsys)
+    assert (code, out) == (cli.EXIT_USAGE, "")
+    assert err == f"steward: {payload['message']}\n"
+
+
+@pytest.mark.parametrize("spelling", SPELLINGS)
+def test_a_failed_ledger_query_under_json_is_one_json_line_on_stderr(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], spelling: tuple[str, ...]
+) -> None:
+    failed = DutyResult(ok=False, summary="ledger-query: cannot read the ledger")
+    monkeypatch.setattr(type(cli.resolve_duty("ledger-query")), "run", lambda _self, _ns: failed)
+    code, out, err = _run(["ledger-query", *spelling], capsys)
+    assert (code, out) == (cli.EXIT_FAILED, "")
+    assert _error_line(err) == {"tool": "steward", "error": "DutyFailed", "message": failed.summary}
+
+    code, out, err = _run(["ledger-query"], capsys)
+    assert (code, out, err) == (cli.EXIT_FAILED, "", f"{failed.summary}\n")
+
+
 # --- keys ---------------------------------------------------------------------------------------------------------
 
 
@@ -170,6 +200,18 @@ def test_keys_audit_json_names_each_scan_and_the_text_prints_the_same(
     code, out, _ = _run(argv, capsys)
     assert code == 0
     assert out == f"[secrets] clean: {tmp_path}\n"
+
+
+@pytest.mark.parametrize("spelling", SPELLINGS)
+def test_keys_audit_json_without_a_scan_names_no_scan(
+    capsys: pytest.CaptureFixture[str], spelling: tuple[str, ...]
+) -> None:
+    code, out, _ = _run(["keys", "audit", *spelling], capsys)
+    assert code == 0
+    assert _one_object(out) == {"ok": True, "drift": None, "secrets": None, "inventory": None}
+
+    code, out, _ = _run(["keys", "audit"], capsys)
+    assert (code, out) == (0, "keys audit: pass --drift and/or --secrets <path>\n")
 
 
 def test_keys_audit_json_findings_are_its_object_on_stdout_with_exit_1(capsys: pytest.CaptureFixture[str]) -> None:
@@ -548,16 +590,21 @@ def test_deploy_nic_json_names_the_run_and_only_its_redacted_line(
     assert out == f"{message}\n"
 
 
-def test_a_failed_nic_run_under_json_is_its_object_on_stderr_with_nics_exit_code(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+@pytest.mark.parametrize("spelling", SPELLINGS)
+def test_a_failed_nic_run_under_json_is_its_object_on_stdout_with_nics_exit_code(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], spelling: tuple[str, ...]
 ) -> None:
     _fake_nic(tmp_path, monkeypatch, 3, "final error\n")
-    code, out, err = _run(["deploy", "nic", "validate", "-f", str(_nic_config(tmp_path)), "--json"], capsys)
-    assert code == 3
-    assert out == ""
-    payload = json.loads(err)
+    argv = ["deploy", "nic", "validate", "-f", str(_nic_config(tmp_path))]
+    code, out, err = _run([*argv, *spelling], capsys)
+    assert (code, err) == (3, "")
+    payload = _one_object(out)
     assert payload["ok"] is False and payload["exit"] == 3
     assert payload["message"] == "deploy nic validate: nic validate exited 3: final error"
+
+    code, out, err = _run(argv, capsys)
+    assert (code, out) == (3, "")
+    assert err == f"{payload['message']}\n"
 
 
 # --- sync ----------------------------------------------------------------------------------------------------------
@@ -642,6 +689,32 @@ def test_sync_reconcile_schedule_json_lists_the_candidates(
     assert out == "sync reconcile --schedule: 0 candidates, 0 ok, 0 failed\n"
 
 
+@pytest.mark.parametrize("spelling", SPELLINGS)
+def test_a_failed_sync_reconcile_under_json_is_its_object_on_stdout_with_exit_1(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], spelling: tuple[str, ...]
+) -> None:
+    config = tmp_path / "sync-config.yaml"
+    config.write_text(_SYNC_CONFIG, encoding="utf-8")
+    failed = DutyResult(
+        ok=False, summary="sync reconcile: jira write failed: 500", details={"decision": "push_to_jira"}
+    )
+    monkeypatch.setattr("pyforge.steward.sync.reconcile", lambda **_k: failed)
+    argv = ["sync", "reconcile", "--github-item", "ITEM_1", "--config", str(config)]
+    code, out, err = _run([*argv, *spelling], capsys)
+    assert (code, err) == (cli.EXIT_FAILED, "")
+    assert _one_object(out) == {
+        "trigger": "single",
+        "dry_run": False,
+        "ok": False,
+        "message": "sync reconcile: jira write failed: 500",
+        "decision": "push_to_jira",
+    }
+
+    code, out, err = _run(argv, capsys)
+    assert (code, out) == (cli.EXIT_FAILED, "")
+    assert err == "sync reconcile: jira write failed: 500\n"
+
+
 # --- load, passport, quarantine and glass export: the parent's --json, now on the leaf too ------------------------
 
 
@@ -656,6 +729,11 @@ def stub_vendor_rows(monkeypatch: pytest.MonkeyPatch) -> None:
 
 _PARENT_AND_LEAF = [
     (["load", "--json", "inbound"], ["load", "inbound"], ["--file", "missing.csv", "--waybill", "w1"]),
+    (
+        ["load", "--json", "outbound"],
+        ["load", "outbound"],
+        ["--file", "missing.csv", "--waybill", "w1", "--slice", "s1", "--signer", "ops"],
+    ),
     (["passport", "--json", "mint"], ["passport", "mint"], ["--vendor-id", "acme"]),
     (["quarantine", "--json", "shelf"], ["quarantine", "shelf"], []),
     (["glass", "--json", "export"], ["glass", "export"], []),
@@ -679,6 +757,23 @@ def test_the_leaf_spelling_prints_what_the_parent_flag_prints(
     assert got == expected
     code, out, err = got
     json.loads(out or err)
+
+
+@pytest.mark.parametrize("verb", ["inbound", "outbound"])
+@pytest.mark.parametrize("spelling", SPELLINGS)
+def test_a_failure_that_is_already_an_object_is_that_object_on_one_stderr_line(
+    capsys: pytest.CaptureFixture[str], verb: str, spelling: tuple[str, ...]
+) -> None:
+    rest = ["--file", "missing.csv", "--waybill", "w1"]
+    if verb == "outbound":
+        rest += ["--slice", "s1", "--signer", "ops"]
+    code, out, err = _run(["load", verb, *rest, *spelling], capsys)
+    assert (code, out) == (cli.EXIT_FAILED, "")
+    assert len(err.splitlines()) == 1
+    payload = json.loads(err)
+    assert set(payload) == {"ok", "message"} and payload["ok"] is False
+    assert str(payload["message"]).startswith(f"load {verb}: ")
+    assert str(payload["message"]).endswith("missing.csv: not found")
 
 
 @pytest.fixture

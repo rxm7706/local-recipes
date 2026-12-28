@@ -2112,16 +2112,23 @@ def _json_error(error: str, message: str) -> str:
     return json.dumps({"tool": "steward", "error": error, "message": message})
 
 
-def _is_json(text: str) -> bool:
+def _failure_line(summary: str) -> str:
+    """A failure under JSON as one stderr line: a summary that is already an object, compacted; text, wrapped."""
     try:
-        json.loads(text)
+        return json.dumps(json.loads(summary))
     except ValueError:
-        return False
-    return True
+        return _json_error("DutyFailed", summary)
+
+
+def _json_in_tokens(tokens: Sequence[str]) -> bool:
+    """Whether the raw argv asks for JSON: a flags error arrives before the parser has read it."""
+    pairs = zip(tokens, [*tokens[1:], ""], strict=True)
+    return any(t in ("--json", "--format=json") or (t == "--format" and nxt == "json") for t, nxt in pairs)
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     json_out = False
+    tokens: list[str] = []
     try:
         tokens = sys.argv[1:] if argv is None else list(argv)
         parser = _build_parser_for(tokens)
@@ -2141,8 +2148,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             # read was partial (`ci status --json`, Story 103.7).
             to_stdout = result.ok or result.details.get("summary_stream") == "stdout"
             summary = result.summary
-            if json_out and not result.ok and not _is_json(summary):
-                summary = _json_error("DutyFailed", summary)
+            if json_out and not to_stdout:
+                summary = _failure_line(summary)
             print(summary, file=sys.stdout if to_stdout else sys.stderr)
         # A duty never calls sys.exit() (AD-8) — but it may name a specific
         # documented exit code (e.g. budget.EXIT_BUDGET_NOT_CONFIGURED) via
@@ -2179,7 +2186,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         # A bad PYFORGE_ENVIRONMENT or flag-overlays.json (Story 76.1): `build_parser` reads a
         # flag for `keys exec`'s help, so this arrives before any verb runs. The named message
         # and the same usage code, never a traceback and exit 70.
-        print(f"steward: {exc}", file=sys.stderr)
+        print(
+            _json_error("FlagConfigError", str(exc)) if _json_in_tokens(tokens) else f"steward: {exc}", file=sys.stderr
+        )
         return EXIT_USAGE
     except Exception:  # noqa: BLE001 — deliberate boundary
         import traceback

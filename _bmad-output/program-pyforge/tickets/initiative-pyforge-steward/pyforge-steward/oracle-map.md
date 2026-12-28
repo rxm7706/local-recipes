@@ -92,7 +92,7 @@ same change.
 | STEWRD-CAP-51 | — | none | — | No test runs a pipeline phase against a mirror; the claim rests on its 2026-09-09 shipped marker. |
 | STEWRD-CAP-52 | — | none | — | A recorded document, `vocabulary-map.md`; no test reads it. |
 | STEWRD-CAP-53 | `frames.py` | live-tree | `unit/test_frame_preflight.py` | |
-| STEWRD-CAP-54 | `track.py`, `cli.py`, `data/track.schema.json` | live-tree | `unit/test_track.py` | |
+| STEWRD-CAP-54 | `track.py`, `cli.py`, `data/track.schema.json` | package, live-tree | `unit/test_track.py`, `unit/test_track_readers.py` | |
 | STEWRD-CAP-55 | `guards.py`, `cli.py` | live-tree | `unit/test_guards.py` | |
 | STEWRD-CAP-56 | — | script | `recipes/nebari-infrastructure-core/recipe.yaml` | A green local build ends the task. |
 | STEWRD-CAP-57..STEWRD-CAP-61 | `sync.py`, `cli.py` | package, live-tree, attended | `unit/test_sync_config.py`, `unit/test_sync_duty.py`, `unit/test_sync_reconcile_propagation.py`, `unit/test_sync_retry.py`, `unit/test_sync_github_only_marker.py` | STEWRD-CAP-57's run against a live board and a live Jira project is the operator's. |
