@@ -9,4 +9,4 @@ Minting a Story under an epic whose ticket reads status: done (the fix-forward p
 **Why:** doctor Story 30.7 under Epic 30 (pull request 60, 2026-12-28): the coverage gate stayed red from the mint until review 2 passed.
 **How to apply:** expect that one red while the Story is open; run the coverage gate and the full preflight only after the result file reads done, and never push between.
 
-Enforcement: detector — test_epics_status_tracks_the_ledger
+Enforcement: detector — src/shared/packages/pyforge-doctor/tests/meta/test_epics_status_tracks_the_ledger.py
