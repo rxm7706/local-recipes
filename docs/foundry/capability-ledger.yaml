@@ -1330,6 +1330,22 @@ capabilities:
     mode: rebuild
     state: planned
     note: built by doctor Story 91.1 (done 2026-12-26); modes.md rule 10
+  - id: DOCTOR-CAP-119
+    spec: pyforge-doctor
+    station: pyforge-doctor
+    heading: Doctor shall name each Story cover that its own initiative declares and its epic does not cover
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+    mode: rebuild
+    state: planned
+    defaulted: "2026-12-28"
+  - id: DOCTOR-CAP-120
+    spec: pyforge-doctor
+    station: pyforge-doctor
+    heading: WHEN a requirement line is about to be written, the Product Owner shall run Doctor's specification linter on the initiative ticket first
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+    mode: rebuild
+    state: planned
+    defaulted: "2026-12-28"
   - id: CHNSTN-CAP-1
     spec: one-chain-per-station
     station: governance

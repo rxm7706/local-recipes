@@ -646,3 +646,10 @@ slug = "epic-two-checks-hold-the-ruled-names-and-the-dated-records"
 title = "Two checks hold the ruled names and the dated records (DOCTOR-CAP-117, DOCTOR-CAP-118)"
 description = "Minted 2026-12-26 from the station Dream's entry of that date, \"A rename is held by a check, and a dated record keeps its words\"."
 covers = ["DOCTOR-CAP-117", "DOCTOR-CAP-118"]
+
+[[epic]]
+id = 92
+slug = "epic-a-story-cover-sits-in-its-epic-and-a-mint-runs-the-linter"
+title = "A Story cover sits in its epic, and a mint runs the linter (DOCTOR-CAP-119, DOCTOR-CAP-120)"
+description = "Minted 2026-12-28 from the station Dream's entry of that date, \"A Story's covers sit inside its epic's covers, and a mint runs the specification linter first\"."
+covers = ["DOCTOR-CAP-119", "DOCTOR-CAP-120"]
