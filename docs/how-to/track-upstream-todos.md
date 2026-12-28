@@ -83,8 +83,9 @@ item stays `proposed` or `drafted` and its `evidence` carries its progress.
 
 ## The nodejs 26 blocker list
 
-The estate stays on nodejs 24 until the packages that hold it move. Each blocker is one registry item with
-`source: finding:nodejs-26-lts`; its `evidence` says what holds it and its `target` names who can clear it. List them:
+The estate moved to nodejs 26 on 2026-12-27; `local-recipes` stays on its lab pin. Each package that held the estate
+is one registry item with `source: finding:nodejs-26-lts`; its `evidence` says what held it and its `target` names who
+can clear it, and it stays proposed until the operator resolves or retires it. List them:
 
 ```bash
 grep -B2 'source: finding:nodejs-26-lts' docs/foundry/upstream-todos.yaml

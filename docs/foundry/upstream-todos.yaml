@@ -136,10 +136,10 @@ items:
     date: 2026-10-10
     history: []
 
-  # What holds the estate on nodejs 24 (`source: finding:nodejs-26-lts`). The estate moves to the 26.x LTS line
-  # once every item below is resolved or retired; how to re-check them: docs/how-to/track-upstream-todos.md
-  # § The nodejs 26 blocker list. Re-measured 2026-12-27. Estate environments lock Python 3.14.11 and nodejs 24.24.0.
-  # local-recipes stays on Python 3.14.10 and nodejs 24.22.3. An item that no longer holds the estate stays proposed
+  # What held the estate on nodejs 24 (`source: finding:nodejs-26-lts`). Re-measured 2026-12-27: with codegraph 1.6.7
+  # build 1, marp-cli 4.5.1 and PostgreSQL 17.12 build 2 on conda-forge, the estate locks nodejs 26.15.1 and Python
+  # 3.14.11, and the osx-arm64 minimum is macOS 26.0 (operator ruling 2026-12-27, pull request 60). How to re-check:
+  # docs/how-to/track-upstream-todos.md § The nodejs 26 blocker list. local-recipes stays on Python 3.14.10 and nodejs 24.22.3. An item that no longer holds the estate stays proposed
   # until the operator resolves or retires it.
   - id: node26-marp-cli
     title: marp-cli 4.5.1 is on conda-forge for nodejs 24 and 26; the 2026-12-21 "no nodejs 26 build" hold is gone
@@ -149,6 +149,7 @@ items:
       - the estate guild floor is marp-cli >=4.5.1 and locks 4.5.1 on nodejs 24.24.0; local-recipes stays on marp-cli 4.2.3 while its nodejs is 24.22.3
       - Marp itself runs on nodejs 26 since 4.4.0 (https://github.com/marp-team/marp-cli/issues/737)
       - this item no longer holds the estate on nodejs 24; the operator resolves or retires it
+      - 2026-12-27: the estate locks marp-cli 4.5.1's nodejs 26 build on nodejs 26.15.1
     target:
       tracker: github
       repo: conda-forge/marp-cli-feedstock
@@ -173,6 +174,7 @@ items:
       - this lock still holds codegraph 1.6.7 build 0 on linux-64 (pyforge-guild, local-recipes and pyforge-foundry-full); that build requires nodejs >=24.22.3,<25.0a0
       - this repository pins codegraph on linux-64 only, so the missing osx build does not by itself hold an environment this lock solves; a nodejs 26 move still needs the lock to take build 1
       - codegraph 1.6.7 package.json engines.node was ">=20.0.0 <25.0.0" before the feedstock patch; a local patched rebuild on linux-64 ran init, status, query, callers and files on nodejs 26.15.1
+      - 2026-12-27: the estate lock takes codegraph 1.6.7 build 1 on linux-64 with nodejs 26.15.1; this item no longer holds the estate
     target:
       tracker: github
       repo: conda-forge/codegraph-feedstock
@@ -255,14 +257,15 @@ items:
     history: []
 
   - id: node26-pymupdf-macos
-    title: pymupdf holds local-recipes on osx-arm64; the fitting mupdf builds need macOS 15 and the minimum is 14.5
+    title: pymupdf held local-recipes on osx-arm64; the fitting mupdf builds need macOS 15, and the minimum was 14.5 until 2026-12-27
     source: finding:nodejs-26-lts
     evidence:
       - pymupdf needs mupdf; once zstd is 1.6 the newer mupdf and mesalib builds want __osx >=15.0
-      - pixi.toml declares osx-arm64-min with macos = "14.5"
+      - pixi.toml declared osx-arm64-min with macos = "14.5"
       - local-recipes locks pymupdf 1.28.0 and mupdf 1.28.0 on osx-arm64-min, and pymupdf 2.3 on linux-64 and win-64
       - measured 2026-12-27 on osx-arm64-min, pymupdf, and ppt-master which needs it, is an independent hold on both the lab Python 3.14.11 raise and the lab nodejs 24.24.0 raise
       - only local-recipes is held; a macOS 15 minimum clears this item too
+      - 2026-12-27: pixi.toml now declares osx-arm64-min with macos = "26.0"; local-recipes still holds Python 3.14.10 and nodejs 24.22.3 for the dbt and google-cloud-bigquery items
     target:
       tracker: github
       repo: conda-forge/mesalib-feedstock
