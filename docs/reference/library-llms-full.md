@@ -37,7 +37,7 @@ steward Story 173.1),
 now resolve from conda-forge and their SelfExplainML
 channel pins are gone) and 2026-10-10 (Story 67.9: conda-recipe-manager + dbt-core catalog entries — crm click cap >=8.2.1,<=8.4.1, feedstock PR #46, feedstock PR #44 closed unmerged 2026-09-01, sbom-crm-click-cap; prose only, `llms-full-check` unchanged) and 2026-11-13 (scribe Story 31.4: § 1a's `tornado` entry removed as a ghost — atlas Story 48.3 deleted `pyforge/atlas/views/` and dropped `bokeh`, `tornado` and `starlette` from atlas's nested manifest and `pyproject.toml`; `bokeh` keeps its § 8 entry for the envs that still list it, and the catalog carries no `starlette` entry to reword). Channels:
 conda-forge + SelfExplainML.
-> Platforms: linux-64, win-64, osx-arm64 (macOS >= 14.5 "Sonoma" floor, required by mlx).
+> Platforms: linux-64, win-64, osx-arm64 (macOS >= 26.0 "Tahoe" floor; mlx itself needs 14.5 or newer).
 
 > Version-floor re-sync: run `python scripts/llms_full_check.py --fix-floors` (deterministic; 2026-10-13). Prose stays hand-written; undocumenteds and ghosts still require a human.
 > Version-floor re-sync: run `python scripts/llms_full_check.py --fix-floors` (deterministic; 2026-12-04). Prose stays hand-written; undocumenteds and ghosts still require a human.
@@ -122,7 +122,7 @@ Everything runs through pixi environments. Nothing here is installed globally.
   1.0 (steward Story 162.1: dagster-dg-core 1.13.28 asks `<0.16,!=0.13.3`), so the estate resolves 0.15.x.
 - Line pins: `django 5.2.x` (LTS), `wagtail 8.x` (the newest the django <6 cap allows;
   coderedcms, which capped it below 8, left the estate 2026-12-04), `channels 4.x`,
-  `daphne 4.x`, `nodejs 24.24.0` (one estate version, the `node` feature; `local-recipes` holds 24.22.3 on `lab-node`).
+  `daphne 4.x`, `nodejs 26.15.1` (one estate version, the `node` feature; `local-recipes` holds 24.22.3 on `lab-node`).
 - `pydantic` is not pinned directly in root `pixi.toml` — it is present transitively in
   `local-recipes` (pydantic-ai, fastmcp, agno, etc. all pull pydantic v2) **and** is a
   direct run-dep of `pyforge-atlas`'s and `pyforge-scribe`'s own nested `pixi.toml`
@@ -152,7 +152,7 @@ is in its own `spec-kit` feature, which every one of those environments composes
   (moved from `local-recipes`, one declaration), so it reaches the laptop SBOM.
 - **uv** (>=0.13.9) — Rust-based, very fast pip/pip-tools replacement: `uv pip install`,
   `uv venv`, `uv pip compile` for lock-style resolution.
-- **nodejs** (>=26.15.1) — `node` / `npm` / `npx`; runtime for the JS tools below. Declared once, in the `node` feature every estate environment that carries nodejs composes (steward Story 149.2): the newest 24.x LTS release, inside the operator's range `>=24.19.0,<27.0,!=25.*`. `local-recipes` holds 24.22.3 on `lab-node`. Guild `marp-cli` is `>=4.5.1` on this nodejs; the lab floor stays `>=4.2.3`.
+- **nodejs** (>=26.15.1) — `node` / `npm` / `npx`; runtime for the JS tools below. Declared once, in the `node` feature every estate environment that carries nodejs composes (steward Story 149.2): the newest 26.x LTS release, inside the operator's range `>=24.19.0,<27.0,!=25.*`. `local-recipes` holds 24.22.3 on `lab-node`. Guild `marp-cli` is `>=4.5.1` on this nodejs; the lab floor stays `>=4.2.3`.
 - **gh** (>=2.108.0) — GitHub CLI: PRs, issues, releases, `gh api` for raw REST/GraphQL,
   `gh pr checks`, workflow dispatch. The repo's primary GitHub automation surface.
 - **gitpython** (>=3.2.1) — `import git`; programmatic Git (repos, diffs, commits,
