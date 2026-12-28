@@ -42,6 +42,7 @@ STATION_DECKS = (
     "pyforge-atlas",
     "pyforge-doctor",
     "pyforge-genesis",
+    "pyforge-governed-analytics",
     "pyforge-herald",
     "pyforge-marshal",
     "pyforge-mason",
@@ -141,7 +142,7 @@ def test_the_surface_group_states_the_present(group: str) -> None:
 
 
 def test_every_station_deck_is_held() -> None:
-    """The ten station decks are exactly the ``presentations/pyforge-*`` decks."""
+    """The eleven decks of the family are exactly the ``presentations/pyforge-*`` decks."""
     on_disk = sorted(p.name for p in (_repo_root() / "presentations").glob("pyforge-*") if p.is_dir())
     assert on_disk == sorted(STATION_DECKS)
 

@@ -4,15 +4,16 @@ paginate: false
 size: 16:9
 title: Governed Analytics — Infographic
 style: |
-  section { background:#f3f2f2; color:#201e1d; font-family:'Archivo',Arial,Helvetica,sans-serif; font-size:17px; padding:36px 48px; }
-  h1 { letter-spacing:-0.02em; color:#201e1d; margin:0 0 .2em; font-size:1.9em; }
-  h2 { letter-spacing:-0.01em; color:#c22a10; margin:.4em 0 .2em; font-size:1.05em; text-transform:uppercase; }
+  section { background:#f3f2f2; color:#201e1d; font-family:'Archivo',Arial,Helvetica,sans-serif; font-size:15px; line-height:1.35; padding:26px 40px 22px; justify-content:flex-start; }
+  h1 { letter-spacing:-0.02em; color:#201e1d; margin:0 0 .15em; font-size:1.75em; }
+  h2 { letter-spacing:-0.01em; color:#c22a10; margin:.45em 0 .2em; font-size:1em; text-transform:uppercase; }
+  p { margin:.3em 0; }
   strong { color:#c22a10; }
   code { background:#eae9e9; color:#c22a10; padding:0 .25em; }
-  table { font-size:.74em; border-collapse:collapse; width:100%; }
+  table { display:table; font-size:.74em; border-collapse:collapse; width:100%; margin:0; }
   th { background:#201e1d; color:#f3f2f2; text-align:left; }
-  th,td { border:1px solid #d3d0cf; padding:3px 7px; }
-  .cols { display:grid; grid-template-columns:1.15fr 1fr; gap:28px; }
+  th,td { border:1px solid #d3d0cf; padding:1px 6px; }
+  .cols { display:grid; grid-template-columns:1.1fr 1fr; gap:24px; }
 ---
 
 PYFORGE PRODUCT · `pyforge-governed-analytics` · planned, not approved
@@ -40,7 +41,7 @@ PYFORGE PRODUCT · `pyforge-governed-analytics` · planned, not approved
 | **3A** | agent frames (follow-on) | skills over read-only MCP |
 | **3B** | provenance (follow-on) | digest, manifest, lineage per workload |
 
-Each wave runs its journeys on CI, in a MicroShift container with real admission, and read-only on the estate after deploy. Every runtime switch is tested on and off and ships off.
+Each wave's journeys run on CI, under real admission in MicroShift, and read-only on the estate. Every switch is tested on and off, and ships off.
 
 </div>
 <div>
@@ -62,11 +63,11 @@ On the **desktop**, SQLite, a local cache, a folder store and file lineage stand
 
 ## The boundary
 
-The core names no estate. Hosts, groups, buckets and claims stand in **one overlay**, checked by schema; topology is an overlay component, never a switch. Base, estate and desktop are three profiles over one core.
+The core names no estate: hosts, groups, buckets and claims sit in **one overlay**, checked by schema. Topology is an overlay component, never a switch. Base, estate and desktop are three profiles over one core.
 
 ## Status
 
-Planned and reviewed once. Nothing is built, published or deployed before the operator approves the Stories.
+Planned and reviewed once. Nothing is built, published or deployed until the operator approves the Stories.
 
 </div>
 </div>
