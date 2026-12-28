@@ -404,7 +404,7 @@ def v6_sources(path: Path) -> list[str]:
 
 def test_no_deck_ledger_sources_a_v6_file():
     ledgers = sorted((REPO_ROOT / "presentations").glob("pyforge-*/facts.yaml"))
-    assert len(ledgers) == 10
+    assert len(ledgers) == 11
     assert [line for path in ledgers for line in v6_sources(path)] == []
 
 
