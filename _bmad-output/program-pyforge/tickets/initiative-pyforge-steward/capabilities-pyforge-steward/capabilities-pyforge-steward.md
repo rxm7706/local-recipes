@@ -1185,6 +1185,10 @@ A component that reaches its task broker or result backend over `rediss://` veri
     the stage-1 refusals, every entrypoint, the result backend beside the broker), in Platform CI's
     `test` job.
 
+## UNIFY-CAP-22
+
+Each station installs as its front alone, and a heavy part is an extra, the pattern Atlas Story 33.3 set. The base install answers `--version`, `--help` and the listing and imports no heavy library. The extra is the same in `pyproject.toml` and the member `pixi.toml`. Success: one shared test holds every station `--help` to no heavy import; herald's rendering, slide, publishing and webhook parts are extras; each pip-only extra has a conda twin and the parity test reads both directions; a measurement records whether `mcp` should be an extra of doctor and marshal. Warden's and mason's engines stay in the base. *(Minted 2026-12-29 from the unifying-strategy Dream entry of 2026-12-27 and the operator's ruling of that day.)*
+
 ## CUTOVR-CAP-1
 
 The operator can create `rxm7706/python-foundry` as a fresh, recipe-free, lean-pixi estate with estate-only CI. Success: The clone exists; no `recipes/` directory; the `environment.yaml` export is automated or absent, never by hand. Authoritative proof is a **fresh-clone local** run of `detectors-ci` and `platform-ci-local` (plus CRC IFF the empty repo already carries the estate Helm chart). GHA is a twin and may stay red; force-merge after that local proof is the campaign gate (operator 2026-09-13 D1). Fresh-clone local is not provisional.

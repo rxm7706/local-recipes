@@ -7610,6 +7610,13 @@ capabilities:
     mode: rebuild
     state: planned
     defaulted: "2026-11-25"
+  - id: UNIFY-CAP-22
+    spec: pyforge-unifying-strategy
+    station: pyforge-steward
+    heading: Each station installs as its front alone, with a heavy part as an extra
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: B-only
+    note: never built; Stories 240.1, 240.2, 240.3 and 240.4 (backlog) carry it (rule 7); remode to rebuild after a Story is done on local-recipes (operator 2026-12-29)
   - id: WARDEN-CAP-1
     spec: pyforge-warden
     station: pyforge-warden

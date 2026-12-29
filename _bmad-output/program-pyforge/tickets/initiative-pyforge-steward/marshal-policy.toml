@@ -2715,6 +2715,16 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "scripts/.spec-surface-baseline.json",
 ]
+"240" = [
+  "tests/packaging/test_dependency_completeness.py",
+  "src/shared/packages/pyforge-herald/pyproject.toml",
+  "src/shared/packages/pyforge-scribe/pyproject.toml",
+  "src/shared/packages/pyforge-steward/pyproject.toml",
+  "src/shared/packages/pyforge-doctor/pyproject.toml",
+  "src/shared/packages/pyforge-atlas/pyproject.toml",
+  "pixi.toml",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+]
 
 [dispatch]
 max_parallel = 1

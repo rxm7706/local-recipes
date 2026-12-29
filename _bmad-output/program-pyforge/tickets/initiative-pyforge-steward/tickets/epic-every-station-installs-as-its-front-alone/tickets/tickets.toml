@@ -1,0 +1,47 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Every station help imports no heavy library"
+description = "One shared test runs each station CLI with --help and fails when a heavy library loads. No packaging change."
+verify = "The shared --help test exits 0 on all eight stations, and a planted heavy import makes it fail."
+covers = ["UNIFY-CAP-22", "UNIFY-REQ-1"]
+after = []
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Herald installs as its front alone"
+description = "A plain herald install answers --help without rendering, slide, publishing or webhook libraries. Those parts are extras, the same in pyproject.toml and the member pixi.toml."
+verify = "A plain pyforge-herald install answers --help with no heavy herald library loaded, and each named extra installs its part."
+covers = ["UNIFY-CAP-22", "UNIFY-REQ-2"]
+after = [1]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Each pip-only extra gains a conda twin"
+description = "Scribe postgres, graphify and cocoindex, steward dashboard, herald webhook-host, and doctor and atlas gate each gain a conda twin. The parity test reads both directions."
+verify = "The parity test fails when a pip extra has no conda twin, and when a conda extra has no pip twin."
+covers = ["UNIFY-CAP-22", "UNIFY-REQ-3"]
+after = [2]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 4
+type = "spike"
+title = "Measure whether mcp should be an extra of doctor and marshal"
+description = "Measure doctor and marshal with mcp in the base and as an extra, then record the operator decision."
+verify = "A written measurement names help cost and install size for both stations, and the operator decision is recorded."
+covers = ["UNIFY-CAP-22", "UNIFY-REQ-4"]
+after = [1]
+hitl = true
+risk = "low"
+refine = true

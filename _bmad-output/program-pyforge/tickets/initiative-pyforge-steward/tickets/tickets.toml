@@ -1778,3 +1778,11 @@ title = "Run the product on a developer's computer (pyforge-governed-analytics E
 description = "A developer with only pixi brings every Wave 1–2 service up on Linux, macOS or WSL2, runs the local suite green, and the core holds no desktop branch."
 covers = ["GOVANL-CAP-14", "GOVANL-REQ-67", "GOVANL-REQ-68", "GOVANL-REQ-69", "GOVANL-REQ-70", "GOVANL-REQ-71", "GOVANL-REQ-72", "GOVANL-REQ-73", "GOVANL-REQ-74", "GOVANL-REQ-75", "GOVANL-REQ-76", "GOVANL-REQ-77", "GOVANL-REQ-78", "GOVANL-REQ-79"]
 after = [{ epic = 226, needs = "239.2 waits on 226.2" }, { epic = 227, needs = "239.1 waits on 227.1" }, { epic = 228, needs = "239.3 waits on 228.1" }, { epic = 231, needs = "239.5 waits on 231.1" }, { epic = 233, needs = "239.4 waits on 233.1" }, { epic = 234, needs = "239.4 waits on 234.1" }, { epic = 236, needs = "239.4 waits on 236.1" }]
+
+[[epic]]
+id = 240
+slug = "epic-every-station-installs-as-its-front-alone"
+title = "Every station installs as its front alone (UNIFY-CAP-22)"
+description = "Each station answers --help from its front; herald installs as its front alone; pip-only extras gain conda twins; doctor and marshal measure whether mcp is an extra."
+covers = ["UNIFY-CAP-22", "UNIFY-REQ-1", "UNIFY-REQ-2", "UNIFY-REQ-3", "UNIFY-REQ-4"]
+after = []

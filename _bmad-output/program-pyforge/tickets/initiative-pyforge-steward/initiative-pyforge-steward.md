@@ -393,6 +393,7 @@ pyforge-steward, converted from its v6 planning folder.
 - UNIFY-CAP-19: Analytics, vectors and agent SQL shall share one DuckDB engine: live read-only Postgres attach, Kedro-written Parquet cache and `vss` HNSW.
 - UNIFY-CAP-20: Each of seven `start_*` tools shall run one station CLI verb, fixed per face in one closed table, the caller passing a validated target.
 - UNIFY-CAP-21: A component that reaches its task broker or result backend over `rediss://` shall verify the broker's certificate against the configured trust.
+- UNIFY-CAP-22: Each station shall install as its front alone, with a heavy part as an extra.
 - CUTOVR-CAP-1: The operator shall be able to create `rxm7706/python-foundry` as a fresh, recipe-free, lean-pixi estate with estate-only CI.
 - CUTOVR-CAP-2: Every capability of the estate shall reach foundry by the mode its capability-ledger row names: `rebuild`, `retire`, `A-only` or `B-only`.
 - CUTOVR-CAP-3: Foundry shall gain conda-forge-expert by rebuild from its own Spec after the flip, using `local-recipes` as the legacy oracle.
@@ -570,6 +571,10 @@ pyforge-steward, converted from its v6 planning folder.
 - GOVANL-REQ-86 (FR-184): WHEN the NFR-9 rehearsal cannot run, the rehearsal record shall say why it waits. ← GOVANL-CAP-2
 - GOVANL-REQ-87 (FR-185): The publication Story shall prepare tag pyforge-governed-analytics-2026.12.28, image promotion and the oc apply -k runbook. ← GOVANL-CAP-2
 - GOVANL-REQ-88 (FR-186): The product shall name GitHub private vulnerability reporting on rxm7706/local-recipes as its security report address. ← GOVANL-CAP-1
+- UNIFY-REQ-1 (canopy:FR-53): WHEN a station CLI is asked for `--help`, that CLI shall answer without importing a heavy library. ← UNIFY-CAP-22
+- UNIFY-REQ-2 (canopy:FR-53): Herald shall install as its front alone, with rendering, slides, publishing and webhook hosting as extras. ← UNIFY-CAP-22
+- UNIFY-REQ-3 (canopy:FR-53): Each pip-only extra shall have a conda twin whose parity test reads both directions. ← UNIFY-CAP-22
+- UNIFY-REQ-4 (canopy:FR-53): WHEN doctor or marshal is measured, the Story shall record whether `mcp` belongs in an extra. ← UNIFY-CAP-22
 
 ## Constraints
 
