@@ -471,7 +471,7 @@
  "doctor/pyforge-doctor": {
   "files": {
    "_bmad/custom/bmad-agent-po.toml": "6e585ae12c2b29105efcc9cb4447c3074d889b95",
-   "docs/MAP.md": "c813b27d6bb6ac018b9b80af73c2f796e99ece7e",
+   "docs/MAP.md": "3823725af8a2bd18573465f4a0f3aa68f492a859",
    "docs/_STYLE_GUIDE.md": "3c9efd460abbbb5ab2666d05c9d711c2174d7cf6",
    "docs/explanation/README.md": "20100245856a54b74eb867eaf8716275976e3c63",
    "docs/explanation/airgap-distribution-contract.md": "535be735ee1e284419b9a80c4455c767777c09a6",
@@ -491,7 +491,7 @@
    "docs/how-to/air-gapped-mirror-setup.md": "cd0d5b8538b158b6b42718d1427b35992b738723",
    "docs/how-to/antigravity-developer-startup.md": "e62961fc79079fbcab13ac4d3cf671028a8b454e",
    "docs/how-to/bootstrap-a-machine-with-steward.md": "afe4a487c4d8d6a44b1c474e6990e1a2cdce7ef6",
-   "docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md": "dbe163dda6926144e948413ae7eb76a839721c5d",
+   "docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md": "a8052fd35dbdcaf1fd55846632ad857b6a3311dc",
    "docs/how-to/configure-your-coding-agent.md": "72db84b092c3e13cc23fb4a4e0e3ae9bd418887e",
    "docs/how-to/cut-over-to-bmad-v7.md": "5f2f02b166f3b58d2aa92200f0bd4522b783952b",
    "docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md": "53f81d6e36d1a912a28159bba4ea62d08b7e4f12",
@@ -537,7 +537,7 @@
    "docs/how-to/troubleshoot-herald-moments.md": "6d684e0c79c3b3cad030ef4d233b8af87a9a6b85",
    "docs/how-to/troubleshooting-recipe-builds.md": "7c85043519d9540c4ff035400cf5075a5da2c6e5",
    "docs/how-to/upgrade-bmad-core.md": "13d7728412d2c9e2c6b1679b222649024419b075",
-   "docs/how-to/use-claude-duet-with-pyforge.md": "5ea2d1ad7619f6702bf071dd8b88169c449bdf75",
+   "docs/how-to/use-claude-duet-with-pyforge.md": "b6cb63bb451c6744b12a3dd73d4390d3fda011f3",
    "docs/how-to/use-marshal-in-an-air-gapped-site.md": "a79f9158a3b9c564d8a527e1485aba1d1a7c41b7",
    "docs/how-to/use-steward-duties-that-need-operator-consent.md": "2b44cdfc835d5d07d9537182fee85e87b68be74e",
    "docs/how-to/work-from-a-fresh-clone.md": "b2af43ddfcb6f3d502b0e5ca6902dc3859be2b68",
@@ -862,7 +862,7 @@
    "tests/scripts/test_record_loss_check.py": "dcbe1b795dd28fe101ebeed44018ed1e756281da",
    "tests/scripts/test_story_covers_check.py": "46c479b25d17a205dd2c941a3461472c29150a10"
   },
-  "memlog": "4491790b4f208da5f809728fb7ea16df7f87131e"
+  "memlog": "3e2dc80cfb36205365b36d36967907183f8c9451"
  },
  "guild/coverage-gate-independence": {
   "files": {
