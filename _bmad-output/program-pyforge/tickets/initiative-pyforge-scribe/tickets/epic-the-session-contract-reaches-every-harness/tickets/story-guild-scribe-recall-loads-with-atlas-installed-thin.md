@@ -21,6 +21,8 @@ surface: ["src/shared/packages/pyforge-scribe/**", "src/shared/packages/pyforge-
 
 Risk is medium: every guild session that recalls loses the answer.
 
+Steward Epic 240 (`epic-every-station-installs-as-its-front-alone`) waits on this Story because both touch `pyforge-scribe` and `pyforge-atlas`; `tickets.py after` cannot name a Story from another initiative, so that wait is recorded in Epic 240's Notes and in this Story's References.
+
 ## Requirements
 
 - **SCRIBE-REQ-17 — guild recall:** WHEN `scribe recall` runs in `pyforge-guild`, `scribe recall` shall exit 0.
@@ -38,9 +40,10 @@ Risk is medium: every guild session that recalls loses the answer.
 | Case / ID | Input / Condition | Expected Observable Output | Check Method |
 | --- | --- | --- | --- |
 | SCRIBE-REQ-17 guild recall | `pixi run --frozen -e pyforge-guild scribe recall "atlas front" --mode memory` | exit 0 | live CLI |
-| SCRIBE-REQ-17 thin atlas | same command; `pixi list --frozen -e pyforge-guild` lists atlas and lists no kedro | exit 0 | live CLI |
-| guild lock no kedro | `pixi list --frozen -e pyforge-guild` | no package named kedro | lock list |
-| guild lock no pandas | `pixi list --frozen -e pyforge-guild` | no package named pandas | lock list |
+| SCRIBE-REQ-17 thin atlas recall | the guild recall command above, run while atlas is the thin front of `pyforge-guild` | exit 0 | live CLI |
+| SCRIBE-REQ-17 thin atlas presence | `pixi list --frozen -e pyforge-guild` | lists `pyforge-atlas` | lock list |
+| guild lock no kedro | `pixi list --frozen -e pyforge-guild` | no package named `kedro` | lock list |
+| guild lock no pandas | `pixi list --frozen -e pyforge-guild` | no package named `pandas` | lock list |
 | SCRIBE-REQ-17 hook load | a declared `pyforge.core.hooks` entry whose import raises; then the guild recall command | exit code is not 0 | live CLI |
 
 Verify: `pixi run --frozen -e pyforge-guild scribe recall "atlas front" --mode memory` exits 0; `pixi list --frozen -e pyforge-guild` lists no kedro and no pandas; a declared hook that cannot load makes that recall command exit other than 0.
