@@ -1,6 +1,6 @@
 ---
 title: "classify a ticket-tree Story result file as a run result"
-ticket: "93.1"
+ticket: 1
 status: built
 interactive: false
 review: medium
