@@ -562,7 +562,7 @@ report one as the other.
 |---|---|---|---|---:|
 | `mint` | The station's initiative ticket, or a slice of its capability lines | zoom-out, design, comprehension | The initiative template of `bmad-agent-po`, and `CHAIN-STANDARD.md` | 3600 s |
 | `decompose` | The initiative's `tickets.toml`, or an epic range of it with its files | implementation-readiness, codebase-details | `CHAIN-STANDARD.md` and the initiative ticket | 3600 s |
-| `readiness` | One Story's plan | implementation-readiness | `.agents/skills/bmad-agent-dev/references/factory-contract.md` | 600 s |
+| `readiness` | One Story's plan, or its `<slug>-result.md` when the Story has no plan | implementation-readiness | `.agents/skills/bmad-agent-dev/references/factory-contract.md` | 600 s |
 | `drift` | An epic (`--epic <n>`): its tickets and the source paths they name | codebase-details, zoom-out | The initiative ticket | 3600 s |
 | `rules` | A rules file: `AGENTS.md`, the chain standard or a station skill | zoom-out, design, comprehension | `CHAIN-STANDARD.md` | 3600 s |
 
@@ -630,14 +630,17 @@ reads `factory-contract.md`.
 ### 10.1 What the Format Modules allow
 
 A BMAD set spreads one design over several files: the Dream, a PRD, an architecture spine, an initiative ticket with
-capability lines, epics, and a plan for each Story.
+capability lines, epics, and Stories. Under BMAD 7.3 a Story may carry a plan, a result file, or both over its life; a
+planning set does not require a plan for every Story.
 
 - **EGM will not take the set as one target.** Only an OpenSpec change folder is a multi-file target. Any `.md` file
   outside `openspec/` is `classic`: one file. A folder, or `tickets.toml`, is not a valid target.
 - **The set cannot be taught to EGM from here.** The resolver refuses modules that a repository supplies.
-- **The headings do not match.** The PRD, spine, epic and Story plan looked at for this page hold none of the four
-  headings of section 4.4. So `classic` gives each of them a `FeatureRange` and no `DetailedRange`, and `egm-review`
-  skips Stage 9 on all of them, the Story plan included.
+- **The headings do not match.** The PRD, spine, epic, Story ticket and Story result file looked at for this page hold
+  none of the four headings of section 4.4. So `classic` gives each of them a `FeatureRange` and no `DetailedRange`,
+  and the plugin's own `egm-review` skips Stage 9 on each of them when run as a single-file `classic` target. This
+  repository's planning-set reading in section 10 is separate: it still runs Stage 9 on a Story's result file when that
+  Story has no plan (row 5b below).
 - **Neighbour documents go in `GoldfishContext`.** `ReadOnlyContextFiles` is bound by the Format Module, not by the
   lead.
 
@@ -649,24 +652,35 @@ below copies that order, one file at a time.
 
 Finish resolving one document before the next starts, so that the next reviewer's context is the corrected text.
 
+**Planning-set review** (rows 1 to 4 and the Story ticket in row 5a) names one of: the initiative ticket, an epic file,
+or a Story's ticket file (`.md` beside `tickets/`, not its plan or result file). **Story-level readiness** (row 5) names
+the Story's plan when one exists, otherwise that Story's `<slug>-result.md`. When a Story has no plan, treat its result
+file as the status file as well as the readiness and Story-level review target.
+
 | Order | `TargetFile` | Run | `GoldfishContext` | Why |
 |---|---|---|---|---|
 | 1 | The PRD | `egm-review`, `Step: feature_spec` | The Dream entry it realizes; the product or station glossary | Problem, goals, scope and requirements. No implementation plan |
 | 2 | The architecture spine | `egm-review`, `Step: feature_spec` | The PRD; the glossary; source files it cites as existing | The closest match to EGM's design document: decisions, boundaries, threats, alternatives |
-| 3 | The initiative ticket, one Spec's capability lines at a time | `egm-review-loop`: `zoom_out`, `design_critic`, `comprehension`; `SemanticTarget` names the section | The PRD and spine sections those lines come from | A list of requirements, not a design: structure and style reviewers would fault its form. One ticket measured 169,818 bytes on 2026-12-24, too much for one reviewer |
-| 4 | One epic's `.md` file | `egm-review-loop`: `implementation_readiness`, `codebase_details` | The ticket lines it covers; the spine decisions it is bound by | Asks whether the split covers the requirements, before plans exist |
-| 5 | One Story's plan | `egm-review-loop`: `implementation_readiness`, `codebase_details`, and `style` if wanted; `full file` | The Story's ticket, its epic, the decisions it names | The only implementation plan in the set, and `egm-review` would skip its Stage 9 |
+| 3 | The initiative ticket, one Spec's capability lines at a time | `egm-review-loop`: `zoom_out`, `design_critic`, `comprehension`; `SemanticTarget` names the section | The PRD and spine sections those lines come from | Planning-set review on the Spec: a list of requirements, not a design. One ticket measured 169,818 bytes on 2026-12-24, too much for one reviewer |
+| 4 | One epic's `.md` file | `egm-review-loop`: `implementation_readiness`, `codebase_details` | The ticket lines it covers; the spine decisions it is bound by | Planning-set review on the epic: whether the split covers the requirements |
+| 5a | One Story's ticket file (optional) | `egm-review-loop`: `zoom_out`, `design_critic`, `comprehension`; `SemanticTarget` names the requirement block | The epic; capability lines the Story covers | Planning-set review on the Story contract before build artifacts exist |
+| 5b | One Story's plan, when the Story has a plan | `egm-review-loop`: `implementation_readiness`, `codebase_details`, and `style` if wanted; `full file` | The Story's ticket, its epic, the decisions it names | Story-level review and readiness on the plan |
+| 5c | One Story's `<slug>-result.md`, when the Story has no plan | `egm-review-loop`: `implementation_readiness`, `codebase_details`, and `style` if wanted; `full file` | The Story's ticket, its epic, the decisions it names | Story-level review and readiness on the result file; Stage 9 runs here because this reading targets build evidence, not the plugin's semantic split |
 
-Standards for the loop runs: `zoom-out-standard` for `zoom_out`; `CHAIN-STANDARD.md`, by its path, for rows 3 and 4;
-`implementation-readiness-standard` for row 5; none for `comprehension` or `style`. Give `comprehension` no context
-files.
+Standards for the loop runs: `zoom-out-standard` for `zoom_out`; `CHAIN-STANDARD.md`, by its path, for rows 3, 4 and 5a;
+`implementation-readiness-standard` for rows 5b and 5c; none for `comprehension` or `style`. Give `comprehension` no
+context files.
 
 The Dream is context for the PRD review, not a target. Review it as a target only if the operator asks, and then with
 `Step: 6` alone: can a stranger say what is wanted and why.
 
 ### 10.3 When there is no plan yet
 
-- Rows 1 to 4 are the whole review. Write in the report: "Stage 9: not run, no implementation plan".
+- When no Story in the set has a plan or a result file yet, rows 1 to 4 (and 5a when used) are the whole review.
+  Write in the report: "Stage 9: not run, no Story build artifact".
+- When a Story has a result file and no plan, run row 5c: Stage 9 runs on that result file in this repository's
+  planning-set reading even though a bare `egm-review` on the same file would skip Stage 9 for lack of implementation-plan
+  headings (section 4.4).
 - Do not start implementation-readiness or codebase-details on a PRD or a spine to "cover" Stage 9. The standard asks
   for file lists, exact steps and test cases. Those documents rightly have none, so most findings would be noise.
 - Existing code named in the spine still needs a check. Pass those source files in `GoldfishContext`: the zoom-out
@@ -699,7 +713,8 @@ that limit in the report.
 | 1, 2 (PRD, spine) | No stage is meant for them. The code would accept either under `mint`, since it checks only the folder, but the default standards do not fit. Unverified |
 | 3 (ticket) | `mint`, with `--section` |
 | 4 (epics) | `decompose`, with `--section epic:<n>`. It cuts `tickets.toml` into a Markdown slice, which the plugin itself would not accept as a target |
-| 5 (plan) | `readiness`, implementation-readiness only |
+| 5b (plan) | `readiness`, implementation-readiness only |
+| 5c (result file, no plan) | `readiness`, implementation-readiness only, with the result file as the target |
 | After the code | `drift`, for an epic. Upstream's own tool for this is `egm-drift-report` |
 
 ## 11. A mistake to learn from (2026-12-24)
