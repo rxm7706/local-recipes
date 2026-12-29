@@ -484,7 +484,7 @@
    "docs/explanation/pyforge-ecosystem-architecture.md": "287df2e7251791cbc958dd9e5e0688e4a7428d33",
    "docs/explanation/pyforge-estate-overview.md": "992c1ff0ba23034185d942b44a7401ba7d4f1eea",
    "docs/explanation/the-detector-framework.md": "33d470b16fb7c636dbdf2ed8c0e71045830b4b4f",
-   "docs/explanation/the-tier-model-and-data-flow.md": "4c8c7277d37e081325208884b0456e19af2c94f5",
+   "docs/explanation/the-tier-model-and-data-flow.md": "23a854ff6a41d613823ed12c9850132e75baf01a",
    "docs/how-to/README.md": "0ef4acf540a10706c0940b040de2a78d02645faf",
    "docs/how-to/adopt-the-operating-model-with-marshal-seed.md": "6f0b0df5215ac052d2b5ccddb411235e9ef99464",
    "docs/how-to/ai-engine-operations.md": "306eeb756994d34af3c661e3000a26bf0553a293",
@@ -513,7 +513,7 @@
    "docs/how-to/pause-ci.md": "79a1d139668d8271fcf09c39fc6236bdb43a982c",
    "docs/how-to/pixi-tasks.md": "4dc956b01712bef1c925bf241f815a6d83011767",
    "docs/how-to/plan-and-build-a-pyforge-product.md": "3b898b529fdc87d4b045d3ef21fffb967f788471",
-   "docs/how-to/presentation-deck.md": "b1f3109832d589efa6f1bdea85188b67fbd6812d",
+   "docs/how-to/presentation-deck.md": "040dfda1f273aac8badd1ea244dff678bdb7986e",
    "docs/how-to/purge-preserved-refs.md": "08859f55c21e4f1c99524070a14212d0c265fc71",
    "docs/how-to/reach-a-station-mcp-endpoint.md": "866fadf84e4029d50c7f60dca573024fdebb81f5",
    "docs/how-to/read-steward-registers.md": "769b88035a4d6b82c9f596e4ee123bdc6ba022a1",
@@ -862,7 +862,7 @@
    "tests/scripts/test_record_loss_check.py": "dcbe1b795dd28fe101ebeed44018ed1e756281da",
    "tests/scripts/test_story_covers_check.py": "46c479b25d17a205dd2c941a3461472c29150a10"
   },
-  "memlog": "deaf5fae39b669ca1e1584ded12383d6af7a0445"
+  "memlog": "4491790b4f208da5f809728fb7ea16df7f87131e"
  },
  "guild/coverage-gate-independence": {
   "files": {
