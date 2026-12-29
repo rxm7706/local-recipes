@@ -42,12 +42,21 @@ A dispatch that looks finished and then cannot land is medium risk.
 | --- | --- | --- | --- |
 | MARSHL-REQ-273 | a ticketed dispatch launch | the prompt names the entry id from `tickets.py find` | unit test of the launch prompt |
 | MARSHL-REQ-274 | a `-plan.md` or `-result.md` whose `ticket` is `scribe:71.1` or `71.1` | verification refuses the build | unit test that fails on the code as it stood |
-| MARSHL-REQ-275 | landing that same status file | landing refuses to land, and opens no pull request | unit test that fails on the code as it stood |
+| MARSHL-REQ-275 | landing that same status file | landing refuses to land | unit test that fails on the code as it stood |
 | MARSHL-REQ-276 | landing that same status file | landing names that `ticket` value | unit test that fails on the code as it stood |
-| MARSHL-CAP-317 | a `-plan.md` or `-result.md` whose `ticket` is the entry id or the leaf-file stem | the status file joins; verification and landing read it | unit test |
+| MARSHL-CAP-317 verify still joins | a `-plan.md` or `-result.md` whose `ticket` is the entry id or the leaf-file stem | marshal's verification reads that status file and does not refuse | unit test |
+| MARSHL-CAP-317 land still joins | a `-plan.md` or `-result.md` whose `ticket` is the entry id or the leaf-file stem | marshal's landing reads that status file | unit test |
 | MARSHL-REQ-274 skipped | `tickets.py status` lists the skipped status file | verification does not report verified | unit test |
 
-Verify: a test whose `-plan.md` or `-result.md` `ticket` is a Story reference or a station-qualified key fails while verification still passes and landing says no plan joins, and passes after when verification refuses and landing names that `ticket` value; a status file whose `ticket` is the entry id or the leaf-file stem still joins; marshal's two suites exit 0
+Verify:
+
+- MARSHL-REQ-273: a launch-prompt test asserts the prompt holds the entry id returned by `tickets.py find` for the Story under dispatch.
+- MARSHL-REQ-274: a verification test red-fails on the code as it stood for a status file whose `ticket` is `scribe:71.1` or `71.1`, and passes after when verification refuses the build.
+- MARSHL-REQ-275: a landing test red-fails on the code as it stood for that status file, and passes after when landing refuses to land.
+- MARSHL-REQ-276: a landing test passes after when landing names the `ticket` value `tickets.py` skipped.
+- MARSHL-CAP-317 verify still joins: a verification test on a status file whose `ticket` is the entry id or the leaf-file stem shows verification reads it and does not refuse.
+- MARSHL-CAP-317 land still joins: a landing test on a status file whose `ticket` is the entry id or the leaf-file stem shows landing reads it.
+- Marshal's two suites exit 0.
 
 ## References
 
