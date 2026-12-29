@@ -624,6 +624,7 @@ pyforge-marshal, converted from its v6 planning folder.
 - MARSHL-CAP-313: Marshal shall dispatch a Story's build to `bmad-agent-dev` in auto mode
 - MARSHL-CAP-314: Marshal shall read a build's status, blocked reason and review verdict from the keys and headings a v7.3.0 result file carries
 - MARSHL-CAP-315: `marshal seed` shall verify `pyforge-knowledge-packs` without installing it, tell an adopter its first command, and lay no registry, template, check or runbook
+- MARSHL-CAP-316: Marshal shall keep the EGM knowledge base current with a BMAD 7.3 planning-set review.
 - CORE-CAP-1: The shared leaf package under `src/shared/packages/` shall depend on no station, and any station may depend on it
 - CORE-CAP-2: The leaf shall write the tmp-in-dir and `os.replace` primitive once
 - CORE-CAP-3: The leaf shall declare exit-code domains once, so a station whose domain is a subset of another's says so in types
@@ -844,3 +845,4 @@ pyforge-marshal, converted from its v6 planning folder.
 - Decision: 2026-12-26 — canonical alignment: the ticket's lines take the ruled names; the memlog holds the decision.
 - Dropped: MARSHL-CAP-278, MARSHL-CAP-102, MARSHL-CAP-103, MARSHL-CAP-105, MARSHL-CAP-106, MARSHL-REQ-170, MARSHL-REQ-171, MARSHL-REQ-173, MARSHL-REQ-174, MARSHL-REQ-224. Operator ruling 2026-12-27: retire the capabilities whose verbs left; MARSHL-CAP-104 stays. The chain-regenerate requirements and the switch-script requirement retire with those verbs. Stories and Epics stay.
 - Decision: 2026-12-27 — re-key MARSHL-CAP-76, MARSHL-CAP-77, MARSHL-CAP-81, MARSHL-CAP-98, MARSHL-CAP-201, MARSHL-CAP-202, MARSHL-CAP-203, MARSHL-CAP-41 and MARSHL-CAP-42 to the living tree; the memlog holds the decision.
+- Decision: 2026-12-29 — MARSHL-CAP-316 is minted with Epic 144, on the operator's word `mint`. The live EGM knowledge base stays under `.claude/docs/` until the pack move.

@@ -2231,3 +2231,18 @@ The lead's design: the command is a script with a pixi task, `knowledge-pack-new
 Out of scope: writing a pack for any tool that has none; a proof run, which starts model sessions and waits for the operator's ask each time.
 
 Owner `spec-pyforge-scribe` (Epics 54 and 55, and Story 52.3; SCRIBE-CAP-49, SCRIBE-CAP-50, SCRIBE-REQ-35 to SCRIBE-REQ-38).
+
+## 2026-12-29 — Living pages name the result file as the Story source of record
+
+BMAD 7.3 writes a Story's status in `story-<slug>-result.md` when the Story has no plan. Several living pages still tell a builder to write the plan first, or name the plan as the source of record. `AGENTS.md` already names the result file beside the plan (SCRIBE-REQ-29). The remaining living pages do not.
+
+The operator chose the three-station split, put the Duet leftover on scribe, and then said `mint`.
+
+So:
+
+- **The living how-to, reference, explanation, map and `CLAUDE.md` pages name `story-<slug>-result.md` beside the plan.** Dated Dreams, memlogs and historical records keep their words.
+- **The Duet how-to names the mission on `main`.** It no longer waits on pull request 58.
+
+Out of scope: moving the knowledge packs; rewriting dated records.
+
+Owner `spec-pyforge-scribe` (SCRIBE-CAP-51; Epic 71).

@@ -1,0 +1,10 @@
+[[entry]]
+id = 1
+type = "story"
+title = "the EGM knowledge base reviews a 7.3 planning set"
+description = "The EGM knowledge base reviews a 7.3 planning set from the plan when a Story has one, else from the result file, and runs Stage 9 on that Story in this repo's planning-set reading."
+verify = "a re-read of the live EGM knowledge base names a planning-set review whose target is the Story file, the epic, or the initiative ticket; a Story with a plan keeps that plan as the Story-level review target and the readiness target; a Story with no plan names that Story's result file as the status file, the Story-level review target, and the readiness target; a planning set does not require a plan for each Story; this repo's planning-set reading runs Stage 9 on a Story with a result file and no plan; classic plugin protocol may still skip Stage 9 when a target has no implementation plan"
+covers = ["MARSHL-CAP-316"]
+hitl = false
+risk = "medium"
+refine = true

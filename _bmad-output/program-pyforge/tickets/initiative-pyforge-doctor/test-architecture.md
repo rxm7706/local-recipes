@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: doctor
-source_fingerprint: a93ea9a4c5e3cc7f
-story_count: 273
+source_fingerprint: d40d5763f7026050
+story_count: 274
 test_file_count: 159
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-doctor`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 273
-- **Epics parsed:** 91
+- **Stories parsed:** 274
+- **Epics parsed:** 92
 - **Test files inventoried:** 159 under `src/shared/packages/pyforge-doctor/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `a93ea9a4c5e3cc7f`
+- **Source fingerprint:** `d40d5763f7026050`
 
 ## Risk Assessment
 
@@ -128,6 +128,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 90: A watch names an upstream release no pack has read (DOCTOR-CAP-116)
 - Epic 91: Two checks hold the ruled names and the dated records (DOCTOR-CAP-117, DOCTOR-CAP-118)
 - Epic 92: A Story cover sits in its epic, and a mint runs the linter (DOCTOR-CAP-119, DOCTOR-CAP-120)
+- Epic 93: Classify reads a ticket-tree result file (DOCTOR-CAP-121)
 
 ## Test Inventory
 
@@ -255,7 +256,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_docs_currency.py` | unit | 21.17, 30.6, 58.2, 59.9, 74.2, 83.12, 84.5 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_docs_map_hygiene.py` | unit | 58.2 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_docs_shelf.py` | unit | 56.4, 58.2 |
-| `src/shared/packages/pyforge-doctor/tests/unit/test_sources_factory.py` | unit | 58.2, 82.1 |
+| `src/shared/packages/pyforge-doctor/tests/unit/test_sources_factory.py` | unit | 58.2, 82.1, 93.1 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_frontmatter_duplicate_keys.py` | unit | 56.4, 83.6 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_frozen_path.py` | unit | 56.1 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_general_docs_consistency.py` | unit | 56.4, 58.2 |
@@ -570,6 +571,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 90.1 | a watch a person starts names an upstream release no pack has read | none observed |
 | 91.1 | two checks hold the ruled names and the dated records | none observed |
 | 92.1 | a story cover sits in its epic and a mint runs the linter | none observed |
+| 93.1 | classify a ticket-tree Story result file as a run result | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_factory.py` |
 
 ## Quality Gates
 

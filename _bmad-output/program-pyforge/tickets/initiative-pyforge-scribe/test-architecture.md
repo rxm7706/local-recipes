@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: scribe
-source_fingerprint: a889015d99f8adcd
-story_count: 183
+source_fingerprint: bdc7f9e2c33a70b2
+story_count: 184
 test_file_count: 44
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-scribe`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 183
-- **Epics parsed:** 70
+- **Stories parsed:** 184
+- **Epics parsed:** 71
 - **Test files inventoried:** 44 under `src/shared/packages/pyforge-scribe/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `a889015d99f8adcd`
+- **Source fingerprint:** `bdc7f9e2c33a70b2`
 
 ## Risk Assessment
 
@@ -94,6 +94,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 68: Take a pack from another repository (pyforge-knowledge-packs E13; KNWPCK-CAP-13)
 - Epic 51: One check keeps every knowledge pack current (SCRIBE-CAP-47)
 - Epic 54: A new knowledge pack is one command (SCRIBE-CAP-49)
+- Epic 71: Living pages name the result file (SCRIBE-CAP-51)
 
 ### Low-risk epics
 
@@ -344,6 +345,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 70.2 | The wheel is rehearsed by hand on a copy of this repository | none observed |
 | 70.3 | Release Keep is published | none observed |
 | 70.4 | A new person can start from the folder's README | none observed |
+| 71.1 | living pages name the result file | none observed |
 
 ## Quality Gates
 

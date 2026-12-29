@@ -1,0 +1,10 @@
+[[entry]]
+id = 1
+type = "story"
+title = "classify a ticket-tree Story result file as a run result"
+description = "Doctor classify returns tracked:run-result for a ticket-tree story result file, while a Story ticket file stays a ticket and a plan stays a plan."
+verify = "a fixture ticket-tree story result file classifies as tracked:run-result; a Story ticket file stays tracked:ticket; a plan stays tracked:plan"
+covers = ["DOCTOR-CAP-121"]
+hitl = false
+risk = "medium"
+refine = true

@@ -194,6 +194,7 @@ pyforge-doctor, converted from its v6 planning folder.
 - DOCTOR-CAP-118: Doctor shall name each dated record that a change deletes, empties, replaces, moves or cuts, or say that it cannot judge.
 - DOCTOR-CAP-119: Doctor shall name each Story cover that its own initiative declares and its epic does not cover.
 - DOCTOR-CAP-120: WHEN a requirement line is about to be written, the Product Owner shall run Doctor's specification linter on the initiative ticket first.
+- DOCTOR-CAP-121: Doctor shall class a ticket-tree Story result file as a run result.
 
 ## Constraints
 
@@ -266,3 +267,4 @@ pyforge-doctor, converted from its v6 planning folder.
 - Decision: 2026-12-28 — DOCTOR-CAP-119 and DOCTOR-CAP-120 are minted with Epic 92, on the operator's ruling of that date on the Epic 33 retrospective. A cover of another initiative's id stays outside the cover check. tickets.py is not changed.
 - Decision: 2026-12-26 — the lines of DOCTOR-CAP-117 and DOCTOR-CAP-118 follow what the independent reviews of Story 91.1 found; the memlog holds the decision.
 - Decision: 2026-12-27 — DOCTOR-CAP-11 and DOCTOR-REQ-16 name the initiative-folder spike report the v7 store keeps; the memlog holds the decision.
+- Decision: 2026-12-29 — DOCTOR-CAP-121 is minted with Epic 93, on the operator's word `mint` after the three-station split. tickets.py is not changed.

@@ -1300,6 +1300,10 @@ The operator was asked on 2026-12-24 how marshal should read a v7.3.0 build, and
 
 another repository takes the knowledge-pack pattern from here (station Dream entry 2026-12-25; operator ruling of that day on adoption, 'Skills CLI plus marshal seed (Recommended)'). The seed names the product `pyforge-knowledge-packs` as a dependency: it verifies that the product is present, never installs it, and tells an adopter the product's first command. It lays no registry, template pack, check or runbook. The seed lays no pack of this estate's: a pack is a standard skill, and a repository takes one with the Skills CLI. Success: on a scratch repository `marshal seed check` names the product when it is absent and installs nothing, an applying `marshal seed adopt` lays no file for it, the adoption how-to gives the first command, and marshal's seed tests fail with the manifest entry removed.
 
+## MARSHL-CAP-316
+
+The EGM knowledge base still treats a Story plan as the readiness target and skips Stage 9 when a target has no implementation plan (station Dream entry of 2026-12-29). The live file stays `.claude/docs/egm-knowledge-base.md` until the pack move. Success: a re-read of that file names a planning-set review whose target is the Story file, the epic, or the initiative ticket, and does not skip Stage 9 only because a Story has no plan.
+
 ## CORE-CAP-1
 
 One package under `src/shared/packages/` that any station may depend on and that depends on no station. Success: `pyforge-core` builds, installs from a clean environment, and imports with no static import outside the stdlib and the `pyforge` namespace; its one third-party reach is an optional dynamic OpenFeature load in `flags.read_boolean`, which falls back to the leaf's own read when OpenFeature is absent; its Python floor is 3.14; a meta-test fails the build if any module under it imports from `pyforge.<station>` for any of the eight; every station remains independently conda-installable with `pyforge-core` as its only new run-dependency.

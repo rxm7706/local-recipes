@@ -16322,3 +16322,17 @@ So:
 - **No command runs another environment's console script** because that environment's `bin` happens to be on `PATH`.
 
 Owner `spec-pyforge-core` (hosted by marshal; CORE-CAP-11 and CORE-CAP-18, bug 71.3).
+
+## 2026-12-29 — The EGM knowledge base reviews a 7.3 planning set
+
+The EGM knowledge base still treats a Story plan as the readiness target and skips Stage 9 when a target has no implementation plan. A 7.3 Story often has a result file and no plan. The knowledge-pack move is not built, so the live file stays `.claude/docs/egm-knowledge-base.md`.
+
+The operator chose the three-station split and then said `mint`.
+
+So:
+
+- **The EGM knowledge base names a planning-set review whose target is the Story file, the epic, or the initiative ticket.** Stage 9 is not skipped only because a Story has no plan.
+
+Out of scope: moving the knowledge base into a pack; running a governed-analytics EGM review.
+
+Owner `spec-pyforge-marshal` (MARSHL-CAP-316; Epic 144).

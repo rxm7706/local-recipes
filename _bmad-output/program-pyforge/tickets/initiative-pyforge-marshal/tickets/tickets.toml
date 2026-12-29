@@ -1012,3 +1012,10 @@ slug = "epic-marshal-seed-lays-the-knowledge-pack-pattern"
 title = "`marshal seed` lays the knowledge-pack pattern (MARSHL-CAP-315)"
 description = "Minted 2026-12-25 from the station Dream's entry of that date, \"`marshal seed` lays the knowledge-pack pattern, and a spike reads the plugin version the challenge command pins\"."
 covers = ["MARSHL-CAP-315", "MARSHL-REQ-271"]
+
+[[epic]]
+id = 144
+slug = "epic-the-egm-knowledge-base-reviews-a-7-3-planning-set"
+title = "The EGM knowledge base reviews a 7.3 planning set (MARSHL-CAP-316)"
+description = "Minted 2026-12-29 from the station Dream's entry of that date, \"The EGM knowledge base reviews a 7.3 planning set\"."
+covers = ["MARSHL-CAP-316"]

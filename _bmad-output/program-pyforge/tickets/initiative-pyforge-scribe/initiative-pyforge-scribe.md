@@ -119,6 +119,7 @@ pyforge-scribe, converted from its v6 planning folder.
 - SCRIBE-CAP-48: Scribe shall answer recall from the knowledge packs and publish them to the docs site: catalog, cards and snapshots.
 - SCRIBE-CAP-49: WHEN a person names a new pack, Scribe shall lay it from one command: card, snapshot record, questions file and registry row.
 - SCRIBE-CAP-50: WHEN the operator asks, Scribe shall ask a pack's questions with and without the pack and record the difference.
+- SCRIBE-CAP-51: Scribe shall keep living how-to and reference pages current with BMAD 7.3 result files.
 - KNWPCK-CAP-1: WHEN a repository runs the product's first command, the product shall write a config and, for a named tool, a draft pack. (E01)
 - KNWPCK-CAP-2: The product shall hold every pack to one standard and name each rule that a pack breaks. (E02)
 - KNWPCK-CAP-3: WHEN a person names a tool, the product shall lay a draft pack that the standard accepts. (E03)
@@ -194,3 +195,4 @@ pyforge-scribe, converted from its v6 planning folder.
 - Open question (`pyforge-knowledge-packs`): Is there a measure for the upstream watch? The product manager, with the operator; blocks release Prove.
 - Open question (`pyforge-knowledge-packs`): Where does the public source stand after the cutover? The operator; blocks no release, and is due before the cutover.
 - Decision: 2026-12-26 — canonical alignment: the ticket's lines take the ruled names; the memlog holds the decision.
+- Decision: 2026-12-29 — SCRIBE-CAP-51 is minted with Epic 71, on the operator's word `mint`. The Duet leftover rides this Story. The knowledge-pack move stays out.
