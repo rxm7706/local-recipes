@@ -395,6 +395,17 @@ def _match(rules: tuple[tuple[str, str], ...], rel: str, folder: str) -> str | N
     return None
 
 
+def _has_result_sibling(path: Path) -> bool:
+    """True when ``path`` is a ``<ticket>-result.md`` run-result file — i.e. the
+    sibling ticket file ``<ticket>.md`` exists in the same directory.
+
+    Hand-synced with ``factory._has_result_sibling`` (Story 93.1 fix)."""
+    stem = path.stem  # e.g. "story-canary-result"
+    if not stem.endswith("-result"):
+        return False
+    return (path.parent / (stem[: -len("-result")] + ".md")).is_file()
+
+
 def _under(path: Path, folder: Path) -> str | None:
     try:
         return path.relative_to(folder).as_posix()
@@ -557,9 +568,15 @@ def classify(path: Path, spec_companions: frozenset[Path] = frozenset()) -> str:
             return f"tracked:{TRACKED_CAT[rel]}"
         if path.parent in spec_companions and path.suffix == ".md":
             return "tracked:spec"
-        cls = _match(TICKET_TREE_SHAPES, rel, folder.name)
-        if cls is not None:
-            return cls
+        # Ticket-tree match with sibling guard: hand-synced with ``factory.classify``
+        # (Story 93.1 fix). A ``tracked:run-result`` file inside ``tickets/<epic>/tickets/``
+        # is a run result only when its sibling ticket (stem without ``-result``) exists.
+        _in_ticket_sub = bool(re.match(r"^tickets/[^/]+/tickets/", rel))
+        for _pat, _cls in TICKET_TREE_SHAPES:
+            if re.fullmatch(_pat.replace("{folder}", re.escape(folder.name)), rel):
+                if _cls == "tracked:run-result" and _in_ticket_sub and not _has_result_sibling(path):
+                    continue  # leaf slug ends in -result; fall through to the story-leaf row
+                return _cls
         return next(
             (
                 cls
