@@ -491,8 +491,8 @@
    "docs/how-to/air-gapped-mirror-setup.md": "cd0d5b8538b158b6b42718d1427b35992b738723",
    "docs/how-to/antigravity-developer-startup.md": "e62961fc79079fbcab13ac4d3cf671028a8b454e",
    "docs/how-to/bootstrap-a-machine-with-steward.md": "afe4a487c4d8d6a44b1c474e6990e1a2cdce7ef6",
-   "docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md": "a8052fd35dbdcaf1fd55846632ad857b6a3311dc",
-   "docs/how-to/configure-your-coding-agent.md": "72db84b092c3e13cc23fb4a4e0e3ae9bd418887e",
+   "docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md": "686fe0d507183f1e67435a27d8c502378006fb87",
+   "docs/how-to/configure-your-coding-agent.md": "a321d4c2001dc445c1f3bb8fff427ea2b2ad3d11",
    "docs/how-to/cut-over-to-bmad-v7.md": "5f2f02b166f3b58d2aa92200f0bd4522b783952b",
    "docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md": "53f81d6e36d1a912a28159bba4ea62d08b7e4f12",
    "docs/how-to/detect-concurrent-agent-activity.md": "5bd01d2d644cd607d707ea192e2d787c7fbbbdd8",
@@ -503,7 +503,7 @@
    "docs/how-to/feedstock-platform-expansion.md": "8e9e6cfb139bda5a1651152833548783f8cbc419",
    "docs/how-to/github-actions-recipe-ci.md": "b67f58e3d3b1a9732f31118c78550452978c647b",
    "docs/how-to/host-nebari.md": "80efa7bcd9d6b260f8a2bbceece4689caccc6e63",
-   "docs/how-to/launch-a-cost-saving-interactive-session.md": "1efd6826c54d0bd45aac35aff3a8ad25da6c31c9",
+   "docs/how-to/launch-a-cost-saving-interactive-session.md": "54bc82a3878f151902c2e382d73719842631ab40",
    "docs/how-to/manage-worktrees-with-bmad.md": "cee0a84ce8999c1cd047eeb0b5364498dbafe058",
    "docs/how-to/manticore-studio.md": "1971fbaacfc6673c1bc9c61214f2b9abe76059b6",
    "docs/how-to/monitor-the-fleet.md": "57aeee429bfd8168084826eb56551605deb42a2a",
@@ -862,7 +862,7 @@
    "tests/scripts/test_record_loss_check.py": "dcbe1b795dd28fe101ebeed44018ed1e756281da",
    "tests/scripts/test_story_covers_check.py": "46c479b25d17a205dd2c941a3461472c29150a10"
   },
-  "memlog": "3e2dc80cfb36205365b36d36967907183f8c9451"
+  "memlog": "518a22531db536a8b57df5822f4ba176afb9b025"
  },
  "guild/coverage-gate-independence": {
   "files": {
