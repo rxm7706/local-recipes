@@ -2354,7 +2354,7 @@
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/docs_currency.py": "b4a598f8a7cdda031e781166a932c1c754ef25f5",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/docs_map_hygiene.py": "5a70b8c29a1b92a3c7450efdd10ab2cba7d6312b",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/docs_shelf.py": "a150c77d4325c190bdecfc947a896bb40e6cf3ab",
-   "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py": "b8a47662d1297163207ca6b763fb4094218ce9f7",
+   "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py": "03516cb01ae2576e3a755c4e827a4e2c572d47bc",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/feed_status.py": "81d64f1870df943fef2c2736b91610f10bd0a58d",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/frontmatter_duplicate_keys.py": "95c9948179fd4ead89dbd68c14f0611137f22885",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/frozen_path.py": "442f3356f1e57a4f3737a406d7c782fbac57da46",
@@ -2837,7 +2837,7 @@
    "src/shared/packages/pyforge-warden/src/pyforge/warden/vuln.py": "893fd0a7bc339ddb5960fb2e3faed0660ba9a074",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py": "d5e364d8d5dc66c2607fe6be6ddca93364ba26c0"
   },
-  "memlog": "202cb517b6269b4cfbf40c0deeec660cd843606d"
+  "memlog": "d6c3847cebc3072e170ee2b2b658f62d5f8068ac"
  },
  "marshal/pyforge-marshal": {
   "files": {
