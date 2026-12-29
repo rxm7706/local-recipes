@@ -47,3 +47,15 @@ after = []
 hitl = false
 risk = "low"
 v6_key = "19-4-every-doc-that-teaches-capture-or-recall-names-the-session-env-and-a-guard-holds-it"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Guild scribe recall loads with atlas installed thin"
+description = "Guild scribe recall exits 0 while atlas stays a thin front and the guild lock holds no kedro or pandas."
+verify = "`pixi run --frozen -e pyforge-guild scribe recall \"atlas front\" --mode memory` exits 0; `pixi list --frozen -e pyforge-guild` lists no kedro and no pandas; a declared hook that cannot load makes that recall command exit other than 0."
+covers = ["SCRIBE-CAP-28", "SCRIBE-REQ-17"]
+after = []
+hitl = false
+risk = "medium"
+refine = true

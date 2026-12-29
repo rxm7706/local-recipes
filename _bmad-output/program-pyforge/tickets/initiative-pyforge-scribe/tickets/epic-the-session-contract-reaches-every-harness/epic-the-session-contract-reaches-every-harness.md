@@ -43,3 +43,4 @@ Spec binding.
 ## Notes
 
 - Converted from v6 `## Epic 19` (ledger key `epic-19`: done).
+- Decision: 2026-12-29, operator: 'yes, finish planning'. Story 19.5 first, then Epic 240.

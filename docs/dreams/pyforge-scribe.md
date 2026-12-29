@@ -2246,3 +2246,18 @@ So:
 Out of scope: moving the knowledge packs; rewriting dated records.
 
 Owner `spec-pyforge-scribe` (SCRIBE-CAP-51; Epic 71).
+
+## 2026-12-29 — Guild scribe recall loads with atlas installed thin
+
+On 2026-12-27 atlas joined `pyforge-guild` as its front alone (Story 33.3). On 2026-12-29 `pixi run -e pyforge-guild scribe recall` exited 2: atlas CAP-18 plugins import Kedro, and `load_entry_points` fails the whole `pyforge.core.hooks` group. `-e pyforge-scribe` still recalls, because that env has no atlas. SCRIBE-CAP-28 already requires recall from the session default.
+
+The operator asked: `ok lets do the planning / dream for make guild scribe recall load`.
+
+So:
+
+- **Guild `scribe recall` answers while atlas stays a thin front.**
+- **The guild lock still holds no kedro and no pandas.**
+
+Out of scope: putting the kedro extra in the guild; Epic 240; adding kedro or pandas to the guild lock.
+
+Owner `spec-pyforge-scribe` (SCRIBE-CAP-28, SCRIBE-REQ-17; Epic 19, Story 19.5).

@@ -49,3 +49,4 @@ Each station's `--help` imports no heavy library, herald installs as its front a
 
 - Decision: 2026-12-29, one capability and one epic, four entries in the Dream order. Operator approved the shown wording on 2026-12-29.
 - Decision: 2026-12-29, after the PR 64 review FAIL, the operator widened each Story surface, named the 240.1 blocked modules, named marshal copier and bmad-loop as exceptions, and tightened 240.2. CAP and REQ lines stay. Each leaf keeps its own surface; policy 240 holds the union.
+- Decision: 2026-12-29, operator: 'yes, finish planning'. This epic waits until Story 19.5 is done, because both touch pyforge-scribe and pyforge-atlas.
