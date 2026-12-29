@@ -8,7 +8,7 @@ companions: []
 after: []
 refined: true
 risk: medium
-surface: ["tests/packaging/test_dependency_completeness.py", "src/shared/packages/pyforge-herald/pyproject.toml", "src/shared/packages/pyforge-scribe/pyproject.toml", "src/shared/packages/pyforge-steward/pyproject.toml", "src/shared/packages/pyforge-doctor/pyproject.toml", "src/shared/packages/pyforge-atlas/pyproject.toml", "pixi.toml", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md"]
+surface: ["src/shared/packages/pyforge-marshal/**", "src/shared/packages/pyforge-herald/**", "src/shared/packages/pyforge-scribe/**", "src/shared/packages/pyforge-steward/**", "src/shared/packages/pyforge-warden/**", "src/shared/packages/pyforge-doctor/**", "src/shared/packages/pyforge-mason/**", "src/shared/packages/pyforge-atlas/**", "tests/packaging/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/test-architecture.md", "pixi.toml", "pixi.lock", "environment.yaml"]
 ---
 
 # Every station installs as its front alone (UNIFY-CAP-22)
@@ -36,6 +36,7 @@ Each station's `--help` imports no heavy library, herald installs as its front a
 ## Boundaries
 
 - Non-goal: splitting warden's engine or mason's engine.
+- Non-goal: moving marshal's copier or bmad-loop out of marshal's base install.
 - Non-goal: reopening Atlas Story 33.3.
 - Non-goal: implementing this epic in the planning pull request.
 
@@ -47,3 +48,4 @@ Each station's `--help` imports no heavy library, herald installs as its front a
 ## Notes
 
 - Decision: 2026-12-29, one capability and one epic, four entries in the Dream order. Operator approved the shown wording on 2026-12-29.
+- Decision: 2026-12-29, after the PR 64 review FAIL, the operator widened each Story surface, named the 240.1 blocked modules, named marshal copier and bmad-loop as exceptions, and tightened 240.2. CAP and REQ lines stay. Each leaf keeps its own surface; policy 240 holds the union.

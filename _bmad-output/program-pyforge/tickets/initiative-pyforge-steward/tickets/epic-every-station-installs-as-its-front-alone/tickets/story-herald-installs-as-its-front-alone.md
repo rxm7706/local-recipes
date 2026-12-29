@@ -9,18 +9,18 @@ refined: true
 hitl: false
 risk: medium
 flag-exempt: no-new-user-surface   # herald keeps its verbs; heavy parts move behind extras
-surface: ["tests/packaging/test_dependency_completeness.py", "src/shared/packages/pyforge-herald/pyproject.toml", "src/shared/packages/pyforge-scribe/pyproject.toml", "src/shared/packages/pyforge-steward/pyproject.toml", "src/shared/packages/pyforge-doctor/pyproject.toml", "src/shared/packages/pyforge-atlas/pyproject.toml", "pixi.toml", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md"]
+surface: ["src/shared/packages/pyforge-herald/**", "pixi.toml", "pixi.lock", "environment.yaml", "tests/packaging/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/test-architecture.md"]
 ---
 
 # Herald installs as its front alone
 
 ## Description
 
-A plain herald install answers --help without rendering, slide, publishing or webhook libraries. Those parts are extras, the same in pyproject.toml and the member pixi.toml.
+A plain herald install does not require playwright, pillow, python-pptx, boto3, fastapi or asgiref. Rendering, slides, publishing and webhook hosting are the extras rendering, slides, publishing and webhook-host, the same in pyproject.toml and the member pixi.toml. The install-split gate accepts each of those extras.
 
 ## Requirements
 
-Verify: A plain pyforge-herald install answers --help with no heavy herald library loaded, and each named extra installs its part.
+Verify: A plain pyforge-herald install does not require playwright, pillow, python-pptx, boto3, fastapi or asgiref, answers --help with none of PIL, pptx or httpx2 loaded, and each of rendering, slides, publishing and webhook-host installs its part.
 
 ## References
 

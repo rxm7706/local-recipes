@@ -1726,7 +1726,7 @@ Every capability has at least one FR; every FR names a capability.
 | CAP-8 | canopy:FR-17..canopy:FR-20, canopy:FR-29 | STEWRD-CAP-17 | canopy:FR-40, canopy:FR-41, canopy:FR-42 |
 | CAP-9 | canopy:FR-21, canopy:FR-21a, canopy:FR-22..canopy:FR-25 | STEWRD-CAP-18 | canopy:FR-43, canopy:FR-44, canopy:FR-45 |
 | STEWRD-CAP-19 | canopy:FR-46, canopy:FR-47, canopy:FR-48, canopy:FR-49, canopy:FR-50 | STEWRD-CAP-20 | canopy:FR-51 |
-| STEWRD-CAP-21 | canopy:FR-52 | | |
+| STEWRD-CAP-21 | canopy:FR-52 | UNIFY-CAP-22 | canopy:FR-53 |
 
 ### 13. Assumptions Index
 
@@ -4216,4 +4216,4 @@ Ubuntu, macOS and Windows each ship their own copies, in their own versions. **C
 
 *Chain-currency cascade (spec -> PRD).* 2026-12-29: the initiative memlog minted UNIFY-CAP-22 from the unifying-strategy Dream entry of 2026-12-27, with UNIFY-REQ-1 to UNIFY-REQ-4. Epic 240 carries them. canopy:FR-53 registered. No FR renumbered or removed. No AD moves.
 
-**Content changed:** canopy:FR-53 added; this section; `updated:`.
+**Content changed:** canopy:FR-53 added; this section; `updated:`. The section 12 table now names UNIFY-CAP-22 with canopy:FR-53.

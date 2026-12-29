@@ -9,7 +9,7 @@ refined: true
 hitl: false
 risk: medium
 flag-exempt: no-new-user-surface   # extras already exist for pip; the Story adds conda twins
-surface: ["tests/packaging/test_dependency_completeness.py", "src/shared/packages/pyforge-herald/pyproject.toml", "src/shared/packages/pyforge-scribe/pyproject.toml", "src/shared/packages/pyforge-steward/pyproject.toml", "src/shared/packages/pyforge-doctor/pyproject.toml", "src/shared/packages/pyforge-atlas/pyproject.toml", "pixi.toml", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md"]
+surface: ["src/shared/packages/pyforge-scribe/**", "src/shared/packages/pyforge-steward/**", "src/shared/packages/pyforge-herald/**", "src/shared/packages/pyforge-doctor/**", "src/shared/packages/pyforge-atlas/**", "pixi.toml", "pixi.lock", "environment.yaml", "tests/packaging/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/test-architecture.md"]
 ---
 
 # Each pip-only extra gains a conda twin
