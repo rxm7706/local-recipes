@@ -4449,20 +4449,24 @@ names differ. No requirement, decision or story is added, removed or changed in 
 
 ## Currency reconciliation — 2026-12-29 (result join)
 
-*Chain-currency cascade (spec -> PRD).* The initiative memlog minted MARSHL-CAP-317 on 2026-12-29, with MARSHL-REQ-273, MARSHL-REQ-274 and MARSHL-REQ-275. A dispatch whose result file does not join its Story is refused at verification and at landing.
+*Chain-currency cascade (spec -> PRD).* The initiative memlog minted MARSHL-CAP-317 on 2026-12-29, with MARSHL-REQ-273, MARSHL-REQ-274 and MARSHL-REQ-275, and later that day split landing into MARSHL-REQ-276. A dispatch whose status file does not join its Story is refused at verification and at landing.
 
 #### FR-273: The launch prompt names the entry id ← MARSHL-CAP-317
 
-WHEN marshal launches a Story build, the launch prompt names that Story's entry id as the result file's `ticket` value. **Consequences (testable):** the prompt of a ticketed dispatch holds the entry id `tickets.py find` returns. Story 142.8.
+WHEN marshal launches a Story build, the launch prompt names that Story's entry id as the status file's `ticket` value. **Consequences (testable):** the prompt of a ticketed dispatch holds the entry id `tickets.py find` returns. Story 142.8.
 
-#### FR-274: Verification refuses an unjoined result ← MARSHL-CAP-317
+#### FR-274: Verification refuses an unjoined status file ← MARSHL-CAP-317
 
-WHEN a Story's result file does not join that Story, marshal's verification refuses the build. **Consequences (testable):** a result whose `ticket` is `scribe:71.1` or `71.1` is not verified. Story 142.8.
+WHEN a Story's status file does not join that Story, marshal's verification refuses the build. **Consequences (testable):** a `-plan.md` or `-result.md` whose `ticket` is `scribe:71.1` or `71.1` is not verified. Story 142.8.
 
-#### FR-275: Landing names the skipped ticket value ← MARSHL-CAP-317
+#### FR-275: Landing refuses an unjoined status file ← MARSHL-CAP-317
 
-WHEN a Story's result file does not join that Story, marshal's landing refuses and names the `ticket` value `tickets.py` skipped. **Consequences (testable):** landing a result whose `ticket` is `scribe:71.1` names that value, and opens no pull request. Story 142.8.
+WHEN a Story's status file does not join that Story, marshal's landing refuses to land. **Consequences (testable):** landing a `-plan.md` or `-result.md` whose `ticket` is `scribe:71.1` opens no pull request. Story 142.8.
 
-**FR space:** FR-273, FR-274 and FR-275 registered. FR-276 is the next free id.
+#### FR-276: Landing names the skipped ticket value ← MARSHL-CAP-317
 
-**Content changed:** FR-273, FR-274 and FR-275 added; this section; `updated:`.
+WHEN marshal's landing refuses an unjoined status file, marshal's landing names the `ticket` value `tickets.py` skipped. **Consequences (testable):** landing a status file whose `ticket` is `scribe:71.1` names that value. Story 142.8.
+
+**FR space:** FR-273, FR-274, FR-275 and FR-276 registered. FR-277 is the next free id.
+
+**Content changed:** FR-273, FR-274, FR-275 and FR-276; this section; `updated:`.

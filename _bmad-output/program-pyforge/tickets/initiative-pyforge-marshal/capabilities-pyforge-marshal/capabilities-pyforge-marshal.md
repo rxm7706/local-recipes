@@ -1306,7 +1306,7 @@ The EGM knowledge base still treats a Story plan as the readiness target and ski
 
 ## MARSHL-CAP-317
 
-A 7.3 result file joins its Story only when `ticket` is the entry id or the leaf-file stem (`tickets.py` and `pyforge.core.ticket_tree`). A dispatch of scribe Story 71.1 wrote `ticket: "scribe:71.1"`, verification still passed, and landing refused with `MRS-DISP-072` because no plan joined (station Dream entry of 2026-12-29). Success: a launch prompt names the entry id; a result whose `ticket` is a Story reference or a station-qualified key is refused at verification and at landing, and the landing message names that `ticket` value; a result whose `ticket` is the entry id or the leaf-file stem still joins.
+A 7.3 status file joins its Story only when `ticket` is the entry id or the leaf-file stem (`tickets.py` and `pyforge.core.ticket_tree`). A dispatch of scribe Story 71.1 wrote `ticket: "scribe:71.1"`, verification still passed, and landing refused with `MRS-DISP-072` because no plan joined (station Dream entry of 2026-12-29). Success: a launch prompt names the entry id; a `-plan.md` or `-result.md` whose `ticket` is a Story reference or a station-qualified key is refused at verification and at landing, and the landing message names that `ticket` value; a status file whose `ticket` is the entry id or the leaf-file stem still joins.
 
 ## CORE-CAP-1
 

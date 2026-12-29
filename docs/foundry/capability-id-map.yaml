@@ -8589,7 +8589,7 @@ capabilities:
     initiative: "initiative-pyforge-marshal"
     ledger: "pyforge-marshal:CAP-317"
     cited_as: ["spec-pyforge-marshal CAP-317", "spec-pyforge-marshal:CAP-317", "pyforge-marshal:CAP-317"]
-    handle: "Marshal shall refuse a dispatch whose result file does not join its Story"
+    handle: "Marshal shall refuse a dispatch whose status file does not join its Story"
     marker: "(ready 2026-12-29)"
     provenance: ""
   - id: "CORE-CAP-1"

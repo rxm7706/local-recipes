@@ -16352,3 +16352,5 @@ So:
 Out of scope: changing `_bmad/method/scripts/tickets.py`; widening the join to a Story reference such as `71.1`; recovering the three hold-landing dispatches of 2026-12-29.
 
 Owner `spec-pyforge-marshal` (MARSHL-CAP-317; Story 142.8).
+
+*Addendum 2026-12-29 — The status file is the `-plan.md` a v7.3.0 build wrote into, or the `-result.md`. Verification and landing refuse either file when it does not join.*
