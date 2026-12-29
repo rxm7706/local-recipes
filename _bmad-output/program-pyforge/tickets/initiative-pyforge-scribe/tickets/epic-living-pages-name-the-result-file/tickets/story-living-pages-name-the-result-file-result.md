@@ -1,6 +1,6 @@
 ---
 title: "living pages name the result file"
-ticket: "scribe:71.1"
+ticket: 1
 status: built
 interactive: false
 review: low
