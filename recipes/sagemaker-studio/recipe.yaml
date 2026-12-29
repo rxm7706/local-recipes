@@ -1,0 +1,111 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.0.28"
+
+package:
+  name: sagemaker-studio
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/s/sagemaker-studio/sagemaker_studio-${{ version }}.tar.gz
+  sha256: 00730c7363d3ed6ea11de3ca6c756fb3f938d54faec0b1bc9afe8c92696940af
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=61
+    - wheel
+    - mypy
+    - invoke
+  run:
+    - python >=${{ python_min }}
+    - boto3 >=1.34.106
+    - botocore >=1.34.106
+    - urllib3 >=1.26.19
+    - requests >=2.25.1
+    - psutil >=5.9.8
+    - python-dateutil >=2.5.3
+    - setuptools >=21.0.0
+    - packaging >=24.0
+
+tests:
+  - python:
+      imports:
+        - sagemaker_studio
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://aws.amazon.com/sagemaker/
+  license: Apache-2.0
+  license_file:
+    - LICENSE
+    - NOTICE
+    - THIRD-PARTY-LICENSES
+  summary: Python library to interact with Amazon SageMaker Unified Studio
+  description: |
+    Python library to interact with Amazon SageMaker Unified Studio
+
+extra:
+  recipe-maintainers:
+    - ziwikiwi
+    - bharathGuntamadugu
+    - nwangamz
+    - tejaskash
+    - devanshdesai
+    - akashg105
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: sagemaker-studio
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: sagemaker-studio
+  cfe-purls:
+    - pkg:conda/sagemaker-studio@${{ version }}?channel=conda-forge
+    - pkg:pypi/sagemaker-studio@${{ version }}
+  cfe-upstream-repo: https://aws.amazon.com/sagemaker/
+  cfe-upstream-homepage: https://aws.amazon.com/sagemaker/
+  cfe-import-names: [sagemaker_studio]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/sagemaker-studio-feedstock
+  cfe-forge-recipe-updates-needed: [publish-1.0.x-maintenance-build-1.0.28, meta-yaml-to-recipe-yaml]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-28T09:22:43Z
+  cfe-generated-by-version: 8.110.4
+  cfe-generated-at-datetime: 2026-12-28T09:22:43Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-28T09:28:08Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # governed-analytics Wave 0 (2026-12-28): this is deliberately the 1.0.x line,
+#    # not the feedstock's 1.1.35. apache-airflow-providers-amazon >=9.34.0 (the
+#    # release that clears CVE-2026-68872) through 9.43.0 requires
+#    # sagemaker-studio >=1.0.25,<1.1.0 ("Do not change sagemaker-studio versions
+#    # without approval from AWS"), and conda-forge's 1.0.x builds stop at 1.0.23.
+#    # 1.0.28 is the newest 1.0.x on PyPI. meta.yaml beside it is the feedstock's
+#    # deployed v0 recipe (1.1.35), kept verbatim per the local-mirror rule.
+#  host:
+#    # mypy and invoke are upstream's own [build-system].requires.
+#  run:
+#    # Requires-Dist of 1.0.28; the 1.1.x feedstock's long data-connector list
+#    # (duckdb, awswrangler, pyiceberg, ...) arrived after 1.0.x and is not carried.
+# about:
+#    # NOTICE (Apache-2.0 section 4(d)) and THIRD-PARTY-LICENSES ship in the sdist.
+####

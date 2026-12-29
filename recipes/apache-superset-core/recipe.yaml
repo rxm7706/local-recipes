@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.1.0"
+
+package:
+  name: apache-superset-core
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/a/apache-superset-core/apache_superset_core-${{ version }}.tar.gz
+  sha256: 72cddac557f212db30f718ef0741a59bc5f5b54559525f9a104d9c925aba18c1
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=76.0.0
+    - wheel
+  run:
+    - python >=${{ python_min }}
+    - flask-appbuilder <6,>=5.0.2
+    - pydantic >=2.8.0
+    - sqlalchemy <2.0,>=1.4.0
+    - sqlalchemy-utils <0.43,>=0.38.0
+    - sqlglot <29,>=28.10.0
+    - typing_extensions >=4.0.0
+
+tests:
+  - python:
+      imports:
+        - superset_core
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://superset.apache.org/
+  license: Apache-2.0
+  license_file: LICENSE.txt
+  summary: Core Python package for building Apache Superset backend extensions and integrations
+  description: |
+    Core Python package for building Apache Superset backend extensions and integrations
+  repository: https://github.com/apache/superset
+  documentation: https://superset.apache.org/docs/
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: apache-superset-core
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: apache-superset-core
+  cfe-purls:
+    - pkg:conda/apache-superset-core@${{ version }}?channel=conda-forge
+    - pkg:pypi/apache-superset-core@${{ version }}
+  cfe-upstream-repo: https://github.com/apache/superset
+  cfe-upstream-homepage: https://superset.apache.org/
+  cfe-import-names: [superset_core]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-28T09:22:41Z
+  cfe-generated-by-version: 8.110.4
+  cfe-generated-at-datetime: 2026-12-28T09:22:41Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-28T09:28:15Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # governed-analytics Wave 0 (2026-12-28): apache-superset 6.1.0 has a bare
+#    # Requires-Dist on apache-superset-core, which is not on conda-forge. 0.1.0
+#    # is the only final release on PyPI. Superset's own repo (superset-core/)
+#    # publishes it; the sdist ships LICENSE.txt and no NOTICE.
+####

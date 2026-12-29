@@ -1,0 +1,132 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "2.1.24"
+
+package:
+  name: zot
+  version: ${{ version }}
+
+source:
+  url: https://github.com/project-zot/zot/archive/refs/tags/v${{ version }}.tar.gz
+  sha256: 053154a0d82bfd9eae0648f397144e32892255f25cec8a4a6cd30db3371c9627
+  target_directory: src
+
+build:
+  number: 0
+  script:
+    env:
+      GOTOOLCHAIN: local
+      GOEXPERIMENT: jsonv2
+    content:
+      - cd src
+      - go-licenses save ./cmd/zot --save_path ../library_licenses
+      - if: unix
+        then: |
+          go build -v -trimpath -buildmode=pie -o "${PREFIX}/bin/zot" -ldflags="-s -w -X zotregistry.dev/zot/v2/pkg/buildinfo.ReleaseTag=v${{ version }} -X zotregistry.dev/zot/v2/pkg/buildinfo.Commit=v${{ version }} -X zotregistry.dev/zot/v2/pkg/buildinfo.BinaryType=minimal -X zotregistry.dev/zot/v2/pkg/buildinfo.GoVersion=$(go env GOVERSION)" ./cmd/zot
+        else: |
+          go build -v -trimpath -buildmode=pie -o %LIBRARY_BIN%\zot.exe -ldflags="-s -w -X zotregistry.dev/zot/v2/pkg/buildinfo.ReleaseTag=v${{ version }} -X zotregistry.dev/zot/v2/pkg/buildinfo.Commit=v${{ version }} -X zotregistry.dev/zot/v2/pkg/buildinfo.BinaryType=minimal" ./cmd/zot
+
+requirements:
+  build:
+    - ${{ compiler("go-nocgo") }}
+    - go-licenses
+
+tests:
+  - script:
+      - zot --version
+      - zot --help
+  - if: unix
+    then:
+      script:
+        - mkdir -p "${PWD}/zot-root"
+        - printf '{"distSpecVersion":"1.1.1","storage":{"rootDirectory":"%s/zot-root"},"http":{"address":"127.0.0.1","port":"5000"},"log":{"level":"info"}}' "${PWD}" > zot-config.json
+        - zot verify zot-config.json
+        - zot --version > zot-version.log 2>&1
+        - grep -q '"commit":"v${{ version }}"' zot-version.log
+  - package_contents:
+      bin:
+        - zot
+
+about:
+  homepage: https://zotregistry.dev
+  repository: https://github.com/project-zot/zot
+  documentation: https://zotregistry.dev/latest/
+  summary: A production-ready vendor-neutral OCI image registry
+  description: |
+    zot is an OCI-native container image registry: it stores and serves
+    images and other OCI artifacts according to the OCI Distribution
+    Specification, with no Docker-specific extensions.
+
+    This package ships the minimal `zot` server binary, the build upstream
+    publishes as zot-<os>-<arch>-minimal: the core registry without the
+    optional extensions (search, sync, UI, metrics, scrub, lint, mgmt).
+  license: Apache-2.0
+  license_file:
+    - src/LICENSE
+    - src/NOTICE
+    - library_licenses/
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: zot
+  cfe-upstream-registry: golang
+  cfe-upstream-name: zotregistry.dev/zot/v2
+  cfe-purls:
+    - pkg:conda/zot@${{ version }}?channel=conda-forge
+    - pkg:golang/zotregistry.dev/zot/v2@v${{ version }}
+  cfe-upstream-repo: https://github.com/project-zot/zot
+  cfe-upstream-homepage: https://zotregistry.dev
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: "false:not-a-python-package"
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-28T10:00:00Z
+  cfe-generated-by-version: 8.110.4
+  cfe-generated-at-datetime: 2026-12-28T10:00:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-28T09:50:26Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # governed-analytics Wave 1B (2026-12-28): zot is not on conda-forge (no
+#    # package of that name; anaconda.org search finds only pyzotero). The BRD's
+#    # draft recipe named 2.1.2 and `make binary-minimal`; 2.1.24 is the latest
+#    # release (2026-12-06), and the recipe calls go build directly with the
+#    # Makefile's binary-minimal flags, because the Makefile derives RELEASE_TAG
+#    # and COMMIT from `git describe`, which a tag archive cannot answer.
+#    # Hand-authored: Go, so no generator path applies; modelled on
+#    # recipes/skillsctl.
+# build:
+#  script:
+#    env:
+#      # GOTOOLCHAIN: local forbids a network toolchain download; go.mod
+#      # declares go 1.27.0 and conda-forge go-nocgo is 1.27.5.
+#      # GOEXPERIMENT: jsonv2 is set by every upstream Makefile build target.
+#    # CGO stays off (the go-nocgo activation exports CGO_ENABLED=0), as in
+#    # upstream's binary-minimal target; so no compiler('c') / stdlib('c').
+#    # -buildmode=pie is upstream's BUILDMODE_FLAGS for linux/darwin/windows.
+#    # ldflags carry ReleaseTag, BinaryType=minimal and Commit=v<version>:
+#    # upstream stamps Commit from `git describe`, which a tag archive cannot
+#    # run, and `zot --version` prints Commit (not ReleaseTag), so the tag is
+#    # what identifies the build. GoVersion is stamped on unix only (the win
+#    # branch is cmd, with no command substitution).
+#    # go-licenses saves the licences of the modules ./cmd/zot links.
+# tests:
+#    # zot verify parses and validates a config without starting the server,
+#    # which is the deepest check that cannot hang a test.
+# about:
+#    # NOTICE ships in the tag archive and is redistributed with LICENSE
+#    # (Apache-2.0 section 4(d)).
+####

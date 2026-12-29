@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.3.5"
+
+package:
+  name: wtforms-json
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/w/WTForms-JSON/WTForms-JSON-${{ version }}.tar.gz
+  sha256: 782728526a3963e9cd85948894185bff55233f3d068155175465cecec09d2234
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - wtforms >=1.0.5
+    - six >=1.3.0
+
+tests:
+  - python:
+      imports:
+        - wtforms_json
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+    script:
+      - python -c "import wtforms_json; wtforms_json.init()"
+  - requirements:
+      run:
+        - python
+    script:
+      - python -c "import wtforms_json; wtforms_json.init()"
+
+about:
+  homepage: https://github.com/kvesteri/wtforms-json
+  repository: https://github.com/kvesteri/wtforms-json
+  documentation: https://wtforms-json.readthedocs.io/
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Adds smart json support for WTForms. Useful for when using WTForms with RESTful APIs.
+  description: |
+    Adds smart json support for WTForms. Useful for when using WTForms with RESTful APIs.
+
+extra:
+  recipe-maintainers:
+    - sodre
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: wtforms-json
+  cfe-upstream-registry: pypi
+  cfe-upstream-name: WTForms-JSON
+  cfe-purls:
+    - pkg:conda/wtforms-json@${{ version }}?channel=conda-forge
+    - pkg:pypi/wtforms-json@${{ version }}
+  cfe-upstream-repo: https://github.com/kvesteri/wtforms-json
+  cfe-upstream-homepage: https://github.com/kvesteri/wtforms-json
+  cfe-import-names: [wtforms_json]
+  cfe-source-kind: pypi-sdist
+  cfe-noarch: python
+  cfe-pip-check: "true"
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/wtforms-json-feedstock
+  cfe-forge-recipe-updates-needed: [version-bump-0.3.3-to-0.3.5, meta-yaml-to-recipe-yaml]
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-28T09:40:41Z
+  cfe-generated-by-version: 8.110.4
+  cfe-generated-at-datetime: 2026-12-28T09:40:41Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-28T09:42:28Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # governed-analytics Wave 2D (2026-12-28): superset 6.1.0 requires
+#    # wtforms-json (unpinned). conda-forge's only build is 0.3.3 py_0 (2019),
+#    # whose installed WHEEL carries Tag: cp27-none-any, so pip check in a
+#    # Python 3 env reports "WTForms-JSON 0.3.3 is not supported on this
+#    # platform" (the feedstock's superset test comments pip check out). 0.3.5
+#    # (2022-04-16) is the latest on PyPI. This local rebuild is the
+#    # conda-forge path until the feedstock moves; meta.yaml beside it is the
+#    # feedstock's 0.3.3 file, kept verbatim per the mirror rule.
+#    # Generator question (build-backend) answered: setuptools; setup.py only.
+# requirements:
+#  run:
+#    # setup.py install_requires; PyPI's JSON carries no requires_dist, so the
+#    # generator emitted none. six is still imported at the top level.
+# tests:
+#    # wtforms_json.init() runs the WTForms monkey-patching superset relies on.
+####

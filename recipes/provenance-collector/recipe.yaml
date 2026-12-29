@@ -1,0 +1,129 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.1.5"
+
+package:
+  name: provenance-collector
+  version: ${{ version }}
+
+source:
+  url: https://github.com/nebari-dev/provenance-collector-pack/archive/refs/tags/v${{ version }}.tar.gz
+  sha256: 2cae91a83dcef8ce872a6bea2c4777c2712171a075b6ee0cc7bf352d4e518f57
+  target_directory: src
+
+build:
+  number: 0
+  skip:
+    - win
+  script:
+    env:
+      GOTOOLCHAIN: local
+    content:
+      - cd src
+      - go-licenses save ./cmd/provenance-collector ./cmd/dashboard --save_path ../library_licenses --ignore github.com/cyberphone/json-canonicalization --ignore github.com/in-toto/attestation --ignore github.com/in-toto/in-toto-golang
+      - |
+        for m in github.com/cyberphone/json-canonicalization github.com/in-toto/attestation github.com/in-toto/in-toto-golang; do
+          d=$(go list -m -json "$m" | sed -n 's/^[[:space:]]*"Dir": "\(.*\)",$/\1/p')
+          mkdir -p "../library_licenses/$m"
+          cp "$d/LICENSE" "../library_licenses/$m/LICENSE"
+        done
+      - go build -v -trimpath -o "${PREFIX}/bin/provenance-collector" -ldflags="-s -w -X github.com/nebari-dev/provenance-collector/internal/report.Version=${{ version }}" ./cmd/provenance-collector
+      - go build -v -trimpath -o "${PREFIX}/bin/provenance-collector-dashboard" -ldflags="-s -w" ./cmd/dashboard
+
+requirements:
+  build:
+    - ${{ compiler("go-nocgo") }}
+    - go-licenses
+
+tests:
+  - script:
+      - KUBECONFIG="${PWD}/no-such-kubeconfig" provenance-collector > collector.log 2>&1 || true
+      - cat collector.log
+      - grep -q '"version":"${{ version }}"' collector.log
+      - grep -q '"collection failed"' collector.log
+  - package_contents:
+      bin:
+        - provenance-collector
+        - provenance-collector-dashboard
+
+about:
+  homepage: https://github.com/nebari-dev/provenance-collector-pack
+  repository: https://github.com/nebari-dev/provenance-collector-pack
+  summary: Kubernetes supply-chain provenance collector and report dashboard
+  description: |
+    provenance-collector discovers the container images running in a
+    Kubernetes cluster, verifies their signatures, SBOMs and build
+    provenance, checks for newer upstream releases and writes a provenance
+    report. The companion dashboard serves those reports.
+
+    This package ships both Go binaries: `provenance-collector` and
+    `provenance-collector-dashboard` (upstream's `dashboard`).
+  license: Apache-2.0
+  license_file:
+    - src/LICENSE
+    - library_licenses/
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: provenance-collector
+  cfe-upstream-registry: golang
+  cfe-upstream-name: github.com/nebari-dev/provenance-collector
+  cfe-purls:
+    - pkg:conda/provenance-collector@${{ version }}?channel=conda-forge
+    - pkg:golang/github.com/nebari-dev/provenance-collector@v${{ version }}
+  cfe-upstream-repo: https://github.com/nebari-dev/provenance-collector-pack
+  cfe-upstream-homepage: https://github.com/nebari-dev/provenance-collector-pack
+  cfe-import-names: []
+  cfe-source-kind: github-tag
+  cfe-noarch: compiled
+  cfe-pip-check: "false:not-a-python-package"
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-feedstock: none
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: 2026-12-28T10:00:00Z
+  cfe-generated-by-version: 8.110.4
+  cfe-generated-at-datetime: 2026-12-28T10:00:00Z
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-28T09:47:27Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # governed-analytics Wave 1B (2026-12-28): not on conda-forge. v0.1.5 is
+#    # the latest tag of nebari-dev/provenance-collector-pack; the Go module
+#    # path is github.com/nebari-dev/provenance-collector. The pack's chart/
+#    # and frontend/ (a separate web UI image) are deployment assets, not
+#    # packaged here.
+#    # Hand-authored: Go, so no generator path applies; modelled on
+#    # recipes/skillsctl. Build flags mirror the upstream Dockerfile.
+# build:
+#    # skip win: the collector is a Kubernetes CronJob and upstream builds
+#    # linux/amd64 only; linux and osx are kept since the code is portable Go.
+#    # Upstream's second binary is named `dashboard`; it is installed as
+#    # provenance-collector-dashboard so a generic name never lands in
+#    # $PREFIX/bin. Raise the rename upstream before staged-recipes.
+#    # CGO stays off (go-nocgo), as in the Dockerfile; so no compiler('c').
+#    # GOTOOLCHAIN: local forbids a toolchain download; go.mod declares go
+#    # 1.25.0 and conda-forge go-nocgo is 1.27.5.
+#    # go-licenses cannot classify three modules whose LICENSE is the short
+#    # Apache-2.0 notice (json-canonicalization, in-toto/attestation v1.1.2,
+#    # in-toto-golang v0.9.0) and exits fatally (build of 2026-12-28). They are
+#    # --ignored and their LICENSE files copied from the module cache, so every
+#    # linked module's licence still ships (cosign-feedstock's `|| true` would
+#    # drop them silently).
+# tests:
+#    # The collector takes no flags and starts collecting at once. With
+#    # KUBECONFIG pointing at a missing file it logs its ldflags-stamped
+#    # version, fails to build a Kubernetes client and exits 1 without network
+#    # access; the test asserts both log lines.
+# about:
+#    # LICENSE is Apache-2.0; no NOTICE file ships in the tag archive.
+####

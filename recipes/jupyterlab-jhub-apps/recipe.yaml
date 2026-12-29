@@ -2,15 +2,14 @@
 schema_version: 1
 
 context:
-  name: jupyterlab-jhub-apps
-  version: 0.3.1
+  version: "0.3.1"
 
 package:
-  name: ${{ name|lower }}
+  name: jupyterlab-jhub-apps
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/jupyterlab_jhub_apps-${{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/j/jupyterlab-jhub-apps/jupyterlab_jhub_apps-${{ version }}.tar.gz
   sha256: 755480361ae6804f458d6ee8e0da8c3d8166a1fd70d80b88a03e34dbcd225327
 
 build:
@@ -20,24 +19,37 @@ build:
 
 requirements:
   host:
-    - python >=3.8
+    - python ${{ python_min }}.*
     - hatchling >=1.5.0
-    - jupyterlab >=4.0.0,<5
     - hatch-nodejs-version >=0.3.2
+    - hatch-jupyter-builder >=0.5
+    - jupyterlab >=4.0.0,<5
     - pip
   run:
-    - python >=3.8
+    - python >=${{ python_min }}
 
 tests:
   - python:
       imports:
         - jupyterlab_jhub_apps
       pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - package_contents:
+      files:
+        - share/jupyter/labextensions/jupyterlab-jhub-apps/package.json
+        - share/jupyter/labextensions/jupyterlab-jhub-apps/install.json
+        - share/jupyter/labextensions/jupyterlab-jhub-apps/static/style.js
 
 about:
-  summary: Customizations for jhub-apps.
+  homepage: https://github.com/nebari-dev/jupyterlab-jhub-apps
+  repository: https://github.com/nebari-dev/jupyterlab-jhub-apps
+  summary: JupyterLab extension with customizations for jhub-apps
   license: BSD-3-Clause
-  license_file: LICENSE
+  license_file:
+    - LICENSE
+    - jupyterlab_jhub_apps/labextension/static/third-party-licenses.json
 
 extra:
   recipe-maintainers:
@@ -51,24 +63,39 @@ extra:
   cfe-purls:
     - pkg:conda/jupyterlab-jhub-apps@${{ version }}?channel=conda-forge
     - pkg:pypi/jupyterlab-jhub-apps@${{ version }}
-  cfe-upstream-repo: none
-  cfe-upstream-homepage: none
+  cfe-upstream-repo: https://github.com/nebari-dev/jupyterlab-jhub-apps
+  cfe-upstream-homepage: https://github.com/nebari-dev/jupyterlab-jhub-apps
   cfe-import-names: [jupyterlab_jhub_apps]
   cfe-source-kind: pypi-sdist
   cfe-noarch: python
   cfe-pip-check: true
-  cfe-on-conda-forge-status: pypi-only
+  cfe-on-conda-forge-status: pending-submission-to-conda-forge
   cfe-on-conda-forge-feedstock: none
   cfe-forge-recipe-updates-needed: none
   cfe-forge-blocker-list: []
-  cfe-last-checked: 2026-12-16T17:42:29Z
+  cfe-last-checked: 2026-12-28T10:00:00Z
   cfe-generated-by-version: 8.110.0
   cfe-generated-at-datetime: 2026-12-16T17:42:29Z
-  cfe-local-build-status: not-attempted
-  cfe-local-build-datetime: none
-  cfe-local-build-platform: none
-  cfe-local-build-tool: none
+  cfe-local-build-status: success
+  cfe-local-build-datetime: 2026-12-28T09:44:57Z
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
 ####
 # CFE comments
 # Header:
+#    # governed-analytics Wave 1A (2026-12-28): not on conda-forge; 0.3.1
+#    # (2024-10-30) is still the latest on PyPI. Brought to the canonical
+#    # form: files.pythonhosted.org URL, literal name, python_min, CFEP-25
+#    # test triad.
+# requirements:
+#  host:
+#    # hatch-jupyter-builder is the jupyter-builder build hook's own dependency
+#    # in pyproject.toml; without build isolation it must be in host. The sdist
+#    # ships the prebuilt labextension (static/style.js), so the hook's
+#    # skip-if-exists applies and no node or jlpm step runs.
+#  run:
+#    # The wheel declares no dependencies: the extension is prebuilt and
+#    # JupyterLab loads it from share/jupyter/labextensions.
+# about:
+#    # third-party-licenses.json lists the licences of the bundled JavaScript.
 ####
