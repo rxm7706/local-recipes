@@ -2056,6 +2056,24 @@ def test_the_files_a_v7_3_build_writes_outside_a_ticket_are_classified(tmp_path:
     assert factory.classify(path, repo) == expected
 
 
+@pytest.mark.parametrize(
+    ("rel", "expected"),
+    [
+        ("tickets/epic-one/tickets/story-canary-result.md", "tracked:run-result"),
+        ("tickets/epic-one/tickets/story-canary.md", "tracked:ticket"),
+        ("tickets/epic-one/tickets/story-canary-plan.md", "tracked:plan"),
+    ],
+)
+def test_ticket_tree_story_result_plan_and_story_leaf_classify(tmp_path: Path, rel: str, expected: str) -> None:
+    """Doctor Story 93.1 (DOCTOR-CAP-121): a ticket-tree ``story-<slug>-result.md`` is a run result, not a story leaf."""
+    repo = tmp_path / "repo"
+    _bootstrap(repo)
+    path = factory._plan(repo) / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("x\n", encoding="utf-8")
+    assert factory.classify(path, repo) == expected
+
+
 def test_failed_attempt_patch_is_kept_and_its_look_alikes_are_not(tmp_path: Path) -> None:
     """A failed attempt's preserved diff (``dispatch-runs/<run>/failed/<story>/changes.patch``,
     the only copy) is not a ``stray-file``; any other patch in a run record still is."""

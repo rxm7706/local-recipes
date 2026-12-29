@@ -1387,6 +1387,13 @@ TICKET_TREE_SHAPES: tuple[Tier3RunArtifactRule, ...] = (
         "tracked:attempted-change",
         "src/shared/packages/pyforge-testing-kit/README.md",
     ),
+    # A ticket-tree build's result, ``story-<slug>-result.md`` beside its story file (BMAD v7.3.0): listed before
+    # the story leaf, whose pattern would otherwise claim it.
+    _tier3_run_rule(
+        rf"^tickets/epic-[a-z0-9-]+/tickets/{_LEAF}-result\.md$",
+        "tracked:run-result",
+        ".agents/skills/bmad-agent-dev/references/finalize.md",
+    ),
     # A story leaf: a ticket's story file.
     _tier3_run_rule(rf"^tickets/epic-[a-z0-9-]+/tickets/{_LEAF}\.md$", "tracked:ticket", _TICKETS_SCRIPT),
     # An epic's retrospective, `<epic folder>-retrospective.md` in the epic folder.
