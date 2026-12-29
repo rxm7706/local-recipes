@@ -10,7 +10,7 @@ hitl: false
 risk: medium
 flag-exempt: no-new-user-surface   # restores recall already required from the session default
 context: ["docs/dreams/pyforge-scribe.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-session-contract-reaches-every-harness/epic-the-session-contract-reaches-every-harness.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/capabilities-pyforge-scribe/capabilities-pyforge-scribe.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/contract.md"]
-surface: ["src/shared/packages/pyforge-scribe/**", "src/shared/packages/pyforge-atlas/src/pyforge/atlas/cap18.py", "src/shared/packages/pyforge-atlas/src/pyforge/atlas/admission.py", "src/shared/packages/pyforge-atlas/src/pyforge/atlas/hooks.py", "src/shared/packages/pyforge-atlas/src/pyforge/atlas/observability.py", "src/shared/packages/pyforge-atlas/src/pyforge/atlas/validation.py", "src/shared/packages/pyforge-atlas/pyproject.toml", "src/shared/packages/pyforge-atlas/tests/**", "src/shared/packages/pyforge-core/src/pyforge/core/hooks.py", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-session-contract-reaches-every-harness/.memlog.md", "scripts/.spec-surface-baseline.json"]
+surface: ["src/shared/packages/pyforge-scribe/**", "src/shared/packages/pyforge-atlas/src/pyforge/atlas/cap18.py", "src/shared/packages/pyforge-atlas/src/pyforge/atlas/admission.py", "src/shared/packages/pyforge-atlas/src/pyforge/atlas/hooks.py", "src/shared/packages/pyforge-atlas/src/pyforge/atlas/observability.py", "src/shared/packages/pyforge-atlas/src/pyforge/atlas/validation.py", "src/shared/packages/pyforge-atlas/pyproject.toml", "src/shared/packages/pyforge-atlas/tests/**", "src/shared/packages/pyforge-core/src/pyforge/core/hooks.py", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md", "scripts/.spec-surface-baseline.json"]
 ---
 
 # Guild scribe recall loads with atlas installed thin
@@ -46,7 +46,13 @@ Steward Epic 240 (`epic-every-station-installs-as-its-front-alone`) waits on thi
 | guild lock no pandas | `pixi list --frozen -e pyforge-guild` | no package named `pandas` | lock list |
 | SCRIBE-REQ-17 hook load | a declared `pyforge.core.hooks` entry whose import raises; then the guild recall command | exit code is not 0 | live CLI |
 
-Verify: `pixi run --frozen -e pyforge-guild scribe recall "atlas front" --mode memory` exits 0; `pixi list --frozen -e pyforge-guild` lists no kedro and no pandas; a declared hook that cannot load makes that recall command exit other than 0.
+Verify:
+
+- SCRIBE-REQ-17 guild recall: `pixi run --frozen -e pyforge-guild scribe recall "atlas front" --mode memory` exits 0.
+- SCRIBE-REQ-17 thin atlas presence: `pixi list --frozen -e pyforge-guild` lists `pyforge-atlas`.
+- guild lock no kedro: `pixi list --frozen -e pyforge-guild` lists no `kedro` package.
+- guild lock no pandas: `pixi list --frozen -e pyforge-guild` lists no `pandas` package.
+- SCRIBE-REQ-17 hook load: a declared `pyforge.core.hooks` entry whose import raises makes the guild recall command above exit non-zero.
 
 ## References
 
@@ -54,6 +60,7 @@ Verify: `pixi run --frozen -e pyforge-guild scribe recall "atlas front" --mode m
 - dream — docs/dreams/pyforge-scribe.md, section 2026-12-29 — Guild scribe recall loads with atlas installed thin
 - capabilities — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/capabilities-pyforge-scribe/capabilities-pyforge-scribe.md, section SCRIBE-CAP-28
 - contract — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/contract.md, section CLI verbs and flags
+- cross-initiative handoff — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-station-installs-as-its-front-alone/epic-every-station-installs-as-its-front-alone.md, section Description (Epic 240 waits on this Story)
 
 ## Notes
 

@@ -29,7 +29,7 @@ Spec binding.
 
 ## Requirements
 
-- SCRIBE-CAP-28: `scribe capture` and `scribe recall` run from the session default environment
+- SCRIBE-CAP-28: `scribe capture` and `scribe recall` shall run from the session default environment
 - SCRIBE-REQ-17 (FR-17): `scribe capture` and `scribe recall` shall run from the session default environment ← SCRIBE-CAP-28
 
 ## Done when

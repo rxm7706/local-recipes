@@ -609,7 +609,6 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-session-contract-reaches-every-harness/.memlog.md",
   "scripts/.spec-surface-baseline.json",
 ]
 
