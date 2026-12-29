@@ -20,7 +20,7 @@ say so (FTFLAG-CAP-1 on the guild initiative's ticket,
 capability's full text, with its `Success:` clause, is in the guild's capabilities companion,
 `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/capabilities-pyforge-guild/capabilities-pyforge-guild.md`. This page writes the one shape a story uses to say so,
 in the frontmatter of its plan (`story-<slug>-plan.md`), or of its story file (`story-<slug>.md`) while it has no plan.
-A Story minted under BMAD v7 says it in its story file. A result file (`story-<slug>-result.md`) does not carry it.
+A Story minted under BMAD v7 says it in its story file. Status may sit in `story-<slug>-result.md` when there is no plan; that result file does not carry the flag block.
 A story author copies it; `bmad-agent-dev` and Marshal read the same shape. The Qn numbers below (Q1,
 Q3, Q4, Q5) are the operator rulings that the initiative's v6 Spec listed; that Spec is kept byte for
 byte in the guild initiative's `archive-v6/specs/spec-feature-flag-governance/` folder.

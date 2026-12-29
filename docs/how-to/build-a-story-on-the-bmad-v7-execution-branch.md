@@ -27,7 +27,7 @@ Every Story of the move lands on this branch, not on `main`, and it reaches the 
 
 Stories reach the execution branch in waves, by operator ruling (bz). A wave is one branch, cut from `origin/bmad-v7-execution-2026-12-11`, that holds several Stories. A Story of the wave is built alone or in a group, as the next paragraph says, and a separate session reviews it under operator ruling (bx); the next section gives the steps. A Story whose **Deps** are not met does not start, so a wave builds its Stories in the order their **Deps** give.
 
-A group is one station's related Stories of a wave (operator ruling (ce)). A group shares one worktree, cut from the wave's branch, one build session and one separate review session: its Stories are built in sequence, in the order their **Deps** give, in that worktree by that build session, and that review session reviews them. The session that builds a group never reviews it. Each Story of a group keeps its own plan, its own commits, its own evidence and its own `done`. A Story may still be built alone, in its own worktree, by one session.
+A group is one station's related Stories of a wave (operator ruling (ce)). A group shares one worktree, cut from the wave's branch, one build session and one separate review session: its Stories are built in sequence, in the order their **Deps** give, in that worktree by that build session, and that review session reviews them. The session that builds a group never reviews it. Each Story of a group keeps its own `story-<slug>-plan.md` or `story-<slug>-result.md`, its own commits, its own evidence and its own `done`. A Story may still be built alone, in its own worktree, by one session.
 
 The wave's one pull request into the execution branch carries the releases, the builds and `done` for each Story whose review passed. No Story of the wave opens a pull request of its own. A Story whose review has not passed leaves the wave and joins a later one. A Story of a group whose review has not passed leaves the wave, and the group's other Stories join it.
 
@@ -44,7 +44,7 @@ The wave's one pull request into the execution branch carries the releases, the 
    Set `BMAD_ACTIVE_PROJECT=pyforge-<station>` in that worktree. A Story's branch never merges `main`: `main` reaches the execution branch only through the lead's merge.
 
    Since Story 164.9 every skill is a real folder under `.agents/skills/`, and `.claude/skills/` and `.devin/skills/` hold only links to it. Run the Skills CLI only in a worktree whose tree is committed, so that what it writes shows as a diff against that commit. A checkout without symbolic links is out of scope.
-3. **Write the Story's plan first**, `story-<slug>-plan.md` beside its ticket, then the tests, shown red, then the change.
+3. **Tests shown red, then the change.** Track the Story in `story-<slug>-plan.md` or `story-<slug>-result.md` beside its ticket, as `AGENTS.md` names.
 4. **Review it in a separate review session.** The session that built the Story never reviews it. A failed review sends the Story back to its build session. Each Story built alone gets one full review and one re-review of the fixes, and a group's review is one full review and one re-review of the fixes, under operator ruling (bx). After the re-review, only a finding that shows a wrong verdict in real use sends the Story back; every other finding becomes a deferred-work row on the branch. The reviewer runs on Sonnet unless the Story is design-heavy (operator ruling (bx)).
 5. **Join the wave.** A Story whose review passed joins the wave's branch and opens no pull request of its own. The wave's one pull request carries it, with the execution branch as its base and the `maintenance` label. The section on who merges a wave says who merges that pull request.
 
@@ -52,7 +52,7 @@ The wave's one pull request into the execution branch carries the releases, the 
 
 The lead session, the one that holds the integration worktree, writes `done` for a Story in the wave's pull request, before the wave's pull request merges. It does so only after that Story's separate review passes.
 
-Since Story 164.3 converted the planning store, a Story's status is the frontmatter `status` of its plan, or of its result file where it has no plan, which upstream v7's `tickets.py mark` writes: the lead runs `tickets.py mark <ref> done`, and never writes `done` by hand (`AGENTS.md` § Policy). A build ends at `built` and marshal marks `done` (`AGENTS.md` § Behavioural guidelines item 6); a Story of the move is built attended, so the lead's `done` is the mark that follows its passed review.
+Since Story 164.3 converted the planning store, a Story's status is the frontmatter `status` of its plan, `story-<slug>-plan.md`, or of its result file, `story-<slug>-result.md`, where it has no plan, which upstream v7's `tickets.py mark` writes: the lead runs `tickets.py mark <ref> done`, and never writes `done` by hand (`AGENTS.md` § Policy). A build ends at `built` and marshal marks `done` (`AGENTS.md` § Behavioural guidelines item 6); a Story of the move is built attended, so the lead's `done` is the mark that follows its passed review.
 
 A `blocked` plan is released the same way: the lead session runs `tickets.py mark <ref> ready-for-dev` only on the operator's release, quoted in the plan's notes, never on its own reading.
 

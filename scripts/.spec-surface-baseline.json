@@ -6078,7 +6078,7 @@
    ".github/copilot-instructions.md": "1c734ebf7a2acb916f82dcaff31fafebd0d84e17",
    ".vscode/settings.json": "ad2dd74b3c4beb75ce2a8ef0fb422844c65086bd",
    "AGENTS.md": "1c7d2815fb9fed0cef56c3cefe0bfb5da78e03ae",
-   "CLAUDE.md": "3fff78c4a663eb0f2870e207fefb94e3d3509512",
+   "CLAUDE.md": "e9b830764a6cf9fc93278da3d26184f33a2161a2",
    "GEMINI.md": "9703386993c1565fc66f9cff8949cb54a2dacab7",
    "archive/docs/intake/sentinel/COMMIT_MSG.txt": "78f3f441533d2c8adb0c530519eb358ee650a23d",
    "archive/docs/intake/sentinel/PR_BODY.md": "6146fa6dee292d17b30d19bc8d2652613157629a",
@@ -6106,7 +6106,7 @@
    "archive/docs/intake/sentinel/tokens/tokens.json": "08181761b99e028b10f9b7f8b31b7f942fbc95df",
    "archive/docs/intake/sentinel/tokens/tokens.light.json": "742207bf2a214268be3a6340e11b7a6cc2b8e9cb",
    "archive/docs/intake/sentinel/tokens/tokens.pptx.json": "9caa4c08bcb23dcbc41a7fd0fc1774b83dbbd4c6",
-   "docs/reference/agent-instruction-notes.md": "68609e5a8879f9f87d5ea1886a7047607a88a0d5",
+   "docs/reference/agent-instruction-notes.md": "299761ae7d3e40e6e544b48b7bd0edcae7c59420",
    "docs/reference/agents-md-on-trigger.md": "38bc19a28dcd7e32f7690e4b10206ae4370cf117",
    "scripts/bmad_estate_check.py": "8ed9b52aaa15dddf879eb2f8868cc49459eee778",
    "scripts/claude_instruction_mode_check.py": "3d64d49b07987e11de02da08ad5e79103be64978",
@@ -6196,7 +6196,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "259657df6ad6db5a1f629a397ed858f90aac4b9d",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "a31ddc86b6c4bf56334477253948f9984402c3c3"
   },
-  "memlog": "3ef8dd79e41c88bbcdcc164f11671871f6632981"
+  "memlog": "bd566bd58175e33bbfffe187f88ab844ee9140ea"
  },
  "steward/foundry-capability-ledger": {
   "files": {},
