@@ -1304,6 +1304,10 @@ another repository takes the knowledge-pack pattern from here (station Dream ent
 
 The EGM knowledge base still treats a Story plan as the readiness target and skips Stage 9 when a target has no implementation plan (station Dream entry of 2026-12-29). The live file stays `.claude/docs/egm-knowledge-base.md` until the pack move. Success: a re-read of that file names a planning-set review whose target is the Story file, the epic, or the initiative ticket, and does not skip Stage 9 only because a Story has no plan.
 
+## MARSHL-CAP-317
+
+A 7.3 result file joins its Story only when `ticket` is the entry id or the leaf-file stem (`tickets.py` and `pyforge.core.ticket_tree`). A dispatch of scribe Story 71.1 wrote `ticket: "scribe:71.1"`, verification still passed, and landing refused with `MRS-DISP-072` because no plan joined (station Dream entry of 2026-12-29). Success: a launch prompt names the entry id; a result whose `ticket` is a Story reference or a station-qualified key is refused at verification and at landing, and the landing message names that `ticket` value; a result whose `ticket` is the entry id or the leaf-file stem still joins.
+
 ## CORE-CAP-1
 
 One package under `src/shared/packages/` that any station may depend on and that depends on no station. Success: `pyforge-core` builds, installs from a clean environment, and imports with no static import outside the stdlib and the `pyforge` namespace; its one third-party reach is an optional dynamic OpenFeature load in `flags.read_boolean`, which falls back to the leaf's own read when OpenFeature is absent; its Python floor is 3.14; a meta-test fails the build if any module under it imports from `pyforge.<station>` for any of the eight; every station remains independently conda-installable with `pyforge-core` as its only new run-dependency.

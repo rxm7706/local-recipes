@@ -82,3 +82,15 @@ covers = ["MARSHL-CAP-314", "MARSHL-REQ-267"]
 after = []
 hitl = false
 risk = "medium"
+
+[[entry]]
+id = 8
+type = "story"
+title = "a result file that does not join is refused before landing"
+description = "A 7.3 result joins only by entry id or leaf-file stem. A dispatch can finish built and verified while that result does not join, and landing then refuses with no pull request. Marshal names the entry id at launch, and verification and landing refuse a result that does not join."
+verify = "a test whose result `ticket` is a Story reference or a station-qualified key fails while verification still passes and landing says no plan joins, and passes after when verification refuses and landing names that `ticket` value; a result whose `ticket` is the entry id or the leaf-file stem still joins; marshal's two suites exit 0"
+covers = ["MARSHL-CAP-317", "MARSHL-REQ-273", "MARSHL-REQ-274", "MARSHL-REQ-275"]
+after = []
+hitl = false
+risk = "medium"
+refine = true

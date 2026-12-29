@@ -309,6 +309,9 @@ pyforge-marshal, converted from its v6 planning folder.
 - MARSHL-REQ-270 (FR-270): WHEN a result file carries `## Verification & AC Proof`, Marshal's verification shall bind to the commands that table records ← MARSHL-CAP-314
 - MARSHL-REQ-271 (FR-271): `marshal seed` shall verify `pyforge-knowledge-packs` without installing it, tell an adopter its first command, and lay no registry, template, check or runbook ← MARSHL-CAP-315
 - MARSHL-REQ-272 (FR-272): WHERE only its own environment in this pixi workspace installs a roster station, the front door shall run it there ← spec-pyforge-core:CORE-CAP-18
+- MARSHL-REQ-273 (FR-273): WHEN marshal launches a Story build, the launch prompt shall name that Story's entry id as the result file's `ticket` value ← MARSHL-CAP-317
+- MARSHL-REQ-274 (FR-274): WHEN a Story's result file does not join that Story, marshal's verification shall refuse the build ← MARSHL-CAP-317
+- MARSHL-REQ-275 (FR-275): WHEN a Story's result file does not join that Story, marshal's landing shall refuse and name the `ticket` value `tickets.py` skipped ← MARSHL-CAP-317
 - MARSHL-CAP-1: Marshal shall let an operator create an isolated, policy-composed, preflight-verified loop home and prove that several homes are isolated
 - MARSHL-CAP-2: Marshal shall let an operator launch or resume a gated run that something outside the session watches and the session cannot disable
 - MARSHL-CAP-3: Marshal shall let an operator or CI evaluate the gate standalone, with no run in flight, and get a verdict that never false-greens
@@ -625,6 +628,7 @@ pyforge-marshal, converted from its v6 planning folder.
 - MARSHL-CAP-314: Marshal shall read a build's status, blocked reason and review verdict from the keys and headings a v7.3.0 result file carries
 - MARSHL-CAP-315: `marshal seed` shall verify `pyforge-knowledge-packs` without installing it, tell an adopter its first command, and lay no registry, template, check or runbook
 - MARSHL-CAP-316: Marshal shall keep the EGM knowledge base current with a BMAD 7.3 planning-set review.
+- MARSHL-CAP-317: Marshal shall refuse a dispatch whose result file does not join its Story
 - CORE-CAP-1: The shared leaf package under `src/shared/packages/` shall depend on no station, and any station may depend on it
 - CORE-CAP-2: The leaf shall write the tmp-in-dir and `os.replace` primitive once
 - CORE-CAP-3: The leaf shall declare exit-code domains once, so a station whose domain is a subset of another's says so in types

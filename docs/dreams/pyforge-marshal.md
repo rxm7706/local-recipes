@@ -16336,3 +16336,19 @@ So:
 Out of scope: moving the knowledge base into a pack; running a governed-analytics EGM review.
 
 Owner `spec-pyforge-marshal` (MARSHL-CAP-316; Epic 144).
+
+## 2026-12-29 — A built Story lands only when its result file joins
+
+Scribe Story 71.1 finished at `built`. Marshal verified the dispatch. Landing then refused with `MRS-DISP-072` and opened no pull request. The result file's `ticket` was `scribe:71.1`. `tickets.py` joins a result only by an entry id or a leaf-file stem, so the tree still read the Story as backlog. Doctor Story 93.1 wrote `93.1` first, which also does not join.
+
+The operator said: "we need to diagnose the issue and fix it too permanently - we cant be planning done, and then fail while implementing".
+
+So:
+
+- **A dispatch launch names the joinable ticket key** (`tickets.py find`'s entry id), not only the Story reference.
+- **Verification and landing refuse a result file that does not join**, and the refusal names the `ticket` value `tickets.py` skipped.
+- A Story whose result `ticket` is the entry id or the leaf-file stem still verifies and lands as it does now.
+
+Out of scope: changing `_bmad/method/scripts/tickets.py`; widening the join to a Story reference such as `71.1`; recovering the three hold-landing dispatches of 2026-12-29.
+
+Owner `spec-pyforge-marshal` (MARSHL-CAP-317; Story 142.8).

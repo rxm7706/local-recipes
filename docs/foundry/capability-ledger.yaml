@@ -4376,6 +4376,13 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: B-only
     note: never built; marshal Story 144.1 (minted 2026-12-29 on the operator's word 'mint', not done yet) carries it (rule 7)
+  - id: MARSHL-CAP-317
+    spec: pyforge-marshal
+    station: pyforge-marshal
+    heading: Marshal shall refuse a dispatch whose result file does not join its Story
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+    mode: B-only
+    note: never built; marshal Story 142.8 (minted 2026-12-29 on the operator's word, not done yet) carries it (rule 7)
   - id: TEST-CAP-1
     spec: pyforge-testing-charter
     station: pyforge-marshal
