@@ -640,7 +640,7 @@ planning set does not require a plan for every Story.
   none of the four headings of section 4.4. So `classic` gives each of them a `FeatureRange` and no `DetailedRange`,
   and the plugin's own `egm-review` skips Stage 9 on each of them when run as a single-file `classic` target. This
   repository's planning-set reading in section 10 is separate: it still runs Stage 9 on a Story's result file when that
-  Story has no plan (row 5b below).
+  Story has no plan (row 5c below).
 - **Neighbour documents go in `GoldfishContext`.** `ReadOnlyContextFiles` is bound by the Format Module, not by the
   lead.
 
@@ -653,7 +653,7 @@ below copies that order, one file at a time.
 Finish resolving one document before the next starts, so that the next reviewer's context is the corrected text.
 
 **Planning-set review** (rows 1 to 4 and the Story ticket in row 5a) names one of: the initiative ticket, an epic file,
-or a Story's ticket file (`.md` beside `tickets/`, not its plan or result file). **Story-level readiness** (row 5) names
+or a Story's ticket file (`.md` beside `tickets/`, not its plan or result file). **Story-level readiness** (rows 5b and 5c) names
 the Story's plan when one exists, otherwise that Story's `<slug>-result.md`. When a Story has no plan, treat its result
 file as the status file as well as the readiness and Story-level review target.
 
