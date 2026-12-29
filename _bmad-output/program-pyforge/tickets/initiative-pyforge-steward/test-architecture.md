@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: fdf4a2df13b75dbc
-story_count: 1147
+source_fingerprint: d0a21229b3750544
+story_count: 1151
 test_file_count: 218
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 1147
-- **Epics parsed:** 239
+- **Stories parsed:** 1151
+- **Epics parsed:** 240
 - **Test files inventoried:** 218 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `fdf4a2df13b75dbc`
+- **Source fingerprint:** `d0a21229b3750544`
 
 ## Risk Assessment
 
@@ -276,6 +276,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 117: The preflight and a PR's CI answer within a measured budget, and a station suite runs once (spec-pyforge-steward STEWRD-CAP-175 / FR-49)
 - Epic 220: Release Match passes its gates (pyforge-machine-setup Match; MCHSTP-CAP-1, MCHSTP-CAP-2, MCHSTP-CAP-3, MCHSTP-CAP-4, MCHSTP-CAP-5, MCHSTP-CAP-6, MCHSTP-CAP-7)
 - Epic 227: Prove every journey and every manifest (pyforge-governed-analytics E02; GOVANL-CAP-2)
+- Epic 240: Every station installs as its front alone (UNIFY-CAP-22)
 
 ## Test Inventory
 
@@ -1651,6 +1652,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 239.6 | Pipelines and lineage run on the desktop | none observed |
 | 239.7 | The acceptance suites run against a local target | none observed |
 | 239.8 | A developer guide takes a new developer from clone to green | none observed |
+| 240.1 | Every station help imports no heavy library | none observed |
+| 240.2 | Herald installs as its front alone | none observed |
+| 240.3 | Each pip-only extra gains a conda twin | none observed |
+| 240.4 | Measure whether mcp should be an extra of doctor and marshal | none observed |
 
 ## Quality Gates
 

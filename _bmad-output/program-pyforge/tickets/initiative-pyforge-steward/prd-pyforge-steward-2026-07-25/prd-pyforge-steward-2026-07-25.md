@@ -2,7 +2,7 @@
 fr-derivation-from: "2026-09-17"
 title: Steward (pyforge-steward)
 created: 2026-07-25
-updated: "2026-12-27"   # AMENDED 2026-12-27 (STEWRD-CAP-217, FR-91 to FR-98, Epic 211; the Spec unit pyforge-machine-setup joins; see § Currency reconciliation — 2026-12-27 (one checkout on three systems)). Prior "2026-12-26"   # AMENDED 2026-12-26 (one Constraints line's status on the shared page; no FR; see § Currency reconciliation — 2026-12-26 (the shared page's dispatch rules)). Prior "2026-12-25"   # AMENDED 2026-12-25 (one Constraints line on the shared page; no FR; see § Currency reconciliation — 2026-12-25 (the shared page's raised bar)). Prior "2026-12-25"   # AMENDED 2026-12-25 (the Spec unit pyforge-knowledge-packs moves to scribe; no FR; see § Currency reconciliation — 2026-12-25 (the pyforge-knowledge-packs unit moves to scribe)). Prior "2026-12-25"   # AMENDED 2026-12-25 (one pattern for products; five Constraints lines; no FR; see § Currency reconciliation — 2026-12-25 (the pattern for products)). Prior "2026-12-25"   # AMENDED 2026-12-25 (the Spec unit pyforge-knowledge-packs joins; no FR; see § Currency reconciliation — 2026-12-25 (the pyforge-knowledge-packs Spec unit)). Prior "2026-12-25"   # AMENDED 2026-12-25 (STEWRD-CAP-216 minted; FR-90 registered; see § Currency reconciliation — 2026-12-25 (knowledge packs)). Prior "2026-12-25"   # AMENDED 2026-12-25 (STEWRD-CAP-16 is retired by the operator's word: the customization line of § 4a follows it; no FR registered, renumbered or removed, no AD moves; the section of this date)
+updated: "2026-12-29"   # AMENDED 2026-12-29 (UNIFY-CAP-22, canopy:FR-53; see § Currency reconciliation — 2026-12-29 (UNIFY-CAP-22, canopy:FR-53)). Prior "2026-12-27"   # AMENDED 2026-12-27 (STEWRD-CAP-217, FR-91 to FR-98, Epic 211; the Spec unit pyforge-machine-setup joins; see § Currency reconciliation — 2026-12-27 (one checkout on three systems)). Prior "2026-12-26"   # AMENDED 2026-12-26 (one Constraints line's status on the shared page; no FR; see § Currency reconciliation — 2026-12-26 (the shared page's dispatch rules)). Prior "2026-12-25"   # AMENDED 2026-12-25 (one Constraints line on the shared page; no FR; see § Currency reconciliation — 2026-12-25 (the shared page's raised bar)). Prior "2026-12-25"   # AMENDED 2026-12-25 (the Spec unit pyforge-knowledge-packs moves to scribe; no FR; see § Currency reconciliation — 2026-12-25 (the pyforge-knowledge-packs unit moves to scribe)). Prior "2026-12-25"   # AMENDED 2026-12-25 (one pattern for products; five Constraints lines; no FR; see § Currency reconciliation — 2026-12-25 (the pattern for products)). Prior "2026-12-25"   # AMENDED 2026-12-25 (the Spec unit pyforge-knowledge-packs joins; no FR; see § Currency reconciliation — 2026-12-25 (the pyforge-knowledge-packs Spec unit)). Prior "2026-12-25"   # AMENDED 2026-12-25 (STEWRD-CAP-216 minted; FR-90 registered; see § Currency reconciliation — 2026-12-25 (knowledge packs)). Prior "2026-12-25"   # AMENDED 2026-12-25 (STEWRD-CAP-16 is retired by the operator's word: the customization line of § 4a follows it; no FR registered, renumbered or removed, no AD moves; the section of this date)
 # 2026-12-22  # AMENDED 2026-12-22 (BMAD v7.3.0: STEWRD-CAP-209 and STEWRD-CAP-210, FR-77 and FR-78, Epic 170; the section of this date)
 # 2026-12-06  # AMENDED 2026-12-06 (spec-pyforge-steward gained nine capabilities that day for steward's part of the move to BMAD v7, from the station Dream's entry of that day, "Steward's part of the move to BMAD v7 is decomposed", and the operator's rulings (a) to (k)): FR-65 to FR-73 registered, one per capability; no FR renumbered or removed, no AD moves. See § Currency reconciliation — 2026-12-06 (the move to BMAD v7). Prior "2026-12-04"
 # 2026-12-04  # AMENDED 2026-12-04 (spec -> PRD for CAP-5 as the operator's ruling of that day amends it, "increase limit to 3 gb"; steward Story 163.1): FR-34 cites CAP-5's bound by reference, so no FR moves. See § Currency reconciliation — 2026-12-04 (CAP-5's bound is 3 GiB). Prior "2026-12-03"
@@ -1469,6 +1469,18 @@ certificate against the configured trust; only a laptop that asks by name may sk
 - The trust resolves from the operating system's store first, then an explicit bundle.
 - A plain `redis://` broker and a laptop's explicit `CERT_NONE` still boot.
 
+##### canopy:FR-53: Each station installs as its front alone
+
+Each station's base install is its front. A heavy part is an extra. Atlas Story 33.3 set the pattern.
+**spec-pyforge-unifying-strategy:UNIFY-CAP-22.**
+
+**Consequences (testable):**
+- Each station CLI answers `--help` without importing a heavy library.
+- Herald installs as its front alone; rendering, slides, publishing and webhook hosting are extras.
+- Each pip-only extra has a conda twin, and the parity test reads both directions.
+- A measurement records whether `mcp` should be an extra of doctor and marshal.
+- Warden's and mason's engines stay in the base.
+
 ---
 
 ### 5. Non-Goals (Explicit)
@@ -1714,7 +1726,7 @@ Every capability has at least one FR; every FR names a capability.
 | CAP-8 | canopy:FR-17..canopy:FR-20, canopy:FR-29 | STEWRD-CAP-17 | canopy:FR-40, canopy:FR-41, canopy:FR-42 |
 | CAP-9 | canopy:FR-21, canopy:FR-21a, canopy:FR-22..canopy:FR-25 | STEWRD-CAP-18 | canopy:FR-43, canopy:FR-44, canopy:FR-45 |
 | STEWRD-CAP-19 | canopy:FR-46, canopy:FR-47, canopy:FR-48, canopy:FR-49, canopy:FR-50 | STEWRD-CAP-20 | canopy:FR-51 |
-| STEWRD-CAP-21 | canopy:FR-52 | | |
+| STEWRD-CAP-21 | canopy:FR-52 | UNIFY-CAP-22 | canopy:FR-53 |
 
 ### 13. Assumptions Index
 
@@ -4199,3 +4211,9 @@ Ubuntu, macOS and Windows each ship their own copies, in their own versions. **C
 **FR space:** FR-91 to FR-98 registered. FR-99 is the next free id.
 
 **Content changed:** FR-91 to FR-98 added; this section; `updated:`.
+
+## Currency reconciliation — 2026-12-29 (UNIFY-CAP-22, canopy:FR-53)
+
+*Chain-currency cascade (spec -> PRD).* 2026-12-29: the initiative memlog minted UNIFY-CAP-22 from the unifying-strategy Dream entry of 2026-12-27, with UNIFY-REQ-1 to UNIFY-REQ-4. Epic 240 carries them. canopy:FR-53 registered. No FR renumbered or removed. No AD moves.
+
+**Content changed:** canopy:FR-53 added; this section; `updated:`. The section 12 table now names UNIFY-CAP-22 with canopy:FR-53.
