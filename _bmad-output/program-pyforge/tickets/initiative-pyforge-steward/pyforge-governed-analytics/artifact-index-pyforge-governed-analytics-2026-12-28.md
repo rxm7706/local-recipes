@@ -12,8 +12,11 @@ artifacts below through the same skills, in the same order; the rows marked *ste
 
 ## Seed and research
 
+Copy of the operator's prompt; two Downloads paths rewritten to the checked-in BRD; original sha256 c1b64942bad64a9f3f9a20493bcb03be5e9d5100fe9a5bbed790f6f356f7075a.
+
 | Artifact | Producing skill | How it ran |
 |---|---|---|
+| `research/seed-prompt-bmad-7-3-single-shot-governed-analytics-2026-12-28.md` | none: the operator's seed prompt | research copy; two Downloads paths rewritten to the checked-in BRD |
 | `research/seed-brd-nebari-ocp-path-a-zero-helm.md` | none: the operator's BRD, copied verbatim | — |
 | `docs/dreams/pyforge-governed-analytics.md` (Dream) | `bmad-agent-analyst` (Mary) | headless; the operator's rulings word for word |
 | `research/research-governed-analytics-stack/research-governed-analytics-stack.md`, `claims.md` | `bmad-deep-recon`, for `bmad-agent-analyst` | headless; public web research with URL and access date; no researcher isolation (one session); an addendum records the companion recipes PR #61 corrections |
