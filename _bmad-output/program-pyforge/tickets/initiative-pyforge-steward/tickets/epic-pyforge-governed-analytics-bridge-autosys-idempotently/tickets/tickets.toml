@@ -1,0 +1,16 @@
+# The entries of Epic 235. An entry's text and its Story file say the same.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The AutoSys proxy starts one run per idempotency key"
+description = "`packages/platform-autosys-proxy/` takes `POST /api/v1/autosys/dags/<id>/trigger` with an `Idempotency-Key`, forwards once, answers repeats with the same run id, and serves status; off, 404."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m \"story_235_1 and flag_on\"` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml acceptance -- --target ci -m \"story_235_1 and flag_off\"` each exit 0: ASP-01 (A keyed trigger starts one run); ASP-02 (A retried key starts nothing new); ASP-03 (Status comes back in the form AutoSys reads); ASP-04 (The proxy is absent when the switch is off); ASP-05 (A trigger without a key is refused); `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml verify` and `pixi run --frozen --manifest-path src/domains/pyforge-governed-analytics/pixi.toml test` exit 0."
+covers = ["GOVANL-CAP-10", "GOVANL-REQ-57", "GOVANL-REQ-58", "GOVANL-REQ-59", "GOVANL-REQ-60"]
+invariants = ["INV-7", "INV-11"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md"]
+after = ["234.4", "231.1"]
+hitl = false
+risk = "medium"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/prd-pyforge-governed-analytics-2026-12-28/prd-pyforge-governed-analytics-2026-12-28.md, section Epic map", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/arch-spine-pyforge-governed-analytics-2026-12-28/arch-spine-pyforge-governed-analytics-2026-12-28.md, `pyforge-governed-analytics:AD-10`, `pyforge-governed-analytics:AD-18`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/test-design-pyforge-governed-analytics-2026-12-28/test-design-pyforge-governed-analytics.md", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-governed-analytics/ux-system-pyforge-governed-analytics-2026-12-28/ux-system-pyforge-governed-analytics.md"]
+refine = true

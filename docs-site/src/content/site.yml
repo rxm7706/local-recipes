@@ -26,7 +26,7 @@ lane1:
 # (docs/map.yaml `sections`); printed with pyforge.herald.site_shell on. One line a reader outside the fleet follows.
 # A section with no line here gets a door with no description, and herald's test_site_shell names it.
 doors:
-  herald: The dossier, ten infographics and ten deck families that explain the factory.
+  herald: The dossier, eleven infographics and eleven deck families that explain the factory and what it builds.
   status: "Where every station stands: stories done, in progress and blocked, as of the last build."
   pipelines: The Atlas data pipelines as an interactive graph of every step and dataset.
   dashboards: "The Atlas boards on conda-forge packages: health, freshness, dependencies and risk."
@@ -52,7 +52,7 @@ infographics:
   # Globs, relative to the repo root, resolved in order. Every matching .html
   # file is published as its own page and listed in the gallery.
   #
-  # The ten PyForge posters. Decks under archive/presentations/ are never
+  # The eleven PyForge posters: ten for the fleet and one for the product it plans. Decks under archive/presentations/ are never
   # published. To publish every live deck's poster, replace this whole list
   # with the single line:
   #
@@ -69,6 +69,7 @@ infographics:
     - "presentations/pyforge-scribe/project/*Infographic standalone.html"
     - "presentations/pyforge-steward/project/*Infographic standalone.html"
     - "presentations/pyforge-warden/project/*Infographic standalone.html"
+    - "presentations/pyforge-governed-analytics/project/*Infographic standalone.html"
 
   exclude: []
 
@@ -120,6 +121,10 @@ infographics:
       title: Warden
       description: The compliance gate — dependency hygiene, licenses, and CVEs.
       order: 100
+    "presentations/pyforge-governed-analytics/project/Governed Analytics Infographic standalone.html":
+      title: Governed Analytics
+      description: A planned product — governed notebooks, pipelines and dashboards on an estate's own OpenShift.
+      order: 110
 
 artifact:
   # The published artifact this build re-renders. Keeping the URL here means a

@@ -61,7 +61,7 @@ needs Node: run `npm install` in the deck's folder once.
 
 | Folder | What it is |
 |---|---|
-| `presentations/pyforge-<station>/` | one deck per station, plus `pyforge-genesis` and `pyforge-unifying-strategy` for the whole fleet; every rule of the check applies |
+| `presentations/pyforge-<station>/` | one deck per station, plus `pyforge-genesis` and `pyforge-unifying-strategy` for the whole fleet and `pyforge-governed-analytics` for the product the fleet plans; every rule of the check applies |
 | `presentations/agentic-sdlc/`, `presentations/llm-knowledge-bases/` | decks outside the station family (`agentic-sdlc` is the worked example of the method); each keeps its own narrative and theme, and the check holds it to the fleet's current names and its stamps only |
 | `presentations/_design-systems/<name>/` | the design systems the decks are styled with (Modernist, Broadsheet, Nocturne); not a deck, so `herald deck sync-all` and the check skip it |
 

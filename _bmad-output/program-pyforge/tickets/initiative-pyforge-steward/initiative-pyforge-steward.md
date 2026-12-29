@@ -15,6 +15,7 @@ surface:
   foundry-capability-ledger: []
   pyforge-pipeline-workbench: []
   pyforge-machine-setup: []
+  pyforge-governed-analytics: []
 surface-drift-exclude:
   pyforge-steward: [src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/asgi.py, src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/consumers.py, src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/routing.py, src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py, src/platform/config/asgi.py]
 owner-dream:
@@ -25,6 +26,7 @@ owner-dream:
   foundry-capability-ledger: docs/dreams/foundry-capability-ledger.md
   pyforge-pipeline-workbench: docs/dreams/pyforge-pipeline-workbench.md
   pyforge-machine-setup: docs/dreams/pyforge-machine-setup.md
+  pyforge-governed-analytics: docs/dreams/pyforge-governed-analytics.md
 covers-dreams:
   pyforge-steward: [docs/dreams/pyforge-steward.md, archive/docs/dreams/asgi-multiplexer-monolith.md, archive/docs/dreams/bmad-eval-quality.md, archive/docs/dreams/bmad-method-core-upgrade.md, archive/docs/dreams/bmad-module-provisioning.md, archive/docs/dreams/bmad-suite-channel-product.md, archive/docs/dreams/bmad-suite-install-class-wiring.md, archive/docs/dreams/bmad-suite-lifecycle.md, archive/docs/dreams/bmad-suite-metapackage.md, archive/docs/dreams/build-league-scorecard.md, archive/docs/dreams/db-gpt-django-plugin.md, archive/docs/dreams/developer-machine-bootstrap.md, archive/docs/dreams/enterprise-airgap.md, archive/docs/dreams/enterprise-multi-agent-orchestration.md, archive/docs/dreams/htap-query-plane.md, archive/docs/dreams/intelligence-hub.md, archive/docs/dreams/jira-github-projects-sync.md, archive/docs/dreams/langflow-django-plugin.md, archive/docs/dreams/local-ocp-hybrid-environment.md, archive/docs/dreams/mcp-era-isolation.md, archive/docs/dreams/mcp-host-real-station-tools.md, archive/docs/dreams/multi-repo-workspaces.md, archive/docs/dreams/ocp-as-a-portability-profile.md, archive/docs/dreams/platform-datastores-consumed-not-self-hosted.md, archive/docs/dreams/platform-dev-boots-local.md, archive/docs/dreams/platform-fifteen-factors.md, archive/docs/dreams/platform-image-one-pixi-env.md, archive/docs/dreams/platform-object-storage-kind.md, archive/docs/dreams/pyforge-steward-feedstock-maintenance.md, archive/docs/dreams/python-agent-platform.md, archive/docs/dreams/scratch-worktree-lifecycle.md, archive/docs/dreams/secure-live-dashboards.md, archive/docs/dreams/self-hosted-bmad-marketplace.md, archive/docs/dreams/suite-scaffold-and-mybmad-sidecar.md, archive/docs/dreams/unified-container.md, archive/docs/dreams/vocabulary-one-name-one-job.md, archive/docs/dreams/work-passports-dated-extracts.md]
 fold-exemption:
@@ -34,6 +36,7 @@ fold-exemption:
   foundry-capability-ledger: different-lifecycle
   pyforge-pipeline-workbench: different-lifecycle
   pyforge-machine-setup: different-lifecycle
+  pyforge-governed-analytics: different-lifecycle
 ---
 
 # pyforge-steward
@@ -465,6 +468,108 @@ pyforge-steward, converted from its v6 planning folder.
 - MCHSTP-CAP-10: WHEN a person says that a computer is lost, the product shall list what to replace and make a new lock. (E10)
 - MCHSTP-CAP-11: WHEN a person asks, the product shall show all their computers on one private page. (E11)
 - MCHSTP-CAP-12: WHERE a person names a store, the product shall put the locked archive there and fetch the newest. (E12)
+- GOVANL-CAP-1: The product shall build every image offline from a locked package set served by the estate's remotes and local channel, listing each image's packages. (E01)
+- GOVANL-CAP-2: The product shall prove every user journey by automated acceptance scenarios, admit every manifest under restricted-v2 and refuse any overlay that breaks its contract. (E02)
+- GOVANL-CAP-3: The product shall serve its local conda channel from S3 and environment bundles from an in-cluster OCI registry. (E03)
+- GOVANL-CAP-4: The product shall gate every route by corporate OIDC groups and catalogue team environments. (E04)
+- GOVANL-CAP-5: The product shall register agent skills that a CLI fetches after a device-flow sign-in. (E05)
+- GOVANL-CAP-6: The product shall give users a portal behind corporate sign-in and show operators which packages run in each pod. (E06)
+- GOVANL-CAP-7: The product shall offer, when switched on, a git remote stored in plain PostgreSQL tables. (E07)
+- GOVANL-CAP-8: The product shall give data scientists notebooks on pinned environments in an isolated namespace, and apps they share by group. (E08)
+- GOVANL-CAP-9: The product shall run Airflow DAGs that the enterprise scheduler starts, with lineage written to S3. (E09)
+- GOVANL-CAP-10: The product shall, when switched on, bridge AutoSys to Airflow so that a retried call starts one run. (E10)
+- GOVANL-CAP-11: The product shall give analysts Superset dashboards behind corporate sign-in with roles from groups. (E11)
+- GOVANL-CAP-12: The product shall serve agent frames over OIDC and read-only MCP. (E12)
+- GOVANL-CAP-13: The product shall report provenance per workload using only namespace permissions. (E13)
+- GOVANL-CAP-14: The product shall run every Wave 1–2 service on one developer computer from pixi alone, with the same core and only its settings changed. (E14)
+- GOVANL-REQ-1 (FR-99): WHEN Wave 0 starts, every inventory package conda-forge lacks or holds below its floor shall have a CEP-13 recipe for linux-64. ← GOVANL-CAP-1
+- GOVANL-REQ-2 (FR-100): The build configuration shall resolve Conda, PyPI, npm and Go only through the remotes the overlay names. ← GOVANL-CAP-1
+- GOVANL-REQ-3 (FR-101): IF a solve or fetch reaches a host outside the configured remotes, THEN the build shall fail and name the host. ← GOVANL-CAP-1
+- GOVANL-REQ-4 (FR-102): Every image shall build from Containerfile.pixi-ubi9 and a pixi.lock, and write the package-manifest JSON. ← GOVANL-CAP-1
+- GOVANL-REQ-5 (FR-103): Every image shall run as an arbitrary UID in group 0 with writable paths group-owned by 0. ← GOVANL-CAP-1
+- GOVANL-REQ-6 (FR-104): WHEN bootstrap-vendor.sh runs, each upstream in UPSTREAM.lock.yaml shall vendor at its pinned commit. ← GOVANL-CAP-1
+- GOVANL-REQ-7 (FR-105): sync-upstream.sh --verify shall fail on any direct edit under src/. ← GOVANL-CAP-1
+- GOVANL-REQ-8 (FR-106): The Makefile shall offer one target per wave image and make verify for boundary, lint and render checks. ← GOVANL-CAP-1
+- GOVANL-REQ-9 (FR-107): The harness shall run every .feature file against a --target of ci, microshift, deployed-test, deployed or local. ← GOVANL-CAP-2
+- GOVANL-REQ-10 (FR-108): The harness shall report every scenario that lacks a Story, level, priority or flag-state tag, and fail the run. ← GOVANL-CAP-2
+- GOVANL-REQ-11 (FR-109): In CI, a Keycloak realm shall stand in for the IdP with a device grant, a client-credentials client and test users in named groups. ← GOVANL-CAP-2
+- GOVANL-REQ-12 (FR-110): Every rendered manifest of the base and each overlay shall be admitted under restricted-v2 in a client test namespace on a real cluster. ← GOVANL-CAP-2
+- GOVANL-REQ-13 (FR-111): IF a manifest sets a fixed UID, privilege, a capability or a cluster-scoped kind, THEN the admission tier shall fail and name it. ← GOVANL-CAP-2
+- GOVANL-REQ-14 (FR-112): A schema shall list every overlay key. ← GOVANL-CAP-2
+- GOVANL-REQ-15 (FR-113): The pre-apply check shall refuse a missing or malformed overlay key by name. ← GOVANL-CAP-2
+- GOVANL-REQ-16 (FR-114): IF an estate-specific value appears outside deploy/overlays/estate/, THEN the boundary check shall fail with file and line. ← GOVANL-CAP-2
+- GOVANL-REQ-17 (FR-115): The single-namespace overlay shall render the same workload-runner account and NetworkPolicies as the two-namespace base. ← GOVANL-CAP-2
+- GOVANL-REQ-18 (FR-116): The base shall create workload-runner without a token mount, default-deny NetworkPolicies and the CA bundle. ← GOVANL-CAP-2
+- GOVANL-REQ-19 (FR-117): WHEN CI publishes, rattler-index s3 shall write repodata, its zst form and sharded index to the channel prefix. ← GOVANL-CAP-3
+- GOVANL-REQ-20 (FR-118): pixi shall resolve the local channel from the URL the overlay names. ← GOVANL-CAP-3
+- GOVANL-REQ-21 (FR-119): zot shall accept OCI pushes from nebi's account, backed by S3. ← GOVANL-CAP-3
+- GOVANL-REQ-22 (FR-120): IF a client outside platform-core connects to zot, THEN NetworkPolicy shall refuse it. ← GOVANL-CAP-3
+- GOVANL-REQ-23 (FR-121): WHEN an unauthenticated browser opens a gated route, the gateway shall redirect it to the IdP and admit it only in an allowed group. ← GOVANL-CAP-4
+- GOVANL-REQ-24 (FR-122): The gateway shall admit an API call with a valid bearer JWT from the IdP. ← GOVANL-CAP-4
+- GOVANL-REQ-25 (FR-123): IF the groups claim is missing or maps to no allowed group, THEN the gateway shall deny with 403. ← GOVANL-CAP-4
+- GOVANL-REQ-26 (FR-124): nebi shall serve behind the gateway and publish a locked workspace to zot. ← GOVANL-CAP-4
+- GOVANL-REQ-27 (FR-125): IF nebi is down, THEN image builds and notebook spawns from static images shall still succeed. ← GOVANL-CAP-4
+- GOVANL-REQ-28 (FR-126): skillsctl shall sign a CLI in by the device grant against the IdP. ← GOVANL-CAP-5
+- GOVANL-REQ-29 (FR-127): IF the IdP's discovery document lacks a device endpoint, THEN the pre-apply check shall fail and name the Keycloak overlay. ← GOVANL-CAP-5
+- GOVANL-REQ-30 (FR-128): Skills shall survive a pod restart on the PVC. ← GOVANL-CAP-5
+- GOVANL-REQ-31 (FR-129): WHEN enable_nebari_oidc_sso is ON, Django shall sign users in through the IdP. ← GOVANL-CAP-6
+- GOVANL-REQ-32 (FR-130): WHEN enable_nebari_oidc_sso is OFF, the legacy login shall work unchanged. ← GOVANL-CAP-6
+- GOVANL-REQ-33 (FR-131): WHEN enable_nebari_portal_nav is ON, the portal shall show only tiles the user's groups allow; WHEN OFF, the existing navigation. ← GOVANL-CAP-6
+- GOVANL-REQ-34 (FR-132): WHEN enable_nebi_pkg_inventory is ON, the inventory shall list per pod the packages of its manifest, read through a read-only API role. ← GOVANL-CAP-6
+- GOVANL-REQ-35 (FR-133): The inventory shall mark a pod whose manifest differs from its lock. ← GOVANL-CAP-6
+- GOVANL-REQ-36 (FR-134): IF the API read is denied or times out, THEN the inventory shall say so and return 200, not an error page. ← GOVANL-CAP-6
+- GOVANL-REQ-37 (FR-135): WHEN enable_pg_git_remote is ON, clone and push over smart HTTP shall work against the gitstore schema. ← GOVANL-CAP-7
+- GOVANL-REQ-38 (FR-136): WHEN enable_pg_git_remote is OFF, the git endpoints shall return 404. ← GOVANL-CAP-7
+- GOVANL-REQ-39 (FR-137): WHEN enable_pg_git_remote is OFF, the product shall leave no gitstore object. ← GOVANL-CAP-7
+- GOVANL-REQ-40 (FR-138): Each repository shall admit push only to its owning group via OIDC bearer. ← GOVANL-CAP-7
+- GOVANL-REQ-41 (FR-139): JupyterHub shall sign users in with GenericOAuthenticator, admit by group, and never take email as identity without email_verified. ← GOVANL-CAP-8
+- GOVANL-REQ-42 (FR-140): A hub restart shall leave running notebooks reachable through the split CHP. ← GOVANL-CAP-8
+- GOVANL-REQ-43 (FR-141): Spawned pods shall run in platform-compute as workload-runner and fail to reach the Kubernetes API. ← GOVANL-CAP-8
+- GOVANL-REQ-44 (FR-142): jhub-apps shall publish an app shared by group, with the public toggle disabled by the estate overlay. ← GOVANL-CAP-8
+- GOVANL-REQ-45 (FR-143): The hub pages shall carry the theme and meet WCAG 2.2 AA. ← GOVANL-CAP-8
+- GOVANL-REQ-46 (FR-144): Every user image shall include jupyterlab-git, nbdime and nbstripout. ← GOVANL-CAP-8
+- GOVANL-REQ-47 (FR-145): A commit from a notebook shall carry no cell output. ← GOVANL-CAP-8
+- GOVANL-REQ-48 (FR-146): WHEN ENABLE_NEBI_DYNAMIC_ENVS is ON, the spawner shall list nebi environments; WHEN OFF, the static image list. ← GOVANL-CAP-8
+- GOVANL-REQ-49 (FR-147): The Airflow control plane shall run in platform-core and every task pod in platform-compute as workload-runner. ← GOVANL-CAP-9
+- GOVANL-REQ-50 (FR-148): DAGs shall load from S3ArchiveDagBundle with credentials only in a Connection. ← GOVANL-CAP-9
+- GOVANL-REQ-51 (FR-149): Every DAG shall declare schedule=None. ← GOVANL-CAP-9
+- GOVANL-REQ-52 (FR-150): A DAG that does not declare schedule=None shall fail the bundle lint. ← GOVANL-CAP-9
+- GOVANL-REQ-53 (FR-151): Each task run shall write one OpenLineage event object to the openlineage/ prefix. ← GOVANL-CAP-9
+- GOVANL-REQ-54 (FR-152): WHEN enable_openlineage_receiver is ON, events shall also land in a partitioned JSONB table whose partitions older than 90 days drop. ← GOVANL-CAP-9
+- GOVANL-REQ-55 (FR-153): WHEN an AutoSys HTTP job posts a DAG run with a client-credentials JWT, Airflow shall start one run and return its id. ← GOVANL-CAP-9
+- GOVANL-REQ-56 (FR-154): IF the token is missing, expired or lacks the scheduler group, THEN the trigger shall return 401 or 403 and start nothing. ← GOVANL-CAP-9
+- GOVANL-REQ-57 (FR-155): WHEN the AutoSys proxy is ON, a POST with an Idempotency-Key shall start one DAG run and return its id. ← GOVANL-CAP-10
+- GOVANL-REQ-58 (FR-156): A repeat with the same key shall return the same run id and start nothing. ← GOVANL-CAP-10
+- GOVANL-REQ-59 (FR-157): A status call shall return the run's end state in the form AutoSys's success_criteria_json reads. ← GOVANL-CAP-10
+- GOVANL-REQ-60 (FR-158): WHEN the AutoSys proxy is OFF, the proxy routes shall return 404. ← GOVANL-CAP-10
+- GOVANL-REQ-61 (FR-159): Superset 6.1 shall install from the local recipe superset 6.1.0, or from the hybrid lock if that recipe is withdrawn. ← GOVANL-CAP-11
+- GOVANL-REQ-62 (FR-160): Superset shall sign users in through the IdP and map roles from groups. ← GOVANL-CAP-11
+- GOVANL-REQ-63 (FR-161): IF SUPERSET_SECRET_KEY is unset or the default, THEN Superset shall refuse to start. ← GOVANL-CAP-11
+- GOVANL-REQ-64 (FR-162): nebari-frames shall serve over OIDC and MCP and read skills from skillsctl. ← GOVANL-CAP-12
+- GOVANL-REQ-65 (FR-163): The collector shall report image digest, package manifest and lineage pointer per workload using a namespaced Role only. ← GOVANL-CAP-13
+- GOVANL-REQ-66 (FR-164): IF the collector is given a cluster-scoped permission, THEN the admission tier shall fail. ← GOVANL-CAP-13
+- GOVANL-REQ-67 (FR-165): Every service shall read its database, cache, storage, lineage transport and sign-in mode from settings. ← GOVANL-CAP-14
+- GOVANL-REQ-68 (FR-166): The core shall hold no profile-specific branch outside its settings modules. ← GOVANL-CAP-14
+- GOVANL-REQ-69 (FR-167): IF a non-desktop profile selects dummy sign-in, SQLite, local cache or a file store, THEN the service shall refuse to start and name it. ← GOVANL-CAP-14
+- GOVANL-REQ-70 (FR-168): WHEN a developer with only pixi runs dev-init and dev-up, every desktop service shall start on localhost within OKR-8. ← GOVANL-CAP-14
+- GOVANL-REQ-71 (FR-169): The desktop profile shall serve the local channel from a folder indexed by rattler-index and every store from a local folder through fsspec. ← GOVANL-CAP-14
+- GOVANL-REQ-72 (FR-170): The desktop profile shall stub OCI bundles. ← GOVANL-CAP-14
+- GOVANL-REQ-73 (FR-171): Django, JupyterHub, Airflow 3 and Superset shall each migrate an empty SQLite file and pass a smoke scenario. ← GOVANL-CAP-14
+- GOVANL-REQ-74 (FR-172): The developer guide shall state each SQLite limit that research Q9 records. ← GOVANL-CAP-14
+- GOVANL-REQ-75 (FR-173): A developer shall sign in by dummy sign-in, or through the portal as a local OIDC provider when enable_portal_local_oidc_provider is on. ← GOVANL-CAP-14
+- GOVANL-REQ-76 (FR-174): WHEN a DAG is triggered by the airflow CLI or the AutoSys proxy on local Airflow, it shall run on LocalExecutor from a LocalDagBundle. ← GOVANL-CAP-14
+- GOVANL-REQ-77 (FR-175): The acceptance suites shall run against a local target that deselects every estate_only scenario and lists what it deselected. ← GOVANL-CAP-14
+- GOVANL-REQ-78 (FR-176): The desktop profile shall hold NFR-13. ← GOVANL-CAP-14
+- GOVANL-REQ-79 (FR-177): A developer guide shall take a new developer from a fresh clone to passing pixi run dev-test and say why Windows uses WSL2. ← GOVANL-CAP-14
+- GOVANL-REQ-80 (FR-178): IF a state-changing portal request lacks a CSRF token, THEN the portal shall refuse it. ← GOVANL-CAP-6
+- GOVANL-REQ-81 (FR-179): The portal CSRF test shall fail when a state-changing request omits the token. ← GOVANL-CAP-6
+- GOVANL-REQ-82 (FR-180): A signed-in portal session shall expire after 12 hours. ← GOVANL-CAP-6
+- GOVANL-REQ-83 (FR-181): make verify shall run a dependency licence rule, a vulnerability scan and a static scan. ← GOVANL-CAP-1
+- GOVANL-REQ-84 (FR-182): WHEN release v1 is gated, the operator shall run the acceptance suite on the deployed estate and walk each journey by hand once. ← GOVANL-CAP-2
+- GOVANL-REQ-85 (FR-183): The rehearsal shall include an NFR-9 disaster-recovery rehearsal. ← GOVANL-CAP-2
+- GOVANL-REQ-86 (FR-184): WHEN the NFR-9 rehearsal cannot run, the rehearsal record shall say why it waits. ← GOVANL-CAP-2
+- GOVANL-REQ-87 (FR-185): The publication Story shall prepare tag pyforge-governed-analytics-2026.12.28, image promotion and the oc apply -k runbook. ← GOVANL-CAP-2
+- GOVANL-REQ-88 (FR-186): The product shall name GitHub private vulnerability reporting on rxm7706/local-recipes as its security report address. ← GOVANL-CAP-1
 
 ## Constraints
 
@@ -603,6 +708,7 @@ pyforge-steward, converted from its v6 planning folder.
 - The PRD's invariants, INV-1 to INV-31, bind every epic of the `pyforge-pipeline-workbench` unit as the PRD writes them. No ticket copies one, and a change to one is a change to the PRD.
 - `pyforge-pipeline-workbench` (Dream `docs/dreams/pyforge-pipeline-workbench.md`): the product is built in this repository and gets no repository of its own (operator rulings 57 and 60 of that Dream; ruling 57 changes rulings 4, 45 and 49). The Constraints on a product, which follow the line *No package fold and no tree copy*, bind it as they stand (station Dream entry of 2026-12-25, *A product is built here, stands alone and moves as it is*). Every test lane builds the package, installs it into a clean environment and runs from there (ruling 57). The product's tests run in a CI job of their own, which starts only when the product's folder changes, and the product's lock carries test environments for Python 3.11 to 3.13 and pandas 2 and 3 (ruling 74). People are to report a security problem through GitHub's private vulnerability reporting on this repository, which the operator turns on before the first code is pushed, and a report is to be answered within 14 days (ruling 72). The unit's rows in the capability ledger stay here until the root of record moves to the foundry (ruling 57); which mode they take then is an open question in the Notes. Release Run ships its kept files with a warning that no personal data may be put in until its removal is decided (ruling 112). A signed record is a dated file that the operator commits, and a command of the product's folder checks the author of that commit (ruling 113).
 - `pyforge-machine-setup` (Dream `docs/dreams/pyforge-machine-setup.md`) is a product built in this repository: an independent, reusable package that another repository installs (operator 2026-12-27, word 10 of that Dream). The PRD's invariants, INV-1 to INV-16, bind every epic of the `pyforge-machine-setup` unit as the PRD writes them; its spine's decisions are cited `pyforge-machine-setup:AD-n`. Release Match is published nowhere (ruling 4 of that Dream). Nothing is built before the operator approves the Stories of release Match and says yes to building it.
+- `pyforge-governed-analytics` (Dream `docs/dreams/pyforge-governed-analytics.md`) is a product built in this repository, with a dual mandate: it deploys in the operator's regulated OpenShift estate and stays a reusable product whose core (`src/`, `packages/`, `recipes/`, `images/`, base `deploy/`) names no estate, every estate value standing in `deploy/overlays/estate/` (operator 2026-12-28, the brief). The PRD's invariants, INV-1 to INV-13, bind every epic of the `pyforge-governed-analytics` unit as the PRD writes them; its spine's decisions are cited `pyforge-governed-analytics:AD-n`, pyforge-governed-analytics:AD-1 to pyforge-governed-analytics:AD-11 being the operator's locked ADR-01 to ADR-11. Story 226.1 is delivered by the companion recipes PR, and no file under `recipes/` changes with the plan. Its desktop profile (operator steer 5, 2026-12-28) is a third profile over the same core, and proves nothing that only the estate can prove. Nothing is built before the operator approves the Stories and gives the release yes, which stays held.
 - In this ticket and its epics a decision of the product's architecture spine is written `pyforge-pipeline-workbench:AD-n`. A bare `AD-n` here is steward's own.
 - No file, name, credential or commit of the private concept enters the product or the `pyforge-pipeline-workbench/` folder (INV-23), and no document there says more about the concept than its Dream does. The operator runs the check for it, a script, before each push, and its list stays in a private file outside the repository (ruling 73). A session writes the script outside this repository, and only the operator writes and holds the list (ruling 75).
  The script is installed as a pre-push hook on the operator's machine, so every push from that machine runs it, an agent session's push too, and a pull request that anyone else made waits for the operator's own run (ruling 108).
@@ -846,3 +952,4 @@ pyforge-steward, converted from its v6 planning folder.
 - Decision: 2026-12-26 — canonical alignment: the ticket's lines take the ruled names; the memlog holds the decision.
 - Dropped: STEWRD-CAP-199, STEWRD-REQ-72. Operator ruling 2026-12-27: after the spent BMAD 6 move scripts left, the one-time cutover capability and its requirement retire. The Stories and Epics stay.
 - Decision: 2026-12-27 — STEWRD-CAP-199 and STEWRD-REQ-72 retire; the memlog holds the decision.
+- Decision: 2026-12-28 — `pyforge-governed-analytics`: the operator answered the remaining ready-to-build asks at 17:23-17:30. The name and prefix are confirmed; two namespaces with the single-namespace overlay as fallback; no privileged container on CI runners, admission in a client test namespace on a real cluster; IAM issues deployed test identities as CI secrets; feedstock bumps are held; the harness is marshal factory dispatch and the release yes stays held; desktop option A is the default and WSL2 is the only Windows path. GOVANL-REQ-12 is restated.

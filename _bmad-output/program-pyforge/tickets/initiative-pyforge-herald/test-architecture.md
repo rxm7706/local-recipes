@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: herald
-source_fingerprint: e71d544a509b110f
+source_fingerprint: 2cf5967fcebdeffe
 story_count: 219
-test_file_count: 108
+test_file_count: 109
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -22,10 +22,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
 - **Stories parsed:** 219
 - **Epics parsed:** 76
-- **Test files inventoried:** 108 under `src/shared/packages/pyforge-herald/tests/`
+- **Test files inventoried:** 109 under `src/shared/packages/pyforge-herald/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `e71d544a509b110f`
+- **Source fingerprint:** `2cf5967fcebdeffe`
 
 ## Risk Assessment
 
@@ -170,6 +170,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-herald/tests/unit/test_cli_dispatch.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_cli_epic13.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_cli_epic6.py` | unit | 52.1 |
+| `src/shared/packages/pyforge-herald/tests/unit/test_cli_json_output.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_cli_notice_epic10.py` | unit | 54.1 |
 | `src/shared/packages/pyforge-herald/tests/unit/test_cli_progress.py` | unit | 54.1 |
 | `src/shared/packages/pyforge-herald/tests/unit/test_cli_refresh_verbs.py` | unit | none observed |

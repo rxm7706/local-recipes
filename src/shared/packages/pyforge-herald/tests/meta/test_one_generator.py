@@ -62,7 +62,7 @@ pytestmark = pytest.mark.live_tree
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures"
 REDIRECTS = json.loads((DOCS_SITE / "redirects.json").read_text(encoding="utf-8"))
 SITE = yaml.safe_load((DOCS_SITE / "src" / "content" / "site.yml").read_text(encoding="utf-8"))
-#: The ten families: one per gallery infographic under presentations/<slug>/ (site.yml's include list).
+#: The eleven families: one per gallery infographic under presentations/<slug>/ (site.yml's include list).
 FAMILIES = sorted({glob.split("/")[1] for glob in SITE["infographics"]["include"]})
 STATUS_ENV = {"PYFORGE_STATUS_PAGES": "1"}
 _FLAG_KEY = "pyforge.herald." + "pages_one_generator"  # the retired key, never named whole outside tests
@@ -206,7 +206,7 @@ def _ac7_urls() -> list[str]:
 
 @needs_astro
 def test_ac7_the_artifact_holds_every_url_and_passes_pages_check(built: Path) -> None:
-    assert len(FAMILIES) == 10 and len(REDIRECTS["legacy"]) == 44
+    assert len(FAMILIES) == 11 and len(REDIRECTS["legacy"]) == 44
     missing = [url for url in _ac7_urls() if not ((built / url).is_file() or (built / url / "index.html").is_file())]
     assert missing == [], f"missing: {missing}"
     assert pages_check(built, env=STATUS_ENV, repo_root=REPO_ROOT) == []
@@ -379,8 +379,8 @@ def test_llms_txt_lists_every_gallery_and_family_page_with_its_text(built: Path)
     infographics = re.findall(
         r"\(https://rxm7706\.github\.io/local-recipes/herald/infographics/([\w-]+\.html)\)", index
     )
-    assert len(infographics) == 10 and all((built / "herald/infographics" / name).is_file() for name in infographics)
-    assert full.count("infographic, published from presentations/") == 10
+    assert len(infographics) == 11 and all((built / "herald/infographics" / name).is_file() for name in infographics)
+    assert full.count("infographic, published from presentations/") == 11
 
 
 @needs_astro
@@ -981,7 +981,7 @@ def test_69_2_each_genesis_version_frames_git_show_under_the_back_bar(built_with
 def test_69_2_every_infographic_page_and_gallery_card_link_their_history(built_with_history: Path) -> None:
     gallery = (built_with_history / "herald/infographics/index.html").read_text(encoding="utf-8")
     readers = sorted(p for p in (built_with_history / "herald/infographics").glob("*.html") if p.name != "index.html")
-    assert len(readers) == 10
+    assert len(readers) == 11
     for reader in readers:
         link = f'href="history/{reader.stem}/index.html"'
         assert (built_with_history / HISTORY / reader.stem / "index.html").is_file(), reader.name

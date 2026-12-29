@@ -58,7 +58,7 @@ def _model(root: Path) -> dict:
     return result
 
 
-def test_the_tracked_gallery_lists_its_ten_infographics_in_order_and_ten_families() -> None:
+def test_the_tracked_gallery_lists_its_eleven_infographics_in_order_and_eleven_families() -> None:
     model = _model(REPO_ROOT)
     assert [(i["title"], i["outName"]) for i in model["infographics"]] == [
         ("PyForge Genesis", "pyforge-genesis.html"),
@@ -71,6 +71,7 @@ def test_the_tracked_gallery_lists_its_ten_infographics_in_order_and_ten_familie
         ("Scribe", "scribe.html"),
         ("Steward", "steward.html"),
         ("Warden", "warden.html"),
+        ("Governed Analytics", "governed-analytics.html"),
     ]
     families = model["families"]
     assert [f["slug"] for f in families] == [
@@ -84,6 +85,7 @@ def test_the_tracked_gallery_lists_its_ten_infographics_in_order_and_ten_familie
         "pyforge-scribe",
         "pyforge-steward",
         "pyforge-warden",
+        "pyforge-governed-analytics",
     ]
     assert all([v["key"] for v in f["views"]] == ["infographic_deck", "executive_summary"] for f in families)
 
@@ -156,7 +158,8 @@ def test_every_tracked_twin_changes_only_its_font_links() -> None:
     ``populate-public`` writes each twin with -- read against the tracked bytes by a line diff that knows nothing of
     the code: the only lines lost name a Google Fonts origin, the only line gained is the one vendored font link."""
     twins = ts(HERALD_PAGES_TS, _TWINS, site=site_yml(REPO_ROOT), root=str(REPO_ROOT))
-    assert isinstance(twins, list) and len(twins) == 30, twins  # ten infographics, two views of each of ten families
+    # eleven infographics, two views of each of eleven families
+    assert isinstance(twins, list) and len(twins) == 33, twins
     for source, twin, published in twins:
         raw = published.encode("utf-8")
         assert font_vendoring_only(raw, (REPO_ROOT / source).read_bytes()) == [], source

@@ -1486,3 +1486,59 @@ The page is made from what each save recorded, and is written into no checkout. 
 ## MCHSTP-CAP-12
 
 One place at first, behind one seam. The product says what the store's owner can see. Success: Against a stand-in store a save puts one locked file and a restore fetches the newest, and nothing else is sent (PRD `E12`, release Watch).
+
+## GOVANL-CAP-1
+
+Every image is built offline from locks against the estate's remotes and the local channel, and lists its packages. Success: a build with egress limited to the remotes passes; a lock below a floor and a fetch from an unlisted host each fail by name; every image's manifest matches its lock (PRD `E01`, Wave 0).
+
+## GOVANL-CAP-2
+
+Every journey has Gherkin scenarios that run against `ci`, `microshift` and the deployed estate; every manifest is admitted under restricted-v2; an overlay is validated against a schema and the core holds no estate value. Success: an unimplemented scenario runs red; an untagged one fails collection; a fixed UID and a cluster-scoped kind are refused by name; a missing overlay key and an estate host in the core are refused with file and line (PRD `E02`, Wave 0).
+
+## GOVANL-CAP-3
+
+The local channel is indexed into S3 and solvable; zot holds nebi's bundles inside the namespace. Success: pixi solves a local package from the S3 channel; nebi pushes and pulls a bundle; a pod outside platform-core cannot reach zot (PRD `E03`, Wave 1A).
+
+## GOVANL-CAP-4
+
+oauth2-proxy admits browsers and API clients by group; nebi locks and publishes team environments behind it, off the spawn path. Success: an allowed group passes, no group gets 403, an expired token 401; a team environment is locked and in zot; spawns work with nebi down (PRD `E04`, Wave 1B).
+
+## GOVANL-CAP-5
+
+skillsctl signs CLIs in by the device grant and serves versioned skills. Success: a device login and a skill fetch succeed; an IdP without a device endpoint is named before deploy; skills survive a restart (PRD `E05`, Wave 1C).
+
+## GOVANL-CAP-6
+
+The portal signs users in through the corporate IdP, shows tiles by group, and shows operators the packages of every pod, each behind its flag. Success: UJ-1 and UJ-6 pass with each flag ON and OFF; a mismatch row comes first; a denied read is a notice with status 200 (PRD `E06`, Wave 1D).
+
+## GOVANL-CAP-7
+
+A git remote on plain PostgreSQL tables, behind `enable_pg_git_remote`, for notebooks that must not leave the cluster. Success: clone and push work with the flag on; with it off the endpoints return 404 and no schema object exists; another group's push is refused (PRD `E07`, Wave 1E).
+
+## GOVANL-CAP-8
+
+JupyterHub spawns notebooks in platform-compute as workload-runner, survives its own restart, and lets data scientists publish apps to their group. Success: spawn P95 at most 300 seconds on a warm node; a notebook pod cannot reach the API; a hub restart keeps the session; no public sharing; commits carry no output (PRD `E08`, Wave 2A).
+
+## GOVANL-CAP-9
+
+Airflow 3 runs DAGs from an archive bundle with tasks in compute; AutoSys starts them with a client-credentials token; lineage is one S3 object per event. Success: an AutoSys-shaped call starts one run and bad tokens start none; a scheduled DAG fails the lint; lineage events equal task instances (PRD `E09`, Wave 2B).
+
+## GOVANL-CAP-10
+
+An optional proxy gives AutoSys idempotent triggers and a status form it reads, behind `enable_autosys_trigger_bridge`. Success: a repeated Idempotency-Key returns the same run id and starts nothing; off, 404 (PRD `E10`, Wave 2C).
+
+## GOVANL-CAP-11
+
+Superset 6.1 from a hybrid lock, signed in through the IdP with roles from groups. Success: UJ-5 passes; a default secret key stops the pod; the image takes Superset from PyPI and compiled parts from conda-forge (PRD `E11`, Wave 2D).
+
+## GOVANL-CAP-12
+
+nebari-frames serves governed skills to agents over OIDC and read-only MCP. Success: an MCP client lists a skill; a write call is refused (PRD `E12`, Wave 3A).
+
+## GOVANL-CAP-13
+
+A collector reports provenance per workload with namespace permissions only. Success: each workload shows digest, manifest and lineage pointer; a cluster-scoped grant fails admission (PRD `E13`, Wave 3B).
+
+## GOVANL-CAP-14
+
+A developer brings every Wave 1–2 service up on one computer from pixi alone: process-compose, SQLite, a local cache, a folder store, a local channel and file lineage, with the core unchanged and only its settings different. Success: `dev-init` and `dev-up` bring every service up from a fresh clone on Linux, macOS or WSL2 within 8 GB; the `local` suite runs green and lists every estate-only scenario it deselects; a desktop-only setting outside the desktop profile stops the service (PRD `E14`, Wave 1A–2D).
