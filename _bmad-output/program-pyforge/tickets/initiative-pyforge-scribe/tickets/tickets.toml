@@ -522,3 +522,10 @@ title = "A pack is shown to help, or not (SCRIBE-CAP-50)"
 description = "Minted 2026-12-25 from the station Dream's entry of that date, \"A new knowledge pack is one command, and the catalog says what has none\"."
 covers = ["SCRIBE-CAP-50", "SCRIBE-REQ-37"]
 after = [{ epic = 50, needs = "50.2" }, { epic = 52, needs = "52.3" }, { epic = 67, needs = "67.2" }]
+
+[[epic]]
+id = 71
+slug = "epic-living-pages-name-the-result-file"
+title = "Living pages name the result file (SCRIBE-CAP-51)"
+description = "Minted 2026-12-29 from the station Dream's entry of that date, \"Living pages name the result file as the Story source of record\"."
+covers = ["SCRIBE-CAP-51"]

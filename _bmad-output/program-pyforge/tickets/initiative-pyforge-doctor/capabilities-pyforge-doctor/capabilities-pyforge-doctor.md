@@ -495,3 +495,7 @@ A Story can cover an id its epic does not, and `tickets.py trace` stays quiet wh
 ## DOCTOR-CAP-120
 
 A requirement line can be minted longer than the specification linter allows, and the linter names it only after the line is written (station Dream entry of 2026-12-28). The Product Owner runs the linter on the initiative ticket before the memlog decision that writes the line. Success: `mint-lint-check` exits 0 when the Product Owner's facts require that run, exits 1 when they do not, and exits 2 when it cannot read the facts.
+
+## DOCTOR-CAP-121
+
+A v7.3.0 build writes `story-<slug>-result.md` beside the Story file, and `classify()` currently returns `tracked:ticket` for that path (station Dream entry of 2026-12-29). Success: a unit test in `test_sources_factory.py` classifies a fixture ticket-tree `story-<slug>-result.md` as `tracked:run-result`; a Story ticket file stays `tracked:ticket`; a plan stays `tracked:plan`.

@@ -214,6 +214,10 @@ a new knowledge pack is laid by one command (station Dream entry 2026-12-25, 'A 
 
 a pack is shown to help, or not (station Dream entry 2026-12-25, 'A new knowledge pack is one command, and the catalog says what has none'; the operator's choice of that day, 'Proof a pack helps'). On the operator's explicit ask, a proof run of the installed product `pyforge-knowledge-packs` asks each question of a pack in a fresh session whose copy holds the pack and in one whose copy holds no file of it, and counts an answer as agreeing when it holds every string of the question's `Expect:` line. It starts no session without that ask, takes one harness for each run, gives a session the tools that read and search files and no other, and works in scratch copies. Both answers of each question go to a results file outside the tree, and the tracked result is one row of the proofs file. The catalog shows for each pack the date, the harness and the two scores of its last proof, and marks a pack whose questions were answered no better with it than without it, for the operator to keep, rework or retire. Success: on recorded transcripts the product's grading scores a run and marks a pack with no gain; without the operator's ask the proof exits 2 and starts no process; the catalog's generator shows the last proof of a fixture pack.
 
+## SCRIBE-CAP-51
+
+Several living pages still tell a builder to write a Story plan first, or name the plan as the source of record, while a 7.3 Story may hold its status in `story-<slug>-result.md` (station Dream entry of 2026-12-29). Success: a re-read of the pages Story 71.1 names finds each living page naming the result file beside the plan; the Duet how-to names the mission on `main`; dated Dreams, memlogs and historical records keep their words.
+
 ## KNWPCK-CAP-1
 
 A repository that has never been prepared installs a built package and runs one command. It then holds the one config file and, where a tool was named, that tool's pack in draft. A second run writes nothing. Success: On a clean fixture repository the installed product answers `--version`, `init` leaves a config, and a second `init` changes nothing (PRD `E01`).

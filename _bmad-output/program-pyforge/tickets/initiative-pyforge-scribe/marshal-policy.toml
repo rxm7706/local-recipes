@@ -580,6 +580,21 @@ verify_commands = [
   "scripts/pixi_version_registry.py",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
 ]
+"71" = [  # Living pages name the result file (SCRIBE-CAP-51), added 2026-12-29.
+  "CLAUDE.md",
+  "docs/MAP.md",
+  "docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md",
+  "docs/how-to/use-claude-duet-with-pyforge.md",
+  "docs/reference/story-spec-flag-block.md",
+  "docs/reference/agents-md-on-trigger.md",
+  "docs/reference/agent-instruction-notes.md",
+  "docs/explanation/the-tier-model-and-data-flow.md",
+  "_bmad/custom/bmad-agent-po.toml",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+]
 
 [model_tier_map.heavy]
 dev = { harness = "cursor", model = "composer-2.5-fast" }

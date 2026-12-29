@@ -5,8 +5,8 @@
 # `pyforge steward cutover plan` writes it. verified-in-foundry is a state on a rebuild row, never a mode.
 schema: pyforge.capability-ledger/v1
 generated_by: pyforge steward cutover plan
-updated: "2026-12-27"
-source_sha: "f94042dc18f23ce79ffd5ca47fabd649b2882fdc"
+updated: "2026-12-29"
+source_sha: "a107d18be72e828f8d8c522ee06b3bddacdcf3f1"
 extract: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/extract.md
 modes: [rebuild, retire, A-only, B-only, pending]
 states: [planned, rebuilding, verified-in-foundry, cut]
@@ -1346,6 +1346,13 @@ capabilities:
     mode: rebuild
     state: planned
     note: built by doctor Story 92.1 (done 2026-12-28); modes.md rule 10
+  - id: DOCTOR-CAP-121
+    spec: pyforge-doctor
+    station: pyforge-doctor
+    heading: Doctor shall class a ticket-tree Story result file as a run result
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+    mode: B-only
+    note: never built; doctor Story 93.1 (minted 2026-12-29 on the operator's word 'mint', not done yet) carries it (rule 7)
   - id: CHNSTN-CAP-1
     spec: one-chain-per-station
     station: governance
@@ -4362,6 +4369,13 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: B-only
     note: never built; marshal Story 143.1 (minted 2026-12-25 on the operator's word 'Approve, detail now', not done yet) carry it (rule 7)
+  - id: MARSHL-CAP-316
+    spec: pyforge-marshal
+    station: pyforge-marshal
+    heading: Marshal shall keep the EGM knowledge base current with a BMAD 7.3 planning-set review
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+    mode: B-only
+    note: never built; marshal Story 144.1 (minted 2026-12-29 on the operator's word 'mint', not done yet) carries it (rule 7)
   - id: TEST-CAP-1
     spec: pyforge-testing-charter
     station: pyforge-marshal
@@ -5140,6 +5154,13 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
     mode: B-only
     note: never built; scribe Story 55.1 (minted 2026-12-25 on the operator's choice of the four gaps, not done yet) carries it (rule 7)
+  - id: SCRIBE-CAP-51
+    spec: pyforge-scribe
+    station: pyforge-scribe
+    heading: Scribe shall keep living how-to and reference pages current with BMAD 7.3 result files
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+    mode: B-only
+    note: never built; scribe Story 71.1 (minted 2026-12-29 on the operator's word 'mint', not done yet) carries it (rule 7)
   - id: ACCEL-CAP-1
     spec: pyforge-unifying-strategy
     station: pyforge-steward

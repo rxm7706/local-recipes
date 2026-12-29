@@ -1,0 +1,10 @@
+[[entry]]
+id = 1
+type = "story"
+title = "living pages name the result file"
+description = "The named living pages name the Story result file beside the plan. The Duet how-to names the mission on main and does not wait on pull request 58."
+verify = "a re-read finds each Description living page naming story-<slug>-result.md beside story-<slug>-plan.md, the MAP.md Story-tickets line naming those filenames, a new dated note on agent-instruction-notes.md naming those filenames, the execution-branch how-to not saying to write the Story's plan first, and the Duet how-to linking the mission on the main blob URL without waiting on pull request 58"
+covers = ["SCRIBE-CAP-51"]
+hitl = false
+risk = "medium"
+refine = true

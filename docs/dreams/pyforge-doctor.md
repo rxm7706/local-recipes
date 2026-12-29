@@ -4496,3 +4496,17 @@ So:
 - **A mint runs the specification linter on the initiative ticket before the memlog decision.** The Product Owner's facts say so, and a check fails a tree whose facts do not.
 
 Owner `spec-pyforge-doctor` (DOCTOR-CAP-119 and DOCTOR-CAP-120; Epic 92).
+
+## 2026-12-29 — A ticket-tree Story result file is a run result
+
+Doctor's `classify()` first matches a ticket-tree plan as `tracked:plan`, then a story leaf as `tracked:ticket`. A v7.3.0 build writes `story-<slug>-result.md` beside the Story file. On this tree that result file matches the story-leaf pattern, so `classify()` returns `tracked:ticket`. A result written beside the initiative ticket already returns `tracked:run-result`.
+
+The operator, asked how to split the living BMAD 7.3 wording, chose the three-station split, and then said `mint`. No existing unfinished Story covers this classify gap.
+
+So:
+
+- **`classify()` classes a ticket-tree `story-<slug>-result.md` as a run result.** A Story ticket file stays a ticket. A plan stays a plan.
+
+Out of scope: editing `_bmad/method/scripts/tickets.py`; moving the knowledge packs; starting governed-analytics.
+
+Owner `spec-pyforge-doctor` (DOCTOR-CAP-121; Epic 93).
