@@ -533,7 +533,7 @@ def _guarded(call):  # type: ignore[no-untyped-def]
         raise AssertionError(f"crash: {traceback.format_exception_only(exc)[0].strip()}") from None
 
 
-def _branch_with_a_fixed_row(tmp_path: Path) -> Path:
+def _branch_with_a_fixed_row(tmp_path: Path, *, prove_rows: str | None = None) -> Path:
     import subprocess
 
     repo = tmp_path / "repo"
@@ -549,6 +549,23 @@ def _branch_with_a_fixed_row(tmp_path: Path) -> Path:
         git("config", key, value)
     git("config", "core.hooksPath", "/dev/null")
     ledger.write_text("# Deferred work\n\n## DW-a-1: a finding\n  status: open\n", encoding="utf-8")
+    if prove_rows is not None:
+        flags = repo / "src/platform/config/flags.json"
+        flags.parent.mkdir(parents=True)
+        flags.write_text(
+            json.dumps(
+                {
+                    "flags": {
+                        "pyforge.steward.gate.prove_rows": {
+                            "state": "ENABLED",
+                            "variants": {"on": True, "off": False},
+                            "defaultVariant": prove_rows,
+                        }
+                    }
+                }
+            ),
+            encoding="utf-8",
+        )
     git("add", "-A")
     git("commit", "-q", "-m", "seed")
     git("update-ref", "refs/remotes/origin/main", git("rev-parse", "HEAD").strip())
@@ -601,11 +618,9 @@ def test_a_run_with_the_prove_rows_lane_installs_the_rows_environments_and_hands
     assert run_ids == {"a": record["run_id"], "preflight-prove-rows": record["run_id"]}
 
 
-def test_the_prove_rows_lane_skips_and_records_when_its_switch_is_off(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_the_prove_rows_lane_skips_and_records_when_its_switch_is_off(tmp_path: Path) -> None:
     """STEWRD-CAP-218 flag: pr-preflight skips prove-rows and records the skip."""
-    repo = _branch_with_a_fixed_row(tmp_path)
+    repo = _branch_with_a_fixed_row(tmp_path, prove_rows="off")
     pixi_path = tmp_path / "pixi.toml"
     pixi_path.write_text(_PROVE_ROWS_TOML, encoding="utf-8")
     ran: list[str] = []
@@ -614,7 +629,6 @@ def test_the_prove_rows_lane_skips_and_records_when_its_switch_is_off(
         ran.append(ctx.lane.task)
         return 0
 
-    monkeypatch.setattr("pyforge.steward.prove_rows_gate.enabled", lambda **_: False)
     code = _guarded(
         lambda: preflight.run_preflight(
             repo,
