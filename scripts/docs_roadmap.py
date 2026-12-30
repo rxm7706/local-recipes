@@ -44,8 +44,10 @@ the roadmap deck) from the same data the page is written from.
 Usage::
 
     python scripts/docs_roadmap.py            # regenerate + write + stamp
-    python scripts/docs_roadmap.py --check    # exit 0 if current, 1 if stale
+    python scripts/docs_roadmap.py --check    # gate on: exit 0; gate off: exit 0 if current, 1 if stale
     python scripts/docs_roadmap.py --emit -   # the data, as JSON, on stdout
+    python scripts/docs_roadmap.py --render - # the current page, on stdout; never writes
+                                          # a tree with no .git still renders (fixture trees)
 """
 
 from __future__ import annotations
@@ -68,6 +70,9 @@ if _CORE_SRC.is_dir() and str(_CORE_SRC) not in sys.path:
     sys.path.insert(0, str(_CORE_SRC))
 
 from pyforge.core import planning_store, ticket_tree
+from pyforge.core.flags import read_boolean
+
+GATE_ROADMAP_FLAG = "pyforge.herald.gate.roadmap"
 
 PAGE_REL = "reference/roadmap.md"
 GENERATOR_REL = "scripts/docs_roadmap.py"
@@ -390,10 +395,34 @@ def _story_table(rows: list[dict], none: str) -> list[str]:
     return [*out, ""]
 
 
+def gate_roadmap_on() -> bool:
+    """``pyforge.herald.gate.roadmap``: missing or unreadable reads on (Story 77.1)."""
+    return read_boolean("pyforge.herald.gate.roadmap", default=True)
+
+
+#: Stamp used when ``--render`` runs over a tree with no ``.git`` (built-site fixtures).
+_NO_GIT_STAMP = {"derived_at": "1970-01-01T00:00:00+00:00", "tree": "nogit"}
+
+
+def _has_git(root: Path) -> bool:
+    """A checkout has ``.git`` as a directory; a worktree has it as a file. A fixture tree has neither."""
+    git_meta = root / ".git"
+    return git_meta.is_file() or git_meta.is_dir()
+
+
+def page_content(root: Path) -> str:
+    """The current roadmap page. HEAD stamps a git checkout; a tree with no ``.git`` still renders."""
+    if _has_git(root):
+        _, content = common.stamped_render(root, PAGE_REL, lambda stamp: render(root, stamp))
+        return content
+    return render(root, dict(_NO_GIT_STAMP))
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--check", action="store_true", help="report staleness; never write")
     parser.add_argument("--emit", metavar="PATH", help="write the data as JSON to PATH ('-': stdout); never the page")
+    parser.add_argument("--render", metavar="PATH", help="write the current page to PATH ('-': stdout); never the tracked file")
     common.configure_root_argument(parser)
     args = parser.parse_args(argv)
 
@@ -405,7 +434,16 @@ def main(argv: list[str] | None = None) -> int:
         else:
             Path(args.emit).write_text(payload, encoding="utf-8")
         return 0
+    if args.render:
+        content = page_content(root)
+        if args.render == "-":
+            sys.stdout.write(content)
+        else:
+            Path(args.render).write_text(content, encoding="utf-8")
+        return 0
     _, content = common.stamped_render(root, PAGE_REL, lambda stamp: render(root, stamp))
+    if args.check and gate_roadmap_on():
+        return 0
     return common.write_generated_page(root, PAGE_REL, content, check=args.check)
 
 

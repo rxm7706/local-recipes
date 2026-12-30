@@ -10,7 +10,8 @@ reads -- one ``NAME=1|0`` line each, for a workflow step to append to ``$GITHUB_
 entry); ``pyforge.herald.ci_surfaces_tile`` is ``PYFORGE_CI_SURFACES_TILE`` (Story 39.1: the dossier's CI surfaces
 tile); ``pyforge.herald.site_shell`` is ``PYFORGE_SITE_SHELL`` (Story 53.1: the one header on every page and the
 dark default); ``pyforge.herald.deck_history`` is ``PYFORGE_DECK_HISTORY`` (Story 69.2: each infographic's History
-pages). Replaces the three ``docsite/tools/export_*_env.py`` scripts the retired Jinja path carried.
+pages); ``pyforge.herald.gate.roadmap`` is ``PYFORGE_GATE_ROADMAP`` (Story 77.1: the shelf renders the
+current roadmap at build). Replaces the three ``docsite/tools/export_*_env.py`` scripts the retired Jinja path carried.
 """
 
 from __future__ import annotations
@@ -21,6 +22,7 @@ from pathlib import Path
 
 from pyforge.herald.ci_surfaces_tile import ci_surfaces_tile_enabled
 from pyforge.herald.history import deck_history_enabled
+from pyforge.herald.roadmap_gate import gate_roadmap_enabled
 from pyforge.herald.site_shell import site_shell_enabled
 from pyforge.herald.status_pages import status_pages_enabled
 
@@ -30,6 +32,7 @@ BUILD_FLAGS: tuple[tuple[str, Callable[..., bool]], ...] = (
     ("PYFORGE_CI_SURFACES_TILE", ci_surfaces_tile_enabled),
     ("PYFORGE_SITE_SHELL", site_shell_enabled),
     ("PYFORGE_DECK_HISTORY", deck_history_enabled),
+    ("PYFORGE_GATE_ROADMAP", gate_roadmap_enabled),
 )
 
 

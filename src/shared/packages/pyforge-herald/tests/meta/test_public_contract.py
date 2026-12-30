@@ -499,7 +499,7 @@ def package_env(sources: Mapping[str, str]) -> dict[str, str]:
 # --- docs-site sources: flags.ts and the build's environment ----------------------------------------------------
 
 _EXPORTED_FUNCTION_RE = re.compile(r"export\s+(?:async\s+)?function\s+(\w+)")
-_DOC_KEY_RE = re.compile(r"`(pyforge\.[a-z_]+\.[a-z_]+)`")
+_DOC_KEY_RE = re.compile(r"`(pyforge\.[a-z_]+\.(?:gate\.)?[a-z_]+)`")
 
 
 def _doc_comment_before(text: str, position: int) -> str | None:
