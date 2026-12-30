@@ -6,7 +6,7 @@ covers: [SCRIBE-CAP-28, SCRIBE-REQ-17]
 sources: []
 companions: []
 after: []
-status: done
+status: in-progress
 risk: low
 ---
 
@@ -29,7 +29,7 @@ Spec binding.
 
 ## Requirements
 
-- SCRIBE-CAP-28: `scribe capture` and `scribe recall` run from the session default environment
+- SCRIBE-CAP-28: `scribe capture` and `scribe recall` shall run from the session default environment
 - SCRIBE-REQ-17 (FR-17): `scribe capture` and `scribe recall` shall run from the session default environment ← SCRIBE-CAP-28
 
 ## Done when
@@ -43,3 +43,5 @@ Spec binding.
 ## Notes
 
 - Converted from v6 `## Epic 19` (ledger key `epic-19`: done).
+- Decision: 2026-12-29, operator: 'yes, finish planning'. Story 19.5 first, then Epic 240.
+- Decision: 2026-12-29, fix-forward through `bmad-agent-po` (memlog of this date). Epic 19 reopens from `done` to `in-progress` to carry Story 19.5, and returns to `done` when Story 19.5 is done. Requirements and `covers` are unchanged.
