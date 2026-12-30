@@ -38,3 +38,5 @@ Herald 77.1 overlap: this change regenerated `docs/reference/roadmap.md` because
 
 Independent review failed F1–F3 at `df3b78d4b`. This session keeps the assembled map and ledger current on mint, ship and landing, and reseeds the per-capability files so markers, handles and headings match the assembled registries.
 
+Re-review failed F4 at `3b08b2d18`: `refresh_assembled_map` rewrote the assembled map with `yaml.safe_dump`, dropping the comment header and quoted ids that `rewrite_markers` reads. The refresh now keeps the fold map format.
+

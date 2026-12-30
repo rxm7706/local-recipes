@@ -20,6 +20,7 @@ from pyforge.testing_kit import ticket_store as kit
 from pyforge.steward.capability_registries import (
     ledger_decision_path,
     map_decision_path,
+    refresh_assembled_map,
     write_ledger_decision,
     write_map_decision,
 )
@@ -228,3 +229,65 @@ def test_landing_refreshes_the_assembled_id_map_from_the_per_capability_marker(f
     regenerate(tmp_path, LEDGER)
     assembled = _assembled_map(tmp_path)["STEWRD-CAP-1"]
     assert str(assembled["marker"]).startswith("(shipped 2026-12-30")
+
+
+def _fold_map(root: Path, cap_id: str = "STEWRD-CAP-1") -> str:
+    text = (
+        "# The capability id map fixture keeps the fold comment header.\n"
+        'schema: "pyforge.capability-id-map/v1"\n'
+        "prefixes:\n"
+        '  - prefix: "STEWRD"\n'
+        '    spec: "pyforge-steward"\n'
+        '    space: "CAP"\n'
+        '    initiative: "initiative-pyforge-steward"\n'
+        "\n"
+        "capabilities:\n"
+        f'  - id: "{cap_id}"\n'
+        '    spec: "pyforge-steward"\n'
+        '    n: "1"\n'
+        '    initiative: "initiative-pyforge-steward"\n'
+        '    ledger: "pyforge-steward:CAP-1"\n'
+        '    cited_as: ["spec-pyforge-steward CAP-1", "spec-pyforge-steward:CAP-1", "pyforge-steward:CAP-1"]\n'
+        f'    handle: "{cap_id} holds"\n'
+        '    marker: "(ready 2026-12-30)"\n'
+        '    provenance: ""\n'
+    )
+    _write(root, ID_MAP, text)
+    return text
+
+
+def test_refresh_keeps_the_fold_map_format_and_rewrite_markers_still_finds_quoted_ids(
+    flag_on: None, tmp_path: Path
+) -> None:
+    _tree(tmp_path, ("STEWRD-CAP-1",), covering_done=True)
+    before = _fold_map(tmp_path)
+    write_map_decision(
+        tmp_path,
+        "STEWRD-CAP-1",
+        {
+            "handle": "STEWRD-CAP-1 holds",
+            "marker": "(ready 2026-12-30)",
+            "ledger": "pyforge-steward:CAP-1",
+            "cited_as": [
+                "spec-pyforge-steward CAP-1",
+                "spec-pyforge-steward:CAP-1",
+                "pyforge-steward:CAP-1",
+            ],
+            "provenance": "",
+        },
+    )
+    changed = refresh_assembled_map(tmp_path)
+    after = (tmp_path / ID_MAP).read_text(encoding="utf-8")
+    assert after.startswith("# The capability id map fixture keeps the fold comment header.\n")
+    assert '  - id: "STEWRD-CAP-1"' in after
+    assert "- id: STEWRD-CAP-1" not in after
+    assert changed is False
+    assert after == before
+    write_map_decision(tmp_path, "STEWRD-CAP-1", {"marker": "(shipped 2026-12-30)"})
+    assert refresh_assembled_map(tmp_path) is True
+    shipped = (tmp_path / ID_MAP).read_text(encoding="utf-8")
+    assert shipped.startswith("# The capability id map fixture keeps the fold comment header.\n")
+    assert '  - id: "STEWRD-CAP-1"' in shipped
+    rewritten, found = _fold().rewrite_markers(shipped, {"STEWRD-CAP-1": "(shipped 2026-12-30)"})
+    assert found == []
+    assert '    marker: "(shipped 2026-12-30)"' in rewritten

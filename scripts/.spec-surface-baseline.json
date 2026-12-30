@@ -2851,9 +2851,9 @@
    "src/shared/packages/pyforge-warden/src/pyforge/warden/verdict.py": "80596e9949c0e4f4176a540ab28e855706e38547",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/vuln.py": "893fd0a7bc339ddb5960fb2e3faed0660ba9a074",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py": "d5e364d8d5dc66c2607fe6be6ddca93364ba26c0",
-   "src/shared/packages/pyforge-steward/src/pyforge/steward/capability_registries.py": "aae560560966d4284377b88a8075fab34e601044"
+   "src/shared/packages/pyforge-steward/src/pyforge/steward/capability_registries.py": "63220d7e0496411002eaeebc4d80345aae024fb1"
   },
-  "memlog": "6da956fadcdb50cfc8334f64619caeb2eaa384f7"
+  "memlog": "91ec241e4ad9fe5b38873b382b0e914aef3ae84d"
  },
  "marshal/pyforge-marshal": {
   "files": {
@@ -6773,12 +6773,12 @@
    "tests/scripts/test_sbom_laptop_gate.py": "4290bc8a944d61346aa3a1362d24dca07acf941b",
    "tests/scripts/test_solve_group_edge_check.py": "4d0702e28addb6aa0b16447395313439bc677408",
    "tests/scripts/test_upstream_todos_check.py": "6ac3e2113d4588742fc8ea3b494956fb2b0ce39b",
-   "src/shared/packages/pyforge-steward/src/pyforge/steward/capability_registries.py": "aae560560966d4284377b88a8075fab34e601044",
+   "src/shared/packages/pyforge-steward/src/pyforge/steward/capability_registries.py": "63220d7e0496411002eaeebc4d80345aae024fb1",
    "src/shared/packages/pyforge-steward/tests/meta/test_derived_registries_live.py": "6bb1508adc69f53f8a62c526079cbb6358a26857",
-   "src/shared/packages/pyforge-steward/tests/unit/test_derived_registries.py": "5e49f848a9940a806bc8de07823689d14868747d",
+   "src/shared/packages/pyforge-steward/tests/unit/test_derived_registries.py": "c30134f8692148b92f144f8bfdba72508d540b10",
    "src/shared/packages/pyforge-steward/tests/unit/test_derived_registries_flag.py": "c977a6f5cfe2d58f9f2a3dd948de30b3aa8e8130"
   },
-  "memlog": "7aad3bda1bea434c80c57573341f071e1b452300"
+  "memlog": "8c623494ff6ee7ab438c677e46ff98eca7b71b1a"
  },
  "steward/pyforge-unifying-strategy": {
   "files": {

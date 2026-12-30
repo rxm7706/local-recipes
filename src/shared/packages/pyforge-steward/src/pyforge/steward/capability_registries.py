@@ -17,6 +17,7 @@ Per-capability files carry no ``updated`` or ``source_sha`` header.
 
 from __future__ import annotations
 
+import json
 import re
 from collections.abc import Mapping
 from pathlib import Path
@@ -309,8 +310,33 @@ def ship_map_marker(root: Path, cap_id: str, marker: str) -> None:
     refresh_assembled_map(root)
 
 
+def _quote_map(value: object) -> str:
+    """A YAML double-quoted scalar, the form ``scripts/bmad_v7_fold.py`` ``q`` writes."""
+    return json.dumps("" if value is None else str(value), ensure_ascii=False)
+
+
+def _render_assembled_map(head: str, rows: list[dict[str, Any]]) -> str:
+    """The fold map body: quoted ids, the same line shape ``write_map`` writes."""
+    out = [head.rstrip("\n"), "", "capabilities:"]
+    for row in rows:
+        cited = row.get("cited_as") or []
+        if not isinstance(cited, list):
+            cited = [cited]
+        out.append(f"  - id: {_quote_map(row['id'])}")
+        for key in ("spec", "n", "initiative", "ledger"):
+            out.append(f"    {key}: {_quote_map(row.get(key) or '')}")
+        out.append("    cited_as: [" + ", ".join(_quote_map(item) for item in cited) + "]")
+        for key in ("handle", "marker", "provenance"):
+            out.append(f"    {key}: {_quote_map(row.get(key) or '')}")
+    return "\n".join(out) + "\n"
+
+
 def refresh_assembled_map(root: Path) -> bool:
-    """Write derived map rows into ``docs/foundry/capability-id-map.yaml`` for readers of that file."""
+    """Write derived map rows into ``docs/foundry/capability-id-map.yaml`` for readers of that file.
+
+    The comment header, quoted ids and ``write_map`` line shape stay, so ``rewrite_markers`` and
+    flag-off ``--ship`` still find each marker line.
+    """
     path = root / ID_MAP
     if not path.is_file():
         return False
@@ -334,11 +360,12 @@ def refresh_assembled_map(root: Path) -> bool:
         by_id[cap_id] = current
         if cap_id not in order:
             order.append(cap_id)
-    data["capabilities"] = [by_id[cap_id] for cap_id in order if cap_id in by_id]
-    dumped = yaml.safe_dump(data, sort_keys=False, allow_unicode=True)
-    if dumped == text:
+    rows = [by_id[cap_id] for cap_id in order if cap_id in by_id]
+    head = text.split("\ncapabilities:", 1)[0] if "\ncapabilities:" in text else text.rstrip("\n")
+    rendered = _render_assembled_map(head, rows)
+    if rendered == text:
         return False
-    atomic_write_text(path, dumped)
+    atomic_write_text(path, rendered)
     return True
 
 
