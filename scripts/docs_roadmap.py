@@ -405,8 +405,9 @@ _NO_GIT_STAMP = {"derived_at": "1970-01-01T00:00:00+00:00", "tree": "nogit"}
 
 
 def _has_git(root: Path) -> bool:
-    """A checkout or worktree has ``.git`` as a directory or a file; a fixture tree has neither."""
-    return (root / ".git").exists()
+    """A checkout has ``.git`` as a directory; a worktree has it as a file. A fixture tree has neither."""
+    git_meta = root / ".git"
+    return git_meta.is_file() or git_meta.is_dir()
 
 
 def page_content(root: Path) -> str:
@@ -433,13 +434,14 @@ def main(argv: list[str] | None = None) -> int:
         else:
             Path(args.emit).write_text(payload, encoding="utf-8")
         return 0
-    content = page_content(root)
     if args.render:
+        content = page_content(root)
         if args.render == "-":
             sys.stdout.write(content)
         else:
             Path(args.render).write_text(content, encoding="utf-8")
         return 0
+    _, content = common.stamped_render(root, PAGE_REL, lambda stamp: render(root, stamp))
     if args.check and gate_roadmap_on():
         return 0
     return common.write_generated_page(root, PAGE_REL, content, check=args.check)
