@@ -1387,6 +1387,13 @@ TICKET_TREE_SHAPES: tuple[Tier3RunArtifactRule, ...] = (
         "tracked:attempted-change",
         "src/shared/packages/pyforge-testing-kit/README.md",
     ),
+    # A ticket-tree build's result, ``story-<slug>-result.md`` beside its story file (BMAD v7.3.0): listed before
+    # the story leaf, whose pattern would otherwise claim it.
+    _tier3_run_rule(
+        rf"^tickets/epic-[a-z0-9-]+/tickets/{_LEAF}-result\.md$",
+        "tracked:run-result",
+        ".agents/skills/bmad-agent-dev/references/finalize.md",
+    ),
     # A story leaf: a ticket's story file.
     _tier3_run_rule(rf"^tickets/epic-[a-z0-9-]+/tickets/{_LEAF}\.md$", "tracked:ticket", _TICKETS_SCRIPT),
     # An epic's retrospective, `<epic folder>-retrospective.md` in the epic folder.
@@ -1551,6 +1558,20 @@ def _match(rules: tuple[Tier3RunArtifactRule, ...], rel: str, folder: str) -> st
     return None
 
 
+def _has_result_sibling(path: Path) -> bool:
+    """True when ``path`` is a ``<ticket>-result.md`` run-result file — i.e. the
+    sibling ticket file ``<ticket>.md`` exists in the same directory.
+
+    ``story-canary-result.md`` has sibling ``story-canary.md`` → True.
+    A story ticket whose slug ends in ``-result`` (e.g. ``story-read-a-result.md``)
+    has no sibling ``story-read-a.md`` → False, so it falls through to the
+    story-leaf row and stays ``tracked:ticket`` (Story 93.1 fix)."""
+    stem = path.stem  # e.g. "story-canary-result"
+    if not stem.endswith("-result"):
+        return False
+    return (path.parent / (stem[: -len("-result")] + ".md")).is_file()
+
+
 def _under(path: Path, folder: Path) -> str | None:
     try:
         return path.relative_to(folder).as_posix()
@@ -1598,9 +1619,18 @@ def classify(path: Path, target: Path, *, spec_companions: frozenset[Path] | Non
         companions = _spec_companion_folders(target) if spec_companions is None else spec_companions
         if any(path.parent == companion for companion in companions) and path.suffix == ".md":
             return "tracked:spec"
-        shape = _match(TICKET_TREE_SHAPES, rel, folder.name)
-        if shape is not None:
-            return shape
+        # Ticket-tree match with sibling guard: a ``tracked:run-result`` file inside the
+        # ``tickets/<epic>/tickets/`` subtree is classified as a run result only when its
+        # sibling ticket (the filename without the ``-result`` suffix) exists in the same
+        # directory.  A story ticket whose slug ends in ``-result`` has no such sibling and
+        # falls through to the story-leaf row, staying ``tracked:ticket`` (Story 93.1 fix).
+        _in_ticket_sub = bool(re.match(r"^tickets/[^/]+/tickets/", rel))
+        for _rule in TICKET_TREE_SHAPES:
+            _pat = _rule.pattern.pattern.replace("{folder}", re.escape(folder.name))
+            if re.fullmatch(_pat, rel):
+                if _rule.classification == "tracked:run-result" and _in_ticket_sub and not _has_result_sibling(path):
+                    continue  # leaf slug ends in -result; fall through to the story-leaf row
+                return _rule.classification
         return next((found for pattern, found in _CARRIED_INITIATIVE_RULES if pattern.fullmatch(rel)), "UNKNOWN")
     program = target / store.store_rel()
     rel = _under(path, program)

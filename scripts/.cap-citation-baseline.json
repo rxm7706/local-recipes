@@ -30,7 +30,7 @@
  ],
  "reasons": {
   "pyforge-doctor: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md cites spec-foundry-capability-ledger:CAP-4, which docs/foundry/capability-id-map.yaml lacks": {
-   "at": "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md:931",
+   "at": "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md:933",
    "reason": "dated record cites an id its Spec never defined"
   },
   "pyforge-doctor: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md cites spec-foundry-capability-ledger:CAP-4, which docs/foundry/capability-id-map.yaml lacks": {
