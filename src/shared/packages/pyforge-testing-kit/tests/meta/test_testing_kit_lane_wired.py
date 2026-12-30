@@ -192,7 +192,12 @@ def job_problems(workflow_text: str) -> list[str]:
             problems.append(f"`{name}` invokes pytest or a tests/ sub-path directly instead of the pixi task")
         needed = re.compile(rf"(?<![\w-]){re.escape(name)}(?![\w-])")
         for other_name, other in jobs.items():
-            if other_name != name and any(needed.search(n) for n in _NEEDS.findall(other)):
+            # Story 241.1: the summary job needs every suite job so it can report one check.
+            if (
+                other_name != name
+                and not other_name.endswith("-summary")
+                and any(needed.search(n) for n in _NEEDS.findall(other))
+            ):
                 problems.append(f"`{other_name}` needs `{name}` -- it is a peer of the other jobs, not a gate on them")
     return problems
 
@@ -240,11 +245,21 @@ def gate_problems(workflow_text: str) -> list[str]:
 
 
 def trigger_problems(workflow_text: str) -> list[str]:
-    """Every input the suite reads fires the workflow, on pull requests and on pushes to main."""
+    """Every input the suite reads fires the workflow.
+
+    Story 241.1: pull_request is unfiltered so the summary check reports; the old
+    path list lives on push and in the changes job.
+    """
     problems: list[str] = []
-    for event in ("pull_request", "push"):
-        paths = _trigger_paths(workflow_text, event)
-        problems.extend(f"`{p}` is not an on.{event}.paths trigger" for p in INPUTS if p not in paths)
+    if _trigger_paths(workflow_text, "pull_request"):
+        problems.append("on.pull_request still carries a paths filter")
+    push_paths = _trigger_paths(workflow_text, "push")
+    problems.extend(f"`{p}` is not an on.push.paths trigger" for p in INPUTS if p not in push_paths)
+    changes = _jobs(workflow_text).get("changes", "")
+    for path in INPUTS:
+        needle = path.removesuffix("/**")
+        if needle not in changes:
+            problems.append(f"`{needle}` is not in the changes job path list")
     return problems
 
 
@@ -341,7 +356,6 @@ def test_detector_fires_when_the_flag_tree_no_longer_flips_the_gate() -> None:
 def test_detector_fires_when_a_trigger_is_dropped() -> None:
     mutated = _workflow_text().replace("      - 'src/shared/packages/django-pyforge/**'\n", "")
     assert trigger_problems(mutated) == [
-        "`src/shared/packages/django-pyforge/**` is not an on.pull_request.paths trigger",
         "`src/shared/packages/django-pyforge/**` is not an on.push.paths trigger",
     ]
 
@@ -393,7 +407,6 @@ def test_detector_fires_when_another_job_needs_the_kit_job() -> None:
 def test_detector_fires_when_a_shared_surface_trigger_is_dropped() -> None:
     mutated = _workflow_text().replace("      - 'pixi.toml'\n", "")
     assert trigger_problems(mutated) == [
-        "`pixi.toml` is not an on.pull_request.paths trigger",
         "`pixi.toml` is not an on.push.paths trigger",
     ]
 

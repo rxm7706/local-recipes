@@ -43,82 +43,6 @@ name: PyForge station tests
 
 on:
   pull_request:
-    paths:
-      - '.github/workflows/pyforge-station-tests.yml'
-      - 'pixi.toml'
-      - 'pixi.lock'
-      - '.claude/**'
-      - '.devin/**'
-      - '.agents/**'
-      - '.agents/hooks.json'
-      - '.agents/hooks/**'
-      - '.agents/mcp/**'
-      - '.agents/mcp_config.json'
-      - '.agents/memory/**'
-      - '.agents/rules/invariants-card.md'
-      - '.agents/scripts/**'
-      - '.agents/skills/**'
-      - '.cursor/**'
-      - '.cursorrules'
-      - '.dockerignore'
-      - '.gemini/**'
-      - '.github/**'
-      - '.github/copilot-instructions.md'
-      - '.github/workflows/**'
-      - '.gitignore'
-      - '.marshal/**'
-      - '.pre-commit-config.yaml'
-      - '.vscode/settings.json'
-      - 'AGENTS.md'
-      - 'CLAUDE.md'
-      - 'Containerfile'
-      - 'GEMINI.md'
-      - 'README.md'
-      - '_bmad-output/**'
-      - '_bmad-output/PROJECTS.md'
-      - '_bmad-output/harness-profiles/*.toml'
-      - '_bmad-output/harness-profiles/cursor.toml'
-      - '_bmad-output/policy-defaults.toml'
-      - '_bmad-output/program-pyforge/**'
-      - '_bmad-output/projects/*/README.md'
-      - '_bmad-output/projects/**'
-      - '_bmad-output/projects/pyforge-doctor/README.md'
-      - '_bmad-output/projects/pyforge-marshal/**'
-      - '_bmad-output/projects/pyforge-warden/**'
-      - '_bmad/**'
-      - 'archive/**'
-      - 'docs-site/**'
-      - 'docs/**'
-      - 'docs/foundry/capability-ledger.yaml'
-      - 'presentations/**'
-      - 'recipes/**'
-      - 'scripts/**'
-      - 'scripts/tests/**'
-      - 'skills-lock.json'
-      - 'src/**'
-      - 'src/platform/**'
-      - 'src/platform/config/flags.json'
-      - 'src/shared/packages/django-*/**'
-      - 'src/shared/packages/django-pyforge/**'
-      - 'src/shared/packages/pyforge-*/tests/**'
-      - 'src/shared/packages/pyforge-atlas/**'
-      - 'src/shared/packages/pyforge-core/**'
-      - 'src/shared/packages/pyforge-doctor/**'
-      - 'src/shared/packages/pyforge-herald/**'
-      - 'src/shared/packages/pyforge-marshal/**'
-      - 'src/shared/packages/pyforge-mason/**'
-      - 'src/shared/packages/pyforge-scribe/**'
-      - 'src/shared/packages/pyforge-steward/**'
-      - 'src/shared/packages/pyforge-testing-kit/**'
-      - 'src/shared/packages/pyforge-warden/**'
-      - 'tests/**'
-      - 'tests/packaging/test_ot_handoffs.py'
-      - 'tests/scripts/fixtures/cursor_hooks/live-payloads-158-7-2026.12.02-8b70b6c-probe.json'
-      - 'tests/scripts/test_deck_currency.py'
-      - 'tests/scripts/test_deck_facts.py'
-      - 'tests/scripts/test_pre_shell_hook.py'
-      - '*.py'
-      - '**/*.py'
   push:
     branches: [main]
     paths:
@@ -2072,3 +1996,59 @@ jobs:
 
       - name: Build root Containerfile and run container gates (${{ matrix.engine }})
         run: pixi run --frozen -e pyforge-steward pyforge-steward-guild-image-build -- ${{ matrix.engine }}
+
+  pyforge-station-tests-summary:
+    # ci-surfaces: pyforge-station-tests.pyforge-station-tests-summary
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ always() && (github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PYFORGE_STATION_TESTS != 'true')) }}
+    needs: [changes, core-test, core-live-test, testing-kit-test, testing-kit-live-test, atlas-test, atlas-live-test, atlas-gate, doctor-test, doctor-live-test, doctor-gate, herald-test, herald-live-test, herald-gate, marshal-test, marshal-live-test, marshal-gate, mason-test, mason-live-test, mason-gate, scribe-test, scribe-live-test, scribe-gate, steward-test, steward-live-test, steward-gate, warden-test, warden-live-test, warden-gate, guild-container]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report the workflow summary check
+        env:
+          SUMMARY_RESULT_CHANGES: ${{ needs.changes.result }}
+          SUMMARY_RESULT_CORE_TEST: ${{ needs.core-test.result }}
+          SUMMARY_RESULT_CORE_LIVE_TEST: ${{ needs.core-live-test.result }}
+          SUMMARY_RESULT_TESTING_KIT_TEST: ${{ needs.testing-kit-test.result }}
+          SUMMARY_RESULT_TESTING_KIT_LIVE_TEST: ${{ needs.testing-kit-live-test.result }}
+          SUMMARY_RESULT_ATLAS_TEST: ${{ needs.atlas-test.result }}
+          SUMMARY_RESULT_ATLAS_LIVE_TEST: ${{ needs.atlas-live-test.result }}
+          SUMMARY_RESULT_ATLAS_GATE: ${{ needs.atlas-gate.result }}
+          SUMMARY_RESULT_DOCTOR_TEST: ${{ needs.doctor-test.result }}
+          SUMMARY_RESULT_DOCTOR_LIVE_TEST: ${{ needs.doctor-live-test.result }}
+          SUMMARY_RESULT_DOCTOR_GATE: ${{ needs.doctor-gate.result }}
+          SUMMARY_RESULT_HERALD_TEST: ${{ needs.herald-test.result }}
+          SUMMARY_RESULT_HERALD_LIVE_TEST: ${{ needs.herald-live-test.result }}
+          SUMMARY_RESULT_HERALD_GATE: ${{ needs.herald-gate.result }}
+          SUMMARY_RESULT_MARSHAL_TEST: ${{ needs.marshal-test.result }}
+          SUMMARY_RESULT_MARSHAL_LIVE_TEST: ${{ needs.marshal-live-test.result }}
+          SUMMARY_RESULT_MARSHAL_GATE: ${{ needs.marshal-gate.result }}
+          SUMMARY_RESULT_MASON_TEST: ${{ needs.mason-test.result }}
+          SUMMARY_RESULT_MASON_LIVE_TEST: ${{ needs.mason-live-test.result }}
+          SUMMARY_RESULT_MASON_GATE: ${{ needs.mason-gate.result }}
+          SUMMARY_RESULT_SCRIBE_TEST: ${{ needs.scribe-test.result }}
+          SUMMARY_RESULT_SCRIBE_LIVE_TEST: ${{ needs.scribe-live-test.result }}
+          SUMMARY_RESULT_SCRIBE_GATE: ${{ needs.scribe-gate.result }}
+          SUMMARY_RESULT_STEWARD_TEST: ${{ needs.steward-test.result }}
+          SUMMARY_RESULT_STEWARD_LIVE_TEST: ${{ needs.steward-live-test.result }}
+          SUMMARY_RESULT_STEWARD_GATE: ${{ needs.steward-gate.result }}
+          SUMMARY_RESULT_WARDEN_TEST: ${{ needs.warden-test.result }}
+          SUMMARY_RESULT_WARDEN_LIVE_TEST: ${{ needs.warden-live-test.result }}
+          SUMMARY_RESULT_WARDEN_GATE: ${{ needs.warden-gate.result }}
+          SUMMARY_RESULT_GUILD_CONTAINER: ${{ needs.guild-container.result }}
+        run: |
+          set -euo pipefail
+          failed=0
+          for name in ${!SUMMARY_RESULT_@}; do
+            result="${!name}"
+            case "$result" in
+              failure|cancelled)
+                echo "suite job failed or was cancelled: ${name}=${result}"
+                failed=1
+                ;;
+            esac
+          done
+          if [ "$failed" -ne 0 ]; then
+            exit 1
+          fi
+          echo "suite jobs succeeded or skipped"

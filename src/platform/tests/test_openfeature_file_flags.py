@@ -1318,4 +1318,5 @@ _FLAG_GATE_KEYS = (
     "pyforge.herald.gate.roadmap",
     "pyforge.steward.narrowed_gates",
     "pyforge.mason.gate.cfe_seam",
+    "pyforge.steward.gate.summary_checks",
 )

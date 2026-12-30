@@ -524,9 +524,33 @@ def test_required_checks_document_requires_detectors_and_lint_types_on_main() ->
     assert ruleset["target"] == "branch"
     assert ruleset["enforcement"] == "active"
     assert ruleset["conditions"]["ref_name"]["include"] == ["refs/heads/main"]
-    assert _contexts(doc) == ["detectors", "lint-types"]
+    assert _contexts(doc) == [
+        "detectors",
+        "lint-types",
+        "cfe-regression-net-summary",
+        "pages-summary",
+        "pyforge-pip-install-summary",
+        "pyforge-station-tests-summary",
+        "marshal-local-recipes-seed-oracle-summary",
+        "platform-ci-summary",
+    ]
     assert {"actor_id": 5, "actor_type": "RepositoryRole", "bypass_mode": "always"} in ruleset["bypass_actors"]
     assert _load_lib().required_checks_findings(doc, WORKFLOWS) == []
+
+
+def test_required_checks_document_lists_each_summary_check_beside_detectors_and_lint_types() -> None:
+    """Story 241.1: the tracked ruleset lists each path-filtered workflow's summary check."""
+    contexts = _contexts(_required_doc())
+    assert contexts[:2] == ["detectors", "lint-types"]
+    assert contexts[2:] == [
+        "cfe-regression-net-summary",
+        "pages-summary",
+        "pyforge-pip-install-summary",
+        "pyforge-station-tests-summary",
+        "marshal-local-recipes-seed-oracle-summary",
+        "platform-ci-summary",
+    ]
+    assert _load_lib().required_checks_findings(_required_doc(), WORKFLOWS) == []
 
 
 def test_required_checks_without_an_operator_bypass_is_a_finding() -> None:

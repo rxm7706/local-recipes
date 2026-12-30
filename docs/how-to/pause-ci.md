@@ -6,7 +6,7 @@ sources:
   - src/shared/packages/pyforge-steward/src/pyforge/steward/ci.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py
   - .github/workflows/ci-canary.yml
-verified: 2026-12-28
+verified: 2026-12-30
 ---
 
 # How to pause and resume CI surfaces
@@ -89,11 +89,15 @@ row, appends `.steward/ci-pauses.log`, and runs `scribe capture --type project`.
 Pausing a row with `gate: true` (today only `cfe-regression-net.cfe-meta`) requires
 `--i-am-removing-a-merge-gate` after reading the warning — you are turning off a merge gate.
 
-A pause also pauses the merge gates the ruleset `docs/governance/rulesets/required-checks.json` requires on `main` (steward
-Story 155.5): the `detectors` and `lint-types` checks. Setting `PAUSE_ALL_CI`, `PAUSE_DETECTORS` or `PAUSE_LINT_TYPES`
-skips those jobs, and GitHub counts a skipped job as a passing required check, so while the pause holds a pull request
-merges past the blocking steps of rulings 2026-09-14 and D1 (`ledger-regression`, `deferred-work`, `hunk-survival`, `burn-down-audit`) and
-past lint and types. Run their local twins (`detectors-ci`, `lint-types`, or a full `pr-preflight`) before such a merge.
+A pause also pauses the merge gates the tracked ruleset `docs/governance/rulesets/required-checks.json` lists for `main`
+(steward Story 155.5 and Story 241.1): the `detectors` and `lint-types` checks, and each path-filtered workflow's
+summary check (`cfe-regression-net-summary`, `pages-summary`, `pyforge-pip-install-summary`,
+`pyforge-station-tests-summary`, `marshal-local-recipes-seed-oracle-summary`, `platform-ci-summary`). The operator
+applies that document to the live GitHub ruleset. Setting `PAUSE_ALL_CI`, `PAUSE_DETECTORS`, `PAUSE_LINT_TYPES`, or a
+path-filtered workflow's pause switch skips those jobs, and GitHub counts a skipped job as a passing required check, so
+while the pause holds a pull request merges past the blocking steps of rulings 2026-09-14 and D1 (`ledger-regression`,
+`deferred-work`, `hunk-survival`, `burn-down-audit`) and past lint and types. Run their local twins (`detectors-ci`,
+`lint-types`, or a full `pr-preflight`) before such a merge.
 
 Disabling a workflow in the GitHub UI without a matching `paused-manually` or `retired` registry row
 is drift; fix it with `ci pause` / `ci resume` or by updating the registry and re-enabling through

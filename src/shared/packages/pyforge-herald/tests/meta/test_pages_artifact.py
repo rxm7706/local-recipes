@@ -21,6 +21,7 @@ import re
 from pathlib import Path
 
 import pytest
+import yaml
 from pages_astro import DOCS_SITE, PAGES_MTS, REPO_ROOT, needs_node, pages_check, ts, write
 
 SITE_URL = "https://rxm7706.github.io/local-recipes"
@@ -134,8 +135,16 @@ def test_pages_yml_builds_checks_and_uploads_the_one_artifact() -> None:
     assert "path: docs-site/build/site" in text
     assert "group: pages" in text
     assert re.search(r"push:\s*\n\s*branches:\s*\[main\]", text)
-    for path in ("docs/how-to/**", "docs-site/**", "presentations/**"):
-        assert f"'{path}'" in text
+    # Story 241.1: pull_request is unfiltered; the Pages path list lives on the changes job.
+    workflow = yaml.safe_load(text)
+    triggers = workflow.get("on", workflow.get(True))
+    assert triggers["pull_request"] in (None, {})
+    assert "paths" not in triggers["push"]
+    changes = workflow["jobs"]["changes"]
+    filter_step = next(step for step in changes["steps"] if isinstance(step, dict) and step.get("id") == "filter")
+    run = str(filter_step["run"])
+    for path in ("docs/how-to", "docs-site", "presentations"):
+        assert path in run
     assert "docsite" not in text.replace("docsite-check.yml", "")  # Story 43.7: one generator, docs-site/
 
 
