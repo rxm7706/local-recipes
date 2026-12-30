@@ -1725,6 +1725,21 @@
         "cleanup_by": "permanent"
       }
     },
+    "pyforge.herald.gate.roadmap": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "herald",
+        "story": "77-1-a-status-change-commits-no-generated-page",
+        "created": "2026-12-30",
+        "on_everywhere": "2026-12-30",
+        "cleanup_by": "permanent"
+      }
+    },
     "pyforge.doctor.gate_flag_reader": {
       "state": "ENABLED",
       "variants": {

@@ -58,7 +58,6 @@ on:
       - '.github/workflows/pages.yml'
   push:
     branches: [main]
-    paths: *pages_paths
   workflow_dispatch:
   schedule:
     - cron: '23 */6 * * *'
@@ -119,7 +118,8 @@ jobs:
         uses: actions/configure-pages@v6
 
       # Herald's build flags (pyforge.herald.status_pages, pyforge.herald.ci_surfaces_tile,
-      # pyforge.herald.site_shell since herald Story 53.1) as
+      # pyforge.herald.site_shell since herald Story 53.1, pyforge.herald.gate.roadmap since
+      # herald Story 77.1) as
       # PYFORGE_* lines, resolved in the Guild env (herald Story 43.7: python -m pyforge.herald.pages_env);
       # steward's pages_duty and marketplace_pages flags the same way (Stories 102.4 and 109.3). No
       # PYFORGE_ENVIRONMENT is set here, so every deploy resolves the dev overlay of the estate tree.
