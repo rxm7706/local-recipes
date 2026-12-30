@@ -2284,3 +2284,15 @@ So:
 - **Story 72.2 records the eight decisions of 2026-12-30** beside the earlier parallel-work rulings. It follows 72.1 and does not wait on 96.4.
 
 Owner `spec-pyforge-scribe` (SCRIBE-CAP-52; Epic 72).
+
+## 2026-12-30 — Story 72.1 waits on steward Stories 241.3 and 241.4
+
+The operator decided on 2026-12-30: scribe Story 72.1 moves to after steward Stories 241.3 and 241.4 land, because its text would otherwise describe unbuilt behavior as current.
+
+So:
+
+- **Story 72.1 waits on steward Stories 241.3 and 241.4.** It leaves Wave 1 and starts after 241.4 in Wave 3.
+- **Story 72.2 still follows 72.1.** It starts after 241.4 in Wave 3 and does not wait on 96.4.
+- **Story 72.3 still follows 72.1 and waits on doctor Story 96.4.**
+
+Owner `spec-pyforge-scribe` (SCRIBE-CAP-52; Epic 72).

@@ -113,6 +113,9 @@
     "pyforge.steward.machine_baseline": "on",
     "pyforge.herald.deck_refresh": "on",
     "pyforge.doctor.permanent_flags": "on",
+    "pyforge.doctor.multi_key_flags": "on",
+    "pyforge.doctor.derived_flag_checks": "on",
+    "pyforge.herald.gate.roadmap": "on",
     "pyforge.steward.gate.summary_checks": "on"
   },
   "staging": {
@@ -229,6 +232,9 @@
     "pyforge.steward.machine_baseline": "on",
     "pyforge.herald.deck_refresh": "on",
     "pyforge.doctor.permanent_flags": "on",
+    "pyforge.doctor.multi_key_flags": "on",
+    "pyforge.doctor.derived_flag_checks": "on",
+    "pyforge.herald.gate.roadmap": "on",
     "pyforge.steward.gate.summary_checks": "on"
   },
   "production": {
@@ -345,6 +351,9 @@
     "pyforge.steward.machine_baseline": "off",
     "pyforge.herald.deck_refresh": "on",
     "pyforge.doctor.permanent_flags": "on",
+    "pyforge.doctor.multi_key_flags": "on",
+    "pyforge.doctor.derived_flag_checks": "on",
+    "pyforge.herald.gate.roadmap": "on",
     "pyforge.steward.gate.summary_checks": "on"
   }
 }

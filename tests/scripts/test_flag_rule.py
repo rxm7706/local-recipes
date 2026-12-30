@@ -1009,3 +1009,40 @@ def test_read_frontmatter_keeps_each_refusal(tmp_path: Path):
         for _ in range(2):  # the second read comes from the kept parse
             mapping, reason = flag_rule.read_frontmatter(bad)
             assert mapping is None and reason.startswith(why), reason
+
+
+# --- Story 96.2 (DOCTOR-CAP-124): several keys on one Story ---------------------------------------
+
+TWO_KEY_BLOCK = """\
+flag:
+  key:
+    - pyforge.atlas.one
+    - pyforge.atlas.two
+  provider: openfeature-file
+  default: {production: off, staging: on, dev: on}
+  scope: global
+  fallback: "the legacy behaviour"
+  cleanup: 90 days after ON in every environment (Q4)
+"""
+
+
+def test_a_story_with_two_keys_is_flag(tmp_path: Path):
+    """DOCTOR-CAP-124 several: a Story with two keys, the block is valid."""
+    root = _repo(tmp_path)
+
+    result = flag_rule.classify(_spec(root, TWO_KEY_BLOCK), repo_root=root)
+
+    assert result.verdict == flag_rule.FLAG
+    assert result.reasons == ()
+    keys = flag_rule.flag_keys({"key": ["pyforge.atlas.one", "pyforge.atlas.two"]})
+    assert keys == ("pyforge.atlas.one", "pyforge.atlas.two")
+
+
+def test_a_two_key_block_whose_second_key_has_no_station_prefix_is_neither(tmp_path: Path):
+    root = _repo(tmp_path)
+    block = TWO_KEY_BLOCK.replace("pyforge.atlas.two", "atlas.two")
+
+    result = flag_rule.classify(_spec(root, block), repo_root=root)
+
+    assert result.verdict == flag_rule.NEITHER
+    assert any("atlas.two" in reason for reason in result.reasons)

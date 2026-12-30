@@ -127,7 +127,7 @@ def try_heal_dispatch_land_merge(
     (the default) skips the wait: a direct caller behaves as before.
 
     ``healed_tree_check`` (Story 22.19) is the flag-registry heal's verification, handed in as
-    ``() -> Finding | None``. The four flag-registry files (``FLAG_REGISTRY_REL_PATHS``) resolve through
+    ``() -> Finding | None``. The JSON flag-registry files (``FLAG_REGISTRY_REL_PATHS``) resolve through
     the same merge as every other mechanical path -- but only when this check is given: without it
     they escalate by name, as any unknown path does. ``_try_union_heal`` runs it on the merged commit
     (after Story 22.18's re-stamp) and before the push; a finding means nothing is pushed or retried

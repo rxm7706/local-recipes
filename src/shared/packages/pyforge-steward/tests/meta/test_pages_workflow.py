@@ -53,7 +53,18 @@ def test_pages_yml_trigger_shape() -> None:
     push = triggers["push"]
     assert pull_request in (None, {})
     assert push["branches"] == ["main"]
-    assert set(push["paths"]) == _EXPECTED_PATHS
+    # herald Story 77.1: Pages builds on every push to main, so a status-only merge still publishes.
+    assert "paths" not in push
+    # Story 241.1: the old path list lives on the changes job so pages-summary still reports.
+    changes_run = next(
+        step["run"]
+        for step in document["jobs"]["changes"]["steps"]
+        if isinstance(step, dict) and step.get("id") == "filter"
+    )
+    for path in _EXPECTED_PATHS:
+        needle = path.removesuffix("/**")
+        assert needle in changes_run, f"changes job no longer lists {path}"
+    assert "docs-site" in changes_run
     assert "workflow_dispatch" in triggers
     schedule = triggers["schedule"]
     assert isinstance(schedule, list) and len(schedule) == 1

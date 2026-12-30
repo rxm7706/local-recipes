@@ -75,11 +75,10 @@ When a story ships a new flag, register it in all four places before verificatio
 1. **`src/platform/config/flags.json`** — add the flag key, variants, default variant, and metadata.
 2. **`src/platform/config/flag-overlays.json`** — set per-environment variant values; they must follow the
    story's `flag.default` mapping (`production`, `staging`, `dev`).
-3. **`src/shared/packages/pyforge-core/tests/unit/test_flags.py`** — add the key to `_SHIPPED_CLOCKS` and to one
-   of `expected` / `per_environment`, so core's flag contract covers the new key. A kill switch also joins
-   `_LATER_KILL_SWITCHES` with its cleanup date.
-4. **`src/platform/tests/test_openfeature_file_flags.py`** — extend `_SHIPPED_BOOLEANS` so the platform file
-   provider contract covers the new key.
+3. **`src/shared/packages/pyforge-core/tests/unit/test_flags.py`** — no table edit: the clock checks read
+   each flag's metadata from the registry (Story 96.3, DOCTOR-CAP-124).
+4. **`src/platform/tests/test_openfeature_file_flags.py`** — no table edit: the boolean checks read each
+   flag from the registry (Story 96.3, DOCTOR-CAP-124).
 
 Marshal's fix-turn prompt points here when verification or the story signals flag work; the first dev
 session should use the same checklist.
@@ -90,7 +89,7 @@ Six fields, all present and non-empty:
 
 | Field | Holds |
 |---|---|
-| `key` | The flag's key in the one OpenFeature tree, `pyforge.<station>.<capability>`. A key with no station segment is a defect: once it left the tree, no story could retire it. |
+| `key` | The flag's key in the one OpenFeature tree, `pyforge.<station>.<capability>`, or a list of such keys when `pyforge.doctor.multi_key_flags` is ON (Story 96.2). A key with no station segment is a defect: once it left the tree, no story could retire it. |
 | `provider` | `openfeature-file`, the one provider (canopy:AD-11: one tree, no egress). |
 | `default` | The default per environment, as a mapping (`production`, `staging`, `dev`). A retrofit flag defaults ON, so it works as a kill switch. |
 | `scope` | `global`. Targeting rules (user, tenant) are a later CAP (Q5). |
@@ -145,9 +144,10 @@ flag-exempt: detector-or-gate
 
 A value that is not on the list is a defect that names the value.
 
-The guild ticket of 2026-12-29 records a later rule. Once doctor Epic 96 lands, a new Story may not take
-`detector-or-gate`, `no-new-user-surface`, `docs-only` or `standalone-product`. An exemption an earlier Story
-already carries stays valid. Until that epic lands, the roster list still applies.
+A new Story may not take `detector-or-gate`, `no-new-user-surface`, `docs-only` or `standalone-product`
+(Story 96.2, DOCTOR-CAP-124). An exemption an earlier Story already carries stays valid: those paths are
+`retired_exemption_stories` in `docs/governance/flag-rule-baseline.json`. The roster list still names every
+value a kept Story may hold. A Story that adds a gate declares a gate flag.
 
 ## A CLI verb whose flag is OFF
 

@@ -74,3 +74,6 @@ Verify:
 - This Story lands in the same Phase 1 pull request as steward Epic 241.
 - Decision: 2026-12-30 — the merge-gate and preflight-switch wording starts without the gate reader. This Story does not wait on doctor Story 96.4.
 - Story 72.3 carries the gate-switch and workflow-trigger sentences.
+- Decision: 2026-12-30 — this Story waits on steward Stories 241.3 and 241.4, because its text would otherwise describe unbuilt behavior as current.
+- needs: steward:241.3
+- needs: steward:241.4

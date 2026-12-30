@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { firstParagraph, readerTitle } from '../lib/reader-text.ts';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -5,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import type { Loader, LoaderContext } from 'astro/loaders';
 
-import { envFlagOn } from '../lib/flags.ts';
+import { envFlagOn, gateRoadmap } from '../lib/flags.ts';
 import { isPublished, repositoryUrl } from '../lib/shelf.mjs';
 
 /**
@@ -18,6 +19,29 @@ import { isPublished, repositoryUrl } from '../lib/shelf.mjs';
  */
 function reuseRendered(): boolean {
   return envFlagOn('PAGES_REUSE_RENDERED_DOCS');
+}
+
+const SHELF_DIR = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(SHELF_DIR, '../../..');
+const ROADMAP_REL = 'reference/roadmap.md';
+
+/** The current roadmap page (Story 77.1): ``scripts/docs_roadmap.py --render -`` over ``root``. */
+export function roadmapPageBody(
+  root: string = process.env.HERALD_PAGES_REPO_ROOT
+    ? path.resolve(process.env.HERALD_PAGES_REPO_ROOT)
+    : REPO_ROOT,
+  generator: string = path.join(REPO_ROOT, 'scripts/docs_roadmap.py'),
+  python: string = process.env.HERALD_PYTHON || 'python',
+): string {
+  try {
+    return execFileSync(python, [generator, '--render', '-', '--root', root], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+  } catch (error) {
+    const stderr = String((error as { stderr?: unknown }).stderr ?? '').trim();
+    throw new Error(`docs_roadmap.py --render: the generator failed (${stderr || String(error)})`);
+  }
 }
 
 /** The code and the config a page's rendering runs through besides the page itself; any change renders every page. */
@@ -128,7 +152,10 @@ async function walkDocs(
     if (!isIncluded(rel)) {
       continue;
     }
-    const raw = await fs.readFile(full, 'utf8');
+    const raw =
+      rel === ROADMAP_REL && gateRoadmap()
+        ? roadmapPageBody()
+        : await fs.readFile(full, 'utf8');
     const id = generateId(rel);
     seen.add(id);
     const digest = reuse ? reuse.digest(`${reuse.fingerprint}\0${rel}\0${raw}`) : undefined;

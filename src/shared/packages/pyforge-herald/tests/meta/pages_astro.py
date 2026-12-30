@@ -449,6 +449,7 @@ def astro_build(
     env = {k: v for k, v in node_env().items() if k not in BUILT_FROM_ENV}
     env.update({"PYFORGE_STATUS_PAGES": "1" if status else "0", "PYFORGE_CI_SURFACES_TILE": "1" if tile else "0"})
     env["PYFORGE_DECK_HISTORY"] = "1" if history else "0"
+    env["PYFORGE_GATE_ROADMAP"] = "1"
     env["SITE_URL"] = SITE_URL
     env[REUSE_RENDERED_ENV] = "1"
     env.update(extra_env or {})

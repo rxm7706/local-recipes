@@ -1695,6 +1695,51 @@
         "cleanup_by": "permanent"
       }
     },
+    "pyforge.doctor.multi_key_flags": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "doctor",
+        "story": "96-2-a-story-declares-several-flags-and-no-new-exemption",
+        "created": "2026-12-30",
+        "on_everywhere": "2026-12-30",
+        "cleanup_by": "permanent"
+      }
+    },
+    "pyforge.doctor.derived_flag_checks": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "doctor",
+        "story": "96-3-flag-registry-checks-derive-from-the-registry",
+        "created": "2026-12-30",
+        "on_everywhere": "2026-12-30",
+        "cleanup_by": "permanent"
+      }
+    },
+    "pyforge.herald.gate.roadmap": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "herald",
+        "story": "77-1-a-status-change-commits-no-generated-page",
+        "created": "2026-12-30",
+        "on_everywhere": "2026-12-30",
+        "cleanup_by": "permanent"
+      }
+    },
     "pyforge.steward.gate.summary_checks": {
       "state": "ENABLED",
       "variants": {
