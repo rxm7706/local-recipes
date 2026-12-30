@@ -4,7 +4,7 @@ schema_version: 1
 context:
   version: "0.3.2"
 
-package:
+recipe:
   name: skillsctl
   version: ${{ version }}
 
@@ -15,35 +15,68 @@ source:
 
 build:
   number: 0
-  script:
-    env:
-      GOTOOLCHAIN: local
-    content:
-      - cd src
-      - go-licenses save ./cli ./backend/cmd/server --save_path ../library_licenses
-      - if: unix
-        then: |
-          go build -v -trimpath -o "${PREFIX}/bin/skillsctl" -ldflags="-s -w -X github.com/nebari-dev/skillsctl/cli/cmd.version=${{ version }}" ./cli
-          go build -v -trimpath -o "${PREFIX}/bin/skillsctl-server" -ldflags="-s -w -X main.buildVersion=${{ version }}" ./backend/cmd/server
-        else: |
-          go build -v -trimpath -o %LIBRARY_BIN%\skillsctl.exe -ldflags="-s -w -X github.com/nebari-dev/skillsctl/cli/cmd.version=${{ version }}" ./cli
 
-requirements:
-  build:
-    - ${{ compiler("go-nocgo") }}
-    - go-licenses
-
-tests:
-  - script:
-      - skillsctl --version
-      - skillsctl --help
-  - if: unix
-    then:
+outputs:
+  - package:
+      name: skillsctl-cli
+    build:
       script:
-        - test -x "${PREFIX}/bin/skillsctl-server"
-  - package_contents:
-      bin:
-        - skillsctl
+        env:
+          GOTOOLCHAIN: local
+        content:
+          - cd src
+          - go-licenses save ./cli --save_path ../library_licenses_cli
+          - if: unix
+            then: |
+              go build -v -trimpath -o "${PREFIX}/bin/skillsctl" -ldflags="-s -w -X github.com/nebari-dev/skillsctl/cli/cmd.version=${{ version }}" ./cli
+            else: |
+              go build -v -trimpath -o %LIBRARY_BIN%\skillsctl.exe -ldflags="-s -w -X github.com/nebari-dev/skillsctl/cli/cmd.version=${{ version }}" ./cli
+    requirements:
+      build:
+        - ${{ compiler("go-nocgo") }}
+        - go-licenses
+    tests:
+      - script:
+          - skillsctl --version
+          - skillsctl --help
+      - package_contents:
+          bin:
+            - skillsctl
+    about:
+      summary: CLI for discovering, installing, and publishing Claude Code skills
+      license: Apache-2.0
+      license_file:
+        - src/LICENSE
+        - library_licenses_cli/
+
+  - package:
+      name: skillsctl-backend
+    build:
+      skip: win
+      script:
+        env:
+          GOTOOLCHAIN: local
+        content:
+          - cd src
+          - go-licenses save ./backend/cmd/server --save_path ../library_licenses_backend
+          - |
+            go build -v -trimpath -o "${PREFIX}/bin/skillsctl-server" -ldflags="-s -w -X main.buildVersion=${{ version }}" ./backend/cmd/server
+    requirements:
+      build:
+        - ${{ compiler("go-nocgo") }}
+        - go-licenses
+    tests:
+      - script:
+          - test -x "${PREFIX}/bin/skillsctl-server"
+      - package_contents:
+          bin:
+            - skillsctl-server
+    about:
+      summary: Registry server backend for discovering, installing, and publishing Claude Code skills
+      license: Apache-2.0
+      license_file:
+        - src/LICENSE
+        - library_licenses_backend/
 
 about:
   homepage: https://github.com/nebari-dev/skillsctl
