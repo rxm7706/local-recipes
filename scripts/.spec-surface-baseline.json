@@ -509,7 +509,7 @@
    "docs/how-to/monitor-the-fleet.md": "57aeee429bfd8168084826eb56551605deb42a2a",
    "docs/how-to/move-vendor-extracts-through-the-corridor.md": "615eecf0db3f2cf944b8d4f0e3e401668d61edb7",
    "docs/how-to/ocp-cluster-bringup.md": "f4e9b5dc3b681ea0f3400ce8d5eee5f503e6b4a2",
-   "docs/how-to/one-chain-station-ops.md": "ea091193695632b39acc4b6a1ece26b2d37717e1",
+   "docs/how-to/one-chain-station-ops.md": "b82cf91ac79ad84e80106a720379f0ff800de302",
    "docs/how-to/pause-ci.md": "79a1d139668d8271fcf09c39fc6236bdb43a982c",
    "docs/how-to/pixi-tasks.md": "28c9d992b1ab4c0d74b9ca8285aab32492be764c",
    "docs/how-to/plan-and-build-a-pyforge-product.md": "145f5a42fa136f1b827e5112a15402c8e328e54f",
@@ -6778,7 +6778,7 @@
    "src/shared/packages/pyforge-steward/tests/unit/test_derived_registries.py": "ceb8921229ac03960b066b86a8d35d01848e2ccf",
    "src/shared/packages/pyforge-steward/tests/unit/test_derived_registries_flag.py": "cadc2644fdff1229389233de4c57caeff55418b0"
   },
-  "memlog": "f0ecec4bdce182984663563a393d4d1fe34e3eb0"
+  "memlog": "752d58964cc2fdaf0a974f1bb5d89d6b697c324e"
  },
  "steward/pyforge-unifying-strategy": {
   "files": {

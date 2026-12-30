@@ -21,13 +21,13 @@ Herald 77.1 overlap: this change regenerated `docs/reference/roadmap.md` because
 
 | ID | Implementation (file:line) | Executed Test / Command | Observed Result |
 | --- | --- | --- | --- |
-| STEWRD-CAP-220 map | `capability_registries.py:167` `derived_map_rows` | `tests/meta/test_derived_registries_live.py` | pass |
-| STEWRD-CAP-220 finish | `scripts/bmad_v7_fold.py:1378` `--ship` writes the per-capability map file | `tests/meta/test_derived_registries_live.py` | pass |
-| STEWRD-CAP-220 ledger | `docs/foundry/capability-ledger/*.yaml` | `tests/meta/test_derived_registries_live.py` | pass |
-| STEWRD-CAP-220 mint | `cutover_ledger.py:814` | `tests/unit/test_derived_registries.py` | pass; mutation of the mint path made the test fail |
-| STEWRD-CAP-220 header | per-capability ledger files | `tests/meta/test_derived_registries_live.py` | pass |
-| STEWRD-CAP-220 landing | `cutover_ledger.py:764` | `tests/unit/test_derived_registries.py` | pass |
-| STEWRD-CAP-220 flag states | `tests/unit/test_derived_registries_flag.py` | flag ON and OFF | pass |
+| STEWRD-CAP-220 map | `src/shared/packages/pyforge-steward/src/pyforge/steward/capability_registries.py:167` `derived_map_rows` | `src/shared/packages/pyforge-steward/tests/meta/test_derived_registries_live.py` | pass |
+| STEWRD-CAP-220 finish | `scripts/bmad_v7_fold.py:1378` `--ship` writes the per-capability map file | `src/shared/packages/pyforge-steward/tests/meta/test_derived_registries_live.py` | pass |
+| STEWRD-CAP-220 ledger | `docs/foundry/capability-ledger/*.yaml` | `src/shared/packages/pyforge-steward/tests/meta/test_derived_registries_live.py` | pass |
+| STEWRD-CAP-220 mint | `src/shared/packages/pyforge-steward/src/pyforge/steward/cutover_ledger.py:814` | `src/shared/packages/pyforge-steward/tests/unit/test_derived_registries.py` | pass; mutation of the mint path made the test fail |
+| STEWRD-CAP-220 header | per-capability ledger files | `src/shared/packages/pyforge-steward/tests/meta/test_derived_registries_live.py` | pass |
+| STEWRD-CAP-220 landing | `src/shared/packages/pyforge-steward/src/pyforge/steward/cutover_ledger.py:764` | `src/shared/packages/pyforge-steward/tests/unit/test_derived_registries.py` | pass |
+| STEWRD-CAP-220 flag states | `src/shared/packages/pyforge-steward/tests/unit/test_derived_registries_flag.py` | flag ON and OFF | pass |
 | Must not change tickets.py | unchanged | — | held |
 | steward package suite | — | `pixi run -e pyforge-steward pyforge-steward-test` | exit 0 |
 | steward live suite | — | `pixi run -e pyforge-steward pyforge-steward-live-test` | exit 0 |
