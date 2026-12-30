@@ -1754,6 +1754,186 @@
         "on_everywhere": "2026-12-30",
         "cleanup_by": "permanent"
       }
+    },
+    "pyforge.doctor.gate_flag_reader": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "doctor",
+        "story": "96-4-each-gate-reads-one-on-or-off-switch-from-main",
+        "created": "2026-12-30",
+        "on_everywhere": "2026-12-30",
+        "cleanup_by": "permanent"
+      }
+    },
+    "pyforge.guild.gate.flag_gate": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "guild",
+        "story": "96-4-each-gate-reads-one-on-or-off-switch-from-main",
+        "created": "2026-12-30",
+        "on_everywhere": "2026-12-30",
+        "cleanup_by": "permanent"
+      }
+    },
+    "pyforge.guild.gate.ledger_regression": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "guild",
+        "story": "96-4-each-gate-reads-one-on-or-off-switch-from-main",
+        "created": "2026-12-30",
+        "on_everywhere": "2026-12-30",
+        "cleanup_by": "permanent"
+      }
+    },
+    "pyforge.doctor.gate.writer_lock": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "doctor",
+        "story": "96-4-each-gate-reads-one-on-or-off-switch-from-main",
+        "created": "2026-12-30",
+        "on_everywhere": "2026-12-30",
+        "cleanup_by": "permanent"
+      }
+    },
+    "pyforge.guild.gate.record_loss_check": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "guild",
+        "story": "96-4-each-gate-reads-one-on-or-off-switch-from-main",
+        "created": "2026-12-30",
+        "on_everywhere": "2026-12-30",
+        "cleanup_by": "permanent"
+      }
+    },
+    "pyforge.guild.gate.secret_scans": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "guild",
+        "story": "96-4-each-gate-reads-one-on-or-off-switch-from-main",
+        "created": "2026-12-30",
+        "on_everywhere": "2026-12-30",
+        "cleanup_by": "permanent"
+      }
+    },
+    "pyforge.guild.gate.lint_types": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "guild",
+        "story": "96-4-each-gate-reads-one-on-or-off-switch-from-main",
+        "created": "2026-12-30",
+        "on_everywhere": "2026-12-30",
+        "cleanup_by": "permanent"
+      }
+    },
+    "pyforge.guild.gate.station_suites": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "guild",
+        "story": "96-4-each-gate-reads-one-on-or-off-switch-from-main",
+        "created": "2026-12-30",
+        "on_everywhere": "2026-12-30",
+        "cleanup_by": "permanent"
+      }
+    },
+    "pyforge.marshal.gate.verification": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "96-4-each-gate-reads-one-on-or-off-switch-from-main",
+        "created": "2026-12-30",
+        "on_everywhere": "2026-12-30",
+        "cleanup_by": "permanent"
+      }
+    },
+    "pyforge.marshal.gate.failed_review": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "96-4-each-gate-reads-one-on-or-off-switch-from-main",
+        "created": "2026-12-30",
+        "on_everywhere": "2026-12-30",
+        "cleanup_by": "permanent"
+      }
+    },
+    "pyforge.marshal.gate.red_ci": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "96-4-each-gate-reads-one-on-or-off-switch-from-main",
+        "created": "2026-12-30",
+        "on_everywhere": "2026-12-30",
+        "cleanup_by": "permanent"
+      }
+    },
+    "pyforge.guild.gate.session_denials": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "guild",
+        "story": "96-4-each-gate-reads-one-on-or-off-switch-from-main",
+        "created": "2026-12-30",
+        "on_everywhere": "2026-12-30",
+        "cleanup_by": "permanent"
+      }
     }
   }
 }
