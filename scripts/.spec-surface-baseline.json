@@ -578,6 +578,7 @@
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/data/report-schema.json": "591a19b866669766be42f8d85110eb823554f208",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/derived_flag_checks.py": "ae89b2a74da94ba219df39e0c3ee477f29927cb3",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/fleet_surface.py": "897b9867c3a18988804eb7dbb68469cea2e04c60",
+   "src/shared/packages/pyforge-doctor/src/pyforge/doctor/gate_flag_reader.py": "121d07a33d5439c906371d91632bdaa2dcd6f3b1",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/hooks.py": "495eb4be09106517cfec7d05c0228ae2ba2f3945",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/hygiene_definitions.py": "34fad4ddf96f0ed8ed5df87769c59f56fbcf131d",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/models.py": "b81c01ac8a3cf27f3a34335ec086f99b49df2952",
@@ -708,6 +709,7 @@
    "src/shared/packages/pyforge-doctor/tests/meta/test_env_hygiene_no_execution.py": "76c31c9d0773b288d65156a70b55e8adf731635e",
    "src/shared/packages/pyforge-doctor/tests/meta/test_epics_status_tracks_the_ledger.py": "c68d82d67a429e603d77360b4460763eec23df52",
    "src/shared/packages/pyforge-doctor/tests/meta/test_flag_gate_stays_outside_every_station.py": "ab1efa4a3c43862fe9a424bb33cb2c389ca80fc3",
+   "src/shared/packages/pyforge-doctor/tests/meta/test_gate_flag_registry.py": "e679187f274951cd3bfd34892e8f9cc7c8478d90",
    "src/shared/packages/pyforge-doctor/tests/meta/test_hatchling_floor_agrees.py": "b5c065438e342b0e62040a7d758c597f46e96432",
    "src/shared/packages/pyforge-doctor/tests/meta/test_no_reader_reaches_a_skill_through_a_harness_folder.py": "77c245eea1495e8be8d3bf6448666e691a75adf6",
    "src/shared/packages/pyforge-doctor/tests/meta/test_no_source_reads_a_retired_planning_path.py": "f1b19c48f62e8f8d24e47826b0b02619cd6e9917",
@@ -717,7 +719,7 @@
    "src/shared/packages/pyforge-doctor/tests/meta/test_portal_fleet_pulse.py": "6cae6b46f082ea77c241eea00983628c0cce1218",
    "src/shared/packages/pyforge-doctor/tests/meta/test_preflight_mirrors_scripts_suite.py": "9548e2cf4ba5d88b1bf4d6fc9879fd4be3e0f0b1",
    "src/shared/packages/pyforge-doctor/tests/meta/test_prescribe_pure_function.py": "efd7030e4a6ecb871ef63476ee2e485aca991ef6",
-   "src/shared/packages/pyforge-doctor/tests/meta/test_public_contract.py": "e34515a7f7ac9c8ac97563f2f086472000de7cae",
+   "src/shared/packages/pyforge-doctor/tests/meta/test_public_contract.py": "737bff806648bf19df517ba22400bda62b979160",
    "src/shared/packages/pyforge-doctor/tests/meta/test_read_only_guard.py": "bd53e45bad11e598eb3b847e2c280061af564678",
    "src/shared/packages/pyforge-doctor/tests/meta/test_refs_are_full_refnames.py": "05ccd87675c058a79efe38f3cff37c9ff0a22d94",
    "src/shared/packages/pyforge-doctor/tests/meta/test_score_pure_function.py": "b1b1a314c56e3ebe522bc23c040b9928ff0de00b",
@@ -748,6 +750,8 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_fleet_scan_currency_feeds.py": "e1e83c585b19488706d9b10be02acb7f47c8a69c",
    "src/shared/packages/pyforge-doctor/tests/unit/test_fleet_scan_pitch_roster.py": "9353bedafba12be12536ffbc832aa61e9e414bb1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_fleet_surface.py": "a9fe9729ad9f737614aeef0726afe130bc870d43",
+   "src/shared/packages/pyforge-doctor/tests/unit/test_gate_flag_reader.py": "26533b80ea983bed80dff9dd4ef8bcfb249a3a45",
+   "src/shared/packages/pyforge-doctor/tests/unit/test_gate_flag_reader_flag.py": "b61fbeaa40c684960546062c7308fdc21185045f",
    "src/shared/packages/pyforge-doctor/tests/unit/test_hooks_plugins.py": "94dbf8a921b2b48d81d3eb9e69ceb94b298e55f2",
    "src/shared/packages/pyforge-doctor/tests/unit/test_hygiene_definitions.py": "6faa4e74823115e48145b306d5a5845171354252",
    "src/shared/packages/pyforge-doctor/tests/unit/test_landing_evidence_conformance.py": "e3be73749d1b8c4bd7d0231374fae311bdaa3696",
@@ -868,7 +872,7 @@
    "tests/scripts/test_record_loss_check.py": "dcbe1b795dd28fe101ebeed44018ed1e756281da",
    "tests/scripts/test_story_covers_check.py": "46c479b25d17a205dd2c941a3461472c29150a10"
   },
-  "memlog": "d0435c3352108547d1594824dd6c6d6a9720eae3"
+  "memlog": "b49b1eb1a6c4da82acac7dc953c3a2bdace961f0"
  },
  "guild/coverage-gate-independence": {
   "files": {
@@ -2340,6 +2344,7 @@
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/data/report-schema.json": "591a19b866669766be42f8d85110eb823554f208",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/derived_flag_checks.py": "ae89b2a74da94ba219df39e0c3ee477f29927cb3",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/fleet_surface.py": "897b9867c3a18988804eb7dbb68469cea2e04c60",
+   "src/shared/packages/pyforge-doctor/src/pyforge/doctor/gate_flag_reader.py": "121d07a33d5439c906371d91632bdaa2dcd6f3b1",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/hooks.py": "495eb4be09106517cfec7d05c0228ae2ba2f3945",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/hygiene_definitions.py": "34fad4ddf96f0ed8ed5df87769c59f56fbcf131d",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/models.py": "b81c01ac8a3cf27f3a34335ec086f99b49df2952",
@@ -2848,7 +2853,7 @@
    "src/shared/packages/pyforge-warden/src/pyforge/warden/vuln.py": "893fd0a7bc339ddb5960fb2e3faed0660ba9a074",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py": "d5e364d8d5dc66c2607fe6be6ddca93364ba26c0"
   },
-  "memlog": "6bd7d7ebf0feb9d62c5fb6878b99e17785d1dcf0"
+  "memlog": "0079abecce3f1f531112a40376d8f07be4608ad2"
  },
  "marshal/pyforge-marshal": {
   "files": {
@@ -6897,8 +6902,8 @@
    "src/platform/config/engine_patterns.py": "421eba522e4fdd0ec6576c738033acb5b6d64001",
    "src/platform/config/estate_dsn.py": "6cdaffbd5751072f1527d4713eb6f8f41acfaf56",
    "src/platform/config/fastapi_app.py": "c14ce7c4769aabb1bbe3088c7522e8b836a24f05",
-   "src/platform/config/flag-overlays.json": "492cbd123740fffb7f6371feabd3cb92320034cf",
-   "src/platform/config/flags.json": "b037ccfe366b461ce381eef49ce480b91d9a5509",
+   "src/platform/config/flag-overlays.json": "f77e950fa358f74377d2496e5e389d9705a0ae77",
+   "src/platform/config/flags.json": "d0f2cbf1676aa8cc5d602ab7c2ebc0f7458c3a1c",
    "src/platform/config/legacy_compliance.py": "a5b7ab7d326db8c561ab045bad73ffae485af7b0",
    "src/platform/config/local_dev/__init__.py": "74afb56d9e30d68ebfb957be72ad7f86bfe94921",
    "src/platform/config/local_dev/keys.py": "07357d2e4716b558f3fcf829a837c7b47f77d8c7",
@@ -8099,7 +8104,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "259657df6ad6db5a1f629a397ed858f90aac4b9d",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "a31ddc86b6c4bf56334477253948f9984402c3c3"
   },
-  "memlog": "07f2efb3cd3389b6d34a01a11ee9c9a5cd20a40c"
+  "memlog": "3f824c036a68a59c85c101c066134efc9b9fcb94"
  },
  "steward/python-foundry-cutover": {
   "files": {},
