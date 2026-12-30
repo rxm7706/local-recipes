@@ -6,7 +6,7 @@
 schema: pyforge.capability-ledger/v1
 generated_by: pyforge steward cutover plan
 updated: "2026-12-29"
-source_sha: "a107d18be72e828f8d8c522ee06b3bddacdcf3f1"
+source_sha: "6ee6da45ff542210c44967ffd7822dcf20e8842c"
 extract: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/extract.md
 modes: [rebuild, retire, A-only, B-only, pending]
 states: [planned, rebuilding, verified-in-foundry, cut]
@@ -1353,6 +1353,37 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
     mode: B-only
     note: never built; doctor Story 93.1 (minted 2026-12-29 on the operator's word 'mint', not done yet) carries it (rule 7)
+  - id: DOCTOR-CAP-122
+    spec: pyforge-doctor
+    station: pyforge-doctor
+    heading: Doctor shall narrow its docs checks and run fleet-wide checks after the merge
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+    mode: pending
+    pending_on: "parallel-work Q1"
+    note: never built; doctor Epic 94 carries it with no Story yet, so rule 7 names no mode
+  - id: DOCTOR-CAP-123
+    spec: pyforge-doctor
+    station: pyforge-doctor
+    heading: Doctor shall keep planning records and ids apart for branches that plan in parallel
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+    mode: pending
+    pending_on: "parallel-work Q1"
+    note: never built; doctor Epic 95 carries it with no Story yet, so rule 7 names no mode
+  - id: DOCTOR-CAP-124
+    spec: pyforge-doctor
+    station: pyforge-doctor
+    heading: Doctor shall let the flag rule hold permanent flags, several keys per Story and one timing flag per gate
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+    mode: B-only
+    note: never built; doctor Stories 96.1 to 96.4 (minted 2026-12-29 on the operator's 12 decisions, not done yet) carry it (rule 7)
+  - id: DOCTOR-CAP-125
+    spec: pyforge-doctor
+    station: pyforge-doctor
+    heading: Doctor shall bring every live capability behind a declared flag
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+    mode: pending
+    pending_on: "parallel-work Q1"
+    note: never built; doctor Epic 97 carries it with no Story yet, so rule 7 names no mode
   - id: CHNSTN-CAP-1
     spec: one-chain-per-station
     station: governance
@@ -2033,6 +2064,14 @@ capabilities:
     mode: rebuild
     state: planned
     defaulted: "2026-12-24"
+  - id: HERALD-CAP-69
+    spec: pyforge-herald
+    station: pyforge-herald
+    heading: Herald shall render the roadmap, dossier statuses and deck facts when it builds, so no branch commits them
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
+    mode: pending
+    pending_on: "parallel-work Q1"
+    note: never built; herald Epic 77 carries it with no Story yet, so rule 7 names no mode
   - id: CORE-CAP-1
     spec: pyforge-core
     station: pyforge-marshal
@@ -4383,6 +4422,30 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: B-only
     note: never built; marshal Story 142.8 (minted 2026-12-29 on the operator's word, not done yet) carries it (rule 7)
+  - id: MARSHL-CAP-318
+    spec: pyforge-marshal
+    station: pyforge-marshal
+    heading: Marshal shall land parallel branches without manual conflict repair and leave main green after finalize
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+    mode: pending
+    pending_on: "parallel-work Q1"
+    note: never built; marshal Epic 145 carries it with no Story yet, so rule 7 names no mode
+  - id: MARSHL-CAP-319
+    spec: pyforge-marshal
+    station: pyforge-marshal
+    heading: Marshal shall dispatch independent Stories of one station together under a fleet-wide cap
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+    mode: pending
+    pending_on: "parallel-work Q1"
+    note: never built; marshal Epic 146 carries it with no Story yet, so rule 7 names no mode
+  - id: MARSHL-CAP-320
+    spec: pyforge-marshal
+    station: pyforge-marshal
+    heading: Marshal shall let low-risk reviews wait until after the merge and run the BMAD 7.3 speedups behind flags
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+    mode: pending
+    pending_on: "parallel-work Q1"
+    note: never built; marshal Epic 147 carries it with no Story yet, so rule 7 names no mode
   - id: TEST-CAP-1
     spec: pyforge-testing-charter
     station: pyforge-marshal
@@ -4697,6 +4760,14 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
     mode: B-only
     note: never built; mason Story 53.1 (minted 2026-12-25 on the operator's word 'Approve, detail now', not done yet) carry it (rule 7)
+  - id: MASON-CAP-39
+    spec: pyforge-mason
+    station: pyforge-mason
+    heading: Mason shall drop the finished checks of its commit history against the conda-forge-expert surface
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
+    mode: pending
+    pending_on: "parallel-work Q1"
+    note: never built; mason Epic 54 carries it with no Story yet, so rule 7 names no mode
   - id: KNWPCK-CAP-1
     spec: pyforge-knowledge-packs
     station: pyforge-scribe
@@ -5168,6 +5239,21 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
     mode: B-only
     note: never built; scribe Story 71.1 (minted 2026-12-29 on the operator's word 'mint', not done yet) carries it (rule 7)
+  - id: SCRIBE-CAP-52
+    spec: pyforge-scribe
+    station: pyforge-scribe
+    heading: Scribe shall make the instructions and team memory state that CI holds the merge gate
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+    mode: B-only
+    note: never built; scribe Stories 72.1 and 72.2 (minted 2026-12-29 on the operator's approval of the parallel-work plan, not done yet) carry it (rule 7)
+  - id: SCRIBE-CAP-53
+    spec: pyforge-scribe
+    station: pyforge-scribe
+    heading: Scribe shall let parallel worktrees use its database, memory records and recall without conflict
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+    mode: pending
+    pending_on: "parallel-work Q1"
+    note: never built; scribe Epic 73 carries it with no Story yet, so rule 7 names no mode
   - id: ACCEL-CAP-1
     spec: pyforge-unifying-strategy
     station: pyforge-steward
@@ -7470,6 +7556,61 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: B-only
     note: never built; steward Stories 211.1 to 211.9 (minted 2026-12-27, not done yet) carry it (rule 7)
+  - id: STEWRD-CAP-218
+    spec: pyforge-steward
+    station: pyforge-steward
+    heading: Steward shall hold a pull request's merge gate in CI, with local preflight left to the agent
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: B-only
+    note: never built; steward Stories 241.1 to 241.5 (minted 2026-12-29 on the operator's approval of the parallel-work plan, not done yet) carry it (rule 7)
+  - id: STEWRD-CAP-219
+    spec: pyforge-steward
+    station: pyforge-steward
+    heading: Steward shall let several preflights and worktrees run at once on one machine without sharing their resources
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: pending
+    pending_on: "parallel-work Q1"
+    note: never built; steward Epic 242 carries it with no Story yet, so rule 7 names no mode
+  - id: STEWRD-CAP-220
+    spec: pyforge-steward
+    station: pyforge-steward
+    heading: Steward shall derive or split each shared registry that unrelated branches rewrite
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: pending
+    pending_on: "parallel-work Q1"
+    note: never built; steward Epic 243 carries it with no Story yet, so rule 7 names no mode
+  - id: STEWRD-CAP-221
+    spec: pyforge-steward
+    station: pyforge-steward
+    heading: Steward shall keep planning records apart per entry and prove that parallel work lands without manual conflict repair
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: pending
+    pending_on: "parallel-work Q1"
+    note: never built; steward Epic 244 carries it with no Story yet, so rule 7 names no mode
+  - id: STEWRD-CAP-222
+    spec: pyforge-steward
+    station: pyforge-steward
+    heading: Steward shall put every gate behind one timing flag read from the tip of main
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: pending
+    pending_on: "parallel-work Q1"
+    note: never built; steward Epic 245 carries it with no Story yet, so rule 7 names no mode
+  - id: STEWRD-CAP-223
+    spec: pyforge-steward
+    station: pyforge-steward
+    heading: Steward shall remove duplicate and finished gates and narrow the gates that remain
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: pending
+    pending_on: "parallel-work Q1"
+    note: never built; steward Epic 246 carries it with no Story yet, so rule 7 names no mode
+  - id: STEWRD-CAP-224
+    spec: pyforge-steward
+    station: pyforge-steward
+    heading: Steward shall run deferrable CI work after the merge and write its state to main through one workflow
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: pending
+    pending_on: "parallel-work Q1"
+    note: never built; steward Epic 247 carries it with no Story yet, so rule 7 names no mode
   - id: UNIFY-CAP-1
     spec: pyforge-unifying-strategy
     station: pyforge-steward

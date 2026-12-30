@@ -3117,3 +3117,29 @@ Except for the quoted sentence, this entry is the lead session's reading of the 
 words.
 
 Owner `spec-pyforge-herald` (HERALD-CAP-68; Epic 76).
+
+## 2026-12-29 — Herald renders the roadmap, dossier and deck facts when it builds
+
+This is herald's part of the one effort that the steward Dream's entry of 2026-12-29, "Planning and building run in parallel without constant merge conflicts", leads. That entry holds the operator's 23 decisions. The operator said: "I want one effort - the goal is to prevent constant merge conflicts when we run things in parallel".
+
+So:
+
+- **The roadmap is rendered at build time and on demand (Phase 3).** A Story's status change touches no roadmap file.
+- **Dossier statuses and deck facts are derived at build time (Phase 3).** Content-hash stamps stay only on exported artifacts.
+- **A docs-site build reuses a matching install (Phase 2).**
+
+Out of scope: changing the Pages deploy itself.
+
+Owner `spec-pyforge-herald` (HERALD-CAP-69; Epic 77).
+
+## 2026-12-29 — Herald's derived pages and Pages build run after the merge
+
+This is herald's part of the 12 decisions in the steward Dream's entry of 2026-12-29, "Every gate sits behind a flag, and work that can wait runs after the merge". The operator said: "we should also what can move to github CI - after a merge to main ... we should be able to again control this with a feature flag - do it at PR time, or only after merge to main".
+
+So:
+
+- **The roadmap renders at the Pages build,** and the Pages build runs post-merge except for `docs-site/**` changes.
+- **Deck refresh is scheduled,** and the deck test drops `retired-cap`.
+- **Each of these sits behind its timing flag.**
+
+Owner `spec-pyforge-herald` (HERALD-CAP-69; Epic 77).
