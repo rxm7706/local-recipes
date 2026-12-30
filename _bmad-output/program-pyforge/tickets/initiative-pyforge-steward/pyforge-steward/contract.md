@@ -210,6 +210,7 @@ staging) whose value differs from it; production differs from no default here. A
 | `pyforge.steward.nkp_gitops_branch` | on (kill switch) | `deploy_nic.py` (every `steward deploy nic` action on a `repository.existing` config) | STEWRD-CAP-178 |
 | `pyforge.steward.nkp_packs` | on (kill switch) | `deploy_nic_packs.py` (the pack step of `steward deploy nic up`) | STEWRD-CAP-177 |
 | `pyforge.steward.gate.summary_checks` | on (permanent) | `summary_checks.py` (the summary step's judge; Story 241.1 starts without the CI gate reader) | STEWRD-CAP-218 |
+| `pyforge.steward.gate.prove_rows` | on (permanent) | `prove_rows_gate.py` (CI and `pr-preflight` skip prove-rows when off) | STEWRD-CAP-218 |
 | `pyforge.steward.pages_duty` | off; dev on | `pages.py`, `pages_duty.py` (`steward pages`, and `pages.yml`'s no-op skip, mount and release asset) | STEWRD-CAP-168 |
 | `pyforge.steward.preflight_ci_arbitrates` | off; dev on | `preflight.py` (the touched scope when `PYFORGE_PREFLIGHT_SCOPE` is unset) | STEWRD-CAP-159 |
 | `pyforge.steward.preflight_critical_path` | on (kill switch) | `preflight.py` (lanes admitted longest-first by cores) | STEWRD-CAP-175 |
@@ -252,6 +253,9 @@ sets nothing itself: it prints `PYFORGE_REPO_ROOT` and `PATH` for the caller's s
 | `CONDA_PREFIX` | `deploy_nic.py`, `provision.py`, `catalog.py` | Where `nic` is found (`$CONDA_PREFIX/bin/nic`); the active environment when the Guild env directory is absent; a wielded module's installed share tree. | STEWRD-CAP-176, STEWRD-CAP-3, STEWRD-CAP-117 |
 | `DJANGO_SETTINGS_MODULE` | `dashboard/corridor_load.py`, `dashboard/glass_query.py`, `dashboard/passport_mint.py`, `dashboard/passport_sync.py`, `dashboard/quarantine_admit.py` | Unset and Django unconfigured: the module configures Django itself before an ORM write. | STEWRD-CAP-139, STEWRD-CAP-140, STEWRD-CAP-141 |
 | `GITHUB_API_BASE_URL` | `keys.py` | Set to a host other than github.com, with `pyforge.steward.ghe_fleet_credentials` on: the GitHub Enterprise host `steward keys` resolves. | STEWRD-CAP-164 |
+| `GITHUB_BASE_REF` | `prove_rows_gate.py` | On a CI pull request, the base branch whose `origin/<ref>` flags tree the prove-rows switch is read from when `GITHUB_BASE_SHA` is absent. | STEWRD-CAP-218 |
+| `GITHUB_BASE_SHA` | `prove_rows_gate.py` | On a CI pull request, the base commit whose flags tree the prove-rows switch is read from. | STEWRD-CAP-218 |
+| `GITHUB_EVENT_NAME` | `prove_rows_gate.py` | `pull_request` makes the prove-rows switch read the pull request's base; otherwise it reads `origin/main`. | STEWRD-CAP-218 |
 | `GIT_INDEX_FILE` | `preflight_ci.py` | Removed from git's environment before the preflight reads the tree, then pointed at a snapshot index. `preflight_verify.py` also scrubs the git hook variables (`GIT_DIR`, `GIT_WORK_TREE` and four more) before the full preflight (*not derived*). | STEWRD-CAP-159 |
 | `BMAD_LOOP_HOME_ROOT` | `cutover.py` | Marshal's override for where loop homes live; `steward cutover flip`'s loop guard reads run states under it (default `~/.bmad-loops`). | spec-python-foundry-cutover:CUTOVR-CAP-8 |
 | `PATH` | `bootstrap.py`, `upgrade.py` | `steward shell-init` prepends `~/.pixi/bin`; `steward upgrade bmad-core --apply` appends the Guild environment's bin to the Skills CLI child's `PATH` and looks `node` up there. | STEWRD-CAP-48, STEWRD-CAP-14 |

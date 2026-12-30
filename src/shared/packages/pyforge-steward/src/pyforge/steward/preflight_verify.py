@@ -315,6 +315,25 @@ def _prove_rows(ns: argparse.Namespace) -> DutyResult:
         from .bootstrap import repo_root  # noqa: PLC0415
 
         deps = prove_row.ProveRowDeps(root=repo_root())
+    from .prove_rows_gate import skip_preflight_lane  # noqa: PLC0415
+
+    skipped = skip_preflight_lane(repo=deps.root)
+    if skipped.skipped:
+        report = {
+            "base": None,
+            "head": None,
+            "rows": [],
+            "not_judged": 0,
+            "exit_code": 0,
+            "message": skipped.record,
+            "skip": skipped.record,
+        }
+        prove_row.write_rows_report(deps.root, report)
+        return DutyResult(
+            ok=True,
+            summary=skipped.record,
+            details={"exit_code": 0, "summary_stream": "stdout", "skip": skipped.record},
+        )
     report = prove_row.prove_rows(deps, per_hunk=bool(getattr(ns, "per_hunk", False)))
     prove_row.write_rows_report(deps.root, report)
     return DutyResult(

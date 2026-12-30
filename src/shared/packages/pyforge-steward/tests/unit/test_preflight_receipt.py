@@ -792,6 +792,26 @@ def test_receipt_post_json_is_its_outcome_on_stdout_with_its_exit_code(
     assert (text.out if posted else text.err) == f"{payload['message']}\n"
 
 
+def test_receipt_after_run_records_when_prove_rows_is_skipped_by_its_switch(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """STEWRD-CAP-218 receipt: a green full run with prove-rows switched off still records its receipt."""
+    monkeypatch.delenv("PYFORGE_PREFLIGHT_SKIP", raising=False)
+    repo, head = _git_repo(tmp_path)
+    skipped = {
+        "task": "preflight-prove-rows",
+        "environment": "pyforge-guild",
+        "status": "ok",
+        "skip": "skipped prove-rows: switch off",
+    }
+    _journal(repo, _green(head, lanes=[{"task": "a"}, skipped]))
+    gh = FakeGh(pushed_after=0)
+
+    assert _after_run_guarded(repo, _deps(tmp_path, gh), capsys) == "posted"
+    receipt = json.loads((tmp_path / "receipts" / f"{head}.json").read_text(encoding="utf-8"))
+    assert receipt["sha"] == head
+
+
 def test_receipt_post_json_without_a_record_keeps_the_reason_on_stderr(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:

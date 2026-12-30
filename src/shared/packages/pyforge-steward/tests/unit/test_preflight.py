@@ -601,6 +601,38 @@ def test_a_run_with_the_prove_rows_lane_installs_the_rows_environments_and_hands
     assert run_ids == {"a": record["run_id"], "preflight-prove-rows": record["run_id"]}
 
 
+def test_the_prove_rows_lane_skips_and_records_when_its_switch_is_off(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """STEWRD-CAP-218 flag: pr-preflight skips prove-rows and records the skip."""
+    repo = _branch_with_a_fixed_row(tmp_path)
+    pixi_path = tmp_path / "pixi.toml"
+    pixi_path.write_text(_PROVE_ROWS_TOML, encoding="utf-8")
+    ran: list[str] = []
+
+    def run_ctx(ctx: preflight.LaneRunContext) -> int:
+        ran.append(ctx.lane.task)
+        return 0
+
+    monkeypatch.setattr("pyforge.steward.prove_rows_gate.enabled", lambda **_: False)
+    code = _guarded(
+        lambda: preflight.run_preflight(
+            repo,
+            pixi_path=pixi_path,
+            run_lane_ctx=run_ctx,
+            jobs=1,
+            install_environment=lambda _env: 0,
+            scratch_parent=tmp_path / "scratch",
+        )
+    )
+
+    assert code == preflight.EXIT_OK
+    assert "preflight-prove-rows" not in ran
+    record = _run_journal_record(repo)
+    lane = next(item for item in record["lanes"] if item["task"] == "preflight-prove-rows")
+    assert "skip" in str(lane).lower()
+
+
 def test_a_lane_that_crashes_is_red_and_said_with_its_class(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     pixi_path = tmp_path / "pixi.toml"
     pixi_path.write_text(

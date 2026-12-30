@@ -1318,4 +1318,5 @@ _FLAG_GATE_KEYS = (
     "pyforge.herald.gate.roadmap",
     "pyforge.steward.narrowed_gates",
     "pyforge.steward.gate.summary_checks",
+    "pyforge.steward.gate.prove_rows",
 )

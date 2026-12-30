@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: 12c15dc9350cb9a4
+source_fingerprint: a6c18cfe2bc167a9
 story_count: 1160
-test_file_count: 222
+test_file_count: 225
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -22,10 +22,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
 - **Stories parsed:** 1160
 - **Epics parsed:** 247
-- **Test files inventoried:** 222 under `src/shared/packages/pyforge-steward/tests/`
+- **Test files inventoried:** 225 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `12c15dc9350cb9a4`
+- **Source fingerprint:** `a6c18cfe2bc167a9`
 
 ## Risk Assessment
 
@@ -333,6 +333,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/meta/test_preflight_budget_keys.py` | meta | 117.54 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_preflight_ci_job_setup.py` | meta | 169.1 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_preflight_docs_site_lanes.py` | meta | 124.1 |
+| `src/shared/packages/pyforge-steward/tests/meta/test_prove_rows_ci_workflow.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_public_contract.py` | meta | 122.2, 165.5, 166.1 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_pull_request_exempt_surfaces.py` | meta | 117.48 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_release_cadence_runbook.py` | meta | 165.1, 165.5 |
@@ -458,6 +459,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_verdict_reuse.py` | unit | 117.17, 117.58 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_verify_deferred.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_workers.py` | unit | none observed |
+| `src/shared/packages/pyforge-steward/tests/unit/test_prove_rows_flag.py` | unit | none observed |
+| `src/shared/packages/pyforge-steward/tests/unit/test_prove_rows_gate.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_provision_env.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_provision_install_class_playbook.py` | unit | 165.5 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_provision_list.py` | unit | none observed |

@@ -1976,6 +1976,23 @@ def _run_lane_in_pool(
         start_offset = time.monotonic() - coord.run_start
         lane_start = time.monotonic()
 
+        if lane.task == "preflight-prove-rows":
+            from pyforge.steward.prove_rows_gate import skip_preflight_lane  # noqa: PLC0415
+
+            skipped = skip_preflight_lane(repo=coord.repo_root)
+            if skipped.skipped:
+                print(skipped.record)
+                elapsed = time.monotonic() - lane_start
+                return LaneResult(
+                    lane.task,
+                    lane.environment,
+                    elapsed,
+                    0,
+                    "ok",
+                    start_offset,
+                    {"skip": skipped.record},
+                )
+
         if use_subprocess:
             code = _subprocess_lane(coord, ctx)
         else:

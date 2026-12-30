@@ -1949,6 +1949,21 @@
         "on_everywhere": "2026-12-30",
         "cleanup_by": "permanent"
       }
+    },
+    "pyforge.steward.gate.prove_rows": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "steward",
+        "story": "241-2-prove-rows-runs-in-ci-behind-its-flag",
+        "created": "2026-12-30",
+        "on_everywhere": "2026-12-30",
+        "cleanup_by": "permanent"
+      }
     }
   }
 }
