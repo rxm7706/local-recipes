@@ -35,7 +35,9 @@ name: Pages
 
 on:
   pull_request:
-    paths: &pages_paths
+  push:
+    branches: [main]
+    paths:
       - 'docs/tutorials/**'
       - 'docs/how-to/**'
       - 'docs/reference/**'
@@ -56,9 +58,6 @@ on:
       - 'docs-site/**'
       - 'presentations/**'
       - '.github/workflows/pages.yml'
-  push:
-    branches: [main]
-    paths: *pages_paths
   workflow_dispatch:
   schedule:
     - cron: '23 */6 * * *'
@@ -69,10 +68,59 @@ permissions:
   id-token: write
 
 jobs:
+  changes:
+    # ci-surfaces: pages.changes
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PAGES != 'true') }}
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.filter.outputs.run }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - name: Did a path this workflow reads change?
+        id: filter
+        env:
+          GITHUB_BASE_REF: ${{ github.base_ref || 'main' }}
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if git rev-parse -q --verify "refs/remotes/origin/${GITHUB_BASE_REF}" >/dev/null; then
+            BASE="refs/remotes/origin/${GITHUB_BASE_REF}"
+          else
+            BASE="$(git rev-parse HEAD^1)"
+          fi
+          if git diff --quiet "$BASE"...HEAD -- \
+              docs/tutorials \
+              docs/how-to \
+              docs/reference \
+              docs/explanation \
+              docs/index.md \
+              docs/404.md \
+              docs/map.yaml \
+              docs/dashboard \
+              docs/foundry/marketplace \
+              src/shared/packages/pyforge-steward/src/pyforge/steward/marketplace_pages.py \
+              scripts/pages_*.py \
+              src/shared/packages/pyforge-steward/src/pyforge/steward/pages.py \
+              src/shared/packages/pyforge-herald/src/pyforge/herald/pages_env.py \
+              docs-site \
+              presentations \
+              .github/workflows/pages.yml; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
     # ci-surfaces: pages.build
     # render: python scripts/ci_surface_gates.py --render
-    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PAGES != 'true') }}
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PAGES != 'true' && needs.changes.outputs.run == 'true') }}
+    needs: changes
     runs-on: ubuntu-latest
     # actions: read (Story 102.4) lets the job list another workflow's runs and download its artifact;
     # pages: read is all configure-pages needs. pages: write and id-token: write stay with deploy.
@@ -350,3 +398,32 @@ jobs:
           shopt -s nullglob
           uploads=("$RUNNER_TEMP/pages-site.zip" "$outdir"/*)
           gh release upload pages-site "${uploads[@]}" --clobber
+
+  pages-summary:
+    # ci-surfaces: pages.pages-summary
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ always() && (github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PAGES != 'true')) }}
+    needs: [changes, build, deploy]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report the workflow summary check
+        env:
+          SUMMARY_RESULT_CHANGES: ${{ needs.changes.result }}
+          SUMMARY_RESULT_BUILD: ${{ needs.build.result }}
+          SUMMARY_RESULT_DEPLOY: ${{ needs.deploy.result }}
+        run: |
+          set -euo pipefail
+          failed=0
+          for name in ${!SUMMARY_RESULT_@}; do
+            result="${!name}"
+            case "$result" in
+              failure|cancelled)
+                echo "suite job failed or was cancelled: ${name}=${result}"
+                failed=1
+                ;;
+            esac
+          done
+          if [ "$failed" -ne 0 ]; then
+            exit 1
+          fi
+          echo "suite jobs succeeded or skipped"

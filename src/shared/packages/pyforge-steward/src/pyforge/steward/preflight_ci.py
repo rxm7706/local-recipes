@@ -1728,6 +1728,9 @@ class _State:
             "github.event_name": "pull_request",
             "github.base_ref": self.base,
             "github.workspace": str(self.root),
+            # Story 241.1: a workflow env may name github.sha; expanding that env must not
+            # make the changes job unevaluable. The changes job does not use the value.
+            "github.sha": "0" * 40,
         }
 
     def _job_outputs(self, workflow: Workflow, job_id: str) -> dict[str, str]:
@@ -2211,12 +2214,12 @@ def firing_workflows_for_lane(
     try:
         with tempfile.TemporaryDirectory(prefix="preflight-firing-") as scratch_name:
             states = _evaluation_states(repo_root, pixi_data, proc, Path(scratch_name))
+            names: set[str] = set()
+            for state in states:
+                names.update(s.workflow for s in state.sites_for(lane) if s.outcome == "run")
+            return tuple(sorted(names))
     except _SelectAll:
         return ()
-    names: set[str] = set()
-    for state in states:
-        names.update(s.workflow for s in state.sites_for(lane) if s.outcome == "run")
-    return tuple(sorted(names))
 
 
 def service_mutex_keys(
@@ -2236,9 +2239,9 @@ def service_mutex_keys(
     try:
         with tempfile.TemporaryDirectory(prefix="preflight-services-") as scratch_name:
             states = _evaluation_states(repo_root, pixi_data, proc, Path(scratch_name))
+            return {(lane.task, lane.environment): _service_mutex_key_from_states(states, lane) for lane in lanes}
     except _SelectAll:
         return {(lane.task, lane.environment): None for lane in lanes}
-    return {(lane.task, lane.environment): _service_mutex_key_from_states(states, lane) for lane in lanes}
 
 
 # ---------------------------------------------------------------------------

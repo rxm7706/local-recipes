@@ -428,6 +428,26 @@ surfaces:
   state: live
   owner: pyforge-steward
   local_twin: test-ci-meta
+- id: cfe-regression-net.changes
+  workflow: .github/workflows/cfe-regression-net.yml
+  job: changes
+  kind: ci-job
+  cost: low
+  gate: false
+  switch: null
+  switch_class: pause
+  state: live
+  owner: pyforge-steward
+- id: cfe-regression-net.cfe-regression-net-summary
+  workflow: .github/workflows/cfe-regression-net.yml
+  job: cfe-regression-net-summary
+  kind: ci-job
+  cost: low
+  gate: true
+  switch: null
+  switch_class: pause
+  state: live
+  owner: pyforge-steward
 - id: copilot-setup-steps.copilot-setup-steps
   workflow: .github/workflows/copilot-setup-steps.yml
   job: copilot-setup-steps
@@ -462,6 +482,16 @@ surfaces:
   retired_on: '2026-10-27'
   reason: folded into the station jobs of pyforge-station-tests.yml (Story 117.2, the gate reads the suite's own report)
   owner: pyforge-steward
+- id: pages.changes
+  workflow: .github/workflows/pages.yml
+  job: changes
+  kind: ci-job
+  cost: low
+  gate: false
+  switch: null
+  switch_class: pause
+  state: live
+  owner: pyforge-steward
 - id: pages.build
   workflow: .github/workflows/pages.yml
   job: build
@@ -485,6 +515,16 @@ surfaces:
   trigger: main  # Story 117.48 (CAP-159): derived from the workflow -- it runs on the push to main and never on a pull_request
   local_twin_waived: publishes the built site to GitHub Pages; the pages-check lane builds the same site from the same tree
   dispatch: pause-only
+- id: pages.pages-summary
+  workflow: .github/workflows/pages.yml
+  job: pages-summary
+  kind: ci-job
+  cost: low
+  gate: true
+  switch: null
+  switch_class: pause
+  state: live
+  owner: pyforge-steward
 - id: kedro-viz-publish.changes
   workflow: .github/workflows/kedro-viz-publish.yml
   job: changes
@@ -573,9 +613,39 @@ surfaces:
   switch_class: pause
   state: live
   owner: pyforge-steward
+- id: marshal-local-recipes-seed-oracle.changes
+  workflow: .github/workflows/marshal-local-recipes-seed-oracle.yml
+  job: changes
+  kind: ci-job
+  cost: low
+  gate: false
+  switch: null
+  switch_class: pause
+  state: live
+  owner: pyforge-steward
 - id: marshal-local-recipes-seed-oracle.oracle
   workflow: .github/workflows/marshal-local-recipes-seed-oracle.yml
   job: oracle
+  kind: ci-job
+  cost: low
+  gate: false
+  switch: null
+  switch_class: pause
+  state: live
+  owner: pyforge-steward
+- id: marshal-local-recipes-seed-oracle.marshal-local-recipes-seed-oracle-summary
+  workflow: .github/workflows/marshal-local-recipes-seed-oracle.yml
+  job: marshal-local-recipes-seed-oracle-summary
+  kind: ci-job
+  cost: low
+  gate: true
+  switch: null
+  switch_class: pause
+  state: live
+  owner: pyforge-steward
+- id: platform-ci.changes
+  workflow: .github/workflows/platform-ci.yml
+  job: changes
   kind: ci-job
   cost: low
   gate: false
@@ -607,12 +677,32 @@ surfaces:
   owner: pyforge-steward
   local_twin: platform-ci-local-test  # Story 153.2: a pr-preflight lane, run when CI would run this job
   local_twin_environments: [platform-ci-test, platform-dev]  # installed before any preflight lane starts
+- id: pyforge-pip-install.changes
+  workflow: .github/workflows/pyforge-pip-install.yml
+  job: changes
+  kind: ci-job
+  cost: low
+  gate: false
+  switch: null
+  switch_class: pause
+  state: live
+  owner: pyforge-steward
 - id: pyforge-pip-install.pip-install
   workflow: .github/workflows/pyforge-pip-install.yml
   job: pip-install
   kind: ci-job
   cost: low
   gate: false
+  switch: null
+  switch_class: pause
+  state: live
+  owner: pyforge-steward
+- id: pyforge-pip-install.pyforge-pip-install-summary
+  workflow: .github/workflows/pyforge-pip-install.yml
+  job: pyforge-pip-install-summary
+  kind: ci-job
+  cost: low
+  gate: true
   switch: null
   switch_class: pause
   state: live
@@ -923,6 +1013,26 @@ surfaces:
   kind: ci-job
   cost: low
   gate: false
+  switch: null
+  switch_class: pause
+  state: live
+  owner: pyforge-steward
+- id: pyforge-station-tests.pyforge-station-tests-summary
+  workflow: .github/workflows/pyforge-station-tests.yml
+  job: pyforge-station-tests-summary
+  kind: ci-job
+  cost: low
+  gate: true
+  switch: null
+  switch_class: pause
+  state: live
+  owner: pyforge-steward
+- id: platform-ci.platform-ci-summary
+  workflow: .github/workflows/platform-ci.yml
+  job: platform-ci-summary
+  kind: ci-job
+  cost: low
+  gate: true
   switch: null
   switch_class: pause
   state: live

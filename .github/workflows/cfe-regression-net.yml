@@ -52,26 +52,6 @@ name: CFE regression net
 
 on:
   pull_request:
-    paths:
-      # The skill's real folder and its two harness links (steward Story 164.11): git tracks nothing below a link,
-      # and a changed link changes the skill a harness loads. Kept equal to the testing kit's cfe_surface.py by
-      # src/shared/packages/pyforge-steward/tests/meta/test_cfe_regression_net_paths.py.
-      - '.agents/skills/conda-forge-expert/**'
-      - '.claude/skills/conda-forge-expert'
-      - '.devin/skills/conda-forge-expert'
-      - '.agents/scripts/conda-forge-expert/**'
-      - '.agents/mcp/conda_forge_server.py'
-      - '.agents/mcp/mcp_call.py'
-      # Repo-root scripts the CFE meta tests load by path (steward Story 104.1). Kept in step with the tests by
-      # src/shared/packages/pyforge-steward/tests/meta/test_cfe_regression_net_paths.py.
-      - 'scripts/fleet_picture.py'
-      - 'scripts/fleet_scan.py'
-      - 'scripts/loop_stall_check.py'
-      - 'scripts/spec_surface_check.py'
-      - 'scripts/unpushed_work_check.py'
-      - 'pixi.toml'
-      - 'pixi.lock'
-      - '.github/workflows/cfe-regression-net.yml'
   push:
     branches: [main]
     paths:
@@ -114,6 +94,52 @@ env:
   PYTEST_XDIST_AUTO_NUM_WORKERS: "4"
 
 jobs:
+  changes:
+    # ci-surfaces: cfe-regression-net.changes
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_CFE_REGRESSION_NET != 'true') }}
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.filter.outputs.run }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - name: Did a path this workflow reads change?
+        id: filter
+        env:
+          GITHUB_BASE_REF: ${{ github.base_ref || 'main' }}
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if git rev-parse -q --verify "refs/remotes/origin/${GITHUB_BASE_REF}" >/dev/null; then
+            BASE="refs/remotes/origin/${GITHUB_BASE_REF}"
+          else
+            BASE="$(git rev-parse HEAD^1)"
+          fi
+          if git diff --quiet "$BASE"...HEAD -- \
+              .agents/skills/conda-forge-expert \
+              .claude/skills/conda-forge-expert \
+              .devin/skills/conda-forge-expert \
+              .agents/scripts/conda-forge-expert \
+              .agents/mcp/conda_forge_server.py \
+              .agents/mcp/mcp_call.py \
+              scripts/fleet_picture.py \
+              scripts/fleet_scan.py \
+              scripts/loop_stall_check.py \
+              scripts/spec_surface_check.py \
+              scripts/unpushed_work_check.py \
+              pixi.toml \
+              pixi.lock \
+              .github/workflows/cfe-regression-net.yml; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
   cfe-regression-net:
     # ci-surfaces: cfe-regression-net.cfe-regression-net
     # render: python scripts/ci_surface_gates.py --render
@@ -121,7 +147,7 @@ jobs:
     # in `cfe` (steward Story 159.4), under pytest-xdist with its skip guard on (mason Story 51.1; the task sets both,
     # so this step's command does not move); a pull_request runs the `cfe-meta` job below instead
     # (registry row cfe-regression-net.cfe-regression-net, trigger: main).
-    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_CFE_REGRESSION_NET != 'true' && (github.event_name != 'pull_request')) }}
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_CFE_REGRESSION_NET != 'true' && (github.event_name != 'pull_request'))  }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -147,7 +173,8 @@ jobs:
   cfe-meta:
     # ci-surfaces: cfe-regression-net.cfe-meta
     # render: python scripts/ci_surface_gates.py --render
-    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_CFE_REGRESSION_NET != 'true' && (github.event_name == 'pull_request')) }}
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_CFE_REGRESSION_NET != 'true' && (github.event_name == 'pull_request') && needs.changes.outputs.run == 'true') }}
+    needs: changes
     # Story 117.8 (STEWRD-CAP-175, ruling D1): the pull-request lane -- the skill's tests/meta alone
     # (7,792 tests, ~80 s) in the slim pyforge-guild env, with no `cfe` restore. The same pixi task runs
     # locally. BLOCKING like the full net: its exit code stands.
@@ -169,3 +196,32 @@ jobs:
 
       - name: CFE meta suite (the pull-request lane)
         run: pixi run --frozen -e pyforge-guild test-ci-meta
+
+  cfe-regression-net-summary:
+    # ci-surfaces: cfe-regression-net.cfe-regression-net-summary
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ always() && (github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_CFE_REGRESSION_NET != 'true')) }}
+    needs: [changes, cfe-regression-net, cfe-meta]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report the workflow summary check
+        env:
+          SUMMARY_RESULT_CHANGES: ${{ needs.changes.result }}
+          SUMMARY_RESULT_CFE_REGRESSION_NET: ${{ needs.cfe-regression-net.result }}
+          SUMMARY_RESULT_CFE_META: ${{ needs.cfe-meta.result }}
+        run: |
+          set -euo pipefail
+          failed=0
+          for name in ${!SUMMARY_RESULT_@}; do
+            result="${!name}"
+            case "$result" in
+              failure|cancelled)
+                echo "suite job failed or was cancelled: ${name}=${result}"
+                failed=1
+                ;;
+            esac
+          done
+          if [ "$failed" -ne 0 ]; then
+            exit 1
+          fi
+          echo "suite jobs succeeded or skipped"

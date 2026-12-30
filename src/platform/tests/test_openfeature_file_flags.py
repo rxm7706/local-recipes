@@ -989,6 +989,8 @@ _SHIPPED_BOOLEANS = {
     "pyforge.steward.ledger_query_herald_facts": False,
     "pyforge.steward.ledger_query_jira_github_matrix": False,
     "pyforge.steward.glass_export": False,
+    # Story 241.1 (STEWRD-CAP-218); permanent, ON everywhere.
+    "pyforge.steward.gate.summary_checks": True,
 }
 _METADATA_FIELDS = ("owner", "story", "created", "on_everywhere", "cleanup_by")
 
