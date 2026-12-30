@@ -170,6 +170,7 @@ registered runner (canopy:AD-24).
 |---|---|---|
 | `pyforge.doctor.permanent_flags` | `permanent_flags.py` | `read_boolean` |
 | `pyforge.doctor.multi_key_flags` | `multi_key_flags.py` | `read_boolean` |
+| `pyforge.doctor.derived_flag_checks` | `derived_flag_checks.py` | `read_boolean` |
 
 ## Environment variables
 
