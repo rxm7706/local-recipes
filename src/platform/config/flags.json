@@ -1695,6 +1695,21 @@
         "cleanup_by": "permanent"
       }
     },
+    "pyforge.doctor.multi_key_flags": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "doctor",
+        "story": "96-2-a-story-declares-several-flags-and-no-new-exemption",
+        "created": "2026-12-30",
+        "on_everywhere": "2026-12-30",
+        "cleanup_by": "permanent"
+      }
+    },
     "pyforge.steward.narrowed_gates": {
       "state": "ENABLED",
       "variants": {

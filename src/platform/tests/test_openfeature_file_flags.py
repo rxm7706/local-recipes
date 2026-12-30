@@ -957,6 +957,11 @@ _SHIPPED_BOOLEANS = {
         "staging": True,
         "production": True,
     },
+    "pyforge.doctor.multi_key_flags": {
+        "dev": True,
+        "staging": True,
+        "production": True,
+    },
     "pyforge.steward.narrowed_gates": {
         "dev": True,
         "staging": True,

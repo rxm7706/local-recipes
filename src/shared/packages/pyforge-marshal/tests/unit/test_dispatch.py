@@ -4590,6 +4590,28 @@ def test_the_flag_gate_refusal_is_the_first_campaign_block_detail_a_drain_reads(
     assert dispatch_re_preflight.is_re_preflightable_gate("MRS-DISP-052")
 
 
+def test_dispatch_refuses_a_story_whose_second_flag_key_is_invalid(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """DOCTOR-CAP-124 dispatch: a Story whose second key is invalid, dispatch refuses it."""
+    _seed_flag_gate_repo(tmp_path)
+    second = {
+        "kind": "flag-key-not-in-tree",
+        "severity": "fail",
+        "message": "a `done` spec names flag key `pyforge.test.second`, which src/platform/config/flags.json does not hold",
+        "key": "pyforge.test.second",
+    }
+    process = GateProcess(result=ProcessResult(returncode=1, stdout=_gate_json("red", second), stderr=""))
+    attempt, fs, vcs, harness = _dispatch_flag_story(tmp_path, monkeypatch, process)
+
+    [refusal] = [f for f in attempt.errors if f.code == "MRS-DISP-052"]
+    assert "pyforge.test.second" in refusal.message
+    assert not attempt.launched
+    assert harness.calls == [] and vcs.added == []
+    [(argv, cwd, timeout_s)] = process.gate_calls
+    assert argv[-2:] == ["--spec", _FLAG_SPEC_REL]
+
+
 def test_the_flag_gate_refusal_keeps_the_earlier_preflight_refusals_in_order(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

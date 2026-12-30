@@ -171,7 +171,38 @@ def prune(repo_root: Path) -> tuple[dict[str, Any], list[str]]:
         listed = sorted(flag_rule.load_v7_baseline(repo_root))
         out[flag_rule.V7_STORIES_FIELD] = [ref for ref in listed if ref in held]
         removed += [ref for ref in listed if ref not in held]
+    if flag_rule.RETIRED_EXEMPTION_STORIES_FIELD in data:
+        listed_kept = data[flag_rule.RETIRED_EXEMPTION_STORIES_FIELD]
+        if isinstance(listed_kept, list):
+            kept_paths = [rel for rel in listed_kept if isinstance(rel, str) and (repo_root / rel).exists()]
+            gone = [rel for rel in listed_kept if isinstance(rel, str) and rel not in kept_paths]
+            out[flag_rule.RETIRED_EXEMPTION_STORIES_FIELD] = kept_paths
+            removed += gone
     return out, removed
+
+
+def stamp_retired_exemptions(repo_root: Path, data: dict[str, Any]) -> dict[str, Any]:
+    """Stamp the Stories that already carry a retired exemption (Story 96.2).
+
+    The retired values themselves are written on the baseline first: this script holds no copy of
+    the roster's exemption list.
+    """
+    retired = data.get(flag_rule.RETIRED_EXEMPTIONS_FIELD)
+    if not isinstance(retired, list) or not retired or not all(isinstance(v, str) for v in retired):
+        raise flag_rule.BaselineUnreadable(
+            f"{flag_rule.BASELINE_REL.as_posix()} carries no `{flag_rule.RETIRED_EXEMPTIONS_FIELD}` list of strings"
+        )
+    kept: list[str] = []
+    allowed = set(retired)
+    for rel in flag_gate_check.story_specs(repo_root):
+        frontmatter, _why = flag_rule.read_frontmatter(rel, repo_root=repo_root)
+        value = frontmatter.get("flag-exempt") if frontmatter else None
+        if isinstance(value, str) and value.strip() in allowed:
+            kept.append(rel)
+    return {
+        **data,
+        flag_rule.RETIRED_EXEMPTION_STORIES_FIELD: sorted(kept),
+    }
 
 
 def _write(path: Path, data: dict[str, Any]) -> None:
@@ -183,6 +214,11 @@ def main(argv: list[str] | None = None, repo_root: Path | None = None) -> int:
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--convert", action="store_true", help="stamp the v6 baseline once in the v7 form")
     g.add_argument("--stamp-v7", action="store_true", help="stamp the v7 Stories minted before 2026-12-24 once")
+    g.add_argument(
+        "--stamp-retired-exemptions",
+        action="store_true",
+        help="stamp once the Stories that already carry a retired exemption",
+    )
     g.add_argument("--prune", action="store_true", help="remove rows whose story no longer exists")
     args = ap.parse_args(argv)
 
@@ -216,6 +252,24 @@ def main(argv: list[str] | None = None, repo_root: Path | None = None) -> int:
             return 2
         _write(path, stamped)
         print(f"stamp-v7: {len(stamped[flag_rule.V7_STORIES_FIELD])} v7 Stories at {V7_SHA}")
+        return 0
+
+    if args.stamp_retired_exemptions:
+        try:
+            data = flag_rule.read_baseline(root)
+            if flag_rule.RETIRED_EXEMPTION_STORIES_FIELD in data:
+                print(
+                    f"refusing: {flag_rule.BASELINE_REL.as_posix()} holds the retired-exemption list already -- it is stamped once"
+                )
+                return 1
+            stamped = stamp_retired_exemptions(root, data)
+        except flag_rule.FlagRuleError as exc:
+            print(f"cannot stamp: {exc}")
+            return 2
+        _write(path, stamped)
+        print(
+            f"stamp-retired-exemptions: {len(stamped[flag_rule.RETIRED_EXEMPTION_STORIES_FIELD])} Stories kept"
+        )
         return 0
 
     try:
