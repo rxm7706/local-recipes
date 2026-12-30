@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: b7b4d2ddaa7c214d
+source_fingerprint: 12c15dc9350cb9a4
 story_count: 1160
-test_file_count: 219
+test_file_count: 222
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -22,10 +22,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
 - **Stories parsed:** 1160
 - **Epics parsed:** 247
-- **Test files inventoried:** 219 under `src/shared/packages/pyforge-steward/tests/`
+- **Test files inventoried:** 222 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `b7b4d2ddaa7c214d`
+- **Source fingerprint:** `12c15dc9350cb9a4`
 
 ## Risk Assessment
 
@@ -345,6 +345,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/meta/test_stations_index_boundaries.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_steward_persona.py` | meta | 136.4, 165.10 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_steward_single_flag_tree.py` | meta | none observed |
+| `src/shared/packages/pyforge-steward/tests/meta/test_summary_checks_workflows.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_ticket_script_environments_carry_uv.py` | meta | 164.16, 164.17 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_tracked_mcp_configs.py` | meta | 158.1, 158.2, 158.3, 158.4, 158.5, 165.11, 168.1 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_workflow_path_filters_match.py` | meta | 124.2 |
@@ -482,6 +483,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/unit/test_suite_fetchers_fail_open.py` | unit | 165.5 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_suite_pipeline_truth.py` | unit | 164.5, 164.6, 165.3, 165.5, 166.5 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_suite_wired_class_predicates.py` | unit | 164.2, 164.6, 165.3, 165.5 |
+| `src/shared/packages/pyforge-steward/tests/unit/test_summary_checks.py` | unit | none observed |
+| `src/shared/packages/pyforge-steward/tests/unit/test_summary_checks_flag.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_sync_config.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_sync_duty.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_sync_github_only_marker.py` | unit | none observed |

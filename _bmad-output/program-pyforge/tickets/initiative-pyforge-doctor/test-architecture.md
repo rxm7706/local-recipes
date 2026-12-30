@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: doctor
-source_fingerprint: 8da53fe6f39bf62e
+source_fingerprint: 6fa9f67013d48d70
 story_count: 278
-test_file_count: 161
+test_file_count: 162
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -22,10 +22,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
 - **Stories parsed:** 278
 - **Epics parsed:** 96
-- **Test files inventoried:** 161 under `src/shared/packages/pyforge-doctor/tests/`
+- **Test files inventoried:** 162 under `src/shared/packages/pyforge-doctor/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `8da53fe6f39bf62e`
+- **Source fingerprint:** `6fa9f67013d48d70`
 
 ## Risk Assessment
 
@@ -178,6 +178,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-doctor/tests/unit/test_cli_monitor.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_cutover_parity_chain_and_deps.py` | unit | 83.2 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_cutover_parity_spec_surface.py` | unit | 83.4, 84.5 |
+| `src/shared/packages/pyforge-doctor/tests/unit/test_derived_flag_checks_flag.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_detector_incident_log.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_feed_status.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_flag_kill_switch.py` | unit | 58.2, 62.1 |
