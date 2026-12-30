@@ -83,3 +83,4 @@ Verify:
 
 - Dated rulings stay as written; each amendment is a new record that supersedes the old one.
 - This Story follows 72.1. It does not wait on doctor Story 96.4.
+- Decision: 2026-12-30 — this Story still follows 72.1, so it starts after steward Story 241.4.
