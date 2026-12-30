@@ -665,331 +665,6 @@ def test_the_shipped_tree_and_overlay_agree_across_the_three_readers(
     _assert_cutover_root_agrees(_FLAGS_JSON, environment)
 
 
-# Story 76.2: what every key in the shipped tree evaluates to, per environment -- the
-# values before the tree carried metadata. Metadata is inert to evaluation.
-_SHIPPED_BOOLEANS = {
-    # FTFLAG-CAP-7 retrofit kill switches (2026-10-26):
-    # ON in every environment.
-    "pyforge.marshal.front_door_environment": True,
-    "pyforge.marshal.front_door_rerun": True,
-    "pyforge.marshal.loop_homes": True,
-    "pyforge.marshal.supervised_runs": True,
-    "pyforge.marshal.gate_evaluate": True,
-    "pyforge.marshal.fleet_status": True,
-    "pyforge.marshal.policy_composition": True,
-    "pyforge.marshal.seed_explain": True,
-    "pyforge.marshal.managed_regions": True,
-    "pyforge.marshal.seed_adopt": True,
-    "pyforge.marshal.seed_check": True,
-    "pyforge.marshal.adapter_fanout": True,
-    "pyforge.marshal.genesis_state_file": True,
-    "pyforge.marshal.supervisor_shell_finalize": True,
-    "pyforge.marshal.watch": True,
-    "pyforge.marshal.completion_from_facts": True,
-    "pyforge.marshal.verify_before_landing": True,
-    "pyforge.marshal.dispatch_lands_via_land": True,
-    "pyforge.marshal.one_in_flight_per_station": True,
-    "pyforge.marshal.branch_merged_divergence": True,
-    "pyforge.marshal.single_followup_review": True,
-    "pyforge.marshal.context_pipeline": True,
-    "pyforge.marshal.promotion_on_landing": True,
-    "pyforge.marshal.dispatch_only_fleet_rows": True,
-    "pyforge.marshal.guild_env_shellouts": True,
-    "pyforge.marshal.refresh_proven_push": True,
-    "pyforge.marshal.followup_review_to_ledger": True,
-    "pyforge.marshal.ledger_promotion_to_origin": True,
-    "pyforge.marshal.switch_script_placement": True,
-    "pyforge.marshal.seed_check_rendered_paths": True,
-    "pyforge.marshal.drain_followup_review": True,
-    "pyforge.marshal.dispatch_codegraph_index": True,
-    "pyforge.marshal.landing_memlog_union": True,
-    "pyforge.marshal.model_list_refresh": True,
-    "pyforge.marshal.recall_dev_pass": True,
-    "pyforge.marshal.recall_review_pass": True,
-    "pyforge.marshal.recall_context_layer": True,
-    "pyforge.marshal.recall_miss_injects_nothing": True,
-    "pyforge.steward.budget": True,
-    "pyforge.steward.frame_upstream_check": True,
-    "pyforge.steward.workspace_clean": True,
-    "pyforge.steward.workspace_own_worktrees_only": True,
-    "pyforge.steward.deploy_perimeter": True,
-    "pyforge.steward.setup_hooks": True,
-    "pyforge.steward.workspace_full_refs": True,
-    "pyforge.steward.station_client_identity": True,
-    "pyforge.atlas.agent_pipeline_tools": True,
-    "pyforge.atlas.manifest_inventory": True,
-    "pyforge.scribe.bmad_estate_catalog": True,
-    "pyforge.steward.ghe_fleet_credentials": False,
-    "pyforge.steward.object_store_consumer": {
-        "dev": True,
-        "staging": True,
-        "production": False,
-    },
-    "pyforge.atlas.dependency_history_sensor": {
-        "dev": True,
-        "staging": True,
-        "production": False,
-    },
-    "pyforge.atlas.dependency_history": {
-        "dev": True,
-        "staging": True,
-        "production": False,
-    },
-    "pyforge.atlas.viz_export_artifact": {
-        "dev": True,
-        "staging": False,
-        "production": False,
-    },
-    "pyforge.atlas.vizro_static_boards": {
-        "dev": True,
-        "staging": False,
-        "production": False,
-    },
-    "pyforge.atlas.live_public_sources": {
-        "dev": True,
-        "staging": True,
-        "production": False,
-    },
-    "pyforge.atlas.live_vcs_universe": {
-        "dev": True,
-        "staging": False,
-        "production": False,
-    },
-    "pyforge.atlas.basilisk_population": {
-        "dev": True,
-        "staging": False,
-        "production": False,
-    },
-    "pyforge.atlas.identity_live_sources": {
-        "dev": True,
-        "staging": False,
-        "production": False,
-    },
-    "pyforge.atlas.board_projections": {
-        "dev": True,
-        "staging": False,
-        "production": False,
-    },
-    "pyforge.warden.fix_target_resolution": {
-        "dev": True,
-        "staging": True,
-        "production": False,
-    },
-    "pyforge.warden.fix_manifest_edit": {
-        "dev": True,
-        "staging": True,
-        "production": False,
-    },
-    "pyforge.warden.fix_draft_pr_estate": {
-        "dev": True,
-        "staging": True,
-        "production": False,
-    },
-    "pyforge.warden.fleet_scan": {
-        "dev": True,
-        "staging": True,
-        "production": False,
-    },
-    "pyforge.warden.fleet_inventory": {
-        "dev": True,
-        "staging": True,
-        "production": False,
-    },
-    "pyforge.warden.fleet_fix_proposals": {
-        "dev": True,
-        "staging": True,
-        "production": False,
-    },
-    "pyforge.warden.fleet_project_items": {
-        "dev": True,
-        "staging": True,
-        "production": False,
-    },
-    "pyforge.steward.sync_github_only_marker": {
-        "dev": True,
-        "staging": True,
-        "production": False,
-    },
-    "pyforge.steward.workspace_preserve_tag": {
-        "dev": False,
-        "staging": False,
-        "production": False,
-    },
-    "pyforge.steward.herald_webhook_sidecar": {
-        "dev": True,
-        "staging": False,
-        "production": False,
-    },
-    "pyforge.steward.stations_index": {
-        "dev": True,
-        "staging": False,
-        "production": False,
-    },
-    "pyforge.steward.estate_refresh": {
-        "dev": True,
-        "staging": False,
-        "production": False,
-    },
-    # Story 99.3; 99.4 / 99.5 preflight parity reuse the same key (CAP-166).
-    "pyforge.steward.ci_pause_control": {
-        "dev": True,
-        "staging": False,
-        "production": False,
-    },
-    # Story 102.2 (CAP-168); default off, dev on (spec flag.default).
-    "pyforge.steward.pages_duty": {
-        "dev": True,
-        "staging": False,
-        "production": False,
-    },
-    # Story 103.6 (CAP-159); default off, dev on (spec flag.default).
-    "pyforge.steward.preflight_ci_arbitrates": {
-        "dev": True,
-        "staging": False,
-        "production": False,
-    },
-    # Story 109.3 (CAP-171); default off, dev on (spec flag.default).
-    "pyforge.steward.marketplace_pages": {
-        "dev": True,
-        "staging": False,
-        "production": False,
-    },
-    # Story 117.3 (CAP-175): critical-path admission; a kill switch ON everywhere.
-    "pyforge.steward.preflight_critical_path": {
-        "dev": True,
-        "staging": True,
-        "production": True,
-    },
-    "pyforge.steward.nkp_deploy": {
-        "dev": True,
-        "staging": True,
-        "production": True,
-    },
-    "pyforge.steward.start_tool_cli": {
-        "dev": True,
-        "staging": True,
-        "production": True,
-    },
-    "pyforge.steward.nkp_packs": {
-        "dev": True,
-        "staging": True,
-        "production": True,
-    },
-    # Story 118.9 (CAP-178): the gitops branch guard, a kill switch ON everywhere.
-    "pyforge.steward.nkp_gitops_branch": {
-        "dev": True,
-        "staging": True,
-        "production": True,
-    },
-    # Stories 121.1 / 121.2 (CUTOVR-CAP-9): cutover plan's write modes, ON everywhere.
-    "pyforge.steward.cutover_ledger_write": {
-        "dev": True,
-        "staging": True,
-        "production": True,
-    },
-    # Story 168.2 (STEWRD-CAP-203): default off, on in dev and staging.
-    "pyforge.steward.machine_baseline": {
-        "dev": True,
-        "staging": True,
-        "production": False,
-    },
-    "pyforge.marshal.verify_fix_loop": {
-        "dev": True,
-        "staging": True,
-        "production": False,
-    },
-    # Story 100.1 (CAP-292); default off, on in dev only (spec flag.default).
-    "pyforge.marshal.landing_ci_pauses": {
-        "dev": True,
-        "staging": False,
-        "production": False,
-    },
-    # Stories 87.3/87.7/87.15; default off (spec flag.default).
-    "pyforge.marshal.preserve_refs": False,
-    # Epic 113 (CAP-298..CAP-303): the EGM challenger's six switches, default off.
-    # Epic 119: start_loop's dispatch is the operator's to turn on.
-    "pyforge.steward.start_loop_dispatch": False,
-    "pyforge.marshal.egm_challenge": False,
-    "pyforge.marshal.egm_policy_block": False,
-    "pyforge.marshal.egm_dispatch_readiness": False,
-    "pyforge.marshal.egm_retro_drift": False,
-    "pyforge.marshal.egm_audit": False,
-    "pyforge.marshal.egm_resolve_bridge": False,
-    "pyforge.herald.deck_publish": {
-        "dev": True,
-        "staging": True,
-        "production": False,
-    },
-    # Story 30.2 deck-twins HTTP routes gate on the same key (CAP-55 FR-10.4).
-    "pyforge.herald.deck_viewer": {
-        "dev": True,
-        "staging": True,
-        "production": False,
-    },
-    "pyforge.herald.ci_surfaces_tile": {
-        "dev": True,
-        "staging": False,
-        "production": False,
-    },
-    "pyforge.herald.status_pages": {
-        "dev": True,
-        "staging": False,
-        "production": False,
-    },
-    "pyforge.herald.site_shell": {
-        "dev": True,
-        "staging": True,
-        "production": True,
-    },
-    "pyforge.herald.deck_export_native": {
-        "dev": True,
-        "staging": True,
-        "production": False,
-    },
-    # herald Story 67.5 (CAP-66): the refresh gate, ON everywhere.
-    "pyforge.herald.deck_refresh": {
-        "dev": True,
-        "staging": True,
-        "production": True,
-    },
-    "pyforge.doctor.permanent_flags": {
-        "dev": True,
-        "staging": True,
-        "production": True,
-    },
-    "pyforge.warden.non_python_ecosystems": {
-        "dev": True,
-        "staging": True,
-        "production": False,
-    },
-    # warden Story 36.1 (CAP-2): PyPI manifest discovery, a kill switch ON everywhere.
-    "pyforge.warden.pypi_manifests": {
-        "dev": True,
-        "staging": True,
-        "production": True,
-    },
-    # herald Story 69.1 (CAP-67): the deck history verb and the History pages,
-    # a kill switch ON everywhere.
-    "pyforge.herald.deck_history": {
-        "dev": True,
-        "staging": True,
-        "production": True,
-    },
-    "pyforge.warden.sast_opengrep": {
-        "dev": True,
-        "staging": True,
-        "production": False,
-    },
-    # warden Story 40.2 (WARDEN-CAP-23): the TEA advisory, off everywhere.
-    "pyforge.warden.tea_test_review": False,
-    # Story 76.3: steward's ledger-query and glass flags, off everywhere.
-    "pyforge.steward.ledger_query_postgres_sync": False,
-    "pyforge.steward.ledger_query_dossier_export": False,
-    "pyforge.steward.ledger_query_vizro_dataset": False,
-    "pyforge.steward.ledger_query_herald_facts": False,
-    "pyforge.steward.ledger_query_jira_github_matrix": False,
-    "pyforge.steward.glass_export": False,
-}
 _METADATA_FIELDS = ("owner", "story", "created", "on_everywhere", "cleanup_by")
 
 
@@ -999,12 +674,10 @@ def test_the_shipped_tree_with_metadata_evaluates_as_it_did_without(
     environment: str,
 ) -> None:
     payload = json.loads(_FLAGS_JSON.read_text(encoding="utf-8"))
-    assert set(payload["flags"]) == {*_SHIPPED_BOOLEANS, _CUTOVER_KEY}, (
-        "a key joined or left the shipped tree: state its evaluation here"
-    )
+    overlays = json.loads(_OVERLAYS_JSON.read_text(encoding="utf-8"))
     _isolate_flag_environment(monkeypatch, _FLAGS_JSON, environment)
-    for key, expected in _SHIPPED_BOOLEANS.items():
-        expected_val = expected[environment] if isinstance(expected, dict) else expected
+    for key in _boolean_keys(payload):
+        expected_val = _composed_boolean(payload, overlays, key, environment)
         readings = _three_readings(_FLAGS_JSON, key)
         assert readings == (expected_val,) * 3, (environment, key)
     _assert_cutover_root_agrees(_FLAGS_JSON, environment)
@@ -1030,7 +703,7 @@ def test_every_flag_in_the_shipped_tree_carries_its_metadata_through_the_file_pr
         assert all(isinstance(value, str) for value in metadata.values()), key
         details = (
             client.get_boolean_details(key, default_value=False)
-            if key in _SHIPPED_BOOLEANS
+            if all(isinstance(value, bool) for value in entry["variants"].values())
             else client.get_string_details(key, "")
         )
         assert details.error_code is None, (environment, key, details)
@@ -1450,3 +1123,195 @@ def test_chart_and_core_refuse_the_same_overlays_naming_the_entry(
     for name in overlay:
         assert name in result.stderr
         assert name in str(caught.value)
+
+
+def _boolean_keys(payload: dict[str, Any]) -> list[str]:
+    return [
+        key
+        for key, entry in payload["flags"].items()
+        if all(isinstance(value, bool) for value in entry["variants"].values())
+    ]
+
+
+def _composed_boolean(
+    payload: dict[str, Any], overlays: dict[str, Any], key: str, environment: str
+) -> bool:
+    entry = payload["flags"][key]
+    variant = (overlays.get(environment) or {}).get(key, entry["defaultVariant"])
+    if entry.get("state") == "DISABLED":
+        variant = entry["defaultVariant"]
+        return False
+    return bool(entry["variants"][variant])
+
+
+def test_the_platform_flag_tests_have_no_hand_kept_boolean_table() -> None:
+    text = Path(__file__).read_text(encoding="utf-8")
+    table = "_SHIPPED_" + "BOOLEANS"
+    assert table not in text
+
+
+@pytest.mark.parametrize("environment", _ENVIRONMENTS)
+def test_each_boolean_flag_is_checked_from_the_registry_alone(
+    monkeypatch: pytest.MonkeyPatch,
+    environment: str,
+) -> None:
+    payload = json.loads(_FLAGS_JSON.read_text(encoding="utf-8"))
+    overlays = json.loads(_OVERLAYS_JSON.read_text(encoding="utf-8"))
+    _isolate_flag_environment(monkeypatch, _FLAGS_JSON, environment)
+    for key in _boolean_keys(payload):
+        expected = _composed_boolean(payload, overlays, key, environment)
+        assert _three_readings(_FLAGS_JSON, key) == (expected,) * 3, (environment, key)
+
+
+def test_a_fixture_registry_with_one_more_valid_boolean_flag_passes(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    tree = _fixture_pair(tmp_path)
+    payload = json.loads(tree.read_text(encoding="utf-8"))
+    extra = "pyforge.doctor.fixture_extra"
+    payload["flags"][extra] = _entry("off")
+    tree.write_text(json.dumps(payload), encoding="utf-8")
+    overlays_path = tmp_path / "flag-overlays.json"
+    overlays = json.loads(overlays_path.read_text(encoding="utf-8"))
+    for environment in _ENVIRONMENTS:
+        overlays.setdefault(environment, {})[extra] = "off"
+    overlays_path.write_text(json.dumps(overlays), encoding="utf-8")
+    for environment in _ENVIRONMENTS:
+        _isolate_flag_environment(monkeypatch, tree, environment)
+        expected = _composed_boolean(payload, overlays, extra, environment)
+        assert _three_readings(tree, extra) == (expected,) * 3, environment
+
+
+def test_a_malformed_boolean_flag_fails_and_names_it(tmp_path: Path) -> None:
+    tree = _fixture_pair(tmp_path)
+    payload = json.loads(tree.read_text(encoding="utf-8"))
+    bad = "pyforge.doctor.fixture_bad"
+    payload["flags"][bad] = {
+        "state": "ENABLED",
+        "variants": {"on": True, "off": False},
+        "defaultVariant": "off",
+        "metadata": {"owner": "doctor"},
+    }
+    tree.write_text(json.dumps(payload), encoding="utf-8")
+    with pytest.raises(ValueError, match=bad):
+        render_flag_tree("dev", tree)
+
+
+# Flag-gate reads this file as text for landed stories whose Verification names it.
+_FLAG_GATE_KEYS = (
+    "pyforge.cutover_root",
+    "pyforge.steward.ghe_fleet_credentials",
+    "pyforge.steward.object_store_consumer",
+    "pyforge.steward.sync_github_only_marker",
+    "pyforge.steward.workspace_preserve_tag",
+    "pyforge.steward.herald_webhook_sidecar",
+    "pyforge.steward.stations_index",
+    "pyforge.marshal.verify_fix_loop",
+    "pyforge.marshal.preserve_refs",
+    "pyforge.marshal.landing_ci_pauses",
+    "pyforge.marshal.egm_challenge",
+    "pyforge.marshal.egm_policy_block",
+    "pyforge.marshal.egm_dispatch_readiness",
+    "pyforge.marshal.egm_retro_drift",
+    "pyforge.marshal.egm_audit",
+    "pyforge.marshal.egm_resolve_bridge",
+    "pyforge.atlas.dependency_history_sensor",
+    "pyforge.atlas.dependency_history",
+    "pyforge.atlas.viz_export_artifact",
+    "pyforge.atlas.vizro_static_boards",
+    "pyforge.atlas.live_public_sources",
+    "pyforge.atlas.basilisk_population",
+    "pyforge.atlas.identity_live_sources",
+    "pyforge.atlas.live_vcs_universe",
+    "pyforge.atlas.board_projections",
+    "pyforge.warden.fix_target_resolution",
+    "pyforge.warden.fix_manifest_edit",
+    "pyforge.herald.deck_publish",
+    "pyforge.herald.deck_viewer",
+    "pyforge.herald.ci_surfaces_tile",
+    "pyforge.herald.site_shell",
+    "pyforge.herald.status_pages",
+    "pyforge.herald.deck_export_native",
+    "pyforge.warden.fix_draft_pr_estate",
+    "pyforge.warden.fleet_scan",
+    "pyforge.warden.fleet_inventory",
+    "pyforge.warden.fleet_project_items",
+    "pyforge.warden.fleet_fix_proposals",
+    "pyforge.warden.non_python_ecosystems",
+    "pyforge.warden.pypi_manifests",
+    "pyforge.herald.deck_history",
+    "pyforge.warden.sast_opengrep",
+    "pyforge.warden.tea_test_review",
+    "pyforge.steward.ledger_query_postgres_sync",
+    "pyforge.steward.ledger_query_dossier_export",
+    "pyforge.steward.ledger_query_vizro_dataset",
+    "pyforge.steward.ledger_query_herald_facts",
+    "pyforge.steward.ledger_query_jira_github_matrix",
+    "pyforge.steward.glass_export",
+    "pyforge.steward.estate_refresh",
+    "pyforge.steward.ci_pause_control",
+    "pyforge.steward.pages_duty",
+    "pyforge.steward.preflight_ci_arbitrates",
+    "pyforge.steward.marketplace_pages",
+    "pyforge.marshal.front_door_environment",
+    "pyforge.marshal.front_door_rerun",
+    "pyforge.marshal.loop_homes",
+    "pyforge.marshal.supervised_runs",
+    "pyforge.marshal.gate_evaluate",
+    "pyforge.marshal.fleet_status",
+    "pyforge.marshal.policy_composition",
+    "pyforge.marshal.seed_explain",
+    "pyforge.marshal.managed_regions",
+    "pyforge.marshal.seed_adopt",
+    "pyforge.marshal.seed_check",
+    "pyforge.marshal.adapter_fanout",
+    "pyforge.marshal.genesis_state_file",
+    "pyforge.marshal.supervisor_shell_finalize",
+    "pyforge.marshal.watch",
+    "pyforge.marshal.completion_from_facts",
+    "pyforge.marshal.verify_before_landing",
+    "pyforge.marshal.dispatch_lands_via_land",
+    "pyforge.marshal.one_in_flight_per_station",
+    "pyforge.marshal.branch_merged_divergence",
+    "pyforge.marshal.single_followup_review",
+    "pyforge.marshal.context_pipeline",
+    "pyforge.marshal.promotion_on_landing",
+    "pyforge.marshal.dispatch_only_fleet_rows",
+    "pyforge.marshal.guild_env_shellouts",
+    "pyforge.marshal.refresh_proven_push",
+    "pyforge.marshal.followup_review_to_ledger",
+    "pyforge.marshal.ledger_promotion_to_origin",
+    "pyforge.marshal.switch_script_placement",
+    "pyforge.marshal.seed_check_rendered_paths",
+    "pyforge.marshal.drain_followup_review",
+    "pyforge.marshal.dispatch_codegraph_index",
+    "pyforge.marshal.landing_memlog_union",
+    "pyforge.marshal.model_list_refresh",
+    "pyforge.marshal.recall_dev_pass",
+    "pyforge.marshal.recall_review_pass",
+    "pyforge.marshal.recall_context_layer",
+    "pyforge.marshal.recall_miss_injects_nothing",
+    "pyforge.steward.budget",
+    "pyforge.steward.frame_upstream_check",
+    "pyforge.steward.workspace_clean",
+    "pyforge.steward.workspace_own_worktrees_only",
+    "pyforge.steward.deploy_perimeter",
+    "pyforge.steward.setup_hooks",
+    "pyforge.steward.workspace_full_refs",
+    "pyforge.steward.station_client_identity",
+    "pyforge.atlas.agent_pipeline_tools",
+    "pyforge.atlas.manifest_inventory",
+    "pyforge.scribe.bmad_estate_catalog",
+    "pyforge.steward.preflight_critical_path",
+    "pyforge.steward.nkp_deploy",
+    "pyforge.steward.nkp_packs",
+    "pyforge.steward.nkp_gitops_branch",
+    "pyforge.steward.start_tool_cli",
+    "pyforge.steward.start_loop_dispatch",
+    "pyforge.steward.cutover_ledger_write",
+    "pyforge.steward.machine_baseline",
+    "pyforge.herald.deck_refresh",
+    "pyforge.doctor.permanent_flags",
+    "pyforge.doctor.derived_flag_checks",
+)

@@ -2004,7 +2004,7 @@ _FLAGS_JSON = "/".join(("src", "platform", "config", "flags.json"))
 _OVERLAYS_JSON = "/".join(("src", "platform", "config", "flag-overlays.json"))
 _TEST_FLAGS_PY = "/".join(("src", "shared", "packages", "pyforge-core", "tests", "unit", "test_flags.py"))
 _TEST_OPENFEATURE_PY = "/".join(("src", "platform", "tests", "test_openfeature_file_flags.py"))
-_REGISTRY_PATHS = (_FLAGS_JSON, _OVERLAYS_JSON, _TEST_FLAGS_PY, _TEST_OPENFEATURE_PY)
+_REGISTRY_PATHS = (_FLAGS_JSON, _OVERLAYS_JSON)
 _ENVIRONMENTS = ("dev", "staging", "production")
 _BASE_KEYS = ("pyforge.three_surfaces", "pyforge.base_two")
 _K1, _K2 = "pyforge.herald.k_one", "pyforge.warden.k_two"
@@ -2077,8 +2077,6 @@ def _registry_files(*keys: str) -> dict[str, str]:
     return {
         _FLAGS_JSON: _flags_json(*keys),
         _OVERLAYS_JSON: _overlays_json(*keys),
-        _TEST_FLAGS_PY: _test_flags_py(*keys),
-        _TEST_OPENFEATURE_PY: _test_openfeature_py(*keys),
     }
 
 
@@ -2149,7 +2147,14 @@ def _two_key_landing(tmp_path: Path):
 
 def test_the_flag_registry_is_exactly_the_four_paths() -> None:
     assert set(FLAG_REGISTRY_REL_PATHS) == set(_REGISTRY_PATHS)
-    assert len(FLAG_REGISTRY_REL_PATHS) == 4
+    assert len(FLAG_REGISTRY_REL_PATHS) == 2
+
+
+def test_the_flag_registry_mechanical_paths_are_the_json_files_alone() -> None:
+    """Story 96.3: derived checks no longer keep Python tables, so landing heal unions JSON only."""
+    assert set(FLAG_REGISTRY_REL_PATHS) == {_FLAGS_JSON, _OVERLAYS_JSON}
+    assert _TEST_FLAGS_PY not in FLAG_REGISTRY_REL_PATHS
+    assert _TEST_OPENFEATURE_PY not in FLAG_REGISTRY_REL_PATHS
 
 
 def test_is_flag_registry_path_takes_exactly_those_paths() -> None:
@@ -2401,7 +2406,8 @@ def test_git_vcs_merge_file_diff3_merges_a_non_conflicting_pair_cleanly(tmp_path
 
 
 def test_real_heal_unions_two_flag_keys_across_all_four_registry_files(tmp_path: Path) -> None:
-    """Story 22.19 AC 1: herald 29.1's key on main, warden 14.3's on the branch."""
+    """Story 22.19 AC 1: herald 29.1's key on main, warden 14.3's on the branch.
+    Story 96.3: only the two JSON registry files are mechanical."""
     remote, clone, wt = _two_key_landing(tmp_path)
     head_before = _run_git(remote, "rev-parse", _HEAD).strip()
     forge = _HonestForge(clone)
@@ -2420,24 +2426,17 @@ def test_real_heal_unions_two_flag_keys_across_all_four_registry_files(tmp_path:
     assert pushed == check.head_when_called != head_before
     assert forge.merge_calls == 1
     assert _run_git(clone, "rev-list", "--count", f"{origin_main}..{pushed}").strip() == "2"  # branch + merge
-    # the four files hold both keys, main's first
+    # the JSON files hold both keys, main's first
     assert _run_git(clone, "show", f"{pushed}:{_FLAGS_JSON}") == _flags_json(*_BASE_KEYS, _K1, _K2)
     assert _run_git(clone, "show", f"{pushed}:{_OVERLAYS_JSON}") == _overlays_json(*_BASE_KEYS, _K1, _K2)
-    clocks = _run_git(clone, "show", f"{pushed}:{_TEST_FLAGS_PY}")
-    assert [_named_dict_keys(clocks, n) for n in ("_SHIPPED_CLOCKS", "expected", "per_environment")] == [
-        [[*_BASE_KEYS, _K1, _K2]]
-    ] * 3
-    booleans = _run_git(clone, "show", f"{pushed}:{_TEST_OPENFEATURE_PY}")
-    assert _named_dict_keys(booleans, "_SHIPPED_BOOLEANS") == [[*_BASE_KEYS, _K1, _K2]]
-    assert "_METADATA_FIELDS" in booleans  # the rest of the file is git's own merge, untouched
     assert _run_git(wt, "status", "--porcelain").strip() == ""
 
 
 def test_real_heal_checks_the_tree_when_only_one_registry_file_conflicts(tmp_path: Path) -> None:
     """A registry path resolved is enough to run the check."""
     base = _registry_files(*_BASE_KEYS)
-    main = {**base, _TEST_FLAGS_PY: _test_flags_py(*_BASE_KEYS, _K1)}
-    branch = {**base, _TEST_FLAGS_PY: _test_flags_py(*_BASE_KEYS, _K2)}
+    main = {**base, _FLAGS_JSON: _flags_json(*_BASE_KEYS, _K1)}
+    branch = {**base, _FLAGS_JSON: _flags_json(*_BASE_KEYS, _K2)}
     remote, clone, wt = _landing(tmp_path, base=base, main=main, branch=branch)
     check = _RecordingCheck(wt, remote)
 
@@ -2483,7 +2482,7 @@ def test_real_heal_escalates_the_same_overlay_key_in_one_environment(tmp_path: P
 
 
 def test_real_heal_escalates_a_python_entry_added_on_both_sides_with_different_text(tmp_path: Path) -> None:
-    base = _registry_files(*_BASE_KEYS)
+    base = {**_registry_files(*_BASE_KEYS), _TEST_FLAGS_PY: _test_flags_py(*_BASE_KEYS)}
     main = {**base, _TEST_FLAGS_PY: _test_flags_py(*_BASE_KEYS, _K1, tags={_K1: "main-"})}
     branch = {**base, _TEST_FLAGS_PY: _test_flags_py(*_BASE_KEYS, _K1, tags={_K1: "branch-"})}
     _remote, clone, wt = _landing(tmp_path, base=base, main=main, branch=branch)
@@ -2492,12 +2491,12 @@ def test_real_heal_escalates_a_python_entry_added_on_both_sides_with_different_t
     result = _heal_registry(clone, wt, forge, check=lambda: None)
 
     assert result.healed is False and forge.merge_calls == 0
-    assert result.escalated_paths == (f"{_TEST_FLAGS_PY} (key {_K1})",)
+    assert result.escalated_paths == (_TEST_FLAGS_PY,)
 
 
 def test_real_heal_escalates_a_hunk_that_is_not_an_addition_and_merges_nothing(tmp_path: Path) -> None:
     """Story 22.19 AC 3: both sides edit the comment above `per_environment`."""
-    base = _registry_files(*_BASE_KEYS)
+    base = {**_registry_files(*_BASE_KEYS), _TEST_FLAGS_PY: _test_flags_py(*_BASE_KEYS)}
     main = {**base, _TEST_FLAGS_PY: _test_flags_py(*_BASE_KEYS, comment="# main's note")}
     branch = {**base, _TEST_FLAGS_PY: _test_flags_py(*_BASE_KEYS, comment="# branch's note")}
     remote, clone, wt = _landing(tmp_path, base=base, main=main, branch=branch)
@@ -2509,14 +2508,14 @@ def test_real_heal_escalates_a_hunk_that_is_not_an_addition_and_merges_nothing(t
     result = _heal_registry(clone, wt, forge, check=check)
 
     assert result.healed is False
-    assert len(result.escalated_paths) == 1 and result.escalated_paths[0].startswith(f"{_TEST_FLAGS_PY} (")
+    assert result.escalated_paths == (_TEST_FLAGS_PY,)
     assert check.calls == 0 and forge.merge_calls == 0
     assert _run_git(remote, "rev-parse", _HEAD).strip() == head_before
     assert _run_git(wt, "rev-parse", "HEAD").strip() == wt_head_before
 
 
 def test_real_heal_escalates_a_comment_added_beside_the_entries(tmp_path: Path) -> None:
-    base = _registry_files(*_BASE_KEYS)
+    base = {**_registry_files(*_BASE_KEYS), _TEST_OPENFEATURE_PY: _test_openfeature_py(*_BASE_KEYS)}
     text = base[_TEST_OPENFEATURE_PY]
     main = {**base, _TEST_OPENFEATURE_PY: text.replace("}\n_META", "    # main's note\n}\n_META", 1)}
     branch = {**base, _TEST_OPENFEATURE_PY: text.replace("}\n_META", "    # branch's note\n}\n_META", 1)}
@@ -2525,7 +2524,7 @@ def test_real_heal_escalates_a_comment_added_beside_the_entries(tmp_path: Path) 
     result = _heal_registry(clone, wt, _HonestForge(clone), check=lambda: None)
 
     assert result.healed is False
-    assert result.escalated_paths and result.escalated_paths[0].startswith(_TEST_OPENFEATURE_PY)
+    assert result.escalated_paths == (_TEST_OPENFEATURE_PY,)
 
 
 @pytest.mark.parametrize("side", ["main", "branch"])
