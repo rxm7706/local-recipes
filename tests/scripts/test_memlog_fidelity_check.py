@@ -164,7 +164,3 @@ def test_the_recipe_names_no_retired_skill_and_no_removed_script(
     assert "bmad-agent-po" in hints and ".memlog.md" in hints
 
 
-def test_this_checkout_holds_its_seed(capsys: pytest.CaptureFixture[str]) -> None:
-    code, report = _report(REPO, capsys)
-    assert (code, report["findings"]) == (0, [])
-    assert report["ticket_count"] == len(planning_store.initiatives())

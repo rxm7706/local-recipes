@@ -39,8 +39,8 @@ yaml = pytest.importorskip("yaml")
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
-import ad_citation_check as m  # noqa: E402  (sys.path must be set up first)
-from pyforge.core import planning_store  # noqa: E402  (ad_citation_check puts pyforge-core on sys.path)
+import ad_citation_check as m
+from pyforge.core import planning_store
 
 MAP = "docs/foundry/capability-id-map.yaml"
 
@@ -568,7 +568,7 @@ def test_the_folds_repair_and_write_map_keep_the_dated_forms_and_rewrite_no_date
     """Run on a scratch tree. The forms live in ``dated_forms``, outside every row's ``cited_as``: ``--repair`` reads
     only ``cited_as`` and ``write_map`` keeps the head of the map. The control plants the same forms into
     ``cited_as``, where the review found ``--repair`` rewrites the dated records that hold them."""
-    import bmad_v7_fold as fold  # noqa: PLC0415  (scripts/ is on sys.path above)
+    import bmad_v7_fold as fold
 
     steward = planning_store.initiative_dir(unifying, "steward")
     plan = steward / "tickets" / "epic-x" / "tickets" / "story-y-plan.md"
@@ -771,3 +771,21 @@ def test_the_two_kernel_packages_are_homed_in_marshals_project() -> None:
 def test_the_committed_baseline_holds_no_source_row() -> None:
     known = json.loads((REPO_ROOT / "scripts" / ".ad-citation-baseline.json").read_text(encoding="utf-8"))["known"]
     assert [row for row in known if "src/shared/packages" in row] == []
+
+
+def test_a_planted_form_of_before_the_move_fails(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Story 246.1: cap_citation_check folds into this detector, so a planted old form fails here."""
+    tests_dir = str(Path(__file__).resolve().parent)
+    if tests_dir not in sys.path:
+        sys.path.insert(0, tests_dir)
+    from test_cap_citation_check import PAGE, PLANTED, _repo
+
+    root = _repo(tmp_path, {PAGE: PLANTED})
+    monkeypatch.setattr(m, "ROOT", root)
+    monkeypatch.setattr(sys, "argv", ["ad_citation_check.py"])
+    code = m.main()
+    out = capsys.readouterr().out
+    assert code == 1, out
+    assert "form of before the move" in out

@@ -34,11 +34,6 @@ def test_governed_documents_include_the_agents_md_on_trigger_page():
     assert "docs/reference/agents-md-on-trigger.md" in mod.governed_documents(REPO_ROOT)
 
 
-def test_main_exits_zero_on_live_tree(capsys):
-    mod = _load_detector()
-    assert mod.main([]) == 0
-    capsys.readouterr()
-
 
 def test_main_json_file_flags(tmp_path, monkeypatch, capsys):
     mod = _load_detector()

@@ -238,6 +238,3 @@ def test_cannot_judge_outside_a_git_work_tree(
     assert "cannot judge" in capsys.readouterr().err
 
 
-def test_the_check_exits_0_on_this_checkout(capsys: pytest.CaptureFixture[str]) -> None:
-    code, out = _run(REPO_ROOT, capsys)
-    assert code == 0, "\n".join(out[-20:])

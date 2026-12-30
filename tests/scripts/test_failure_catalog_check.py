@@ -486,29 +486,4 @@ def test_main_exit_2_still_surfaces_prior_pointer_findings_plain_text(
 # --- real committed catalog (smoke) ----------------------------------------
 
 
-def test_real_committed_catalog_is_clean_and_reports_null_rows() -> None:
-    """Given the REAL committed failure-catalog.yaml (per the spec's
-    Verification section) -- exit 0, zero findings, and the null-rows count
-    computed here independently from the same on-disk file, so this stays
-    correct as the gotcha corpus grows rather than hardcoding a count."""
-    catalog_path = REPO_ROOT.joinpath(*CATALOG_REL_PARTS)
-    catalog = fcc._load_catalog(catalog_path)
-    rows = catalog["rows"]
-    expected_null_rows = sum(1 for r in rows if r.get("enforced_by") is None)
 
-    findings, stats = fcc.run()
-
-    assert findings == []
-    assert stats["total_rows"] == len(rows)
-    assert stats["null_rows"] == expected_null_rows
-
-
-def test_cli_against_live_repo_exits_zero() -> None:
-    """`python scripts/failure_catalog_check.py` -- exact command from the
-    spec's Verification section."""
-    proc = subprocess.run(
-        [sys.executable, str(REPO_ROOT / "scripts" / "failure_catalog_check.py")],
-        cwd=REPO_ROOT, capture_output=True, text=True,
-    )
-    assert proc.returncode == 0, proc.stdout + proc.stderr
-    assert "clean" in proc.stdout

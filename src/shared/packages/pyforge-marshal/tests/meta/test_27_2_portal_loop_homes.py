@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 import pytest
-from pyforge.testing_kit import changed_paths_since, pyforge_import_offenders
+from pyforge.testing_kit import changed_paths_since
 
 # Story 116.2 (MARSHL-CAP-305): this module reads the repository outside this package, so it runs in
 # the live-tree half; it finds the repository root when a test runs, never at import, so the module imports off
@@ -115,9 +115,3 @@ def test_diff_does_not_add_bmad_loop_ingest():
         if rel.endswith(".py") and "supervisor" in rel and "src/platform" in rel:
             offenders.append(rel)
     assert not offenders, f"bmad-loop ingest appeared: {offenders}"
-
-
-def test_src_platform_diff_has_no_pyforge_import():
-    root = _repo_root()
-    changed = changed_paths_since(root, pathspec="src/platform")
-    assert not pyforge_import_offenders(changed, root)

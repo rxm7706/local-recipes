@@ -40,7 +40,7 @@ key built by an f-string is not derived, so the rows below that the scan cannot 
 also not derived.
 
 A literal that names a module is dropped from the flag-key scan even where the same string is also a flag key:
-`pyforge.steward.budget`, `pyforge.steward.machine_baseline`, `pyforge.steward.marketplace_pages` and `pyforge.steward.pages_duty` are modules and keys at
+`pyforge.steward.budget`, `pyforge.steward.machine_baseline`, `pyforge.steward.marketplace_pages`, `pyforge.steward.narrowed_gates` and `pyforge.steward.pages_duty` are modules and keys at
 once, and only the flag tree's ownership rule (their `pyforge.steward.*` namespace) brings them in. A key outside
 steward's namespace whose string is a listed module path would be missed by both. The test reds when a literal it
 drops this way is a key of the flag tree and this paragraph does not name it.
@@ -205,6 +205,7 @@ staging) whose value differs from it; production differs from no default here. A
 | `pyforge.steward.ledger_query_postgres_sync` | off | `sprint_ledger_query.py` (`--sync-postgres`) | STEWRD-CAP-147 |
 | `pyforge.steward.ledger_query_vizro_dataset` | off | `sprint_ledger_query.py` (`--format atlas-dataset`) | STEWRD-CAP-147 |
 | `pyforge.steward.marketplace_pages` | off; dev on | `marketplace_pages.py` (the marketplace Pages index; `--flag-env` hands it to `pages.yml`) | STEWRD-CAP-171 |
+| `pyforge.steward.narrowed_gates` | on (kill switch) | `narrowed_gates.py` (duplicate and finished gates still run when off) | STEWRD-CAP-223 |
 | `pyforge.steward.nkp_deploy` | on (kill switch) | `cli.py`, `deploy_nic.py` (`steward deploy nic`) | STEWRD-CAP-176 |
 | `pyforge.steward.nkp_gitops_branch` | on (kill switch) | `deploy_nic.py` (every `steward deploy nic` action on a `repository.existing` config) | STEWRD-CAP-178 |
 | `pyforge.steward.nkp_packs` | on (kill switch) | `deploy_nic_packs.py` (the pack step of `steward deploy nic up`) | STEWRD-CAP-177 |

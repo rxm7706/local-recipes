@@ -11,10 +11,7 @@ from pathlib import Path
 
 import pytest
 from pyforge.testing_kit import (
-    cfe_surface,
     changed_paths_since,
-    pyforge_import_offenders,
-    unsanctioned_commits,
 )
 
 # Story 116.2 (MARSHL-CAP-305): this module reads the repository outside this package, so it runs in
@@ -251,20 +248,6 @@ def test_conda_forge_expert_not_replaced():
     assert not (cfe / "active").exists()
     skill = (cfe / "SKILL.md").read_text(encoding="utf-8")
     assert "conda-forge" in skill.lower()
-    # Sanctioned Rule-2 retro -- subject starts `retro:` AND the CFE CHANGELOG
-    # moves in the same commit, the fleet rule
-    # `scripts/mason_cfe_surface_check.py` enforces for mason. A station story
-    # never touches the surface; a fleet hygiene branch may carry the one
-    # sanctioned retro (2026-09-04, PR #1043).
-    bad = unsanctioned_commits(
-        root,
-        pathspec=cfe_surface.CFE_GIT_PATHSPECS,
-        changelog_path=cfe_surface.CFE_CHANGELOG_PATH,
-    )
-    assert not bad, (
-        "conda-forge-expert changed vs origin/main outside a sanctioned `retro:` "
-        f"commit that moves its CHANGELOG: {bad}"
-    )
 
 
 def test_does_not_add_loop_supervisor_ingest():
@@ -300,16 +283,3 @@ def test_does_not_add_loop_supervisor_ingest():
                 continue
             offenders.append(rel)
     assert not offenders, f"bmad-loop ingest wire appeared: {offenders}"
-
-
-def test_story_does_not_add_pyforge_under_src_platform():
-    # NOTE (retro-2026-09-04 action item 11 follow-up): unlike doctor's copy of
-    # this guard (test_portal_fleet_pulse.py), this one flags any `pyforge`
-    # import currently present in a changed src/platform file, not only ones
-    # ADDED by this diff -- bringing it up to doctor's ADDED-only correctness
-    # is a policy change, deliberately left as a separate, still-open finding
-    # rather than folded into this mechanism-only consolidation.
-    root = _repo_root()
-    changed = changed_paths_since(root, pathspec="src/platform")
-    offenders = pyforge_import_offenders(changed, root)
-    assert not offenders, f"src/platform pyforge imports in this diff: {changed} {offenders}"

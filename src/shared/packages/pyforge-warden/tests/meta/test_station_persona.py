@@ -7,7 +7,6 @@ import re
 from pathlib import Path
 
 import pytest
-from pyforge.testing_kit import changed_paths_since, pyforge_import_offenders
 
 # Story 27.1: reads .agents/skills and the git diff of the repository -- the live-tree half.
 pytestmark = pytest.mark.live_tree
@@ -281,13 +280,6 @@ def test_conda_forge_expert_not_replaced():
     assert (cfe / "SKILL.md").is_file()
     assert not (cfe / "metadata.json").exists()
     assert not (cfe / "active").exists()
-
-
-def test_story_does_not_add_pyforge_under_src_platform():
-    root = _repo_root()
-    changed = changed_paths_since(root, pathspec="src/platform")
-    offenders = pyforge_import_offenders(changed, root)
-    assert not offenders, f"src/platform pyforge imports in this diff: {changed} {offenders}"
 
 
 # Steward Story 165.6: the persona's activation is v7's. The customization call passes `--project-root` and the
