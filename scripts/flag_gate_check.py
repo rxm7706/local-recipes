@@ -1006,9 +1006,8 @@ def judge_spec_env_defaults(
     entry = flags[key]
     if not isinstance(entry, dict):
         return []
-    if flag_rule.permanent_class_enabled(flags, overlays) and (
-        flag_rule.is_permanent_tree_flag(entry)
-        or flag_rule.is_permanent_story_cleanup(block.get("cleanup"))
+    if flag_rule.permanent_class_enabled(flags, overlays) and flag_rule.is_permanent_tree_flag(
+        entry
     ):
         return []
     station = station_of(rel)

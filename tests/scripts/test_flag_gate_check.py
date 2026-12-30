@@ -2406,6 +2406,40 @@ def test_a_done_spec_with_permanent_cleanup_and_a_live_mismatch_has_no_env_findi
     assert "flag-default-env-mismatch" not in _kinds(payload)
 
 
+def test_an_ordinary_tree_flag_with_a_story_permanent_cleanup_still_gets_env_mismatch(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    """DOCTOR-CAP-124 mismatch exempts a permanent tree flag, not a Story cleanup that starts with permanent."""
+    root = _landed_root(tmp_path, key=PERMANENT_KEY)
+    entry = _boolean_flag_entry(PERMANENT_KEY, on_everywhere="2026-12-01")
+    entry["metadata"]["cleanup_by"] = "2027-03-01"
+    _patch_tree_flag(root, PERMANENT_KEY, entry)
+    _install_permanent_switch(root, on=True)
+    _write_overlays(
+        root,
+        {
+            "dev": {PERMANENT_KEY: "on", PERMANENT_SWITCH: "on"},
+            "staging": {PERMANENT_KEY: "on", PERMANENT_SWITCH: "on"},
+            "production": {PERMANENT_KEY: "on", PERMANENT_SWITCH: "on"},
+        },
+    )
+    rel = _spec(
+        root,
+        _permanent_flag_block(),
+        name="spec-1-1-landed.md",
+        status="done",
+        body=_verification("tests/test_flagged.py"),
+    )
+
+    rc, payload = _tree_json(root, capsys)
+
+    assert rc == 1
+    env = [f for f in payload["findings"] if f["kind"] == "flag-default-env-mismatch"]
+    assert len(env) == 1
+    assert env[0]["path"] == rel
+    assert env[0]["key"] == PERMANENT_KEY
+
+
 def test_an_overdue_ordinary_flag_still_gets_flag_clock_overdue_with_the_switch_on(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ):

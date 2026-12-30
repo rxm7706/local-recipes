@@ -210,6 +210,8 @@ def test_metadata_cleanup_by_permanent_is_a_permanent_tree_flag():
     assert flag_rule.is_permanent_story_cleanup(
         "permanent, no cleanup clock (decision 1 of 2026-12-29)"
     )
+    assert flag_rule.is_permanent_story_cleanup("permanent")
+    assert not flag_rule.is_permanent_story_cleanup("permanently-later")
 
 
 @pytest.mark.parametrize(

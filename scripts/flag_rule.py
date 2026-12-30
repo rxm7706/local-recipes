@@ -534,9 +534,23 @@ PERMANENT_CLASS_FLAG = "pyforge.doctor.permanent_flags"
 METADATA_CLEANUP_PERMANENT = "permanent"
 
 
+STORY_CLEANUP_PERMANENT = "permanent, no cleanup clock (decision 1 of 2026-12-29)"
+
+
 def is_permanent_story_cleanup(value: Any) -> bool:
-    """True when a story ``flag.cleanup`` declares the permanent class (decision 1 of 2026-12-29)."""
-    return isinstance(value, str) and value.strip().lower().startswith("permanent")
+    """True when a story ``flag.cleanup`` declares the permanent class (decision 1 of 2026-12-29).
+
+    The documented value matches, as does a cleanup whose first token is exactly ``permanent``
+    followed by a comma or the end of the string. A cleanup that merely starts with those letters
+    (``permanently-later``) is not the permanent class.
+    """
+    if not isinstance(value, str):
+        return False
+    text = value.strip()
+    if text.lower() == STORY_CLEANUP_PERMANENT:
+        return True
+    lowered = text.lower()
+    return lowered == "permanent" or lowered.startswith("permanent,")
 
 
 def is_permanent_tree_flag(entry: object) -> bool:
