@@ -1,0 +1,59 @@
+# Gate registry (doctor Story 96.4, DOCTOR-CAP-124).
+# Each row maps one gate to one binary switch pyforge.<owner>.gate.<name>.
+# Cross-station gates use pyforge.guild.gate.<name>. protected = true marks
+# the operator-only set. Wiring each gate is steward Epic 245.
+
+[[gate]]
+name = "flag_gate_check"
+key = "pyforge.guild.gate.flag_gate"
+protected = true
+
+[[gate]]
+name = "ledger-regression"
+key = "pyforge.guild.gate.ledger_regression"
+protected = true
+
+[[gate]]
+name = "writer-lock"
+key = "pyforge.doctor.gate.writer_lock"
+protected = true
+
+[[gate]]
+name = "record_loss_check"
+key = "pyforge.guild.gate.record_loss_check"
+protected = true
+
+[[gate]]
+name = "secret_scans"
+key = "pyforge.guild.gate.secret_scans"
+protected = true
+
+[[gate]]
+name = "lint-types"
+key = "pyforge.guild.gate.lint_types"
+protected = true
+
+[[gate]]
+name = "station_suites"
+key = "pyforge.guild.gate.station_suites"
+protected = true
+
+[[gate]]
+name = "marshal_verification"
+key = "pyforge.marshal.gate.verification"
+protected = true
+
+[[gate]]
+name = "marshal_failed_review"
+key = "pyforge.marshal.gate.failed_review"
+protected = true
+
+[[gate]]
+name = "marshal_red_ci"
+key = "pyforge.marshal.gate.red_ci"
+protected = true
+
+[[gate]]
+name = "session_denials"
+key = "pyforge.guild.gate.session_denials"
+protected = true

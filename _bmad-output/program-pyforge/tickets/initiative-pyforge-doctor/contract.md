@@ -171,6 +171,7 @@ registered runner (canopy:AD-24).
 | `pyforge.doctor.permanent_flags` | `permanent_flags.py` | `read_boolean` |
 | `pyforge.doctor.multi_key_flags` | `multi_key_flags.py` | `read_boolean` |
 | `pyforge.doctor.derived_flag_checks` | `derived_flag_checks.py` | `read_boolean` |
+| `pyforge.doctor.gate_flag_reader` | `gate_flag_reader.py` | `read_boolean` |
 
 ## Environment variables
 
@@ -409,10 +410,10 @@ except warden's engines through the one declared relay (`tests/meta/test_source_
 | `pyforge.core.published_loop` | required, function-local | `sources/marshal.py` | `fetch_story_tasks`: the published loop's run state for `story-status` |
 | `pyforge.core.roster` | required | `sources/chain.py`, `sources/one_chain.py` | `STATIONS` |
 | `pyforge.core.cutover_root` | required | `sources/capability_ledger.py`, `sources/writer_lock.py` | `root_of_record`, `LOCAL_DEV_RELATIVE`, `CutoverRootError` (spec-pyforge-core:CORE-CAP-13) |
-| `pyforge.core.flags` | required | `sources/writer_lock.py` | `OVERLAYS_FILE_NAME`, a file name; no flag is read |
+| `pyforge.core.flags` | required | `sources/writer_lock.py`, `permanent_flags.py`, `multi_key_flags.py`, `derived_flag_checks.py`, `gate_flag_reader.py` | `OVERLAYS_FILE_NAME` in `writer_lock.py`; `read_boolean` for the Story 96 flags; `current_environment` for the gate reader |
 | `pyforge.core` | required | `sources/store.py` | `planning_store` (`initiatives`, `initiative_dir`, `execution_dir`, `store_root`, `PlanningStoreError`) and `ticket_tree` (`read_statuses`, `TicketTreeError`; never a call that runs the ticket script): the planning store's one resolver and its file reader (marshal Story 139.1), wrapped by the store adapter every source reads the ticket tree through (DOCTOR-CAP-104) |
 | `pyforge.core.planning_store` | required | `sources/ledger.py`, `sources/marshal.py`, `bare_merge.py` (function-local) | `PlanningStoreError`: an initiative the resolver does not know, met through the store adapter's handed paths (doctor Story 83.5) |
-| `pyforge.core.errors` | required | `sources/deck_currency.py`, `sources/id_mint_collision.py`, `sources/store.py`, `sources/ticket_trace.py` | `PyforgeError`: the root of `deck_currency`'s `_Unavailable`, of `id_mint_collision`'s `_Unevaluable`, of the store adapter's `StoreUnavailable` and of `ticket_trace`'s `_Unreadable` (spec-pyforge-core:CORE-CAP-5, one exception root) |
+| `pyforge.core.errors` | required | `gate_flag_reader.py`, `sources/deck_currency.py`, `sources/id_mint_collision.py`, `sources/store.py`, `sources/ticket_trace.py` | `PyforgeError`: the root of `gate_flag_reader`'s `GateSwitchError`, of `deck_currency`'s `_Unavailable`, of `id_mint_collision`'s `_Unevaluable`, of the store adapter's `StoreUnavailable` and of `ticket_trace`'s `_Unreadable` (spec-pyforge-core:CORE-CAP-5, one exception root) |
 | `pyforge.core.atomic_write` | required | `actuators/flag_kill_switch.py` | `atomic_write_text`: the flag tree replaced in one step at its resolved path, its mode kept (DOCTOR-CAP-96; spec-pyforge-core:CORE-CAP-2) |
 | `pyforge.warden.engines` | optional (`gate` extra), function-local | `sources/warden.py` | `run_doctor_checks` and its `DoctorCheck` rows; absent, one FAIL `pyforge-warden` |
 | `django_pyforge.flags` | optional, function-local | `__main__.py` | `resolve_tree_path` for `doctor flags kill-switch` without `--flags-path` |
