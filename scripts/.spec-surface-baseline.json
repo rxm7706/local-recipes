@@ -868,7 +868,7 @@
    "tests/scripts/test_record_loss_check.py": "dcbe1b795dd28fe101ebeed44018ed1e756281da",
    "tests/scripts/test_story_covers_check.py": "fb094a3e895a1c61199000b8195a601aedfbdde3"
   },
-  "memlog": "916a7062a28d76bd1145222da81287f0e6fe5e57"
+  "memlog": "35fc25ccfbc23b8d1ac66188e26bf963e7f04f11"
  },
  "guild/coverage-gate-independence": {
   "files": {
@@ -6592,7 +6592,7 @@
    "src/shared/packages/pyforge-steward/tests/meta/test_skf_steward_skill.py": "0639edd9d761cf036cfa0027976efb0f181d962e",
    "src/shared/packages/pyforge-steward/tests/meta/test_skill_path_filters.py": "14d99421274036f0d2f0a1d12fa4686ee580be8e",
    "src/shared/packages/pyforge-steward/tests/meta/test_station_persona.py": "525f6f5aecbc0b6a2f2e3bb5d50c22b911babf22",
-   "src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py": "6be2d15c8bdeec8b9744eab30c5693dd8a2bb547",
+   "src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py": "93d982e43bd196ab86eb32e62041cf1a723ee6e7",
    "src/shared/packages/pyforge-steward/tests/meta/test_stations_index_boundaries.py": "e8a07719b7390dc55507eadc5b93c9da4745dbd0",
    "src/shared/packages/pyforge-steward/tests/meta/test_steward_persona.py": "cd959d83ed52aa0e87d4753d7db1d2f6cf8b9edd",
    "src/shared/packages/pyforge-steward/tests/meta/test_steward_single_flag_tree.py": "5d8d08af8b2208cfa79006a39233a49a91a090f6",
@@ -6778,7 +6778,7 @@
    "src/shared/packages/pyforge-steward/tests/unit/test_derived_registries.py": "ceb8921229ac03960b066b86a8d35d01848e2ccf",
    "src/shared/packages/pyforge-steward/tests/unit/test_derived_registries_flag.py": "cadc2644fdff1229389233de4c57caeff55418b0"
   },
-  "memlog": "752d58964cc2fdaf0a974f1bb5d89d6b697c324e"
+  "memlog": "2f747e6f90e428b99e6fa47e72453d4c2186ecba"
  },
  "steward/pyforge-unifying-strategy": {
   "files": {
