@@ -2003,9 +2003,15 @@ def test_mutation_a_listed_flag_key_is_neither_missing_nor_stale(modules: dict[s
     text, key, reader = _FLAG_FORMS["aliased-import"]
     facts = _code_facts(_with_synthetic(modules, text))
     listed = _contract_facts(
-        f"## Feature-flag keys\n\n| Key | Module | Reader |\n|---|---|---|\n| `{key}` | `{_SYNTHETIC}` | `{reader}` |\n"
+        "## Feature-flag keys\n\n"
+        "| Key | Module | Reader |\n|---|---|---|\n"
+        f"| `{key}` | `{_SYNTHETIC}` | `{reader}` |\n"
+        "| `pyforge.doctor.permanent_flags` | `permanent_flags.py` | `read_boolean` |\n"
     )
-    assert listed.flag_keys == {(key, _SYNTHETIC, reader)}
+    assert listed.flag_keys == {
+        (key, _SYNTHETIC, reader),
+        ("pyforge.doctor.permanent_flags", "permanent_flags.py", "read_boolean"),
+    }
     assert _diff("Feature-flag keys", facts.flag_keys, listed.flag_keys) == []
 
 
