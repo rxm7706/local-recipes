@@ -169,6 +169,7 @@ registered runner (canopy:AD-24).
 | Key | Module | Reader |
 |---|---|---|
 | `pyforge.doctor.permanent_flags` | `permanent_flags.py` | `read_boolean` |
+| `pyforge.doctor.multi_key_flags` | `multi_key_flags.py` | `read_boolean` |
 
 ## Environment variables
 
