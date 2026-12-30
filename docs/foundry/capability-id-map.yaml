@@ -5188,7 +5188,7 @@ capabilities:
     ledger: "pyforge-doctor:CAP-121"
     cited_as: ["spec-pyforge-doctor CAP-121", "spec-pyforge-doctor:CAP-121", "pyforge-doctor:CAP-121"]
     handle: "Doctor shall class a ticket-tree Story result file as a run result."
-    marker: "(ready 2026-12-29)"
+    marker: "(shipped 2026-12-30)"
     provenance: ""
   - id: "DOCTOR-CAP-122"
     spec: "pyforge-doctor"
