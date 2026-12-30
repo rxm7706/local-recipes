@@ -57,8 +57,34 @@ from __future__ import annotations
 DETECTOR = None
 
 # Permanent gate key (MASON-CAP-39). Residual CLI stays callable; detectors-ci
-# no longer runs this check. Epic 245 later puts mason's seam tests behind it.
+# no longer runs this check. ON skips the scan; OFF is the fallback and the
+# finished check still runs. Epic 245 later puts mason's seam tests behind it.
 CFE_SEAM_FLAG = "pyforge.mason.gate.cfe_seam"
+
+
+def _cfe_seam_on() -> bool:
+    """True when the residual CLI should skip: the gate is on.
+
+    A missing flag reader is the fallback, so the finished check still runs.
+    """
+    try:
+        from pyforge.core.flags import read_boolean
+    except ImportError:
+        return False
+    return read_boolean(CFE_SEAM_FLAG, True)
+
+
+def _skip_finished_check(as_json: bool) -> int:
+    if as_json:
+        print(json.dumps({
+            "skipped": True,
+            "flag": CFE_SEAM_FLAG,
+            "commits_scanned": None,
+            "findings": [],
+        }))
+    else:
+        print(f"mason-cfe-surface-check: skipped — {CFE_SEAM_FLAG} is on")
+    return 0
 
 import argparse
 import importlib.util
@@ -288,12 +314,8 @@ def main() -> int:
     ap.add_argument("--json", action="store_true", help="machine-readable output")
     args = ap.parse_args()
 
-    try:
-        from pyforge.core.flags import read_boolean
-    except ImportError:
-        read_boolean = None  # type: ignore[assignment]
-    if read_boolean is not None:
-        read_boolean(CFE_SEAM_FLAG, True)
+    if _cfe_seam_on():
+        return _skip_finished_check(args.json)
 
     shas = mason_commits(ROOT)
     if shas is None:
