@@ -8581,7 +8581,7 @@ capabilities:
     ledger: "pyforge-marshal:CAP-316"
     cited_as: ["spec-pyforge-marshal CAP-316", "spec-pyforge-marshal:CAP-316", "pyforge-marshal:CAP-316"]
     handle: "Marshal shall keep the EGM knowledge base current with a BMAD 7.3 planning-set review."
-    marker: "(shipped 2026-12-29)"
+    marker: "(ready 2026-12-29)"
     provenance: ""
   - id: "CORE-CAP-1"
     spec: "pyforge-core"
