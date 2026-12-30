@@ -24,7 +24,7 @@ A reader sees the current roadmap, dossier and deck facts, and no branch commits
 
 ## Requirements
 
-- HERALD-CAP-69: Herald shall render the roadmap, dossier statuses and deck facts when it builds, so no branch commits them.
+- HERALD-CAP-69: Herald shall render the roadmap, dossier statuses and deck facts at build time, so no branch commits them.
 
 ## Story Coverage Matrix
 

@@ -2297,7 +2297,7 @@ names differ. No requirement, decision or story is added, removed or changed in 
 
 ## Currency reconciliation — 2026-12-30 (parallel-work amendments)
 
-*Chain-currency cascade (spec -> PRD).* The initiative memlog recorded the eight decisions of 2026-12-30. No FR was minted. HERALD-CAP-69 (Epic 77) gains Stories. A reader sees the current roadmap, dossier and deck facts, and no branch commits them.
+*Chain-currency cascade (spec -> PRD).* The initiative memlog recorded the eight decisions of 2026-12-30. No FR was minted. HERALD-CAP-69 (Epic 77) gains Stories. A reader sees the current roadmap, dossier and deck facts, and no branch commits them. The preflight of this date rewrote HERALD-CAP-69: Herald renders those pages at build time.
 
 **FR space:** no FR registered.
 

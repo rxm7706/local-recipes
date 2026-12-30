@@ -220,7 +220,7 @@ Several living pages still tell a builder to write a Story plan first, or name t
 
 ## SCRIBE-CAP-52
 
-AGENTS.md, the invariants card and team memory still require a full preflight before a push, and two memory records describe settings that no longer hold. (station Dream entries of 2026-12-29, Phase 1 of the parallel-work effort). The instructions and the preflight how-to describe the CI merge gate, the binary gate switches and the preflight switch (C3). Team memory corrects the skip-denial and auto-merge records and records the amended rulings D2 and D3 (C12, C13). Flag: pyforge.scribe.gate.instruction_parity. Success: Stories 72.1 and 72.2 are done, and SCRIBE-CAP-52 holds. The instructions and memory records match the live CI gate and GitHub settings.
+AGENTS.md, the invariants card and team memory still require a full preflight before a push, and two memory records describe settings that no longer hold. (station Dream entries of 2026-12-29, Phase 1 of the parallel-work effort). The instructions and the preflight how-to describe the CI merge gate, the binary gate switches and the preflight switch (C3). Team memory corrects the skip-denial and auto-merge records and records the amended rulings D2 and D3 (C12, C13). Flag: pyforge.scribe.gate.instruction_parity. Success: Stories 72.1, 72.2 and 72.3 are done, and SCRIBE-CAP-52 holds. The instructions and memory records match the live CI gate and GitHub settings.
 
 ## SCRIBE-CAP-53
 

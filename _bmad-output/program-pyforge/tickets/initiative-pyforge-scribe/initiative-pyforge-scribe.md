@@ -120,7 +120,7 @@ pyforge-scribe, converted from its v6 planning folder.
 - SCRIBE-CAP-49: WHEN a person names a new pack, Scribe shall lay it from one command: card, snapshot record, questions file and registry row.
 - SCRIBE-CAP-50: WHEN the operator asks, Scribe shall ask a pack's questions with and without the pack and record the difference.
 - SCRIBE-CAP-51: Scribe shall keep living how-to and reference pages current with BMAD 7.3 result files.
-- SCRIBE-CAP-52: Scribe shall make the instructions and team memory state that CI holds the merge gate.
+- SCRIBE-CAP-52: Scribe shall make the instructions and team memory state that CI holds the merge gate and that each gate sits behind one on-or-off switch.
 - SCRIBE-CAP-53: Scribe shall let parallel worktrees use its database, memory records and recall without conflict.
 - KNWPCK-CAP-1: WHEN a repository runs the product's first command, the product shall write a config and, for a named tool, a draft pack. (E01)
 - KNWPCK-CAP-2: The product shall hold every pack to one standard and name each rule that a pack breaks. (E02)

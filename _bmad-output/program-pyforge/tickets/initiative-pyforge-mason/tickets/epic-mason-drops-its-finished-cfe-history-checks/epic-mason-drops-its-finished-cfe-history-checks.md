@@ -24,7 +24,7 @@ Mason's seam with conda-forge-expert is held by its live tests alone.
 
 ## Requirements
 
-- MASON-CAP-39: Mason shall drop the finished checks of its commit history against the conda-forge-expert surface.
+- MASON-CAP-39: Mason shall drop the finished checks of its commit history against the conda-forge-expert surface and keep its seam tests.
 
 ## Story Coverage Matrix
 

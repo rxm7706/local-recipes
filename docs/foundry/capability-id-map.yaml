@@ -5844,7 +5844,7 @@ capabilities:
     initiative: "initiative-pyforge-herald"
     ledger: "pyforge-herald:CAP-69"
     cited_as: ["spec-pyforge-herald CAP-69", "spec-pyforge-herald:CAP-69", "pyforge-herald:CAP-69"]
-    handle: "Herald shall render the roadmap, dossier statuses and deck facts when it builds, so no branch commits them."
+    handle: "Herald shall render the roadmap, dossier statuses and deck facts at build time, so no branch commits them."
     marker: "(ready 2026-12-29)"
     provenance: ""
   - id: "MARSHL-CAP-1"
@@ -9309,7 +9309,7 @@ capabilities:
     initiative: "initiative-pyforge-mason"
     ledger: "pyforge-mason:CAP-39"
     cited_as: ["spec-pyforge-mason CAP-39", "spec-pyforge-mason:CAP-39", "pyforge-mason:CAP-39"]
-    handle: "Mason shall drop the finished checks of its commit history against the conda-forge-expert surface."
+    handle: "Mason shall drop the finished checks of its commit history against the conda-forge-expert surface and keep its seam tests."
     marker: "(ready 2026-12-29)"
     provenance: ""
   - id: "SCRIBE-CAP-1"
@@ -9777,7 +9777,7 @@ capabilities:
     initiative: "initiative-pyforge-scribe"
     ledger: "pyforge-scribe:CAP-52"
     cited_as: ["spec-pyforge-scribe CAP-52", "spec-pyforge-scribe:CAP-52", "pyforge-scribe:CAP-52"]
-    handle: "Scribe shall make the instructions and team memory state that CI holds the merge gate."
+    handle: "Scribe shall make the instructions and team memory state that CI holds the merge gate and that each gate sits behind one on-or-off switch."
     marker: "(ready 2026-12-29)"
     provenance: ""
   - id: "SCRIBE-CAP-53"

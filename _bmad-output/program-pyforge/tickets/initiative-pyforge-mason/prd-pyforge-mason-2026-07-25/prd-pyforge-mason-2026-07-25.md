@@ -2654,7 +2654,7 @@ arrows stay as the headings have them.
 
 ## Currency reconciliation — 2026-12-30 (parallel-work amendments)
 
-*Chain-currency cascade (spec -> PRD).* The initiative memlog recorded the eight decisions of 2026-12-30. No FR was minted. MASON-CAP-39 (Epic 54) gains Story 54.1. Mason's seam with conda-forge-expert is held by its live tests alone.
+*Chain-currency cascade (spec -> PRD).* The initiative memlog recorded the eight decisions of 2026-12-30. No FR was minted. MASON-CAP-39 (Epic 54) gains Story 54.1. Mason's seam with conda-forge-expert is held by its live tests alone. The preflight of this date rewrote MASON-CAP-39: Mason drops the finished checks and keeps its seam tests.
 
 **FR space:** no FR registered.
 

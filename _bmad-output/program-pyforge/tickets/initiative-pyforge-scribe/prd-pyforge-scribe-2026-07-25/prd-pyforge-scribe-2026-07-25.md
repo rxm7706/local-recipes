@@ -1079,7 +1079,7 @@ path of their day. No requirement changed in meaning.
 
 ## Currency reconciliation — 2026-12-30 (parallel-work amendments)
 
-*Chain-currency cascade (spec -> PRD).* The initiative memlog recorded the eight decisions of 2026-12-30. No FR was minted. SCRIBE-CAP-52 Stories 72.1 and 72.2 are rewritten for the binary gate switch and the eight decisions of 2026-12-30.
+*Chain-currency cascade (spec -> PRD).* The initiative memlog recorded the eight decisions of 2026-12-30. No FR was minted. SCRIBE-CAP-52 Stories 72.1 and 72.2 are rewritten for the binary gate switch and the eight decisions of 2026-12-30. The preflight of this date rewrote SCRIBE-CAP-52: the instructions also state that each gate sits behind one on-or-off switch. Stories 72.1, 72.2 and 72.3 carry it.
 
 **FR space:** no FR registered.
 

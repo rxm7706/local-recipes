@@ -24,7 +24,7 @@ An agent reading the instructions knows that CI holds the merge gate and that it
 
 ## Requirements
 
-- SCRIBE-CAP-52: Scribe shall make the instructions and team memory state that CI holds the merge gate.
+- SCRIBE-CAP-52: Scribe shall make the instructions and team memory state that CI holds the merge gate and that each gate sits behind one on-or-off switch.
 
 ## Story Coverage Matrix
 
