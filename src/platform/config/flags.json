@@ -1710,6 +1710,21 @@
         "cleanup_by": "permanent"
       }
     },
+    "pyforge.doctor.derived_flag_checks": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "doctor",
+        "story": "96-3-flag-registry-checks-derive-from-the-registry",
+        "created": "2026-12-30",
+        "on_everywhere": "2026-12-30",
+        "cleanup_by": "permanent"
+      }
+    },
     "pyforge.herald.gate.roadmap": {
       "state": "ENABLED",
       "variants": {

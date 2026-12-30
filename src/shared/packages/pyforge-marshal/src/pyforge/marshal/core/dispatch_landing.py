@@ -86,23 +86,21 @@ TEAM_MEMORY_INDEX_REL = ".agents/memory/MEMORY.md"
 TEAM_MEMORY_HUBS_DIR_REL = ".agents/memory/hubs"
 SPEC_SURFACE_BASELINE_REL = "scripts/.spec-surface-baseline.json"
 
-# Story 22.19: the four tracked files every flag story registers its key in, always by appending at the
-# same place. Only these exact repo-relative paths are mechanical flag-registry conflicts.
+# Story 22.19: the tracked files every flag story registers its key in. Story 96.3 dropped the
+# hand-kept Python tables, so only the two JSON registry files are mechanical flag-registry conflicts.
 FLAG_REGISTRY_JSON_REL_PATHS: tuple[str, ...] = (
     "src/platform/config/flags.json",
     "src/platform/config/flag-overlays.json",
 )
-# Each Python registry's named dict literals: the only places an addition-only hunk may sit.
+# Each Python registry's named dict literals: kept so the union helper can still resolve a
+# historical conflict; landing heal no longer treats these paths as mechanical.
 FLAG_REGISTRY_PYTHON_TARGETS: Mapping[str, frozenset[str]] = {
     "src/shared/packages/pyforge-core/tests/unit/test_flags.py": frozenset(
         {"_SHIPPED_CLOCKS", "expected", "per_environment"}
     ),
     "src/platform/tests/test_openfeature_file_flags.py": frozenset({"_SHIPPED_BOOLEANS"}),
 }
-FLAG_REGISTRY_REL_PATHS: tuple[str, ...] = (
-    *FLAG_REGISTRY_JSON_REL_PATHS,
-    *FLAG_REGISTRY_PYTHON_TARGETS,
-)
+FLAG_REGISTRY_REL_PATHS: tuple[str, ...] = FLAG_REGISTRY_JSON_REL_PATHS
 
 
 def is_memlog_path(path: str) -> bool:
@@ -128,7 +126,7 @@ def is_team_memory_index_path(path: str) -> bool:
 
 
 def is_flag_registry_path(path: str) -> bool:
-    """True when ``path`` is exactly one of the four flag-registry files (Story 22.19)."""
+    """True when ``path`` is exactly one of the JSON flag-registry files (Story 22.19, 96.3)."""
     return path.replace("\\", "/") in FLAG_REGISTRY_REL_PATHS
 
 

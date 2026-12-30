@@ -75,11 +75,10 @@ When a story ships a new flag, register it in all four places before verificatio
 1. **`src/platform/config/flags.json`** — add the flag key, variants, default variant, and metadata.
 2. **`src/platform/config/flag-overlays.json`** — set per-environment variant values; they must follow the
    story's `flag.default` mapping (`production`, `staging`, `dev`).
-3. **`src/shared/packages/pyforge-core/tests/unit/test_flags.py`** — add the key to `_SHIPPED_CLOCKS` and to one
-   of `expected` / `per_environment`, so core's flag contract covers the new key. A kill switch also joins
-   `_LATER_KILL_SWITCHES` with its cleanup date.
-4. **`src/platform/tests/test_openfeature_file_flags.py`** — extend `_SHIPPED_BOOLEANS` so the platform file
-   provider contract covers the new key.
+3. **`src/shared/packages/pyforge-core/tests/unit/test_flags.py`** — no table edit: the clock checks read
+   each flag's metadata from the registry (Story 96.3, DOCTOR-CAP-124).
+4. **`src/platform/tests/test_openfeature_file_flags.py`** — no table edit: the boolean checks read each
+   flag from the registry (Story 96.3, DOCTOR-CAP-124).
 
 Marshal's fix-turn prompt points here when verification or the story signals flag work; the first dev
 session should use the same checklist.
