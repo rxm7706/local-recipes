@@ -82,3 +82,15 @@ covers = ["MARSHL-CAP-314", "MARSHL-REQ-267"]
 after = []
 hitl = false
 risk = "medium"
+
+[[entry]]
+id = 8
+type = "story"
+title = "a status file that does not join is refused before landing"
+description = "Marshal launches with the entry id in the prompt; verification and landing refuse a status file that does not join."
+verify = "unit tests red-fail on the code as it stood for a status file whose `ticket` is `scribe:71.1` or `71.1` -- verification refuses, landing refuses to land, landing names that `ticket` value -- and a status file whose `ticket` is the entry id or the leaf-file stem still joins at verify and at land; marshal's two suites exit 0"
+covers = ["MARSHL-CAP-317", "MARSHL-REQ-273", "MARSHL-REQ-274", "MARSHL-REQ-275", "MARSHL-REQ-276"]
+after = []
+hitl = false
+risk = "medium"
+refine = true

@@ -2843,3 +2843,9 @@ names differ. No requirement, decision or story is added, removed or changed in 
 *Chain-currency cascade (prd -> arch).* The PRD's section of this date records MARSHL-CAP-316. The change is knowledge-base wording. No port, adapter, package boundary or AD moves.
 
 **Content changed:** this section and `updated:`. No AD is added, amended or removed.
+
+## Currency reconciliation — 2026-12-29 (MARSHL-CAP-317)
+
+*Chain-currency cascade (prd -> arch).* The PRD's section of this date records MARSHL-CAP-317. Marshal's launch, verification and landing read whether a status file joins. No port, adapter, package boundary or AD moves.
+
+**Content changed:** this section and `updated:`. No AD is added, amended or removed.

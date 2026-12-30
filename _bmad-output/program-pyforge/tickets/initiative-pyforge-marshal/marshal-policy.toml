@@ -1312,6 +1312,15 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "scripts/.spec-surface-baseline.json",
 ]
+"142" = [  # Marshal reads the file a v7.3.0 build writes (MARSHL-CAP-314), surfaces for Story 142.8, added 2026-12-29.
+  "src/shared/packages/pyforge-marshal/**",
+  "src/shared/packages/pyforge-marshal/tests/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml",
+  "scripts/.spec-surface-baseline.json",
+]
 "144" = [  # The EGM knowledge base reviews a 7.3 planning set (MARSHL-CAP-316), added 2026-12-29.
   ".claude/docs/egm-knowledge-base.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/**/*-plan.md",

@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: marshal
-source_fingerprint: 92a804d76e8d09cc
-story_count: 641
+source_fingerprint: bcaa6d79214b703f
+story_count: 642
 test_file_count: 352
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-marshal`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 641
+- **Stories parsed:** 642
 - **Epics parsed:** 142
 - **Test files inventoried:** 352 under `src/shared/packages/pyforge-marshal/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `92a804d76e8d09cc`
+- **Source fingerprint:** `bcaa6d79214b703f`
 
 ## Risk Assessment
 
@@ -1180,6 +1180,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 142.5 | the land gate reads a result file's sections through a markdown parser | none observed |
 | 142.6 | a plan a v7.3.0 build wrote into is read as its result file is | none observed |
 | 142.7 | the landing that ends a run reads the build's review | none observed |
+| 142.8 | a status file that does not join is refused before landing | none observed |
 | 143.1 | an adopted repository gets the knowledge-pack pattern | none observed |
 | 144.1 | the EGM knowledge base reviews a 7.3 planning set | none observed |
 
