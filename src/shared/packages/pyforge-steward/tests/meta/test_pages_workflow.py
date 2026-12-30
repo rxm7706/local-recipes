@@ -52,8 +52,10 @@ def test_pages_yml_trigger_shape() -> None:
     pr_paths = set(triggers["pull_request"]["paths"])
     push = triggers["push"]
     assert push["branches"] == ["main"]
-    assert set(push["paths"]) == _EXPECTED_PATHS
+    # herald Story 77.1: Pages builds on every push to main, so a status-only merge still publishes.
+    assert "paths" not in push
     assert pr_paths == _EXPECTED_PATHS
+    assert "docs-site/**" in pr_paths
     assert "workflow_dispatch" in triggers
     schedule = triggers["schedule"]
     assert isinstance(schedule, list) and len(schedule) == 1
