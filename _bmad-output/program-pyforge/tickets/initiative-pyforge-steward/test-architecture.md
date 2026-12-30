@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: 98ee98f4e56f066d
+source_fingerprint: b7b4d2ddaa7c214d
 story_count: 1160
-test_file_count: 218
+test_file_count: 219
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -22,10 +22,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
 - **Stories parsed:** 1160
 - **Epics parsed:** 247
-- **Test files inventoried:** 218 under `src/shared/packages/pyforge-steward/tests/`
+- **Test files inventoried:** 219 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `98ee98f4e56f066d`
+- **Source fingerprint:** `b7b4d2ddaa7c214d`
 
 ## Risk Assessment
 
@@ -416,6 +416,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/unit/test_marketplace_markdown.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_marketplace_pages.py` | unit | 165.5 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_measures.py` | unit | none observed |
+| `src/shared/packages/pyforge-steward/tests/unit/test_narrowed_gates_flag.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_native_path_spot_checks_live_tree.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_pages.py` | unit | 165.11 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_pages_changes.py` | unit | 133.2 |
