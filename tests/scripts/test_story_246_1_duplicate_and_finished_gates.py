@@ -283,6 +283,25 @@ def test_a_leftover_caller_of_a_removed_gate_is_named(tmp_path: Path) -> None:
     assert any("platform_ci_test_requirements_check" in row for row in callers)
 
 
+def test_a_depends_on_of_a_removed_gate_is_named(tmp_path: Path) -> None:
+    """Review: a remaining depends-on of a removed gate is a leftover caller."""
+    import sys
+
+    sys.path.insert(0, str(REPO_ROOT / "scripts"))
+    import removed_gate_callers as m
+
+    planted = tmp_path / "pixi.toml"
+    planted.write_text(
+        "[feature.guild-tasks.tasks.sbom-laptop-gate]\n"
+        'depends-on = ["lint-types", "platform-ci-test-requirements-check"]\n',
+        encoding="utf-8",
+    )
+    callers = m.callers(tmp_path)
+    assert callers, "a leftover depends-on must fail the check"
+    assert any("platform-ci-test-requirements-check" in row for row in callers)
+    assert any("sbom-laptop-gate" in row for row in callers)
+
+
 def test_this_checkout_has_no_leftover_caller_of_a_removed_gate() -> None:
     import sys
 

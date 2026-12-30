@@ -100,11 +100,11 @@ def test_a_step_with_no_leg_is_named() -> None:
 
 
 def test_a_step_mirroring_a_bare_string_leg_is_not_reported() -> None:
-    """Review 1: a bare-string leg (``docs-map-render-test``) runs in ``pyforge-guild``, so a step running it there
+    """Review 1: a bare-string leg (``scripts-lib-test``) runs in ``pyforge-guild``, so a step running it there
     is mirrored, not a false positive."""
     workflow, pixi = _live()
     workflow["jobs"]["scripts-suite"]["steps"].append(
-        {"name": "bare", "run": "pixi run --frozen -e pyforge-guild docs-map-render-test"}
+        {"name": "bare", "run": "pixi run --frozen -e pyforge-guild scripts-lib-test"}
     )
     assert unmirrored_steps(workflow, pixi) == []
 

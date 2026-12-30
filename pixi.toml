@@ -1869,12 +1869,11 @@ depends-on = [
 ]
 
 [feature.guild-tasks.tasks.sbom-laptop-gate]
-description = "Story 67.2 (CUTOVR-CAP-13): prove the laptop needs nothing beyond pyforge-foundry-full — lint-types, every station suite, platform bring-up smoke (manifest policy subset + requirements retirement guard), then a pixi.lock channel audit and import probes. Never the `local-recipes` lab environment. Exit 0 pass / 1 findings / 2 could-not-run (docs/reference/judgement-vocabulary.md)."
+description = "Story 67.2 (CUTOVR-CAP-13): prove the laptop needs nothing beyond pyforge-foundry-full — lint-types, every station suite, platform bring-up smoke (manifest policy subset), then a pixi.lock channel audit and import probes. Never the `local-recipes` lab environment. Exit 0 pass / 1 findings / 2 could-not-run (docs/reference/judgement-vocabulary.md)."
 cmd = "python scripts/sbom_laptop_gate.py"
 depends-on = [
   "lint-types",
   "pyforge-station-tests",
-  "platform-ci-test-requirements-check",
   "platform-policy-suite-check",
 ]
 

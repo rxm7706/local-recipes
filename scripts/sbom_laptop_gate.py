@@ -3,8 +3,8 @@
 
 Runs from ``pyforge-foundry-full`` only — never ``local-recipes``. Pixi's
 ``depends-on`` on ``[feature.guild-tasks.tasks.sbom-laptop-gate]`` runs
-``lint-types``, ``pyforge-station-tests``, ``platform-ci-test-requirements-check``
-and ``platform-policy-suite-check`` before this script; this module finishes
+``lint-types``, ``pyforge-station-tests`` and ``platform-policy-suite-check``
+before this script; this module finishes
 with a lockfile channel audit and import probes for station-critical packages.
 
 Exit codes follow ``docs/reference/judgement-vocabulary.md`` script detectors:

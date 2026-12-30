@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Name leftover callers of a gate Story 246.1 removes (STEWRD-CAP-223).
 
-A caller is a detectors-ci discovery row, a pr-preflight-lanes dependency, a CI workflow
+A caller is a detectors-ci discovery row, any pixi task ``depends-on`` entry, a CI workflow
 ``run:`` step, or a platform-ci path trigger that still names a removed gate. Exit 0: none.
 Exit 1: at least one, each named. Exit 2: the tree cannot be read.
 """
@@ -45,11 +45,13 @@ def callers(root: Path) -> list[str]:
         for marker in REMOVED:
             if marker in detectors_ci:
                 found.append(f"pixi.toml: detectors-ci still names {marker}")
-        lanes = tasks.get("pr-preflight-lanes", {}).get("depends-on", [])
-        names = [_task_name(item) for item in lanes]
-        for marker in ("docs-map-render-test", "docs-gen-test"):
-            if marker in names:
-                found.append(f"pixi.toml: pr-preflight-lanes still names {marker}")
+        for task_name, task in tasks.items():
+            if not isinstance(task, dict):
+                continue
+            names = [_task_name(item) for item in task.get("depends-on", [])]
+            for marker in REMOVED:
+                if marker in names:
+                    found.append(f"pixi.toml: {task_name} still depends on {marker}")
     workflows = root / ".github" / "workflows"
     if workflows.is_dir():
         for path in sorted(workflows.glob("*.yml")):
