@@ -40,6 +40,9 @@ on:
       - '_bmad-output/harness-profiles/**'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   changes:
     # ci-surfaces: marshal-local-recipes-seed-oracle.changes

@@ -14,6 +14,7 @@ import os
 import sys
 from collections.abc import Mapping
 from dataclasses import dataclass
+from pathlib import Path
 
 FLAG_KEY = "pyforge.steward.gate.summary_checks"
 _FAILING = frozenset({"failure", "cancelled"})
@@ -26,7 +27,7 @@ class Verdict:
     reason: str
 
 
-def enabled(*, flags_path: object = None) -> bool:
+def enabled(*, flags_path: Path | str | None = None) -> bool:
     from pyforge.core.flags import read_boolean
 
     if flags_path is None:
