@@ -1877,7 +1877,6 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "folder at the root, git log and git show answer for the files a closed citation names, and the retired "
             "design-thinking skill's folder and override are looked for under .agents/skills and _bmad/custom",
         ),
-        "src/shared/packages/pyforge-atlas/tests/meta/test_skf_skill_and_persona.py": _H["SKF_SKILL_TREE"],
         "src/shared/packages/pyforge-atlas/tests/unit/catalog/test_credential_scoping.py": _H["GITIGNORE_STATE"],
         # Story 30.1 AC1: `git ls-files` / `git check-ignore` prove the export left git.
         "src/shared/packages/pyforge-atlas/tests/unit/test_viz_export_artifact.py": _H["GITIGNORE_STATE"],
@@ -1890,9 +1889,6 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
         ),
         "src/shared/packages/pyforge-doctor/tests/meta/test_epics_status_tracks_the_ledger.py": _H["TICKET_STORE"],
         "src/shared/packages/pyforge-doctor/tests/meta/test_no_unheld_copy_of_a_roster_list.py": _H["ROSTER_COPY_SCAN"],
-        "src/shared/packages/pyforge-doctor/tests/meta/test_portal_fleet_pulse.py": _H["GIT_PLATFORM_DIFF"],
-        "src/shared/packages/pyforge-doctor/tests/meta/test_skf_domain_skill.py": _H["SKF_SKILL_TREE"],
-        "src/shared/packages/pyforge-doctor/tests/meta/test_station_persona.py": _H["GIT_PLATFORM_DIFF"],
         "src/shared/packages/pyforge-doctor/tests/unit/test_check_speed_budget.py": _H["DOCTOR_WHOLE_CHECK"],
         # Doctor Story 78.3 (DOCTOR-CAP-103): the detectors-row node starts its child, through the crash
         # guard, at the root, and the child imports scripts/detectors.py from there.
@@ -2085,7 +2081,6 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "capability of marshal's SPEC.md carries must resolve in `git ls-files` at the root; these are the trees "
             "those names resolve in",
         ),
-        "src/shared/packages/pyforge-marshal/tests/meta/test_station_persona.py": _H["GIT_PLATFORM_DIFF"],
         "src/shared/packages/pyforge-marshal/tests/meta/test_tea_architecture_drift.py": _H["TEA_GENERATOR"],
         "src/shared/packages/pyforge-marshal/tests/meta/test_tea_architecture_generator.py": _H["TEA_GENERATOR"],
         "src/shared/packages/pyforge-marshal/tests/meta/test_wire_store_ignored_not_the_seed_namespace.py": _H[
@@ -2208,7 +2203,6 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
         "src/shared/packages/pyforge-mason/tests/meta/test_skf_mason_skill.py": _H["SKF_SKILL_TREE"],
     },
     "scribe_live": {
-        "src/shared/packages/pyforge-scribe/tests/meta/test_first_portal_slice.py": _H["GIT_PLATFORM_DIFF"],
         "src/shared/packages/pyforge-scribe/tests/meta/test_harness_projection.py": (
             (
                 ".agents/rules/invariants-card.md",
@@ -2233,7 +2227,6 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "scribe Story 44.4: planning_store.initiative_dir names scribe's initiative folder at the root, where "
             "contract.md is read",
         ),
-        "src/shared/packages/pyforge-scribe/tests/meta/test_skf_skill_ownership.py": _H["GIT_PLATFORM_DIFF"],
         "src/shared/packages/pyforge-scribe/tests/meta/test_skill_follows_the_v7_store.py": (
             (
                 ".agents/skills/pyforge-scribe/**",
@@ -2253,7 +2246,6 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "scribe Stories 32.3 and 44.4 (SCRIBE-CAP-35): git log and git show at the root over every initiative's "
             "ticket and its .memlog.md, the entries classified by scripts/fleet_scan.py",
         ),
-        "src/shared/packages/pyforge-scribe/tests/meta/test_station_persona.py": _H["GIT_PLATFORM_DIFF"],
         "src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_currency.py": (
             (".gitignore", "pixi.toml", "scripts/*_check.py"),
             "scribe Story 46.3 (SCRIBE-CAP-41): the currency check lists the root's top-level entries and asks "
@@ -2350,9 +2342,6 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "Story 165.7: planning_store.initiative_dir names steward's initiative folder at the root, and every node "
             "id the two files name is resolved to a file under a package's tests/ and a def in it",
         ),
-        "src/shared/packages/pyforge-steward/tests/meta/test_first_portal_slice_provision_list.py": _H[
-            "GIT_PLATFORM_DIFF"
-        ],
         "src/shared/packages/pyforge-steward/tests/meta/test_five_tier_check.py": _H["FIVE_TIER"],
         # Stories 135.1 and 135.2 (STEWRD-CAP-183): load_data, the bootstrap prerequisite rows and
         # `init --list` read the data file from the root; the test holds each row to the files it is declared in.
@@ -2408,10 +2397,6 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "Story 173.4: `git ls-files` at the root lists the two harness folders' links and what each live-path "
             "array matches among them",
         ),
-        "src/shared/packages/pyforge-steward/tests/meta/test_skf_domain_skills.py": _H["SKF_SKILL_TREE"],
-        "src/shared/packages/pyforge-steward/tests/meta/test_skf_steward_skill.py": _H["GIT_PLATFORM_DIFF"],
-        "src/shared/packages/pyforge-steward/tests/meta/test_station_persona.py": _H["GIT_PLATFORM_DIFF"],
-        "src/shared/packages/pyforge-steward/tests/meta/test_steward_persona.py": _H["GIT_PLATFORM_DIFF"],
         "src/shared/packages/pyforge-steward/tests/unit/test_ci_status.py": _H["CI_STATUS_CONSUMERS"],
         "src/shared/packages/pyforge-steward/tests/unit/test_bootstrap.py": _H["BOOTSTRAP_INPUTS"],
         "src/shared/packages/pyforge-steward/tests/unit/test_bootstrap_setup.py": _H["BOOTSTRAP_INPUTS"],
@@ -2486,14 +2471,11 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             ("src/**", "scripts/**"),
             "the import-surface scan lists src/ and scripts/ from the root and reads every tracked text file there",
         ),
-        "src/shared/packages/pyforge-warden/tests/meta/test_portal_audit_start_get.py": _H["GIT_PLATFORM_DIFF"],
         "src/shared/packages/pyforge-warden/tests/meta/test_public_contract.py": (
             ("_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/contract.md",),
             "warden: planning_store.initiative_dir names warden's initiative folder at the root, where contract.md is "
             "read",
         ),
-        "src/shared/packages/pyforge-warden/tests/meta/test_skf_domain_skill.py": _H["SKF_SKILL_TREE"],
-        "src/shared/packages/pyforge-warden/tests/meta/test_station_persona.py": _H["GIT_PLATFORM_DIFF"],
     },
 }
 

@@ -14,7 +14,7 @@ sources:
   - .github/workflows/detectors.yml
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/one_chain.py
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md
-verified: 2026-12-27
+verified: 2026-12-30
 ---
 
 # How to run and understand Detectors
@@ -27,7 +27,7 @@ The `pyforge doctor` CLI is a separate front door, for pre-flight checks and fee
 
 ## Running the Detectors
 
-The detector registry is `scripts/detectors.py`. Run it through its pixi tasks in the `pyforge-guild` environment (the session default), which carries the `pyforge.doctor` sources the registry threads in:
+The detector registry is `scripts/detectors.py`. While `pyforge.steward.narrowed_gates` is on, discovery skips `platform_ci_test_requirements_check`, `cap_citation_check` and `older_skill_name_check`; the citation and skill-name checks now run through `ad_citation_check` and `canonical_names_check`. Run it through its pixi tasks in the `pyforge-guild` environment (the session default), which carries the `pyforge.doctor` sources the registry threads in:
 
 ```bash
 pixi run -e pyforge-guild detectors          # every detector, repo + runtime scope

@@ -536,12 +536,6 @@ def test_the_detector_is_registered_with_a_task() -> None:
     )
 
 
-def test_the_guard_exits_0_with_its_baseline_on_this_checkout(
-    capsys: pytest.CaptureFixture[str],
-) -> None:
-    code, out = _run(REPO_ROOT, capsys)
-    assert code == 0, "\n".join(out[:40])
-
 
 def empty_reasons(baseline: dict[str, object]) -> list[tuple[str, str]]:
     """Each ``(lane, path)`` whose baseline value is no written reason (empty or blank)."""

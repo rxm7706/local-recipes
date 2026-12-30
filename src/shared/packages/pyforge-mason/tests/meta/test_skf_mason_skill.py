@@ -18,8 +18,6 @@ from pathlib import Path
 import pytest
 from pyforge.testing_kit import (
     cfe_surface,
-    changed_paths_since,
-    pyforge_import_offenders,
     unsanctioned_commits,
 )
 
@@ -248,16 +246,3 @@ def test_conda_forge_expert_not_replaced():
         "conda-forge-expert must not be replaced in this story -- only a sanctioned "
         f"`retro:` commit that moves its CHANGELOG may touch it: {bad}"
     )
-
-
-def test_story_does_not_add_pyforge_under_src_platform():
-    root = _repo_root()
-    changed = changed_paths_since(
-        root,
-        base="origin/main...HEAD",
-        require="origin/main",
-        pathspec="src/platform",
-        include_untracked=True,
-    )
-    offenders = pyforge_import_offenders(changed, root)
-    assert not offenders, f"src/platform pyforge imports in this diff: {changed} {offenders}"

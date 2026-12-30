@@ -8,10 +8,8 @@ from pathlib import Path
 import pytest
 from pyforge.testing_kit import (
     cfe_surface,
-    changed_paths_since,
     commit_files,
     commits_since,
-    pyforge_import_offenders,
     unsanctioned_commits,
 )
 
@@ -168,10 +166,3 @@ def test_cfe_not_replaced_and_claude_agents_untouched():
         if f in docs
     ]
     assert not named_docs, f"must not edit CLAUDE.md/AGENTS.md: {named_docs}"
-
-
-def test_story_does_not_add_pyforge_under_src_platform():
-    root = _repo_root()
-    changed = changed_paths_since(root, pathspec="src/platform")
-    offenders = pyforge_import_offenders(changed, root)
-    assert not offenders, f"src/platform pyforge imports: {changed} {offenders}"

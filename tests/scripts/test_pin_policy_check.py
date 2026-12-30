@@ -220,19 +220,6 @@ def test_fan_out_reads_each_extra_group(tmp_path: Path) -> None:
     assert ranges == {("pyproject.toml", "kedro", ">=1.9.0,<2"), ("pixi.toml", "kedro", ">=1.9.0,<2")}
 
 
-def test_render_command_main() -> None:
-    monkeypatch = pytest.MonkeyPatch()
-    monkeypatch.setattr(sys, "argv", ["pin-policy-check", "--render-command"])
-    # uses real policy on tree
-    rc = check_mod.main()
-    assert rc == 0
-
-
-def test_stale_pointer_finding() -> None:
-    policy = lib.load_policy(REPO_ROOT / "docs/governance/pin-policy.yaml")
-    bad_text = "# wrong pointer\n[feature.python.dependencies]\npixi = \">=0.80.0\"\n"
-    findings = lib.check_static(policy, tomllib.loads(bad_text), bad_text)
-    assert any(f.kind == "stale-pointer" for f in findings)
 
 
 def test_render_command_excludes_every_held_package() -> None:

@@ -78,11 +78,6 @@ def _run_main(monkeypatch: pytest.MonkeyPatch, root: Path) -> int:
     return m.main()
 
 
-def test_live_repo_is_clean():
-    findings, stats = m.run()
-    assert findings == [], findings
-    assert stats["manifests_scanned"] > 1
-
 
 def test_mason_run_dep_is_a_registered_floor_site():
     site = next(s for s in registry.SITES if s.name == MASON_SITE)

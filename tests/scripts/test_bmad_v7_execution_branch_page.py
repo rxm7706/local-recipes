@@ -623,17 +623,6 @@ def test_a_page_naming_a_command_that_does_not_exist_fails(bad: str) -> None:
     assert unknown_commands(PAGE.read_text(encoding="utf-8") + "\n" + bad) != []
 
 
-def test_the_planning_freeze_check_is_retired_with_its_page_section() -> None:
-    # DW-steward-165-9: the freeze the move's merge ended took its check, its test, its pixi task and its page section.
-    text = PAGE.read_text(encoding="utf-8")
-    assert "## Planning is frozen on `main`" not in text
-    for gone in ("planning-freeze-check", "planning_freeze_check"):
-        assert gone not in text, gone
-    assert not (REPO_ROOT / "scripts" / "planning_freeze_check.py").exists()
-    assert not (REPO_ROOT / "tests" / "scripts" / "test_planning_freeze_check.py").exists()
-    tasks, _ = _pixi_tables(REPO_ROOT)
-    assert "planning-freeze-check" not in tasks
-
 
 def test_the_page_has_its_row_in_the_docs_map() -> None:
     rows = (REPO_ROOT / "docs" / "map.yaml").read_text(encoding="utf-8")

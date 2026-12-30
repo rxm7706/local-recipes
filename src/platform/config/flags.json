@@ -1739,6 +1739,21 @@
         "on_everywhere": "2026-12-30",
         "cleanup_by": "permanent"
       }
+    },
+    "pyforge.steward.narrowed_gates": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "steward",
+        "story": "246-1-duplicate-and-finished-gates-go",
+        "created": "2026-12-30",
+        "on_everywhere": "2026-12-30",
+        "cleanup_by": "permanent"
+      }
     }
   }
 }

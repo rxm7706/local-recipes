@@ -125,6 +125,7 @@ scripts/older_skill_name_check.py    # canonical follow-up slice 5: the guard th
 scripts/cap_citation_rewrite.py      # steward Story 165.13: rewrites each live capability citation to its prefixed id (operator ruling (ch)); re-run at each landing
 scripts/cap_citation_files.toml      # steward Story 165.13: the rewrite's and the check's list of live, dated, kept and elsewhere files
 scripts/cap_citation_check.py        # steward Story 165.13: the repo detector that no live file cites a capability in a pre-move form
+scripts/removed_gate_callers.py      # steward Story 246.1: names leftover callers of a removed duplicate or finished gate; no Spec surface claims this repo-root script
 .agents/memory/**        # team memory's neutral home (scribe Story 46.5), moved from .claude/memory/ under .claude/**; the same allowlisting, at the new path
 .agents/hooks/**         # the session guard's neutral home (steward Story 168.5), moved from .claude/hooks/ under .claude/**
 scripts/harness_live_probe.py  # steward Story 168.6's live-run probe; governed here until the Story's closeout adds it to steward's surface

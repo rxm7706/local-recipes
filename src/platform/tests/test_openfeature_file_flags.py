@@ -1316,4 +1316,5 @@ _FLAG_GATE_KEYS = (
     "pyforge.doctor.multi_key_flags",
     "pyforge.doctor.derived_flag_checks",
     "pyforge.herald.gate.roadmap",
+    "pyforge.steward.narrowed_gates",
 )

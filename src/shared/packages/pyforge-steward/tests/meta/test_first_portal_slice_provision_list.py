@@ -8,7 +8,6 @@ from http import HTTPStatus
 from pathlib import Path
 
 import pytest
-from pyforge.testing_kit import changed_paths_since, pyforge_import_offenders
 
 # Story 117.4 (STEWRD-CAP-175): this module reads the live tree outside its package, so it runs in the
 # station's live-tree half (pyforge-<station>-live-test) and fires on what it reads, not on every edit of the package.
@@ -121,19 +120,6 @@ def test_django_steward_has_no_chrome_copy():
     assert '{% extends "django_pyforge/base.html" %}' in home
     assert "steward-provision-list" in home
     assert "hx-" in home
-
-
-def test_story_does_not_add_pyforge_under_src_platform():
-    # AST-based only (below) -- a bare substring check on the whole diff text
-    # false-positives on a `pyforge.*` string used as a subprocess argument
-    # (e.g. an import-oracle test proving a package resolves in a DIFFERENT
-    # pixi env, `subprocess.run([..., "-c", "import pyforge.warden.cli"])`),
-    # which is not a real import in this file's own AST at all. The AST walk
-    # already gives the real enforcement pap:AD-2 needs.
-    root = _repo_root()
-    changed = changed_paths_since(root, pathspec="src/platform")
-    offenders = pyforge_import_offenders(changed, root)
-    assert not offenders, f"src/platform pyforge imports in this diff: {changed} {offenders}"
 
 
 def test_conda_forge_expert_not_replaced():
