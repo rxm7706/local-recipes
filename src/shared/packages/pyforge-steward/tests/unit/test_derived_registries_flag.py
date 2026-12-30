@@ -1,7 +1,7 @@
 """Story 243.1 (STEWRD-CAP-220): ``pyforge.steward.derived_registries`` in each of its states.
 
-Flag ON: a capability mint writes that capability's ledger file and leaves the shared ledger
-untouched. Flag OFF (the story's fallback): the id map and ledger stay one shared file each.
+Flag ON: a capability mint writes that capability's ledger file and refreshes the assembled
+ledger. Flag OFF (the story's fallback): the id map and ledger stay one shared file each.
 """
 
 from __future__ import annotations
@@ -111,7 +111,10 @@ def test_a_mint_follows_the_derived_registries_flag(
     if flag_provider[_FLAG]:
         assert ledger_decision_path(tmp_path, "STEWRD-CAP-1").is_file()
         assert ledger_decision_path(tmp_path, "STEWRD-CAP-2").is_file()
-        assert shared.read_bytes() == before
+        data = yaml.safe_load(shared.read_text(encoding="utf-8"))
+        ids = {row["id"] for row in data["capabilities"]}
+        assert ids == {"STEWRD-CAP-1", "STEWRD-CAP-2"}
+        assert shared.read_bytes() != before
     else:
         data = yaml.safe_load(shared.read_text(encoding="utf-8"))
         ids = {row["id"] for row in data["capabilities"]}

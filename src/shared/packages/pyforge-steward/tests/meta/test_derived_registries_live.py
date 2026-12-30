@@ -47,6 +47,8 @@ def test_the_id_map_matches_the_rows_derived_from_the_initiative_tickets() -> No
     for cap_id in sorted(live_ids):
         assert derived[cap_id]["spec"] == tracked[cap_id]["spec"]
         assert str(derived[cap_id]["n"]) == str(tracked[cap_id]["n"])
+        assert str(derived[cap_id]["handle"]) == str(tracked[cap_id]["handle"])
+        assert str(derived[cap_id]["marker"]) == str(tracked[cap_id]["marker"])
 
 
 def test_finishing_a_story_needs_no_id_map_edit() -> None:
@@ -93,6 +95,29 @@ def test_a_per_capability_ledger_file_has_no_updated_or_source_sha_header() -> N
         assert "updated" not in row
         assert "source_sha" not in row
         assert not any(line.startswith(("updated:", "source_sha:")) for line in text.splitlines())
+
+
+def test_per_capability_files_match_the_assembled_registries() -> None:
+    """Markers, handles and headings on the per-capability files match the assembled map and ledger."""
+    root = _repo_root()
+    assembled_map = {row["id"]: row for row in yaml.safe_load((root / MAP).read_text(encoding="utf-8"))["capabilities"]}
+    assembled_ledger = {
+        row["id"]: row for row in yaml.safe_load((root / LEDGER).read_text(encoding="utf-8"))["capabilities"]
+    }
+    map_mismatch: list[str] = []
+    for cap_id, row in assembled_map.items():
+        held = yaml.safe_load(map_decision_dir(root).joinpath(f"{cap_id}.yaml").read_text(encoding="utf-8"))
+        if str(held.get("handle") or "") != str(row.get("handle") or ""):
+            map_mismatch.append(f"{cap_id} handle")
+        if str(held.get("marker") or "") != str(row.get("marker") or ""):
+            map_mismatch.append(f"{cap_id} marker")
+    ledger_mismatch: list[str] = []
+    for cap_id, row in assembled_ledger.items():
+        held = yaml.safe_load(ledger_decision_dir(root).joinpath(f"{cap_id}.yaml").read_text(encoding="utf-8"))
+        if str(held.get("heading") or "") != str(row.get("heading") or ""):
+            ledger_mismatch.append(f"{cap_id} heading")
+    assert map_mismatch == []
+    assert ledger_mismatch == []
 
 
 def test_every_live_requirement_line_has_a_derived_map_row() -> None:

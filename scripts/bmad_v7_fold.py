@@ -1315,6 +1315,7 @@ def append_rows(root: Path, ids: list[str], today: str | None = None) -> list[st
                 row["id"],
                 {key: row[key] for key in ("handle", "marker", "cited_as", "ledger", "provenance") if key in row},
             )
+        derived.refresh_assembled_map(root)
         return [row["id"] for row in new]
     write_map(root, rows)
     return [row["id"] for row in new]
@@ -1379,6 +1380,7 @@ def ship_markers(root: Path, ids: list[str], today: str | None = None) -> list[s
         derived = _derived_registries()
         for rid, marker in new.items():
             derived.ship_map_marker(root, rid, marker)
+        derived.refresh_assembled_map(root)
         return list(new)
     text, changed = rewrite_markers(read(root / MAP), new)
     if missed := sorted(set(new) - {rid for _n, rid, _old in changed}):

@@ -2,3 +2,9 @@ id: MARSHL-CAP-229
 handle: promotion runs on landing, not on memory
 marker: (shipped 2026-11-11; amended 2026-12-06, Epic 139)
 ledger: pyforge-marshal:CAP-229
+cited_as:
+- spec-pyforge-marshal CAP-229
+- spec-pyforge-marshal:CAP-229
+- pyforge-marshal:CAP-229
+- spec-sprint-status-auto-promote CAP-1
+provenance: spec-sprint-status-auto-promote CAP-1

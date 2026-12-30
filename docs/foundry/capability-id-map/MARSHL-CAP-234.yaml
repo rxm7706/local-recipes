@@ -2,3 +2,9 @@ id: MARSHL-CAP-234
 handle: any drift from a tracked `done` key refuses promotion
 marker: (shipped 2026-09-16)
 ledger: pyforge-marshal:CAP-234
+cited_as:
+- spec-pyforge-marshal CAP-234
+- spec-pyforge-marshal:CAP-234
+- pyforge-marshal:CAP-234
+- spec-sprint-status-promotion-regression-guard CAP-1
+provenance: spec-sprint-status-promotion-regression-guard CAP-1

@@ -762,6 +762,8 @@ def regenerate(
     from .capability_registries import flag_on, land_ledger_rows
 
     if flag_on():
+        from .capability_registries import refresh_assembled_map
+
         added, dropped, remoded = land_ledger_rows(root, caps, day.isoformat())
         existing, _dropped_shared = _existing(data.get("capabilities") or [], caps)
         rows: list[dict[str, Any]] = []
@@ -771,8 +773,9 @@ def regenerate(
             _remode(row, cap)
             rows.append(row)
         changed = _write(root, path, old_text, data, rows, today=day, source_sha=source_sha)
+        map_changed = refresh_assembled_map(root)
         return LedgerReport(
-            changed=changed or bool(added or dropped or remoded),
+            changed=changed or map_changed or bool(added or dropped or remoded),
             added=tuple(added),
             dropped=tuple(dropped),
             remoded=tuple(remoded),
@@ -812,8 +815,7 @@ def append(
 
     caps_now = live_caps(root)
     if flag_on():
-        added = mint_ledger_rows(root, {cap.id: cap for cap in caps_now}, day.isoformat())
-        return LedgerReport(changed=bool(added), added=tuple(added))
+        mint_ledger_rows(root, {cap.id: cap for cap in caps_now}, day.isoformat())
     rows = [dict(row) for row in data.get("capabilities") or []]
     held = {row["id"] for row in rows}
     caps = caps_now

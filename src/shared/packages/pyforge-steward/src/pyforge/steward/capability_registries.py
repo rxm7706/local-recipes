@@ -6,10 +6,11 @@ ledger as one shared file each. ON:
 
 * ``derived_map_rows`` builds the map's capability rows from the live initiative tickets, overlaying
   the hand-decided fields stored per capability under ``docs/foundry/capability-id-map/``;
-* a mint writes ``docs/foundry/capability-ledger/<id>.yaml`` and does not rewrite the shared ledger;
+* a mint writes ``docs/foundry/capability-ledger/<id>.yaml`` and refreshes the assembled ledger so
+  Doctor and other direct readers still see the new row;
 * a landing writes the derived row (``id``, ``spec``, ``station``, ``heading``, ``path``) onto that
-  file and regenerates the shared ledger so existing readers keep working;
-* ``--ship`` moves the marker on the capability's map file, not on the shared map.
+  file, regenerates the shared ledger, and refreshes the assembled map;
+* ``--ship`` moves the marker on the capability's map file and on the assembled map.
 
 Per-capability files carry no ``updated`` or ``source_sha`` header.
 """
@@ -258,7 +259,7 @@ def assemble_ledger_rows(root: Path, assembled: list[dict[str, Any]]) -> list[di
 
 
 def mint_ledger_rows(root: Path, caps: Mapping[str, Any], today: str) -> list[str]:
-    """Write a decision file for each live capability that lacks one. The shared ledger is not written."""
+    """Write a decision file for each live capability that lacks one. ``append`` then refreshes the assembled ledger."""
     added: list[str] = []
     for cap_id, cap in caps.items():
         path = ledger_decision_path(root, cap_id)
@@ -305,6 +306,40 @@ def land_ledger_rows(root: Path, caps: Mapping[str, Any], today: str) -> tuple[l
 
 def ship_map_marker(root: Path, cap_id: str, marker: str) -> None:
     write_map_decision(root, cap_id, {"marker": marker})
+    refresh_assembled_map(root)
+
+
+def refresh_assembled_map(root: Path) -> bool:
+    """Write derived map rows into ``docs/foundry/capability-id-map.yaml`` for readers of that file."""
+    path = root / ID_MAP
+    if not path.is_file():
+        return False
+    text = path.read_text(encoding="utf-8")
+    try:
+        data = yaml.safe_load(text) or {}
+    except yaml.YAMLError as exc:
+        raise CutoverLedgerError(f"{ID_MAP}: not YAML ({exc})") from exc
+    if not isinstance(data, dict):
+        raise CutoverLedgerError(f"{ID_MAP}: the map is not a mapping")
+    derived = {row["id"]: row for row in derived_map_rows(root)}
+    held_rows = [dict(row) for row in data.get("capabilities") or [] if isinstance(row, dict) and row.get("id")]
+    order = [str(row["id"]) for row in held_rows]
+    by_id = {str(row["id"]): row for row in held_rows}
+    fields = ("id", "spec", "n", "initiative", "ledger", "cited_as", "handle", "marker", "provenance")
+    for cap_id, row in derived.items():
+        current = by_id.get(cap_id, {"id": cap_id})
+        for key in fields:
+            if key in row:
+                current[key] = row[key]
+        by_id[cap_id] = current
+        if cap_id not in order:
+            order.append(cap_id)
+    data["capabilities"] = [by_id[cap_id] for cap_id in order if cap_id in by_id]
+    dumped = yaml.safe_dump(data, sort_keys=False, allow_unicode=True)
+    if dumped == text:
+        return False
+    atomic_write_text(path, dumped)
+    return True
 
 
 def seed_from_assembled(root: Path) -> tuple[int, int]:
