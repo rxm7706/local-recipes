@@ -274,6 +274,8 @@ _SHIPPED_CLOCKS = {
     "pyforge.herald.deck_refresh": ("herald", "67-5-", "2026-11-28", "2026-11-28", "2027-02-26"),
     # Story 96.1 (DOCTOR-CAP-124): permanent flag class — no cleanup date.
     "pyforge.doctor.permanent_flags": ("doctor", "96-1-", "2026-12-29", "2026-12-29", "permanent"),
+    # Story 96.2 (DOCTOR-CAP-124): several flag keys on one Story — no cleanup date.
+    "pyforge.doctor.multi_key_flags": ("doctor", "96-2-", "2026-12-30", "2026-12-30", "permanent"),
     # herald Story 77.1 (HERALD-CAP-69): permanent gate; a status change commits no generated roadmap.
     "pyforge.herald.gate.roadmap": ("herald", "77-1-", "2026-12-30", "2026-12-30", "permanent"),
 }
@@ -443,6 +445,7 @@ def test_the_shipped_tree_reads_the_same_values_in_every_environment_as_before_t
         "pyforge.steward.machine_baseline": {"dev": True, "staging": True, "production": False},
         "pyforge.herald.deck_refresh": {"dev": True, "staging": True, "production": True},
         "pyforge.doctor.permanent_flags": {"dev": True, "staging": True, "production": True},
+        "pyforge.doctor.multi_key_flags": {"dev": True, "staging": True, "production": True},
         "pyforge.herald.gate.roadmap": {"dev": True, "staging": True, "production": True},
         "pyforge.marshal.verify_fix_loop": {"dev": True, "staging": True, "production": False},
         "pyforge.marshal.landing_ci_pauses": {"dev": True, "staging": False, "production": False},
