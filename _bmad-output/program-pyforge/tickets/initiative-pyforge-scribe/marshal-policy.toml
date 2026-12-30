@@ -620,7 +620,6 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
-  "src/shared/packages/pyforge-scribe/tests/unit/test_instruction_parity_flag.py",
 ]
 "73" = [  # Scribe's stores serve parallel worktrees (SCRIBE-CAP-53), added 2026-12-29.
   "src/shared/packages/pyforge-scribe/**",

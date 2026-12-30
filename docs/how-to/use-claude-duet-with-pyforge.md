@@ -4,7 +4,7 @@ sources:
   - docs/how-to/plan-and-build-a-pyforge-product.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/pyforge-knowledge-packs/ready-to-build-pyforge-knowledge-packs-2026-12-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ready-to-build-pyforge-pipeline-workbench-2026-12-25.md
-verified: 2026-12-28
+verified: 2026-12-29
 ---
 
 # How to use Claude Duet to finish work and build the two products
