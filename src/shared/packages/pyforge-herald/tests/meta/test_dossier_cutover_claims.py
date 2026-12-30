@@ -439,8 +439,41 @@ def test_every_story_and_epic_a_claim_names_is_asserted() -> None:
     assert _text_problems(_claims(_dossier())) == []
 
 
+def _derived_claims(doc: dict[str, Any], root: Path) -> list[Claim]:
+    """Story 77.2: with the gate on, story and epic asserts read the live ticket-tree status."""
+    from pyforge.herald.roadmap_gate import gate_roadmap_enabled
+
+    claims = _claims(doc)
+    if not gate_roadmap_enabled():
+        return claims
+    rewritten: list[Claim] = []
+    for claim in claims:
+        asserts = claim.asserts
+        if asserts:
+            live: list[str] = []
+            for assertion in asserts:
+                story = _STORY.fullmatch(assertion)
+                epic = _EPIC.fullmatch(assertion)
+                if story:
+                    statuses, _error = _story_statuses(root, story["station"])
+                    ref = f"{story['epic']}.{story['story']}"
+                    if statuses and ref in statuses:
+                        live.append(f"story:{story['station']}/{story['epic']}-{story['story']}={statuses[ref]}")
+                        continue
+                if epic:
+                    statuses, _error = _epic_statuses(root, epic["station"])
+                    if statuses and epic["epic"] in statuses and statuses[epic["epic"]]:
+                        live.append(f"epic:{epic['station']}/{epic['epic']}={statuses[epic['epic']]}")
+                        continue
+                live.append(assertion)
+            asserts = tuple(live)
+        rewritten.append(Claim(claim.where, claim.text, asserts, claim.required))
+    return rewritten
+
+
 def test_every_assert_resolves_true_against_the_tree() -> None:
-    assert _resolution_problems(_claims(_dossier()), _repo_root()) == []
+    root = _repo_root()
+    assert _resolution_problems(_derived_claims(_dossier(), root), root) == []
 
 
 def test_the_control_plane_dates_are_one_date() -> None:

@@ -1070,8 +1070,8 @@ pyyaml = ">=6.0.5"                # docs-site/scripts/verify_claims.py reads doc
 # `pixi run -e pyforge-guild pr-preflight-lanes` stopped at "could not find the task 'pages-build'". Pinned by
 # src/shared/packages/pyforge-steward/tests/meta/test_pr_preflight_lanes_resolve_under_pixi.py.
 [feature.site.tasks.docs-site-install]
-description = "Install docs-site npm dependencies (npm ci in docs-site/)."
-cmd = "npm ci"
+description = "Install docs-site npm dependencies (npm ci in docs-site/; Story 77.2 skips npm ci when node_modules already matches package-lock.json)."
+cmd = "node scripts/docs-site-install.mts"
 cwd = "docs-site"
 
 [feature.site.tasks.docs-site-build]

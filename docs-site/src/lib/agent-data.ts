@@ -55,7 +55,7 @@ import {
   StatusInputShapeError,
   validateRoadmap,
 } from './status.ts';
-import { loadHeraldPages, SITE_YML } from '../loaders/herald-pages-loader.ts';
+import { derivedFactsPath, loadHeraldPages, SITE_YML } from '../loaders/herald-pages-loader.ts';
 
 interface MapPage {
   path: string;
@@ -119,17 +119,18 @@ export function heraldProgressInput(): Input<HeraldProgress> {
   return readInput(inputsDir(repoRoot()), HERALD_PROGRESS_INPUT, parseHeraldProgress);
 }
 
-/** Every `presentations/<slug>/facts.yaml`, as `/facts.json` publishes it. */
+/** Every deck fact ledger `/facts.json` publishes: derived at build when the gate is on (Story 77.2). */
 export function facts(): Record<string, unknown> {
   const root = repoRoot();
   const presentations = path.join(root, 'presentations');
   const entries = fs
     .readdirSync(presentations, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && fs.existsSync(path.join(presentations, entry.name, 'facts.yaml')))
+    .filter((entry) => entry.isDirectory() && fs.existsSync(derivedFactsPath(root, entry.name)))
     .map((entry) => {
+      const abs = derivedFactsPath(root, entry.name);
       const file = `presentations/${entry.name}/facts.yaml`;
       try {
-        return { file, data: readYaml(root, file) };
+        return { file, data: parseYaml(fs.readFileSync(abs, 'utf8')) };
       } catch (exc) {
         throw new BuildInputShapeError(`${file}: not valid YAML (${(exc as Error).message})`);
       }

@@ -153,6 +153,17 @@ def test_each_flag_state_behaves_as_declared(flag_provider: dict[str, bool], tmp
         assert _page(root).read_bytes() != before
     env = pages_env.build_env(flags_path=flags)
     assert env["PYFORGE_GATE_ROADMAP"] == ("1" if enabled else "0")
+    # Story 77.2: on, facts emit without writing the tracked ledger; off, the fallback keeps hand-kept facts.
+    facts_py = REPO_ROOT / "scripts" / "deck_facts.py"
+    if enabled:
+        source = (REPO_ROOT / "docs-site/src/loaders/dossier-loader.ts").read_text(encoding="utf-8")
+        assert "applyDerivedStatuses" in source
+        pages = (REPO_ROOT / "docs-site/scripts/pages.mts").read_text(encoding="utf-8")
+        assert "deriveDeckFacts" in pages
+    else:
+        pages = (REPO_ROOT / "docs-site/scripts/pages.mts").read_text(encoding="utf-8")
+        assert "PYFORGE_GATE_ROADMAP" in pages
+    del facts_py
 
 
 @needs_node

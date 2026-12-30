@@ -8,12 +8,13 @@
  * repository is); unset, it is this repository.
  */
 
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
 import { parse as parseYaml } from 'yaml';
 
-import { deckHistory } from '../lib/flags.ts';
+import { deckHistory, gateRoadmap } from '../lib/flags.ts';
 import {
   collectFamilies,
   collectInfographics,
@@ -54,8 +55,30 @@ export function heraldPagesRoot(): string {
   }
 }
 
+/** Story 77.2: the derived ledger, written on demand when the gate is on; else the tracked file. */
+export function derivedFactsPath(repoRoot: string, slug: string): string {
+  const tracked = path.join(repoRoot, 'presentations', slug, 'facts.yaml');
+  if (!gateRoadmap()) {
+    return tracked;
+  }
+  const derived = path.join(repoRoot, 'docs-site/build/facts', slug, 'facts.yaml');
+  if (!fs.existsSync(derived) && fs.existsSync(tracked)) {
+    fs.mkdirSync(path.dirname(derived), { recursive: true });
+    const python = process.env.HERALD_PYTHON || 'python';
+    try {
+      execFileSync(python, [path.join(repoRoot, 'scripts/deck_facts.py'), slug, '--emit', derived, '--root', repoRoot], {
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'pipe'],
+      });
+    } catch {
+      return tracked;
+    }
+  }
+  return fs.existsSync(derived) ? derived : tracked;
+}
+
 function readFacts(repoRoot: string, slug: string): FamilyFacts | null {
-  const file = path.join(repoRoot, 'presentations', slug, 'facts.yaml');
+  const file = derivedFactsPath(repoRoot, slug);
   if (!fs.existsSync(file)) {
     return null;
   }

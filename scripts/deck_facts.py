@@ -443,7 +443,8 @@ def station_help(root: Path, station: str, entry: str) -> str | None:
     never an import: this script imports no station package."""
     env = dict(os.environ, NO_COLOR="1", TERM="dumb", COLUMNS="200")
     try:
-        proc = subprocess.run(help_command(station, entry), cwd=root, capture_output=True,
+        pixi_cwd = ROOT if (root / ".pixi").is_symlink() else root
+        proc = subprocess.run(help_command(station, entry), cwd=pixi_cwd, capture_output=True,
                               text=True, check=False, env=env, timeout=HELP_TIMEOUT_S)
     except (OSError, subprocess.TimeoutExpired):
         return None
@@ -1328,9 +1329,13 @@ def main(argv: list[str] | None = None) -> int:
                          "the fresh ledger, keeping its shape (advisory, exit 0)")
     ap.add_argument("--with-tests", action="store_true",
                     help="add a tests_collected row (runs the station's pytest --collect-only)")
+    ap.add_argument("--root", type=Path, default=None,
+                    help="the tree to derive from (default: this repository)")
+    ap.add_argument("--emit", metavar="PATH",
+                    help="write the derived ledger to PATH ('-': stdout); never the tracked facts.yaml")
     args = ap.parse_args(argv)
 
-    root = ROOT
+    root = args.root.resolve() if args.root is not None else ROOT
     deck_dir = root / "presentations" / args.slug
     if not deck_dir.is_dir():
         ap.error(f"presentations/{args.slug} not found")
@@ -1352,6 +1357,15 @@ def main(argv: list[str] | None = None) -> int:
     fresh, notes, omitted = derive(root, args.slug, with_tests=args.with_tests)
     for note in notes:
         print(note, file=sys.stderr)
+
+    if args.emit:
+        text = render_yaml(fresh)
+        if args.emit == "-":
+            sys.stdout.write(text)
+        else:
+            Path(args.emit).parent.mkdir(parents=True, exist_ok=True)
+            Path(args.emit).write_text(text, encoding="utf-8")
+        return 0
 
     if args.check and not args.refresh:
         if previous is None:
