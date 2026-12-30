@@ -531,6 +531,7 @@ class Story:
     flag_key: str
     exempt: str = ""  # the spec's ``flag-exempt:`` value, or ``""``
     v6_key: str = ""  # the entry's ``v6_key`` (doctor Story 83.6), or ``""``
+    flag_keys: tuple[str, ...] = ()
 
 
 def story_key(rel: str) -> str:
@@ -542,10 +543,14 @@ def story_key(rel: str) -> str:
     return PurePosixPath(rel).name.removesuffix(".md").removeprefix("spec-")
 
 
-def _flag_key(frontmatter: Mapping[str, Any] | None) -> str:
+def _flag_keys(frontmatter: Mapping[str, Any] | None) -> tuple[str, ...]:
     block = frontmatter.get("flag") if frontmatter else None
-    key = block.get("key") if isinstance(block, Mapping) else None
-    return key.strip() if isinstance(key, str) else ""
+    return flag_rule.flag_keys(block) if isinstance(block, Mapping) else ()
+
+
+def _flag_key(frontmatter: Mapping[str, Any] | None) -> str:
+    keys = _flag_keys(frontmatter)
+    return keys[0] if keys else ""
 
 
 def _exempt_value(frontmatter: Mapping[str, Any] | None) -> str:
@@ -569,10 +574,11 @@ def _gating_flags(join: Join, root: Path, stories: Sequence[Story]) -> dict[str,
     """Prefixed capability id -> the keys of the station's flagged stories whose text cites it."""
     cited: dict[str, set[str]] = {}
     for story in stories:
-        if not story.flag_key:
+        keys = story.flag_keys or ((story.flag_key,) if story.flag_key else ())
+        if not keys:
             continue
         for cap in _cited_caps(join, root, story):
-            cited.setdefault(cap, set()).add(story.flag_key)
+            cited.setdefault(cap, set()).update(keys)
     return cited
 
 
@@ -769,6 +775,7 @@ def build_reports(root: Path) -> dict[str, str]:
                 _flag_key(frontmatter),
                 _exempt_value(frontmatter),
                 getattr(flag_gate_check.subject_of(rel), "v6_key", ""),
+                _flag_keys(frontmatter),
             )
         )
         for finding in flag_gate_check.judge_one(root, inputs, rel, env_default_targets=env_targets):
