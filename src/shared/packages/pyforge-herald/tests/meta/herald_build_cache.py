@@ -45,6 +45,7 @@ LITERAL_BUILD_ENV = frozenset(
         "PYFORGE_STATUS_PAGES",
         "PYFORGE_CI_SURFACES_TILE",
         "PYFORGE_DECK_HISTORY",
+        "PYFORGE_GATE_ROADMAP",
         "SITE_URL",
         "PAGES_REUSE_RENDERED_DOCS",
     }

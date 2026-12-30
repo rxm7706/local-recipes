@@ -51,3 +51,15 @@ export function siteShell(): boolean {
 export function deckHistory(): boolean {
   return envFlagOn('PYFORGE_DECK_HISTORY');
 }
+
+/**
+ * `pyforge.herald.gate.roadmap` (Story 77.1, HERALD-CAP-69), exported as `PYFORGE_GATE_ROADMAP`: the shelf
+ * renders the current roadmap at build. A missing export reads on. Off, the shelf publishes the tracked page.
+ */
+export function gateRoadmap(): boolean {
+  const raw = (process.env.PYFORGE_GATE_ROADMAP ?? '').trim();
+  if (!raw) {
+    return true;
+  }
+  return envFlagOn('PYFORGE_GATE_ROADMAP');
+}
