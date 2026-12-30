@@ -12,7 +12,7 @@ baseline_revision: "aefb32e756acb4d51bf758e451b6fe3a418d37d8"
 | ID | Implementation (file:line) | Executed Test / Command | Observed Result |
 | --- | --- | --- | --- |
 | DOCTOR-CAP-124 several | `scripts/flag_rule.py:338` (`flag_keys` accepts a string or a list) | `pixi run -e pyforge-guild python -m pytest tests/scripts/test_flag_rule.py::test_a_story_with_two_keys_is_flag -q` | pass |
-| DOCTOR-CAP-124 each | `scripts/flag_gate_check.py:877` (landed spec judged per key) | `tests/scripts/test_flag_gate_check.py::test_a_landed_story_whose_second_key_is_missing_from_the_tree_names_that_key` | pass; finding names `pyforge.test.second` |
+| DOCTOR-CAP-124 each | `scripts/flag_gate_check.py:877` (landed spec judged per key) | `tests/scripts/test_flag_gate_check.py::test_a_landed_story_whose_second_key_is_missing_from_the_tree_names_that_key` | pass; finding names the second key |
 | DOCTOR-CAP-124 retired | `scripts/flag_gate_check.py:1281` (`flag-exempt-retired`) | `tests/scripts/test_flag_gate_check.py::test_a_new_story_with_a_retired_exemption_fails` | 4 passed |
 | DOCTOR-CAP-124 kept | `docs/governance/flag-rule-baseline.json` `retired_exemption_stories` (789 paths) | `tests/scripts/test_flag_gate_check.py::test_an_existing_story_with_a_retired_exemption_passes`; live `flag-gate-check` | 4 passed; live gate exit 0, 2986 specs, 0 fail |
 | DOCTOR-CAP-124 mandate | `_bmad/custom/bmad-agent-po.toml:14` | `tests/scripts/test_po_asks_for_a_gate_flag.py` | pass; rendered PO skill contains `gate flag` |
