@@ -1,7 +1,7 @@
 ---
 title: "a permanent flag has no cleanup clock"
 ticket: 1
-status: built
+status: done
 interactive: false
 review: medium
 baseline_revision: "67c0dd4708d73afd74585d67a7a94fb82cd11053"
