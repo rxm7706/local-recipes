@@ -128,9 +128,6 @@ IMPORT_FIXTURE_FILES: dict[str, str] = {
     "src/shared/packages/pyforge-core/tests/meta/test_leaf_constraint.py": (
         "core's leaf guard: `from pyforge.warden import ...` is a docstring example and ast.parse fixtures"
     ),
-    "src/shared/packages/pyforge-steward/tests/meta/test_first_portal_slice_provision_list.py": (
-        "a comment naming a subprocess import oracle; the file imports nothing from warden"
-    ),
     "src/shared/packages/pyforge-steward/tests/meta/test_object_store_seam_boundaries.py": (
         "steward's seam-boundary guard: the import lines are synthetic files it writes to tmp_path"
     ),

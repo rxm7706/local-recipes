@@ -10303,7 +10303,7 @@
    "src/shared/packages/pyforge-warden/tests/integration/test_sbom_schema.py": "3020084e6c516e76042004d64c382010124b21c5",
    "src/shared/packages/pyforge-warden/tests/integration/test_scan_harness.py": "17c6f0b5d6ca896c9348189569f833a33d7a86fc",
    "src/shared/packages/pyforge-warden/tests/meta/test_capability_proof_map.py": "d0d0ce95fc9e4ecef216479260094ea9102d5081",
-   "src/shared/packages/pyforge-warden/tests/meta/test_contract_surface.py": "b021268a891cc5101a41946820f72e65658de6ba",
+   "src/shared/packages/pyforge-warden/tests/meta/test_contract_surface.py": "0180a3216fc77a0b8aa5377835328dac57dd06fd",
    "src/shared/packages/pyforge-warden/tests/meta/test_engine_version_range_sync.py": "d57ed95a3c9a62b36e840901d425900539f069f1",
    "src/shared/packages/pyforge-warden/tests/meta/test_extract_no_execution.py": "c7f45f756c6d9d64ede6a844b7799d067a539192",
    "src/shared/packages/pyforge-warden/tests/meta/test_json_output_spellings.py": "9bffffdd174933107e725e217efc8258257e6fcf",
@@ -10379,6 +10379,6 @@
    "src/shared/packages/pyforge-warden/tests/unit/test_waiver.py": "7fe1a886458dd61ba73fb6c41c51b1eb99df09bd",
    "src/shared/packages/pyforge-warden/tests/unit/test_waiver_duplicate_key.py": "ceb88d6c4d3e6fdf7bf43b5d5db435d60a4637e3"
   },
-  "memlog": "aacffba3bc63eaa14317d540dd540dd507d12567"
+  "memlog": "88e06faea0194cea8c2e45be27fcec34a2dd4d6d"
  }
 }

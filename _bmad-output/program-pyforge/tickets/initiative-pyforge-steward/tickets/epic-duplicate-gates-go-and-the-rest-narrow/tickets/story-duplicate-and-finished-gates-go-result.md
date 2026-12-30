@@ -34,6 +34,9 @@ STEWRD-CAP-223. `pyforge.steward.narrowed_gates` is ON everywhere (`src/platform
 | STEWRD-CAP-223 caller | `scripts/removed_gate_callers.py` | `test_a_leftover_caller_of_a_removed_gate_is_named`; `test_this_checkout_has_no_leftover_caller_of_a_removed_gate` | pass |
 | STEWRD-CAP-223 flag states | `src/shared/packages/pyforge-steward/src/pyforge/steward/narrowed_gates.py` | `src/shared/packages/pyforge-steward/tests/unit/test_narrowed_gates_flag.py` | pass |
 | steward suites | — | `pixi run -e pyforge-steward pyforge-steward-test`; `pyforge-steward-live-test` | exit 0: 3173 passed, 4 skipped, then 33 passed; live 2651 passed, 4 skipped, then 75 passed |
-| detectors-ci | — | `pixi run -e pyforge-guild detectors-ci` | exit 1 after status `built`: flag-gate-check `flag-test-file-missing` because the Story `## Verification` still names the two deleted test files |
+| detectors-ci | — | `pixi run -e pyforge-guild detectors-ci` | exit 0 |
+| warden import allowlist | `src/shared/packages/pyforge-warden/tests/meta/test_contract_surface.py:121` | `test_import_allowlist_is_live`; `pixi run -e pyforge-warden pyforge-warden-live-test` | stale entry dropped; live suite exit 0 |
 
 `scripts/removed_gate_callers.py` is allowlisted at `scripts/spec_surface_allowlist.txt:128` because no Spec `surface:` claims that repo-root script.
+
+Story 246.1 removed the import-guard copy from `src/shared/packages/pyforge-steward/tests/meta/test_first_portal_slice_provision_list.py`, so that file no longer names `pyforge.warden`. The Story surface listed warden tests; this build also dropped that path from warden's `IMPORT_FIXTURE_FILES` allowlist in `src/shared/packages/pyforge-warden/tests/meta/test_contract_surface.py`.
