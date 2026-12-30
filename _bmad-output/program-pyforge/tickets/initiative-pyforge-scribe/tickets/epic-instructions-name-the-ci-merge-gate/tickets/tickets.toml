@@ -8,6 +8,7 @@ covers = ["SCRIBE-CAP-52"]
 after = []
 hitl = false
 risk = "medium"
+notes = ["needs: steward:241.3", "needs: steward:241.4"]
 refine = true
 
 [[entry]]

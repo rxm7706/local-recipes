@@ -69,4 +69,5 @@ Verify:
 - Only the affected rules change. The bmad:context block is refreshed through bmad-project-context, and the markers stay.
 - This Story follows 72.1, because the gate-switch sentences amend the same instruction files.
 - Decision: 2026-12-30, operator: 'approved'. The wording of this Story is approved, and the Story is refined.
+- Decision: 2026-12-30 — this Story still follows 72.1 and still waits on doctor Story 96.4.
 - needs: doctor:96.4
