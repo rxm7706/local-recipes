@@ -1,0 +1,9 @@
+handle: Queue and cache cannot evict each other.
+marker: ''
+cited_as:
+- spec-pyforge-unifying-strategy CAP-11
+- spec-pyforge-unifying-strategy:CAP-11
+- pyforge-unifying-strategy:CAP-11
+ledger: pyforge-unifying-strategy:CAP-11
+provenance: ''
+id: UNIFY-CAP-11

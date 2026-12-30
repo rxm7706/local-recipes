@@ -1,0 +1,10 @@
+handle: atlas intelligence
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-mason CAP-24
+- spec-pyforge-mason:CAP-24
+- pyforge-mason:CAP-24
+- spec-packaging-factory CAP-2
+ledger: pyforge-mason:CAP-24
+provenance: spec-packaging-factory CAP-2
+id: MASON-CAP-24

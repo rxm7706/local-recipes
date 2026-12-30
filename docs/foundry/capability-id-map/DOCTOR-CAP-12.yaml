@@ -1,0 +1,10 @@
+handle: the fix ships as one classification rule in the file's dated-comment convention
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-doctor CAP-12
+- spec-pyforge-doctor:CAP-12
+- pyforge-doctor:CAP-12
+- spec-bmad-drift-new-artifact-shape CAP-2
+ledger: pyforge-doctor:CAP-12
+provenance: spec-bmad-drift-new-artifact-shape CAP-2
+id: DOCTOR-CAP-12

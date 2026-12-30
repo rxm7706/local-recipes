@@ -1,0 +1,10 @@
+handle: a declared story difficulty selects the model through `model_tier_map`
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-19
+- spec-pyforge-marshal:CAP-19
+- pyforge-marshal:CAP-19
+- spec-adaptive-model-tiering CAP-1
+ledger: pyforge-marshal:CAP-19
+provenance: spec-adaptive-model-tiering CAP-1
+id: MARSHL-CAP-19

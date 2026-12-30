@@ -1,0 +1,6 @@
+id: STEWRD-CAP-2
+spec: pyforge-steward
+station: pyforge-steward
+heading: '`steward deploy dashboard`: one reconciled command publishes Pages'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: retire

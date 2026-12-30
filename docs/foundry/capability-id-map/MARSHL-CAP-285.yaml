@@ -1,0 +1,10 @@
+handle: an operator-run refresh reads every harness's live model list and reports
+  drift
+marker: (shipped 2026-10-26)
+cited_as:
+- spec-pyforge-marshal CAP-285
+- spec-pyforge-marshal:CAP-285
+- pyforge-marshal:CAP-285
+ledger: pyforge-marshal:CAP-285
+provenance: spec-pyforge-marshal CAP-285
+id: MARSHL-CAP-285

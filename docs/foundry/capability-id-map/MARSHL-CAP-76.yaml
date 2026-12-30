@@ -1,0 +1,10 @@
+handle: both scope guards consume the one primitive, never two copies
+marker: (shipped 2026-10-08)
+cited_as:
+- spec-pyforge-marshal CAP-76
+- spec-pyforge-marshal:CAP-76
+- pyforge-marshal:CAP-76
+- spec-bmad-switch-scope-enforcement CAP-2
+ledger: pyforge-marshal:CAP-76
+provenance: spec-bmad-switch-scope-enforcement CAP-2
+id: MARSHL-CAP-76

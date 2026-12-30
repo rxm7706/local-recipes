@@ -1,0 +1,9 @@
+id: SCRIBE-CAP-27
+handle: The session contract reaches every harness from one file
+marker: (shipped 2026-11-11)
+cited_as:
+- spec-pyforge-scribe CAP-27
+- spec-pyforge-scribe:CAP-27
+- pyforge-scribe:CAP-27
+ledger: pyforge-scribe:CAP-27
+provenance: ''

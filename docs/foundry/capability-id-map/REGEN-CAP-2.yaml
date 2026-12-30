@@ -1,0 +1,12 @@
+handle: Rebuild `pyforge-core` in foundry.
+marker: '(ready 2026-11-10; not met: green on B against today''s core contract, as
+  B holds a prototype at the PR #1344 pin that passed its slice 2026-09-14 and is
+  not re-pinned until the truth sweep, DW-steward-121-2)'
+cited_as:
+- spec-foundry-regenerate-not-fold CAP-2
+- spec-foundry-regenerate-not-fold:CAP-2
+- foundry-regenerate-not-fold:CAP-2
+- fnr:CAP-2
+ledger: fnr:CAP-2
+provenance: ''
+id: REGEN-CAP-2

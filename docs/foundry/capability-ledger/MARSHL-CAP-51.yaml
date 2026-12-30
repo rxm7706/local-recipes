@@ -1,0 +1,7 @@
+id: MARSHL-CAP-51
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: a baseline-drift defer is loud and names its recovery inputs
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

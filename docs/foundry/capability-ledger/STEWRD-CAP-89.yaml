@@ -1,0 +1,7 @@
+id: STEWRD-CAP-89
+spec: pyforge-steward
+station: pyforge-steward
+heading: policy-as-tests
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: A-only
+expiry: steward:121.5

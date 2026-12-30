@@ -1,0 +1,10 @@
+handle: Each station installs as its front alone, with a heavy part as an extra.
+marker: (ready 2026-12-29)
+cited_as:
+- spec-pyforge-unifying-strategy CAP-22
+- spec-pyforge-unifying-strategy:CAP-22
+- pyforge-unifying-strategy:CAP-22
+ledger: pyforge-unifying-strategy:CAP-22
+provenance: the unifying-strategy Dream `docs/dreams/pyforge-unifying-strategy.md`,
+  entry 2026-12-27
+id: UNIFY-CAP-22

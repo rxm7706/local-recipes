@@ -1,0 +1,10 @@
+handle: a review pass sees the same feedback the dev pass saw
+marker: (shipped 2026-10-26; built by Story 47.2, live only when Story 93.1 lands)
+cited_as:
+- spec-pyforge-marshal CAP-289
+- spec-pyforge-marshal:CAP-289
+- pyforge-marshal:CAP-289
+- spec-marshal-recall-in-the-loop CAP-2
+ledger: pyforge-marshal:CAP-289
+provenance: spec-marshal-recall-in-the-loop CAP-2
+id: MARSHL-CAP-289

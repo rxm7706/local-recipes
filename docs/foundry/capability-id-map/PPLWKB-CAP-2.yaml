@@ -1,0 +1,10 @@
+handle: WHEN an engineer runs one command on a prepared machine, the installer shall
+  bring up a service its first administrator signs in to. (E22)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-pipeline-workbench CAP-2
+- spec-pyforge-pipeline-workbench:CAP-2
+- pyforge-pipeline-workbench:CAP-2
+ledger: pyforge-pipeline-workbench:CAP-2
+provenance: ''
+id: PPLWKB-CAP-2

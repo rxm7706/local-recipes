@@ -1,0 +1,10 @@
+handle: '`open_questions: []` over a live memlog question'
+marker: (shipped 2026-10-04)
+cited_as:
+- spec-pyforge-doctor CAP-73
+- spec-pyforge-doctor:CAP-73
+- pyforge-doctor:CAP-73
+- spec-status-body-consistency CAP-2
+ledger: pyforge-doctor:CAP-73
+provenance: spec-status-body-consistency CAP-2
+id: DOCTOR-CAP-73

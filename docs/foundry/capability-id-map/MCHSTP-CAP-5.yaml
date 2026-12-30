@@ -1,0 +1,10 @@
+handle: WHEN a person saves, the product shall write the listed private files into
+  one new archive that only their passphrase or recovery code opens. (E05)
+marker: (ready 2026-12-27)
+cited_as:
+- spec-pyforge-machine-setup CAP-5
+- spec-pyforge-machine-setup:CAP-5
+- pyforge-machine-setup:CAP-5
+ledger: pyforge-machine-setup:CAP-5
+provenance: ''
+id: MCHSTP-CAP-5

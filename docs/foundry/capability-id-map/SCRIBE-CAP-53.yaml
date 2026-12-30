@@ -1,0 +1,10 @@
+handle: Scribe shall let parallel worktrees use its database, memory records and recall
+  without conflict.
+marker: (ready 2026-12-29)
+cited_as:
+- spec-pyforge-scribe CAP-53
+- spec-pyforge-scribe:CAP-53
+- pyforge-scribe:CAP-53
+ledger: pyforge-scribe:CAP-53
+provenance: ''
+id: SCRIBE-CAP-53

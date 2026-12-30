@@ -1,0 +1,10 @@
+handle: 'Steward shall compare each machine''s harness settings with the repo''s policy
+  and install its baseline: git hooks, folder trust, attribution off.'
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-pyforge-steward CAP-203
+- spec-pyforge-steward:CAP-203
+- pyforge-steward:CAP-203
+ledger: pyforge-steward:CAP-203
+provenance: ''
+id: STEWRD-CAP-203

@@ -1,0 +1,10 @@
+handle: CFE on foundry (Phase 2).
+marker: (ready 2026-11-10)
+cited_as:
+- spec-python-foundry-cutover CAP-3
+- spec-python-foundry-cutover:CAP-3
+- python-foundry-cutover:CAP-3
+- fnd:CAP-3
+ledger: fnd:CAP-3
+provenance: ''
+id: CUTOVR-CAP-3

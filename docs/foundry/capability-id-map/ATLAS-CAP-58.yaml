@@ -1,0 +1,10 @@
+handle: a minimal live Wagtail/La Suite instance satisfies `LaSuiteClient`'s
+marker: '(shipped 2026-09-17; not met: the attended live session, DW-H3)'
+cited_as:
+- spec-pyforge-atlas CAP-58
+- spec-pyforge-atlas:CAP-58
+- pyforge-atlas:CAP-58
+- spec-wagtail-corporate-brain CAP-1
+ledger: pyforge-atlas:CAP-58
+provenance: spec-wagtail-corporate-brain CAP-1
+id: ATLAS-CAP-58

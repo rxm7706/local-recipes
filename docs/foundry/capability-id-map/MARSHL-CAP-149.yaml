@@ -1,0 +1,11 @@
+handle: '`station_in_flight_conflict` refuses on dependency, intersecting surfaces
+  or same key'
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-149
+- spec-pyforge-marshal:CAP-149
+- pyforge-marshal:CAP-149
+- spec-marshal-parallel-dispatch-fanout CAP-2
+ledger: pyforge-marshal:CAP-149
+provenance: spec-marshal-parallel-dispatch-fanout CAP-2
+id: MARSHL-CAP-149

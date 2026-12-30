@@ -1,0 +1,9 @@
+handle: report and SBOM as data
+marker: (shipped 2026-09-11)
+cited_as:
+- spec-pyforge-warden CAP-7
+- spec-pyforge-warden:CAP-7
+- pyforge-warden:CAP-7
+ledger: pyforge-warden:CAP-7
+provenance: spec-pyforge-warden CAP-7
+id: WARDEN-CAP-7

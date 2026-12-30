@@ -1,0 +1,11 @@
+handle: Deliberate shim retirement (`--no-shims`)
+marker: (shipped 2026-09-09; retired 2026-12-12 by steward Story 165.1, superseded
+  by CAP-196)
+cited_as:
+- spec-pyforge-steward CAP-17
+- spec-pyforge-steward:CAP-17
+- pyforge-steward:CAP-17
+- spec-bmad-method-core-upgrade CAP-9
+ledger: pyforge-steward:CAP-17
+provenance: spec-bmad-method-core-upgrade CAP-9
+id: STEWRD-CAP-17

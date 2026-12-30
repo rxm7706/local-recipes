@@ -1,0 +1,10 @@
+handle: a diff that touches `src/platform/` also needs the platform-wide check
+marker: (shipped 2026-10-11)
+cited_as:
+- spec-pyforge-marshal CAP-170
+- spec-pyforge-marshal:CAP-170
+- pyforge-marshal:CAP-170
+- spec-marshal-single-story-dispatch CAP-12
+ledger: pyforge-marshal:CAP-170
+provenance: spec-marshal-single-story-dispatch CAP-12
+id: MARSHL-CAP-170

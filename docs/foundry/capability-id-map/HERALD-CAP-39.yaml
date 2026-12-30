@@ -1,0 +1,9 @@
+handle: Cron scheduler.
+marker: (shipped 2026-10-11)
+cited_as:
+- spec-pyforge-herald CAP-39
+- spec-pyforge-herald:CAP-39
+- pyforge-herald:CAP-39
+ledger: pyforge-herald:CAP-39
+provenance: spec-herald-moments-2-4-live-backend LB-3
+id: HERALD-CAP-39

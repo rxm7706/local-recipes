@@ -1,0 +1,10 @@
+handle: the caller-outside-its-own-tests check
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-doctor CAP-17
+- spec-pyforge-doctor:CAP-17
+- pyforge-doctor:CAP-17
+- spec-capability-effect-check CAP-1
+ledger: pyforge-doctor:CAP-17
+provenance: spec-capability-effect-check CAP-1
+id: DOCTOR-CAP-17

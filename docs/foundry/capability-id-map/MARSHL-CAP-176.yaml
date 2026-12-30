@@ -1,0 +1,10 @@
+handle: output-compression seeding
+marker: (shipped 2026-09-24)
+cited_as:
+- spec-pyforge-marshal CAP-176
+- spec-pyforge-marshal:CAP-176
+- pyforge-marshal:CAP-176
+- spec-marshal-token-economy CAP-3
+ledger: pyforge-marshal:CAP-176
+provenance: spec-marshal-token-economy CAP-3
+id: MARSHL-CAP-176

@@ -1,0 +1,7 @@
+id: DOCTOR-CAP-15
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: ambient, non-gating surface
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

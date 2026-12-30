@@ -1,0 +1,10 @@
+handle: Containerfile drops the pip installer
+marker: (shipped 2026-08-25)
+cited_as:
+- spec-pyforge-steward CAP-92
+- spec-pyforge-steward:CAP-92
+- pyforge-steward:CAP-92
+- spec-platform-image-one-pixi-env CAP-2
+ledger: pyforge-steward:CAP-92
+provenance: spec-platform-image-one-pixi-env CAP-2
+id: STEWRD-CAP-92

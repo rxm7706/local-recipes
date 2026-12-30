@@ -1,0 +1,8 @@
+id: HERALD-CAP-64
+spec: pyforge-herald
+station: pyforge-herald
+heading: the dossier states the present
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
+mode: rebuild
+state: planned
+defaulted: '2026-11-26'

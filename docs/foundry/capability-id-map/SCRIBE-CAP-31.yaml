@@ -1,0 +1,14 @@
+handle: the local Postgres cluster starts from any checkout
+marker: '(shipped 2026-11-11; minted 2026-09-25; Dream § 2026-09-25 *The local Postgres
+  cluster starts from any worktree*; amended 2026-11-01 by the EGM fleet audit and
+  Story 22.2: one server per host, the length guard named, `scribe-pg-down` stops
+  only this checkout''s cluster; amended 2026-11-10 at the cutover-readiness mint:
+  the oracle clause, Story 33.1; amended 2026-11-11, Story 31.2: the CI service by
+  job name)'
+cited_as:
+- spec-pyforge-scribe CAP-31
+- spec-pyforge-scribe:CAP-31
+- pyforge-scribe:CAP-31
+ledger: pyforge-scribe:CAP-31
+provenance: spec-pyforge-scribe CAP-31
+id: SCRIBE-CAP-31

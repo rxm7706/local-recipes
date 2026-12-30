@@ -1307,22 +1307,50 @@ def append_rows(root: Path, ids: list[str], today: str | None = None) -> list[st
         if at is None:
             at = max((i for i, r in enumerate(rows) if r.get("initiative") == row["initiative"]), default=len(rows) - 1)
         rows.insert(at + 1, row)
+    if _derived_registries_on():
+        derived = _derived_registries()
+        for row in new:
+            derived.write_map_decision(
+                root,
+                row["id"],
+                {key: row[key] for key in ("handle", "marker", "cited_as", "ledger", "provenance") if key in row},
+            )
+        return [row["id"] for row in new]
     write_map(root, rows)
     return [row["id"] for row in new]
 
 
-def cutover_check() -> ModuleType:
-    """Steward's cutover check, which holds the rule `--ship` moves a marker by: from the packages of the checkout this
-    script is in, or, where it is in none, as the environment installs them."""
+def _steward_packages() -> None:
     packages = Path(__file__).resolve().parents[1] / "src" / "shared" / "packages"
     for name in ("pyforge-core", "pyforge-steward"):
         source = packages / name / "src"
         if source.is_dir() and str(source) not in sys.path:
             sys.path.insert(0, str(source))
+
+
+def cutover_check() -> ModuleType:
+    """Steward's cutover check, which holds the rule `--ship` moves a marker by: from the packages of the checkout this
+    script is in, or, where it is in none, as the environment installs them."""
+    _steward_packages()
     try:
         return importlib.import_module("pyforge.steward.cutover_ledger_check")
     except ImportError as exc:
         raise Refusal(f"--ship reads its rule from steward's cutover check, which does not import: {exc}") from exc
+
+
+def _derived_registries() -> ModuleType:
+    _steward_packages()
+    try:
+        return importlib.import_module("pyforge.steward.capability_registries")
+    except ImportError as exc:
+        raise Refusal(f"derived registries do not import: {exc}") from exc
+
+
+def _derived_registries_on() -> bool:
+    try:
+        return bool(_derived_registries().flag_on())
+    except Refusal:
+        return False
 
 
 def ship_markers(root: Path, ids: list[str], today: str | None = None) -> list[str]:
@@ -1347,6 +1375,11 @@ def ship_markers(root: Path, ids: list[str], today: str | None = None) -> list[s
             new[rid] = re.sub(r"\(ready \d{4}-\d{2}-\d{2}", f"(shipped {day}", rows[rid].marker, count=1)
     if refused:
         raise Refusal("; ".join(refused))
+    if _derived_registries_on():
+        derived = _derived_registries()
+        for rid, marker in new.items():
+            derived.ship_map_marker(root, rid, marker)
+        return list(new)
     text, changed = rewrite_markers(read(root / MAP), new)
     if missed := sorted(set(new) - {rid for _n, rid, _old in changed}):
         raise Refusal(f"{MAP}: no marker line as `write_map` writes one for {', '.join(missed)}")

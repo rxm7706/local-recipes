@@ -1,0 +1,10 @@
+handle: every active dependency not from conda-forge carries its packaging disposition
+marker: '(retired 2026-11-10: closed one-time campaign)'
+cited_as:
+- spec-pyforge-doctor CAP-68
+- spec-pyforge-doctor:CAP-68
+- pyforge-doctor:CAP-68
+- spec-pixi-candidate-currency CAP-3
+ledger: pyforge-doctor:CAP-68
+provenance: spec-pixi-candidate-currency CAP-3
+id: DOCTOR-CAP-68

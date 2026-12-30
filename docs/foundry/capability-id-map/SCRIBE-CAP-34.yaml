@@ -1,0 +1,12 @@
+handle: '`scribe index move-list` lists the lines a package fold would touch'
+marker: '(retired 2026-11-10: built 2026-08-30 by Story 6.1 for the package fold that
+  operator ruling 2 of 2026-11-10 retired, and no caller remains; minted 2026-11-10
+  at the cutover-readiness mint so the record names it; Dream § Realization log, the
+  2026-11-10 entry)'
+cited_as:
+- spec-pyforge-scribe CAP-34
+- spec-pyforge-scribe:CAP-34
+- pyforge-scribe:CAP-34
+ledger: pyforge-scribe:CAP-34
+provenance: ''
+id: SCRIBE-CAP-34

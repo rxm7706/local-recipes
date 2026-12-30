@@ -1,0 +1,10 @@
+handle: zero-loop guarantee
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-steward CAP-58
+- spec-pyforge-steward:CAP-58
+- pyforge-steward:CAP-58
+- spec-jira-github-projects-sync CAP-2
+ledger: pyforge-steward:CAP-58
+provenance: spec-jira-github-projects-sync CAP-2
+id: STEWRD-CAP-58

@@ -1,0 +1,10 @@
+handle: marshal check -- the detector registry as a verb
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-205
+- spec-pyforge-marshal:CAP-205
+- pyforge-marshal:CAP-205
+- spec-one-front-door CAP-3
+ledger: pyforge-marshal:CAP-205
+provenance: spec-one-front-door CAP-3
+id: MARSHL-CAP-205

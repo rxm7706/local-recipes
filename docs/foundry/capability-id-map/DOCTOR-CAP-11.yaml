@@ -1,0 +1,10 @@
+handle: '`classify()` recognizes the spike-report shape'
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-doctor CAP-11
+- spec-pyforge-doctor:CAP-11
+- pyforge-doctor:CAP-11
+- spec-bmad-drift-new-artifact-shape CAP-1
+ledger: pyforge-doctor:CAP-11
+provenance: spec-bmad-drift-new-artifact-shape CAP-1
+id: DOCTOR-CAP-11

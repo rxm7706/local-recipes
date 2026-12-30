@@ -1,0 +1,4 @@
+id: MARSHL-CAP-230
+handle: staleness is detectable on its own
+marker: (shipped 2026-08-23; amended 2026-12-06, Epic 139)
+ledger: pyforge-marshal:CAP-230

@@ -1,0 +1,7 @@
+id: WARDEN-CAP-25
+spec: pyforge-warden
+station: pyforge-warden
+heading: 'SAST joins as an optional plugin: opengrep with estate-owned rules'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md
+mode: rebuild
+state: planned

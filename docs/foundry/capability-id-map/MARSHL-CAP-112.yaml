@@ -1,0 +1,10 @@
+handle: Governance docs cannot go stale silently
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-112
+- spec-pyforge-marshal:CAP-112
+- pyforge-marshal:CAP-112
+- spec-fleet-consistency-standard CAP-6
+ledger: pyforge-marshal:CAP-112
+provenance: spec-fleet-consistency-standard CAP-6
+id: MARSHL-CAP-112

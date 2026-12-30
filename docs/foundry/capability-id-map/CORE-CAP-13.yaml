@@ -1,0 +1,9 @@
+handle: one function answers the root of record and the forge slug.
+marker: (shipped 2026-11-12)
+cited_as:
+- spec-pyforge-core CAP-13
+- spec-pyforge-core:CAP-13
+- pyforge-core:CAP-13
+ledger: pyforge-core:CAP-13
+provenance: ''
+id: CORE-CAP-13

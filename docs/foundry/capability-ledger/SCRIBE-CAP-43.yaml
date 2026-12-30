@@ -1,0 +1,10 @@
+id: SCRIBE-CAP-43
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: Team memory shall live under a neutral path that no single harness owns,
+  with every import, test and harness copy pointing there
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: rebuild
+state: planned
+note: built and reviewed 2026-12-20 by scribe Story 46.5 (done), after an independent
+  review whose findings landed in the same pull request; modes.md rule 10

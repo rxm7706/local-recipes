@@ -1,0 +1,10 @@
+handle: one shared grammar of landing-evidence shapes, defined once
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-126
+- spec-pyforge-marshal:CAP-126
+- pyforge-marshal:CAP-126
+- spec-landing-evidence-grammar CAP-1
+ledger: pyforge-marshal:CAP-126
+provenance: spec-landing-evidence-grammar CAP-1
+id: MARSHL-CAP-126

@@ -1,0 +1,8 @@
+id: DOCTOR-CAP-82
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: the sibling drift check honours a per-Dream acknowledgement and follows the
+  sibling's rename
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

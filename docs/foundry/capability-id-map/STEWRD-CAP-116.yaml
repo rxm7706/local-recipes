@@ -1,0 +1,10 @@
+handle: the same dashboard definition ships hosted or static, without a fork
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-116
+- spec-pyforge-steward:CAP-116
+- pyforge-steward:CAP-116
+- spec-secure-live-dashboards CAP-8
+ledger: pyforge-steward:CAP-116
+provenance: spec-secure-live-dashboards CAP-8
+id: STEWRD-CAP-116

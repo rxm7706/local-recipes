@@ -1,0 +1,10 @@
+handle: consumers cite `on` rows only
+marker: (shipped 2026-09-15)
+cited_as:
+- spec-pyforge-steward CAP-46
+- spec-pyforge-steward:CAP-46
+- pyforge-steward:CAP-46
+- spec-build-league-scorecard CAP-3
+ledger: pyforge-steward:CAP-46
+provenance: spec-build-league-scorecard CAP-3
+id: STEWRD-CAP-46

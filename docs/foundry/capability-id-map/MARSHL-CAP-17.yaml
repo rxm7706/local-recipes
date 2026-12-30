@@ -1,0 +1,9 @@
+handle: genesis-owned state file
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-17
+- spec-pyforge-marshal:CAP-17
+- pyforge-marshal:CAP-17
+ledger: pyforge-marshal:CAP-17
+provenance: spec-pyforge-marshal CAP-17
+id: MARSHL-CAP-17

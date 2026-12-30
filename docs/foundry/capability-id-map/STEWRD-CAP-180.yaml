@@ -1,0 +1,10 @@
+handle: '`steward restore --drill` and `steward revoke --sub` drive the host''s own
+  commands and own the exit code'
+marker: (shipped 2026-09-02; minted 2026-11-10 for Stories 41.1 and 42.2)
+cited_as:
+- spec-pyforge-steward CAP-180
+- spec-pyforge-steward:CAP-180
+- pyforge-steward:CAP-180
+ledger: pyforge-steward:CAP-180
+provenance: spec-pyforge-steward CAP-180
+id: STEWRD-CAP-180

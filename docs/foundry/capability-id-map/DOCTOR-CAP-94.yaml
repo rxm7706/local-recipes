@@ -1,0 +1,9 @@
+handle: a change under a rebuilding capability's frozen paths is named
+marker: (shipped 2026-11-12)
+cited_as:
+- spec-pyforge-doctor CAP-94
+- spec-pyforge-doctor:CAP-94
+- pyforge-doctor:CAP-94
+ledger: pyforge-doctor:CAP-94
+provenance: ''
+id: DOCTOR-CAP-94

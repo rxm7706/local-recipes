@@ -1,0 +1,8 @@
+id: STEWRD-CAP-185
+spec: pyforge-steward
+station: pyforge-steward
+heading: every station verb that prints JSON accepts both spellings
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned
+defaulted: '2026-11-26'

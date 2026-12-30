@@ -1,0 +1,7 @@
+id: MARSHL-CAP-114
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: both sidecar-dead shapes are distinguishable from the fleet report alone
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

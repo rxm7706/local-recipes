@@ -1,0 +1,16 @@
+handle: a BMAD move on v7 is a change of pinned refs, judged before and after
+marker: '(shipped 2026-12-24; minted from the station Dream''s 2026-12-06 entry "Steward''s
+  part of the move to BMAD v7 is decomposed"; the operator''s ruling of 2026-12-06
+  in the second Dream entry of that date, ''Cap first: <7 now, lifted by upgrade PR'',
+  and operator ruling (c) of 2026-12-06, ''Tracked Skills CLI (Recommended)''; extends
+  CAP-167; works with CAP-9 to CAP-17, CAP-191, CAP-192, CAP-194 and spec-pyforge-marshal;
+  amended 2026-12-07 for operator rulings (ab), (ac) and (ay) of that day: ''Allow
+  both'', ''Yes, cap below 8 (Recommended)'' and, provisional, ''Un-park, after a
+  proof (Recommended)'')'
+cited_as:
+- spec-pyforge-steward CAP-196
+- spec-pyforge-steward:CAP-196
+- pyforge-steward:CAP-196
+ledger: pyforge-steward:CAP-196
+provenance: spec-pyforge-steward CAP-196
+id: STEWRD-CAP-196

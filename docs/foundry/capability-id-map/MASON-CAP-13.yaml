@@ -1,0 +1,10 @@
+handle: Upstream drift defense
+marker: '(retired 2026-11-10: never built)'
+cited_as:
+- spec-pyforge-mason CAP-13
+- spec-pyforge-mason:CAP-13
+- pyforge-mason:CAP-13
+- spec-presenton-pixi-image CAP-6
+ledger: pyforge-mason:CAP-13
+provenance: spec-presenton-pixi-image CAP-6
+id: MASON-CAP-13

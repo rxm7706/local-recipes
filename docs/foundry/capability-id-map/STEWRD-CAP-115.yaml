@@ -1,0 +1,10 @@
+handle: the security boundaries are proven by tests that cannot pass vacuously
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-115
+- spec-pyforge-steward:CAP-115
+- pyforge-steward:CAP-115
+- spec-secure-live-dashboards CAP-7
+ledger: pyforge-steward:CAP-115
+provenance: spec-secure-live-dashboards CAP-7
+id: STEWRD-CAP-115

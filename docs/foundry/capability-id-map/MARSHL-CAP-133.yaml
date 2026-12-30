@@ -1,0 +1,10 @@
+handle: automated fast-forward and push, with a clean-worktree safety check
+marker: (shipped 2026-10-25; amended 2026-11-30, Epic 136)
+cited_as:
+- spec-pyforge-marshal CAP-133
+- spec-pyforge-marshal:CAP-133
+- pyforge-marshal:CAP-133
+- spec-loop-home-fleet-refresh CAP-2
+ledger: pyforge-marshal:CAP-133
+provenance: spec-loop-home-fleet-refresh CAP-2
+id: MARSHL-CAP-133

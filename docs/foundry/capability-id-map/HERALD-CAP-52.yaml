@@ -1,0 +1,11 @@
+handle: the docs site matches BMAD-METHOD's pattern
+marker: '(shipped 2026-10-14; its two-generator shape superseded 2026-10-15 by CAP-61,
+  Story 43.7: no `docsite/` output, one Astro generator; `dashboard.yml` is `pages.yml`
+  since steward Story 102.1, and `docsite-check.yml` folded into it with Story 102.2)'
+cited_as:
+- spec-pyforge-herald CAP-52
+- spec-pyforge-herald:CAP-52
+- pyforge-herald:CAP-52
+ledger: pyforge-herald:CAP-52
+provenance: spec-pyforge-herald CAP-52
+id: HERALD-CAP-52

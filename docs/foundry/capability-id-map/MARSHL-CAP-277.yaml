@@ -1,0 +1,10 @@
+handle: a landing's ledger promotion reaches origin/main, and a failed one is never
+  silent
+marker: (shipped 2026-10-26)
+cited_as:
+- spec-pyforge-marshal CAP-277
+- spec-pyforge-marshal:CAP-277
+- pyforge-marshal:CAP-277
+ledger: pyforge-marshal:CAP-277
+provenance: spec-pyforge-marshal CAP-277
+id: MARSHL-CAP-277

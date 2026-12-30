@@ -1,0 +1,10 @@
+handle: the round-trip + idempotency semantics `test_lasuite.py` already proves
+marker: '(shipped 2026-09-17; not met: the attended live session, DW-H3)'
+cited_as:
+- spec-pyforge-atlas CAP-60
+- spec-pyforge-atlas:CAP-60
+- pyforge-atlas:CAP-60
+- spec-wagtail-corporate-brain CAP-3
+ledger: pyforge-atlas:CAP-60
+provenance: spec-wagtail-corporate-brain CAP-3
+id: ATLAS-CAP-60

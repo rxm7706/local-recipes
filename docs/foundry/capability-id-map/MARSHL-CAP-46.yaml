@@ -1,0 +1,10 @@
+handle: The live subagent probe
+marker: (shipped 2026-09-15)
+cited_as:
+- spec-pyforge-marshal CAP-46
+- spec-pyforge-marshal:CAP-46
+- pyforge-marshal:CAP-46
+- spec-bmad-cursor-interactive-routing CAP-1
+ledger: pyforge-marshal:CAP-46
+provenance: spec-bmad-cursor-interactive-routing CAP-1
+id: MARSHL-CAP-46

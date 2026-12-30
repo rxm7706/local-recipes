@@ -1,0 +1,10 @@
+handle: harness_run_id recovers via filesystem discovery
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-171
+- spec-pyforge-marshal:CAP-171
+- pyforge-marshal:CAP-171
+- spec-marshal-status-harness-run-id-poisoning CAP-1
+ledger: pyforge-marshal:CAP-171
+provenance: spec-marshal-status-harness-run-id-poisoning CAP-1
+id: MARSHL-CAP-171

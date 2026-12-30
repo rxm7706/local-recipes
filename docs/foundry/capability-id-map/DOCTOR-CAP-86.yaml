@@ -1,0 +1,10 @@
+handle: a done story's recommended follow-up review is carried, and Doctor checks
+  it on every PR
+marker: (shipped 2026-10-12)
+cited_as:
+- spec-pyforge-doctor CAP-86
+- spec-pyforge-doctor:CAP-86
+- pyforge-doctor:CAP-86
+ledger: pyforge-doctor:CAP-86
+provenance: ''
+id: DOCTOR-CAP-86

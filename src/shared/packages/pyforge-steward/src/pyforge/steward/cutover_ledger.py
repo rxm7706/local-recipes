@@ -493,7 +493,9 @@ def id_map(root: Path) -> dict[str, MapRow]:
                 marker=str(item.get("marker") or ""),
             ),
         )
-    return rows
+    from .capability_registries import overlay_id_map
+
+    return overlay_id_map(root, rows)
 
 
 def _held(root: Path) -> list[tuple[LiveSpec, str]]:
@@ -757,10 +759,28 @@ def regenerate(
     old_text, data = _load(path)
     day = today or date.today()
     caps = {cap.id: cap for cap in live_caps(root)}
+    from .capability_registries import flag_on, land_ledger_rows
+
+    if flag_on():
+        added, dropped, remoded = land_ledger_rows(root, caps, day.isoformat())
+        existing, _dropped_shared = _existing(data.get("capabilities") or [], caps)
+        rows: list[dict[str, Any]] = []
+        for row_id, cap in caps.items():
+            held = existing.get(row_id) or _new_row(cap, day)
+            row = {**held, **cap.derived()}
+            _remode(row, cap)
+            rows.append(row)
+        changed = _write(root, path, old_text, data, rows, today=day, source_sha=source_sha)
+        return LedgerReport(
+            changed=changed or bool(added or dropped or remoded),
+            added=tuple(added),
+            dropped=tuple(dropped),
+            remoded=tuple(remoded),
+        )
     existing, dropped = _existing(data.get("capabilities") or [], caps)
-    rows: list[dict[str, Any]] = []
-    added: list[str] = []
-    remoded: list[str] = []
+    rows = []
+    added = []
+    remoded = []
     for row_id, cap in caps.items():
         if row_id in existing:
             row = {**existing[row_id], **cap.derived()}
@@ -788,11 +808,17 @@ def append(
     path = _resolve(root, ledger)
     old_text, data = _load(path)
     day = today or date.today()
+    from .capability_registries import flag_on, mint_ledger_rows
+
+    caps_now = live_caps(root)
+    if flag_on():
+        added = mint_ledger_rows(root, {cap.id: cap for cap in caps_now}, day.isoformat())
+        return LedgerReport(changed=bool(added), added=tuple(added))
     rows = [dict(row) for row in data.get("capabilities") or []]
     held = {row["id"] for row in rows}
-    caps = live_caps(root)
+    caps = caps_now
     held |= {cap.id for cap in caps if cap.ledger in held}
-    added: list[str] = []
+    added = []
     remoded: list[str] = []
     for cap in caps:
         if cap.id in held:

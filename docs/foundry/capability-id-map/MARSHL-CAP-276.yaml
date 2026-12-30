@@ -1,0 +1,10 @@
+handle: a landed dispatch reads completed even when the primary checkout cannot be
+  fast-forwarded
+marker: (shipped 2026-10-01)
+cited_as:
+- spec-pyforge-marshal CAP-276
+- spec-pyforge-marshal:CAP-276
+- pyforge-marshal:CAP-276
+ledger: pyforge-marshal:CAP-276
+provenance: spec-pyforge-marshal CAP-276
+id: MARSHL-CAP-276

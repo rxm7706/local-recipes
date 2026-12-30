@@ -1,0 +1,9 @@
+handle: the last mile lands itself
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-9
+- spec-pyforge-marshal:CAP-9
+- pyforge-marshal:CAP-9
+ledger: pyforge-marshal:CAP-9
+provenance: spec-pyforge-marshal CAP-9
+id: MARSHL-CAP-9

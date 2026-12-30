@@ -1,0 +1,9 @@
+handle: steward reads `origin/main` and its own branches by their full refs
+marker: (shipped 2026-10-27)
+cited_as:
+- spec-pyforge-steward CAP-158
+- spec-pyforge-steward:CAP-158
+- pyforge-steward:CAP-158
+ledger: pyforge-steward:CAP-158
+provenance: spec-pyforge-steward CAP-158
+id: STEWRD-CAP-158

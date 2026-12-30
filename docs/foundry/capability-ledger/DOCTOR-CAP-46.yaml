@@ -1,0 +1,7 @@
+id: DOCTOR-CAP-46
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: Two fixes needed together to actually run `--fix` for real against all 8
+  live projects
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: retire

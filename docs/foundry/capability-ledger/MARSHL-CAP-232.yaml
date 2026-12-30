@@ -1,0 +1,7 @@
+id: MARSHL-CAP-232
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: never races the orchestrator
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

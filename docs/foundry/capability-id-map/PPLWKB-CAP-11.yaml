@@ -1,0 +1,10 @@
+handle: The console shall let a person finish every step by keyboard or screen reader,
+  in one look from the design's tokens. (INV-19, INV-31)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-pipeline-workbench CAP-11
+- spec-pyforge-pipeline-workbench:CAP-11
+- pyforge-pipeline-workbench:CAP-11
+ledger: pyforge-pipeline-workbench:CAP-11
+provenance: ''
+id: PPLWKB-CAP-11

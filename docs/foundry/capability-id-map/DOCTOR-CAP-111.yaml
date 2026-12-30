@@ -1,0 +1,10 @@
+handle: Doctor shall fail a tracked document, skill or ticket that cites a file in
+  a home directory or an agent's private memory.
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-pyforge-doctor CAP-111
+- spec-pyforge-doctor:CAP-111
+- pyforge-doctor:CAP-111
+ledger: pyforge-doctor:CAP-111
+provenance: ''
+id: DOCTOR-CAP-111

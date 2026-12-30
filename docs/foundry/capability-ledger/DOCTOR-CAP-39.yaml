@@ -1,0 +1,6 @@
+id: DOCTOR-CAP-39
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: a legacy entry mints a collision-free id in CAP-1's own per-station convention
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: retire

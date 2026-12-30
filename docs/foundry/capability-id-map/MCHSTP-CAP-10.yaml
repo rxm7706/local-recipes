@@ -1,0 +1,10 @@
+handle: WHEN a person says that a computer is lost, the product shall list what to
+  replace and make a new lock. (E10)
+marker: (ready 2026-12-27)
+cited_as:
+- spec-pyforge-machine-setup CAP-10
+- spec-pyforge-machine-setup:CAP-10
+- pyforge-machine-setup:CAP-10
+ledger: pyforge-machine-setup:CAP-10
+provenance: ''
+id: MCHSTP-CAP-10

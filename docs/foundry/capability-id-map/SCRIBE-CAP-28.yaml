@@ -1,0 +1,14 @@
+handle: '`scribe capture` and `scribe recall` run from the session default environment'
+marker: '(shipped 2026-11-11; minted 2026-09-19; Dream item (7), pixi-env half; success
+  amended 2026-11-01 by Story 19.4: the guard reads every doc that teaches capture
+  or recall; success amended 2026-11-10 at the cutover-readiness mint: the extras
+  match the estate, Story 33.2; success amended 2026-12-07 on the operator''s ruling
+  (bd) of that day: the guard reads the compiled skill at its real path, a clause
+  met when Story 44.11 lands)'
+cited_as:
+- spec-pyforge-scribe CAP-28
+- spec-pyforge-scribe:CAP-28
+- pyforge-scribe:CAP-28
+ledger: pyforge-scribe:CAP-28
+provenance: ''
+id: SCRIBE-CAP-28

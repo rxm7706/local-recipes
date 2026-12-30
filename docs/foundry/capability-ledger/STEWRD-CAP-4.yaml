@@ -1,0 +1,7 @@
+id: STEWRD-CAP-4
+spec: pyforge-steward
+station: pyforge-steward
+heading: '`steward budget`: a declared ceiling and an honest spend signal'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned

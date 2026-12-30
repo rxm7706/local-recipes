@@ -1,0 +1,20 @@
+handle: the planning store is one tracked program tree, converted by a tracked script
+marker: '(shipped 2026-12-24; minted from the station Dream''s 2026-12-06 entry "Steward''s
+  part of the move to BMAD v7 is decomposed"; operator rulings (a), (e), (f), (g)
+  and (k) of 2026-12-06: ''Full ticket tree'', ''One program, 8 initiatives (Recommended)'',
+  ''Upstream migration'', ''Convert everything'' and ''Scripted from the guide (Recommended)'';
+  works with CAP-146, CAP-195, spec-pyforge-marshal and spec-pyforge-doctor; amended
+  2026-12-06 in the same pass, and 2026-12-07 for operator rulings (ae), (af), (ag),
+  (ah) and (ai) of that day: ''Stays, add fresh-machine Story (Recommended)'', ''To
+  `dropped` (Recommended)'', ''Story file frontmatter (Recommended)'', ''Move into
+  the store now'' and ''A ninth initiative (Recommended)''; amended 2026-12-10, on
+  the independent review of the planning change, for a Story key whose superseded
+  story spec names a successor; amended 2026-12-10 for operator ruling (bm) of that
+  day: ''Successor''s status (Recommended)'')'
+cited_as:
+- spec-pyforge-steward CAP-194
+- spec-pyforge-steward:CAP-194
+- pyforge-steward:CAP-194
+ledger: pyforge-steward:CAP-194
+provenance: spec-pyforge-steward CAP-194
+id: STEWRD-CAP-194

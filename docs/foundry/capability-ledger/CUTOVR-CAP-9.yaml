@@ -1,0 +1,8 @@
+id: CUTOVR-CAP-9
+spec: python-foundry-cutover
+station: pyforge-steward
+heading: Capability ledger and rebuild harness
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned
+note: ledger+harness; 44.1 move-list stays blocked; 44.14 later

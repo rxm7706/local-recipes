@@ -1,0 +1,10 @@
+handle: the cutover has an order, and the way back is run before it is needed
+marker: '(retired 2026-12-27: the one-time cutover shipped and the spent BMAD 6 move
+  scripts left)'
+cited_as:
+- spec-pyforge-steward CAP-199
+- spec-pyforge-steward:CAP-199
+- pyforge-steward:CAP-199
+ledger: pyforge-steward:CAP-199
+provenance: spec-pyforge-steward CAP-199
+id: STEWRD-CAP-199

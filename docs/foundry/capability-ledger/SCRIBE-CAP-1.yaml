@@ -1,0 +1,7 @@
+id: SCRIBE-CAP-1
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: A developer or agent can capture a decision
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: rebuild
+state: planned

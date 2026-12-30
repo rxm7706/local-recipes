@@ -1,0 +1,10 @@
+handle: per-recipe internal metadata
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-mason CAP-19
+- spec-pyforge-mason:CAP-19
+- pyforge-mason:CAP-19
+- spec-fleet-stewardship CAP-2
+ledger: pyforge-mason:CAP-19
+provenance: spec-fleet-stewardship CAP-2
+id: MASON-CAP-19

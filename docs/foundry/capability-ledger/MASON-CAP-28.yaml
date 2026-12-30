@@ -1,0 +1,7 @@
+id: MASON-CAP-28
+spec: pyforge-mason
+station: pyforge-mason
+heading: the recipe CI picks changed recipes from the remote-tracking ref
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
+mode: rebuild
+state: planned

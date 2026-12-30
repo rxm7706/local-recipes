@@ -1,0 +1,10 @@
+handle: the service skeleton
+marker: (shipped 2026-08-22)
+cited_as:
+- spec-pyforge-warden CAP-16
+- spec-pyforge-warden:CAP-16
+- pyforge-warden:CAP-16
+- spec-compliance-factory-web-face CAP-1
+ledger: pyforge-warden:CAP-16
+provenance: spec-compliance-factory-web-face CAP-1
+id: WARDEN-CAP-16

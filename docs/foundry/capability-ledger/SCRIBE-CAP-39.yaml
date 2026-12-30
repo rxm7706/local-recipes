@@ -1,0 +1,10 @@
+id: SCRIBE-CAP-39
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: Scribe shall promote each live reusable rule held only in private memory
+  into its topic hub, naming the rule's enforcement tier
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: rebuild
+state: planned
+note: built 2026-12-19 by scribe Story 46.1 (done), on operator rulings (ek) to (eu);
+  modes.md rule 10

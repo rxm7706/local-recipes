@@ -1,0 +1,9 @@
+handle: The foundry on-ramp is recorded, standard included.
+marker: ''
+cited_as:
+- spec-one-chain-per-station CAP-7
+- spec-one-chain-per-station:CAP-7
+- one-chain-per-station:CAP-7
+ledger: one-chain-per-station:CAP-7
+provenance: ''
+id: CHNSTN-CAP-7

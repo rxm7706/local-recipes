@@ -1,0 +1,9 @@
+id: MASON-CAP-39
+spec: pyforge-mason
+station: pyforge-mason
+heading: Mason shall drop the finished checks of its commit history against the conda-forge-expert
+  surface and keep its seam tests
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
+mode: B-only
+note: never built; mason Story 54.1 (minted 2026-12-30 on the operator's eight decisions,
+  not done yet) carries it (rule 7)

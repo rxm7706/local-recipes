@@ -1,0 +1,10 @@
+handle: the drift check
+marker: (shipped 2026-10-04)
+cited_as:
+- spec-pyforge-doctor CAP-71
+- spec-pyforge-doctor:CAP-71
+- pyforge-doctor:CAP-71
+- spec-sibling-dreams-drift CAP-1
+ledger: pyforge-doctor:CAP-71
+provenance: spec-sibling-dreams-drift CAP-1
+id: DOCTOR-CAP-71

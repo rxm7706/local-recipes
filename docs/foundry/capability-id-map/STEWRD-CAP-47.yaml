@@ -1,0 +1,10 @@
+handle: scorecard board / league table
+marker: (shipped 2026-09-15)
+cited_as:
+- spec-pyforge-steward CAP-47
+- spec-pyforge-steward:CAP-47
+- pyforge-steward:CAP-47
+- spec-build-league-scorecard CAP-4
+ledger: pyforge-steward:CAP-47
+provenance: spec-build-league-scorecard CAP-4
+id: STEWRD-CAP-47

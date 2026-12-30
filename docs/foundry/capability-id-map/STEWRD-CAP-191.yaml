@@ -1,0 +1,17 @@
+handle: the installed BMAD skills are what a tracked lock says
+marker: '(ready 2026-12-06; minted from the station Dream''s 2026-12-06 entry "Steward''s
+  part of the move to BMAD v7 is decomposed"; operator rulings (c) and (h) of 2026-12-06:
+  ''Tracked Skills CLI (Recommended)'' and ''Keep, tracked (Recommended)''; works
+  with CAP-117, CAP-165 and CAP-167; amended 2026-12-07 for operator rulings (w),
+  (x), (z), (aa) and (bd) of that day: ''Story''s agent, in its worktree (Recommended)'',
+  ''Several harnesses'', ''Lock at released tag (Recommended)'', ''All seven'' and
+  ''One real tree for everything''; amended 2026-12-10, on the other lanes'' reports,
+  for where the lock, the links and the unclaimed skills sit for the spec-surface
+  check; operator act open, DW-steward-164-7-2)'
+cited_as:
+- spec-pyforge-steward CAP-191
+- spec-pyforge-steward:CAP-191
+- pyforge-steward:CAP-191
+ledger: pyforge-steward:CAP-191
+provenance: spec-pyforge-steward CAP-191
+id: STEWRD-CAP-191

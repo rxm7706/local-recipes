@@ -1,0 +1,10 @@
+id: STEWRD-CAP-202
+spec: pyforge-steward
+station: pyforge-steward
+heading: Steward shall generate every harness's MCP configuration from one manifest,
+  a parity test holding each tracked copy to a fresh render
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned
+note: built 2026-12-19 by steward Story 168.1 (done), on operator rulings (ek), (es)
+  and (et); modes.md rule 10

@@ -1,0 +1,8 @@
+id: DOCTOR-CAP-99
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: a config key set at two paths of the central BMAD config is named before
+  a render halts on it
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

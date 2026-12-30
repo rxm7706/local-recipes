@@ -1,0 +1,7 @@
+id: SCRIBE-CAP-8
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: The nightly compile includes each Herald deck fact ledger
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: rebuild
+state: planned

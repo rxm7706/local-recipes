@@ -1,0 +1,10 @@
+handle: every capability available online is available in Air-Gap Mode, or declares
+  why not
+marker: '(retired 2026-11-10: never built)'
+cited_as:
+- spec-pyforge-atlas CAP-25
+- spec-pyforge-atlas:CAP-25
+- pyforge-atlas:CAP-25
+ledger: pyforge-atlas:CAP-25
+provenance: spec-pyforge-atlas CAP-25
+id: ATLAS-CAP-25

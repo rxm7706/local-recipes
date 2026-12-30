@@ -1,0 +1,10 @@
+handle: Video-Scripts Framework.
+marker: '(retired 2026-11-10: no video was rendered and the extractor is in no tracked
+  path)'
+cited_as:
+- spec-pyforge-herald CAP-6
+- spec-pyforge-herald:CAP-6
+- pyforge-herald:CAP-6
+ledger: pyforge-herald:CAP-6
+provenance: spec-pyforge-herald HER-6
+id: HERALD-CAP-6

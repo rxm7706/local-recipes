@@ -1,0 +1,10 @@
+handle: OCP deployment and operations
+marker: '(retired 2026-11-10: never built)'
+cited_as:
+- spec-pyforge-mason CAP-12
+- spec-pyforge-mason:CAP-12
+- pyforge-mason:CAP-12
+- spec-presenton-pixi-image CAP-5
+ledger: pyforge-mason:CAP-12
+provenance: spec-presenton-pixi-image CAP-5
+id: MASON-CAP-12

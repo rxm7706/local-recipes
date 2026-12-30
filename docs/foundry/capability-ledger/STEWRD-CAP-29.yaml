@@ -1,0 +1,7 @@
+id: STEWRD-CAP-29
+spec: pyforge-steward
+station: pyforge-steward
+heading: Fresh-clone class-path
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned

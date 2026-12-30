@@ -1,0 +1,10 @@
+handle: CFE's generator asks instead of guessing, a mismatched copyleft licence is
+  refused, and a negative corpus keeps each check honest
+marker: (shipped 2026-10-09)
+cited_as:
+- spec-pyforge-mason CAP-33
+- spec-pyforge-mason:CAP-33
+- pyforge-mason:CAP-33
+ledger: pyforge-mason:CAP-33
+provenance: Epic 23, minted 2026-09-29
+id: MASON-CAP-33

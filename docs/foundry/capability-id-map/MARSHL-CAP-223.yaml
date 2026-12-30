@@ -1,0 +1,10 @@
+handle: the review tier and why is visible in the envelope
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-223
+- spec-pyforge-marshal:CAP-223
+- pyforge-marshal:CAP-223
+- spec-risk-tiered-review-depth CAP-4
+ledger: pyforge-marshal:CAP-223
+provenance: spec-risk-tiered-review-depth CAP-4
+id: MARSHL-CAP-223

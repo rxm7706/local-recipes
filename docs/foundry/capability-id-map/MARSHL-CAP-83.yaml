@@ -1,0 +1,10 @@
+handle: an unresolvable slug fails loud
+marker: (shipped 2026-08-15)
+cited_as:
+- spec-pyforge-marshal CAP-83
+- spec-pyforge-marshal:CAP-83
+- pyforge-marshal:CAP-83
+- spec-dashboard-project-path-derivation CAP-4
+ledger: pyforge-marshal:CAP-83
+provenance: spec-dashboard-project-path-derivation CAP-4
+id: MARSHL-CAP-83

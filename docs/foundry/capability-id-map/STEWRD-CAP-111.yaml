@@ -1,0 +1,10 @@
+handle: an unauthorized page is absent, not hidden
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-111
+- spec-pyforge-steward:CAP-111
+- pyforge-steward:CAP-111
+- spec-secure-live-dashboards CAP-3
+ledger: pyforge-steward:CAP-111
+provenance: spec-secure-live-dashboards CAP-3
+id: STEWRD-CAP-111

@@ -1,0 +1,11 @@
+handle: '`scribe capture --transcripts` surfaces what sessions said but memory missed'
+marker: (shipped 2026-08-22; re-authored 2026-11-11, Story 31.2, from the archived
+  memlog)
+cited_as:
+- spec-pyforge-scribe CAP-17
+- spec-pyforge-scribe:CAP-17
+- pyforge-scribe:CAP-17
+- spec-scribe-mines-raw-session-transcripts CAP-1
+ledger: pyforge-scribe:CAP-17
+provenance: spec-scribe-mines-raw-session-transcripts CAP-1
+id: SCRIBE-CAP-17

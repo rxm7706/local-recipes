@@ -1,0 +1,10 @@
+handle: The product shall gate every route by corporate OIDC groups and catalogue
+  team environments. (E04)
+marker: (ready 2026-12-28)
+cited_as:
+- spec-pyforge-governed-analytics CAP-4
+- spec-pyforge-governed-analytics:CAP-4
+- pyforge-governed-analytics:CAP-4
+ledger: pyforge-governed-analytics:CAP-4
+provenance: ''
+id: GOVANL-CAP-4

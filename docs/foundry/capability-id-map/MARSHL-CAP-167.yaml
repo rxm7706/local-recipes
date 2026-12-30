@@ -1,0 +1,10 @@
+handle: '`branch_merged` is never true on ancestry alone'
+marker: (shipped 2026-10-26)
+cited_as:
+- spec-pyforge-marshal CAP-167
+- spec-pyforge-marshal:CAP-167
+- pyforge-marshal:CAP-167
+- spec-marshal-single-story-dispatch CAP-9
+ledger: pyforge-marshal:CAP-167
+provenance: spec-marshal-single-story-dispatch CAP-9
+id: MARSHL-CAP-167

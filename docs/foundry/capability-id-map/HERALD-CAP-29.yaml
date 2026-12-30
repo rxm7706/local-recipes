@@ -1,0 +1,10 @@
+handle: The account is enumerated and reconciled.
+marker: '(retired 2026-11-28: standalone Claude Design closes 2026-12-14)'
+cited_as:
+- spec-pyforge-herald CAP-29
+- spec-pyforge-herald:CAP-29
+- pyforge-herald:CAP-29
+- spec-design-sync-loop CAP-1
+ledger: pyforge-herald:CAP-29
+provenance: spec-design-sync-loop CAP-1
+id: HERALD-CAP-29

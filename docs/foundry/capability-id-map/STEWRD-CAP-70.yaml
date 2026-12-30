@@ -1,0 +1,10 @@
+handle: cluster overlay cannot omit mcp-host
+marker: (shipped 2026-08-27)
+cited_as:
+- spec-pyforge-steward CAP-70
+- spec-pyforge-steward:CAP-70
+- pyforge-steward:CAP-70
+- spec-mcp-era-isolation CAP-4
+ledger: pyforge-steward:CAP-70
+provenance: spec-mcp-era-isolation CAP-4
+id: STEWRD-CAP-70

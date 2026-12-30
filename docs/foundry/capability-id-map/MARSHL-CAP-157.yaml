@@ -1,0 +1,10 @@
+handle: the marshal persona offers "watch a run" as a menu action
+marker: (shipped 2026-09-15)
+cited_as:
+- spec-pyforge-marshal CAP-157
+- spec-pyforge-marshal:CAP-157
+- pyforge-marshal:CAP-157
+- spec-marshal-run-watch CAP-4
+ledger: pyforge-marshal:CAP-157
+provenance: spec-marshal-run-watch CAP-4
+id: MARSHL-CAP-157

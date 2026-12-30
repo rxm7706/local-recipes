@@ -1,0 +1,7 @@
+id: SCRIBE-CAP-15
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: Session agents have a durable instruction to use `scribe recall` for decisions
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: rebuild
+state: planned

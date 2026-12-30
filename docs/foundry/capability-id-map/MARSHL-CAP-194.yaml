@@ -1,0 +1,10 @@
+handle: docs name `marshal factory dispatch` as the execution front door
+marker: (shipped 2026-10-08)
+cited_as:
+- spec-pyforge-marshal CAP-194
+- spec-pyforge-marshal:CAP-194
+- pyforge-marshal:CAP-194
+- spec-marshal-token-economy CAP-21
+ledger: pyforge-marshal:CAP-194
+provenance: spec-marshal-token-economy CAP-21
+id: MARSHL-CAP-194

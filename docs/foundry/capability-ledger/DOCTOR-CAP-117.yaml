@@ -1,0 +1,9 @@
+id: DOCTOR-CAP-117
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: Doctor shall name, by file and line, each living file that holds a name the
+  estate's naming rules rule out
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned
+note: built by doctor Story 91.1 (done 2026-12-26); modes.md rule 10

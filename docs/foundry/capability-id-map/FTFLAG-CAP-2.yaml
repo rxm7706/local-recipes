@@ -1,0 +1,9 @@
+handle: the gate ships outside every station.
+marker: ''
+cited_as:
+- spec-feature-flag-governance CAP-2
+- spec-feature-flag-governance:CAP-2
+- feature-flag-governance:CAP-2
+ledger: feature-flag-governance:CAP-2
+provenance: ''
+id: FTFLAG-CAP-2

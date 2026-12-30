@@ -1,0 +1,7 @@
+id: STEWRD-CAP-139
+spec: pyforge-steward
+station: pyforge-steward
+heading: extract corridor and transports
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned

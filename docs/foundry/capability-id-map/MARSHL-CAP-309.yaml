@@ -1,0 +1,12 @@
+handle: '`factory loop` refuses by name while bmad-loop has no ticket mode, and the
+  loop homes are parked'
+marker: (ready 2026-12-06)
+cited_as:
+- spec-pyforge-marshal CAP-309
+- spec-pyforge-marshal:CAP-309
+- pyforge-marshal:CAP-309
+ledger: pyforge-marshal:CAP-309
+provenance: Dream entry 2026-12-06 (Marshal runs on the ticket tree); operator ruling
+  (b) of 2026-12-06 (docs/dreams/pyforge-steward.md); works with CAP-1, CAP-8, CAP-144
+  and CAP-204; Epic 139, Story 139.7
+id: MARSHL-CAP-309

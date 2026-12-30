@@ -1,0 +1,8 @@
+id: STEWRD-CAP-176
+spec: pyforge-steward
+station: pyforge-steward
+heading: an NKP cluster is brought up, torn down and reported from one tracked config
+  through `steward deploy nic`
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: A-only
+expiry: steward:121.5

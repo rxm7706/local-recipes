@@ -1,0 +1,10 @@
+handle: DB-GPT sidecar joins the chart (→ Story 12.5)
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-steward CAP-63
+- spec-pyforge-steward:CAP-63
+- pyforge-steward:CAP-63
+- spec-local-ocp-hybrid-environment CAP-2
+ledger: pyforge-steward:CAP-63
+provenance: spec-local-ocp-hybrid-environment CAP-2
+id: STEWRD-CAP-63

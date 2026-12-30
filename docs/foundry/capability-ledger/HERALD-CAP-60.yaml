@@ -1,0 +1,8 @@
+id: HERALD-CAP-60
+spec: pyforge-herald
+station: pyforge-herald
+heading: the Pages site shows the fleet and the guild, and builds for any host without
+  a flag
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
+mode: rebuild
+state: planned

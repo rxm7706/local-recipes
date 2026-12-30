@@ -1,0 +1,10 @@
+handle: Documentation pointers follow 6.12
+marker: (shipped 2026-09-06)
+cited_as:
+- spec-pyforge-marshal CAP-42
+- spec-pyforge-marshal:CAP-42
+- pyforge-marshal:CAP-42
+- spec-bmad-611-era-alignment CAP-10
+ledger: pyforge-marshal:CAP-42
+provenance: spec-bmad-611-era-alignment CAP-10
+id: MARSHL-CAP-42

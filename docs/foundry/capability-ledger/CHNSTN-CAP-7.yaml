@@ -1,0 +1,7 @@
+id: CHNSTN-CAP-7
+spec: one-chain-per-station
+station: governance
+heading: The foundry on-ramp is recorded, standard included
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
+mode: rebuild
+state: planned

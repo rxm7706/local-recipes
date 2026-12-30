@@ -1,0 +1,10 @@
+handle: labs-skills by consent
+marker: (shipped 2026-09-13)
+cited_as:
+- spec-pyforge-steward CAP-35
+- spec-pyforge-steward:CAP-35
+- pyforge-steward:CAP-35
+- spec-bmad-suite-lifecycle CAP-6
+ledger: pyforge-steward:CAP-35
+provenance: spec-bmad-suite-lifecycle CAP-6
+id: STEWRD-CAP-35

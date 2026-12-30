@@ -1,0 +1,9 @@
+id: STEWRD-CAP-173
+spec: pyforge-steward
+station: pyforge-steward
+heading: contribution lanes wait on a desk test
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned
+note: 'Foundry rebuilds this at cutover. Nothing moves. Nothing changes at the cutover_root
+  flip. Decision 2026-10-21: the marketplace stays in this monorepo at docs/foundry/marketplace/.'

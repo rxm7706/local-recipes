@@ -1,0 +1,10 @@
+handle: hygiene findings are reported, never auto-applied
+marker: (shipped 2026-10-27)
+cited_as:
+- spec-pyforge-doctor CAP-43
+- spec-pyforge-doctor:CAP-43
+- pyforge-doctor:CAP-43
+- spec-deferred-work-visibility CAP-9
+ledger: pyforge-doctor:CAP-43
+provenance: spec-deferred-work-visibility CAP-9
+id: DOCTOR-CAP-43

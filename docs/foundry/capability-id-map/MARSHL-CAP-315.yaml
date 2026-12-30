@@ -1,0 +1,10 @@
+handle: '`marshal seed` shall verify `pyforge-knowledge-packs` without installing
+  it, tell an adopter its first command, and lay no registry, template, check or runbook'
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-marshal CAP-315
+- spec-pyforge-marshal:CAP-315
+- pyforge-marshal:CAP-315
+ledger: pyforge-marshal:CAP-315
+provenance: ''
+id: MARSHL-CAP-315

@@ -1,0 +1,16 @@
+handle: the currency check and the refresh run
+marker: '(shipped 2026-11-28; minted from the station Dream''s 2026-11-28 entry "herald''s
+  outputs state the present and stay current" and the operator rulings of that day;
+  extends CAP-18, CAP-19, CAP-21, CAP-22, CAP-33 and CAP-36; works with doctor''s
+  deck-currency source, `spec-pyforge-doctor` Epic 74; Epic 67; amended 2026-11-29,
+  Epic 68; amended 2026-12-06 for the move to BMAD v7: the check judges against the
+  ticket tree and the carried companions, a clause met when Story 74.4 lands; that
+  clause amended 2026-12-07 on the operator''s answers of that day: a cited capability
+  is read by its prefixed id)'
+cited_as:
+- spec-pyforge-herald CAP-66
+- spec-pyforge-herald:CAP-66
+- pyforge-herald:CAP-66
+ledger: pyforge-herald:CAP-66
+provenance: spec-pyforge-herald CAP-66
+id: HERALD-CAP-66

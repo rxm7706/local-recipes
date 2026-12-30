@@ -1,0 +1,14 @@
+handle: one read-only verb says whether this machine can do desktop, container or
+  pod work, from a tracked list of checks
+marker: (shipped 2026-11-25; operator ruling 2026-11-25, "Plan and build now"; amends
+  CAP-48; works with CAP-5, CAP-152, CAP-167, CAP-176; amended 2026-11-29, Epics 155
+  and 156; amended 2026-11-30, Epic 158, works with spec-pyforge-core:CAP-15, and
+  on that day's re-review, rulings D46 and D47; its clauses of 2026-11-30 built by
+  Story 158.6)
+cited_as:
+- spec-pyforge-steward CAP-183
+- spec-pyforge-steward:CAP-183
+- pyforge-steward:CAP-183
+ledger: pyforge-steward:CAP-183
+provenance: spec-pyforge-steward CAP-183
+id: STEWRD-CAP-183

@@ -1,0 +1,7 @@
+id: MASON-CAP-31
+spec: pyforge-mason
+station: pyforge-mason
+heading: 'Mason packages the intake toolchain: `git-pkgs`, `forge`, `gitgres`, `opengrep`
+  and `pptxgenjs-plus-jsx`'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
+mode: retire

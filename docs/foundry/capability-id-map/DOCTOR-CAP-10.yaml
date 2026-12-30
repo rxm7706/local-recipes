@@ -1,0 +1,10 @@
+handle: backlog-intake surfacing
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-doctor CAP-10
+- spec-pyforge-doctor:CAP-10
+- pyforge-doctor:CAP-10
+- spec-backlog-intake-check CAP-1
+ledger: pyforge-doctor:CAP-10
+provenance: spec-backlog-intake-check CAP-1
+id: DOCTOR-CAP-10

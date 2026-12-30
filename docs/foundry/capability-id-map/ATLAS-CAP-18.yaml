@@ -1,0 +1,9 @@
+handle: A platform engineer declares one Workspace root —
+marker: '(retired 2026-11-10: never built)'
+cited_as:
+- spec-pyforge-atlas CAP-18
+- spec-pyforge-atlas:CAP-18
+- pyforge-atlas:CAP-18
+ledger: pyforge-atlas:CAP-18
+provenance: spec-pyforge-atlas CAP-18
+id: ATLAS-CAP-18

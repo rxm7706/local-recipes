@@ -1,0 +1,11 @@
+handle: '`deferred_work_promote.py` also promotes already-identified Tier-3 entries
+  that have no tracked twin'
+marker: '(retired 2026-11-10: closed one-time campaign)'
+cited_as:
+- spec-pyforge-doctor CAP-47
+- spec-pyforge-doctor:CAP-47
+- pyforge-doctor:CAP-47
+- spec-deferred-work-visibility CAP-13
+ledger: pyforge-doctor:CAP-47
+provenance: spec-deferred-work-visibility CAP-13
+id: DOCTOR-CAP-47

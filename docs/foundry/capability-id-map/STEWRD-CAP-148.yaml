@@ -1,0 +1,10 @@
+handle: every consumer gets its own shape from one engine
+marker: (shipped 2026-09-19; folded 2026-09-19, Story 65.1)
+cited_as:
+- spec-pyforge-steward CAP-148
+- spec-pyforge-steward:CAP-148
+- pyforge-steward:CAP-148
+- spec-sprint-ledger-query-module CAP-4
+ledger: pyforge-steward:CAP-148
+provenance: spec-sprint-ledger-query-module CAP-4
+id: STEWRD-CAP-148

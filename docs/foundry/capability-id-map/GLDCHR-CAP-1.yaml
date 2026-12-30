@@ -1,0 +1,9 @@
+handle: amendment, never silent edit.
+marker: ''
+cited_as:
+- spec-pyforge-charter CAP-1
+- spec-pyforge-charter:CAP-1
+- pyforge-charter:CAP-1
+ledger: pyforge-charter:CAP-1
+provenance: ''
+id: GLDCHR-CAP-1

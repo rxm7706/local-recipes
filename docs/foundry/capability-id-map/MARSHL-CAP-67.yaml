@@ -1,0 +1,10 @@
+handle: dead test-scaffolding archival
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-67
+- spec-pyforge-marshal:CAP-67
+- pyforge-marshal:CAP-67
+- spec-bmad-output-hygiene CAP-1
+ledger: pyforge-marshal:CAP-67
+provenance: spec-bmad-output-hygiene CAP-1
+id: MARSHL-CAP-67

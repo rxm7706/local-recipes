@@ -1,0 +1,8 @@
+id: CUTOVR-CAP-7
+spec: python-foundry-cutover
+station: pyforge-steward
+heading: Archive `local-recipes` (Phase 6)
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: retire
+note: CAP withdrawn 2026-09-25 (operator — no archive of A), never realized on A;
+  44.10 never dispatched; must not appear on B; not B-side retirement work

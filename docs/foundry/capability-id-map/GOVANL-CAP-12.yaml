@@ -1,0 +1,9 @@
+handle: The product shall serve agent frames over OIDC and read-only MCP. (E12)
+marker: (ready 2026-12-28)
+cited_as:
+- spec-pyforge-governed-analytics CAP-12
+- spec-pyforge-governed-analytics:CAP-12
+- pyforge-governed-analytics:CAP-12
+ledger: pyforge-governed-analytics:CAP-12
+provenance: ''
+id: GOVANL-CAP-12

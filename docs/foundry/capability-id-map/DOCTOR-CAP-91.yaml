@@ -1,0 +1,9 @@
+handle: a stalled Pages deploy is named within a day
+marker: (shipped 2026-11-01)
+cited_as:
+- spec-pyforge-doctor CAP-91
+- spec-pyforge-doctor:CAP-91
+- pyforge-doctor:CAP-91
+ledger: pyforge-doctor:CAP-91
+provenance: ''
+id: DOCTOR-CAP-91

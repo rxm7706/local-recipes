@@ -1,0 +1,10 @@
+handle: A proven, unconsumed client seam
+marker: (shipped 2026-09-10)
+cited_as:
+- spec-pyforge-steward CAP-97
+- spec-pyforge-steward:CAP-97
+- pyforge-steward:CAP-97
+- spec-platform-object-storage-kind CAP-4
+ledger: pyforge-steward:CAP-97
+provenance: spec-platform-object-storage-kind CAP-4
+id: STEWRD-CAP-97

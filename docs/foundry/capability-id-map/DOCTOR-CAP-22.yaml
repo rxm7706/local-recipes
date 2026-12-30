@@ -1,0 +1,10 @@
+handle: triggered per-station cascades
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-doctor CAP-22
+- spec-pyforge-doctor:CAP-22
+- pyforge-doctor:CAP-22
+- spec-chain-currency-sweep CAP-3
+ledger: pyforge-doctor:CAP-22
+provenance: spec-chain-currency-sweep CAP-3
+id: DOCTOR-CAP-22

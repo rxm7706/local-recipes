@@ -1,0 +1,10 @@
+id: DOCTOR-CAP-110
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: Doctor shall fail a branch that adds a capability, requirement, Epic or Story
+  id another branch holds with different text
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned
+note: built 2026-12-19 by doctor Story 86.1 (done), on operator rulings (ek) to (eu);
+  modes.md rule 10

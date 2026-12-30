@@ -1,0 +1,11 @@
+handle: execution-ready handoffs
+marker: '(shipped 2026-09-17; not met: live-execution verification in the attended
+  run of Story 24.2, DW-atlas-46-1-8)'
+cited_as:
+- spec-pyforge-atlas CAP-52
+- spec-pyforge-atlas:CAP-52
+- pyforge-atlas:CAP-52
+- spec-conda-forge-packaging-inventory-operations CAP-2
+ledger: pyforge-atlas:CAP-52
+provenance: spec-conda-forge-packaging-inventory-operations CAP-2
+id: ATLAS-CAP-52

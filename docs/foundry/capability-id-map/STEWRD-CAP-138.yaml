@@ -1,0 +1,10 @@
+handle: '`check=` is a finding code'
+marker: (shipped 2026-09-15)
+cited_as:
+- spec-pyforge-steward CAP-138
+- spec-pyforge-steward:CAP-138
+- pyforge-steward:CAP-138
+- spec-vocabulary-one-name-one-job CAP-8
+ledger: pyforge-steward:CAP-138
+provenance: spec-vocabulary-one-name-one-job CAP-8
+id: STEWRD-CAP-138

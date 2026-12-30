@@ -1,0 +1,9 @@
+handle: DB-backed storage layer.
+marker: (shipped 2026-08-24)
+cited_as:
+- spec-pyforge-herald CAP-37
+- spec-pyforge-herald:CAP-37
+- pyforge-herald:CAP-37
+ledger: pyforge-herald:CAP-37
+provenance: spec-herald-moments-2-4-live-backend LB-1
+id: HERALD-CAP-37

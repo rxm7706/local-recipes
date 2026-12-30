@@ -1,0 +1,8 @@
+id: STEWRD-CAP-191
+spec: pyforge-steward
+station: pyforge-steward
+heading: the installed BMAD skills are what a tracked lock says
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: B-only
+note: built 2026-12-12 by Stories 164.1, 164.9, 164.11, 164.12, 164.13 and 165.3 (done
+  on the execution branch), so modes.md rule 10 replaces rule 7 in the landing change

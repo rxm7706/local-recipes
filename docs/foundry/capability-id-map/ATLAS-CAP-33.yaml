@@ -1,0 +1,10 @@
+handle: Adapter results join into the SAME identity space
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-atlas CAP-33
+- spec-pyforge-atlas:CAP-33
+- pyforge-atlas:CAP-33
+- spec-artifactory-download-intelligence CAP-2
+ledger: pyforge-atlas:CAP-33
+provenance: spec-artifactory-download-intelligence CAP-2
+id: ATLAS-CAP-33

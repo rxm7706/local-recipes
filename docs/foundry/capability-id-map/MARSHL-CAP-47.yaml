@@ -1,0 +1,11 @@
+handle: '`.mdc` routing layer'
+marker: '(retired 2026-12-23: marshal Story 141.2; the pilot''s two subject skills
+  left the estate)'
+cited_as:
+- spec-pyforge-marshal CAP-47
+- spec-pyforge-marshal:CAP-47
+- pyforge-marshal:CAP-47
+- spec-bmad-cursor-interactive-routing CAP-2
+ledger: pyforge-marshal:CAP-47
+provenance: spec-bmad-cursor-interactive-routing CAP-2
+id: MARSHL-CAP-47

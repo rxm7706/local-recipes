@@ -1,0 +1,17 @@
+handle: one audit sweep says where the fleet stands
+marker: (shipped 2026-11-05)
+cited_as:
+- spec-pyforge-marshal CAP-302
+- spec-pyforge-marshal:CAP-302
+- pyforge-marshal:CAP-302
+ledger: pyforge-marshal:CAP-302
+provenance: 'Dream entry 2026-11-01; operator condition 2026-11-01: a one-time audit
+  over existing stations, repo rules and current state; re-derived 2026-11-01, Story
+  113.8 (a partly errored sweep is unevaluable); EGM audit findings MAR-M-D3, MAR-E1,
+  MAR-D-C1 and the operator''s ruling of 2026-11-01 that story specs stay out of the
+  audit (re-derived 2026-11-01, Story 113.11); EGM audit findings MAR-M-Z4, MAR-M-D4
+  (re-derived 2026-11-01, Story 113.7: the resume, the residue''s writer, the review-only
+  clause); EGM audit finding MAR-E4 and the operator''s ruling of 2026-11-01 on the
+  newest CAP slice (re-derived 2026-11-01, Story 113.14); triage finding N2 of the
+  2026-11-05 audit (re-derived 2026-11-05, Story 113.19)'
+id: MARSHL-CAP-302

@@ -1,0 +1,10 @@
+handle: the coverage trace and the specification linter each fail a pull request once
+  its own count is zero
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-pyforge-doctor CAP-107
+- spec-pyforge-doctor:CAP-107
+- pyforge-doctor:CAP-107
+ledger: pyforge-doctor:CAP-107
+provenance: ''
+id: DOCTOR-CAP-107

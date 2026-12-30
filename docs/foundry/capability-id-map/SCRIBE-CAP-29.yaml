@@ -1,0 +1,19 @@
+handle: the instruction surface is version-aware, not version-dependent (Claude Code's
+  built-in `agents-md` mod, 2.1.277+)
+marker: '(shipped 2026-11-01; minted 2026-09-20; Dream: `docs/dreams/pyforge-scribe.md`
+  § Realization log, the 2026-09-20 bullet *Claude Code reads `AGENTS.md` natively
+  now; the surface must be version-aware, not version-dependent* (not the evening
+  bullet of the same date); amended 2026-11-01 by the EGM fleet audit and Story 23.2:
+  every branch of the runtime check runs end to end, the duplicate guard reads `CLAUDE.md`,
+  and `customInstructions` is one pointer sentence; amended 2026-11-30, Story 43.1:
+  the harness table is read on trigger from `docs/reference/agents-md-on-trigger.md`;
+  amended again 2026-11-30 by the re-review of the fix commit `ee376d331d`, ruling
+  D46: `shipped` holds for the built part, and the clauses that amendment added were
+  built 2026-12-02 by Story 43.1 (`7812aa2ad9`))'
+cited_as:
+- spec-pyforge-scribe CAP-29
+- spec-pyforge-scribe:CAP-29
+- pyforge-scribe:CAP-29
+ledger: pyforge-scribe:CAP-29
+provenance: ''
+id: SCRIBE-CAP-29

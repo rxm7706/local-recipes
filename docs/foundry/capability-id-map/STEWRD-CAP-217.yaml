@@ -1,0 +1,10 @@
+handle: Steward shall keep one checkout of this repository working the same on Windows,
+  macOS and Linux, and refuse what one of them cannot hold.
+marker: (ready 2026-12-27)
+cited_as:
+- spec-pyforge-steward CAP-217
+- spec-pyforge-steward:CAP-217
+- pyforge-steward:CAP-217
+ledger: pyforge-steward:CAP-217
+provenance: ''
+id: STEWRD-CAP-217

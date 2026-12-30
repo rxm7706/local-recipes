@@ -1,0 +1,10 @@
+handle: 'the pre-commit set: attribution lines and un-preflighted pushes are refused
+  by hooks, not prose'
+marker: (shipped 2026-10-27; amended 2026-11-29, Epic 155)
+cited_as:
+- spec-pyforge-steward CAP-154
+- spec-pyforge-steward:CAP-154
+- pyforge-steward:CAP-154
+ledger: pyforge-steward:CAP-154
+provenance: spec-pyforge-steward CAP-154
+id: STEWRD-CAP-154

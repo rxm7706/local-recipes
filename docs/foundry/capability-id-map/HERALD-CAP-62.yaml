@@ -1,0 +1,13 @@
+handle: herald's public contract is one companion, and a test holds the code to it
+marker: '(shipped 2026-11-11; minted from the station Dream''s 2026-11-10 (cutover
+  readiness) entry and the operator rulings of 2026-11-10; Story 50.3; amended 2026-12-06
+  for the move to BMAD v7: the companion sits in the station''s initiative folder,
+  a clause met when Story 74.5 lands; that clause amended 2026-12-07 on the operator''s
+  answers of that day: the test reads a capability by its prefixed id)'
+cited_as:
+- spec-pyforge-herald CAP-62
+- spec-pyforge-herald:CAP-62
+- pyforge-herald:CAP-62
+ledger: pyforge-herald:CAP-62
+provenance: spec-pyforge-herald CAP-62
+id: HERALD-CAP-62

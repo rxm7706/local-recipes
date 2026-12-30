@@ -1,0 +1,10 @@
+handle: the standardized discipline
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-mason CAP-27
+- spec-pyforge-mason:CAP-27
+- pyforge-mason:CAP-27
+- spec-pixi-container-image CAP-1
+ledger: pyforge-mason:CAP-27
+provenance: spec-pixi-container-image CAP-1
+id: MASON-CAP-27

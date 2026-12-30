@@ -1,0 +1,9 @@
+handle: the front door names the environment a roster station runs in.
+marker: (shipped 2026-10-08)
+cited_as:
+- spec-pyforge-core CAP-11
+- spec-pyforge-core:CAP-11
+- pyforge-core:CAP-11
+ledger: pyforge-core:CAP-11
+provenance: ''
+id: CORE-CAP-11

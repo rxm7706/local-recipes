@@ -1,0 +1,9 @@
+handle: every run is traceable to the API call
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-atlas CAP-12
+- spec-pyforge-atlas:CAP-12
+- pyforge-atlas:CAP-12
+ledger: pyforge-atlas:CAP-12
+provenance: spec-pyforge-atlas CAP-12
+id: ATLAS-CAP-12

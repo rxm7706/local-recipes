@@ -1,0 +1,10 @@
+handle: a backlog story landed outside bmad-loop is recognized from git
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-212
+- spec-pyforge-marshal:CAP-212
+- pyforge-marshal:CAP-212
+- spec-quick-dev-reconciliation CAP-1
+ledger: pyforge-marshal:CAP-212
+provenance: spec-quick-dev-reconciliation CAP-1
+id: MARSHL-CAP-212

@@ -1,0 +1,10 @@
+handle: Genesis `test-architecture.md` fix
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-69
+- spec-pyforge-marshal:CAP-69
+- pyforge-marshal:CAP-69
+- spec-bmad-output-hygiene CAP-3
+ledger: pyforge-marshal:CAP-69
+provenance: spec-bmad-output-hygiene CAP-3
+id: MARSHL-CAP-69

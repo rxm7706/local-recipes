@@ -1,0 +1,9 @@
+handle: Doctor shall class a ticket-tree Story result file as a run result.
+marker: (shipped 2026-12-30)
+cited_as:
+- spec-pyforge-doctor CAP-121
+- spec-pyforge-doctor:CAP-121
+- pyforge-doctor:CAP-121
+ledger: pyforge-doctor:CAP-121
+provenance: ''
+id: DOCTOR-CAP-121

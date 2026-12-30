@@ -1,0 +1,10 @@
+handle: refusal semantics, mirroring teardown
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-210
+- spec-pyforge-marshal:CAP-210
+- pyforge-marshal:CAP-210
+- spec-pr-lifecycle CAP-3
+ledger: pyforge-marshal:CAP-210
+provenance: spec-pr-lifecycle CAP-3
+id: MARSHL-CAP-210

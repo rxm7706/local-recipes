@@ -1,0 +1,10 @@
+handle: Mason shall drop the finished checks of its commit history against the conda-forge-expert
+  surface and keep its seam tests.
+marker: (ready 2026-12-29)
+cited_as:
+- spec-pyforge-mason CAP-39
+- spec-pyforge-mason:CAP-39
+- pyforge-mason:CAP-39
+ledger: pyforge-mason:CAP-39
+provenance: ''
+id: MASON-CAP-39

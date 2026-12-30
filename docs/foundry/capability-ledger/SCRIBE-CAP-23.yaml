@@ -1,0 +1,7 @@
+id: SCRIBE-CAP-23
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: The portal recall job may name a mode, and the MCP face runs a recall
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: rebuild
+state: planned

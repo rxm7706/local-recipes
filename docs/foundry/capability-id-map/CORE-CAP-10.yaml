@@ -1,0 +1,9 @@
+handle: the station-tests lane picks suites from the remote-tracking ref.
+marker: (shipped 2026-09-27)
+cited_as:
+- spec-pyforge-core CAP-10
+- spec-pyforge-core:CAP-10
+- pyforge-core:CAP-10
+ledger: pyforge-core:CAP-10
+provenance: ''
+id: CORE-CAP-10

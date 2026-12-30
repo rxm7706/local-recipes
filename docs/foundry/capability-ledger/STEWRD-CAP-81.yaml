@@ -1,0 +1,7 @@
+id: STEWRD-CAP-81
+spec: pyforge-steward
+station: pyforge-steward
+heading: PostgreSQL and Redis are consumed backing services, never mandatorily self-hosted
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: A-only
+expiry: steward:121.5

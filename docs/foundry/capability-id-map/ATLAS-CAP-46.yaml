@@ -1,0 +1,10 @@
+handle: Widget TYPES are pluggable behind a small registry
+marker: '(retired 2026-09-09: operator decision batch § 2.3 C1; superseded by CAP-50)'
+cited_as:
+- spec-pyforge-atlas CAP-46
+- spec-pyforge-atlas:CAP-46
+- pyforge-atlas:CAP-46
+- spec-atlas-query-dashboards CAP-3
+ledger: pyforge-atlas:CAP-46
+provenance: spec-atlas-query-dashboards CAP-3
+id: ATLAS-CAP-46

@@ -1,0 +1,7 @@
+id: ATLAS-CAP-37
+spec: pyforge-atlas
+station: pyforge-atlas
+heading: Public index catalog completeness (Phase C, Tier 0–2)
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
+mode: rebuild
+state: planned

@@ -1,0 +1,7 @@
+id: MARSHL-CAP-222
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: '`deferred-work-check` captures every follow-up at every tier'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

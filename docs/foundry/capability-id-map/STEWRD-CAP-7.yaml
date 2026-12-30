@@ -1,0 +1,10 @@
+handle: Suite membership
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-7
+- spec-pyforge-steward:CAP-7
+- pyforge-steward:CAP-7
+- spec-bmad-eval-quality CAP-1
+ledger: pyforge-steward:CAP-7
+provenance: spec-bmad-eval-quality CAP-1
+id: STEWRD-CAP-7

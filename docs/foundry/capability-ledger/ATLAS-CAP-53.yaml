@@ -1,0 +1,7 @@
+id: ATLAS-CAP-53
+spec: pyforge-atlas
+station: pyforge-atlas
+heading: trending ingest
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
+mode: rebuild
+state: planned
