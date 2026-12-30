@@ -1679,6 +1679,21 @@
         "on_everywhere": "2026-11-28",
         "cleanup_by": "2027-02-26"
       }
+    },
+    "pyforge.doctor.permanent_flags": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "doctor",
+        "story": "96-1-a-permanent-flag-has-no-cleanup-clock",
+        "created": "2026-12-29",
+        "on_everywhere": "2026-12-29",
+        "cleanup_by": "permanent"
+      }
     }
   }
 }

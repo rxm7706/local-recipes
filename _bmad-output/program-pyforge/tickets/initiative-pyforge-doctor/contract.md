@@ -162,12 +162,13 @@ registered runner (canopy:AD-24).
 
 ## Feature-flag keys
 
-None. Doctor reads no feature-flag key: `doctor flags kill-switch` takes the key it disables as an argument (`--flag`)
-and carries no flag of its own (DOCTOR-CAP-96). Two sources read the root of record through
-`pyforge.core.cutover_root.root_of_record()` (`writer-lock`, `capability-ledger`); that function, not Doctor, names the
-`pyforge.cutover_root` key (spec-pyforge-core:CORE-CAP-13). A key Doctor read would be a row of a `Key | Module | Reader`
-table here: the key (or `<expr>` where the reading rules above cannot resolve it), the module and the reader's name,
-each in backticks.
+`doctor flags kill-switch` takes the key it disables as an argument (`--flag`) and carries no flag of its own
+(DOCTOR-CAP-96). Two sources read the root of record through `pyforge.core.cutover_root.root_of_record()` (`writer-lock`,
+`capability-ledger`); that function, not Doctor, names the `pyforge.cutover_root` key (spec-pyforge-core:CORE-CAP-13).
+
+| Key | Module | Reader |
+|---|---|---|
+| `pyforge.doctor.permanent_flags` | `permanent_flags.py` | `read_boolean` |
 
 ## Environment variables
 

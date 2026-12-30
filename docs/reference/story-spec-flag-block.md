@@ -8,7 +8,7 @@ sources:
   - src/shared/packages/pyforge-core/tests/unit/test_flags.py
   - _bmad/custom/bmad-agent-po.toml
   - _bmad/custom/bmad-agent-dev.toml
-verified: 2026-12-29
+verified: 2026-12-30
 ---
 
 # The story-spec flag block
@@ -95,7 +95,7 @@ Six fields, all present and non-empty:
 | `default` | The default per environment, as a mapping (`production`, `staging`, `dev`). A retrofit flag defaults ON, so it works as a kill switch. |
 | `scope` | `global`. Targeting rules (user, tenant) are a later CAP (Q5). |
 | `fallback` | One line: the legacy behaviour that holds while the flag is OFF. |
-| `cleanup` | When the flag is removed: 90 days after it is ON in every environment (Q4). The owning station files the removal story. |
+| `cleanup` | When the flag is removed: 90 days after it is ON in every environment (Q4), or `permanent, no cleanup clock (decision 1 of 2026-12-29)` for the permanent class (DOCTOR-CAP-124). The owning station files the removal story for timed flags. |
 
 A flagged story:
 

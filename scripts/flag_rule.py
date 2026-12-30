@@ -527,3 +527,50 @@ def tree_default_for_env(
     ):
         return "on" if variants[variant] else "off"
     return variant
+
+
+# DOCTOR-CAP-124 (Story 96.1): the permanent flag class — no 90-day clock, no default-env mismatch.
+PERMANENT_CLASS_FLAG = "pyforge.doctor.permanent_flags"
+METADATA_CLEANUP_PERMANENT = "permanent"
+
+
+STORY_CLEANUP_PERMANENT = "permanent, no cleanup clock (decision 1 of 2026-12-29)"
+
+
+def is_permanent_story_cleanup(value: Any) -> bool:
+    """True when a story ``flag.cleanup`` declares the permanent class (decision 1 of 2026-12-29).
+
+    The documented value matches, as does a cleanup whose first token is exactly ``permanent``
+    followed by a comma or the end of the string. A cleanup that merely starts with those letters
+    (``permanently-later``) is not the permanent class.
+    """
+    if not isinstance(value, str):
+        return False
+    text = value.strip()
+    if text.lower() == STORY_CLEANUP_PERMANENT:
+        return True
+    lowered = text.lower()
+    return lowered == "permanent" or lowered.startswith("permanent,")
+
+
+def is_permanent_tree_flag(entry: object) -> bool:
+    """True when a tree flag's ``metadata.cleanup_by`` marks the permanent class."""
+    if not isinstance(entry, dict):
+        return False
+    metadata = entry.get("metadata")
+    if not isinstance(metadata, dict):
+        return False
+    return metadata.get("cleanup_by") == METADATA_CLEANUP_PERMANENT
+
+
+def permanent_class_enabled(
+    flags: Mapping[str, Any], overlays: Mapping[str, Any]
+) -> bool:
+    """True when :data:`PERMANENT_CLASS_FLAG` renders ON in every environment (Story 96.1).
+
+    When the switch is OFF or absent from the tree, every flag keeps the 90-day clock.
+    """
+    entry = flags.get(PERMANENT_CLASS_FLAG)
+    if not isinstance(entry, dict):
+        return False
+    return all(renders_on(PERMANENT_CLASS_FLAG, entry, overlays, env) for env in ENVIRONMENTS)

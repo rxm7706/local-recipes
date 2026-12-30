@@ -111,7 +111,8 @@
     "pyforge.steward.start_loop_dispatch": "off",
     "pyforge.steward.cutover_ledger_write": "on",
     "pyforge.steward.machine_baseline": "on",
-    "pyforge.herald.deck_refresh": "on"
+    "pyforge.herald.deck_refresh": "on",
+    "pyforge.doctor.permanent_flags": "on"
   },
   "staging": {
     "pyforge.cutover_root": "local-recipes",
@@ -225,7 +226,8 @@
     "pyforge.steward.start_loop_dispatch": "off",
     "pyforge.steward.cutover_ledger_write": "on",
     "pyforge.steward.machine_baseline": "on",
-    "pyforge.herald.deck_refresh": "on"
+    "pyforge.herald.deck_refresh": "on",
+    "pyforge.doctor.permanent_flags": "on"
   },
   "production": {
     "pyforge.cutover_root": "local-recipes",
@@ -339,6 +341,7 @@
     "pyforge.steward.start_loop_dispatch": "off",
     "pyforge.steward.cutover_ledger_write": "on",
     "pyforge.steward.machine_baseline": "off",
-    "pyforge.herald.deck_refresh": "on"
+    "pyforge.herald.deck_refresh": "on",
+    "pyforge.doctor.permanent_flags": "on"
   }
 }

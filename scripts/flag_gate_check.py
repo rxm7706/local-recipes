@@ -915,6 +915,7 @@ def _metadata_strings(entry: Mapping[str, Any]) -> tuple[dict[str, str] | None, 
 def judge_tree_metadata(flags: Mapping[str, Any], overlays: Mapping[str, Any], *, run_date: date) -> list[Finding]:
     """Clock and required metadata findings for every flag in the one tree."""
     findings: list[Finding] = []
+    permanent_on = flag_rule.permanent_class_enabled(flags, overlays)
     for key, entry in flags.items():
         if not isinstance(entry, dict):
             continue
@@ -958,6 +959,8 @@ def judge_tree_metadata(flags: Mapping[str, Any], overlays: Mapping[str, Any], *
                     station=f"pyforge-{station}",
                 )
             )
+        if permanent_on and flag_rule.is_permanent_tree_flag(entry):
+            continue
         on_date = flag_rule.parse_metadata_date(values["on_everywhere"])
         if on_date is None:
             continue
@@ -1002,6 +1005,10 @@ def judge_spec_env_defaults(
         return []
     entry = flags[key]
     if not isinstance(entry, dict):
+        return []
+    if flag_rule.permanent_class_enabled(flags, overlays) and flag_rule.is_permanent_tree_flag(
+        entry
+    ):
         return []
     station = station_of(rel)
     findings: list[Finding] = []
