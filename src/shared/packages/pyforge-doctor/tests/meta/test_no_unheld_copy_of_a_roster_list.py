@@ -395,16 +395,17 @@ def test_every_copy_of_the_station_list_outside_python_is_a_kept_one() -> None:
 
 def test_the_workflow_starts_doctors_live_suite_for_each_folder_the_text_scan_reads() -> None:
     """A copy added under ``TEXT_FOLDERS`` is judged before its merge only when the change starts this suite, so
-    ``pyforge-station-tests.yml`` names each folder in ``doctor_live_paths`` and in both ``paths`` lists, with ``*.py``
-    for a Python file at the root. That a named path fires its job is steward's trigger-map test."""
+    ``pyforge-station-tests.yml`` names each folder in ``doctor_live_paths`` and in ``on.push.paths``, with ``*.py``
+    for a Python file at the root. Story 241.1 leaves pull_request unfiltered so the summary check reports.
+    That a named path fires its job is steward's trigger-map test."""
     workflow = (_repo_root() / ".github" / "workflows" / "pyforge-station-tests.yml").read_text(encoding="utf-8")
     array = re.search(r"^ *doctor_live_paths=\(\n(.*?)^ *\)$", workflow, re.M | re.S)
     folders = {folder.rstrip("/") for folder in TEXT_FOLDERS}
     assert not folders - set(array[1].split()), sorted(folders - set(array[1].split()))
     triggers = yaml.safe_load(workflow)[True]  # YAML reads the key `on` as true
-    for event in ("pull_request", "push"):
-        missing = ({f"{folder}/**" for folder in folders} | {"*.py"}) - set(triggers[event]["paths"])
-        assert not missing, (event, sorted(missing))
+    assert triggers["pull_request"] in (None, {})
+    missing = ({f"{folder}/**" for folder in folders} | {"*.py"}) - set(triggers["push"]["paths"])
+    assert not missing, ("push", sorted(missing))
 
 
 _TEXT_READ: dict[str, Callable[[list[str]], str]] = {

@@ -2583,7 +2583,15 @@ def workflow_arrays(workflow_text: str) -> dict[str, list[str]]:
 
 def trigger_paths(workflow_text: str, event: str = "pull_request") -> list[str]:
     triggers = workflow_document(workflow_text)[True]
-    return list(triggers[event]["paths"])
+    block = triggers[event]
+    if isinstance(block, dict) and "paths" in block:
+        return list(block["paths"])
+    # Story 241.1: pull_request runs on every PR so the summary check reports; the old path list stays on push.
+    if event == "pull_request":
+        push = triggers.get("push")
+        if isinstance(push, dict) and "paths" in push:
+            return list(push["paths"])
+    raise KeyError(f"on.{event}.paths")
 
 
 def without_array_entry(workflow_text: str, output: str, entry: str) -> str:
@@ -2601,9 +2609,13 @@ def without_array_entry(workflow_text: str, output: str, entry: str) -> str:
 
 
 def without_trigger(workflow_text: str, glob: str) -> str:
-    """A copy of the workflow with one glob removed from ``on.pull_request.paths`` only."""
-    head, sep, tail = workflow_text.partition("  push:\n")
+    """A copy of the workflow with one glob removed from the remaining trigger path list."""
     needle = f"      - '{glob}'\n"
+    assert needle in workflow_text, f"mutation premise: {glob!r} is a trigger path"
+    # Story 241.1: pull_request has no paths; the list lives on push.
+    head, sep, tail = workflow_text.partition("  push:\n")
+    if needle in tail:
+        return head + sep + tail.replace(needle, "", 1)
     assert needle in head, f"mutation premise: {glob!r} is a pull_request path"
     return head.replace(needle, "", 1) + sep + tail
 
@@ -2823,6 +2835,11 @@ def test_every_job_but_the_fixed_rules_has_a_path_array(workflow_text: str) -> N
 
 
 def test_the_pull_request_and_push_path_lists_are_identical(workflow_text: str) -> None:
+    triggers = workflow_document(workflow_text)[True]
+    pull_request = triggers["pull_request"]
+    if pull_request in (None, {}) or (isinstance(pull_request, dict) and "paths" not in pull_request):
+        assert trigger_paths(workflow_text, "push")
+        return
     assert trigger_paths(workflow_text, "pull_request") == trigger_paths(workflow_text, "push")
 
 

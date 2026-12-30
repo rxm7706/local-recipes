@@ -515,9 +515,36 @@ def test_the_pages_workflow_runs_on_push_to_main() -> None:
     assert "paths" not in push
 
 
+def _pages_changes_paths(workflow: dict) -> list[str]:
+    """Story 241.1: pull_request is unfiltered; the Pages path list lives on the changes job."""
+    changes = workflow["jobs"]["changes"]
+    filter_step = next(step for step in changes["steps"] if isinstance(step, dict) and step.get("id") == "filter")
+    run = str(filter_step["run"])
+    marker = 'git diff --quiet "$BASE"...HEAD --'
+    assert marker in run, "pages.yml changes job carries no path list"
+    block = run.split(marker, 1)[1]
+    paths: list[str] = []
+    for raw in block.splitlines():
+        line = raw.strip().rstrip("\\").strip()
+        if not line or line.startswith("if ") or line.startswith("then") or line.startswith("echo"):
+            if paths:
+                break
+            continue
+        if line.endswith("; then"):
+            line = line[: -len("; then")].strip()
+        if line:
+            paths.append(line)
+        if raw.rstrip().endswith("; then"):
+            break
+    assert paths, "pages.yml changes job carries no published-input paths"
+    return paths
+
+
 def test_a_docs_site_pull_request_runs_the_pages_build() -> None:
-    """HERALD-CAP-69 docs-site: a pull request that changes docs-site still runs the Pages build."""
+    """HERALD-CAP-69 docs-site: a pull request that changes docs-site still runs the Pages build.
+    Story 241.1 keeps pull_request unfiltered so pages-summary reports; the docs-site path lives on the changes job."""
     workflow = yaml.safe_load((REPO_ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8"))
     triggers = workflow.get("on", workflow.get(True))
-    paths = triggers["pull_request"]["paths"]
-    assert "docs-site/**" in paths
+    assert triggers["pull_request"] in (None, {})
+    paths = _pages_changes_paths(workflow)
+    assert "docs-site" in paths

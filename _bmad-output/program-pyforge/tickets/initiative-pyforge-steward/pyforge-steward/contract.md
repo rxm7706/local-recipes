@@ -210,6 +210,7 @@ staging) whose value differs from it; production differs from no default here. A
 | `pyforge.steward.nkp_deploy` | on (kill switch) | `cli.py`, `deploy_nic.py` (`steward deploy nic`) | STEWRD-CAP-176 |
 | `pyforge.steward.nkp_gitops_branch` | on (kill switch) | `deploy_nic.py` (every `steward deploy nic` action on a `repository.existing` config) | STEWRD-CAP-178 |
 | `pyforge.steward.nkp_packs` | on (kill switch) | `deploy_nic_packs.py` (the pack step of `steward deploy nic up`) | STEWRD-CAP-177 |
+| `pyforge.steward.gate.summary_checks` | on (permanent) | `summary_checks.py` (the summary step's judge; Story 241.1 starts without the CI gate reader) | STEWRD-CAP-218 |
 | `pyforge.steward.pages_duty` | off; dev on | `pages.py`, `pages_duty.py` (`steward pages`, and `pages.yml`'s no-op skip, mount and release asset) | STEWRD-CAP-168 |
 | `pyforge.steward.preflight_ci_arbitrates` | off; dev on | `preflight.py` (the touched scope when `PYFORGE_PREFLIGHT_SCOPE` is unset) | STEWRD-CAP-159 |
 | `pyforge.steward.preflight_critical_path` | on (kill switch) | `preflight.py` (lanes admitted longest-first by cores) | STEWRD-CAP-175 |
