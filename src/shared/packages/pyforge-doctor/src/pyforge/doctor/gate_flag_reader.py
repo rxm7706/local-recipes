@@ -20,6 +20,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from pyforge.core.errors import PyforgeError
 from pyforge.core.flags import current_environment, read_boolean
 
 from pyforge.doctor.cli_bridge import CliBridgeError, run_git
@@ -37,7 +38,7 @@ _FORCED_ON: set[str] = set()
 _SKIPS: list[str] = []
 
 
-class GateSwitchError(ValueError):
+class GateSwitchError(PyforgeError, ValueError):
     """A gate switch holds a value other than ``on`` or ``off``."""
 
 

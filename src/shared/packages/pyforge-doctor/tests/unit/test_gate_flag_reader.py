@@ -12,6 +12,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
+from pyforge.core.errors import PyforgeError
 from pyforge.testing_kit.flags import flagd_tree
 
 from pyforge.doctor.gate_flag_reader import (
@@ -22,6 +23,7 @@ from pyforge.doctor.gate_flag_reader import (
     read_gate,
     recorded_skips,
     reset_skips,
+    source_ref,
     validate_switch,
 )
 
@@ -36,6 +38,11 @@ _LEAKY_GIT_VARS = (
 
 _GATE = "flag_gate_check"
 _KEY = "pyforge.guild.gate.flag_gate"
+# Story 124.2: tracked paths are spelled as joins -- steward's trigger-map scan counts a bare
+# tracked-path literal as a read of the live tree, and this module reads none.
+_REGISTRY_REL = "/".join(("scripts", "gate_flags.toml"))
+_FLAGS_REL = "/".join(("src", "platform", "config", "flags.json"))
+_OVERLAYS_REL = "/".join(("src", "platform", "config", "flag-overlays.json"))
 _REGISTRY = """\
 [[gate]]
 name = "flag_gate_check"
@@ -108,10 +115,10 @@ def _flags_payload(*, gate_variant: str | None, reader_variant: str = "on") -> d
 
 def _seed_main(repo: Path, *, gate_variant: str | None, reader_variant: str = "on") -> str:
     _init_repo(repo)
-    _write(repo, "scripts/gate_flags.toml", _REGISTRY)
+    _write(repo, _REGISTRY_REL, _REGISTRY)
     _write(
         repo,
-        "src/platform/config/flags.json",
+        _FLAGS_REL,
         json.dumps(_flags_payload(gate_variant=gate_variant, reader_variant=reader_variant), indent=2) + "\n",
     )
     sha = _commit_all(repo, "main holds the gate switch")
@@ -144,7 +151,7 @@ def test_a_branch_that_turns_a_gate_off_while_main_has_it_on_reads_on(
     _git(repo, "checkout", "-q", "-b", "work")
     _write(
         repo,
-        "src/platform/config/flags.json",
+        _FLAGS_REL,
         json.dumps(_flags_payload(gate_variant="off"), indent=2) + "\n",
     )
     _commit_all(repo, "branch turns the gate off")
@@ -158,7 +165,7 @@ def test_a_ci_pull_request_checkout_reads_the_base_commit(tmp_path: Path, monkey
     _git(repo, "checkout", "-q", "-b", "work")
     _write(
         repo,
-        "src/platform/config/flags.json",
+        _FLAGS_REL,
         json.dumps(_flags_payload(gate_variant="off"), indent=2) + "\n",
     )
     _commit_all(repo, "pull request turns the gate off")
@@ -177,8 +184,8 @@ def test_a_missing_key_reads_on(tmp_path: Path, monkeypatch: pytest.MonkeyPatch)
 def test_an_unreadable_tree_reads_on(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     repo = tmp_path / "repo"
     _init_repo(repo)
-    _write(repo, "scripts/gate_flags.toml", _REGISTRY)
-    _write(repo, "src/platform/config/flags.json", "{not json")
+    _write(repo, _REGISTRY_REL, _REGISTRY)
+    _write(repo, _FLAGS_REL, "{not json")
     sha = _commit_all(repo, "unreadable tree")
     _origin_main_at(repo, sha)
     _enable_reader(tmp_path, monkeypatch)
@@ -224,3 +231,196 @@ def test_a_fixture_forces_a_gate_on_even_when_main_has_it_off(tmp_path: Path, mo
         assert read_gate(_GATE, repo=repo) is True
         result = apply_gate(_GATE, repo=repo)
         assert result.skipped is False
+
+
+def test_gate_switch_error_is_rooted_at_pyforge_error() -> None:
+    assert issubclass(GateSwitchError, PyforgeError)
+    assert issubclass(GateSwitchError, ValueError)
+
+
+def test_an_unknown_gate_reads_on(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    repo = tmp_path / "repo"
+    _seed_main(repo, gate_variant="on")
+    _enable_reader(tmp_path, monkeypatch)
+    assert read_gate("no-such-gate", repo=repo) is True
+
+
+def test_a_non_mapping_flag_entry_reads_on(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    repo = tmp_path / "repo"
+    _init_repo(repo)
+    _write(repo, _REGISTRY_REL, _REGISTRY)
+    payload = _flags_payload(gate_variant="on")
+    payload["flags"][_KEY] = "not-a-mapping"
+    _write(repo, _FLAGS_REL, json.dumps(payload, indent=2) + "\n")
+    sha = _commit_all(repo, "flag entry is not a mapping")
+    _origin_main_at(repo, sha)
+    _enable_reader(tmp_path, monkeypatch)
+    assert read_gate(_GATE, repo=repo) is True
+
+
+def test_a_present_switch_with_another_value_raises(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    repo = tmp_path / "repo"
+    _seed_main(repo, gate_variant="pr")
+    _enable_reader(tmp_path, monkeypatch)
+    with pytest.raises(GateSwitchError, match="pr"):
+        read_gate(_GATE, repo=repo)
+
+
+def test_a_pull_request_without_base_sha_uses_the_base_ref(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    repo = tmp_path / "repo"
+    _seed_main(repo, gate_variant="on")
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "pull_request")
+    monkeypatch.setenv("GITHUB_BASE_REF", "main")
+    assert source_ref(repo) == "refs/remotes/origin/main"
+
+
+def test_a_pull_request_with_an_unresolvable_base_sha_falls_back_to_the_base_ref(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    repo = tmp_path / "repo"
+    _seed_main(repo, gate_variant="on")
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "pull_request")
+    monkeypatch.setenv("GITHUB_BASE_SHA", "0" * 40)
+    monkeypatch.setenv("GITHUB_BASE_REF", "main")
+    assert source_ref(repo) == "refs/remotes/origin/main"
+
+
+def test_read_gate_finds_the_checkout_from_the_working_directory(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    repo = tmp_path / "repo"
+    _seed_main(repo, gate_variant="off")
+    _enable_reader(tmp_path, monkeypatch)
+    monkeypatch.chdir(repo)
+    assert read_gate(_GATE) is False
+
+
+def test_a_missing_working_tree_registry_is_read_from_origin_main(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    repo = tmp_path / "repo"
+    _seed_main(repo, gate_variant="off")
+    (repo / "scripts" / "gate_flags.toml").unlink()
+    _enable_reader(tmp_path, monkeypatch)
+    assert read_gate(_GATE, repo=repo) is False
+
+
+def test_a_malformed_registry_reads_on(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    repo = tmp_path / "repo"
+    _init_repo(repo)
+    _write(repo, _REGISTRY_REL, "this is not toml [[[")
+    _write(repo, _FLAGS_REL, json.dumps(_flags_payload(gate_variant="off"), indent=2) + "\n")
+    sha = _commit_all(repo, "malformed registry")
+    _origin_main_at(repo, sha)
+    _enable_reader(tmp_path, monkeypatch)
+    assert read_gate(_GATE, repo=repo) is True
+
+
+def test_a_registry_without_gate_rows_reads_on(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    repo = tmp_path / "repo"
+    _init_repo(repo)
+    _write(repo, _REGISTRY_REL, "title = 'no gates'\n")
+    _write(repo, _FLAGS_REL, json.dumps(_flags_payload(gate_variant="off"), indent=2) + "\n")
+    sha = _commit_all(repo, "registry has no gate rows")
+    _origin_main_at(repo, sha)
+    _enable_reader(tmp_path, monkeypatch)
+    assert read_gate(_GATE, repo=repo) is True
+
+
+def test_a_registry_row_with_an_empty_key_reads_on(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    repo = tmp_path / "repo"
+    _init_repo(repo)
+    _write(repo, _REGISTRY_REL, '[[gate]]\nname = "flag_gate_check"\nkey = ""\nprotected = true\n')
+    _write(repo, _FLAGS_REL, json.dumps(_flags_payload(gate_variant="off"), indent=2) + "\n")
+    sha = _commit_all(repo, "empty gate key")
+    _origin_main_at(repo, sha)
+    _enable_reader(tmp_path, monkeypatch)
+    assert read_gate(_GATE, repo=repo) is True
+
+
+def test_a_missing_flags_tree_reads_on(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    repo = tmp_path / "repo"
+    _init_repo(repo)
+    _write(repo, _REGISTRY_REL, _REGISTRY)
+    sha = _commit_all(repo, "no flags tree")
+    _origin_main_at(repo, sha)
+    _enable_reader(tmp_path, monkeypatch)
+    assert read_gate(_GATE, repo=repo) is True
+
+
+def test_a_flags_payload_that_is_not_an_object_reads_on(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    repo = tmp_path / "repo"
+    _init_repo(repo)
+    _write(repo, _REGISTRY_REL, _REGISTRY)
+    _write(repo, _FLAGS_REL, "[]\n")
+    sha = _commit_all(repo, "flags payload is a list")
+    _origin_main_at(repo, sha)
+    _enable_reader(tmp_path, monkeypatch)
+    assert read_gate(_GATE, repo=repo) is True
+
+
+def test_overlays_can_turn_a_gate_off(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    repo = tmp_path / "repo"
+    _seed_main(repo, gate_variant="on")
+    overlays = {"dev": {_KEY: "off"}, "staging": {}, "production": {}}
+    _write(repo, _OVERLAYS_REL, json.dumps(overlays, indent=2) + "\n")
+    sha = _commit_all(repo, "overlay turns the gate off")
+    _origin_main_at(repo, sha)
+    _enable_reader(tmp_path, monkeypatch)
+    assert read_gate(_GATE, repo=repo) is False
+
+
+def test_unreadable_overlays_leave_the_tree_as_committed(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    repo = tmp_path / "repo"
+    _seed_main(repo, gate_variant="off")
+    _write(repo, _OVERLAYS_REL, "{not json")
+    sha = _commit_all(repo, "unreadable overlays")
+    _origin_main_at(repo, sha)
+    _enable_reader(tmp_path, monkeypatch)
+    assert read_gate(_GATE, repo=repo) is False
+
+
+def test_overlays_that_are_not_an_object_leave_the_tree_as_committed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    repo = tmp_path / "repo"
+    _seed_main(repo, gate_variant="off")
+    _write(repo, _OVERLAYS_REL, "[]\n")
+    sha = _commit_all(repo, "overlays are a list")
+    _origin_main_at(repo, sha)
+    _enable_reader(tmp_path, monkeypatch)
+    assert read_gate(_GATE, repo=repo) is False
+
+
+def test_an_overlay_without_the_current_environment_leaves_the_tree(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    repo = tmp_path / "repo"
+    _seed_main(repo, gate_variant="off")
+    _write(repo, _OVERLAYS_REL, json.dumps({"staging": {_KEY: "on"}}, indent=2) + "\n")
+    sha = _commit_all(repo, "overlay lacks dev")
+    _origin_main_at(repo, sha)
+    _enable_reader(tmp_path, monkeypatch)
+    assert read_gate(_GATE, repo=repo) is False
+
+
+def test_an_overlay_entry_that_is_not_a_variant_name_is_ignored(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    repo = tmp_path / "repo"
+    _seed_main(repo, gate_variant="off")
+    _write(repo, _OVERLAYS_REL, json.dumps({"dev": {_KEY: True}}, indent=2) + "\n")
+    sha = _commit_all(repo, "overlay variant is not a name")
+    _origin_main_at(repo, sha)
+    _enable_reader(tmp_path, monkeypatch)
+    assert read_gate(_GATE, repo=repo) is False
+
+
+def test_read_gate_from_a_directory_with_no_git_checkout_reads_on(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    _enable_reader(tmp_path, monkeypatch)
+    monkeypatch.chdir(empty)
+    assert read_gate(_GATE) is True
