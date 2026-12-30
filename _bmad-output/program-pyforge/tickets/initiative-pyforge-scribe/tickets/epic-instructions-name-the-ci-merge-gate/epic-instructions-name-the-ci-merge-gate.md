@@ -60,3 +60,4 @@ An agent reading the instructions knows that CI holds the merge gate and that it
 - Decision: 2026-12-30 — Story 72.1 starts in Wave 1. Story 72.3 carries the gate-switch text and waits on 96.4. Story 72.2 follows 72.1 and does not wait on 96.4.
 - Decision: 2026-12-29 — the operator approved the wording of each Story, and each Story reads refined: true.
 - Decision: 2026-12-30 — the operator approved the wording of Story 72.3, and the Story reads refined: true.
+- Decision: 2026-12-30 — Story 72.1 waits on steward Stories 241.3 and 241.4, because its text would otherwise describe unbuilt behavior as current. Stories 72.1 and 72.2 start after 241.4 in Wave 3. Story 72.2 still follows 72.1. Story 72.3 still follows 72.1 and waits on 96.4.

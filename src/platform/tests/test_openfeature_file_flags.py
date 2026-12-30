@@ -1313,5 +1313,6 @@ _FLAG_GATE_KEYS = (
     "pyforge.steward.machine_baseline",
     "pyforge.herald.deck_refresh",
     "pyforge.doctor.permanent_flags",
+    "pyforge.doctor.multi_key_flags",
     "pyforge.doctor.derived_flag_checks",
 )

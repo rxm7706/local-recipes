@@ -3721,3 +3721,148 @@ def test_an_entry_of_an_unknown_kind_with_no_story_file_is_judged_as_a_story(
     rc, payload = _tree_json(root, capsys)
 
     assert (rc, _kinds(payload)) == (1, ["flag-story-file-missing"])
+
+
+# --- Story 96.2 (DOCTOR-CAP-124): several keys, retired exemptions --------------------------------
+
+MULTI_KEY_SWITCH = "pyforge.doctor.multi_key_flags"
+RETIRED_EXEMPTIONS = (
+    "detector-or-gate",
+    "no-new-user-surface",
+    "docs-only",
+    "standalone-product",
+)
+FIRST_KEY = "pyforge.test.first"
+SECOND_KEY = "pyforge.test.second"
+
+
+def _two_key_block(first: str = FIRST_KEY, second: str = SECOND_KEY) -> str:
+    return f"""flag:
+  key:
+    - {first}
+    - {second}
+  provider: openfeature-file
+  default: {{production: off, staging: on, dev: on}}
+  scope: global
+  fallback: "the legacy behaviour"
+  cleanup: 90 days after ON in every environment (Q4)
+"""
+
+
+def _install_multi_key_switch(root: Path, *, on: bool = True) -> None:
+    entry = _boolean_flag_entry(MULTI_KEY_SWITCH, on_everywhere="2026-12-30")
+    entry["metadata"]["cleanup_by"] = "permanent"
+    if not on:
+        entry["defaultVariant"] = "off"
+    _patch_tree_flag(root, MULTI_KEY_SWITCH, entry)
+    _write(root, "scripts/read_multi_key_switch.py", f'SWITCH = "{MULTI_KEY_SWITCH}"\n')
+    tree = json.loads((root / "src/platform/config/flags.json").read_text(encoding="utf-8"))["flags"]
+    variant = "on" if on else "off"
+    overlays = {
+        env: {key: tree[key].get("defaultVariant", "on") for key in tree}
+        for env in ("dev", "staging", "production")
+    }
+    for env in overlays:
+        overlays[env][MULTI_KEY_SWITCH] = variant
+    _write_overlays(root, overlays)
+
+
+def _stamp_retired_keepers(root: Path, paths: list[str]) -> None:
+    path = root / "docs" / "governance" / "flag-rule-baseline.json"
+    document = json.loads(path.read_text(encoding="utf-8"))
+    document["flag_exemptions_retired"] = list(RETIRED_EXEMPTIONS)
+    document["retired_exemption_stories"] = sorted(paths)
+    path.write_text(json.dumps(document), encoding="utf-8")
+
+
+def test_a_landed_story_whose_second_key_is_missing_from_the_tree_names_that_key(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    """DOCTOR-CAP-124 each: the gate names the second key the tree does not hold."""
+    root = _fixture(
+        tmp_path,
+        exemptions=RETIRED_EXEMPTIONS + ("flag-infrastructure",),
+        tree_keys=[FIRST_KEY],
+    )
+    _write(root, "src/pkg/reader.py", f'flag("{FIRST_KEY}")\n')
+    _install_multi_key_switch(root, on=True)
+    rel = _spec(root, _two_key_block(), status="done")
+    _write(
+        root,
+        "tests/test_two_keys.py",
+        "from pyforge.testing_kit.flags import flag_states\n"
+        f'@flag_states("{FIRST_KEY}")\n'
+        "def test_first(flag_provider):\n    assert True\n"
+        f'@flag_states("{SECOND_KEY}")\n'
+        "def test_second(flag_provider):\n    assert True\n",
+    )
+    path = root / rel
+    path.write_text(
+        path.read_text(encoding="utf-8")
+        + "\n## Verification\n\n- `tests/test_two_keys.py`\n",
+        encoding="utf-8",
+    )
+
+    rc, payload = _tree_json(root, capsys)
+
+    named = [
+        f
+        for f in payload["findings"]
+        if f["kind"] == "flag-key-not-in-tree" and SECOND_KEY in f["message"]
+    ]
+    assert rc == 1
+    assert named, payload["findings"]
+    assert named[0]["key"] == SECOND_KEY
+
+
+@pytest.mark.parametrize("value", RETIRED_EXEMPTIONS)
+def test_a_new_story_with_a_retired_exemption_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], value: str
+):
+    """DOCTOR-CAP-124 retired: a new Story with each of the four retired exemptions, the gate fails."""
+    root = _fixture(tmp_path, exemptions=RETIRED_EXEMPTIONS + ("flag-infrastructure",))
+    _install_multi_key_switch(root, on=True)
+    rel = _spec(root, f"flag-exempt: {value}\n")
+    _stamp_retired_keepers(root, [])
+
+    rc, payload = _tree_json(root, capsys)
+
+    assert rc == 1, value
+    retired = [f for f in payload["findings"] if f["kind"] == "flag-exempt-retired"]
+    assert retired, payload["findings"]
+    assert retired[0]["path"] == rel
+    assert value in retired[0]["message"]
+
+
+@pytest.mark.parametrize("value", RETIRED_EXEMPTIONS)
+def test_an_existing_story_with_a_retired_exemption_passes(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], value: str
+):
+    """DOCTOR-CAP-124 kept: an existing Story with a retired exemption, the gate passes."""
+    root = _fixture(tmp_path, exemptions=RETIRED_EXEMPTIONS + ("flag-infrastructure",))
+    _install_multi_key_switch(root, on=True)
+    rel = _spec(root, f"flag-exempt: {value}\n")
+    _stamp_retired_keepers(root, [rel])
+
+    rc, payload = _tree_json(root, capsys)
+
+    assert rc == 0, payload["findings"]
+    assert "flag-exempt-retired" not in _kinds(payload)
+
+
+def test_two_keys_are_refused_when_the_multi_key_switch_is_off(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    root = _fixture(tmp_path, tree_keys=[FIRST_KEY, SECOND_KEY])
+    _write(
+        root,
+        "src/pkg/reader.py",
+        f'flag("{FIRST_KEY}")\nflag("{SECOND_KEY}")\n',
+    )
+    _install_multi_key_switch(root, on=False)
+    _spec(root, _two_key_block())
+
+    rc, payload = _tree_json(root, capsys)
+
+    assert rc == 1
+    assert any("one flag key" in f["message"] or "several" in f["message"] for f in payload["findings"])
