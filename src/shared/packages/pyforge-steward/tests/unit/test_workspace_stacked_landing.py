@@ -16,6 +16,13 @@ from pathlib import Path
 import pytest
 
 from pyforge.steward import workspace as ws_module
+
+
+@pytest.fixture(autouse=True)
+def _earlier_clean_reach(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("pyforge.steward.workspace.remaining_checks_narrowed", lambda: False)
+
+
 from pyforge.steward.workspace import (
     WorkspaceRecord,
     clean_workspaces,

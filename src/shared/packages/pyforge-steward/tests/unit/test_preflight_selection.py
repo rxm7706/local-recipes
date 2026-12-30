@@ -378,10 +378,11 @@ def test_marshal_only_branch_selects_marshal_core_and_always_on_lanes(tmp_path: 
         suite("marshal"),
         live("marshal"),
         gate("marshal"),
-        live("atlas"),  # Story 124.2: the `src/shared/packages` readers are each station's live-tree half
-        live("doctor"),  # Story 117.4: doctor's `src` readers are its live-tree half
-        live("scribe"),
     }
+    # Story 246.2: a marshal-only change runs marshal's live half, not another station's.
+    assert live("atlas") not in chosen
+    assert live("doctor") not in chosen
+    assert live("scribe") not in chosen
     # Story 124.2: no other package half runs on a marshal-only diff.
     assert not chosen & ({suite(s) for s in STATIONS if s != "marshal"} | {CORE_PACKAGE, KIT_PACKAGE})
     assert selection.all_reason is None
@@ -857,7 +858,7 @@ def test_dirty_steward_file_adds_the_steward_lanes(tmp_path: Path, dirty: Callab
     assert clean <= chosen
     assert STEWARD_LANES <= chosen
     if dirty is not _dirty_unstaged:
-        assert live("herald") in chosen  # Story 124.2: herald's steward/src readers are its live-tree half
+        assert live("herald") not in chosen  # Story 246.2: a steward file does not run herald's live half
     assert selection.dirty_paths and "src/shared/packages/pyforge-steward" in selection.dirty_paths[0]
 
 

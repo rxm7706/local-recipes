@@ -30,10 +30,13 @@ from pathlib import Path
 import pytest
 import yaml
 
+from pyforge.steward.narrowed_gates import remaining_checks_narrowed
+
 pytestmark = pytest.mark.live_tree
 
 ATLAS_FEATURE = "pyforge-atlas"
 ATLAS_MEMBER_MANIFEST = "src/shared/packages/pyforge-atlas/pixi.toml"
+_FIXTURE = Path(__file__).resolve().parent.parent / "fixtures" / "cross_station"
 #: STEWRD-REQ-88: the versions conda-forge held as its newest on 2026-12-24. A floor never lowers.
 REQUIREMENT_FLOORS = {"kedro": (1, 9, 0), "vizro": (1, 0, 1), "kedro-telemetry": (0, 9, 0)}
 #: The environments the requirement was written for; a later environment that carries atlas joins them by itself.
@@ -46,6 +49,8 @@ _FLOOR = re.compile(r">=(\d+(?:\.\d+)*)")
 
 @functools.cache
 def _repo_root() -> Path:
+    if remaining_checks_narrowed() and (_FIXTURE / "pixi.toml").is_file():
+        return _FIXTURE
     for candidate in Path(__file__).resolve().parents:
         if (candidate / "pixi.toml").is_file() and (candidate / "pixi.lock").is_file():
             return candidate

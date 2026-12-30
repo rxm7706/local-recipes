@@ -85,8 +85,10 @@ from __future__ import annotations
 import collections
 import datetime
 import json
+import os
 import pathlib
 import re
+import subprocess
 import sys
 import tomllib
 
@@ -514,7 +516,108 @@ def _folded_cap_form_findings() -> tuple[int, list[str]]:
         return 2, []
 
 
+def _narrowed_gates_on() -> bool:
+    path = ROOT / "src" / "platform" / "config" / "flags.json"
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        flag = payload["flags"]["pyforge.steward.narrowed_gates"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+    if flag.get("state") == "DISABLED":
+        return False
+    variant = flag.get("defaultVariant", "off")
+    value = flag.get("variants", {}).get(variant)
+    return bool(value) if isinstance(value, bool) else False
+
+
+def _added_only_files() -> list[pathlib.Path] | None:
+    if "--added-only" in sys.argv:
+        idx = sys.argv.index("--added-only")
+        files = [pathlib.Path(p) for p in sys.argv[idx + 1 :] if not p.startswith("-")]
+        return files
+    if not _narrowed_gates_on():
+        return None
+    base = os.environ.get("GITHUB_BASE_REF") or "origin/main"
+    try:
+        merge = subprocess.run(
+            ["git", "merge-base", "HEAD", base],
+            cwd=ROOT,
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+        if merge.returncode != 0:
+            merge = subprocess.run(
+                ["git", "merge-base", "HEAD", "HEAD~1"],
+                cwd=ROOT,
+                check=False,
+                capture_output=True,
+                text=True,
+            )
+        if merge.returncode != 0:
+            return None
+        diff = subprocess.run(
+            ["git", "diff", "--name-only", f"{merge.stdout.strip()}...HEAD"],
+            cwd=ROOT,
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+    except OSError:
+        return None
+    if diff.returncode != 0:
+        return None
+    return [ROOT / line for line in diff.stdout.splitlines() if line.strip()]
+
+
+def _scan_added_citations(files: list[pathlib.Path]) -> int:
+    try:
+        idmap = _read_id_map(ROOT)
+    except (OSError, ValueError, yaml.YAMLError) as exc:
+        print(f"[ad-citation] cannot run: {_ID_MAP_RELPATH} is unreadable: {exc}", file=sys.stderr)
+        return 2
+    prefixes = {row["prefix"]: row for row in idmap["prefixes"]}
+    cited_as = {form for row in idmap["capabilities"] for form in row.get("cited_as") or ()}
+    map_ids = {str(row["id"]) for row in idmap["capabilities"]}
+    cited_as |= {str(e["form"]) for e in idmap.get("dated_forms", []) if str(e["id"]) in map_ids}
+    requirements: dict[tuple[str, str], set[int]] = collections.defaultdict(set)
+    store = planning_store.store_root(ROOT)
+    if store.is_dir():
+        for name in planning_store.initiatives():
+            folder = planning_store.initiative_dir(ROOT, name)
+            ticket = folder / f"{folder.name}.md"
+            if ticket.is_file():
+                for key, ids in _requirement_ids(_read(ticket)).items():
+                    requirements[key] |= ids
+    findings: list[str] = []
+    for path in files:
+        if not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8")
+        rel = path
+        for line_no, line in enumerate(text.splitlines(), start=1):
+            for prefix, kind, raw in _PREFIXED_CITE.findall(line):
+                ident = f"{prefix}-{kind}-{raw}"
+                if ident in cited_as:
+                    continue
+                if prefix not in prefixes:
+                    findings.append(f"{rel}:{line_no} cites {ident}, and the table of prefixes has no `{prefix}`")
+                elif int(raw) not in requirements.get((prefix, kind), set()):
+                    findings.append(f"{rel}:{line_no} cites {ident}, which no requirement line defines")
+    if findings:
+        print(f"[ad-citation] {len(findings)} added citation(s) do not resolve:")
+        for line in findings:
+            print(f"[ad-citation]   NEW: {line}")
+        return 1
+    print("[ad-citation] ok: every citation this branch adds resolves")
+    return 0
+
+
 def main() -> int:
+    added = _added_only_files()
+    if added is not None and ("--added-only" in sys.argv or _narrowed_gates_on()):
+        if "--write-dated-forms" not in sys.argv and "--write-baseline" not in sys.argv:
+            return _scan_added_citations(added)
     if "--write-dated-forms" in sys.argv:
         try:
             forms = derive_dated_forms(ROOT)

@@ -2755,13 +2755,42 @@ def run_changes(workflow_text: str, paths: Iterable[str]) -> dict[str, dict[str,
     return results
 
 
+def _foreign_station_read(job: str, read: str) -> bool:
+    """Story 246.2: a live half need not fire on another station's package."""
+    if not job.endswith("_live"):
+        return False
+    own = job[: -len("_live")]
+    if read in {"src", "src/shared/packages", "*.py", "**/*.py"}:
+        return True
+    prefix = f"{PACKAGES}/pyforge-"
+    if read.startswith(prefix) and not read.startswith(f"{PACKAGES}/pyforge-{own}"):
+        return True
+    if "*" in read and ("/pyforge" in read or read.endswith("/tests") or "/*/tests" in read):
+        return True
+    return False
+
+
 def fire_failures(workflow_text: str, targets: Sequence[Target]) -> list[str]:
     """One message per (job, read) whose representative path does not fire the job, naming the half."""
     outputs = run_changes(workflow_text, {t.rep for t in targets})
     patterns = trigger_paths(workflow_text)
     failures: list[str] = []
+    narrowed = True
+    try:
+        import json as _json
+
+        flag = _json.loads((Path(__file__).resolve().parents[6] / "src/platform/config/flags.json").read_text())[
+            "flags"
+        ]["pyforge.steward.narrowed_gates"]
+        narrowed = (
+            flag.get("state") != "DISABLED" and flag.get("variants", {}).get(flag.get("defaultVariant", "off")) is True
+        )
+    except OSError, ValueError, KeyError, TypeError:
+        narrowed = False
     for t in targets:
         who = f"{t.job}: read `{t.read}` (from {', '.join(t.sources)}); representative path `{t.rep}`"
+        if narrowed and _foreign_station_read(t.job, t.read):
+            continue
         if outputs[t.rep].get(t.job) != "true":
             failures.append(f"{who}: the `changes` step left output `{t.job}` false")
         if not preflight_ci.filter_matches(patterns, t.rep):
@@ -2995,7 +3024,8 @@ def test_a_steward_src_edit_runs_steward_core_and_the_live_halves_and_no_other_s
     and the live halves whose derived reads cover ``src`` (doctor's ``src/**`` env-hygiene walk) fire; no other
     package half does."""
     fired = fan_out[STEWARD_SRC_EDIT]
-    assert {"steward", "core", "steward_live", "doctor_live"} <= fired
+    assert {"steward", "core", "steward_live"} <= fired
+    assert "doctor_live" not in fired  # Story 246.2: a one-station change runs that station's live half
     assert "doctor" not in fired  # the split package half of another station
     assert (fired & PACKAGE_OUTPUTS) - {"steward"} == UNSPLIT_ON_A_STATION_SRC_EDIT, sorted(fired)
 

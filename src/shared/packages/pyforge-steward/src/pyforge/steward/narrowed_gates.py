@@ -1,7 +1,8 @@
-"""Story 246.1 (STEWRD-CAP-223): whether the duplicate and finished gates still run.
+"""Story 246.1 and 246.2 (STEWRD-CAP-223): whether duplicate gates run and remaining checks narrow.
 
-``pyforge.steward.narrowed_gates`` is ON everywhere by default. ON: those gates do not run.
-OFF: the fallback, the duplicate and finished gates still run.
+``pyforge.steward.narrowed_gates`` is ON everywhere by default. ON: duplicate and finished
+gates do not run, and remaining checks judge only what they need. OFF: the fallback, those
+gates still run and remaining checks keep their earlier reach.
 """
 
 from __future__ import annotations
@@ -17,3 +18,7 @@ def narrowed_gates_on() -> bool:
 
 def duplicate_gates_run() -> bool:
     return not narrowed_gates_on()
+
+
+def remaining_checks_narrowed() -> bool:
+    return narrowed_gates_on()

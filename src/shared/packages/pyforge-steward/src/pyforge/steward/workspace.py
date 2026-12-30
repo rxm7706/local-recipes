@@ -50,6 +50,8 @@ from pyforge.core.preserve_refs import (
 )
 from pyforge.core.roster import STATIONS
 
+from pyforge.steward.narrowed_gates import remaining_checks_narrowed
+
 from .interfaces import DutyResult
 from .root_layout import STATION_PACKAGES
 
@@ -715,6 +717,19 @@ def list_workspaces(
     """CAP-105: cheap enumeration — bookkeeping only, no per-worktree git."""
     bookkeeping = bookkeeping if bookkeeping is not None else default_bookkeeping_path()
     return load_bookkeeping(bookkeeping)
+
+
+def _worktree_empty(wt: Path) -> bool:
+    """Story 246.2: a worktree directory that exists and holds no entries is empty."""
+    if not wt.is_dir():
+        return False
+    try:
+        next(wt.iterdir())
+    except StopIteration:
+        return True
+    except OSError:
+        return False
+    return False
 
 
 def _worktree_dirty(wt: Path) -> bool:
@@ -1909,6 +1924,18 @@ def clean_workspaces(
                         remaining.append(record)
                         in_flight = None
                         continue
+                    if remaining_checks_narrowed():
+                        wt = Path(record.path)
+                        if _worktree_empty(wt):
+                            skipped.append({**record.to_dict(), "reason": "empty"})
+                            remaining.append(record)
+                            in_flight = None
+                            continue
+                        if wt.is_dir() and _worktree_dirty(wt):
+                            skipped.append({**record.to_dict(), "reason": "dirty"})
+                            remaining.append(record)
+                            in_flight = None
+                            continue
                     outcome = _archive_worktree(record, root=root, archive_dir=archive_dir)
                 except (WorkspaceError, OSError, ValueError) as exc:
                     # CAP-155: a record this sweep cannot decide is reported and kept, and the sweep goes on -- also when

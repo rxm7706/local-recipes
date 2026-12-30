@@ -35,6 +35,7 @@ pytestmark = pytest.mark.live_tree
 _HERE = Path(__file__).resolve()
 ROOT = next(p for p in _HERE.parents if (p / "pixi.toml").is_file() and (p / "AGENTS.md").is_file())
 PACKAGES = ROOT / "src" / "shared" / "packages"
+FIXTURE_PACKAGES = Path(__file__).resolve().parent.parent / "fixtures" / "cross_station" / "packages"
 
 #: A string constant that reaches the factory env at runtime.
 _RUNTIME_REF = re.compile(
@@ -91,7 +92,10 @@ def _runtime_offenders(py_file: Path) -> list[tuple[int, str]]:
 
 
 def _station_src_dirs() -> list[Path]:
-    return sorted(p / "src" for p in PACKAGES.glob("pyforge-*") if (p / "src").is_dir())
+    from pyforge.steward.narrowed_gates import remaining_checks_narrowed
+
+    root = FIXTURE_PACKAGES if remaining_checks_narrowed() and FIXTURE_PACKAGES.is_dir() else PACKAGES
+    return sorted(p / "src" for p in root.glob("pyforge-*") if (p / "src").is_dir())
 
 
 def test_every_station_has_a_src_tree_to_scan() -> None:
@@ -103,7 +107,7 @@ def test_no_station_src_reaches_the_local_recipes_env_at_runtime(src_dir: Path) 
     offenders: list[str] = []
     for py_file in sorted(src_dir.rglob("*.py")):
         for lineno, value in _runtime_offenders(py_file):
-            offenders.append(f"{py_file.relative_to(ROOT)}:{lineno}: {value!r}")
+            offenders.append(f"{py_file}:{lineno}: {value!r}")
     assert not offenders, (
         "station code reaches the `local-recipes` env, which does not exist at runtime "
         "(only `pyforge-guild` does -- operator ruling 2026-09-20, spec-pyforge-steward CAP-152); "

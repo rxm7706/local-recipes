@@ -191,6 +191,7 @@ jobs:
           filter: blob:none
           sparse-checkout: |
             .github
+            src/platform/config
           sparse-checkout-cone-mode: true
 
       - name: Compute per-station changed paths
@@ -224,6 +225,15 @@ jobs:
               pixi.toml pixi.lock \
               .github/workflows/pyforge-station-tests.yml 2>/dev/null; then
             SHARED_CHANGED=true
+          fi
+          # Story 246.2 (STEWRD-CAP-223): while narrowed_gates is on, a live-tree
+          # half fires on its own station package and the shared surface, not on
+          # another station's package. Flag off keeps the earlier live_paths reach.
+          NARROWED=true
+          if [ -f src/platform/config/flags.json ]; then
+            if ! python3 -c 'import json,sys; p=json.load(open("src/platform/config/flags.json")); f=p["flags"]["pyforge.steward.narrowed_gates"]; sys.exit(0 if f.get("state")!="DISABLED" and f.get("variants",{}).get(f.get("defaultVariant","off")) is True else 1)' 2>/dev/null; then
+              NARROWED=false
+            fi
           fi
           # Story 98.1 (STEWRD-CAP-159): each job runs when a tracked path its tests
           # read changes. One array per job, below, carries those paths as git pathspecs; the
@@ -652,7 +662,36 @@ jobs:
             if declare -p "$live_name" >/dev/null 2>&1; then
               unset -n live_paths 2>/dev/null || true
               declare -n live_paths="$live_name"
-              if [ "$SHARED_CHANGED" = "true" ] || ! git diff --quiet "$BASE"...HEAD -- "$station_path" "${live_paths[@]}" 2>/dev/null; then
+              live_fire=false
+              if [ "$SHARED_CHANGED" = "true" ] || ! git diff --quiet "$BASE"...HEAD -- "$station_path" 2>/dev/null; then
+                live_fire=true
+              elif [ "$NARROWED" != "true" ] && ! git diff --quiet "$BASE"...HEAD -- "${live_paths[@]}" 2>/dev/null; then
+                live_fire=true
+              elif [ "$NARROWED" = "true" ]; then
+                declared=()
+                django_readers=false
+                platform_readers=false
+                for p in "${live_paths[@]}"; do
+                  case "$p" in
+                    src|src/shared/packages|src/shared/packages/django-*) django_readers=true ;;
+                  esac
+                  case "$p" in
+                    src|src/platform|src/platform/*) platform_readers=true ;;
+                  esac
+                  case "$p" in
+                    src|src/shared/packages|src/shared/packages/pyforge-*|src/shared/packages/pyforge-*/tests/*|src/shared/packages/*/src/pyforge|src/shared/packages/*/tests|'*.py'|'**/*.py') ;;
+                    *) declared+=("$p") ;;
+                  esac
+                done
+                if [ "${#declared[@]}" -gt 0 ] && ! git diff --quiet "$BASE"...HEAD -- "${declared[@]}" 2>/dev/null; then
+                  live_fire=true
+                elif [ "$django_readers" = "true" ] && ! git diff --quiet "$BASE"...HEAD -- 'src/shared/packages/django-*' 2>/dev/null; then
+                  live_fire=true
+                elif [ "$platform_readers" = "true" ] && ! git diff --quiet "$BASE"...HEAD -- src/platform 2>/dev/null; then
+                  live_fire=true
+                fi
+              fi
+              if [ "$live_fire" = "true" ]; then
                 echo "${s}_live=true" >> "$GITHUB_OUTPUT"
               else
                 echo "${s}_live=false" >> "$GITHUB_OUTPUT"
