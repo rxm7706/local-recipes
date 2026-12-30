@@ -5,7 +5,7 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: marshal
-source_fingerprint: bcaa6d79214b703f
+source_fingerprint: e36fc1672e44e680
 story_count: 642
 test_file_count: 352
 coverage_target_unit: ">=80%"
@@ -21,11 +21,11 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - **Station:** `pyforge-marshal`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
 - **Stories parsed:** 642
-- **Epics parsed:** 142
+- **Epics parsed:** 145
 - **Test files inventoried:** 352 under `src/shared/packages/pyforge-marshal/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `bcaa6d79214b703f`
+- **Source fingerprint:** `e36fc1672e44e680`
 
 ## Risk Assessment
 
@@ -164,6 +164,9 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 142: Marshal reads the file a v7.3.0 build writes (MARSHL-CAP-314)
 - Epic 143: `marshal seed` lays the knowledge-pack pattern (MARSHL-CAP-315)
 - Epic 144: The EGM knowledge base reviews a 7.3 planning set (MARSHL-CAP-316)
+- Epic 145: Marshal lands parallel branches cleanly (MARSHL-CAP-318)
+- Epic 146: Marshal dispatches independent Stories together (MARSHL-CAP-319)
+- Epic 147: Marshal defers reviews and speeds up builds (MARSHL-CAP-320)
 
 ### Low-risk epics
 

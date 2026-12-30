@@ -478,7 +478,7 @@
    "docs/explanation/enterprise-deployment.md": "f256239c30567ba22ff4d6caa08aad5ea8eb12e2",
    "docs/explanation/herald-four-moments.md": "42bb6e77cb7b81446e8750e453c4f1517ac15985",
    "docs/explanation/mcp-server-architecture.md": "532b025e59f1df18a628e0b7a9ddd9b24b6d8ab8",
-   "docs/explanation/one-chain-lock-and-mop.md": "4eb9c13ab4313d2367fbc11121be48538dca84bc",
+   "docs/explanation/one-chain-lock-and-mop.md": "50ee1749d6c6c0495b0b4e2edc0fd9a820c8f632",
    "docs/explanation/platform-deployment-architecture.md": "7a2ac25f07c2e9e07020b6757637605446851b5e",
    "docs/explanation/platform-requirements.md": "c45bdc859d113fec2dd32e664c2ccc638292fc7f",
    "docs/explanation/pyforge-ecosystem-architecture.md": "287df2e7251791cbc958dd9e5e0688e4a7428d33",
@@ -512,7 +512,7 @@
    "docs/how-to/one-chain-station-ops.md": "ea091193695632b39acc4b6a1ece26b2d37717e1",
    "docs/how-to/pause-ci.md": "79a1d139668d8271fcf09c39fc6236bdb43a982c",
    "docs/how-to/pixi-tasks.md": "4dc956b01712bef1c925bf241f815a6d83011767",
-   "docs/how-to/plan-and-build-a-pyforge-product.md": "3b898b529fdc87d4b045d3ef21fffb967f788471",
+   "docs/how-to/plan-and-build-a-pyforge-product.md": "169621fef1c5691456f60decda4f07c28c48f16a",
    "docs/how-to/presentation-deck.md": "040dfda1f273aac8badd1ea244dff678bdb7986e",
    "docs/how-to/purge-preserved-refs.md": "08859f55c21e4f1c99524070a14212d0c265fc71",
    "docs/how-to/reach-a-station-mcp-endpoint.md": "866fadf84e4029d50c7f60dca573024fdebb81f5",
@@ -537,7 +537,7 @@
    "docs/how-to/troubleshoot-herald-moments.md": "6d684e0c79c3b3cad030ef4d233b8af87a9a6b85",
    "docs/how-to/troubleshooting-recipe-builds.md": "7c85043519d9540c4ff035400cf5075a5da2c6e5",
    "docs/how-to/upgrade-bmad-core.md": "13d7728412d2c9e2c6b1679b222649024419b075",
-   "docs/how-to/use-claude-duet-with-pyforge.md": "5ea2d1ad7619f6702bf071dd8b88169c449bdf75",
+   "docs/how-to/use-claude-duet-with-pyforge.md": "685cc81825725b8bf0b64b533704293e12933972",
    "docs/how-to/use-marshal-in-an-air-gapped-site.md": "a79f9158a3b9c564d8a527e1485aba1d1a7c41b7",
    "docs/how-to/use-steward-duties-that-need-operator-consent.md": "2b44cdfc835d5d07d9537182fee85e87b68be74e",
    "docs/how-to/work-from-a-fresh-clone.md": "b2af43ddfcb6f3d502b0e5ca6902dc3859be2b68",
@@ -862,7 +862,7 @@
    "tests/scripts/test_record_loss_check.py": "dcbe1b795dd28fe101ebeed44018ed1e756281da",
    "tests/scripts/test_story_covers_check.py": "46c479b25d17a205dd2c941a3461472c29150a10"
   },
-  "memlog": "4491790b4f208da5f809728fb7ea16df7f87131e"
+  "memlog": "017715c6755e0601faf0ac3de54c8329303990c7"
  },
  "guild/coverage-gate-independence": {
   "files": {

@@ -8,7 +8,7 @@ sources:
   - src/shared/packages/pyforge-core/tests/unit/test_flags.py
   - _bmad/custom/bmad-agent-po.toml
   - _bmad/custom/bmad-agent-dev.toml
-verified: 2026-12-28
+verified: 2026-12-29
 ---
 
 # The story-spec flag block
@@ -144,6 +144,10 @@ flag-exempt: detector-or-gate
 ```
 
 A value that is not on the list is a defect that names the value.
+
+The guild ticket of 2026-12-29 records a later rule. Once doctor Epic 96 lands, a new Story may not take
+`detector-or-gate`, `no-new-user-surface`, `docs-only` or `standalone-product`. An exemption an earlier Story
+already carries stays valid. Until that epic lands, the roster list still applies.
 
 ## A CLI verb whose flag is OFF
 

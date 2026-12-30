@@ -879,6 +879,20 @@ verify_commands = [
   "src/shared/packages/pyforge-herald/tests/unit/test_notices.py",
   "src/shared/packages/pyforge-herald/tests/unit/test_webhook.py",
 ]
+"77" = [  # Herald renders derived pages at build time (HERALD-CAP-69), added 2026-12-29.
+  "src/shared/packages/pyforge-herald/**",
+  "scripts/docs_roadmap.py",
+  "scripts/deck_facts.py",
+  "docs-site/**",
+  ".github/workflows/pages.yml",
+  "src/platform/config/flags.json",
+  "src/platform/config/flag-overlays.json",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/test-architecture.md",
+]
 
 [dispatch]
 landing_reverify = "on-code-change"

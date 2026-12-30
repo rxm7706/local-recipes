@@ -5,7 +5,7 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: herald
-source_fingerprint: 2cf5967fcebdeffe
+source_fingerprint: 1a6311f683403730
 story_count: 219
 test_file_count: 109
 coverage_target_unit: ">=80%"
@@ -21,11 +21,11 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - **Station:** `pyforge-herald`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
 - **Stories parsed:** 219
-- **Epics parsed:** 76
+- **Epics parsed:** 77
 - **Test files inventoried:** 109 under `src/shared/packages/pyforge-herald/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `2cf5967fcebdeffe`
+- **Source fingerprint:** `1a6311f683403730`
 
 ## Risk Assessment
 
@@ -96,6 +96,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 73: Herald's tests stop recompiling what node loads (spec-pyforge-steward:STEWRD-CAP-175)
 - Epic 75: Herald's converted history passes v7's rules (spec-pyforge-steward:STEWRD-CAP-200)
 - Epic 76: The pyforge-pipeline-workbench product gets a public face: a deck, a poster and docs pages (HERALD-CAP-68)
+- Epic 77: Herald renders derived pages at build time (HERALD-CAP-69)
 
 ### Low-risk epics
 
