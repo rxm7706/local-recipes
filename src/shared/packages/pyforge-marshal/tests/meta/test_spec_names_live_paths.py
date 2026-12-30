@@ -143,6 +143,8 @@ ALLOW: tuple[tuple[str, str, str], ...] = (
     ("MARSHL-CAP-298", "installed_plugins.json", "Claude Code's own plugin registry, outside the repository"),
     ("MARSHL-CAP-298", "plugin.json", "the cached EGM plugin's manifest, outside the repository"),
     ("MARSHL-CAP-298", "report.json", "a challenge run's output under implementation-artifacts/egm/<run>/"),
+    ("MARSHL-CAP-317", "-plan.md", "a v7.3 status-file suffix the join rule reads, not a literal file name"),
+    ("MARSHL-CAP-317", "-result.md", "a v7.3 status-file suffix the join rule reads, not a literal file name"),
     # Phase 3 of harness parity (2026-11-30 render): names a later Story of the same PR, or a blocked one, creates.
     (
         "MARSHL-CAP-133",
