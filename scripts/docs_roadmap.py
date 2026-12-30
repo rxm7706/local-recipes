@@ -47,6 +47,7 @@ Usage::
     python scripts/docs_roadmap.py --check    # gate on: exit 0; gate off: exit 0 if current, 1 if stale
     python scripts/docs_roadmap.py --emit -   # the data, as JSON, on stdout
     python scripts/docs_roadmap.py --render - # the current page, on stdout; never writes
+                                          # a tree with no .git still renders (fixture trees)
 """
 
 from __future__ import annotations
@@ -399,6 +400,23 @@ def gate_roadmap_on() -> bool:
     return read_boolean("pyforge.herald.gate.roadmap", default=True)
 
 
+#: Stamp used when ``--render`` runs over a tree with no ``.git`` (built-site fixtures).
+_NO_GIT_STAMP = {"derived_at": "1970-01-01T00:00:00+00:00", "tree": "nogit"}
+
+
+def _has_git(root: Path) -> bool:
+    """A checkout or worktree has ``.git`` as a directory or a file; a fixture tree has neither."""
+    return (root / ".git").exists()
+
+
+def page_content(root: Path) -> str:
+    """The current roadmap page. HEAD stamps a git checkout; a tree with no ``.git`` still renders."""
+    if _has_git(root):
+        _, content = common.stamped_render(root, PAGE_REL, lambda stamp: render(root, stamp))
+        return content
+    return render(root, dict(_NO_GIT_STAMP))
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--check", action="store_true", help="report staleness; never write")
@@ -415,7 +433,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             Path(args.emit).write_text(payload, encoding="utf-8")
         return 0
-    _, content = common.stamped_render(root, PAGE_REL, lambda stamp: render(root, stamp))
+    content = page_content(root)
     if args.render:
         if args.render == "-":
             sys.stdout.write(content)
