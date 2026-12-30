@@ -1885,7 +1885,7 @@
    "scripts/deck_export.py": "81ba586540ecc4df86a99755c1a65ea76881116a",
    "scripts/deck_facts.py": "43db4379b10c3b47e60bf59a9e958234b0ae624d",
    "scripts/deck_trio.py": "b967c12454fbdd6f374b7ea984ef1934afd5be04",
-   "scripts/docs_roadmap.py": "890dd773cd6e5c7f50b2626a78d194fcb514b998",
+   "scripts/docs_roadmap.py": "acba7b9f4bb387809ef5966349a91915fcb427ca",
    "src/shared/packages/pyforge-herald/.gitignore": "4c9f2f038d1f42f7b52051b78522f27be8fb5f79",
    "src/shared/packages/pyforge-herald/README.md": "054f6a959581fb5929c26fdc4334febadef3724b",
    "src/shared/packages/pyforge-herald/pixi.toml": "bd805a4b64b605d9f3de458cb916ed9507b8224c",
@@ -1978,7 +1978,7 @@
    "src/shared/packages/pyforge-herald/tests/meta/test_preflight_pages_lane.py": "0f9b7904ef4d13ec59af8379271f44a3a250676b",
    "src/shared/packages/pyforge-herald/tests/meta/test_public_contract.py": "f8ec02a578b2482d36f18ec3ede26cc7bb0a1f42",
    "src/shared/packages/pyforge-herald/tests/meta/test_release_comms_routing.py": "fb4b7ed0e87702ff2bd973fdabe82f7f1bc99040",
-   "src/shared/packages/pyforge-herald/tests/meta/test_roadmap.py": "e8d2c6dc5bd417a2de471fd0a1e91f592c8dd181",
+   "src/shared/packages/pyforge-herald/tests/meta/test_roadmap.py": "a3c884e5ae4c606b2b72d13b4a476cabbbdc32e7",
    "src/shared/packages/pyforge-herald/tests/meta/test_site_builders_share_a_worker.py": "5dc3fddad81c35069f7c57e3ad7e7465b42a7ac5",
    "src/shared/packages/pyforge-herald/tests/meta/test_site_shell.py": "01003dc50645313040f9db74739a7bc3023e4ca8",
    "src/shared/packages/pyforge-herald/tests/meta/test_skf_skill_and_persona.py": "12f193d6bd6fb3b5283e2495539cd100cc31671c",
@@ -2086,7 +2086,7 @@
    "src/shared/packages/pyforge-herald/web/vite.config.js": "bcd53f517a2d51fe2992404dd852b2599b15d84f",
    "tests/scripts/test_deck_currency.py": "3bb4d33d1f30973e949880bd38cdf7eb7663e0ff"
   },
-  "memlog": "d57681399d658d7a7866f0196ab006aa15129f44"
+  "memlog": "ad898eef64edcf49405f4e098f31df01d864e805"
  },
  "marshal/pyforge-core": {
   "files": {
