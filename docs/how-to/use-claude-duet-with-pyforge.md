@@ -81,7 +81,7 @@ You are continuing the canonical alignment of rxm7706/local-recipes. Everything 
 
 The goal: new work in this repository runs on BMad 7.3 only. The older BMad skills, readers and machinery are removed, each after I mark it. One exception, my ruling of 2026-12-26: the parked marshal factory loop stays, with its bmad-loop skills and the code that waits with it.
 
-Read first, in this order: AGENTS.md; .agents/memory/MEMORY.md and the hubs it names; _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/canonical-alignment/mission.md (on branch canonical-names until pull request 58 merges, then on main); the descriptions of pull requests 57 and 58.
+Read first, in this order: AGENTS.md; .agents/memory/MEMORY.md and the hubs it names; _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/canonical-alignment/mission.md on `main`; the descriptions of pull requests 57 and 58.
 
 Rules, always:
 - Work in your own worktree. Never commit to main. Never run git in the primary checkout.
@@ -96,9 +96,9 @@ Rules, always:
 - Tell me before you narrow scope, delete, loosen a check or change behaviour. Say what you did not verify.
 - Do not use the three bmad-loop skills: the loop is parked and they use the older layout. Do not follow an older planning folder that a station skill cites. Status and planning live in the ticket store, _bmad-output/program-pyforge/tickets/.
 
-Step 1. If pull request 58 is not merged and you did not build it: run mission section 7, report each exit code and each failure, change nothing, and wait for me.
+Step 1. Run mission section 7, report each exit code and each failure. If anything fails, change nothing and wait for me.
 
-Step 2. After 58 merges, run the comparison with pull request 57 (mission section 9). Give me one list for each area, each item with what it removes or changes and what follows if I keep it or drop it:
+Step 2. Run the comparison with pull request 57 (mission section 9). Give me one list for each area, each item with what it removes or changes and what follows if I keep it or drop it:
  a. BMAD 6 skill names and planning paths in documents and code (scripts/v6_planning_path_baseline.toml records why each old-path reader in code stays)
  b. history and "legacy" wording
  c. the outside design-tool round trip
@@ -124,7 +124,7 @@ Before you end a session, record each decision of mine with scribe capture.
 ### Prompt 2: start and complete the two products
 
 ```text
-You are building the two pyforge products of rxm7706/local-recipes, pyforge-knowledge-packs and pyforge-pipeline-workbench, through all their releases. Start only after pull request 58 is merged. Do not use Claude Code.
+You are building the two pyforge products of rxm7706/local-recipes, pyforge-knowledge-packs and pyforge-pipeline-workbench, through all their releases. Do not use Claude Code.
 
 Read first: AGENTS.md; docs/how-to/plan-and-build-a-pyforge-product.md; steward's record of the pattern (docs/dreams/pyforge-steward.md, entries of 2026-12-25) and the Constraints of steward's ticket; and each product's start file:
 - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/pyforge-knowledge-packs/ready-to-build-pyforge-knowledge-packs-2026-12-25.md
@@ -136,7 +136,7 @@ Rules, always:
 - A merge, a tag, a publication and a repository setting each need my yes. Never merge.
 - The products share no code and import nothing of the estate.
 - One full local gate at a time on this machine. A session that did not build a thing reviews it.
-- Never write done by hand: the mark goes through _bmad/method/scripts/tickets.py.
+- Never write done by hand: the mark goes through _bmad/method/scripts/tickets.py. A Story's status lives in `story-<slug>-plan.md` or `story-<slug>-result.md` beside its ticket.
 - No cloud session pushes a file of the workbench's folder.
 - A Story whose wording changes needs my approval again.
 - No Co-Authored-By line and no AI attribution.
@@ -186,8 +186,8 @@ Links to give it:
 
 - Pull request 58: <https://github.com/rxm7706/local-recipes/pull/58>
 - Pull request 57: <https://github.com/rxm7706/local-recipes/pull/57>
-- The mission, on branch `canonical-names` until 58 merges, on `main` after:
-  <https://github.com/rxm7706/local-recipes/blob/canonical-names/_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/canonical-alignment/mission.md>
+- The mission on `main`:
+  <https://github.com/rxm7706/local-recipes/blob/main/_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/canonical-alignment/mission.md>
 - The product start files: the two named in prompt 2.
 
 ```text
