@@ -84,7 +84,7 @@ LINT = {
     "steward-share-tree-test",
     "scribe-plane-and-portal-test",
 }
-SPEC_ALWAYS_ON = {"detectors-ci", "pyforge-doctor-scripts-test", "docs-map-render-test", "docs-gen-test"}
+SPEC_ALWAYS_ON = {"detectors-ci", "pyforge-doctor-scripts-test"}
 # Story 157.2: the full preflight's blocking prove-rows lane has no CI counterpart (it needs the station environments).
 ALWAYS_ON_SINCE_SPEC = {
     "pyforge-doctor-aggregate-scripts-test",
@@ -136,7 +136,7 @@ def gates_of(chosen: set[str]) -> set[str]:
     return {f"pyforge-{s}-coverage-gate" for s in STATIONS if f"pyforge-{s}-test" in chosen}
 
 
-NO_CI_COUNTERPART = {"docs-map-render-test", "docs-gen-test", "preflight-prove-rows"}
+NO_CI_COUNTERPART = {"preflight-prove-rows"}
 # Herald Story 45.1, carried to the live half by Story 124.2: herald-live-test runs docs-site-install, then herald's
 # live-tree half (its built-site tests build Astro), so a herald live job that fires runs the install too.
 HERALD_JOB_INSTALL = {"docs-site-install"}
@@ -404,8 +404,8 @@ def test_marshal_selection_journals_the_workflow_and_rule_that_skipped_each_lane
     assert skipped["test-ci-meta"]["workflow"] == "cfe-regression-net.yml"
     assert "on.pull_request.paths" in skipped["test-ci-meta"]["rule"]
     assert skipped[KIT_PACKAGE]["workflow"] == "pyforge-station-tests.yml"
-    assert {e["lane"] for e in journal["selected"]} >= {"docs-map-render-test", "docs-gen-test"}
-    assert "no CI counterpart" in next(e for e in journal["selected"] if e["lane"] == "docs-gen-test")["reason"]
+    assert {e["lane"] for e in journal["selected"]} >= {"detectors-ci", "pyforge-doctor-scripts-test"}
+    assert "no CI counterpart" in next(e for e in journal["selected"] if e["lane"] == "preflight-prove-rows")["reason"]
 
 
 def test_pixi_toml_triggers_lint_and_station_lanes_not_pages(tmp_path: Path) -> None:

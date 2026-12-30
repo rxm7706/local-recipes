@@ -24,7 +24,7 @@ _SCRIPTS_DIR = REPO_ROOT / "scripts"
 if str(_SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS_DIR))
 
-import detectors  # noqa: E402  (scripts/ has no __init__.py; sys.path is set above)
+import detectors
 
 FLAG_GATE = "scripts/flag_gate_check.py"
 
@@ -49,7 +49,6 @@ LIVE_TASKS = {
     "missing_preserve_check": "missing-preserve-check",
     "pin_policy_check": "pin-policy-check",
     "pixi_version_check": "pixi-version-check",
-    "platform_ci_test_requirements_check": "platform-ci-test-requirements-check",
     "precommit_config_check": "precommit-config-check",
     "protected_refs_ruleset_check": "protected-refs-ruleset-check",
     "realization_register_check": "realization-register-check",

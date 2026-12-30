@@ -102,7 +102,7 @@ _CORE_SRC = ROOT / "src" / "shared" / "packages" / "pyforge-core" / "src"
 if str(_CORE_SRC) not in sys.path:
     sys.path.insert(0, str(_CORE_SRC))
 
-from pyforge.core import planning_store  # noqa: E402  (sys.path must be set up first)
+from pyforge.core import planning_store
 
 #: The capability id map steward Story 164.4 writes: the table of prefixes and one row per capability.
 _ID_MAP_RELPATH = "docs/foundry/capability-id-map.yaml"
@@ -196,7 +196,7 @@ _AD_DEF = re.compile(
     r"|"
     r"(?:[-*+]\s+)?\*\*(?P<bp>[a-z][\w-]*:)?AD-(?P<b>\d+)\s*[—–]"  # bold form needs the em dash
     r")",
-    re.M,
+    re.MULTILINE,
 )
 
 #: An AD CITATION, unprefixed. The lookbehind rejects `fnd:AD-1` / `pap:AD-1`
@@ -212,7 +212,7 @@ _CAP_DEF = re.compile(
     r"|"
     r"(?:[-*+]\s+)?\*\*(?P<bp>[a-z][\w-]*:)?CAP-(?P<b>\d+)\b"
     r")",
-    re.M,
+    re.MULTILINE,
 )
 
 #: An unprefixed CAP citation. The lookbehind rejects `suite:CAP-1` / `fnd:CAP-1`.
@@ -229,7 +229,7 @@ _DATED_RUN = re.compile(r"^architecture-.+-\d{4}-\d{2}-\d{2}$")
 _COMPANION_SPINE = "ARCHITECTURE-SPINE.md"
 
 #: A requirement line of an initiative ticket: the definition of a prefixed id.
-_REQUIREMENT = re.compile(r"^- (?P<prefix>[A-Z][A-Z0-9]{0,5})-(?P<kind>CAP|REQ)-(?P<n>\d+)\b", re.M)
+_REQUIREMENT = re.compile(r"^- (?P<prefix>[A-Z][A-Z0-9]{0,5})-(?P<kind>CAP|REQ)-(?P<n>\d+)\b", re.MULTILINE)
 
 #: A PREFIXED citation, `MARSHL-CAP-12` or `MARSHL-REQ-3`, also after a space
 #: qualifier's colon (`pap:PLTFRM-CAP-2`). The lookahead rejects an open
@@ -497,6 +497,23 @@ def _skipped_lines(path: pathlib.Path, text: str, ticket: pathlib.Path) -> set[i
     return set(range(*block)) if block else set()
 
 
+def _folded_cap_form_findings() -> tuple[int, list[str]]:
+    """Story 246.1: the older-form capability citation check, folded in from cap_citation_check."""
+    scripts = pathlib.Path(__file__).resolve().parent
+    if str(scripts) not in sys.path:
+        sys.path.insert(0, str(scripts))
+    import cap_citation_check
+    import cap_citation_rewrite as rewrite
+
+    if not (ROOT / "scripts" / "cap_citation_files.toml").is_file():
+        return 0, []
+    try:
+        return 0, cap_citation_check.findings(ROOT)
+    except rewrite.CannotRun as exc:
+        print(f"[cap-citation-check] cannot judge: {exc}", file=sys.stderr)
+        return 2, []
+
+
 def main() -> int:
     if "--write-dated-forms" in sys.argv:
         try:
@@ -509,6 +526,17 @@ def main() -> int:
         return 0
     store = planning_store.store_root(ROOT)
     if not store.is_dir():
+        form_code, form_findings = _folded_cap_form_findings()
+        if form_code == 2:
+            return 2
+        for line in form_findings:
+            print(f"[cap-citation-check] {line}")
+        if form_findings:
+            print(
+                f"[cap-citation-check] {len(form_findings)} finding(s): run `python scripts/cap_citation_rewrite.py --write`, "
+                "or judge the file in scripts/cap_citation_files.toml"
+            )
+            return 1
         print(f"[ad-citation] cannot run: {store} is not a directory", file=sys.stderr)
         return 2
     try:
@@ -600,7 +628,7 @@ def main() -> int:
     # heading shapes existed before 2026-09-08.
     for name, _folder in initiatives:
         for spine in spines[name]:
-            for m in re.finditer(r"^(#{1,6}\s*AD-\d+)(.{0,12})", _read(spine), re.M):
+            for m in re.finditer(r"^(#{1,6}\s*AD-\d+)(.{0,12})", _read(spine), re.MULTILINE):
                 if not re.match(r"\s*—", m.group(2)):
                     malformed.append(
                         f"pyforge-{name}: {spine.parent.name} has "
@@ -889,6 +917,17 @@ def main() -> int:
         print("[cap-citation] ok: no new issues; the baselined set is unchanged or smaller")
     else:
         print("[cap-citation] ok: every CAP citation resolves in its project")
+    form_code, form_findings = _folded_cap_form_findings()
+    if form_code == 2:
+        return 2
+    for line in form_findings:
+        print(f"[cap-citation-check] {line}")
+    if form_findings:
+        print(
+            f"[cap-citation-check] {len(form_findings)} finding(s): run `python scripts/cap_citation_rewrite.py --write`, "
+            "or judge the file in scripts/cap_citation_files.toml"
+        )
+        return 1
     return 0
 
 

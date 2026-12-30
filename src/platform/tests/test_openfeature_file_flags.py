@@ -957,6 +957,11 @@ _SHIPPED_BOOLEANS = {
         "staging": True,
         "production": True,
     },
+    "pyforge.steward.narrowed_gates": {
+        "dev": True,
+        "staging": True,
+        "production": True,
+    },
     "pyforge.warden.non_python_ecosystems": {
         "dev": True,
         "staging": True,

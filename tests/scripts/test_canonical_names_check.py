@@ -539,3 +539,12 @@ def test_the_task_runs_the_check() -> None:
     pixi = tomllib.loads((REPO_ROOT / "pixi.toml").read_text(encoding="utf-8"))
     task = pixi["feature"]["guild-tasks"]["tasks"]["canonical-names-check"]
     assert re.fullmatch(r"python scripts/canonical_names_check\.py", task["cmd"])
+
+
+def test_a_planted_old_skill_name_fails(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """Story 246.1: older_skill_name_check folds into this detector."""
+    names = (REPO_ROOT / m.NAMES_REL).read_text(encoding="utf-8")
+    root = _repo(tmp_path, {"AGENTS.md": "Build with `bmad-quick-dev`.\n"}, names=names)
+    code, out, err = _run(root, capsys)
+    assert code == 1, (out, err)
+    assert any("bmad-quick-dev" in line for line in out)

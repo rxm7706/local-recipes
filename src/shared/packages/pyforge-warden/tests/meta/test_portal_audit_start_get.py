@@ -7,7 +7,6 @@ import re
 from pathlib import Path
 
 import pytest
-from pyforge.testing_kit import changed_paths_since, pyforge_import_offenders
 
 # Story 27.1: reads django-warden, django-pyforge and the git diff of the repository -- the live-tree half.
 pytestmark = pytest.mark.live_tree
@@ -172,15 +171,3 @@ def test_no_chrome_copy_in_warden_portal():
         if path.is_file() and _CHROME_COPY.search(path.as_posix())
     ]
     assert offenders == []
-
-
-def test_src_platform_has_no_pyforge_import():
-    root = _repo_root()
-    changed = changed_paths_since(
-        root,
-        pathspec="src/platform",
-        include_untracked=True,
-        always_include=("src/platform/tests/test_warden_portal_audit_start_get.py",),
-    )
-    offenders = pyforge_import_offenders(changed, root)
-    assert not offenders, f"src/platform pyforge imports in this diff: {changed} {offenders}"

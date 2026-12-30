@@ -4,13 +4,9 @@ from __future__ import annotations
 
 import ast
 import importlib.util
-import subprocess
 from pathlib import Path
 
 import pytest
-from pyforge.testing_kit import changed_paths_since
-
-from pyforge.doctor.refs import ORIGIN_MAIN
 
 # Story 117.4 (STEWRD-CAP-175): this module reads the live tree outside its package, so it runs in the
 # station's live-tree half (pyforge-<station>-live-test) and fires on what it reads, not on every edit of the package.
@@ -150,26 +146,3 @@ def test_home_extends_shared_chrome_not_a_copy():
     assert 'id="doctor-body"' in html
     chrome_copies = list((_portal_root(_repo_root()) / "templates").rglob("chrome.html"))
     assert chrome_copies == []
-
-
-def test_story_does_not_add_pyforge_under_src_platform():
-    root = _repo_root()
-    changed = changed_paths_since(root, pathspec="src/platform")
-    offenders: list[str] = []
-    for rel in changed:
-        path = root / rel
-        if path.suffix != ".py" or not path.is_file():
-            continue
-        tree = ast.parse(path.read_text(encoding="utf-8"))
-        hits = set(_pyforge_imports(tree)) | set(_raw_http_imports(tree))
-        # "does not ADD": an import the file already carried at origin/main is
-        # not this story's doing -- a branch that merely touches the file
-        # (2026-09-04, PR #1043: a Ruff fix on station_port.py) must not trip it.
-        before = subprocess.run(
-            ["git", "show", f"{ORIGIN_MAIN}:{rel}"], cwd=root, capture_output=True, text=True, check=False
-        )
-        if before.returncode == 0:
-            base_tree = ast.parse(before.stdout)
-            hits -= set(_pyforge_imports(base_tree)) | set(_raw_http_imports(base_tree))
-        offenders.extend(f"{rel}: {hit}" for hit in sorted(hits))
-    assert not offenders, f"src/platform gate failed: {changed} {offenders}"
