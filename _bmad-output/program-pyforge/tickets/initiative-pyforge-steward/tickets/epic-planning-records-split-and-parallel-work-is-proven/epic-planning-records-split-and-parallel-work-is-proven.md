@@ -52,7 +52,7 @@ Parallel mints on one station conflict only in files the sync command resolves, 
 Planned scope, to be cut into Stories when the epic is refined:
 
 - New Dream entries and capability-companion sections are stored as separate files (A12).
-- The Product Owner's overrides take ids from doctor's allocator and reopen a done epic when a fix-forward Story joins it (D12, D13, D14).
+- The Product Owner's overrides take deterministic, collision-resistant ids that two branches mint without contacting origin, and reopen a done epic when a fix-forward Story joins it (D12, D13, D14).
 - An upstream to-do asks that the memlog's updated field be optional (B9).
 - A hook patch updates only the affected session-denial rows; the operator applies it (C11).
 - Operator consent is batched, and standing rulings cover routine ledger modes (D16).

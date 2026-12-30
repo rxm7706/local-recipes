@@ -1,6 +1,6 @@
 ---
 type: epic
-title: "Marshal defers reviews and speeds up builds (MARSHL-CAP-320)"
+title: "Marshal reviews by risk and speeds up builds (MARSHL-CAP-320)"
 parent: initiative-pyforge-marshal
 covers: [MARSHL-CAP-320]
 sources: [docs/dreams/pyforge-marshal.md, docs/dreams/pyforge-steward.md]
@@ -8,10 +8,10 @@ companions: []
 after: []
 risk: high
 refined: false
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
-# Marshal defers reviews and speeds up builds (MARSHL-CAP-320)
+# Marshal reviews by risk and speeds up builds (MARSHL-CAP-320)
 
 ## Description
 
@@ -19,11 +19,11 @@ Minted 2026-12-29 from the station Dream's entry of that date, "Marshal defers r
 
 ## Outcome
 
-Low-risk work merges without waiting for review, and independent Stories build together.
+Protected and high-risk work is reviewed before merge, low-risk work uses a light review or none, and independent Stories build together.
 
 ## Done when
 
-- A low-risk Story in deferred mode merges, and its result file records the pending review.
+- A low-risk Story in lightweight or off mode merges without a before-merge review.
 - A Story touching a protected surface is reviewed before merge.
 - Each speedup's flag off restores the earlier behavior.
 
@@ -44,12 +44,11 @@ Low-risk work merges without waiting for review, and independent Stories build t
 - Decision: 2026-12-29 — the operator asked for epics for every phase and detailed Stories only for the flag groundwork and Phase 1. This epic stays at epic level until its phase is taken up.
 - Decision: 2026-12-29 — this epic waits on Epic 146 for parallel dispatch.
 - Decision: 2026-12-29 — by the phase order of the steward Dream, this epic waits on doctor Epic 96. Its Stories carry the matching needs lines when they are cut.
+- Decision: 2026-12-30 — review modes become binary. Deferred and batched pending-state clocks go.
 
 Planned scope, to be cut into Stories when the epic is refined:
 
-- pyforge.marshal.review_modes enables before-merge, deferred, batched and off. This amends D2, D14 and MARSHL-CAP-221.
-- Deferred and batched reviews serve low-risk work and work whose flag is off.
-- The pending review state sits on the Story's result file.
-- A review is due at 48 hours, at 5 pending, or before the flag turns on, the capability ships or the epic closes, and due reviews run first.
+- pyforge.marshal.review_modes enables before-merge for protected surfaces and high-risk work, and lightweight or off for low-risk work. This amends D2, D14 and MARSHL-CAP-221.
+- Deferred and batched pending-state clocks go.
 - Protected surfaces always review before merge: security, secrets, hooks, CI permissions, merge gates, migrations, core contracts and high risk.
-- Each BMAD 7.3 speedup is adopted behind its own flag: epic orchestration through ORCHESTRATE, shorter dependency chains and critical-path order, deferred and batched reviews, parallel per-station planning and batch refinement, risk-based review depth, scoped build verification, a light Story path, incremental re-review, review model routing, the `fast` mode of bmad-facilitate, a parallel TEA lens and archiving finished epics.
+- Each BMAD 7.3 speedup is adopted behind its own flag: epic orchestration through ORCHESTRATE, shorter dependency chains and critical-path order, binary review modes, parallel per-station planning and batch refinement, risk-based review depth, scoped build verification, a light Story path, incremental re-review, review model routing, the `fast` mode of bmad-facilitate, a parallel TEA lens and archiving finished epics.

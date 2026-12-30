@@ -630,9 +630,9 @@ pyforge-marshal, converted from its v6 planning folder.
 - MARSHL-CAP-315: `marshal seed` shall verify `pyforge-knowledge-packs` without installing it, tell an adopter its first command, and lay no registry, template, check or runbook
 - MARSHL-CAP-316: Marshal shall keep the EGM knowledge base current with a BMAD 7.3 planning-set review.
 - MARSHL-CAP-317: Marshal shall refuse a dispatch whose status file does not join its Story
-- MARSHL-CAP-318: Marshal shall land parallel branches without manual conflict repair and leave main green after finalize
+- MARSHL-CAP-318: Marshal shall land parallel branches without manual conflict repair and leave main green after the done mark
 - MARSHL-CAP-319: Marshal shall dispatch independent Stories of one station together under a fleet-wide cap
-- MARSHL-CAP-320: Marshal shall let low-risk reviews wait until after the merge and run the BMAD 7.3 speedups behind flags
+- MARSHL-CAP-320: Marshal shall review protected and high-risk work before merge and let low-risk work use a light review or none
 - CORE-CAP-1: The shared leaf package under `src/shared/packages/` shall depend on no station, and any station may depend on it
 - CORE-CAP-2: The leaf shall write the tmp-in-dir and `os.replace` primitive once
 - CORE-CAP-3: The leaf shall declare exit-code domains once, so a station whose domain is a subset of another's says so in types

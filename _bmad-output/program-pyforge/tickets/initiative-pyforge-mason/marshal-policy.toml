@@ -728,6 +728,7 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
   "scripts/.spec-surface-baseline.json",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/test-architecture.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md",
 ]
 
 # model_tier_map (FR-51, Story 33.6): difficulty class -> {stage: model}.

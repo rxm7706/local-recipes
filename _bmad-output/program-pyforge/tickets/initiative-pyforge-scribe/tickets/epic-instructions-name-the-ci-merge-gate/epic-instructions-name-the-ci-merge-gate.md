@@ -9,7 +9,7 @@ after: []
 risk: low
 refined: true
 surface: [".agents/memory/**", ".cursor/rules/team-memory-index.mdc", "src/shared/packages/pyforge-scribe/tests/**", "src/platform/config/flags.json", "src/platform/config/flag-overlays.json", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md", "scripts/.spec-surface-baseline.json", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/test-architecture.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "AGENTS.md", ".agents/rules/invariants-card.md", ".cursor/rules/invariants-card.mdc", "docs/reference/agents-md-on-trigger.md", "docs/how-to/run-and-read-pr-preflight.md", "docs/how-to/work-from-a-fresh-clone.md", "docs/how-to/run-a-deferral-burn-down.md", "docs/reference/station-cheat-sheet.md", "src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py", "tests/scripts/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md"]
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # The instructions name the CI merge gate (SCRIBE-CAP-52)
@@ -32,10 +32,11 @@ An agent reading the instructions knows that CI holds the merge gate and that it
 | --- | --- | --- |
 | 72.1 | the instructions describe the CI merge gate | SCRIBE-CAP-52 |
 | 72.2 | team memory matches the CI merge gate | SCRIBE-CAP-52 |
+| 72.3 | the instructions name the gate switches | SCRIBE-CAP-52 |
 
 ## Done when
 
-- Stories 72.1 and 72.2 are done, and SCRIBE-CAP-52 holds.
+- Stories 72.1, 72.2 and 72.3 are done, and SCRIBE-CAP-52 holds.
 - The instructions and memory records match the live CI gate and GitHub settings.
 
 ## Boundaries
@@ -55,4 +56,7 @@ An agent reading the instructions knows that CI holds the merge gate and that it
 - Decision: 2026-12-29 — SCRIBE-CAP-52 declares the permanent flag `pyforge.scribe.gate.instruction_parity`.
 - Decision: 2026-12-29 — scribe's Phase 1 work is its own epic, so that this epic holds only Phase 1 Stories; scribe's later work is Epic 73.
 - Decision: 2026-12-29 — Story 72.2 follows 72.1, because the memory records cite the updated instructions. Both follow doctor Epic 96 and land with steward Epic 241 in one Phase 1 pull request.
+- Decision: 2026-12-30 — Epic 72 waits only where its text depends on the new gate design. Story 72.1 describes the CI merge gate without the gate reader. Gate-switch wording waits on rewritten doctor Story 96.4.
+- Decision: 2026-12-30 — Story 72.1 starts in Wave 1. Story 72.3 carries the gate-switch text and waits on 96.4. Story 72.2 follows 72.1 and does not wait on 96.4.
 - Decision: 2026-12-29 — the operator approved the wording of each Story, and each Story reads refined: true.
+- Decision: 2026-12-30 — the operator approved the wording of Story 72.3, and the Story reads refined: true.

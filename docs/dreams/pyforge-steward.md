@@ -13833,3 +13833,34 @@ So, for steward:
 Out of scope: creating the GitHub App or granting its bypass, which are the operator's acts; editing vendored BMAD scripts by hand.
 
 Owner `spec-pyforge-steward` (STEWRD-CAP-222 to STEWRD-CAP-224; Epics 245 to 247).
+
+## 2026-12-30 — Parallel work is reordered, and gate switches stay binary
+
+This entry amends the two entries of 2026-12-29, "Planning and building run in parallel without constant merge conflicts" and "Every gate sits behind a flag, and work that can wait runs after the merge". The operator approved eight decisions on 2026-12-30.
+
+### The 8 decisions
+
+1. **Steward Epic 241 is decoupled from doctor Epic 96.** Story 241.1 starts without the gate reader. Stories 241.2 to 241.5 wait only on the rewritten Story 96.4. Scribe Epic 72 waits only where its text depends on the new gate design. Story 96.1 stays as built. Stories 96.2 and 96.3 stay. Epic 96 is not skipped.
+2. **Steward Epic 246 and mason Epic 54 move forward.** Duplicate or finished gates go before gate switches. They no longer wait on Epic 245.
+3. **Steward Epic 243 and herald Epic 77 move forward.** Generated pages and shared registries stop being committed on status changes. They no longer wait on Epic 241.
+4. **The post-merge GitHub App writer on main is dropped.** The done mark stays on the existing landing path. A failed post-merge item opens one issue.
+5. **The five-state timing flag is replaced.** GitHub workflow triggers (`pull_request`, `push` to `main`, `schedule`) decide when work runs. Each gate has a binary on/off switch read from `origin/main`. Story 96.4, Epic 245 and STEWRD-CAP-222 are rewritten, with every story or capability line that named a timing value.
+6. **Doctor Epic 95 no longer reserves ids through a ref on origin.** Two branches mint deterministic, collision-resistant ids without contacting origin.
+7. **Marshal Epic 147 review modes become binary.** Protected surfaces and high-risk work review before merge. Low-risk work uses a lightweight review or none. Deferred and batched pending-state clocks go.
+8. **Leftover spec-surface stamp, sweep and reconcile scope is pruned** from doctor Epic 94, doctor Epic 95 and marshal Epic 145.
+
+### Order after these decisions
+
+Doctor Epic 96 still lands, and Story 96.1 stays done. Story 241.1 may start at once. Stories 241.2 to 241.5 and any scribe text that names the gate switch wait on rewritten Story 96.4. Epics 246, 54, 243 and 77 are Wave 1 and no longer wait on Epics 245 or 241. Epic 245 still wires the binary gate switches. Epic 247 runs deferrable work from workflow triggers, with no App writer. Epic 244 still closes the effort.
+
+So, for steward:
+
+- **CI holds the merge gate.** Epic 241. Story 241.1 starts without the gate reader.
+- **Shared registries are derived or split.** Epic 243, pulled forward.
+- **Duplicate and finished gates go.** Epic 246, pulled forward.
+- **Every gate sits behind one on-or-off switch.** Epic 245. Its Stories are minted when that wave starts.
+- **Deferrable work runs from workflow triggers.** Epic 247. The done mark stays on the landing path. Its Stories are minted when that wave starts.
+
+Out of scope: creating a GitHub App or granting its bypass; editing vendored BMAD scripts by hand.
+
+Owner `spec-pyforge-steward` (STEWRD-CAP-218 to STEWRD-CAP-224; Epics 241 to 247).

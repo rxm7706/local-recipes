@@ -196,8 +196,8 @@ pyforge-doctor, converted from its v6 planning folder.
 - DOCTOR-CAP-120: WHEN a requirement line is about to be written, the Product Owner shall run Doctor's specification linter on the initiative ticket first.
 - DOCTOR-CAP-121: Doctor shall class a ticket-tree Story result file as a run result.
 - DOCTOR-CAP-122: Doctor shall narrow its docs checks and run fleet-wide checks after the merge.
-- DOCTOR-CAP-123: Doctor shall keep planning records and ids apart for branches that plan in parallel.
-- DOCTOR-CAP-124: Doctor shall let the flag rule hold permanent flags, several keys per Story and one timing flag per gate.
+- DOCTOR-CAP-123: Doctor shall keep planning records apart and mint collision-resistant ids without contacting origin.
+- DOCTOR-CAP-124: Doctor shall let the flag rule hold permanent flags, several keys per Story and one on-or-off switch per gate.
 - DOCTOR-CAP-125: Doctor shall bring every live capability behind a declared flag.
 
 ## Constraints

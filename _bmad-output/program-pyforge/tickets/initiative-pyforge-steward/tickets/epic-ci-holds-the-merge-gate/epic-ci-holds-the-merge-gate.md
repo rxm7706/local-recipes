@@ -9,7 +9,7 @@ after: []
 risk: high
 refined: true
 surface: [".github/workflows/cfe-regression-net.yml", ".github/workflows/pages.yml", ".github/workflows/pyforge-pip-install.yml", ".github/workflows/pyforge-station-tests.yml", ".github/workflows/marshal-local-recipes-seed-oracle.yml", ".github/workflows/platform-ci.yml", ".github/workflows/detectors.yml", "docs/governance/rulesets/required-checks.json", "src/shared/packages/pyforge-steward/**", "docs/governance/ci-surfaces.yaml", "docs/reference/github-workflows.md", "scripts/pixi_version_registry.py", "tests/scripts/**", "pixi.toml", "docs/how-to/pixi-tasks.md", "src/platform/config/flags.json", "src/platform/config/flag-overlays.json", "scripts/protected_refs_ruleset_check.py", "scripts/_protected_refs_ruleset_lib.py", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/test-architecture.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md", "scripts/preflight_receipt_check.py", "scripts/detectors.py", "docs/governance/machine-readiness.yaml", "src/shared/packages/pyforge-doctor/**", "scripts/pre_push_preflight.sh", ".pre-commit-config.yaml", "docs/governance/preflight-budgets.toml"]
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # CI holds the merge gate, and local preflight is the agent's choice (STEWRD-CAP-218)
@@ -58,6 +58,7 @@ A pull request whose CI checks are green merges without a local full preflight, 
 - Decision: 2026-12-29 — STEWRD-CAP-218 declares the permanent flag `pyforge.steward.gate.detectors_sweep`.
 - Decision: 2026-12-29 — five Stories, as the approved plan lists them, in one ordered lane because they share the CI workflows and the preflight code. Summary checks and prove-rows come first, so the receipt step goes only once CI enforces the gate; the local switch and the lane cache follow.
 - Decision: 2026-12-29 — this epic follows doctor Epic 96, the flag groundwork, and each Story declares its flag.
+- Decision: 2026-12-30 — Story 241.1 starts without the gate reader. Stories 241.2 to 241.5 wait only on rewritten doctor Story 96.4. Gate flags are binary on/off.
 - Decision: 2026-12-29 — the operator applies the ruleset change on GitHub (Story 241.1).
 - Decision: 2026-12-29 — the Stories land with scribe Epic 72 in one Phase 1 pull request.
 - Decision: 2026-12-29 — the operator approved the wording of each Story, and each Story reads refined: true.

@@ -11,7 +11,7 @@ risk: high
 flag:
   key: pyforge.steward.gate.detectors_sweep
   provider: openfeature-file
-  default: {production: pr, staging: pr, dev: pr}
+  default: {production: on, staging: on, dev: on}
   scope: global
   fallback: "the detector sweep runs on every pull request"
   cleanup: permanent, no cleanup clock (decision 1 of 2026-12-29)
@@ -34,9 +34,9 @@ This changes what can reach main, so this is high risk.
 - **STEWRD-CAP-218 — parity:** Every lane of the full `pr-preflight` shall have a blocking counterpart in CI.
 - **STEWRD-CAP-218 — evidence:** A green full `pr-preflight` shall still post the `pyforge/preflight-full` status.
 - **STEWRD-CAP-218 — kept:** The Detectors job shall keep each blocking step it held before this Story, except the receipt step.
-- **STEWRD-CAP-218 — phase:** The detector runner shall take a `--phase` option and run only the detectors whose flag covers that phase.
-- **STEWRD-CAP-218 — skipped:** WHEN a detector's flag is `off`, the detector runner shall list that detector as skipped.
-- **STEWRD-CAP-218 — sweep flag:** WHEN the sweep's gate flag is `off`, the Detectors job shall record the skipped sweep and pass.
+- **STEWRD-CAP-218 — skipped:** WHEN a detector's switch is `off`, the detector runner shall list that detector as skipped.
+- **STEWRD-CAP-218 — sweep flag:** WHEN the sweep's gate switch is `off`, the Detectors job shall record the skipped sweep and pass.
+- **STEWRD-CAP-218 — trigger:** The Detectors workflow shall run on `pull_request` and leave post-merge work to a `push` trigger on `main`.
 
 ## Invariants & Boundaries
 
@@ -52,9 +52,9 @@ This changes what can reach main, so this is high risk.
 | STEWRD-CAP-218 parity | the full preflight lane list | each lane maps to a blocking CI job or step | meta-test |
 | STEWRD-CAP-218 evidence | a green full run | the status is posted | unit test |
 | STEWRD-CAP-218 kept | the Detectors workflow | every earlier blocking step but the receipt step remains | meta-test |
-| STEWRD-CAP-218 phase | a detector set to post-merge and --phase pr | that detector does not run | unit test |
-| STEWRD-CAP-218 skipped | a detector whose flag is off | the output lists it as skipped | unit test |
-| STEWRD-CAP-218 sweep flag | the sweep flag off | the Detectors job records the skip and passes | unit test of the sweep step |
+| STEWRD-CAP-218 skipped | a detector whose switch is off | the output lists it as skipped | unit test |
+| STEWRD-CAP-218 sweep flag | the sweep switch off | the Detectors job records the skip and passes | unit test of the sweep step |
+| STEWRD-CAP-218 trigger | the Detectors workflow | it runs on pull_request | meta-test |
 | STEWRD-CAP-218 flag states | `pyforge.steward.gate.detectors_sweep` in each of its states | each state behaves as declared | `src/shared/packages/pyforge-steward/tests/unit/test_detectors_sweep_flag.py` |
 
 Verify:
@@ -64,17 +64,17 @@ Verify:
 - STEWRD-CAP-218 parity: given the full preflight lane list, each lane maps to a blocking CI job or step (meta-test).
 - STEWRD-CAP-218 evidence: given a green full run, the status is posted (unit test).
 - STEWRD-CAP-218 kept: given the Detectors workflow, every earlier blocking step but the receipt step remains (meta-test).
-- STEWRD-CAP-218 phase: given a detector set to post-merge and --phase pr, that detector does not run (unit test).
-- STEWRD-CAP-218 skipped: given a detector whose flag is off, the output lists it as skipped (unit test).
-- STEWRD-CAP-218 sweep flag: given the sweep flag off, the Detectors job records the skip and passes (unit test of the sweep step).
+- STEWRD-CAP-218 skipped: given a detector whose switch is off, the output lists it as skipped (unit test).
+- STEWRD-CAP-218 sweep flag: given the sweep switch off, the Detectors job records the skip and passes (unit test of the sweep step).
+- STEWRD-CAP-218 trigger: given the Detectors workflow, it runs on pull_request (meta-test).
 - STEWRD-CAP-218 flag states: `src/shared/packages/pyforge-steward/tests/unit/test_detectors_sweep_flag.py` runs `pyforge.steward.gate.detectors_sweep` in each of its states.
 
 ## References
 
 - parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-ci-holds-the-merge-gate/epic-ci-holds-the-merge-gate.md, Requirements
 - capability — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/capabilities-pyforge-steward/capabilities-pyforge-steward.md, STEWRD-CAP-218
-- dream — docs/dreams/pyforge-steward.md, 2026-12-29
-- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md, Currency reconciliation — 2026-12-29 (gate flags)
+- dream — docs/dreams/pyforge-steward.md, 2026-12-30
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md, Currency reconciliation — 2026-12-30 (parallel-work amendments)
 
 ## Notes
 
@@ -82,3 +82,4 @@ Verify:
 - Beyond the criteria: the pull request that carries this Story is itself merged on green CI with no receipt.
 - The session-denial row on posting the receipt stays until the operator applies the hook patch of Epic 244.
 - Further gate keys this Story declares once doctor Story 96.2 allows several keys: one pyforge.<owner>.gate.<name> key for each detector the sweep newly enforces.
+- needs: doctor:96.4

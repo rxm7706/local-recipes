@@ -8,7 +8,7 @@ companions: []
 after: []
 risk: high
 refined: false
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # Parallel planning keeps records and ids apart (DOCTOR-CAP-123)
@@ -23,7 +23,7 @@ Two branches plan on one station at once without conflicting records or collidin
 
 ## Done when
 
-- Two concurrent allocations return different ids.
+- Two branches that mint ids without contacting origin receive different ids.
 - Two branches deferring work on one station merge cleanly.
 - A pull request that changes no planning file is unaffected by another branch's planning state.
 
@@ -43,12 +43,13 @@ Two branches plan on one station at once without conflicting records or collidin
 - Decision: 2026-12-29 — DOCTOR-CAP-123 declares the permanent flag `pyforge.doctor.parallel_planning`.
 - Decision: 2026-12-29 — the operator asked for epics for every phase and detailed Stories only for the flag groundwork and Phase 1. This epic stays at epic level until its phase is taken up.
 - Decision: 2026-12-29 — this epic waits on Epic 94 for the narrowed docs checks and the post-merge fleet checks.
+- Decision: 2026-12-30 — origin-ref id reservation is replaced by deterministic, collision-resistant ids. Leftover spec-surface stamp, sweep and reconcile scope is pruned.
 
 Planned scope, to be cut into Stories when the epic is refined:
 
 - Bookkeeping entries go to per-Story files that readers merge with the memlog, and the estate's memlog script stops restamping updated (A4, B9).
 - Deferred-work rows are stored one file per row (A15).
-- An id allocator reserves the next capability, requirement, epic or Story id through a ref on origin (D12).
+- Two branches mint deterministic, collision-resistant capability, requirement, epic or Story ids without contacting origin (D12).
 - A done epic reopens in the change that mints a fix-forward Story under it (D14).
 - Expiries are reported in a scheduled job before they lapse (B14).
 - Doctor's ticket-trace source uses marshal's ticket-store queue and cache, and doctor's live-tree tests read the new formats (D4, C7).

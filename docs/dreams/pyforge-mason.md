@@ -2066,3 +2066,16 @@ So:
 - **The CFE rebuild guard and its blocking CI step go.** The campaign it guarded closed in September.
 
 Owner `spec-pyforge-mason` (MASON-CAP-39; Epic 54).
+
+## 2026-12-30 — Mason Epic 54 moves forward
+
+This is mason's part of the eight decisions the operator approved on 2026-12-30, recorded on the steward Dream's entry of that date. Those decisions amend the 2026-12-29 parallel-work plan.
+
+So:
+
+- **Epic 54 no longer waits on steward Epic 245.** Finished CFE history checks go before gate switches.
+- **Story 54.1 does not wait on doctor Story 96.4.** The finished checks go in Wave 1.
+- **Epic 245 later puts the remaining seam tests behind one binary on/off gate switch.**
+- **The operator's 2026-12-29 answer still holds:** remove only MASON-REQ-45 from MASON-CAP-7, and keep mason's seam tests.
+
+Owner `spec-pyforge-mason` (MASON-CAP-39; Epic 54).

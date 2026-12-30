@@ -1039,7 +1039,7 @@ after = []
 [[epic]]
 id = 147
 slug = "epic-marshal-defers-reviews-and-speeds-up-builds"
-title = "Marshal defers reviews and speeds up builds (MARSHL-CAP-320)"
-description = "Low-risk work merges without waiting for review, and independent Stories build together."
+title = "Marshal reviews by risk and speeds up builds (MARSHL-CAP-320)"
+description = "Protected and high-risk work is reviewed before merge, and low-risk work uses a light review or none."
 covers = ["MARSHL-CAP-320"]
 after = [{ epic = 146, needs = "parallel dispatch" }]

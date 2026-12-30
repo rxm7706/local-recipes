@@ -1,0 +1,11 @@
+[[entry]]
+id = 1
+type = "story"
+title = "finished CFE history checks go"
+description = "mason_cfe_surface_check and the CFE rebuild guard no longer run, and mason's seam tests still fail on a planted fork of the wrapped skill."
+verify = "gone: neither check runs in detectors-ci or CI; seam: a planted fork still fails"
+covers = ["MASON-CAP-39"]
+after = []
+hitl = false
+risk = "medium"
+refine = true

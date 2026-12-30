@@ -4540,3 +4540,16 @@ So:
 Owner `spec-pyforge-doctor` (DOCTOR-CAP-124 and DOCTOR-CAP-125; Epics 96 and 97).
 
 *Addendum 2026-12-29 — The operator answered: "Retire no-new-user-surface, docs-only and standalone-product as flag exemptions for new stories." Doctor Story 96.2 carries it, and Epic 97 covers product capabilities.*
+
+## 2026-12-30 — Doctor's flag reader, ids and leftover stamp scope follow the amended plan
+
+This is doctor's part of the eight decisions the operator approved on 2026-12-30, recorded on the steward Dream's entry of that date. Those decisions amend the 2026-12-29 parallel-work plan.
+
+So:
+
+- **Story 96.1 stays as built. Stories 96.2 and 96.3 stay. Epic 96 is not skipped.**
+- **Story 96.4 is rewritten.** A gate registry maps each gate to one binary on/off switch, and one reader returns that switch from `origin/main`. Timing is a GitHub workflow trigger, not a flag value.
+- **Epic 95 mints deterministic, collision-resistant ids** that two branches can mint without contacting origin. The origin-ref reservation goes.
+- **Leftover spec-surface stamp, sweep and reconcile scope is pruned** from Epics 94 and 95. The stamp and the chain-currency sweep still go; no remaining work writes a stamp or a reconcile record.
+
+Owner `spec-pyforge-doctor` (DOCTOR-CAP-122, DOCTOR-CAP-123 and DOCTOR-CAP-124; Epics 94, 95 and 96).
