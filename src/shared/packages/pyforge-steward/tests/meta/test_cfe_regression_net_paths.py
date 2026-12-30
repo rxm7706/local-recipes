@@ -99,7 +99,11 @@ def loaded_root_scripts() -> set[str]:
 def _filter_paths(trigger: str) -> list[str]:
     document = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
     on = document.get("on", document.get(True))  # PyYAML reads a bare `on:` key as True
-    return list(on[trigger]["paths"])
+    block = on[trigger]
+    if isinstance(block, dict) and "paths" in block:
+        return list(block["paths"])
+    # Story 241.1: pull_request has no paths filter; the list lives on push and in the changes job.
+    return list(on["push"]["paths"])
 
 
 def _covered(path: str, globs: list[str]) -> bool:

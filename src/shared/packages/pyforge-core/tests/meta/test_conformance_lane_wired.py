@@ -117,9 +117,16 @@ def _jobs(text: str) -> dict[str, str]:
     return _two_space_blocks(_top_level_blocks(text)["jobs"], _JOB_HEADER)
 
 
-def _pull_request_paths(text: str) -> list[str]:
+def _event_paths(text: str, event: str) -> list[str]:
     triggers = _two_space_blocks(_top_level_blocks(text)["on"], _TRIGGER_HEADER)
-    return _PATH_ENTRY.findall(triggers.get("pull_request", ""))
+    return _PATH_ENTRY.findall(triggers.get(event, ""))
+
+
+def _pull_request_is_unfiltered(text: str) -> bool:
+    """Story 241.1: pull_request carries no paths so the summary check reports on every PR."""
+    triggers = _two_space_blocks(_top_level_blocks(text)["on"], _TRIGGER_HEADER)
+    block = triggers.get("pull_request", "")
+    return "paths:" not in block and not _PATH_ENTRY.findall(block)
 
 
 def _shared_surface_packages(changes_block: str) -> list[str]:
@@ -250,7 +257,8 @@ def core_job_problems(workflow_text: str) -> list[str]:
         if any("pytest" in r for r in runs):
             problems.append(f"`{job}` invokes pytest directly instead of the pixi task")
         for name, other in jobs.items():
-            if name != job and any(job in n for n in _NEEDS_LINE.findall(other)):
+            # Story 241.1: the summary job needs every suite job so it can report one check.
+            if name != job and not name.endswith("-summary") and any(job in n for n in _NEEDS_LINE.findall(other)):
                 problems.append(f"`{name}` needs `{job}` -- it is a peer of the station jobs, not a gate on them")
     return problems
 
@@ -339,15 +347,21 @@ def pixi_leg_problems(pixi_data: dict) -> list[str]:
 
 
 def roster_problems(workflow_text: str, package_names: list[str]) -> list[str]:
-    """(d) every ``pyforge-*`` package dir is a pull_request path trigger, and
-    every one outside the shared-surface list is in the station loop -- so a
-    ninth station cannot appear un-gated."""
+    """(d) every ``pyforge-*`` package dir is a push path trigger and a changes-job
+    path, pull_request stays unfiltered, and every package outside the
+    shared-surface list is in the station loop -- so a ninth station cannot
+    appear un-gated. Story 241.1 moved the old pull_request path list onto the
+    changes job."""
     problems: list[str] = []
-    pr_paths = _pull_request_paths(workflow_text)
-    for pkg in package_names:
-        if f"src/shared/packages/{pkg}/**" not in pr_paths:
-            problems.append(f"`src/shared/packages/{pkg}/**` is not an on.pull_request.paths trigger")
+    if not _pull_request_is_unfiltered(workflow_text):
+        problems.append("on.pull_request still carries a paths filter")
+    push_paths = _event_paths(workflow_text, "push")
     changes = _jobs(workflow_text).get("changes", "")
+    for pkg in package_names:
+        if f"src/shared/packages/{pkg}/**" not in push_paths:
+            problems.append(f"`src/shared/packages/{pkg}/**` is not an on.push.paths trigger")
+        if f"src/shared/packages/{pkg}" not in changes:
+            problems.append(f"`src/shared/packages/{pkg}` is not in the changes job path list")
     shared = _shared_surface_packages(changes)
     if CORE_ENV not in shared:
         problems.append("`src/shared/packages/pyforge-core` is not in the SHARED_CHANGED diff list")
@@ -516,7 +530,8 @@ def test_detector_fires_when_the_pixi_leg_is_removed():
 def test_detector_fires_on_an_ungated_ninth_station():
     problems = roster_problems(_workflow_text(), [*_all_pyforge_packages(), "pyforge-ninth"])
     assert problems == [
-        "`src/shared/packages/pyforge-ninth/**` is not an on.pull_request.paths trigger",
+        "`src/shared/packages/pyforge-ninth/**` is not an on.push.paths trigger",
+        "`src/shared/packages/pyforge-ninth` is not in the changes job path list",
         "station `pyforge-ninth` is missing from the changes loop roster "
         f"{_station_loop(_jobs(_workflow_text())['changes'])[0]}",
     ]

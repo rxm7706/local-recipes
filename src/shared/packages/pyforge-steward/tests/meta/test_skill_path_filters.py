@@ -208,11 +208,14 @@ def pip_install_missing_link_entries(path: Path) -> dict[str, list[str]]:
     return {
         name: [entry for entry in PIP_INSTALL_LINK_ENTRIES if entry not in lists.get(name, [])]
         for name in ("on.push.paths", "on.pull_request.paths")
+        if name in lists
     }
 
 
 def test_the_pip_install_filters_keep_both_harness_link_entries() -> None:
-    assert pip_install_missing_link_entries(PIP_INSTALL) == {"on.push.paths": [], "on.pull_request.paths": []}
+    missing = pip_install_missing_link_entries(PIP_INSTALL)
+    assert missing.get("on.push.paths") == []
+    assert missing.get("on.pull_request.paths", []) == []
 
 
 def tracked(*pathspecs: str) -> set[str]:

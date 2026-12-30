@@ -49,13 +49,22 @@ def test_pages_yml_trigger_shape() -> None:
     assert document["name"] == "Pages"
     triggers = document.get("on", document.get(True))
     assert isinstance(triggers, dict)
-    pr_paths = set(triggers["pull_request"]["paths"])
+    pull_request = triggers["pull_request"]
     push = triggers["push"]
+    assert pull_request in (None, {})
     assert push["branches"] == ["main"]
     # herald Story 77.1: Pages builds on every push to main, so a status-only merge still publishes.
     assert "paths" not in push
-    assert pr_paths == _EXPECTED_PATHS
-    assert "docs-site/**" in pr_paths
+    # Story 241.1: the old path list lives on the changes job so pages-summary still reports.
+    changes_run = next(
+        step["run"]
+        for step in document["jobs"]["changes"]["steps"]
+        if isinstance(step, dict) and step.get("id") == "filter"
+    )
+    for path in _EXPECTED_PATHS:
+        needle = path.removesuffix("/**")
+        assert needle in changes_run, f"changes job no longer lists {path}"
+    assert "docs-site" in changes_run
     assert "workflow_dispatch" in triggers
     schedule = triggers["schedule"]
     assert isinstance(schedule, list) and len(schedule) == 1
@@ -147,7 +156,7 @@ def test_pages_yml_runs_docs_site_validate_in_build() -> None:
     with ``--skip-deps``, so CI installs docs-site's npm dependencies once (herald Story 43.7's review); a leg added to
     ``docs-site-validate`` in ``pixi.toml`` and not here fails this test."""
     text = PAGES_WORKFLOW.read_text(encoding="utf-8")
-    assert re.search(r"jobs:\s*\n\s*build:", text)
+    assert re.search(r"(?m)^  build:", text)
     tasks = tomllib.loads((REPO_ROOT / "pixi.toml").read_text(encoding="utf-8"))["feature"]["site"]["tasks"]
     legs = [leg for leg in _leaves(tasks, "docs-site-validate") if leg != "docs-site-install"]
     assert legs == ["docs-site-validate-links", "docs-site-validate-sidebar-order", "docs-site-validate-sidebar"]

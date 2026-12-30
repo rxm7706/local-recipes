@@ -128,7 +128,8 @@
     "pyforge.marshal.gate.verification": "on",
     "pyforge.marshal.gate.failed_review": "on",
     "pyforge.marshal.gate.red_ci": "on",
-    "pyforge.guild.gate.session_denials": "on"
+    "pyforge.guild.gate.session_denials": "on",
+    "pyforge.steward.gate.summary_checks": "on"
   },
   "staging": {
     "pyforge.cutover_root": "local-recipes",
@@ -259,7 +260,8 @@
     "pyforge.marshal.gate.verification": "on",
     "pyforge.marshal.gate.failed_review": "on",
     "pyforge.marshal.gate.red_ci": "on",
-    "pyforge.guild.gate.session_denials": "on"
+    "pyforge.guild.gate.session_denials": "on",
+    "pyforge.steward.gate.summary_checks": "on"
   },
   "production": {
     "pyforge.cutover_root": "local-recipes",
@@ -390,6 +392,7 @@
     "pyforge.marshal.gate.verification": "on",
     "pyforge.marshal.gate.failed_review": "on",
     "pyforge.marshal.gate.red_ci": "on",
-    "pyforge.guild.gate.session_denials": "on"
+    "pyforge.guild.gate.session_denials": "on",
+    "pyforge.steward.gate.summary_checks": "on"
   }
 }

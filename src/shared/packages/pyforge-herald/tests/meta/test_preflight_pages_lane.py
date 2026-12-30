@@ -1,4 +1,5 @@
-"""Story 27.5 / 102.2: pr-preflight runs pages-check when pages.yml pull_request paths change."""
+"""Story 27.5 / 102.2: pr-preflight runs pages-check when pages.yml's Pages path list changes.
+Story 241.1 moved that list off pull_request onto the changes job so pages-summary still reports."""
 
 from __future__ import annotations
 
@@ -91,6 +92,44 @@ def _selected_tasks(selection: preflight_ci.Selection) -> set[str]:
     return {v.task for v in selection.verdicts if v.selected}
 
 
+def _pages_changes_paths(workflow: dict) -> list[str]:
+    """Story 241.1: pull_request is unfiltered; the Pages path list lives on the changes job."""
+    changes = workflow["jobs"]["changes"]
+    filter_step = next(step for step in changes["steps"] if isinstance(step, dict) and step.get("id") == "filter")
+    run = str(filter_step["run"])
+    marker = 'git diff --quiet "$BASE"...HEAD --'
+    assert marker in run, "pages.yml changes job carries no path list"
+    block = run.split(marker, 1)[1]
+    paths: list[str] = []
+    for raw in block.splitlines():
+        line = raw.strip().rstrip("\\").strip()
+        if not line or line.startswith("if ") or line.startswith("then") or line.startswith("echo"):
+            if paths:
+                break
+            continue
+        if line.endswith("; then"):
+            line = line[: -len("; then")].strip()
+        if line:
+            paths.append(line)
+        if raw.rstrip().endswith("; then"):
+            break
+    assert paths, "pages.yml changes job carries no published-input paths"
+    return paths
+
+
+def _github_path_patterns(paths: list[str], root: Path) -> list[str]:
+    """Turn the changes job's git pathspecs into GitHub ``paths`` globs for ``filter_matches``."""
+    patterns: list[str] = []
+    for path in paths:
+        if any(char in path for char in "*?["):
+            patterns.append(path)
+        elif (root / path).is_dir():
+            patterns.append(f"{path}/**")
+        else:
+            patterns.append(path)
+    return patterns
+
+
 def test_pr_preflight_carries_pages_check_not_site_check() -> None:
     root = _repo_root()
     pixi = tomllib.loads((root / "pixi.toml").read_text(encoding="utf-8"))
@@ -124,7 +163,9 @@ def test_pages_check_lane_bound_to_pages_workflow() -> None:
 def test_pages_paths_under_github_glob_semantics(path: str, expected: bool) -> None:
     root = _repo_root()
     workflow = yaml.safe_load((root / ".github/workflows/pages.yml").read_text(encoding="utf-8"))
-    patterns = workflow[True]["pull_request"]["paths"]
+    triggers = workflow.get("on", workflow.get(True))
+    assert triggers["pull_request"] in (None, {})
+    patterns = _github_path_patterns(_pages_changes_paths(workflow), root)
     assert preflight_ci.filter_matches(patterns, path) is expected
 
 
