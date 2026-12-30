@@ -116,6 +116,7 @@
     "pyforge.doctor.multi_key_flags": "on",
     "pyforge.doctor.derived_flag_checks": "on",
     "pyforge.herald.gate.roadmap": "on",
+    "pyforge.steward.narrowed_gates": "on",
     "pyforge.steward.gate.summary_checks": "on"
   },
   "staging": {
@@ -235,6 +236,7 @@
     "pyforge.doctor.multi_key_flags": "on",
     "pyforge.doctor.derived_flag_checks": "on",
     "pyforge.herald.gate.roadmap": "on",
+    "pyforge.steward.narrowed_gates": "on",
     "pyforge.steward.gate.summary_checks": "on"
   },
   "production": {
@@ -354,6 +356,7 @@
     "pyforge.doctor.multi_key_flags": "on",
     "pyforge.doctor.derived_flag_checks": "on",
     "pyforge.herald.gate.roadmap": "on",
+    "pyforge.steward.narrowed_gates": "on",
     "pyforge.steward.gate.summary_checks": "on"
   }
 }

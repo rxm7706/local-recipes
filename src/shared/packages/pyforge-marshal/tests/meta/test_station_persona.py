@@ -7,7 +7,6 @@ import re
 from pathlib import Path
 
 import pytest
-from pyforge.testing_kit import changed_paths_since, pyforge_import_offenders
 
 # Story 116.2 (MARSHL-CAP-305): this module reads the repository outside this package, so it runs in
 # the live-tree half; it finds the repository root when a test runs, never at import, so the module imports off
@@ -254,13 +253,6 @@ def test_conda_forge_expert_not_replaced():
     assert (cfe / "SKILL.md").is_file()
     assert not (cfe / "metadata.json").exists()
     assert not (cfe / "active").exists()
-
-
-def test_story_does_not_add_pyforge_under_src_platform():
-    root = _repo_root()
-    changed = changed_paths_since(root, pathspec="src/platform")
-    offenders = pyforge_import_offenders(changed, root)
-    assert not offenders, f"src/platform pyforge imports in this diff: {changed} {offenders}"
 
 
 # Story 139.20: the persona's activation is v7's, as steward Story 165.6 left atlas's, mason's and warden's. The

@@ -110,8 +110,8 @@ A removed check that still has a caller leaves a silent hole, so this is medium 
 | STEWRD-CAP-223 names file | `docs/governance/canonical-names.toml` | the eight BMAD v6 skill names are present | read-through |
 | STEWRD-CAP-223 docs lanes | the preflight lane list | the two docs lanes are absent | meta-test |
 | STEWRD-CAP-223 squash | the roster before the operator patch | the squash denial is still present | read-through |
-| STEWRD-CAP-223 freeze test | the scripts suite | `tests/scripts/test_agents_md_holds_no_planning_freeze_line.py` is absent | meta-test |
-| STEWRD-CAP-223 spent scripts test | the scripts suite | `tests/scripts/test_spent_bmad_v7_scripts_have_left.py` is absent | meta-test |
+| STEWRD-CAP-223 freeze test | the scripts suite | the freeze test file is absent | `tests/scripts/test_story_246_1_duplicate_and_finished_gates.py` |
+| STEWRD-CAP-223 spent scripts test | the scripts suite | the spent-scripts test file is absent | `tests/scripts/test_story_246_1_duplicate_and_finished_gates.py` |
 | STEWRD-CAP-223 execution-branch finished cases | `tests/scripts/test_bmad_v7_execution_branch_page.py` | the finished-move cases are absent | meta-test |
 | STEWRD-CAP-223 execution-branch living cases | `docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md` | the living how-to cases still run | meta-test |
 | STEWRD-CAP-223 import guard copies | the 22 named station test files | those `src/platform` import-guard copies are gone | meta-test |
@@ -133,8 +133,8 @@ Verify:
 - STEWRD-CAP-223 names file: given `docs/governance/canonical-names.toml`, the eight BMAD v6 skill names are present (read-through).
 - STEWRD-CAP-223 docs lanes: given the preflight lane list, the two docs lanes are absent (meta-test).
 - STEWRD-CAP-223 squash: given the roster before the operator patch, the squash denial is still present (read-through).
-- STEWRD-CAP-223 freeze test: given the scripts suite, `tests/scripts/test_agents_md_holds_no_planning_freeze_line.py` is absent (meta-test).
-- STEWRD-CAP-223 spent scripts test: given the scripts suite, `tests/scripts/test_spent_bmad_v7_scripts_have_left.py` is absent (meta-test).
+- STEWRD-CAP-223 freeze test: given the scripts suite, the freeze test file is absent (`tests/scripts/test_story_246_1_duplicate_and_finished_gates.py`).
+- STEWRD-CAP-223 spent scripts test: given the scripts suite, the spent-scripts test file is absent (`tests/scripts/test_story_246_1_duplicate_and_finished_gates.py`).
 - STEWRD-CAP-223 execution-branch finished cases: given `tests/scripts/test_bmad_v7_execution_branch_page.py`, the finished-move cases are absent (meta-test).
 - STEWRD-CAP-223 execution-branch living cases: given `docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md`, the living how-to cases still run (meta-test).
 - STEWRD-CAP-223 import guard copies: given the 22 named station test files, those `src/platform` import-guard copies are gone (meta-test).

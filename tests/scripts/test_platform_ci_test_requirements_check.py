@@ -24,11 +24,6 @@ def _import_module():
 mod = _import_module()
 
 
-def test_live_repo_is_clean():
-    findings, stats = mod.run()
-    assert findings == []
-    assert stats["resurrected"] == []
-
 
 def test_detects_resurrected_base(tmp_path, monkeypatch):
     req_dir = tmp_path / "requirements"

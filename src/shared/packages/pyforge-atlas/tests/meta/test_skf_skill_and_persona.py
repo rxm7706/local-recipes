@@ -9,12 +9,6 @@ import sys
 from pathlib import Path
 
 import pytest
-from pyforge.testing_kit import (
-    cfe_surface,
-    changed_paths_since,
-    pyforge_import_offenders,
-    unsanctioned_commits,
-)
 
 # Story 48.1 (a relay of STEWRD-CAP-175): this module reads the live tree outside its package (the
 # compiled skill and persona under .agents/skills, the root AGENTS.md and the git history), so it runs in atlas's
@@ -248,20 +242,6 @@ def test_conda_forge_expert_not_replaced():
     assert (cfe / "SKILL.md").is_file()
     assert not (cfe / "metadata.json").exists()
     assert not (cfe / "active").exists()
-    # Sanctioned Rule-2 retro -- subject starts `retro:` AND the CFE CHANGELOG
-    # moves in the same commit, the fleet rule
-    # `scripts/mason_cfe_surface_check.py` enforces for mason. A station story
-    # never touches the surface; a fleet hygiene branch may carry the one
-    # sanctioned retro (2026-09-04, PR #1043).
-    unsanctioned = unsanctioned_commits(
-        root,
-        pathspec=cfe_surface.CFE_GIT_PATHSPECS,
-        changelog_path=cfe_surface.CFE_CHANGELOG_PATH,
-    )
-    assert not unsanctioned, (
-        "conda-forge-expert changed vs origin/main outside a sanctioned `retro:` "
-        f"commit that moves its CHANGELOG: {unsanctioned}"
-    )
 
 
 def test_does_not_replace_conda_forge_expert_skill():
@@ -401,13 +381,6 @@ def test_persona_is_bmad_launcher_not_skf_compiled():
     assert "pyforge atlas" in customize
     assert MCP_PATH in customize
     assert "bmad-build" not in customize
-
-
-def test_story_does_not_add_pyforge_under_src_platform():
-    root = _repo_root()
-    changed = changed_paths_since(root, pathspec="src/platform")
-    offenders = pyforge_import_offenders(changed, root)
-    assert not offenders, f"src/platform pyforge imports in this diff: {changed} {offenders}"
 
 
 # Steward Story 165.6: the persona's activation is v7's. The customization call passes `--project-root` and the

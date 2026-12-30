@@ -175,10 +175,6 @@ def test_fixture_tree_guard_is_active_and_sees_modified_untracked_and_ignored_fi
     assert f"!! {FIXTURE_TREE}/case/run.log" in lines
 
 
-def test_live_tree_offline_check_exits_zero() -> None:
-    proc = _run_detector("--check")
-    assert proc.returncode == 0, proc.stdout + proc.stderr
-
 
 def test_registry_validates_against_schema() -> None:
     lib = _load_module(LIB_PATH, "ci_surface_lib_test")

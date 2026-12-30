@@ -210,11 +210,3 @@ def test_ac2_fix_floors_leaves_undocumented_red(tmp_path, monkeypatch):
     assert any(f["kind"] == "undocumented-dep" for f in findings)
 
 
-def test_real_repo_station_manifests_all_resolve(monkeypatch):
-    """Sanity check against the real repo: every real
-    src/shared/packages/pyforge-*/pixi.toml's [package.run-dependencies]
-    table parses without error and contributes at least one name (never a
-    silently-empty scan of a real fixture set)."""
-    deps = lfc.station_run_deps()
-    assert deps  # the real repo has 10 pyforge-* stations; several declare real-run-deps
-    assert "python" in deps

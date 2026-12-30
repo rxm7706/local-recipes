@@ -111,6 +111,3 @@ def test_a_tree_with_no_store_cannot_be_judged(tmp_path: Path) -> None:
     assert "cannot judge" in out
 
 
-def test_this_tree_passes() -> None:
-    code, out = run(REPO)
-    assert code == 0, out

@@ -231,7 +231,7 @@ same change.
 | STEWRD-CAP-220 | — | none | — | Ready, not built: Epic 243 (the steward Dream entries of 2026-12-29 and 2026-12-30) carries it in Stories 243.1 and 243.2. Each Story that lands names its modules and tests here. |
 | STEWRD-CAP-221 | — | none | — | Ready, not built: Epic 244 (the steward Dream entry of 2026-12-29, "Planning and building run in parallel without constant merge conflicts") carries it at epic level until its Stories are cut. Each Story that lands names its modules and tests here. |
 | STEWRD-CAP-222 | — | none | — | Ready, not built: Epic 245 (the steward Dream entries of 2026-12-29 and 2026-12-30) carries it at epic level until its Stories are cut. Each Story that lands names its modules and tests here. |
-| STEWRD-CAP-223 | — | none | — | Ready, not built: Epic 246 (the steward Dream entries of 2026-12-29 and 2026-12-30) carries it in Stories 246.1 and 246.2. Each Story that lands names its modules and tests here. |
+| STEWRD-CAP-223 | `narrowed_gates.py` | package | `unit/test_narrowed_gates_flag.py` | Story 246.1: `pyforge.steward.narrowed_gates` is ON everywhere; ON, the duplicate and finished gates of that Story do not run; OFF, they still run. Story 246.2 still narrows the checks that remain. |
 | STEWRD-CAP-224 | — | none | — | Ready, not built: Epic 247 (the steward Dream entry of 2026-12-29, "Every gate sits behind a flag, and work that can wait runs after the merge") carries it at epic level until its Stories are cut. Each Story that lands names its modules and tests here. |
 
 ## Capabilities of other Specs this package realizes

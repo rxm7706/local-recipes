@@ -125,6 +125,30 @@ SEARCH = (
 
 SCOPES = ("repo", "runtime")
 
+#: Story 246.1: these detectors no longer run while pyforge.steward.narrowed_gates is ON.
+_NARROWED_OFF = frozenset(
+    {
+        "platform_ci_test_requirements_check",
+        "cap_citation_check",
+        "older_skill_name_check",
+    }
+)
+
+
+def _narrowed_gates_on() -> bool:
+    """Read the shipped flag with the stdlib, so detectors-ci needs no station import."""
+    path = ROOT / "src" / "platform" / "config" / "flags.json"
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        flag = payload["flags"]["pyforge.steward.narrowed_gates"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+    if flag.get("state") == "DISABLED":
+        return False
+    variant = flag.get("defaultVariant", "off")
+    value = flag.get("variants", {}).get(variant)
+    return bool(value) if isinstance(value, bool) else False
+
 # Sentinel for `_declared_scope`: a file matches the `*_check.py`/`check_*.py`
 # glob but explicitly opts out via `DETECTOR = None` -- a residual mutation-only
 # script (Story 6.9 reduced `spec_surface_check.py`/`bmad_drift_check.py` this
@@ -217,6 +241,8 @@ def discover() -> tuple[list[dict], list[str]]:
         rel = path.relative_to(ROOT).as_posix()
         scope = _declared_scope(path)
         if scope is _NOT_A_DETECTOR:
+            continue
+        if path.stem in _NARROWED_OFF and _narrowed_gates_on():
             continue
         if scope is None:
             findings.append(

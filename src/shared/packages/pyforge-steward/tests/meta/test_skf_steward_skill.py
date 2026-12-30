@@ -9,12 +9,6 @@ import sys
 from pathlib import Path
 
 import pytest
-from pyforge.testing_kit import (
-    cfe_surface,
-    changed_paths_since,
-    pyforge_import_offenders,
-    unsanctioned_commits,
-)
 
 # Story 117.4 (STEWRD-CAP-175): this module reads the live tree outside its package, so it runs in the
 # station's live-tree half (pyforge-<station>-live-test) and fires on what it reads, not on every edit of the package.
@@ -198,33 +192,6 @@ def test_conda_forge_expert_not_replaced():
     assert not (cfe / "active").exists()
     skill = (cfe / "SKILL.md").read_text(encoding="utf-8")
     assert "conda-forge" in skill.lower()
-    # Sanctioned Rule-2 retro -- subject starts `retro:` AND the CFE CHANGELOG
-    # moves in the same commit, the fleet rule
-    # `scripts/mason_cfe_surface_check.py` enforces for mason. A station story
-    # never touches the surface; a fleet hygiene branch may carry the one
-    # sanctioned retro (2026-09-04, PR #1043).
-    bad = unsanctioned_commits(
-        root,
-        pathspec=cfe_surface.CFE_GIT_PATHSPECS,
-        changelog_path=cfe_surface.CFE_CHANGELOG_PATH,
-    )
-    assert not bad, (
-        "conda-forge-expert must not be replaced in this story -- only a sanctioned "
-        f"`retro:` commit that moves its CHANGELOG may touch it: {bad}"
-    )
-
-
-def test_story_does_not_add_pyforge_under_src_platform():
-    root = _repo_root()
-    changed = changed_paths_since(
-        root,
-        base="origin/main...HEAD",
-        require="origin/main",
-        pathspec="src/platform",
-        include_untracked=True,
-    )
-    offenders = pyforge_import_offenders(changed, root)
-    assert not offenders, f"src/platform pyforge imports in this diff: {changed} {offenders}"
 
 
 def test_wave_b_portal_slice_is_owned_by_33_2():

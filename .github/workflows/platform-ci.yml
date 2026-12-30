@@ -86,7 +86,6 @@ on:
       - '.dockerignore'
       - 'scripts/container-gates'
       - 'scripts/build-pixi-mirror.py'
-      - 'scripts/platform_ci_test_requirements_check.py'
       - 'src/shared/packages/pyforge-steward/**'
       - 'src/shared/packages/pyforge-core/**'
       - 'src/shared/packages/django-*/**'
@@ -180,7 +179,6 @@ jobs:
               .dockerignore \
               scripts/container-gates \
               scripts/build-pixi-mirror.py \
-              scripts/platform_ci_test_requirements_check.py \
               src/shared/packages/pyforge-steward \
               src/shared/packages/pyforge-core \
               src/shared/packages/django-* \

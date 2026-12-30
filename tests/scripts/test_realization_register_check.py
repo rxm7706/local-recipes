@@ -28,10 +28,6 @@ def test_register_check_runs_under_estate_refresh_flag(flag_provider: dict[str, 
     assert "pyforge.steward.estate_refresh" in flag_provider
 
 
-def test_register_passes_on_tree() -> None:
-    findings, code = check_mod.check(REPO_ROOT)
-    assert code == 0, findings
-
 
 def test_missing_bmad_loop_row_fails(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     data = load_register(REPO_ROOT)
