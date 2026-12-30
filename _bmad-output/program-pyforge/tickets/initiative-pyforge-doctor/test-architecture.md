@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: doctor
-source_fingerprint: 6fa9f67013d48d70
+source_fingerprint: 3a18e06bde8e9c52
 story_count: 278
-test_file_count: 162
+test_file_count: 165
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -22,10 +22,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
 - **Stories parsed:** 278
 - **Epics parsed:** 96
-- **Test files inventoried:** 162 under `src/shared/packages/pyforge-doctor/tests/`
+- **Test files inventoried:** 165 under `src/shared/packages/pyforge-doctor/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `6fa9f67013d48d70`
+- **Source fingerprint:** `3a18e06bde8e9c52`
 
 ## Risk Assessment
 
@@ -146,6 +146,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-doctor/tests/meta/test_env_hygiene_no_execution.py` | meta | none observed |
 | `src/shared/packages/pyforge-doctor/tests/meta/test_epics_status_tracks_the_ledger.py` | meta | 83.12 |
 | `src/shared/packages/pyforge-doctor/tests/meta/test_flag_gate_stays_outside_every_station.py` | meta | none observed |
+| `src/shared/packages/pyforge-doctor/tests/meta/test_gate_flag_registry.py` | meta | none observed |
 | `src/shared/packages/pyforge-doctor/tests/meta/test_hatchling_floor_agrees.py` | meta | none observed |
 | `src/shared/packages/pyforge-doctor/tests/meta/test_no_reader_reaches_a_skill_through_a_harness_folder.py` | meta | 83.14 |
 | `src/shared/packages/pyforge-doctor/tests/meta/test_no_source_reads_a_retired_planning_path.py` | meta | 83.1, 83.2, 83.12, 83.15 |
@@ -185,6 +186,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-doctor/tests/unit/test_fleet_scan_currency_feeds.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_fleet_scan_pitch_roster.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_fleet_surface.py` | unit | none observed |
+| `src/shared/packages/pyforge-doctor/tests/unit/test_gate_flag_reader.py` | unit | none observed |
+| `src/shared/packages/pyforge-doctor/tests/unit/test_gate_flag_reader_flag.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_hooks_plugins.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_hygiene_definitions.py` | unit | 58.1, 83.12 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_landing_evidence_conformance.py` | unit | none observed |
