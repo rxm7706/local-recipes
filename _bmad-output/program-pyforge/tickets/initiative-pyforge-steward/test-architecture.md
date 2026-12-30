@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: d0a21229b3750544
-story_count: 1151
+source_fingerprint: 750a63f4f2903e99
+story_count: 1156
 test_file_count: 218
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 1151
-- **Epics parsed:** 240
+- **Stories parsed:** 1156
+- **Epics parsed:** 247
 - **Test files inventoried:** 218 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `d0a21229b3750544`
+- **Source fingerprint:** `750a63f4f2903e99`
 
 ## Risk Assessment
 
@@ -260,6 +260,13 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 237: Serve agent frames (follow-on) (pyforge-governed-analytics E12; GOVANL-CAP-12)
 - Epic 238: Report provenance inside the namespace (follow-on) (pyforge-governed-analytics E13; GOVANL-CAP-13)
 - Epic 239: Run the product on a developer's computer (pyforge-governed-analytics E14; GOVANL-CAP-14)
+- Epic 241: CI holds the merge gate, and local preflight is the agent's choice (STEWRD-CAP-218)
+- Epic 245: Every gate sits behind a timing flag (STEWRD-CAP-222)
+- Epic 246: Duplicate gates go, and the rest narrow (STEWRD-CAP-223)
+- Epic 242: Several preflights and worktrees share one machine (STEWRD-CAP-219)
+- Epic 243: Steward's shared registries are derived or split (STEWRD-CAP-220)
+- Epic 247: Deferrable work runs after the merge (STEWRD-CAP-224)
+- Epic 244: Planning records split, and parallel work is proven (STEWRD-CAP-221)
 
 ### Low-risk epics
 
@@ -1656,6 +1663,11 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 240.2 | Herald installs as its front alone | none observed |
 | 240.3 | Each pip-only extra gains a conda twin | none observed |
 | 240.4 | Measure whether mcp should be an extra of doctor and marshal | none observed |
+| 241.1 | each path-filtered workflow reports one summary check | none observed |
+| 241.2 | prove-rows runs in CI behind its flag | none observed |
+| 241.3 | CI enforcement replaces the preflight receipt step | none observed |
+| 241.4 | the pre-push hook honors the local preflight switch | none observed |
+| 241.5 | preflight reuses each lane by its inputs | none observed |
 
 ## Quality Gates
 

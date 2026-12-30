@@ -550,3 +550,11 @@ slug = "epic-the-pyforge-pipeline-workbench-product-gets-a-public-face"
 title = "The pyforge-pipeline-workbench product gets a public face: a deck, a poster and docs pages (HERALD-CAP-68)"
 description = "Minted 2026-12-24 from the station Dream's entry of that date, \"The pyforge-pipeline-workbench product gets a public face: a deck, a poster and docs pages\"."
 covers = ["HERALD-CAP-68", "HERALD-REQ-65", "HERALD-REQ-66", "HERALD-REQ-67", "HERALD-REQ-68", "HERALD-REQ-69"]
+
+[[epic]]
+id = 77
+slug = "epic-herald-renders-derived-pages-at-build-time"
+title = "Herald renders derived pages at build time (HERALD-CAP-69)"
+description = "A reader sees the current roadmap, dossier and deck facts, and no branch commits them."
+covers = ["HERALD-CAP-69"]
+after = []

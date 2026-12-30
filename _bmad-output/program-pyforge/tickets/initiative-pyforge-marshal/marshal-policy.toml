@@ -1312,6 +1312,15 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "scripts/.spec-surface-baseline.json",
 ]
+"142" = [  # Marshal reads the file a v7.3.0 build writes (MARSHL-CAP-314), surfaces for Story 142.8, added 2026-12-29.
+  "src/shared/packages/pyforge-marshal/**",
+  "src/shared/packages/pyforge-marshal/tests/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml",
+  "scripts/.spec-surface-baseline.json",
+]
 "144" = [  # The EGM knowledge base reviews a 7.3 planning set (MARSHL-CAP-316), added 2026-12-29.
   ".claude/docs/egm-knowledge-base.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/**/*-plan.md",
@@ -1326,6 +1335,44 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/**/*-result.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
   "scripts/.spec-surface-baseline.json",
+]
+"145" = [  # Marshal lands parallel branches cleanly (MARSHL-CAP-318), added 2026-12-29.
+  "src/shared/packages/pyforge-marshal/**",
+  "src/shared/packages/pyforge-core/**",
+  "scripts/bmad_tea_playwright.py",
+  "scripts/tea_playwright_check.py",
+  ".github/workflows/marshal-local-recipes-seed-oracle.yml",
+  "src/platform/config/flags.json",
+  "src/platform/config/flag-overlays.json",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/test-architecture.md",
+]
+"146" = [  # Marshal dispatches independent Stories together (MARSHL-CAP-319), added 2026-12-29.
+  "src/shared/packages/pyforge-marshal/**",
+  "src/shared/packages/pyforge-core/**",
+  "docs/foundry/upstream-todos.yaml",
+  "src/platform/config/flags.json",
+  "src/platform/config/flag-overlays.json",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/test-architecture.md",
+]
+"147" = [  # Marshal defers reviews and speeds up builds (MARSHL-CAP-320), added 2026-12-29.
+  "src/shared/packages/pyforge-marshal/**",
+  "_bmad/custom/**",
+  "docs/governance/bmad-override-dispositions.toml",
+  "src/platform/config/flags.json",
+  "src/platform/config/flag-overlays.json",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/test-architecture.md",
 ]
 
 [[landing_rules]]

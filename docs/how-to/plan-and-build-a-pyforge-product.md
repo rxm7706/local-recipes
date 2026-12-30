@@ -5,7 +5,7 @@ sources:
   - docs/dreams/pyforge-pipeline-workbench.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/pyforge-knowledge-packs/test-design-pyforge-knowledge-packs-2026-12-25/test-design-pyforge-knowledge-packs.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/pyforge-knowledge-packs/research/t3-publishing-channels.md
-verified: 2026-12-28
+verified: 2026-12-29
 ---
 
 # How to plan and build a pyforge product
@@ -191,7 +191,7 @@ it. An operator's ruling applies at once; any other change here applies at a pro
 
 The operator, 2026-12-25: "being able to build both products (and in the future additional products) in parallel - with this same pattern is our goal". And of the two:
 "while being able to build and release and progress on  Knowledge-packs and Pipeline-workbench independently". By the pattern the products share no code.
-On 2026-12-25 they still waited on each other, and this is not solved:
+On 2026-12-25 they still waited on each other, and this is not solved. The steward Dream entry of 2026-12-29 records the parallel-work plan for these blockers; until that work lands, the list still holds:
 
 - One full local gate runs at a time on the development machine, so sessions queue.
 - Every planning change of both products lands on one `main`, and a gate is run again when `main` has moved.

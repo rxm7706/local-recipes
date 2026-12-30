@@ -1,0 +1,60 @@
+[[entry]]
+id = 1
+type = "story"
+title = "each path-filtered workflow reports one summary check"
+description = "Each of the six path-filtered pull-request workflows reports one summary check on every pull request. The operator then adds those checks to the live ruleset."
+verify = "summary: each of the six summary checks is reported; untouched: its summary check passes"
+covers = ["STEWRD-CAP-218"]
+after = []
+hitl = true
+risk = "high"
+refine = true
+notes = ["needs: doctor:96.*"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "prove-rows runs in CI behind its flag"
+description = "CI proves each fixed deferred-work row a pull request resolves, behind one gate flag, and the local prove-rows lane stays."
+verify = "prove: CI runs prove-rows on it; whole: one proof reverts the whole fix"
+covers = ["STEWRD-CAP-218"]
+after = [1]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "CI enforcement replaces the preflight receipt step"
+description = "The Detectors job fails on a red detector sweep and no longer waits for a preflight receipt. The receipt stays as optional evidence."
+verify = "sweep: the Detectors job fails; receipt: the Detectors job passes"
+covers = ["STEWRD-CAP-218"]
+after = [2]
+hitl = false
+risk = "high"
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "the pre-push hook honors the local preflight switch"
+description = "The pre-push hook runs local preflight as PYFORGE_PREFLIGHT sets it, touched by default, and journals each opt-out."
+verify = "default: the touched scope runs; off: the push goes through and no preflight runs"
+covers = ["STEWRD-CAP-218"]
+after = [3]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "preflight reuses each lane by its inputs"
+description = "Each preflight lane reuses its green result while its inputs are unchanged, and the receipt no longer requires the head to contain the tip of main."
+verify = "reuse: only the lanes whose inputs changed run; flag state: that lane runs"
+covers = ["STEWRD-CAP-218"]
+after = [4]
+hitl = false
+risk = "high"
+refine = true
