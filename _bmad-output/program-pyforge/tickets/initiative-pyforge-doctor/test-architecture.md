@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: doctor
-source_fingerprint: d40d5763f7026050
-story_count: 274
+source_fingerprint: 3e0b56da3b55793c
+story_count: 278
 test_file_count: 159
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-doctor`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 274
-- **Epics parsed:** 92
+- **Stories parsed:** 278
+- **Epics parsed:** 96
 - **Test files inventoried:** 159 under `src/shared/packages/pyforge-doctor/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `d40d5763f7026050`
+- **Source fingerprint:** `3e0b56da3b55793c`
 
 ## Risk Assessment
 
@@ -129,6 +129,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 91: Two checks hold the ruled names and the dated records (DOCTOR-CAP-117, DOCTOR-CAP-118)
 - Epic 92: A Story cover sits in its epic, and a mint runs the linter (DOCTOR-CAP-119, DOCTOR-CAP-120)
 - Epic 93: Classify reads a ticket-tree result file (DOCTOR-CAP-121)
+- Epic 96: The flag rule holds permanent flags and gate flags (DOCTOR-CAP-124)
+- Epic 94: Doctor narrows its docs checks and runs fleet-wide checks after the merge (DOCTOR-CAP-122)
+- Epic 95: Parallel planning keeps records and ids apart (DOCTOR-CAP-123)
+- Epic 97: Every capability sits behind a flag (DOCTOR-CAP-125)
 
 ## Test Inventory
 
@@ -572,6 +576,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 91.1 | two checks hold the ruled names and the dated records | none observed |
 | 92.1 | a story cover sits in its epic and a mint runs the linter | none observed |
 | 93.1 | classify a ticket-tree Story result file as a run result | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_factory.py` |
+| 96.1 | a permanent flag has no cleanup clock | none observed |
+| 96.2 | a story declares several flags and no new exemption | none observed |
+| 96.3 | flag registry checks derive from the registry | none observed |
+| 96.4 | each gate reads one timing flag from main | none observed |
 
 ## Quality Gates
 

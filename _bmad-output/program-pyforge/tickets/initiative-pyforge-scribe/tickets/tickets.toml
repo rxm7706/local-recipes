@@ -529,3 +529,19 @@ slug = "epic-living-pages-name-the-result-file"
 title = "Living pages name the result file (SCRIBE-CAP-51)"
 description = "Minted 2026-12-29 from the station Dream's entry of that date, \"Living pages name the result file as the Story source of record\"."
 covers = ["SCRIBE-CAP-51"]
+
+[[epic]]
+id = 72
+slug = "epic-instructions-name-the-ci-merge-gate"
+title = "The instructions name the CI merge gate (SCRIBE-CAP-52)"
+description = "An agent reading the instructions knows that CI holds the merge gate and that it may turn local preflight off."
+covers = ["SCRIBE-CAP-52"]
+after = []
+
+[[epic]]
+id = 73
+slug = "epic-scribe-stores-serve-parallel-worktrees"
+title = "Scribe's stores serve parallel worktrees (SCRIBE-CAP-53)"
+description = "Parallel worktrees run scribe's suite, capture memory and recall without interfering."
+covers = ["SCRIBE-CAP-53"]
+after = [{ epic = 72, needs = "the Phase 1 instruction updates" }]

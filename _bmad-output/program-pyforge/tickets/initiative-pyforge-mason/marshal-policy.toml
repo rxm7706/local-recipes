@@ -716,6 +716,19 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "scripts/.spec-surface-baseline.json",
 ]
+"54" = [  # Mason drops its finished CFE history checks (MASON-CAP-39), added 2026-12-29.
+  "src/shared/packages/pyforge-mason/**",
+  "scripts/mason_cfe_surface_check.py",
+  "scripts/cfe_rebuild_guard_check.py",
+  ".github/workflows/detectors.yml",
+  "pixi.toml",
+  "src/platform/config/flags.json",
+  "src/platform/config/flag-overlays.json",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/test-architecture.md",
+]
 
 # model_tier_map (FR-51, Story 33.6): difficulty class -> {stage: model}.
 # Must stay LAST in this file (TOML table scoping).

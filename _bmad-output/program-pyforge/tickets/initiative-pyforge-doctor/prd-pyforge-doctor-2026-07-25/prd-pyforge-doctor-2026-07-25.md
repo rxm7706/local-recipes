@@ -1,7 +1,7 @@
 ---
 title: Doctor (pyforge-doctor)
 created: 2026-07-25
-updated: '2026-12-29'   # AMENDED 2026-12-29 (DOCTOR-CAP-121; see § Currency reconciliation — 2026-12-29). Prior '2026-12-28'   # AMENDED 2026-12-28 (DOCTOR-CAP-117 through DOCTOR-CAP-120; see § Currency reconciliation — 2026-12-28). Prior '2026-12-25'   # AMENDED 2026-12-25 (DOCTOR-CAP-116 minted; FR-45 registered; see § Currency reconciliation — 2026-12-25 (knowledge packs)). Prior '2026-12-22'   # RE-STAMPED 2026-12-22 (FR-43 registered for DOCTOR-CAP-114; the section of this date)
+updated: '2026-12-29'   # AMENDED 2026-12-29 (DOCTOR-CAP-122, DOCTOR-CAP-123, DOCTOR-CAP-124, DOCTOR-CAP-125; see § Currency reconciliation — 2026-12-29 (gate flags)). Prior '2026-12-29'   # AMENDED 2026-12-29 (DOCTOR-CAP-122, DOCTOR-CAP-123; see § Currency reconciliation — 2026-12-29 (parallel work)). Prior '2026-12-29'   # AMENDED 2026-12-29 (DOCTOR-CAP-121; see § Currency reconciliation — 2026-12-29). Prior '2026-12-28'   # AMENDED 2026-12-28 (DOCTOR-CAP-117 through DOCTOR-CAP-120; see § Currency reconciliation — 2026-12-28). Prior '2026-12-25'   # AMENDED 2026-12-25 (DOCTOR-CAP-116 minted; FR-45 registered; see § Currency reconciliation — 2026-12-25 (knowledge packs)). Prior '2026-12-22'   # RE-STAMPED 2026-12-22 (FR-43 registered for DOCTOR-CAP-114; the section of this date)
 status: final
 currency_review: 'Reviewed 2026-09-24 — chain-currency sweep (doctor Story 30.3 landing).
   Story 30.2 (docs/map.yaml + the three docs-currency checks, hand-landed ''Merge
@@ -2073,3 +2073,19 @@ the initiative's `.memlog.md` record it. `DOCTOR-REQ-42` keeps its line and its 
 **FR space:** unchanged. FR-46 is the next free id.
 
 **Content changed:** this section and `updated:`. No FR is added, renumbered, amended or removed.
+
+## Currency reconciliation — 2026-12-29 (parallel work)
+
+*Chain-currency cascade (spec -> PRD).* The initiative memlog minted DOCTOR-CAP-122, DOCTOR-CAP-123 on 2026-12-29 for the parallel-work effort. The lines minted no requirement line and no FR. DOCTOR-CAP-122 (Epic 94): Two branches that change different files under one Spec merge cleanly, and an unnamed governed change still fails. DOCTOR-CAP-123 (Epic 95): Two branches plan on one station at once without conflicting records or colliding ids.
+
+**FR space:** unchanged. FR-46 is the next free id.
+
+**Content changed:** this section and `updated:`. No FR is added, renumbered, amended or removed.
+
+## Currency reconciliation — 2026-12-29 (gate flags)
+
+*Chain-currency cascade (spec -> PRD).* The initiative memlog recorded the 12 decisions of 2026-12-29 on gate flags, post-merge work and deferred reviews. No FR was minted. DOCTOR-CAP-122 (Epic 94, flag pyforge.doctor.narrowed_docs_checks): Two branches that change different files under one Spec merge cleanly, and no stamp or sweep stands between them. DOCTOR-CAP-123 (Epic 95, flag pyforge.doctor.parallel_planning): Two branches plan on one station at once without conflicting records or colliding ids. DOCTOR-CAP-124 (Epic 96, flag pyforge.doctor.permanent_flags): A Story can declare several permanent flags, and any runner can read a gate's timing flag from main. DOCTOR-CAP-125 (Epic 97, flag pyforge.doctor.capability_flags): Every live capability declares the flag that switches it.
+
+**FR space:** unchanged. FR-46 is the next free id.
+
+**Content changed:** this section and `updated:`.

@@ -85,7 +85,7 @@ Each station reads its shared rules from one initiative of the program.
 - **One tree, one provider, no egress** (canopy:AD-11). No flagd daemon, no hosted service, no second format. A product that stands alone is outside the one tree: it is switched by flags of its own, and each Story that builds it says so with the exemption `standalone-product` (operator ruling 58 of `docs/dreams/pyforge-pipeline-workbench.md`, 2026-12-25).
 - **The hand that builds is never the gate that judges** (Charter §6). The evaluator ships outside every `pyforge.<station>` package, and the exemption list sits beside `guild-roster.json`.
 - **Frozen exit-code domains hold in both flag states.** Examples: atlas's `{0,1,2,130}` and each station's `verdict.py`. An OFF verb refuses with the station's existing usage code; it mints no new code.
-- **A flag-OFF check is never a silent green** (fidelity-enforcement). A gated detector reports `skipped (flag off)`, and gates themselves are exempt (`detector-or-gate`).
+- **A flag-OFF check is never a silent green** (fidelity-enforcement). A gated detector reports `skipped (flag off)`, and gates themselves are exempt (`detector-or-gate`). *(Amended 2026-12-29:)* once doctor Epic 96 lands, each gate sits behind its own permanent timing flag, a gate that is off is a recorded skip, and `detector-or-gate`, `no-new-user-surface`, `docs-only` and `standalone-product` retire for new Stories while exemptions already carried stay.
 - **The exemption list is closed.** Changing it is a governance act, not a code change.
 - **Isolation holds.** `src/platform/` never imports `pyforge.*`, and station code reads flags only through `pyforge.core` or `django_pyforge.flags`.
 - **"Off in production" waits for FTFLAG-CAP-5.** It cannot be required until per-environment overlays exist, so FTFLAG-CAP-5 is a prerequisite of FTFLAG-CAP-2's `default per environment` check, not a waiver of it.
@@ -141,3 +141,4 @@ Each station reads its shared rules from one initiative of the program.
 - Dropped: CHNSTN-CAP-4 — operator ruling 2026-12-19 (dy), 'Dropped (Recommended)': its mechanism, a per-CAP-range shard set that `memlog.py append` routes, belonged to the v6 Spec memlog and retired with it; v7's `memlog.py` has `init`, `append` and `set` only.
 - Decision: 2026-12-26 — canonical alignment: the ticket's lines take the ruled names; the memlog holds the decision.
 - Decision: 2026-12-27 — CHNSTN-CAP-4 retires; the Dropped line of 2026-12-19 stands, and the id-map marker and ledger row now say retired.
+- Decision: 2026-12-29 — FTFLAG-CAP-1, FTFLAG-CAP-2, FTFLAG-CAP-5 and FTFLAG-CAP-7 are amended for permanent flags and gate flags, built by doctor Epics 96 and 97. The memlog holds the decision.

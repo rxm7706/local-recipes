@@ -595,6 +595,48 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
   "scripts/.spec-surface-baseline.json",
 ]
+"72" = [  # The instructions name the CI merge gate (SCRIBE-CAP-52), added 2026-12-29.
+  ".agents/memory/**",
+  ".cursor/rules/team-memory-index.mdc",
+  "src/shared/packages/pyforge-scribe/tests/**",
+  "src/platform/config/flags.json",
+  "src/platform/config/flag-overlays.json",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/test-architecture.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "AGENTS.md",
+  ".agents/rules/invariants-card.md",
+  ".cursor/rules/invariants-card.mdc",
+  "docs/reference/agents-md-on-trigger.md",
+  "docs/how-to/run-and-read-pr-preflight.md",
+  "docs/how-to/work-from-a-fresh-clone.md",
+  "docs/how-to/run-a-deferral-burn-down.md",
+  "docs/reference/station-cheat-sheet.md",
+  "src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py",
+  "tests/scripts/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "src/shared/packages/pyforge-scribe/tests/unit/test_instruction_parity_flag.py",
+]
+"73" = [  # Scribe's stores serve parallel worktrees (SCRIBE-CAP-53), added 2026-12-29.
+  "src/shared/packages/pyforge-scribe/**",
+  ".agents/memory/**",
+  "scripts/harness_projection.py",
+  "scripts/docs_bmad_estate.py",
+  "scripts/bmad_estate_check.py",
+  "AGENTS.md",
+  "src/platform/config/flags.json",
+  "src/platform/config/flag-overlays.json",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/test-architecture.md",
+]
 
 [model_tier_map.heavy]
 dev = { harness = "cursor", model = "composer-2.5-fast" }

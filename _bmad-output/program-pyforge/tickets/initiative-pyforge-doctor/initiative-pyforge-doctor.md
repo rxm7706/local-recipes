@@ -195,6 +195,10 @@ pyforge-doctor, converted from its v6 planning folder.
 - DOCTOR-CAP-119: Doctor shall name each Story cover that its own initiative declares and its epic does not cover.
 - DOCTOR-CAP-120: WHEN a requirement line is about to be written, the Product Owner shall run Doctor's specification linter on the initiative ticket first.
 - DOCTOR-CAP-121: Doctor shall class a ticket-tree Story result file as a run result.
+- DOCTOR-CAP-122: Doctor shall narrow its docs checks and run fleet-wide checks after the merge.
+- DOCTOR-CAP-123: Doctor shall keep planning records and ids apart for branches that plan in parallel.
+- DOCTOR-CAP-124: Doctor shall let the flag rule hold permanent flags, several keys per Story and one timing flag per gate.
+- DOCTOR-CAP-125: Doctor shall bring every live capability behind a declared flag.
 
 ## Constraints
 
@@ -268,3 +272,7 @@ pyforge-doctor, converted from its v6 planning folder.
 - Decision: 2026-12-26 — the lines of DOCTOR-CAP-117 and DOCTOR-CAP-118 follow what the independent reviews of Story 91.1 found; the memlog holds the decision.
 - Decision: 2026-12-27 — DOCTOR-CAP-11 and DOCTOR-REQ-16 name the initiative-folder spike report the v7 store keeps; the memlog holds the decision.
 - Decision: 2026-12-29 — DOCTOR-CAP-121 is minted with Epic 93, on the operator's word `mint` after the three-station split. tickets.py is not changed.
+- Decision: 2026-12-29 — DOCTOR-CAP-122, DOCTOR-CAP-123 minted with Epic 94, 95 for the parallel-work effort; the operator selected the recommended option on cards 1 to 22 and A plus C on card 23. The memlog holds the decisions.
+- Decision: 2026-12-29 — DOCTOR-CAP-124, DOCTOR-CAP-125 minted with Epic 96, 97 for the 12 decisions on gate flags, post-merge work and deferred reviews. The memlog holds the decisions.
+- Decision: 2026-12-29 — DOCTOR-CAP-88, DOCTOR-CAP-20 and DOCTOR-CAP-22 retire when Epic 94 lands. The memlog holds the decision.
+- Decision: 2026-12-29 — DOCTOR-CAP-122 is rewritten after decision 4 retired spec-surface stamping; Epic 94's title follows. The memlog holds the decision.

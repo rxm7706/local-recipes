@@ -71,7 +71,7 @@ pyforge-marshal, converted from its v6 planning folder.
 - MARSHL-REQ-32 (FR-182): Marshal shall change the model that runs each stage by a project's `model_tier_map` and a story's declared `difficulty` ← MARSHL-CAP-19
 - MARSHL-REQ-33 (FR-183): Marshal shall dispatch a story whose attempt or review-cycle count crosses a configured threshold under a stronger model ← MARSHL-CAP-20
 - MARSHL-REQ-34 (FR-184): Marshal shall surface bmad-loop's clamp of `max_parallel` to 1 as a loud `MRS-POLICY-007` advisory, never silently ← MARSHL-CAP-123, MARSHL-CAP-124, MARSHL-CAP-125
-- MARSHL-REQ-35 (FR-185): Marshal shall run a low-risk story's review at a reduced cycle count and never skip the independent reviewer ← MARSHL-CAP-220, MARSHL-CAP-221, MARSHL-CAP-222, MARSHL-CAP-223
+- MARSHL-REQ-35 (FR-185): Marshal shall run a low-risk story's review at a reduced cycle count in the Story's review mode ← MARSHL-CAP-220, MARSHL-CAP-221, MARSHL-CAP-222, MARSHL-CAP-223
 - MARSHL-REQ-36 (FR-186): Marshal shall detect a backlog story merged with no `bmad-loop` run record as completed, from git and story-identity artifacts alone ← MARSHL-CAP-212, MARSHL-CAP-213, MARSHL-CAP-214, MARSHL-CAP-215
 - MARSHL-REQ-37 (FR-187): `marshal land` shall render the same templated merge subject that `deploy land-story` renders ← MARSHL-CAP-143
 - MARSHL-REQ-38 (FR-188): Marshal shall detect `bmad_loop`'s baseline-drift defer at the adapter seam and surface it, naming the recovery inputs ← MARSHL-CAP-50, MARSHL-CAP-51, MARSHL-CAP-52
@@ -533,7 +533,7 @@ pyforge-marshal, converted from its v6 planning folder.
 - MARSHL-CAP-218: A deterministic script shall report coverage, every tracked source file mapped to a spec surface or allowlist entry, and drift of governed files
 - MARSHL-CAP-219: Marshal shall prove regenerability by rebuilding a deleted governed module from its spec alone and passing the same verification the original passed
 - MARSHL-CAP-220: Marshal shall classify a story into a review weight mechanically before review runs, from something already true about it
-- MARSHL-CAP-221: Review depth and cost shall vary by weight without ever skipping the independent reviewer
+- MARSHL-CAP-221: Marshal shall vary review depth and cost by weight and run the independent review in the Story's review mode
 - MARSHL-CAP-222: The full-capture guarantee of `deferred-work-check` shall hold at every tier, so a tightened cap never leaves a reviewer-recommended follow-up uncaptured
 - MARSHL-CAP-223: The machine-readable gate envelope shall show the tier that a story's review ran at, and why
 - MARSHL-CAP-224: The supervisor store shall accept, keep alive and finish a run whose process is external to the platform
@@ -630,6 +630,9 @@ pyforge-marshal, converted from its v6 planning folder.
 - MARSHL-CAP-315: `marshal seed` shall verify `pyforge-knowledge-packs` without installing it, tell an adopter its first command, and lay no registry, template, check or runbook
 - MARSHL-CAP-316: Marshal shall keep the EGM knowledge base current with a BMAD 7.3 planning-set review.
 - MARSHL-CAP-317: Marshal shall refuse a dispatch whose status file does not join its Story
+- MARSHL-CAP-318: Marshal shall land parallel branches without manual conflict repair and leave main green after finalize
+- MARSHL-CAP-319: Marshal shall dispatch independent Stories of one station together under a fleet-wide cap
+- MARSHL-CAP-320: Marshal shall let low-risk reviews wait until after the merge and run the BMAD 7.3 speedups behind flags
 - CORE-CAP-1: The shared leaf package under `src/shared/packages/` shall depend on no station, and any station may depend on it
 - CORE-CAP-2: The leaf shall write the tmp-in-dir and `os.replace` primitive once
 - CORE-CAP-3: The leaf shall declare exit-code domains once, so a station whose domain is a subset of another's says so in types
@@ -851,3 +854,6 @@ pyforge-marshal, converted from its v6 planning folder.
 - Dropped: MARSHL-CAP-278, MARSHL-CAP-102, MARSHL-CAP-103, MARSHL-CAP-105, MARSHL-CAP-106, MARSHL-REQ-170, MARSHL-REQ-171, MARSHL-REQ-173, MARSHL-REQ-174, MARSHL-REQ-224. Operator ruling 2026-12-27: retire the capabilities whose verbs left; MARSHL-CAP-104 stays. The chain-regenerate requirements and the switch-script requirement retire with those verbs. Stories and Epics stay.
 - Decision: 2026-12-27 — re-key MARSHL-CAP-76, MARSHL-CAP-77, MARSHL-CAP-81, MARSHL-CAP-98, MARSHL-CAP-201, MARSHL-CAP-202, MARSHL-CAP-203, MARSHL-CAP-41 and MARSHL-CAP-42 to the living tree; the memlog holds the decision.
 - Decision: 2026-12-29 — MARSHL-CAP-316 is minted with Epic 144, on the operator's word `mint`. The live EGM knowledge base stays under `.claude/docs/` until the pack move.
+- Decision: 2026-12-29 — MARSHL-CAP-318, MARSHL-CAP-319 minted with Epic 145, 146 for the parallel-work effort; the operator selected the recommended option on cards 1 to 22 and A plus C on card 23. The memlog holds the decisions.
+- Decision: 2026-12-29 — MARSHL-CAP-320 minted with Epic 147 for the 12 decisions on gate flags, post-merge work and deferred reviews. The memlog holds the decisions.
+- Decision: 2026-12-29 — MARSHL-CAP-221 and MARSHL-REQ-35 are amended for deferred reviews; MARSHL-CAP-218, MARSHL-CAP-242 and MARSHL-CAP-261 retire when Epic 145 lands. The memlog holds the decision.

@@ -1786,3 +1786,59 @@ title = "Every station installs as its front alone (UNIFY-CAP-22)"
 description = "Each station answers --help from its front; herald installs as its front alone; pip-only extras gain conda twins; doctor and marshal measure whether mcp is an extra."
 covers = ["UNIFY-CAP-22", "UNIFY-REQ-1", "UNIFY-REQ-2", "UNIFY-REQ-3", "UNIFY-REQ-4"]
 after = []
+
+[[epic]]
+id = 241
+slug = "epic-ci-holds-the-merge-gate"
+title = "CI holds the merge gate, and local preflight is the agent's choice (STEWRD-CAP-218)"
+description = "A pull request whose CI checks are green merges without a local full preflight, and a resolved conflict reruns only the preflight lanes it changed."
+covers = ["STEWRD-CAP-218"]
+after = []
+
+[[epic]]
+id = 245
+slug = "epic-every-gate-sits-behind-a-timing-flag"
+title = "Every gate sits behind a timing flag (STEWRD-CAP-222)"
+description = "The operator turns any gate on or off, or moves it after the merge, with one flag."
+covers = ["STEWRD-CAP-222"]
+after = [{ epic = 241, needs = "the CI merge gate and the summary checks" }]
+
+[[epic]]
+id = 246
+slug = "epic-duplicate-gates-go-and-the-rest-narrow"
+title = "Duplicate gates go, and the rest narrow (STEWRD-CAP-223)"
+description = "Each rule has one check, and each check judges only what it needs."
+covers = ["STEWRD-CAP-223"]
+after = [{ epic = 245, needs = "the gate flags" }]
+
+[[epic]]
+id = 242
+slug = "epic-several-preflights-share-one-machine"
+title = "Several preflights and worktrees share one machine (STEWRD-CAP-219)"
+description = "Four full preflights run at once on one machine and all pass."
+covers = ["STEWRD-CAP-219"]
+after = [{ epic = 241, needs = "the CI merge gate and the per-lane cache" }]
+
+[[epic]]
+id = 243
+slug = "epic-steward-registries-are-derived-or-split"
+title = "Steward's shared registries are derived or split (STEWRD-CAP-220)"
+description = "Two branches that change unrelated capabilities, tests or CI jobs touch different registry files."
+covers = ["STEWRD-CAP-220"]
+after = [{ epic = 241, needs = "the CI merge gate and the summary jobs" }]
+
+[[epic]]
+id = 247
+slug = "epic-deferrable-work-runs-after-the-merge"
+title = "Deferrable work runs after the merge (STEWRD-CAP-224)"
+description = "Work that can wait runs on main after the merge, and one workflow writes the state it produces."
+covers = ["STEWRD-CAP-224"]
+after = [{ epic = 245, needs = "the timing flags" }]
+
+[[epic]]
+id = 244
+slug = "epic-planning-records-split-and-parallel-work-is-proven"
+title = "Planning records split, and parallel work is proven (STEWRD-CAP-221)"
+description = "Parallel mints on one station conflict only in files the sync command resolves, and the acceptance run shows the effort's goal met."
+covers = ["STEWRD-CAP-221"]
+after = [{ epic = 242, needs = "parallel preflights" }, { epic = 243, needs = "the derived registries" }, { epic = 246, needs = "the narrowed gates" }, { epic = 247, needs = "the post-merge workflow" }]

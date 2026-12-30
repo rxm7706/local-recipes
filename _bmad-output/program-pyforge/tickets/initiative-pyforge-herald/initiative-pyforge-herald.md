@@ -166,6 +166,7 @@ Herald's Four Moments of Proclamation framework guides all factory communication
 - HERALD-CAP-66: Herald shall keep its outputs current through two acts: the structural currency check `scripts/deck_currency.py` and the refresh run.
 - HERALD-CAP-67: A reader shall see and download any version of a deck's outputs that the repository ever held, with git as the history.
 - HERALD-CAP-68: A reader shall learn what the `pyforge-pipeline-workbench` product is, and how far it has come, from its deck, poster, summary and docs pages.
+- HERALD-CAP-69: Herald shall render the roadmap, dossier statuses and deck facts when it builds, so no branch commits them.
 
 ## Constraints
 
@@ -235,3 +236,4 @@ Herald's Four Moments of Proclamation framework guides all factory communication
 - Open question: Closed earlier: HERALD-CAP-59's refresh question of 2026-10-14 (a scheduled job that runs `steward ci status` and opens a pull request, or an operator act at each pause and resume) was answered by the operator on 2026-11-01: an operator refresh at each pause and resume, no scheduled job (HERALD-CAP-59; `.memlog.md` decision of 2026-11-01; deferred-work row `DW-herald-egm-2026-11-01-1`).
 - Dropped: HERALD-REQ-49 — the fold wrote it from the tail of a PRD sentence ('FR-14.2 is the next free id'), which the PRD never defines as a requirement, so no Story realizes it and its clause only records the next free id (`prd-pyforge-herald-2026-08-01.md` lines 1603 and 1715); operator ruling 2026-12-19 (ed), recorded on `docs/dreams/pyforge-steward.md`.
 - Decision: 2026-12-26 — canonical alignment: the ticket's lines take the ruled names; the memlog holds the decision.
+- Decision: 2026-12-29 — HERALD-CAP-69 minted with Epic 77 for the parallel-work effort; the operator selected the recommended option on cards 1 to 22 and A plus C on card 23. The memlog holds the decisions.
