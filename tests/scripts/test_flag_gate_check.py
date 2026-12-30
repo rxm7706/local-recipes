@@ -2309,6 +2309,121 @@ def test_spec_mode_json_carries_the_per_environment_finding_and_verdict_red(
     assert "flag-default-env-mismatch" in _kinds(payload)
 
 
+# --- permanent flag class (Story 96.1, DOCTOR-CAP-124) -------------------------------------------
+
+PERMANENT_SWITCH = flag_rule.PERMANENT_CLASS_FLAG
+PERMANENT_CLEANUP = "permanent, no cleanup clock (decision 1 of 2026-12-29)"
+PERMANENT_KEY = "pyforge.test.permanent_cap"
+
+
+def _permanent_flag_block(key: str = PERMANENT_KEY) -> str:
+    return f"""flag:
+  key: {key}
+  provider: openfeature-file
+  default: {{production: off, staging: on, dev: on}}
+  scope: global
+  fallback: "the legacy behaviour"
+  cleanup: {PERMANENT_CLEANUP}
+"""
+
+
+def _install_permanent_switch(root: Path, *, on: bool = True) -> None:
+    entry = _boolean_flag_entry(PERMANENT_SWITCH, on_everywhere="2026-12-29")
+    entry["metadata"]["cleanup_by"] = "permanent"
+    if not on:
+        entry["defaultVariant"] = "off"
+    _patch_tree_flag(root, PERMANENT_SWITCH, entry)
+    _write(root, "scripts/read_permanent_switch.py", f'SWITCH = "{PERMANENT_SWITCH}"\n')
+    tree = json.loads((root / "src/platform/config/flags.json").read_text(encoding="utf-8"))["flags"]
+    variant = "on" if on else "off"
+    overlays = {
+        env: {key: tree[key].get("defaultVariant", "on") for key in tree}
+        for env in ("dev", "staging", "production")
+    }
+    for env in overlays:
+        overlays[env][PERMANENT_SWITCH] = variant
+    _write_overlays(root, overlays)
+
+
+def test_a_permanent_tree_flag_past_its_age_has_no_clock_finding_when_the_switch_is_on(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    root = _fixture(tmp_path, tree_keys=[PERMANENT_KEY])
+    _write(root, "src/pkg/reader.py", f'flag("{PERMANENT_KEY}")\n')
+    entry = _boolean_flag_entry(PERMANENT_KEY, on_everywhere="2020-01-01")
+    entry["metadata"]["cleanup_by"] = "permanent"
+    _patch_tree_flag(root, PERMANENT_KEY, entry)
+    _install_permanent_switch(root, on=True)
+
+    rc, payload = _tree_json(root, capsys, "--run-date", "2026-10-01")
+
+    assert rc == 0
+    assert "flag-clock-overdue" not in _kinds(payload)
+
+
+def test_the_same_permanent_tree_flag_is_clock_overdue_when_the_switch_is_off(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    root = _fixture(tmp_path, tree_keys=[PERMANENT_KEY])
+    _write(root, "src/pkg/reader.py", f'flag("{PERMANENT_KEY}")\n')
+    entry = _boolean_flag_entry(PERMANENT_KEY, on_everywhere="2020-01-01")
+    entry["metadata"]["cleanup_by"] = "permanent"
+    _patch_tree_flag(root, PERMANENT_KEY, entry)
+    _install_permanent_switch(root, on=False)
+
+    rc, payload = _tree_json(root, capsys, "--run-date", "2026-10-01")
+
+    assert rc == 1
+    assert "flag-clock-overdue" in _kinds(payload)
+
+
+def test_a_done_spec_with_permanent_cleanup_and_a_live_mismatch_has_no_env_finding_when_the_switch_is_on(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    root = _landed_root(tmp_path, key=PERMANENT_KEY)
+    entry = _boolean_flag_entry(PERMANENT_KEY, on_everywhere="2026-12-01")
+    entry["metadata"]["cleanup_by"] = "permanent"
+    _patch_tree_flag(root, PERMANENT_KEY, entry)
+    _install_permanent_switch(root, on=True)
+    _write_overlays(
+        root,
+        {
+            "dev": {PERMANENT_KEY: "on", PERMANENT_SWITCH: "on"},
+            "staging": {PERMANENT_KEY: "on", PERMANENT_SWITCH: "on"},
+            "production": {PERMANENT_KEY: "on", PERMANENT_SWITCH: "on"},
+        },
+    )
+    _spec(
+        root,
+        _permanent_flag_block(),
+        name="spec-1-1-landed.md",
+        status="done",
+        body=_verification("tests/test_flagged.py"),
+    )
+
+    rc, payload = _tree_json(root, capsys)
+
+    assert "flag-default-env-mismatch" not in _kinds(payload)
+
+
+def test_an_overdue_ordinary_flag_still_gets_flag_clock_overdue_with_the_switch_on(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    root = _fixture(tmp_path, tree_keys=[KEY])
+    _write(root, "src/pkg/reader.py", f'flag("{KEY}")\n')
+    _patch_tree_flag(
+        root,
+        KEY,
+        _boolean_flag_entry(KEY, on_everywhere="2020-01-01"),
+    )
+    _install_permanent_switch(root, on=True)
+
+    rc, payload = _tree_json(root, capsys, "--run-date", "2026-10-01")
+
+    assert rc == 1
+    assert "flag-clock-overdue" in _kinds(payload)
+
+
 # --- shared flag key: latest done declaration judged (Story 34.6) ---------------------------------
 
 

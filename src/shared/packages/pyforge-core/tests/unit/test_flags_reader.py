@@ -827,6 +827,12 @@ def test_the_check_reads_every_environment_whichever_one_is_composed():
         flags.compose(tree, {"production": {KEY: "off"}}, "dev")
 
 
+def test_a_permanent_cleanup_by_skips_the_ninety_day_arithmetic():
+    entry = _flag("on", on_everywhere="2026-08-25")
+    entry["metadata"]["cleanup_by"] = "permanent"
+    flags.check_metadata({KEY: entry})
+
+
 def test_check_metadata_standalone_needs_no_overlays_and_modifies_nothing():
     flag_map = {KEY: _flag("on", on_everywhere="2026-08-25")}
     before = json.loads(json.dumps(flag_map))

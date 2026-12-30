@@ -272,6 +272,8 @@ _SHIPPED_CLOCKS = {
     "pyforge.steward.machine_baseline": ("steward", "168-2-", "2026-12-19", "", ""),
     # herald Story 67.5 (CAP-66): the refresh run's input-hash gate; a kill switch ON everywhere from mint day.
     "pyforge.herald.deck_refresh": ("herald", "67-5-", "2026-11-28", "2026-11-28", "2027-02-26"),
+    # Story 96.1 (DOCTOR-CAP-124): permanent flag class — no cleanup date.
+    "pyforge.doctor.permanent_flags": ("doctor", "96-1-", "2026-12-29", "2026-12-29", "permanent"),
 }
 
 
@@ -331,7 +333,11 @@ def test_the_only_running_cleanup_clocks_are_the_kill_switches():
     """Story 76.4 left no clock running; the retrofit (2026-10-26) starts one per kill switch, each due 2027-01-24, and
     every kill switch minted since runs its own 90-day clock from its mint day."""
     payload, _ = _shipped()
-    running = {k: e["metadata"]["cleanup_by"] for k, e in payload["flags"].items() if e["metadata"]["cleanup_by"]}
+    running = {
+        k: e["metadata"]["cleanup_by"]
+        for k, e in payload["flags"].items()
+        if e["metadata"]["cleanup_by"] and e["metadata"]["cleanup_by"] != "permanent"
+    }
     assert set(running) == _RETROFIT_KILL_SWITCHES | set(_LATER_KILL_SWITCHES)
     assert {k: v for k, v in running.items() if k in _RETROFIT_KILL_SWITCHES} == dict.fromkeys(
         _RETROFIT_KILL_SWITCHES, "2027-01-24"
@@ -434,6 +440,7 @@ def test_the_shipped_tree_reads_the_same_values_in_every_environment_as_before_t
         "pyforge.steward.cutover_ledger_write": {"dev": True, "staging": True, "production": True},
         "pyforge.steward.machine_baseline": {"dev": True, "staging": True, "production": False},
         "pyforge.herald.deck_refresh": {"dev": True, "staging": True, "production": True},
+        "pyforge.doctor.permanent_flags": {"dev": True, "staging": True, "production": True},
         "pyforge.marshal.verify_fix_loop": {"dev": True, "staging": True, "production": False},
         "pyforge.marshal.landing_ci_pauses": {"dev": True, "staging": False, "production": False},
         "pyforge.atlas.dependency_history_sensor": {"dev": True, "staging": True, "production": False},

@@ -183,6 +183,35 @@ def test_an_empty_field_is_a_reason_but_a_scalar_off_default_is_a_value(tmp_path
     )
 
 
+def test_a_story_block_with_permanent_cleanup_is_flag(tmp_path: Path):
+    root = _repo(tmp_path)
+    block = FLAG_BLOCK.replace(
+        "cleanup: 90 days after ON in every environment (Q4)",
+        "cleanup: permanent, no cleanup clock (decision 1 of 2026-12-29)",
+    )
+
+    result = flag_rule.classify(_spec(root, block), repo_root=root)
+
+    assert result == flag_rule.Classification(flag_rule.FLAG, ())
+
+
+def test_metadata_cleanup_by_permanent_is_a_permanent_tree_flag():
+    entry = {
+        "metadata": {
+            "owner": "doctor",
+            "story": "96-1",
+            "created": "2026-12-29",
+            "on_everywhere": "",
+            "cleanup_by": "permanent",
+        }
+    }
+
+    assert flag_rule.is_permanent_tree_flag(entry)
+    assert flag_rule.is_permanent_story_cleanup(
+        "permanent, no cleanup clock (decision 1 of 2026-12-29)"
+    )
+
+
 @pytest.mark.parametrize(
     "key",
     ["pyforge.cutover_root", "pyforge.herald.", "pyforge..x", "other.herald.x", "solo"],

@@ -296,6 +296,20 @@ def check_metadata(flags: Mapping[str, Any], overlays: Mapping[str, Any] | None 
             if not values[field].strip():
                 raise FlagMetadataMissingError(f"flag {key} metadata.{field} is empty")
         _metadata_date(key, "created", values["created"], allow_empty=False)
+        if values["cleanup_by"] == "permanent":
+            on_everywhere = _metadata_date(key, "on_everywhere", values["on_everywhere"], allow_empty=True)
+            not_on = [name for name in ENVIRONMENTS if not _renders_on(key, entry, overlays, name)]
+            if on_everywhere is not None and not_on:
+                raise FlagClockMismatchError(
+                    f"flag {key} metadata.on_everywhere is {values['on_everywhere']!r} but it does not "
+                    f"render ON in {', '.join(not_on)} (it stays '' until every environment does)"
+                )
+            if on_everywhere is None and not not_on:
+                raise FlagClockMismatchError(
+                    f"flag {key} metadata.on_everywhere is '' but every environment renders it ON "
+                    "(record the day it first did)"
+                )
+            continue
         on_everywhere = _metadata_date(key, "on_everywhere", values["on_everywhere"], allow_empty=True)
         cleanup_by = _metadata_date(key, "cleanup_by", values["cleanup_by"], allow_empty=True)
 
