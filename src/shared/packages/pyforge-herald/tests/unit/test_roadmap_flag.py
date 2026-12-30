@@ -159,4 +159,7 @@ def test_each_flag_state_behaves_as_declared(flag_provider: dict[str, bool], tmp
 def test_the_pages_export_reaches_the_docs_site(tmp_path: Path) -> None:
     flags = flagd_tree(tmp_path, {_FLAG: "on"})
     env = pages_env.build_env(flags_path=flags)
-    assert ts(FLAGS_TS, "return m.envFlagOn('PYFORGE_GATE_ROADMAP', inp.env);", env=env) is True
+    on = env["PYFORGE_GATE_ROADMAP"]
+    assert ts(FLAGS_TS, f"process.env.PYFORGE_GATE_ROADMAP = {on!r}; return m.gateRoadmap();") is True
+    assert ts(FLAGS_TS, "delete process.env.PYFORGE_GATE_ROADMAP; return m.gateRoadmap();") is True
+    assert ts(FLAGS_TS, "process.env.PYFORGE_GATE_ROADMAP = '0'; return m.gateRoadmap();") is False

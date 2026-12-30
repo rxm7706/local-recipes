@@ -44,7 +44,7 @@ the roadmap deck) from the same data the page is written from.
 Usage::
 
     python scripts/docs_roadmap.py            # regenerate + write + stamp
-    python scripts/docs_roadmap.py --check    # exit 0 if current, 1 if stale
+    python scripts/docs_roadmap.py --check    # gate on: exit 0; gate off: exit 0 if current, 1 if stale
     python scripts/docs_roadmap.py --emit -   # the data, as JSON, on stdout
     python scripts/docs_roadmap.py --render - # the current page, on stdout; never writes
 """

@@ -476,6 +476,10 @@ def test_the_shelf_loader_renders_the_current_roadmap_at_build(tmp_path: Path) -
     text = plan.read_text(encoding="utf-8")
     plan.write_text(re.sub(r"^status: .*$", "status: blocked", text, count=1, flags=re.MULTILINE), encoding="utf-8")
     loader = DOCS_SITE / "src" / "loaders" / "shelf-docs-loader.ts"
+    source = loader.read_text(encoding="utf-8")
+    assert "rel === ROADMAP_REL && gateRoadmap()" in source
+    flags = DOCS_SITE / "src" / "lib" / "flags.ts"
+    assert ts(flags, "delete process.env.PYFORGE_GATE_ROADMAP; return m.gateRoadmap();") is True
     body = ts(
         loader,
         "return m.roadmapPageBody(inp.root, inp.gen, inp.py);",
@@ -487,6 +491,7 @@ def test_the_shelf_loader_renders_the_current_roadmap_at_build(tmp_path: Path) -
     assert "| herald | 4.1 | story 1 is in-review |" in body
     tracked = (root / "docs/reference/roadmap.md").read_text(encoding="utf-8")
     assert "| herald | 4.1 | story 1 is in-review |" not in tracked
+    assert ts(flags, "process.env.PYFORGE_GATE_ROADMAP = '0'; return m.gateRoadmap();") is False
 
 
 def test_the_pages_workflow_runs_on_push_to_main() -> None:

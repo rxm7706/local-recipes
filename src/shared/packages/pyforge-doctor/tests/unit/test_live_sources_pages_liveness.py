@@ -32,13 +32,16 @@ _NOT_PUBLISHED = frozenset(
 )
 
 
-def _pages_push_paths() -> list[str]:
+def _pages_published_filter_paths() -> list[str]:
     pages_workflow = Path(__file__).resolve().parents[6] / ".github" / "workflows" / "pages.yml"
     data = yaml.safe_load(pages_workflow.read_text(encoding="utf-8"))
     # PyYAML (YAML 1.1) reads the bare ``on:`` key as the boolean True.
     triggers = data.get("on", data.get(True))
-    paths = triggers["push"]["paths"]
-    assert isinstance(paths, list) and paths, f"{pages_workflow} carries no on.push.paths filter"
+    push = triggers["push"]
+    # herald Story 77.1: push to main has no path filter; published inputs stay the pull_request filter.
+    assert "paths" not in push, f"{pages_workflow} push to main still carries a paths filter"
+    paths = triggers["pull_request"]["paths"]
+    assert isinstance(paths, list) and paths, f"{pages_workflow} carries no on.pull_request.paths filter"
     return [str(path) for path in paths]
 
 
@@ -46,7 +49,7 @@ def test_the_published_inputs_are_pages_yml_s_filter_less_the_named_exclusions()
     """48.3 AC1: the source's inputs are the deploy's own trigger filter (each trailing ``/**``
     dropped) less what builds or deploys the site and publishes nothing; a filter change is
     steward's, and this pin names what the source must follow."""
-    filter_paths = [path.removesuffix("/**") for path in _pages_push_paths()]
+    filter_paths = [path.removesuffix("/**") for path in _pages_published_filter_paths()]
     missing_exclusions = sorted(_NOT_PUBLISHED - set(filter_paths))
     assert not missing_exclusions, f"named exclusions no longer on pages.yml's filter: {missing_exclusions}"
     expected = set(filter_paths) - _NOT_PUBLISHED
