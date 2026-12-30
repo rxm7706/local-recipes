@@ -1754,6 +1754,21 @@
         "on_everywhere": "2026-12-30",
         "cleanup_by": "permanent"
       }
+    },
+    "pyforge.mason.gate.cfe_seam": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "mason",
+        "story": "54-1-finished-cfe-history-checks-go",
+        "created": "2026-12-30",
+        "on_everywhere": "2026-12-30",
+        "cleanup_by": "permanent"
+      }
     }
   }
 }

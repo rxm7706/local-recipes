@@ -51,6 +51,7 @@ KNOWN_READERS = (
     "meta/test_recipe_floor_matches_scripts.py",
     "meta/test_skf_mason_skill.py",
     "unit/test_cfe_rebuild_guard_merges.py",
+    "meta/test_finished_cfe_history_checks_go.py",
 )
 
 

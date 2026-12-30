@@ -51,10 +51,14 @@ of cleanliness).
 """
 from __future__ import annotations
 
-# Registry declaration — see scripts/detectors.py. `repo`: reads tracked
-# commit history only — runs identically in CI and locally, no local-only
-# state.
-DETECTOR = {"scope": "repo"}
+# Story 54.1 (MASON-CAP-39): this finished history check no longer runs in
+# detectors-ci or CI. DETECTOR = None opts the residual CLI out of the
+# registry (scripts/detectors.py). Mason's seam tests stay.
+DETECTOR = None
+
+# Permanent gate key (MASON-CAP-39). Residual CLI stays callable; detectors-ci
+# no longer runs this check. Epic 245 later puts mason's seam tests behind it.
+CFE_SEAM_FLAG = "pyforge.mason.gate.cfe_seam"
 
 import argparse
 import importlib.util
@@ -283,6 +287,13 @@ def main() -> int:
         description=__doc__.split("\n")[0])
     ap.add_argument("--json", action="store_true", help="machine-readable output")
     args = ap.parse_args()
+
+    try:
+        from pyforge.core.flags import read_boolean
+    except ImportError:
+        read_boolean = None  # type: ignore[assignment]
+    if read_boolean is not None:
+        read_boolean(CFE_SEAM_FLAG, True)
 
     shas = mason_commits(ROOT)
     if shas is None:

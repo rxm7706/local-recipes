@@ -117,10 +117,14 @@ supported.
 """
 from __future__ import annotations
 
-# Registry declaration — see scripts/detectors.py. `repo`: every input
-# (campaign-state.yaml, git log) is tracked/committed state — nothing
-# runtime-only, so this runs identically in CI and locally.
-DETECTOR = {"scope": "repo"}
+# Story 54.1 (MASON-CAP-39): this finished campaign guard no longer runs in
+# detectors-ci or CI. DETECTOR = None opts the residual CLI out of the
+# registry (scripts/detectors.py).
+DETECTOR = None
+
+# Permanent gate key (MASON-CAP-39). Residual CLI stays callable; detectors-ci
+# no longer runs this check. Epic 245 later puts mason's seam tests behind it.
+CFE_SEAM_FLAG = "pyforge.mason.gate.cfe_seam"
 
 import argparse
 import importlib.util
@@ -740,6 +744,13 @@ def main() -> int:
                      help="lower bound (exclusive) of the clause-(b) retro scan; "
                           "defaults to the Story-6.1 landing merge (PR #570)")
     args = ap.parse_args()
+
+    try:
+        from pyforge.core.flags import read_boolean
+    except ImportError:
+        read_boolean = None  # type: ignore[assignment]
+    if read_boolean is not None:
+        read_boolean(CFE_SEAM_FLAG, True)
 
     state = campaign_state(CAMPAIGN_STATE_PATH)
     if state is None:
