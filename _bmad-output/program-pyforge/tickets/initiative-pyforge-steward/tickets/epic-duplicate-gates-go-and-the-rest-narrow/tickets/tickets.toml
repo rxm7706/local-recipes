@@ -1,0 +1,23 @@
+[[entry]]
+id = 1
+type = "story"
+title = "duplicate and finished gates go"
+description = "Each duplicate or finished steward gate is removed, and no remaining caller still invokes it."
+verify = "gone: each removed gate has no remaining caller; fold: the surviving check still fails on a planted defect"
+covers = ["STEWRD-CAP-223"]
+after = []
+hitl = true
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "remaining checks judge only what they need"
+description = "Each remaining steward check judges only the change it is meant to judge, and still fails on a planted defect inside that scope."
+verify = "narrow: a planted defect inside scope fails; outside: an unrelated change does not fail the check"
+covers = ["STEWRD-CAP-223"]
+after = [1]
+hitl = false
+risk = "medium"
+refine = true

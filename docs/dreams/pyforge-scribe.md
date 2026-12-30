@@ -2272,3 +2272,15 @@ So:
 - **SKF re-anchoring runs post-merge,** and team-memory hubs and currency narrow. Epic 73.
 
 Owner `spec-pyforge-scribe` (SCRIBE-CAP-52 and SCRIBE-CAP-53; Epics 72 and 73).
+
+## 2026-12-30 — Scribe Epic 72 waits only where its text depends on the gate design
+
+This is scribe's part of the eight decisions the operator approved on 2026-12-30, recorded on the steward Dream's entry of that date. Those decisions amend the 2026-12-29 parallel-work plan.
+
+So:
+
+- **Story 72.1 describes the CI merge gate and the local preflight switch without waiting on the gate reader.** It starts in Wave 1.
+- **Story 72.3 carries the text that names the gate switch, and waits on rewritten doctor Story 96.4.** The instructions say each gate sits behind a binary on/off switch read from `main`, and that workflow triggers decide when work runs.
+- **Story 72.2 records the eight decisions of 2026-12-30** beside the earlier parallel-work rulings. It follows 72.1 and does not wait on 96.4.
+
+Owner `spec-pyforge-scribe` (SCRIBE-CAP-52; Epic 72).

@@ -3143,3 +3143,16 @@ So:
 - **Each of these sits behind its timing flag.**
 
 Owner `spec-pyforge-herald` (HERALD-CAP-69; Epic 77).
+
+## 2026-12-30 — Herald stops committing generated pages, and Epic 77 moves forward
+
+This is herald's part of the eight decisions the operator approved on 2026-12-30, recorded on the steward Dream's entry of that date. Those decisions amend the 2026-12-29 parallel-work plan.
+
+So:
+
+- **Epic 77 no longer waits on steward Epic 241.** A status change commits no generated page.
+- **The roadmap, dossier statuses and deck facts render at build time.** Timing is a workflow trigger, not a five-state flag.
+- **Stories 77.1 and 77.2 do not wait on doctor Story 96.4.** Page renders start in Wave 1.
+- **Epic 245 later puts each of these behind a binary on/off gate switch.**
+
+Owner `spec-pyforge-herald` (HERALD-CAP-69; Epic 77).

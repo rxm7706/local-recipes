@@ -2352,7 +2352,7 @@ capabilities:
     initiative: "initiative-pyforge-steward"
     ledger: "pyforge-steward:CAP-222"
     cited_as: ["spec-pyforge-steward CAP-222", "spec-pyforge-steward:CAP-222", "pyforge-steward:CAP-222"]
-    handle: "Steward shall put every gate behind one timing flag read from the tip of main."
+    handle: "Steward shall put every gate behind one on-or-off switch read from the tip of main."
     marker: "(ready 2026-12-29)"
     provenance: ""
   - id: "STEWRD-CAP-223"
@@ -2370,7 +2370,7 @@ capabilities:
     initiative: "initiative-pyforge-steward"
     ledger: "pyforge-steward:CAP-224"
     cited_as: ["spec-pyforge-steward CAP-224", "spec-pyforge-steward:CAP-224", "pyforge-steward:CAP-224"]
-    handle: "Steward shall run deferrable CI work after the merge and write its state to main through one workflow."
+    handle: "Steward shall run deferrable CI work after the merge and keep the done mark on the landing path."
     marker: "(ready 2026-12-29)"
     provenance: ""
   - id: "PLTFRM-CAP-1"
@@ -5205,7 +5205,7 @@ capabilities:
     initiative: "initiative-pyforge-doctor"
     ledger: "pyforge-doctor:CAP-123"
     cited_as: ["spec-pyforge-doctor CAP-123", "spec-pyforge-doctor:CAP-123", "pyforge-doctor:CAP-123"]
-    handle: "Doctor shall keep planning records and ids apart for branches that plan in parallel."
+    handle: "Doctor shall keep planning records apart and mint collision-resistant ids without contacting origin."
     marker: "(ready 2026-12-29)"
     provenance: ""
   - id: "DOCTOR-CAP-124"
@@ -5214,7 +5214,7 @@ capabilities:
     initiative: "initiative-pyforge-doctor"
     ledger: "pyforge-doctor:CAP-124"
     cited_as: ["spec-pyforge-doctor CAP-124", "spec-pyforge-doctor:CAP-124", "pyforge-doctor:CAP-124"]
-    handle: "Doctor shall let the flag rule hold permanent flags, several keys per Story and one timing flag per gate."
+    handle: "Doctor shall let the flag rule hold permanent flags, several keys per Story and one on-or-off switch per gate."
     marker: "(ready 2026-12-29)"
     provenance: ""
   - id: "DOCTOR-CAP-125"
@@ -5844,7 +5844,7 @@ capabilities:
     initiative: "initiative-pyforge-herald"
     ledger: "pyforge-herald:CAP-69"
     cited_as: ["spec-pyforge-herald CAP-69", "spec-pyforge-herald:CAP-69", "pyforge-herald:CAP-69"]
-    handle: "Herald shall render the roadmap, dossier statuses and deck facts when it builds, so no branch commits them."
+    handle: "Herald shall render the roadmap, dossier statuses and deck facts at build time, so no branch commits them."
     marker: "(ready 2026-12-29)"
     provenance: ""
   - id: "MARSHL-CAP-1"
@@ -8706,7 +8706,7 @@ capabilities:
     initiative: "initiative-pyforge-marshal"
     ledger: "pyforge-marshal:CAP-318"
     cited_as: ["spec-pyforge-marshal CAP-318", "spec-pyforge-marshal:CAP-318", "pyforge-marshal:CAP-318"]
-    handle: "Marshal shall land parallel branches without manual conflict repair and leave main green after finalize"
+    handle: "Marshal shall land parallel branches without manual conflict repair and leave main green after the done mark"
     marker: "(ready 2026-12-29)"
     provenance: ""
   - id: "MARSHL-CAP-319"
@@ -8724,7 +8724,7 @@ capabilities:
     initiative: "initiative-pyforge-marshal"
     ledger: "pyforge-marshal:CAP-320"
     cited_as: ["spec-pyforge-marshal CAP-320", "spec-pyforge-marshal:CAP-320", "pyforge-marshal:CAP-320"]
-    handle: "Marshal shall let low-risk reviews wait until after the merge and run the BMAD 7.3 speedups behind flags"
+    handle: "Marshal shall review protected and high-risk work before merge and let low-risk work use a light review or none"
     marker: "(ready 2026-12-29)"
     provenance: ""
   - id: "CORE-CAP-1"
@@ -9309,7 +9309,7 @@ capabilities:
     initiative: "initiative-pyforge-mason"
     ledger: "pyforge-mason:CAP-39"
     cited_as: ["spec-pyforge-mason CAP-39", "spec-pyforge-mason:CAP-39", "pyforge-mason:CAP-39"]
-    handle: "Mason shall drop the finished checks of its commit history against the conda-forge-expert surface."
+    handle: "Mason shall drop the finished checks of its commit history against the conda-forge-expert surface and keep its seam tests."
     marker: "(ready 2026-12-29)"
     provenance: ""
   - id: "SCRIBE-CAP-1"
@@ -9777,7 +9777,7 @@ capabilities:
     initiative: "initiative-pyforge-scribe"
     ledger: "pyforge-scribe:CAP-52"
     cited_as: ["spec-pyforge-scribe CAP-52", "spec-pyforge-scribe:CAP-52", "pyforge-scribe:CAP-52"]
-    handle: "Scribe shall make the instructions and team memory state that CI holds the merge gate."
+    handle: "Scribe shall make the instructions and team memory state that CI holds the merge gate and that each gate sits behind one on-or-off switch."
     marker: "(ready 2026-12-29)"
     provenance: ""
   - id: "SCRIBE-CAP-53"

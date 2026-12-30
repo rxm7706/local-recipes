@@ -1,0 +1,23 @@
+[[entry]]
+id = 1
+type = "story"
+title = "a status change commits no generated page"
+description = "A Story status change touches no roadmap file, and the built site shows the new status."
+verify = "status: a status change touches no roadmap file; site: the built site shows the new status"
+covers = ["HERALD-CAP-69"]
+after = []
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "dossier facts and live tests follow the derived pages"
+description = "Retiring a capability needs no dossier edit, and herald's live-tree tests read the derived pages."
+verify = "dossier: retiring a capability needs no dossier edit; install: a second docs-site build does not reinstall"
+covers = ["HERALD-CAP-69"]
+after = [1]
+hitl = false
+risk = "medium"
+refine = true

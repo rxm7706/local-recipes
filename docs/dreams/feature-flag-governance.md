@@ -276,3 +276,16 @@ So:
 Owner `initiative-pyforge-guild` (Epic 3; built by doctor Epics 96 and 97, since the guild builds nothing itself; FTFLAG-CAP-1, FTFLAG-CAP-2, FTFLAG-CAP-5 and FTFLAG-CAP-7 amended).
 
 *Addendum 2026-12-29 — The operator answered: "Retire no-new-user-surface, docs-only and standalone-product as flag exemptions for new stories." A new Story that no remaining exemption covers declares a flag. Exemptions already carried by earlier Stories stay valid.*
+
+## 2026-12-30 — Gate flags are binary on/off switches
+
+The operator approved eight decisions on 2026-12-30, recorded on the steward Dream's entry of that date. Those decisions amend the 2026-12-29 flag-governance entry.
+
+So:
+
+- **Each gate has one binary on/off switch,** `pyforge.<owner>.gate.<name>` or `pyforge.guild.gate.<name>`, read from `origin/main`. The five-state timing values `pr`, `post-merge`, `both`, `scheduled` and `off` go.
+- **GitHub workflow triggers decide when work runs:** `pull_request`, `push` to `main`, and `schedule`.
+- **A missing or unreadable switch reads on.** A gate whose switch is off is a recorded skip that exits 0.
+- **Only the operator changes a protected gate's switch.**
+
+Owner `initiative-pyforge-guild` (FTFLAG-CAP-5 amended; built by doctor Story 96.4).

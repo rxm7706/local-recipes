@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: herald
-source_fingerprint: 1a6311f683403730
-story_count: 219
+source_fingerprint: 0df91bd0ec2ae95a
+story_count: 221
 test_file_count: 109
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-herald`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 219
+- **Stories parsed:** 221
 - **Epics parsed:** 77
 - **Test files inventoried:** 109 under `src/shared/packages/pyforge-herald/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `1a6311f683403730`
+- **Source fingerprint:** `0df91bd0ec2ae95a`
 
 ## Risk Assessment
 
@@ -452,6 +452,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 76.3 | a poster carries the product's whole subject, and a slide deck is derived fro... | none observed |
 | 76.4 | an executive summary and the export set carry the product's own figures | none observed |
 | 76.5 | two docs pages and a dossier entry explain the product and its plan | none observed |
+| 77.1 | a status change commits no generated page | none observed |
+| 77.2 | dossier facts and live tests follow the derived pages | none observed |
 
 ## Quality Gates
 

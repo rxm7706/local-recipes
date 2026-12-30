@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: scribe
-source_fingerprint: f3408cd3de3c05b5
-story_count: 186
+source_fingerprint: 2716d8f1c4773134
+story_count: 187
 test_file_count: 44
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-scribe`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 186
+- **Stories parsed:** 187
 - **Epics parsed:** 73
 - **Test files inventoried:** 44 under `src/shared/packages/pyforge-scribe/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `f3408cd3de3c05b5`
+- **Source fingerprint:** `2716d8f1c4773134`
 
 ## Risk Assessment
 
@@ -120,7 +120,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-scribe/tests/meta/test_first_portal_slice.py` | meta | 33.1, 34.1 |
 | `src/shared/packages/pyforge-scribe/tests/meta/test_guild_env_membership.py` | meta | 33.1, 44.11 |
 | `src/shared/packages/pyforge-scribe/tests/meta/test_harness_projection.py` | meta | 43.2, 43.3, 44.7, 46.4 |
-| `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py` | meta | 33.1, 41.2, 42.3, 42.4, 43.1, 43.2, 43.4, 44.5, 44.6, 44.7, 44.11, 45.3, 46.4, 72.1 |
+| `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py` | meta | 33.1, 41.2, 42.3, 42.4, 43.1, 43.2, 43.4, 44.5, 44.6, 44.7, 44.11, 45.3, 46.4, 72.1, 72.3 |
 | `src/shared/packages/pyforge-scribe/tests/meta/test_live_tree_split.py` | meta | 33.1, 35.1, 44.4 |
 | `src/shared/packages/pyforge-scribe/tests/meta/test_no_harness_skill_path.py` | meta | 44.11 |
 | `src/shared/packages/pyforge-scribe/tests/meta/test_no_store_path_literals.py` | meta | 44.1, 45.3 |
@@ -350,6 +350,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 71.1 | living pages name the result file | none observed |
 | 72.1 | the instructions describe the CI merge gate | `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py` |
 | 72.2 | team memory matches the CI merge gate | none observed |
+| 72.3 | the instructions name the gate switches | `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py` |
 
 ## Quality Gates
 

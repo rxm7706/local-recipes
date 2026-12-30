@@ -884,6 +884,7 @@ verify_commands = [
   "scripts/docs_roadmap.py",
   "scripts/deck_facts.py",
   "docs-site/**",
+  "docs/reference/roadmap.md",
   ".github/workflows/pages.yml",
   "src/platform/config/flags.json",
   "src/platform/config/flag-overlays.json",

@@ -62,7 +62,7 @@ Verify:
 - parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-flag-rule-holds-permanent-and-gate-flags/epic-the-flag-rule-holds-permanent-and-gate-flags.md, Requirements
 - capability — _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/capabilities-pyforge-doctor/capabilities-pyforge-doctor.md, DOCTOR-CAP-124
 - dream — docs/dreams/pyforge-doctor.md, 2026-12-29
-- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md, Currency reconciliation — 2026-12-29 (gate flags)
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md, Currency reconciliation — 2026-12-30 (parallel-work amendments)
 
 ## Notes
 

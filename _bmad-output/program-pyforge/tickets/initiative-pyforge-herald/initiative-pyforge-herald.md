@@ -166,7 +166,7 @@ Herald's Four Moments of Proclamation framework guides all factory communication
 - HERALD-CAP-66: Herald shall keep its outputs current through two acts: the structural currency check `scripts/deck_currency.py` and the refresh run.
 - HERALD-CAP-67: A reader shall see and download any version of a deck's outputs that the repository ever held, with git as the history.
 - HERALD-CAP-68: A reader shall learn what the `pyforge-pipeline-workbench` product is, and how far it has come, from its deck, poster, summary and docs pages.
-- HERALD-CAP-69: Herald shall render the roadmap, dossier statuses and deck facts when it builds, so no branch commits them.
+- HERALD-CAP-69: Herald shall render the roadmap, dossier statuses and deck facts at build time, so no branch commits them.
 
 ## Constraints
 

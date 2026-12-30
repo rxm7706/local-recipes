@@ -130,7 +130,7 @@ It's 11pm in a SCIF.
 - MASON-CAP-36: `mason recipe build` shall build a factory-island recipe, named `factory/recipes/<r>` or `./factory/recipes/<r>`, natively from either root.
 - MASON-CAP-37: Three modules of the package shall extend Mason without adding a verb: the build-engine hook, the air-gap contract and the boot re-index.
 - MASON-CAP-38: Mason shall keep the conda-forge-expert skill's body within the size the skill standard advises, with every rule in a file the body names.
-- MASON-CAP-39: Mason shall drop the finished checks of its commit history against the conda-forge-expert surface.
+- MASON-CAP-39: Mason shall drop the finished checks of its commit history against the conda-forge-expert surface and keep its seam tests.
 
 ## Constraints
 

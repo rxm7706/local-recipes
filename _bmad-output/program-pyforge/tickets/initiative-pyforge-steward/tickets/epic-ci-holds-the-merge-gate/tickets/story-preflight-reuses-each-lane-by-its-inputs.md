@@ -30,7 +30,7 @@ A cache that misses an input reports a false green, so this is high risk.
 ## Requirements
 
 - **STEWRD-CAP-218 — reuse:** WHEN a lane's inputs, command and environment match those of a green run, `pr-preflight` shall reuse that lane's result.
-- **STEWRD-CAP-218 — flag state:** The cache key of a lane shall include the state of each gate flag that lane reads.
+- **STEWRD-CAP-218 — flag state:** The cache key of a lane shall include the state of each gate switch that lane reads.
 - **STEWRD-CAP-218 — changed:** WHEN any input of a lane changes, `pr-preflight` shall run that lane.
 - **STEWRD-CAP-218 — undeclared:** IF a lane declares no inputs, THEN `pr-preflight` shall run that lane.
 - **STEWRD-CAP-218 — day:** WHEN a lane's result depends on the day, `pr-preflight` shall include the day in that lane's cache key.
@@ -48,7 +48,7 @@ A cache that misses an input reports a false green, so this is high risk.
 | Case / ID | Input / Condition | Expected Observable Output | Check Method |
 | --- | --- | --- | --- |
 | STEWRD-CAP-218 reuse | a resolved bookkeeping-only conflict | only the lanes whose inputs changed run | unit test |
-| STEWRD-CAP-218 flag state | a cached lane after one of its gate flags changes | that lane runs | unit test |
+| STEWRD-CAP-218 flag state | a cached lane after one of its gate switches changes | that lane runs | unit test |
 | STEWRD-CAP-218 changed | one changed input of a cached lane | that lane runs | unit test |
 | STEWRD-CAP-218 undeclared | a lane with no declared inputs | that lane runs | unit test |
 | STEWRD-CAP-218 day | a day-bound lane on the next day | that lane runs | unit test |
@@ -60,7 +60,7 @@ A cache that misses an input reports a false green, so this is high risk.
 Verify:
 
 - STEWRD-CAP-218 reuse: given a resolved bookkeeping-only conflict, only the lanes whose inputs changed run (unit test).
-- STEWRD-CAP-218 flag state: given a cached lane after one of its gate flags changes, that lane runs (unit test).
+- STEWRD-CAP-218 flag state: given a cached lane after one of its gate switches changes, that lane runs (unit test).
 - STEWRD-CAP-218 changed: given one changed input of a cached lane, that lane runs (unit test).
 - STEWRD-CAP-218 undeclared: given a lane with no declared inputs, that lane runs (unit test).
 - STEWRD-CAP-218 day: given a day-bound lane on the next day, that lane runs (unit test).
@@ -73,9 +73,10 @@ Verify:
 
 - parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-ci-holds-the-merge-gate/epic-ci-holds-the-merge-gate.md, Requirements
 - capability — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/capabilities-pyforge-steward/capabilities-pyforge-steward.md, STEWRD-CAP-218
-- dream — docs/dreams/pyforge-steward.md, 2026-12-29
-- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md, Currency reconciliation — 2026-12-29 (gate flags)
+- dream — docs/dreams/pyforge-steward.md, 2026-12-30
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md, Currency reconciliation — 2026-12-30 (parallel-work amendments)
 
 ## Notes
 
 - Beyond the criteria: a meta-test holds each lane's declared inputs to the paths its tests read.
+- needs: doctor:96.4

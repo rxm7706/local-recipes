@@ -7,8 +7,9 @@ sources: [docs/dreams/pyforge-steward.md]
 companions: []
 after: []
 risk: medium
-refined: false
-updated: 2026-12-29
+refined: true
+surface: ["src/shared/packages/pyforge-steward/**", "scripts/**", "tests/scripts/**", "pixi.toml", ".github/workflows/**", "docs/governance/**", "docs/reference/skills-catalog.md", "docs/reference/library-llms-full.md", "docs/reference/bmad-estate-llms-full.md", "src/platform/config/flags.json", "src/platform/config/flag-overlays.json", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/test-architecture.md"]
+updated: 2026-12-30
 ---
 
 # Duplicate gates go, and the rest narrow (STEWRD-CAP-223)
@@ -20,6 +21,17 @@ Minted 2026-12-29 from the station Dream's entry of that date, "Every gate sits 
 ## Outcome
 
 Each rule has one check, and each check judges only what it needs.
+
+## Requirements
+
+- STEWRD-CAP-223: Steward shall remove duplicate and finished gates and narrow the gates that remain.
+
+## Story Coverage Matrix
+
+| Story | Slice | Requirements covered |
+| --- | --- | --- |
+| 246.1 | duplicate and finished gates go | STEWRD-CAP-223 |
+| 246.2 | remaining checks judge only what they need | STEWRD-CAP-223 |
 
 ## Done when
 
@@ -42,8 +54,10 @@ Each rule has one check, and each check judges only what it needs.
 - Decision: 2026-12-29 — STEWRD-CAP-223 declares the permanent flag `pyforge.steward.narrowed_gates`.
 - Decision: 2026-12-29 — the operator asked for epics for every phase and detailed Stories only for the flag groundwork and Phase 1. This epic stays at epic level until its phase is taken up.
 - Decision: 2026-12-29 — this epic waits on Epic 245 for the gate flags.
+- Decision: 2026-12-30 — this epic is pulled forward and no longer waits on Epic 245. Duplicate or finished gates go before gate switches.
+- Decision: 2026-12-30 — Stories 246.1 and 246.2 are minted for Wave 1.
 
-Planned scope, to be cut into Stories when the epic is refined:
+Stories:
 
 - platform_ci_test_requirements_check goes.
 - cap_citation_check folds into ad_citation_check, and older_skill_name_check folds into canonical_names_check.

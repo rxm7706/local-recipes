@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: doctor
-source_fingerprint: 3e0b56da3b55793c
+source_fingerprint: ffd2e46ba41c3ab5
 story_count: 278
-test_file_count: 159
+test_file_count: 160
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -22,10 +22,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
 - **Stories parsed:** 278
 - **Epics parsed:** 96
-- **Test files inventoried:** 159 under `src/shared/packages/pyforge-doctor/tests/`
+- **Test files inventoried:** 160 under `src/shared/packages/pyforge-doctor/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `3e0b56da3b55793c`
+- **Source fingerprint:** `ffd2e46ba41c3ab5`
 
 ## Risk Assessment
 
@@ -222,6 +222,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_ticket_trace.py` | unit | 83.11, 84.3 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_main_stub.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_models.py` | unit | 21.17, 56.3, 56.5, 83.11 |
+| `src/shared/packages/pyforge-doctor/tests/unit/test_permanent_flags_flag.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_prescribe_partition.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_prescribe_rank.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_prescribe_root_cause.py` | unit | none observed |
@@ -579,7 +580,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 96.1 | a permanent flag has no cleanup clock | none observed |
 | 96.2 | a story declares several flags and no new exemption | none observed |
 | 96.3 | flag registry checks derive from the registry | none observed |
-| 96.4 | each gate reads one timing flag from main | none observed |
+| 96.4 | each gate reads one on-or-off switch from main | none observed |
 
 ## Quality Gates
 

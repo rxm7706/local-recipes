@@ -369,9 +369,9 @@ pyforge-steward, converted from its v6 planning folder.
 - STEWRD-CAP-219: Steward shall let several preflights and worktrees run at once on one machine without sharing their resources.
 - STEWRD-CAP-220: Steward shall derive or split each shared registry that unrelated branches rewrite.
 - STEWRD-CAP-221: Steward shall keep planning records apart per entry and prove that parallel work lands without manual conflict repair.
-- STEWRD-CAP-222: Steward shall put every gate behind one timing flag read from the tip of main.
+- STEWRD-CAP-222: Steward shall put every gate behind one on-or-off switch read from the tip of main.
 - STEWRD-CAP-223: Steward shall remove duplicate and finished gates and narrow the gates that remain.
-- STEWRD-CAP-224: Steward shall run deferrable CI work after the merge and write its state to main through one workflow.
+- STEWRD-CAP-224: Steward shall run deferrable CI work after the merge and keep the done mark on the landing path.
 - PLTFRM-CAP-1: A cookiecutter-django service with FastAPI integration shall be the platform's one control plane, with `env()`-split settings and health endpoints wired to K8s probes.
 - PLTFRM-CAP-2: Langflow shall join as a pluggable Django application by Pattern A: ASGI mount forwarding `/api/v1/`, `/health` and `/langflow/`, with `langflow_schema` isolation and no local-disk state.
 - PLTFRM-CAP-3: DB-GPT shall integrate through the pattern pap:AD-17's per-engine config switch selects: Pattern A, ASGI-mounted in-process, by default, or Pattern B, a Celery-dispatched sidecar.

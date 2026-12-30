@@ -37,8 +37,8 @@ refine = true
 [[entry]]
 id = 4
 type = "story"
-title = "each gate reads one timing flag from main"
-description = "A gate registry maps each gate to one timing flag, and one reader returns that flag's value from main."
+title = "each gate reads one on-or-off switch from main"
+description = "A gate registry maps each gate to one binary on/off switch, and one reader returns that switch from main."
 verify = "registry: each row names one well-formed key; guild: a pyforge.guild.gate key"
 covers = ["DOCTOR-CAP-124"]
 after = [2, 3]

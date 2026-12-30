@@ -665,7 +665,7 @@ covers = ["DOCTOR-CAP-121"]
 id = 96
 slug = "epic-the-flag-rule-holds-permanent-and-gate-flags"
 title = "The flag rule holds permanent flags and gate flags (DOCTOR-CAP-124)"
-description = "A Story can declare several permanent flags, and any runner can read a gate's timing flag from main."
+description = "A Story can declare several permanent flags, and any runner can read a gate's on-or-off switch from main."
 covers = ["DOCTOR-CAP-124"]
 after = []
 

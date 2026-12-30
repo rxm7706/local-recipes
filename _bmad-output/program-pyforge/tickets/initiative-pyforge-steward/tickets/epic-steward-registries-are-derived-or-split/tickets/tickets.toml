@@ -1,0 +1,23 @@
+[[entry]]
+id = 1
+type = "story"
+title = "the capability id map and ledger stop being one shared rewrite"
+description = "Finishing a Story needs no id-map edit, and two capability mints touch different ledger files."
+verify = "map: finishing a Story needs no id-map edit; ledger: two mints touch different files"
+covers = ["STEWRD-CAP-220"]
+after = []
+hitl = false
+risk = "high"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "oracle, pixi pages and CI config stop being one shared rewrite"
+description = "A pixi task edit changes only pixi.toml, and two branches that change unrelated tests or CI jobs touch different registry files."
+verify = "pixi: a task edit changes only pixi.toml; ci: two CI job edits touch different registry files"
+covers = ["STEWRD-CAP-220"]
+after = [1]
+hitl = false
+risk = "high"
+refine = true

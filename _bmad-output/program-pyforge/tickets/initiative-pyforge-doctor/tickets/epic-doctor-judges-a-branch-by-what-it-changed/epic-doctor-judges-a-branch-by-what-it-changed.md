@@ -8,7 +8,7 @@ companions: []
 after: []
 risk: high
 refined: false
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # Doctor narrows its docs checks and runs fleet-wide checks after the merge (DOCTOR-CAP-122)
@@ -45,6 +45,7 @@ Two branches that change different files under one Spec merge cleanly, and no st
 - Decision: 2026-12-29 — the operator asked for epics for every phase and detailed Stories only for the flag groundwork and Phase 1. This epic stays at epic level until its phase is taken up.
 - Decision: 2026-12-29 — this epic waits on Epic 96 for the gate-flag reader.
 - Decision: 2026-12-29 — by the phase order of the steward Dream, this epic waits on steward Epic 241. Its Stories carry the matching needs lines when they are cut.
+- Decision: 2026-12-30 — leftover spec-surface stamp, sweep and reconcile scope is pruned. Stamping and the chain-currency sweep still go. No remaining work writes a stamp or a reconcile record.
 
 Planned scope, to be cut into Stories when the epic is refined:
 

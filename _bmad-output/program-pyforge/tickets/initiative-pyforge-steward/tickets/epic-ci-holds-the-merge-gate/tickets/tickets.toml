@@ -9,7 +9,7 @@ after = []
 hitl = true
 risk = "high"
 refine = true
-notes = ["needs: doctor:96.*"]
+notes = ["starts without the gate reader"]
 
 [[entry]]
 id = 2

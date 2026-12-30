@@ -1798,8 +1798,8 @@ after = []
 [[epic]]
 id = 245
 slug = "epic-every-gate-sits-behind-a-timing-flag"
-title = "Every gate sits behind a timing flag (STEWRD-CAP-222)"
-description = "The operator turns any gate on or off, or moves it after the merge, with one flag."
+title = "Every gate sits behind an on-or-off switch (STEWRD-CAP-222)"
+description = "The operator turns any gate on or off with one switch read from main."
 covers = ["STEWRD-CAP-222"]
 after = [{ epic = 241, needs = "the CI merge gate and the summary checks" }]
 
@@ -1809,7 +1809,7 @@ slug = "epic-duplicate-gates-go-and-the-rest-narrow"
 title = "Duplicate gates go, and the rest narrow (STEWRD-CAP-223)"
 description = "Each rule has one check, and each check judges only what it needs."
 covers = ["STEWRD-CAP-223"]
-after = [{ epic = 245, needs = "the gate flags" }]
+after = []
 
 [[epic]]
 id = 242
@@ -1825,15 +1825,15 @@ slug = "epic-steward-registries-are-derived-or-split"
 title = "Steward's shared registries are derived or split (STEWRD-CAP-220)"
 description = "Two branches that change unrelated capabilities, tests or CI jobs touch different registry files."
 covers = ["STEWRD-CAP-220"]
-after = [{ epic = 241, needs = "the CI merge gate and the summary jobs" }]
+after = []
 
 [[epic]]
 id = 247
 slug = "epic-deferrable-work-runs-after-the-merge"
 title = "Deferrable work runs after the merge (STEWRD-CAP-224)"
-description = "Work that can wait runs on main after the merge, and one workflow writes the state it produces."
+description = "Work that can wait runs on main after the merge, and the done mark stays on the landing path."
 covers = ["STEWRD-CAP-224"]
-after = [{ epic = 245, needs = "the timing flags" }]
+after = [{ epic = 245, needs = "the gate switches" }]
 
 [[epic]]
 id = 244

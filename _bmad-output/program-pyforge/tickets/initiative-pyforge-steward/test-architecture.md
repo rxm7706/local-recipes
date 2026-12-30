@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: 750a63f4f2903e99
-story_count: 1156
+source_fingerprint: c9c5c2dac88cf0e6
+story_count: 1160
 test_file_count: 218
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 1156
+- **Stories parsed:** 1160
 - **Epics parsed:** 247
 - **Test files inventoried:** 218 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `750a63f4f2903e99`
+- **Source fingerprint:** `c9c5c2dac88cf0e6`
 
 ## Risk Assessment
 
@@ -261,7 +261,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 238: Report provenance inside the namespace (follow-on) (pyforge-governed-analytics E13; GOVANL-CAP-13)
 - Epic 239: Run the product on a developer's computer (pyforge-governed-analytics E14; GOVANL-CAP-14)
 - Epic 241: CI holds the merge gate, and local preflight is the agent's choice (STEWRD-CAP-218)
-- Epic 245: Every gate sits behind a timing flag (STEWRD-CAP-222)
+- Epic 245: Every gate sits behind an on-or-off switch (STEWRD-CAP-222)
 - Epic 246: Duplicate gates go, and the rest narrow (STEWRD-CAP-223)
 - Epic 242: Several preflights and worktrees share one machine (STEWRD-CAP-219)
 - Epic 243: Steward's shared registries are derived or split (STEWRD-CAP-220)
@@ -1668,6 +1668,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 241.3 | CI enforcement replaces the preflight receipt step | none observed |
 | 241.4 | the pre-push hook honors the local preflight switch | none observed |
 | 241.5 | preflight reuses each lane by its inputs | none observed |
+| 243.1 | the capability id map and ledger stop being one shared rewrite | none observed |
+| 243.2 | oracle, pixi pages and CI config stop being one shared rewrite | none observed |
+| 246.1 | duplicate and finished gates go | none observed |
+| 246.2 | remaining checks judge only what they need | none observed |
 
 ## Quality Gates
 

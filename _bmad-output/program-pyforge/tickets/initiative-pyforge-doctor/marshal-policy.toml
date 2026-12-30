@@ -986,6 +986,7 @@ verify_commands = [
   "_bmad/custom/bmad-agent-po.toml",
   "_bmad/custom/bmad-agent-dev.toml",
   "_bmad/custom/bmad-tea.toml",
+  ".agents/skills/bmad-agent-po/**",
   "docs/governance/bmad-override-dispositions.toml",
   "scripts/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",

@@ -84,7 +84,7 @@ Marshal consults the FTFLAG-CAP-2 gate during dispatch preflight and refuses a s
 
 ## FTFLAG-CAP-5
 
-Per-environment overlays make "off in production" a value. Each flag carries its owner, story key, created date, ON-everywhere date and cleanup date in flagd `metadata`. Steward's `.steward/flags.json` folds into the one tree, fixing AD-11's review-blocking shape now. Success: There is one tree with per-environment values, and the FTFLAG-CAP-2 gate reads its metadata, including the 90-day clock. `sprint_ledger_query` evaluates through OpenFeature. *Stories: Steward's.* *(Amended 2026-12-29:)* once doctor Epic 96 lands, a permanent flag carries no cleanup date, a gate flag holds one timing value, and registry-derived checks replace the hand-kept flag tables.
+Per-environment overlays make "off in production" a value. Each flag carries its owner, story key, created date, ON-everywhere date and cleanup date in flagd `metadata`. Steward's `.steward/flags.json` folds into the one tree, fixing AD-11's review-blocking shape now. Success: There is one tree with per-environment values, and the FTFLAG-CAP-2 gate reads its metadata, including the 90-day clock. `sprint_ledger_query` evaluates through OpenFeature. *Stories: Steward's.* *(Amended 2026-12-29:)* once doctor Epic 96 lands, a permanent flag carries no cleanup date, a gate flag holds one timing value, and registry-derived checks replace the hand-kept flag tables. *(Amended 2026-12-30:)* a gate flag holds one binary on/off value, and GitHub workflow triggers decide when work runs.
 
 ## FTFLAG-CAP-6
 

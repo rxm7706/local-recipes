@@ -16383,3 +16383,15 @@ So:
 - **Dispatch narrows.** `pyforge.marshal.one_in_flight_per_station` turns off, `max_parallel` rises, verification runs the suite once and the drain lock is per station. Epic 146.
 
 Owner `spec-pyforge-marshal` (MARSHL-CAP-320; Epic 147).
+
+## 2026-12-30 — Marshal review modes become binary, and leftover stamp scope goes
+
+This is marshal's part of the eight decisions the operator approved on 2026-12-30, recorded on the steward Dream's entry of that date. Those decisions amend the 2026-12-29 parallel-work plan.
+
+So:
+
+- **Review modes are binary.** Protected surfaces and high-risk work review before merge. Low-risk work uses a lightweight review or none. Deferred and batched pending-state clocks go. Epic 147.
+- **The done mark stays on the existing landing path.** Epic 145 no longer moves finalize to a post-merge GitHub App writer.
+- **Leftover spec-surface stamp, sweep and reconcile scope is pruned** from Epic 145. Marshal's stamping still goes; no remaining work writes a stamp or a reconcile record.
+
+Owner `spec-pyforge-marshal` (MARSHL-CAP-318 and MARSHL-CAP-320; Epics 145 and 147).

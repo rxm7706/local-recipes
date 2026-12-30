@@ -11,7 +11,7 @@ risk: high
 flag:
   key: pyforge.steward.gate.summary_checks
   provider: openfeature-file
-  default: {production: pr, staging: pr, dev: pr}
+  default: {production: on, staging: on, dev: on}
   scope: global
   fallback: "each workflow reports its jobs as before"
   cleanup: permanent, no cleanup clock (decision 1 of 2026-12-29)
@@ -35,8 +35,6 @@ A required check that never reports blocks every merge, so this is high risk.
 - **STEWRD-CAP-218 — failure:** IF a suite job of a workflow fails or is cancelled, THEN that workflow's summary check shall fail.
 - **STEWRD-CAP-218 — ruleset:** The tracked required-checks ruleset shall list each summary check beside `detectors` and `lint-types`.
 - **STEWRD-CAP-218 — selection:** `pr-preflight` shall select the same lanes for a diff as it did before the summary checks existed.
-- **STEWRD-CAP-218 — flagged off:** WHEN a suite job is skipped by its gate flag, the summary check shall treat that job as skipped.
-- **STEWRD-CAP-218 — listed:** WHEN a suite job is skipped by its gate flag, the summary check shall name that job.
 
 ## Invariants & Boundaries
 
@@ -53,8 +51,6 @@ A required check that never reports blocks every merge, so this is high risk.
 | STEWRD-CAP-218 failure | a failed or cancelled suite job | the summary check fails | unit test of the summary step |
 | STEWRD-CAP-218 ruleset | the tracked ruleset | it lists every summary check | meta-test |
 | STEWRD-CAP-218 selection | fixture diffs | the same lanes as before | unit test of lane selection |
-| STEWRD-CAP-218 flagged off | a suite job skipped by its flag | the summary check passes | unit test of the summary step |
-| STEWRD-CAP-218 listed | a suite job skipped by its flag | the summary names that job | unit test of the summary step |
 | STEWRD-CAP-218 flag states | `pyforge.steward.gate.summary_checks` in each of its states | each state behaves as declared | `src/shared/packages/pyforge-steward/tests/unit/test_summary_checks_flag.py` |
 
 Verify:
@@ -65,20 +61,18 @@ Verify:
 - STEWRD-CAP-218 failure: given a failed or cancelled suite job, the summary check fails (unit test of the summary step).
 - STEWRD-CAP-218 ruleset: given the tracked ruleset, it lists every summary check (meta-test).
 - STEWRD-CAP-218 selection: given fixture diffs, the same lanes as before (unit test of lane selection).
-- STEWRD-CAP-218 flagged off: given a suite job skipped by its flag, the summary check passes (unit test of the summary step).
-- STEWRD-CAP-218 listed: given a suite job skipped by its flag, the summary names that job (unit test of the summary step).
 - STEWRD-CAP-218 flag states: `src/shared/packages/pyforge-steward/tests/unit/test_summary_checks_flag.py` runs `pyforge.steward.gate.summary_checks` in each of its states.
 
 ## References
 
 - parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-ci-holds-the-merge-gate/epic-ci-holds-the-merge-gate.md, Requirements
 - capability — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/capabilities-pyforge-steward/capabilities-pyforge-steward.md, STEWRD-CAP-218
-- dream — docs/dreams/pyforge-steward.md, 2026-12-29
-- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md, Currency reconciliation — 2026-12-29 (gate flags)
+- dream — docs/dreams/pyforge-steward.md, 2026-12-30
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md, Currency reconciliation — 2026-12-30 (parallel-work amendments)
 
 ## Notes
 
 - Operator act: after the summary checks report on a pull request, the operator applies the updated ruleset on GitHub. The live rules on main then list each summary check. The ruleset check compares the live ruleset with the tracked document, so the operator's act and this change land together.
 - The six workflows are cfe-regression-net, pages, pyforge-pip-install, pyforge-station-tests, marshal-local-recipes-seed-oracle and platform-ci.
 - Beyond the criteria: before the operator applies the ruleset, read the summary checks of one pull request that touches no suite path.
-- needs: doctor:96.*
+- Decision: 2026-12-30 — this Story starts without the gate reader. Summary checks treat a skipped suite job as skipped once rewritten doctor Story 96.4 lands; this Story does not wait on that reader.

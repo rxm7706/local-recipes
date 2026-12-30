@@ -9,7 +9,6 @@ after = []
 hitl = false
 risk = "medium"
 refine = true
-notes = ["needs: doctor:96.*"]
 
 [[entry]]
 id = 2
@@ -21,4 +20,17 @@ covers = ["SCRIBE-CAP-52"]
 after = [1]
 hitl = false
 risk = "low"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "the instructions name the gate switches"
+description = "AGENTS.md and the invariants card say that each gate sits behind a binary on/off switch and that workflow triggers decide when work runs."
+verify = "flags: the gate switches are described; triggers: the workflow triggers are named"
+covers = ["SCRIBE-CAP-52"]
+after = [1]
+hitl = false
+risk = "medium"
+notes = ["needs: doctor:96.4"]
 refine = true
