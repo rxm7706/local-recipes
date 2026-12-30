@@ -108,8 +108,7 @@ def test_workspace_clean_keeps_earlier_reach_when_the_flag_is_off(
     assert [row["slug"] for row in result["archived"]] == ["dirty-off"]
 
 
-def test_a_missing_preflight_budget_row_is_allowed(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr("pyforge.steward.preflight_budget.remaining_checks_narrowed", lambda: True)
+def test_a_missing_preflight_budget_row_is_allowed(tmp_path: Path) -> None:
     budgets = tmp_path / "docs/governance/preflight-budgets.toml"
     budgets.parent.mkdir(parents=True)
     budgets.write_text(

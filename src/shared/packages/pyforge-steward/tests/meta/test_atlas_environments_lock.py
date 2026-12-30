@@ -101,7 +101,13 @@ def _atlas_environments() -> list[str]:
 @functools.cache
 def _locked() -> dict[str, dict[str, dict[str, list[tuple[int, ...]]]]]:
     """``{environment: {platform: {package: [locked versions]}}}`` for the three libraries."""
-    head = (_repo_root() / "pixi.lock").read_text(encoding="utf-8").split("\npackages:\n", 1)[0]
+    lock_root = _repo_root()
+    if not (lock_root / "pixi.lock").is_file():
+        for candidate in Path(__file__).resolve().parents:
+            if (candidate / "pixi.lock").is_file() and (candidate / "pixi.toml").is_file():
+                lock_root = candidate
+                break
+    head = (lock_root / "pixi.lock").read_text(encoding="utf-8").split("\npackages:\n", 1)[0]
     records = {
         package: re.compile(rf"/{re.escape(package)}-(\d+(?:\.\d+)*)-[^-/]+\.conda$") for package in REQUIREMENT_FLOORS
     }
