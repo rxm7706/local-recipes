@@ -24,7 +24,7 @@ name: Detectors
 # observation plane yet — see archive/docs/dreams/fidelity-enforcement.md. Their absence
 # here is that gap, surfacing as a deployment constraint.
 #
-# ADVISORY, NOT BLOCKING — operator decision 2026-07-31 — WITH SCOPED
+# ADVISORY, NOT BLOCKING — operator decision 2026-07-31 — WITH THREE SCOPED
 # EXCEPTIONS, each a dedicated blocking step below whose exit code stands.
 # mason Story 54.1 removed the finished CFE rebuild guard blocking step.
 # (2) Operator ruling 2026-09-14 (DW-VOCAB-2026-09-14-16): Doctor's

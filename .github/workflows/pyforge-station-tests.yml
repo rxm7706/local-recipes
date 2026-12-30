@@ -505,7 +505,11 @@ jobs:
             docs/how-to/feedstock-platform-expansion.md
             docs/reference/agent-instruction-notes.md
             recipes/click-help-colors
+            .github/workflows/detectors.yml
+            scripts
             scripts/cfe_rebuild_guard_check.py
+            scripts/detectors.py
+            scripts/mason_cfe_surface_check.py
             src/platform
             src/shared/packages/django-mason
             src/shared/packages/django-pyforge/src/django_pyforge/assertion/client.py

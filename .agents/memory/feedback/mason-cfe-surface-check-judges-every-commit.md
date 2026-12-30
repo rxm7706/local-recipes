@@ -11,4 +11,4 @@ mason Story 54.1 retired `scripts/mason_cfe_surface_check.py` from detectors-ci 
 
 **How to apply:** keep mason's seam tests; a planted fork of the wrapped skill must still fail them. Do not put `mason_cfe_surface_check` back into detectors-ci.
 
-Enforcement: detector — detectors-ci
+Enforcement: detector — src/shared/packages/pyforge-mason/tests/meta/test_finished_cfe_history_checks_go.py
