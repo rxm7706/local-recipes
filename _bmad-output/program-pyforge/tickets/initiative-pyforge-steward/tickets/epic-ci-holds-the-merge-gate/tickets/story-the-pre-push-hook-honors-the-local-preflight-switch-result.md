@@ -1,7 +1,7 @@
 ---
 title: "the pre-push hook honors the local preflight switch"
 ticket: 4
-status: built
+status: done
 interactive: false
 review: none
 baseline_revision: "80a0d421d89cdf48d7d8f56d01f8860f61cbdf78"

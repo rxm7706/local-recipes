@@ -1,7 +1,7 @@
 ---
 title: "CI enforcement replaces the preflight receipt step"
 ticket: 3
-status: built
+status: done
 interactive: false
 review: none
 baseline_revision: "5be6f5a10ad050806f9f590e24cea76e3ffada19"

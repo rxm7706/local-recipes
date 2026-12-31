@@ -1,7 +1,7 @@
 ---
 title: "flag registry checks derive from the registry"
 ticket: 3
-status: built
+status: done
 baseline_revision: "aefb32e756acb4d51bf758e451b6fe3a418d37d8"
 ---
 

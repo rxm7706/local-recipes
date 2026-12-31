@@ -1,6 +1,6 @@
 handle: Doctor shall let the flag rule hold permanent flags, several keys per Story
   and one on-or-off switch per gate.
-marker: (ready 2026-12-29)
+marker: (shipped 2026-12-31)
 cited_as:
 - spec-pyforge-doctor CAP-124
 - spec-pyforge-doctor:CAP-124
