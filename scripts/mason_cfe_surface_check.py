@@ -51,10 +51,40 @@ of cleanliness).
 """
 from __future__ import annotations
 
-# Registry declaration — see scripts/detectors.py. `repo`: reads tracked
-# commit history only — runs identically in CI and locally, no local-only
-# state.
-DETECTOR = {"scope": "repo"}
+# Story 54.1 (MASON-CAP-39): this finished history check no longer runs in
+# detectors-ci or CI. DETECTOR = None opts the residual CLI out of the
+# registry (scripts/detectors.py). Mason's seam tests stay.
+DETECTOR = None
+
+# Permanent gate key (MASON-CAP-39). Residual CLI stays callable; detectors-ci
+# no longer runs this check. ON skips the scan; OFF is the fallback and the
+# finished check still runs. Epic 245 later puts mason's seam tests behind it.
+CFE_SEAM_FLAG = "pyforge.mason.gate.cfe_seam"
+
+
+def _cfe_seam_on() -> bool:
+    """True when the residual CLI should skip: the gate is on.
+
+    A missing flag reader is the fallback, so the finished check still runs.
+    """
+    try:
+        from pyforge.core.flags import read_boolean
+    except ImportError:
+        return False
+    return read_boolean(CFE_SEAM_FLAG, True)
+
+
+def _skip_finished_check(as_json: bool) -> int:
+    if as_json:
+        print(json.dumps({
+            "skipped": True,
+            "flag": CFE_SEAM_FLAG,
+            "commits_scanned": None,
+            "findings": [],
+        }))
+    else:
+        print(f"mason-cfe-surface-check: skipped — {CFE_SEAM_FLAG} is on")
+    return 0
 
 import argparse
 import importlib.util
@@ -283,6 +313,9 @@ def main() -> int:
         description=__doc__.split("\n")[0])
     ap.add_argument("--json", action="store_true", help="machine-readable output")
     args = ap.parse_args()
+
+    if _cfe_seam_on():
+        return _skip_finished_check(args.json)
 
     shas = mason_commits(ROOT)
     if shas is None:
