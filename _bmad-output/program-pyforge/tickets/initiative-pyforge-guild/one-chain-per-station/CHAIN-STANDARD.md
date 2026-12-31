@@ -324,10 +324,11 @@ A planning artifact never waits on code to conform.
 8. `dream-chain`, `dreams-hygiene`, `chain-completeness`, `spec-surface`,
    `story-status`, `ledger-regression`, `status-body-consistency`,
    `chain-sprawl`, `deferred-work`, `bmad-drift` — all green on the PR head,
-   **proved by a local `detectors-ci` run**: the repo-scope sweep of the CI
-   `detectors` job is advisory (findings print as warnings, that step exits 0)
-   and later steps of the job block on a few named detectors, so a green check
-   is not evidence for the rest (pilot lesson 17).
+   **proved by a local `detectors-ci` run**. CI's Detectors sweep is the merge
+   enforcement (steward Story 241.3): a finding or a detector that could not
+   run fails the Detectors job. Dedicated blocking steps still re-run the
+   sources earlier rulings named. A green full `pr-preflight` and its
+   receipt, the GitHub commit status `preflight-full`, are optional local evidence (pilot lesson 17).
 9. An entry in the steward initiative's `.memlog.md`, which holds
    `spec-foundry-regenerate-not-fold`'s memlog since the move, naming the
    folded Spec (CHNSTN-CAP-7), before the *next* station begins.

@@ -2410,6 +2410,19 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "Story 243.1: derived_map_rows, live_caps and live_specs read the initiative tickets, the assembled id "
             "map and each capability's own map and ledger file from the root",
         ),
+        # Story 241.3 (STEWRD-CAP-218): the Detectors workflow, pixi lanes and CI surface registry
+        # are read from the root the test hands to preflight.
+        "src/shared/packages/pyforge-steward/tests/meta/test_ci_enforcement_replaces_receipt.py": (
+            (
+                ".github/workflows/detectors.yml",
+                ".github/workflows/**",
+                "pixi.toml",
+                "docs/governance/ci-surfaces.yaml",
+                "docs/governance/ci-surfaces/**",
+            ),
+            "Story 241.3: the receipt-step meta-test reads detectors.yml, pixi.toml lanes and the CI "
+            "surface registry from the repo root",
+        ),
         # Story 243.2 (STEWRD-CAP-220): derived_oracle_rows and the split registry folders over this checkout.
         "src/shared/packages/pyforge-steward/tests/meta/test_shared_registries_live.py": (
             (

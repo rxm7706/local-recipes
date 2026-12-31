@@ -220,4 +220,5 @@ _FLAG_GATE_KEYS = (
     "pyforge.steward.derived_registries",
     "pyforge.steward.gate.summary_checks",
     "pyforge.steward.gate.prove_rows",
+    "pyforge.steward.gate.detectors_sweep",
 )

@@ -381,8 +381,9 @@ def test_the_detectors_job_fetches_the_branch_heads_before_the_id_mint_collision
     step = steps[gates[0]]
     assert "DOCTOR-CAP-110" in step.get("name", "")
     assert "continue-on-error" not in step and "if" not in step and "|| true" not in runs[gates[0]]
-    # The receipt step stays the job's last (steward Story 156.2), and the fetch and the gate come before it.
-    assert gates[0] < len(steps) - 1 and runs[-1] == "python3 scripts/preflight_receipt_check.py"
+    # Story 241.3: the receipt step is gone; the fetch and the gate still run, and prove-rows is last on a pull request.
+    assert gates[0] < len(steps) - 1
+    assert "python3 scripts/preflight_receipt_check.py" not in runs
 
 
 def test_the_detectors_job_checks_out_the_full_history_the_id_mint_collision_reads_need():

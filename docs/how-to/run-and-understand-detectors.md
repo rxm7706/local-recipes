@@ -27,7 +27,7 @@ The `pyforge doctor` CLI is a separate front door, for pre-flight checks and fee
 
 ## Running the Detectors
 
-The detector registry is `scripts/detectors.py`. While `pyforge.steward.narrowed_gates` is on, discovery skips `platform_ci_test_requirements_check`, `cap_citation_check` and `older_skill_name_check`; the citation and skill-name checks now run through `ad_citation_check` and `canonical_names_check`. Run it through its pixi tasks in the `pyforge-guild` environment (the session default), which carries the `pyforge.doctor` sources the registry threads in:
+The detector registry is `scripts/detectors.py`. While `pyforge.steward.narrowed_gates` is on, discovery skips `platform_ci_test_requirements_check`, `cap_citation_check` and `older_skill_name_check`; the citation and skill-name checks now run through `ad_citation_check` and `canonical_names_check`. A detector whose `pyforge.<owner>.gate.<name>` switch is `off` on `origin/main` (the pull request's base in CI) is listed as skipped and is not run, so a branch cannot turn a detector off only in its own working tree (steward Story 241.3). Run it through its pixi tasks in the `pyforge-guild` environment (the session default), which carries the `pyforge.doctor` sources the registry threads in:
 
 ```bash
 pixi run -e pyforge-guild detectors          # every detector, repo + runtime scope
@@ -37,7 +37,7 @@ pixi run -e pyforge-guild detectors -- --json   # machine-readable rows
 pixi run -e pyforge-guild detectors -- --jobs auto   # run script detectors in parallel
 ```
 
-In CI (`.github/workflows/detectors.yml`) the sweep itself is advisory: its findings are annotations and the step exits `0`. Four steps block on their own, each re-running one check after the sweep with its exit code standing, by an operator ruling: Doctor's `ledger-regression`, and, since ruling D1 of 2026-11-29, Doctor's `deferred-work` (a resolution line carries its evidence) and `hunk-survival` (a resolved row's fix survives the branch), which the step runs with `--fail-unevaluable` so that a range it cannot read fails the step instead of passing on a warning (doctor Story 78.2), and Doctor's `burn-down-audit` (a burn-down story reads `done` only with its independent audit written, doctor Story 78.3). [How to run a deferral burn-down](run-a-deferral-burn-down.md) uses the last three. After them the gates below block the same way. On a pull request a last step, run after all of those, blocks until the head carries the full preflight's receipt (`scripts/preflight_receipt_check.py`, ruling D3 of 2026-11-29); step 6 of the same burn-down page says how the receipt is posted, and a pull request that touches only `recipes/` needs none.
+In CI (`.github/workflows/detectors.yml`) the repo-scope sweep is blocking (steward Story 241.3): a finding or a detector that could not run fails the Detectors job. Behind `pyforge.steward.gate.detectors_sweep`, off records the skipped sweep and the job passes. Four steps still block on their own, each re-running one check after the sweep with its exit code standing, by an operator ruling: Doctor's `ledger-regression`, and, since ruling D1 of 2026-11-29, Doctor's `deferred-work` (a resolution line carries its evidence) and `hunk-survival` (a resolved row's fix survives the branch), which the step runs with `--fail-unevaluable` so that a range it cannot read fails the step instead of passing on a warning (doctor Story 78.2), and Doctor's `burn-down-audit` (a burn-down story reads `done` only with its independent audit written, doctor Story 78.3). [How to run a deferral burn-down](run-a-deferral-burn-down.md) uses the last three. After them the gates below block the same way. The full preflight's receipt stays optional evidence: a green full run still posts `pyforge/preflight-full`, and the Detectors job no longer waits for it.
 
 Two Doctor sources are gates since doctor Stories 84.3 and 84.4 (operator ruling (au) of 2026-12-07, DOCTOR-CAP-107):
 `ticket-trace` (v7's coverage trace and the ticket tree's flags, per initiative) and `spec-lint` (v7's specification
@@ -111,7 +111,7 @@ The detector registry adheres strictly to a three-tier exit code system:
 
 | Exit Code | Status | Meaning |
 |-----------|--------|---------|
-| `0` | **Pass** | Every selected detector ran and passed, ran and measured nothing (`unmeasured`, below), or failed only as an `advisory` source (below). |
+| `0` | **Pass** | Every selected detector ran and passed, ran and measured nothing (`unmeasured`, below), failed only as an `advisory` source (below), or was listed as `skipped` because its gate switch is `off` on `origin/main` (the pull request's base in CI; steward Story 241.3). |
 | `1` | **FINDINGS** | At least one detector reported a violation of an invariant. |
 | `2` | **UNKNOWN** | At least one detector **could not run** (e.g., timed out, threw an exception, or a dependency like `pyforge.doctor` was unimportable), and no detector reported findings. |
 

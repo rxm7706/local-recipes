@@ -9,7 +9,7 @@ sources:
   - docs/governance/guild-roster.json
   - src/shared/packages/pyforge-core/src/pyforge/core/exit_domains.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/errors.py
-verified: 2026-12-30
+verified: 2026-12-31
 ---
 
 # The judgement vocabulary — what each word means, positively
@@ -111,8 +111,8 @@ the declaration. Mason, herald, steward, scribe and atlas have no verdict module
 numbers, and a meta-test in its own suite (`test_exit_codes_match_the_exit_declaration.py`) fails when
 one differs from its declared domain (steward Story 142.1). Read a code in the domain of the surface that produced it, never another's.
 
-**The aggregator's five row words.** `scripts/detectors.py` reads each row as `pass`,
-`FINDINGS` (exit `1`), `unknown` (could not run, exit `2`), **`unmeasured`** or **`advisory`**. A Doctor row is
+**The aggregator's row words.** `scripts/detectors.py` reads each row as `pass`,
+`FINDINGS` (exit `1`), `unknown` (could not run, exit `2`), **`unmeasured`**, **`advisory`** or **`skipped`**. A detector whose gate switch is `off` on `origin/main` (the pull request's base in CI) is listed as `skipped` and is not run (steward Story 241.3); a skipped row does not fail the run. A Doctor row is
 `unmeasured` when the source ran but measured nothing: its findings hold no `fail` and every one
 is a gather failure (`is_gather_failure` in Doctor's `models.py`: a cannot-evaluate `warn` with
 evidence `unevaluable: true`, a `degrade_on_exception` `warn`, the atlas sentinel). `unmeasured`

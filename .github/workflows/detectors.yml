@@ -24,50 +24,16 @@ name: Detectors
 # observation plane yet — see archive/docs/dreams/fidelity-enforcement.md. Their absence
 # here is that gap, surfacing as a deployment constraint.
 #
-# ADVISORY, NOT BLOCKING — operator decision 2026-07-31 — WITH THREE SCOPED
-# EXCEPTIONS, each a dedicated blocking step below whose exit code stands.
-# mason Story 54.1 removed the finished CFE rebuild guard blocking step.
-# (2) Operator ruling 2026-09-14 (DW-VOCAB-2026-09-14-16): Doctor's
-# durability verdict on Marshal's row — `ledger-regression`. Charter §6 makes
-# Doctor the judge of Marshal so Marshal never grades itself, and §5 assumes
-# the judge's verdict is the one with force; but this sweep was advisory while
-# marshal's own coverage gate (coverage-gates.yml) blocks, so the judge
-# annotated and the judged station's gate red the PR. The ruling reverses that
-# for exactly ONE row, not fleet-wide. (3) Operator ruling D1 of 2026-11-29
-# (the harness-parity and burn-down-gates effort, steward Story 155.1): the
-# deferral burn-down of PR #2460 wrote 365 resolution lines that cite nothing
-# and reverted fixes while their rows stayed resolved, and every gate it met
-# was local and skippable. Three Doctor sources block on every pull request:
-# `deferred-work` (a resolution line carries its verdict's evidence, doctor
-# Story 77.1), `hunk-survival` (a resolved row's fix survives the branch and a
-# test-only row touches only tests, doctor Story 77.2) and `burn-down-audit` (a
-# burn-down story reads done only with its independent audit written, doctor
-# Story 78.3). (4) Operator ruling
-# D3 of 2026-11-29 (steward Story 156.2): the job's last step waits for the
-# full preflight's receipt, the `pyforge/preflight-full` commit status, on the
-# pull request's head. Two more Doctor sources block, each from the day its count is
-# zero (doctor Stories 84.3 and 84.4, DOCTOR-CAP-107, operator ruling (au) of 2026-12-07):
-# `ticket-trace` (no coverage gap in any initiative) and `spec-lint` (no finding of
-# v7's specification linter in a ticket file), steps that follow the three of (3). One more Doctor source blocks
-# (doctor Story 86.1, DOCTOR-CAP-110, operator ruling (ek) of 2026-12-19, principle P5): `id-mint-collision` (no
-# capability, requirement, Epic or Story id that this branch adds is held with other text by another branch), after the
-# fetch of the remote's branch heads that precedes it.
-# Every other
-# detector's findings still surface as GitHub warning annotations and a job
-# summary; the advisory sweep itself always succeeds, so their findings never
-# block a merge.
-#
-# State that plainly rather than letting the green tick imply more than it means:
-# this is FAST FEEDBACK, not a gate. archive/docs/dreams/fidelity-enforcement.md holds
-# that "a contract that nothing can fail against is a plan", and by its own test
-# an advisory check is the weaker thing. It is still a large step up from what
-# preceded it — nothing ran these at all, and PR #170 merged a real
-# spec_surface_check break unnoticed — but it is deliberately short of a gate,
-# and the Dream records that as an open decision rather than a settled one.
-#
-# To make it gate later: delete the `|| true`, drop the annotation plumbing, and
-# let the runner's exit code stand (0 pass · 1 findings · 2 could-not-run — 2
-# being "could not look", which must never read as success).
+# BLOCKING SWEEP — steward Story 241.3 (STEWRD-CAP-218). The repo-scope detector
+# sweep fails this job when it does not exit 0. Dedicated blocking steps still
+# re-run the sources earlier rulings named, and their exit codes stand:
+# ledger-regression (ruling 2026-09-14), deferred-work / hunk-survival / burn-down-audit
+# (Operator ruling D1 of 2026-11-29), ticket-trace and spec-lint (DOCTOR-CAP-107), and
+# id-mint-collision (DOCTOR-CAP-110). Story 241.2 runs prove-rows on a pull
+# request. The preflight receipt is optional evidence: a green full pr-preflight
+# still posts pyforge/preflight-full, and this job no longer waits for it.
+# Behind pyforge.steward.gate.detectors_sweep: off records the skipped sweep and
+# the job passes.
 
 on:
   pull_request:
@@ -172,12 +138,9 @@ jobs:
     # render: python scripts/ci_surface_gates.py --render
     if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_DETECTORS != 'true') }}
     runs-on: ubuntu-latest
-    # 12 minutes of detectors plus the receipt step's bounded wait (PREFLIGHT_RECEIPT_WAIT, 600 s; Story 156.2).
     timeout-minutes: 25
-    # statuses: read lets the last step read the pull request head's commit statuses (the preflight receipt).
     permissions:
       contents: read
-      statuses: read
     steps:
       - uses: actions/checkout@v7
         with:
@@ -254,33 +217,13 @@ jobs:
         run: ${{ steps.py.outputs.cmd }} scripts/detectors.py --list || true
 
       - name: Run repo-scope detectors
+        env:
+          GITHUB_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          GITHUB_BASE_REF: ${{ github.event.pull_request.base.ref }}
         run: |
-          set +e
-          ${{ steps.py.outputs.cmd }} scripts/detectors.py --scope repo --jobs auto 2>&1 | tee detectors.out
-          rc=${PIPESTATUS[0]}
-          set -e
-
-          {
-            echo "## Detectors — repo scope"
-            echo
-            echo '```'
-            sed -n '1,40p' detectors.out
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
-
-          # One annotation per detector that reported, so findings are visible on
-          # the PR without opening the log. Advisory: the step still exits 0.
-          grep -E '^\s+(✗|\?) ' detectors.out | while read -r line; do
-            echo "::warning title=Detector::${line}"
-          done || true
-
-          case "$rc" in
-            0) echo "All repo-scope detectors passed." ;;
-            1) echo "::warning title=Detectors::Findings reported (advisory — not blocking). See the job summary." ;;
-            2) echo "::warning title=Detectors::A detector COULD NOT RUN — unknown, not green. See the job summary." ;;
-            *) echo "::warning title=Detectors::Runner exited ${rc}." ;;
-          esac
-          exit 0
+          set -euo pipefail
+          pixi install --frozen -e pyforge-guild
+          pixi run --frozen -e pyforge-guild python -m pyforge.steward.detectors_sweep_gate
 
       # Operator ruling 2026-09-14 (DW-VOCAB-2026-09-14-16, the inverted force
       # ratio): Doctor's durability verdict on Marshal's row is blocking. Same
@@ -397,28 +340,3 @@ jobs:
             done <<< "$row_envs"
           fi
           pixi run --frozen -e pyforge-guild python -m pyforge.steward.prove_rows_gate
-
-      # Operator ruling D3 of 2026-11-29 (steward Story 156.2,
-      # STEWRD-CAP-159): a pull request's head carries the full preflight's receipt. A full
-      # `pr-preflight` that exits 0 on a clean tree posts the commit status
-      # `pyforge/preflight-full` on the exact HEAD it ran; the pre-push hook runs it
-      # before the push, so a detached waiter posts once the push lands. This step
-      # runs LAST, waits up to PREFLIGHT_RECEIPT_WAIT seconds for that status on
-      # pull_request.head.sha (never the merge ref), passes at once on a
-      # recipes-only diff, and exits 1 at the bound. A receipt posted later needs
-      # `gh run rerun <run-id> --failed --repo rxm7706/local-recipes`. Story 157.3
-      # (CAP-159): only a description of the receipt's shape counts, `pr-preflight
-      # full run <run_id> head <that head> lanes <n> proved <k> unjudged <m>`; any
-      # other success status of the context is quoted in a ::warning::. Story 71.15
-      # (CAP-159, ruling (co)): the script takes the context from the event's
-      # pull_request.base.ref, the pull request's own base -- a PR into main needs
-      # `pyforge/preflight-full` (a run against main); a PR into another branch
-      # takes `pyforge/preflight-full:<that branch>` (a run with
-      # PYFORGE_PREFLIGHT_BASE set to it) or the main one. A base-qualified receipt
-      # never satisfies a PR into main. No env of this step names the base.
-      - name: The pull request's head carries the full preflight's receipt (blocking — ruling D3, 2026-11-29)
-        if: github.event_name == 'pull_request'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PREFLIGHT_RECEIPT_WAIT: "600"
-        run: python3 scripts/preflight_receipt_check.py

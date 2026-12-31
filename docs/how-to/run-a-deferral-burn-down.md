@@ -6,7 +6,7 @@ sources:
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_receipt.py
-  - scripts/preflight_receipt_check.py
+  - .github/workflows/detectors.yml
   - docs/governance/machine-readiness.yaml
   - AGENTS.md
 verified: 2026-12-31
@@ -178,21 +178,17 @@ The pre-push hook runs `pr-preflight`. Never push with `PYFORGE_PREFLIGHT_SKIP=1
 pixi run -e pyforge-guild pyforge steward preflight verify-deferred
 ```
 
-Push with the full scope (`PYFORGE_PREFLIGHT_SCOPE=full`) from a clean tree; the hook already runs the full scope for every push ([How to run and read pr-preflight](run-and-read-pr-preflight.md) § *Let the hook run it on push*). A full run that exits `0` posts its receipt, the commit status `pyforge/preflight-full`, on the exact commit it ran. The Detectors job's last step waits up to 10 minutes for that status on the pull request's head and fails without it; a pull request that touches only `recipes/` needs none. The pre-push run starts before the push, so it posts through a background waiter once the push lands. If the push outran it, post the recorded receipt by hand, then re-run the failed job:
+Push with the full scope (`PYFORGE_PREFLIGHT_SCOPE=full`) from a clean tree; the hook already runs the full scope for every push ([How to run and read pr-preflight](run-and-read-pr-preflight.md) § *Let the hook run it on push*). A full run that exits `0` still posts its receipt, the commit status `pyforge/preflight-full`, on the exact commit it ran. The receipt is optional local evidence (steward Story 241.3): the Detectors job no longer waits for it, and a pull request with green CI and no receipt can merge. The pre-push run starts before the push, so it posts through a background waiter once the push lands. If the push outran it, post the recorded receipt by hand:
 
 ```bash
 pixi run -e pyforge-guild pyforge steward preflight receipt post --sha "$(git rev-parse HEAD)" --wait 300
 ```
 
-```bash
-gh run rerun <run-id> --failed --repo rxm7706/local-recipes
-```
-
 The post needs a `gh` account that can push to the repository: `steward init` checks it as the row `gh-status-write`. Exit `2` from `receipt post` means no green full run recorded that commit, and nothing was posted.
 
-The receipt names its run. Its description has one shape: `pr-preflight full run <run_id> head <sha> lanes <n> proved <k> unjudged <m>`. The run id is the journal run that earned it, and the two counts come from that run's `preflight-prove-rows` report. The recorded receipt names the run and the worktree whose journal holds it. `receipt post` posts only when that worktree's `.steward/preflight-runs.jsonl` shows the run green, full scope, on that commit, on a tree that was clean and did not move while it ran, with the prove-rows lane `ok`: a run the preflight would itself have posted for. Any other record, one of the old shape included, exits `2`. A record written by hand that names such a run is the same as the genuine one. Run the full preflight again on a clean tree at that commit. The Detectors step counts only a status of that shape whose `head` is the pull request's head, and quotes any other `success` status of the context in a warning.
+The receipt names its run. Its description has one shape: `pr-preflight full run <run_id> head <sha> lanes <n> proved <k> unjudged <m>`. The run id is the journal run that earned it, and the two counts come from that run's `preflight-prove-rows` report. The recorded receipt names the run and the worktree whose journal holds it. `receipt post` posts only when that worktree's `.steward/preflight-runs.jsonl` shows the run green, full scope, on that commit, on a tree that was clean and did not move while it ran, with the prove-rows lane `ok`: a run the preflight would itself have posted for. Any other record, one of the old shape included, exits `2`. A record written by hand that names such a run is the same as the genuine one. Run the full preflight again on a clean tree at that commit.
 
-What the check proves, plainly: the shape is no secret, and CI cannot read your local journal. It stops a session's hand-made status, an old-shape receipt and a description copied from another commit. It does not stop a person who types a valid one with a token that can post statuses.
+The receipt's shape is no secret, and CI no longer reads it. The session hook still denies a hand-posted status, and `receipt post` still refuses a SHA no green full run recorded.
 
 The session hook denies the two session routes around the receipt:
 
@@ -249,7 +245,7 @@ pixi run -e pyforge-guild burn-down-audit-check
 
 ### 8. Meet the merge bar
 
-The merge bar is `AGENTS.md`'s: one full `pr-preflight` exit `0` on HEAD (§ *Running and verifying*), then the independent review. In CI, the Detectors workflow blocks on `deferred-work`, `hunk-survival` and `burn-down-audit` for every pull request, and on the `pyforge/preflight-full` receipt for every pull request that touches a path outside `recipes/`.
+CI's Detectors sweep is the merge enforcement (steward Story 241.3): a finding or a detector that could not run fails the Detectors job. The Detectors workflow still blocks on `deferred-work`, `hunk-survival` and `burn-down-audit` for every pull request. A green full `pr-preflight` and its `pyforge/preflight-full` receipt are optional local evidence. The independent review still runs in a fresh session.
 
 ## How to tell it worked
 
@@ -262,8 +258,8 @@ The merge bar is `AGENTS.md`'s: one full `pr-preflight` exit `0` on HEAD (§ *Ru
 | `hunk-survival-check` | Every fix of a row resolved on the branch still stands. |
 | `burn-down-audit-check` | Every burn-down story that reads `done` has its audit written: an `## Audit` table with a complete row. |
 | `lint-types` | Lint and types pass. |
-| `PYFORGE_PREFLIGHT_SCOPE=full pixi run -e pyforge-guild pr-preflight` | The merge bar's preflight is green, and its receipt is recorded for HEAD. |
-| `pyforge steward preflight receipt post --sha <sha>` | The recorded receipt is posted on that commit. |
+| `PYFORGE_PREFLIGHT_SCOPE=full pixi run -e pyforge-guild pr-preflight` | The full local preflight is green, and its receipt is recorded for HEAD as optional evidence. |
+| `pyforge steward preflight receipt post --sha <sha>` | The recorded receipt is posted on that commit as optional evidence. |
 
 ## Tips
 

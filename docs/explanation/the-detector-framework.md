@@ -5,7 +5,7 @@ sources:
   - docs/reference/judgement-vocabulary.md
   - archive/docs/dreams/fidelity-enforcement.md
   - docs/governance/guild-roster.json
-verified: 2026-12-30
+verified: 2026-12-31
 ---
 
 # The Detector Framework
@@ -39,7 +39,7 @@ This split is intentional. It represents the factory's missing observation plane
 
 PyForge's detector registry exit codes obey a strict rule regarding failure to run.
 
-* Exit `0` means every selected detector ran and passed, ran and measured nothing (an `unmeasured` row, below), or failed only as an `advisory` source (a Doctor source named in `_ADVISORY_SOURCES` in `scripts/detectors.py`, which leaves that list when its count of `fail` findings is zero).
+* Exit `0` means every selected detector ran and passed, ran and measured nothing (an `unmeasured` row, below), failed only as an `advisory` source (a Doctor source named in `_ADVISORY_SOURCES` in `scripts/detectors.py`, which leaves that list when its count of `fail` findings is zero), or was listed as `skipped` because its gate switch is `off` on `origin/main` (the pull request's base in CI; steward Story 241.3).
 * Exit `1` means at least one detector ran and reported findings.
 * Exit `2` means at least one detector **could not run**, and none reported findings.
 
