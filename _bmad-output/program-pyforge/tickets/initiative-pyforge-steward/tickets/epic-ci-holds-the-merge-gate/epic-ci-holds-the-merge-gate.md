@@ -62,3 +62,4 @@ A pull request whose CI checks are green merges without a local full preflight.
 - Decision: 2026-12-29 — the Stories land with scribe Epic 72 in one Phase 1 pull request.
 - Decision: 2026-12-29 — the operator approved the wording of each Story, and each Story reads refined: true.
 - Decision: 2026-12-31 — operator ruling: defer Story 241.5 and move it out of Epic 241. Epic 241 closes on Stories 241.1 to 241.4. Do not build or amend 241.5 now.
+- Decision: 2026-12-31 — Epic 241 tickets.toml description drops the lane-reuse clause so it matches the epic Outcome.

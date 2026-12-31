@@ -1791,7 +1791,7 @@ after = []
 id = 241
 slug = "epic-ci-holds-the-merge-gate"
 title = "CI holds the merge gate, and local preflight is the agent's choice (STEWRD-CAP-218)"
-description = "A pull request whose CI checks are green merges without a local full preflight, and a resolved conflict reruns only the preflight lanes it changed."
+description = "A pull request whose CI checks are green merges without a local full preflight."
 covers = ["STEWRD-CAP-218"]
 after = []
 
