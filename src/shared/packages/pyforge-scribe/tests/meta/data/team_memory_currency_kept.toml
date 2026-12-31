@@ -284,11 +284,6 @@ holds = "enforcement"
 reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
 
 [[kept]]
-path = "feedback/before-pushing-a-non-recipe-branch-replicate-every-ci-lane-t.md"
-holds = "enforcement"
-reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
-
-[[kept]]
 path = "feedback/before-recording-that-no-code-uses-a-file-or-folder-search-f.md"
 holds = "enforcement"
 reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
@@ -719,22 +714,12 @@ holds = "enforcement"
 reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
 
 [[kept]]
-path = "feedback/merge-own-prs-when-green.md"
-holds = "enforcement"
-reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
-
-[[kept]]
 path = "feedback/mint-a-dw-id-before-naming-it-in-the-ledger.md"
 holds = "enforcement"
 reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
 
 [[kept]]
 path = "feedback/move-a-renamed-tests-durations-key.md"
-holds = "enforcement"
-reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
-
-[[kept]]
-path = "feedback/move-pixi-with-bump-pixi-version-under-pixi-exec.md"
 holds = "enforcement"
 reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
 
@@ -1010,11 +995,6 @@ reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before
 
 [[kept]]
 path = "feedback/read-shard-times-over-several-runs.md"
-holds = "enforcement"
-reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
-
-[[kept]]
-path = "feedback/read-the-checks-then-merge-auto-merge-is-off.md"
 holds = "enforcement"
 reason = "predates the tier rule (scribe Story 46.1, 2026-12-19): written before a feedback record carried an Enforcement line"
 
