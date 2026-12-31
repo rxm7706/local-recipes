@@ -130,6 +130,7 @@
     "pyforge.marshal.gate.failed_review": "on",
     "pyforge.marshal.gate.red_ci": "on",
     "pyforge.guild.gate.session_denials": "on",
+    "pyforge.mason.gate.cfe_seam": "on",
     "pyforge.steward.gate.summary_checks": "on"
   },
   "staging": {
@@ -263,6 +264,7 @@
     "pyforge.marshal.gate.failed_review": "on",
     "pyforge.marshal.gate.red_ci": "on",
     "pyforge.guild.gate.session_denials": "on",
+    "pyforge.mason.gate.cfe_seam": "on",
     "pyforge.steward.gate.summary_checks": "on"
   },
   "production": {
@@ -396,6 +398,7 @@
     "pyforge.marshal.gate.failed_review": "on",
     "pyforge.marshal.gate.red_ci": "on",
     "pyforge.guild.gate.session_denials": "on",
+    "pyforge.mason.gate.cfe_seam": "on",
     "pyforge.steward.gate.summary_checks": "on"
   }
 }

@@ -2201,6 +2201,26 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "mason: planning_store.initiative_dir names mason's initiative folder at the root, where contract.md is read",
         ),
         "src/shared/packages/pyforge-mason/tests/meta/test_skf_mason_skill.py": _H["SKF_SKILL_TREE"],
+        "src/shared/packages/pyforge-mason/tests/meta/test_finished_cfe_history_checks_go.py": (
+            (
+                ".github/workflows/detectors.yml",
+                "pixi.toml",
+                "scripts/**",
+                "src/platform/config/flags.json",
+            ),
+            "mason Story 54.1 (MASON-CAP-39): detectors.discover() and pixi.toml prove the finished CFE "
+            "history checks left the registry; detectors.yml no longer runs the rebuild-guard blocking "
+            "step; flags.json carries pyforge.mason.gate.cfe_seam",
+        ),
+        "src/shared/packages/pyforge-mason/tests/unit/test_cfe_seam_flag.py": (
+            (
+                "scripts/cfe_rebuild_guard_check.py",
+                "scripts/detectors.py",
+                "scripts/mason_cfe_surface_check.py",
+            ),
+            "mason Story 54.1 (MASON-CAP-39): the residual CFE history CLIs skip on "
+            "pyforge.mason.gate.cfe_seam ON and run the finished checks on OFF",
+        ),
     },
     "scribe_live": {
         "src/shared/packages/pyforge-scribe/tests/meta/test_harness_projection.py": (
