@@ -498,7 +498,7 @@
    "docs/how-to/detect-concurrent-agent-activity.md": "5bd01d2d644cd607d707ea192e2d787c7fbbbdd8",
    "docs/how-to/diagnose-with-doctor.md": "666c749afd08b170a5c49a7d665a5ca6fa4bee83",
    "docs/how-to/disaster-recovery.md": "fcf31b06d078b8530daa8b6011d5f05865e2517d",
-   "docs/how-to/driving-a-pyforge-station-backlog.md": "ae7cd7ee7fc2033f2b1b38b00e611ff016437aec",
+   "docs/how-to/driving-a-pyforge-station-backlog.md": "ed80d5fb22271de215d8d94d1f396cafe5806da0",
    "docs/how-to/feedstock-failure-remediation.md": "255b5cf12586d1454ff522d1ab1cbb125b967fc4",
    "docs/how-to/feedstock-platform-expansion.md": "8e9e6cfb139bda5a1651152833548783f8cbc419",
    "docs/how-to/github-actions-recipe-ci.md": "b67f58e3d3b1a9732f31118c78550452978c647b",
@@ -872,7 +872,7 @@
    "tests/scripts/test_record_loss_check.py": "dcbe1b795dd28fe101ebeed44018ed1e756281da",
    "tests/scripts/test_story_covers_check.py": "fb094a3e895a1c61199000b8195a601aedfbdde3"
   },
-  "memlog": "8197459fb8d42c3bf5593d0d98bbb5b5bb3018c8"
+  "memlog": "5b466f4a78552bd68036464f945ffa21b61ab12f"
  },
  "guild/coverage-gate-independence": {
   "files": {
