@@ -18,7 +18,12 @@ tests:
 - unit/test_prove_rows_flag.py
 - unit/test_prove_rows_gate.py
 - meta/test_prove_rows_ci_workflow.py
-notes: 'Stories 241.1 and 241.2: each of the six path-filtered workflows reports one
-  summary check, and prove-rows runs in CI behind its flag. Later Stories of Epic 241
-  add their modules and tests here.'
+- unit/test_detectors_sweep_flag.py
+- unit/test_detectors_sweep_gate.py
+- unit/test_preflight_receipt_still_posts.py
+- meta/test_ci_enforcement_replaces_receipt.py
+- meta/test_detectors_receipt_step.py
+notes: 'Stories 241.1, 241.2 and 241.3: each of the six path-filtered workflows reports
+  one summary check, prove-rows runs in CI behind its flag, and the Detectors sweep
+  is blocking behind its flag.'
 id: STEWRD-CAP-218
