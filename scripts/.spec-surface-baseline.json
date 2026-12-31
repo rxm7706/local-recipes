@@ -2805,7 +2805,7 @@
    "src/shared/packages/pyforge-steward/src/pyforge/steward/revoke.py": "7720500ac3a8c03d0b20b099d959b9a7e914362d",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/root_layout.py": "508c021a6755a415c17ec73ad1f10c71ff80a15a",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/session.py": "e862d9aaa3bd2fc8988c0f07c4cb14d3f952ad2c",
-   "src/shared/packages/pyforge-steward/src/pyforge/steward/shared_registries.py": "4628a8555a26d81256536896523451c79984d802",
+   "src/shared/packages/pyforge-steward/src/pyforge/steward/shared_registries.py": "69ea5db5126c0a7b9f251fe964e63fff323929ed",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/skill_forge.py": "241215f52e2fa9c59e80aa82bd088874b2ec17ef",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/skill_tree.py": "bdd598043d519a9ccb586da41a5d0afd09187f77",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/sprint_ledger_query.py": "e566543379b69741a4cbb1da137da8bcdd8612c1",
@@ -2867,7 +2867,7 @@
    "src/shared/packages/pyforge-warden/src/pyforge/warden/vuln.py": "893fd0a7bc339ddb5960fb2e3faed0660ba9a074",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py": "d5e364d8d5dc66c2607fe6be6ddca93364ba26c0"
   },
-  "memlog": "34dc06fcbed3dcae345120528048107b2b3cf7cb"
+  "memlog": "691419a409ff40b62388952d802f8a7cd078700b"
  },
  "marshal/pyforge-marshal": {
   "files": {
@@ -6538,7 +6538,7 @@
    "src/shared/packages/pyforge-steward/src/pyforge/steward/revoke.py": "7720500ac3a8c03d0b20b099d959b9a7e914362d",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/root_layout.py": "508c021a6755a415c17ec73ad1f10c71ff80a15a",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/session.py": "e862d9aaa3bd2fc8988c0f07c4cb14d3f952ad2c",
-   "src/shared/packages/pyforge-steward/src/pyforge/steward/shared_registries.py": "4628a8555a26d81256536896523451c79984d802",
+   "src/shared/packages/pyforge-steward/src/pyforge/steward/shared_registries.py": "69ea5db5126c0a7b9f251fe964e63fff323929ed",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/skill_forge.py": "241215f52e2fa9c59e80aa82bd088874b2ec17ef",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/skill_tree.py": "bdd598043d519a9ccb586da41a5d0afd09187f77",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/sprint_ledger_query.py": "e566543379b69741a4cbb1da137da8bcdd8612c1",
@@ -6823,7 +6823,7 @@
    "tests/scripts/test_solve_group_edge_check.py": "4d0702e28addb6aa0b16447395313439bc677408",
    "tests/scripts/test_upstream_todos_check.py": "6ac3e2113d4588742fc8ea3b494956fb2b0ce39b"
   },
-  "memlog": "87667fb33c24550d049dd1d17f20dfc4f8ef4938"
+  "memlog": "cd78c43d633d04bb07c7b94e3840b929ffa998bd"
  },
  "steward/pyforge-unifying-strategy": {
   "files": {

@@ -21,7 +21,6 @@ from __future__ import annotations
 
 import ast
 import re
-import subprocess
 import sys
 from collections.abc import Mapping
 from pathlib import Path
@@ -30,6 +29,7 @@ from typing import Any
 import yaml
 from pyforge.core import planning_store
 from pyforge.core.atomic_write import atomic_write_text
+from pyforge.core.process import PosixProcess
 
 from .capability_registries import FLAG, flag_on
 
@@ -275,7 +275,7 @@ def refresh_pixi_derived_pages(root: Path) -> tuple[str, ...]:
         argv = [sys.executable, str(path)]
         if script.endswith("pixi_env_matrix.py"):
             argv.extend(["--update", "--dream", "docs/dreams/pyforge-unifying-strategy.md"])
-        subprocess.run(argv, cwd=root, check=False)
+        PosixProcess().run(argv, cwd=root)
         ran.append(page)
     return tuple(ran)
 
