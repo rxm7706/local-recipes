@@ -66,7 +66,7 @@ def test_docs_site_pixi_tasks() -> None:
     tasks = pixi["feature"]["site"]["tasks"]
     install = tasks["docs-site-install"]
     build = tasks["docs-site-build"]
-    assert install["cmd"] == "npm ci"
+    assert install["cmd"] == "node scripts/docs-site-install.mts"
     assert install["cwd"] == "docs-site"
     assert build["cmd"] == "npm run build"
     assert build["cwd"] == "docs-site"

@@ -35,6 +35,7 @@ import copy
 import functools
 import json
 import re
+import sys
 import tomllib
 from dataclasses import dataclass
 from pathlib import Path
@@ -46,6 +47,9 @@ from pyforge.core import planning_store, ticket_tree
 from pyforge.testing_kit import ticket_store as kit
 
 from pyforge.herald import cli
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pages_astro import apply_derived_statuses, needs_node  # noqa: E402
 
 # Story 52.1 (STEWRD-CAP-175): this module reads the live tree outside its package, so it runs in the
 # station's live-tree half (pyforge-herald-live-test) and fires on what it reads, not on every edit of the package.
@@ -439,8 +443,47 @@ def test_every_story_and_epic_a_claim_names_is_asserted() -> None:
     assert _text_problems(_claims(_dossier())) == []
 
 
+def _loader_dossier(root: Path, *, gate_on: bool = True) -> dict[str, Any]:
+    """Story 77.2: live claims read the dossier through the Pages loader rewrite, not a Python YAML rewrite."""
+    return apply_derived_statuses(
+        _dossier() if root == _repo_root() else yaml.safe_load(_dossier_file(root).read_text(encoding="utf-8")),
+        root=root,
+        gate_on=gate_on,
+    )
+
+
+@needs_node
 def test_every_assert_resolves_true_against_the_tree() -> None:
-    assert _resolution_problems(_claims(_dossier()), _repo_root()) == []
+    root = _repo_root()
+    assert _resolution_problems(_claims(_loader_dossier(root, gate_on=True)), root) == []
+
+
+@needs_node
+def test_a_stale_typed_nested_assert_reds_unless_the_loader_rewrites_it() -> None:
+    """A stale nested typed assert must be rewritten by the loader; a broken loader leaves it false."""
+    root = _repo_root()
+    doc = copy.deepcopy(_dossier())
+    planted = "story:steward/44-3=backlog"
+    row = next(
+        r
+        for block in _section(doc, "estate")["blocks"]
+        if block.get("type") == "table"
+        for r in block.get("rows", [])
+        if r.get("asserts")
+    )
+    original = row["asserts"][0]
+    row["asserts"][0] = planted
+    rewritten = apply_derived_statuses(doc, root=root, gate_on=True)
+    built = next(
+        r
+        for block in _section(rewritten, "estate")["blocks"]
+        if block.get("type") == "table"
+        for r in block.get("rows", [])
+        if r.get("asserts")
+    )
+    assert built["asserts"][0] != planted
+    assert built["asserts"][0] == original or built["asserts"][0].startswith("story:steward/44-3=")
+    assert _resolution_problems(_claims(rewritten), root) == []
 
 
 def test_the_control_plane_dates_are_one_date() -> None:

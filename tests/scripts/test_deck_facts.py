@@ -1606,6 +1606,24 @@ def test_help_command_runs_the_entry_in_the_stations_own_env(monkeypatch, tmp_pa
     assert deck_facts.station_help(tmp_path, "atlas", "pyforge-atlas") is None
 
 
+def test_station_help_runs_pixi_from_the_project_a_symlinked_pixi_dir_owns(monkeypatch, tmp_path):
+    """A docs-site test build links .pixi; pixi refuses a moved environment, so --help runs in the owner."""
+    owner = tmp_path / "owner"
+    (owner / ".pixi").mkdir(parents=True)
+    copy = tmp_path / "copy"
+    copy.mkdir()
+    (copy / ".pixi").symlink_to(owner / ".pixi")
+    seen: dict = {}
+
+    def fake_run(argv, **kwargs):
+        seen.update(argv=list(argv), **kwargs)
+        return SimpleNamespace(returncode=0, stdout=ATLAS_HELP)
+
+    monkeypatch.setattr(deck_facts.subprocess, "run", fake_run)
+    assert deck_facts.station_help(copy, "atlas", "pyforge-atlas") == ATLAS_HELP
+    assert Path(seen["cwd"]).resolve() == owner.resolve()
+
+
 def _real_argparse_help(metavar: str | None) -> str:
     import argparse
 

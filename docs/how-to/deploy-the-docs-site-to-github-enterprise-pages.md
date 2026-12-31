@@ -13,7 +13,7 @@ sources:
   - src/platform/config/flag-overlays.json
   - src/shared/packages/pyforge-steward/src/pyforge/steward/catalog.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/pages.py
-verified: 2026-12-30
+verified: 2026-12-31
 ---
 
 # Deploy the docs site to GitHub Enterprise Pages
@@ -55,7 +55,7 @@ In the enterprise repository on `ghe.example`:
 
 ## 3. Point CI runners at the internal conda mirror
 
-The `build` job in `.github/workflows/pages.yml` runs `pixi run --frozen -e site pages-check`, which resolves packages from the channels configured for this repo, and its other steps run `pixi run --frozen -e pyforge-guild …`, so the runner installs both environments. On enterprise runners that cannot reach `conda.anaconda.org` or the public internet, configure the mirror and channel URLs using [`air-gapped-mirror-setup.md`](air-gapped-mirror-setup.md) before the first Pages build.
+The `build` job in `.github/workflows/pages.yml` runs `pixi run --frozen -e site pages-check`, which resolves packages from the channels configured for this repo, and its other steps run `pixi run --frozen -e pyforge-guild …` and, on the schedule, `pixi run --frozen -e pyforge-herald herald deck sync-all`, so the runner installs `site`, `pyforge-guild` and `pyforge-herald`. On enterprise runners that cannot reach `conda.anaconda.org` or the public internet, configure the mirror and channel URLs using [`air-gapped-mirror-setup.md`](air-gapped-mirror-setup.md) before the first Pages build.
 
 Typical enterprise patterns (choose what your platform supports):
 

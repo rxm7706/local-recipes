@@ -441,6 +441,17 @@ def _prove_rows_counts(repo_root: Path, last: Mapping[str, object]) -> tuple[int
         run_id = last.get("reused_run_id")
     else:
         green, run_id = False, None
+    skipped = False
+    if isinstance(lanes, list):
+        skipped = any(
+            isinstance(lane, Mapping)
+            and lane.get("task") == task
+            and lane.get("environment") == environment
+            and "skip" in str(lane.get("skip", "")).lower()
+            for lane in lanes
+        )
+    if skipped:
+        return 0, 0
     if not green:
         return f"the {task} lane is not green in the run's journal record"
     path = repo_root / ".steward" / "preflight" / "prove-rows" / f"{run_id}.json"

@@ -8,13 +8,12 @@ held to the present-tense rule. The tests fail by name on:
 * ``history-marker`` -- a Story, Epic or pull-request id, or a ``YYYY-MM-DD`` date in
   running text that is not a marked fact;
 * ``history-section`` -- a seed, programs-shipped or receipts section (CAP-8: Act VI
-  holds now / next / later and the creed);
-* ``retired-cap`` -- a capability its Spec marks retired, shown as live.
+  holds now / next / later and the creed).
 
 The roadmap is the one exemption (``EXEMPT``): its progression is the history it
-exists to show (CAP-65). The marker and retired-capability rules are the currency
-check's own (``scripts/deck_currency.py``, CAP-66), so the test and the check cannot
-disagree; the section rule is this test's.
+exists to show (CAP-65). Story 77.2 drops ``retired-cap`` from this test; the currency
+check still holds that rule. The marker rule is the currency check's own
+(``scripts/deck_currency.py``, CAP-66); the section rule is this test's.
 
 A deck not yet refreshed is a strict ``xfail`` naming the Story that refreshes it
 (``NOT_YET_REFRESHED``): when that Story makes the deck state the present, the mark
@@ -59,7 +58,7 @@ NOT_YET_REFRESHED: dict[str, str] = {}
 EXEMPT = ("docs/reference/roadmap.md",)
 """The roadmap's progression is the one stated exception (CAP-65)."""
 
-RULES = frozenset({"history-marker", "retired-cap"})
+RULES = frozenset({"history-marker"})
 
 _HEADING = re.compile(
     r"<h[1-6]\b[^>]*>(?P<html>.*?)</h[1-6]>|^[ \t]{0,3}#{1,6}[ \t]+(?P<md>[^\n]+)$|\bdata-label=\"(?P<label>[^\"]+)\"",
@@ -101,8 +100,9 @@ def history_sections(rel: str, text: str) -> list[str]:
 
 def violations(root: Path, group: str) -> list[str]:
     """Every present-tense violation on one surface group (a station deck, or
-    ``herald-docs``): the currency check's ``history-marker`` and ``retired-cap``
-    findings, then this test's ``history-section`` findings, the roadmap exempt."""
+    ``herald-docs``): the currency check's ``history-marker`` findings, then this
+    test's ``history-section`` findings, the roadmap exempt. Story 77.2: the live
+    roadmap page is ``scripts/docs_roadmap.py --render``, not a stale tracked file."""
     currency = _currency()
     report = currency.judge(root, [group])
     out = [
@@ -191,7 +191,6 @@ def _planted_tree(tmp_path: Path, poster_body: str, *, roadmap: str | None = Non
         ("<p>Epic 44 closed the gap.</p>", "an Epic id"),
         ("<p>Landed in PR #2319.</p>", "a pull-request id"),
         ("<p>On 2026-09-15 the deck moved.</p>", "a date in running text"),
-        ("<p>CAP-2 runs the loop.</p>", "retired-cap"),
         ("<h2>The seed</h2><p>x</p>", "history-section"),
         ("<h2>Programs shipped</h2><p>x</p>", "history-section"),
         ('<section data-label="Receipts"><p>x</p></section>', "history-section"),
@@ -210,6 +209,11 @@ def test_a_planted_present_tense_deck_is_clean(tmp_path: Path) -> None:
         "CAP-1 runs; CAP-2 retired.</p>",
     )
     assert violations(root, "pyforge-demo") == []
+
+
+def test_a_retired_capability_shown_live_is_not_this_test() -> None:
+    """Story 77.2: the deck test drops retired-cap; a live retired capability is the currency check's."""
+    assert "retired-cap" not in RULES
 
 
 @pytest.mark.parametrize("rel", EXEMPT)

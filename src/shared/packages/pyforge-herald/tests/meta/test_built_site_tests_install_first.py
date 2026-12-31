@@ -116,9 +116,9 @@ def test_the_coverage_report_installs_first_and_requires_the_install() -> None:
 
 
 def test_the_install_is_npm_ci_in_docs_site() -> None:
-    """What the dependency runs: the one install every docs-site task uses (``cwd`` docs-site, ``npm ci``)."""
+    """What the dependency runs: the one install every docs-site task uses (``cwd`` docs-site)."""
     install = _pixi()["feature"]["site"]["tasks"]["docs-site-install"]
-    assert install["cmd"] == "npm ci"
+    assert install["cmd"] == "node scripts/docs-site-install.mts"
     assert install["cwd"] == "docs-site"
     # Ready when a preflight run starts: with a dependency of its own, herald could take the first docs-site turn
     # (45.1 re-review, nit 2) and run before the install.

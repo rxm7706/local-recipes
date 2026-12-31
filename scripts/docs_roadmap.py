@@ -418,15 +418,55 @@ def page_content(root: Path) -> str:
     return render(root, dict(_NO_GIT_STAMP))
 
 
+_EPIC_STATUS = re.compile(r"^status:[ \t]*['\"]?([a-z-]+)", re.MULTILINE)
+
+
+def derived_statuses(root: Path) -> dict[str, dict[str, str]]:
+    """Story 77.2: each initiative's story and epic statuses, for the dossier loader to write over typed asserts."""
+    stories: dict[str, str] = {}
+    epics: dict[str, str] = {}
+    for name in planning_store.initiatives():
+        folder = planning_store.initiative_dir(root, name)
+        if not folder.is_dir():
+            continue
+        try:
+            for row in ticket_tree.read_statuses(root, name):
+                stories[f"{name}/{row.ref.replace('.', '-')}"] = row.status
+        except (ticket_tree.TicketTreeError, planning_store.PlanningStoreError, OSError):
+            pass
+        breakdown = folder / "tickets" / "tickets.toml"
+        if not breakdown.is_file():
+            continue
+        try:
+            listed = tomllib.loads(breakdown.read_text(encoding="utf-8")).get("epic", [])
+        except (OSError, tomllib.TOMLDecodeError):
+            continue
+        for epic in listed:
+            slug = str(epic.get("slug") or "")
+            path = folder / "tickets" / slug / f"{slug}.md"
+            head = path.read_text(encoding="utf-8").split("\n---", 1)[0] if slug and path.is_file() else ""
+            found = _EPIC_STATUS.search(head)
+            epics[f"{name}/{epic.get('id')}"] = found.group(1) if found else ""
+    return {"stories": stories, "epics": epics}
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--check", action="store_true", help="report staleness; never write")
     parser.add_argument("--emit", metavar="PATH", help="write the data as JSON to PATH ('-': stdout); never the page")
     parser.add_argument("--render", metavar="PATH", help="write the current page to PATH ('-': stdout); never the tracked file")
+    parser.add_argument("--statuses", metavar="PATH", help="write story and epic statuses as JSON to PATH ('-': stdout)")
     common.configure_root_argument(parser)
     args = parser.parse_args(argv)
 
     root = common.resolve_root(args)
+    if args.statuses:
+        payload = json.dumps(derived_statuses(root), indent=2, sort_keys=True) + "\n"
+        if args.statuses == "-":
+            sys.stdout.write(payload)
+        else:
+            Path(args.statuses).write_text(payload, encoding="utf-8")
+        return 0
     if args.emit:
         payload = json.dumps(roadmap_data(root), indent=2, sort_keys=True) + "\n"
         if args.emit == "-":
