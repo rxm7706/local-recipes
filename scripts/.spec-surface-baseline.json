@@ -512,7 +512,7 @@
    "docs/how-to/one-chain-station-ops.md": "976234836eead4cbaf2074a7b08497ef2adbe5f4",
    "docs/how-to/pause-ci.md": "e34dc351bf7ec7a55944d0d8b9256389beddfef5",
    "docs/how-to/pixi-tasks.md": "fae4da84f065725890ca983f17c2f88c07cea672",
-   "docs/how-to/plan-and-build-a-pyforge-product.md": "145f5a42fa136f1b827e5112a15402c8e328e54f",
+   "docs/how-to/plan-and-build-a-pyforge-product.md": "c60afc8caadb9a1a995192da45b8c12d646c626c",
    "docs/how-to/presentation-deck.md": "b4c96da373f68f4fe2995893c20d0e34b56583fc",
    "docs/how-to/purge-preserved-refs.md": "08859f55c21e4f1c99524070a14212d0c265fc71",
    "docs/how-to/reach-a-station-mcp-endpoint.md": "866fadf84e4029d50c7f60dca573024fdebb81f5",
@@ -537,7 +537,7 @@
    "docs/how-to/troubleshoot-herald-moments.md": "e4c228166844e5d9751f32b60e11da76629d00e3",
    "docs/how-to/troubleshooting-recipe-builds.md": "1feb7a4b9a92f3333f0758c9e7835fd029628d03",
    "docs/how-to/upgrade-bmad-core.md": "13d7728412d2c9e2c6b1679b222649024419b075",
-   "docs/how-to/use-claude-duet-with-pyforge.md": "fa63056353494794175dcbaca70fb78002ca1ab6",
+   "docs/how-to/use-claude-duet-with-pyforge.md": "6176315f222be52268f8c217d1361e03457e0ab7",
    "docs/how-to/use-marshal-in-an-air-gapped-site.md": "a79f9158a3b9c564d8a527e1485aba1d1a7c41b7",
    "docs/how-to/use-steward-duties-that-need-operator-consent.md": "2b44cdfc835d5d07d9537182fee85e87b68be74e",
    "docs/how-to/work-from-a-fresh-clone.md": "457ed2d05d231e82faa041ee86a0c2b27262c7eb",
@@ -874,7 +874,7 @@
    "tests/scripts/test_record_loss_check.py": "dcbe1b795dd28fe101ebeed44018ed1e756281da",
    "tests/scripts/test_story_covers_check.py": "fb094a3e895a1c61199000b8195a601aedfbdde3"
   },
-  "memlog": "5d5544d6eb9a1d094e953231b5898f3260f764e2"
+  "memlog": "4b388adb2bacce603c843fc323d5dc2070efd50a"
  },
  "guild/coverage-gate-independence": {
   "files": {
