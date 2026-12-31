@@ -13902,7 +13902,7 @@ Any harness reads this card. Commands are pixi, git, and `gh`. A harness-specifi
 
 ### Cost and wall clock
 
-- Wave 3 finishes, then the operator pauses for performance tests. Wave 4 does not start in that pause.
+- Wave 3 Stories have landed. Closeout is in this PR. Then the operator pauses for performance tests. Wave 4 does not start in that pause.
 - The big saves pay after Wave 5: Marshal Epic 146 fixes the `tickets.py` store lock; Steward Epic 242 gives parallel preflight resources. Until then, extra PRs and extra full preflights are the cost.
 - Combining Stories into one PR from Wave 4 cuts CI waits and merge round trips. It does not raise `--jobs` and does not run two full preflights at once.
 - Builds of disjoint Stories run in parallel. Landings do not.
