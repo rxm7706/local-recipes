@@ -478,13 +478,13 @@
    "docs/explanation/enterprise-deployment.md": "b3628a508e94c40c7b96cf4d6880e98b80392efc",
    "docs/explanation/herald-four-moments.md": "60e426a64f425e2751ecb858a7f4c8b09a349391",
    "docs/explanation/mcp-server-architecture.md": "532b025e59f1df18a628e0b7a9ddd9b24b6d8ab8",
-   "docs/explanation/one-chain-lock-and-mop.md": "0c6f786dc8f42452b179ba95773470d9f5a7da9d",
+   "docs/explanation/one-chain-lock-and-mop.md": "59a0f4b6e0ce9704729775e30c749dba6b1de94e",
    "docs/explanation/platform-deployment-architecture.md": "a14d4df574a475bfb652d185ba8e7d0fda4f3cf8",
    "docs/explanation/platform-requirements.md": "bf0cfe3d2f5a869cb666cd9c8db4f57c3bc82cde",
    "docs/explanation/pyforge-ecosystem-architecture.md": "287df2e7251791cbc958dd9e5e0688e4a7428d33",
    "docs/explanation/pyforge-estate-overview.md": "fa0f52faff9639bf93073dde90f849edfe3f67f4",
    "docs/explanation/the-detector-framework.md": "6c476abe1798ba443efbb494f8ec6d96ad44f70f",
-   "docs/explanation/the-tier-model-and-data-flow.md": "e6e6ee8f13aad3f39b19b3881a5f4882372b1f43",
+   "docs/explanation/the-tier-model-and-data-flow.md": "785220014e03c125d60e4c95accd85bcfeb914e0",
    "docs/how-to/README.md": "0ef4acf540a10706c0940b040de2a78d02645faf",
    "docs/how-to/adopt-the-operating-model-with-marshal-seed.md": "6f0b0df5215ac052d2b5ccddb411235e9ef99464",
    "docs/how-to/ai-engine-operations.md": "7fdf0e53367e75bb80d9a5c6a444dfe00f179f2f",
@@ -509,7 +509,7 @@
    "docs/how-to/monitor-the-fleet.md": "57aeee429bfd8168084826eb56551605deb42a2a",
    "docs/how-to/move-vendor-extracts-through-the-corridor.md": "615eecf0db3f2cf944b8d4f0e3e401668d61edb7",
    "docs/how-to/ocp-cluster-bringup.md": "f4e9b5dc3b681ea0f3400ce8d5eee5f503e6b4a2",
-   "docs/how-to/one-chain-station-ops.md": "0d4ccdea3d0dfc94cd0044002f01cabb2b9afaa5",
+   "docs/how-to/one-chain-station-ops.md": "976234836eead4cbaf2074a7b08497ef2adbe5f4",
    "docs/how-to/pause-ci.md": "e34dc351bf7ec7a55944d0d8b9256389beddfef5",
    "docs/how-to/pixi-tasks.md": "fae4da84f065725890ca983f17c2f88c07cea672",
    "docs/how-to/plan-and-build-a-pyforge-product.md": "145f5a42fa136f1b827e5112a15402c8e328e54f",
@@ -874,7 +874,7 @@
    "tests/scripts/test_record_loss_check.py": "dcbe1b795dd28fe101ebeed44018ed1e756281da",
    "tests/scripts/test_story_covers_check.py": "fb094a3e895a1c61199000b8195a601aedfbdde3"
   },
-  "memlog": "5d4155a5aed49889d6b38a19a0e4f4dd46fb93b5"
+  "memlog": "2f434ac10401e7c43d80acb939420767f91dfa92"
  },
  "guild/coverage-gate-independence": {
   "files": {

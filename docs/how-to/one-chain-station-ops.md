@@ -8,7 +8,7 @@ sources:
   - scripts/mint_story_template.yaml
   - scripts/bmad_v7_fold.py
   - docs/governance/guild-roster.json
-verified: 2026-12-30
+verified: 2026-12-31
 ---
 
 # Keep one chain on a PyForge station
@@ -72,7 +72,7 @@ The checklist the operator does not rewrite lives in CHAIN-STANDARD §7. Carry t
 - The re-key map is the list of old and new keys. Read each Story's status through it so `done` stays `done`.
 - Re-point deferred-work `source_spec:` and `location:` through the map. Never re-ingest with `deferred_work_intake.py --fix`; that appends a duplicate row per fingerprint.
 - Stamp surfaces scoped after `git add`, from a tree that holds only this fold: `python scripts/spec_surface_check.py --write-baseline --spec <s>/pyforge-<s>`. A bare `--write-baseline` is forbidden.
-- Prove the head with a local `pixi run -e pyforge-guild detectors-ci` run. The sweep of the GitHub Actions `Detectors` job is advisory (findings print, that step exits 0) and later steps of the job block on a few named detectors only, so a green check is not evidence for the rest.
+- Prove the head with a local `pixi run -e pyforge-guild detectors-ci` run. CI's Detectors sweep is the merge enforcement (steward Story 241.3): a finding or a detector that could not run fails the Detectors job. Dedicated blocking steps still re-run the sources earlier rulings named (`docs/how-to/run-and-understand-detectors.md` lists them). A green full `pr-preflight` and its `pyforge/preflight-full` receipt are optional local evidence.
 - Leave `pixi.lock` (and usually `pixi.toml`) on doctor. Do not union them onto the station chain you are folding.
 - Never flip an operator `blocked` key. Archived Dreams stay `archived`. Absorbed Specs stay archived. Station Dreams stay `specified`.
 
