@@ -13919,6 +13919,8 @@ Every PR of this effort uses the PR #77 layout, updated to the live plan:
 
 The lead reports the board after each landing or blocker. A later session reuses this card from the Dream and from the PR body. It does not reconstruct the rules from chat memory.
 
+A pause or checkpoint PR body is the resume record for a new machine, session, agent, or model. It carries the effort goal, where the work paused, the performance-test sidebar, the live wave tables through Wave 6, the capability ledger, the saved records to read, and the resume order. The Wave 3 closeout PR is that checkpoint.
+
 ### Marshal adoption
 
 Marshal does not author station verdicts. The operator wants this card to become a marshal standard that guides any operator, harness, and large initiative. That adoption is a marshal Dream seed of the same date. It is not built in this entry. Until those Stories land, the lead follows this card by hand.
@@ -13939,5 +13941,13 @@ Owner `spec-pyforge-steward`. No new CAP. The Stories of Epics 241 to 248 stay t
 The operator ruled on 2026-12-31: "give it a later wave after the profile - even if its the first step of wave 4 after the profile - i am fine with it - but I dont want the board which relies on waves - to be missing work".
 
 Story 248.1, deferred from Wave 3 as former Story 241.5, is the first step of Wave 4. Wave 4 does not start until the operator's performance tests and the preflight profile replay. Then the operator rules keep or drop. If kept, 248.1 is built. If dropped, Epic 248 is dropped with it. STEWRD-CAP-218 stays `(ready)` until 248.1 is done or dropped. Epic 245 follows 248.1 in Wave 4. The board that relies on waves names Story 248.1.
+
+Owner `spec-pyforge-steward`. No new CAP.
+
+## 2026-12-31 — Wave 3 closeout PR is the pause checkpoint
+
+The operator ruled on 2026-12-31: "the PR body is good - but still not as comprehensive as https://github.com/rxm7706/local-recipes/pull/77  -- since this is a pause and checkpoint - and both me and agents and sessions need to know the big picture, where we paused, the side bar to performance testing and then continue from wave 4 to close out in wave 6 - lets make the PR body and any other saved related information as comprehensive as possible -- and new machine, new session, new agent, new model will rely on what we put into this close out PR.."
+
+The Wave 3 closeout PR is the pause checkpoint. After it lands, the operator pauses for performance tests. Wave 4 does not start in that pause. After the tests and the Story 248.1 profile, Wave 4 starts with 248.1, then Epic 245, then Wave 5, then Wave 6. A new session reads the closeout PR body, this card, and the Wave 4 assignment entry. It does not reconstruct the board from chat memory.
 
 Owner `spec-pyforge-steward`. No new CAP.
