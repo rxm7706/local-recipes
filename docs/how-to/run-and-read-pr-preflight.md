@@ -78,6 +78,8 @@ The second command must exit 0 in the clean clone. A check in your working check
 
 ### 1. Choose the scope
 
+The merge bar is green required CI checks. The local preflight switch is `PYFORGE_PREFLIGHT=off|touched|full`. A green full run and its `pyforge/preflight-full` receipt are optional local evidence.
+
 A run has one of two scopes, chosen by the variable `PYFORGE_PREFLIGHT_SCOPE`:
 
 | Scope | What runs |

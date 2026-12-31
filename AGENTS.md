@@ -111,7 +111,7 @@ The Dream and the neutral Spec, the station's initiative ticket, stay framework-
 ## Pre-PR Pre-flight Checklist & Station Invariants
 
 1. **Station suites**: Run both halves of the station's suite, each in `-e pyforge-<station>`.
-2. **The local gate, before any push**: `PYFORGE_PREFLIGHT_SCOPE=full pixi run -e pyforge-guild pr-preflight` exits 0; read every verdict from the exit code, never through a pipe. Before a full run, put `TMPDIR` on disk (`~/.cache/pyforge-preflight-tmp`), never on a tmpfs `/tmp`.
+2. **The merge bar**: green required CI checks. The local preflight switch is `PYFORGE_PREFLIGHT=off|touched|full`. Read every verdict from the exit code, never through a pipe. Before a full run, put `TMPDIR` on disk (`~/.cache/pyforge-preflight-tmp`), never on a tmpfs `/tmp`.
 3. **Django models**: a model change carries its migration.
 4. **Steward duties**: a new duty updates the duty-count tests.
 5. **Spec surface**: a `Surface reconcile` line on each governing initiative's memlog, `git add`, then a scoped stamp.

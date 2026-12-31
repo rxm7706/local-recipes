@@ -762,7 +762,12 @@ def test_cursorrules_is_a_pointer_of_a_few_lines_to_agents_md() -> None:
 #: first 16 KiB of AGENTS.md, Antigravity 24,000 bytes and Codex 32 KiB, so the rules every harness must not lose sit
 #: inside the smallest of those cuts.
 FIRST_READ_BYTES = 16 * 1024
-FIRST_READ_CLAUSES = ("## Policy", "## Dream-first workflow", "The merge bar is a local")
+FIRST_READ_CLAUSES = (
+    "## Policy",
+    "## Dream-first workflow",
+    "green required CI checks",
+    "PYFORGE_PREFLIGHT=off|touched|full",
+)
 
 
 def first_read_gaps(raw: bytes) -> list[str]:
@@ -834,9 +839,9 @@ CARD_ANCHORS: dict[str, tuple[tuple[str, str], ...]] = {
         ("Behavioural guidelines", "file:line evidence read in this session"),
     ),
     "your own earlier claim is not evidence": (("Behavioural guidelines", "your own earlier claim is not evidence"),),
-    "Before any push, run the full local `pr-preflight` (`PYFORGE_PREFLIGHT_SCOPE=full`) to exit 0": (
-        ("Pre-PR Pre-flight Checklist", "before any push"),
-        ("Pre-PR Pre-flight Checklist", "PYFORGE_PREFLIGHT_SCOPE=full"),
+    "The merge bar is green required CI checks": (("Pre-PR Pre-flight Checklist", "green required CI checks"),),
+    "the local preflight switch is `PYFORGE_PREFLIGHT=off|touched|full`": (
+        ("Pre-PR Pre-flight Checklist", "PYFORGE_PREFLIGHT=off|touched|full"),
     ),
     "Run a station's two suites in its own env (`-e pyforge-<station>`)": (
         ("Pre-PR Pre-flight Checklist", "Run both halves of the station's suite"),
@@ -3210,3 +3215,60 @@ def _guideline_no_result(number: str) -> str:
 def test_result_file_guideline_guard_names_each_break(items: tuple[str, ...], expected: list[str]) -> None:
     text = "## Behavioural guidelines (every harness)\n\n" + "\n".join(items) + "\n\n## Next\n\nThe result file.\n"
     assert guideline_status_breaks("f", text) == expected
+
+
+# ---------------------------------------------------------------- Story 72.1: the CI merge gate
+# SCRIBE-CAP-52: AGENTS.md, the invariants card and the preflight how-to pages name green required CI
+# checks as the merge bar and PYFORGE_PREFLIGHT=off|touched|full as the local preflight switch. The
+# pyforge/preflight-full receipt is optional local evidence. The bmad:context markers stay.
+
+CI_MERGE_BAR = "green required CI checks"
+PREFLIGHT_SWITCH = "PYFORGE_PREFLIGHT=off|touched|full"
+STALE_MERGE_BAR = "The merge bar is a local"
+STALE_CI_TICK = "a green CI tick is not evidence"
+OPTIONAL_RECEIPT = "optional"
+PREFLIGHT_HOWTO_PAGES = (
+    "docs/how-to/run-and-read-pr-preflight.md",
+    "docs/how-to/work-from-a-fresh-clone.md",
+    "docs/how-to/run-a-deferral-burn-down.md",
+)
+
+
+def test_agents_md_names_green_required_ci_checks_as_the_merge_bar() -> None:
+    text = _agents_md().read_text(encoding="utf-8")
+    assert CI_MERGE_BAR in text, "AGENTS.md must name green required CI checks as the merge bar"
+    outside = text.replace(_managed_block(text), "")
+    assert STALE_MERGE_BAR not in outside, "AGENTS.md outside the bmad:context block still names a local merge bar"
+    assert STALE_CI_TICK not in outside, (
+        "AGENTS.md outside the bmad:context block still says a green CI tick is not evidence"
+    )
+
+
+def test_agents_md_names_the_local_preflight_switch() -> None:
+    text = _agents_md().read_text(encoding="utf-8")
+    assert PREFLIGHT_SWITCH in text, f"AGENTS.md must name {PREFLIGHT_SWITCH}"
+
+
+def test_invariants_card_and_projection_name_the_same_bar_and_switch() -> None:
+    card = _card_text()
+    rule = (_repo_root() / CURSOR_INVARIANTS_RULE).read_text(encoding="utf-8")
+    for label, text in (("card", card), ("projection", rule)):
+        assert CI_MERGE_BAR in text, f"the {label} must name green required CI checks as the merge bar"
+        assert PREFLIGHT_SWITCH in text, f"the {label} must name {PREFLIGHT_SWITCH}"
+        assert "PYFORGE_PREFLIGHT_SCOPE=full" not in text, (
+            f"the {label} still requires a full pr-preflight before a push"
+        )
+
+
+@pytest.mark.parametrize("rel", PREFLIGHT_HOWTO_PAGES)
+def test_preflight_howto_pages_describe_the_switch_and_the_optional_receipt(rel: str) -> None:
+    text = (_repo_root() / rel).read_text(encoding="utf-8")
+    assert PREFLIGHT_SWITCH in text, f"{rel} must describe {PREFLIGHT_SWITCH}"
+    lowered = text.lower()
+    assert OPTIONAL_RECEIPT in lowered and "receipt" in lowered, f"{rel} must describe the optional receipt"
+
+
+def test_agents_md_keeps_the_bmad_context_markers() -> None:
+    text = _agents_md().read_text(encoding="utf-8")
+    assert text.count("<!-- bmad:context -->") == 1
+    assert text.count("<!-- /bmad:context -->") == 1
