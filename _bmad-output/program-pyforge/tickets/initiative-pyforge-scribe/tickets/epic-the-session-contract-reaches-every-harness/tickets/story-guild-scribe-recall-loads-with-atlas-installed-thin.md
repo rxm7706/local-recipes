@@ -8,7 +8,13 @@ after: []
 refined: true
 hitl: false
 risk: medium
-flag-exempt: no-new-user-surface   # restores recall already required from the session default
+flag:
+  key: pyforge.scribe.guild_recall
+  provider: openfeature-file
+  default: {production: on, staging: on, dev: on}
+  scope: global
+  fallback: "guild scribe recall fails when a thin-atlas hook cannot load"
+  cleanup: 90 days after ON in every environment (Q4)
 context: ["docs/dreams/pyforge-scribe.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-session-contract-reaches-every-harness/epic-the-session-contract-reaches-every-harness.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/capabilities-pyforge-scribe/capabilities-pyforge-scribe.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/contract.md"]
 surface: ["src/shared/packages/pyforge-scribe/**", "src/shared/packages/pyforge-atlas/src/pyforge/atlas/cap18.py", "src/shared/packages/pyforge-atlas/src/pyforge/atlas/admission.py", "src/shared/packages/pyforge-atlas/src/pyforge/atlas/hooks.py", "src/shared/packages/pyforge-atlas/src/pyforge/atlas/observability.py", "src/shared/packages/pyforge-atlas/src/pyforge/atlas/validation.py", "src/shared/packages/pyforge-atlas/pyproject.toml", "src/shared/packages/pyforge-atlas/tests/**", "src/shared/packages/pyforge-core/src/pyforge/core/hooks.py", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md", "scripts/.spec-surface-baseline.json"]
 ---
