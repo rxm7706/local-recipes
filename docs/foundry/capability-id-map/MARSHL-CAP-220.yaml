@@ -1,0 +1,10 @@
+handle: a story's review weight is classified mechanically before review runs
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-220
+- spec-pyforge-marshal:CAP-220
+- pyforge-marshal:CAP-220
+- spec-risk-tiered-review-depth CAP-1
+ledger: pyforge-marshal:CAP-220
+provenance: spec-risk-tiered-review-depth CAP-1
+id: MARSHL-CAP-220

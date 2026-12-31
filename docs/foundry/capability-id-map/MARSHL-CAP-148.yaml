@@ -1,0 +1,10 @@
+handle: '`factory drain` launches disjoint-surface ready stories in waves'
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-148
+- spec-pyforge-marshal:CAP-148
+- pyforge-marshal:CAP-148
+- spec-marshal-parallel-dispatch-fanout CAP-1
+ledger: pyforge-marshal:CAP-148
+provenance: spec-marshal-parallel-dispatch-fanout CAP-1
+id: MARSHL-CAP-148

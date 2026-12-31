@@ -1,0 +1,11 @@
+handle: a pre-CAP-1 anonymous entry is correctly parsed, whatever legacy shape it
+  used
+marker: '(retired 2026-11-10: closed one-time campaign)'
+cited_as:
+- spec-pyforge-doctor CAP-38
+- spec-pyforge-doctor:CAP-38
+- pyforge-doctor:CAP-38
+- spec-deferred-work-visibility CAP-4
+ledger: pyforge-doctor:CAP-38
+provenance: spec-deferred-work-visibility CAP-4
+id: DOCTOR-CAP-38

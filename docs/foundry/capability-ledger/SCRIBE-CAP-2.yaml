@@ -1,0 +1,7 @@
+id: SCRIBE-CAP-2
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: '`scribe graph compile --nightly` reads named tool surfaces'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: rebuild
+state: planned

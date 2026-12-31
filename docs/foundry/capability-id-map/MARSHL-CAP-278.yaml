@@ -1,0 +1,10 @@
+handle: the switch script runs where it is documented to run, or says in one line
+  why it cannot
+marker: '(retired 2026-12-27: scripts/bmad-switch left the tree)'
+cited_as:
+- spec-pyforge-marshal CAP-278
+- spec-pyforge-marshal:CAP-278
+- pyforge-marshal:CAP-278
+ledger: pyforge-marshal:CAP-278
+provenance: spec-pyforge-marshal CAP-278
+id: MARSHL-CAP-278

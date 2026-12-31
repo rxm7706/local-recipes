@@ -1,0 +1,10 @@
+handle: The factory shall deliver each project from a template, and each later template
+  change, as a pull request. (E12, E14)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-pipeline-workbench CAP-38
+- spec-pyforge-pipeline-workbench:CAP-38
+- pyforge-pipeline-workbench:CAP-38
+ledger: pyforge-pipeline-workbench:CAP-38
+provenance: ''
+id: PPLWKB-CAP-38

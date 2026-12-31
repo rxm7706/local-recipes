@@ -1,0 +1,8 @@
+id: ATLAS-CAP-72
+spec: pyforge-atlas
+station: pyforge-atlas
+heading: every atlas component provisions from conda-forge through pixi on the 3.14
+  floor, air-gapped
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
+mode: rebuild
+state: planned

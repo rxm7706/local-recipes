@@ -1,0 +1,10 @@
+handle: every `[drift-presumed]` entry is dispositioned so the channel stays small
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-240
+- spec-pyforge-marshal:CAP-240
+- pyforge-marshal:CAP-240
+- spec-surface-drift-reconciliation CAP-6
+ledger: pyforge-marshal:CAP-240
+provenance: spec-surface-drift-reconciliation CAP-6
+id: MARSHL-CAP-240

@@ -1,0 +1,10 @@
+handle: template-parse-then-fill (→ 15.1).
+marker: (shipped 2026-09-10)
+cited_as:
+- spec-pyforge-herald CAP-41
+- spec-pyforge-herald:CAP-41
+- pyforge-herald:CAP-41
+- spec-pptx-deck-generation CAP-1
+ledger: pyforge-herald:CAP-41
+provenance: spec-pptx-deck-generation CAP-1
+id: HERALD-CAP-41

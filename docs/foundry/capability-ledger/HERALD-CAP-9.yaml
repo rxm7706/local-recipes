@@ -1,0 +1,7 @@
+id: HERALD-CAP-9
+spec: pyforge-herald
+station: pyforge-herald
+heading: Multi-Format Export
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
+mode: rebuild
+state: planned

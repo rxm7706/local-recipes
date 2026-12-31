@@ -1,0 +1,8 @@
+id: MARSHL-CAP-143
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: '`marshal land` applies the templated merge subject on GitHub'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned
+launch: true

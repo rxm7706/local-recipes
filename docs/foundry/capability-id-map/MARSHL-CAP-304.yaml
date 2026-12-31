@@ -1,0 +1,10 @@
+handle: marshal's public contract is one companion, and a meta-test keeps it complete
+marker: (shipped 2026-11-11)
+cited_as:
+- spec-pyforge-marshal CAP-304
+- spec-pyforge-marshal:CAP-304
+- pyforge-marshal:CAP-304
+ledger: pyforge-marshal:CAP-304
+provenance: Dream entry 2026-11-10 (The Spec says what marshal is, and its roots come
+  from one place); decision D1 of the 2026-11-10 design pass; realized by Story 114.3
+id: MARSHL-CAP-304

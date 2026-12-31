@@ -1,0 +1,7 @@
+id: STEWRD-CAP-160
+spec: pyforge-steward
+station: pyforge-steward
+heading: Mason's five-tier skill cell counts only its own station `SKILL.md`
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned

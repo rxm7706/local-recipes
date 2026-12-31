@@ -1,0 +1,8 @@
+id: DOCTOR-CAP-48
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: a fact useful to an operator lives once under `docs/`, and the instruction
+  files point
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

@@ -1,0 +1,8 @@
+id: SCRIBE-CAP-33
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: '`scribe index refresh` recomputes a derived artifact only when its sources
+  changed'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: rebuild
+state: planned

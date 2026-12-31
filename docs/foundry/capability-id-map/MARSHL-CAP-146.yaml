@@ -1,0 +1,11 @@
+handle: '`factory drain` retries an environment-classified block, never a genuine
+  failure'
+marker: (shipped 2026-09-11)
+cited_as:
+- spec-pyforge-marshal CAP-146
+- spec-pyforge-marshal:CAP-146
+- pyforge-marshal:CAP-146
+- spec-marshal-launch-environment-integrity CAP-3
+ledger: pyforge-marshal:CAP-146
+provenance: spec-marshal-launch-environment-integrity CAP-3
+id: MARSHL-CAP-146

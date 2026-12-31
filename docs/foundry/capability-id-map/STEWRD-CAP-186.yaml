@@ -1,0 +1,17 @@
+handle: a fixed row's test is proved to fail without its fix
+marker: (shipped 2026-11-30; minted from the station Dream's 2026-11-29 entry "the
+  gates bind every machine and every PR, and the Cursor pilot runs under them" and
+  the operator ruling D14 of that day; works with CAP-159 and spec-pyforge-doctor:CAP-102;
+  Epic 156, Story 156.1; amended 2026-11-30, Epic 157, on that day's planning review,
+  rulings D41 and D42, on its re-review, rulings D45 to D47, on its third look, rulings
+  D49 and D53, on its fourth look, rulings D58 and D59, on its fifth look, ruling
+  D62, on its sixth look, rulings D63 to D65, and on its seventh look, rulings D66
+  and D67, and on its eighth look, ruling D68; its clauses of 2026-11-30 built by
+  Stories 157.1 to 157.4)
+cited_as:
+- spec-pyforge-steward CAP-186
+- spec-pyforge-steward:CAP-186
+- pyforge-steward:CAP-186
+ledger: pyforge-steward:CAP-186
+provenance: spec-pyforge-steward CAP-186
+id: STEWRD-CAP-186

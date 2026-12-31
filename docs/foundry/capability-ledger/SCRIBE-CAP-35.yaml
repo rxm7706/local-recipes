@@ -1,0 +1,7 @@
+id: SCRIBE-CAP-35
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: No Spec is behind its memlog
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: rebuild
+state: planned

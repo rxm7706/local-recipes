@@ -1,0 +1,10 @@
+handle: 'WHEN a person names a new pack, Scribe shall lay it from one command: card,
+  snapshot record, questions file and registry row.'
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-scribe CAP-49
+- spec-pyforge-scribe:CAP-49
+- pyforge-scribe:CAP-49
+ledger: pyforge-scribe:CAP-49
+provenance: ''
+id: SCRIBE-CAP-49

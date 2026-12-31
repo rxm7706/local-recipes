@@ -1,0 +1,10 @@
+handle: a spec surface with no memlog behind it is `[drift-blind]`
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-241
+- spec-pyforge-marshal:CAP-241
+- pyforge-marshal:CAP-241
+- spec-surface-drift-reconciliation CAP-5
+ledger: pyforge-marshal:CAP-241
+provenance: spec-surface-drift-reconciliation CAP-5
+id: MARSHL-CAP-241

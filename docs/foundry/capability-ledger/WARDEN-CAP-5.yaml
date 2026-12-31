@@ -1,0 +1,7 @@
+id: WARDEN-CAP-5
+spec: pyforge-warden
+station: pyforge-warden
+heading: tunable policy
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md
+mode: rebuild
+state: planned

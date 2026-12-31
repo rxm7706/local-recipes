@@ -1,0 +1,10 @@
+handle: Six-Act Deck Framework.
+marker: '(shipped 2026-11-28; amended 2026-11-28: Act VI states the road ahead and
+  no receipts, and the byte class leaves, Epic 67; first met 2026-09-17)'
+cited_as:
+- spec-pyforge-herald CAP-8
+- spec-pyforge-herald:CAP-8
+- pyforge-herald:CAP-8
+ledger: pyforge-herald:CAP-8
+provenance: spec-pyforge-herald HER-8
+id: HERALD-CAP-8

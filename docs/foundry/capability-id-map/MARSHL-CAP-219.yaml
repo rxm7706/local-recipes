@@ -1,0 +1,10 @@
+handle: regeneration drill
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-219
+- spec-pyforge-marshal:CAP-219
+- pyforge-marshal:CAP-219
+- spec-regenerable-factory CAP-4
+ledger: pyforge-marshal:CAP-219
+provenance: spec-regenerable-factory CAP-4
+id: MARSHL-CAP-219

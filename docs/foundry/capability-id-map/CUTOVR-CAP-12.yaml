@@ -1,0 +1,10 @@
+handle: The laptop SBOM.
+marker: (shipped 2026-10-08)
+cited_as:
+- spec-python-foundry-cutover CAP-12
+- spec-python-foundry-cutover:CAP-12
+- python-foundry-cutover:CAP-12
+- fnd:CAP-12
+ledger: fnd:CAP-12
+provenance: ''
+id: CUTOVR-CAP-12

@@ -1,0 +1,7 @@
+id: ATLAS-CAP-50
+spec: pyforge-atlas
+station: pyforge-atlas
+heading: 'The deferred Vizro page inventory completes: the CIS'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
+mode: rebuild
+state: planned

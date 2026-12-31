@@ -1,0 +1,10 @@
+handle: the watch's marshal-status probe is executable and proven against the real
+  interpreter
+marker: (shipped 2026-09-19)
+cited_as:
+- spec-pyforge-marshal CAP-257
+- spec-pyforge-marshal:CAP-257
+- pyforge-marshal:CAP-257
+ledger: pyforge-marshal:CAP-257
+provenance: spec-pyforge-marshal CAP-257
+id: MARSHL-CAP-257

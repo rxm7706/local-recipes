@@ -1,0 +1,10 @@
+handle: the detector sees what it claims to check
+marker: (shipped 2026-10-03)
+cited_as:
+- spec-pyforge-doctor CAP-36
+- spec-pyforge-doctor:CAP-36
+- pyforge-doctor:CAP-36
+- spec-deferred-work-visibility CAP-2
+ledger: pyforge-doctor:CAP-36
+provenance: spec-deferred-work-visibility CAP-2
+id: DOCTOR-CAP-36

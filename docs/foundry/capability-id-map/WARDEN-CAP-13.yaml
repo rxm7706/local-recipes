@@ -1,0 +1,10 @@
+handle: SourceContract + identity API
+marker: (shipped 2026-08-22)
+cited_as:
+- spec-pyforge-warden CAP-13
+- spec-pyforge-warden:CAP-13
+- pyforge-warden:CAP-13
+- spec-package-inventory-eligibility CAP-1
+ledger: pyforge-warden:CAP-13
+provenance: spec-package-inventory-eligibility CAP-1
+id: WARDEN-CAP-13

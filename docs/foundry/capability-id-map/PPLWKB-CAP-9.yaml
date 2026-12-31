@@ -1,0 +1,10 @@
+handle: WHEN a run reads or writes a kept file, the store shall record the version
+  and what made it. (E19, INV-3, INV-13)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-pipeline-workbench CAP-9
+- spec-pyforge-pipeline-workbench:CAP-9
+- pyforge-pipeline-workbench:CAP-9
+ledger: pyforge-pipeline-workbench:CAP-9
+provenance: ''
+id: PPLWKB-CAP-9

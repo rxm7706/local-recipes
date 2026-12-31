@@ -1,0 +1,10 @@
+handle: stage-boundary push
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-90
+- spec-pyforge-marshal:CAP-90
+- pyforge-marshal:CAP-90
+- spec-durable-runs CAP-3
+ledger: pyforge-marshal:CAP-90
+provenance: spec-durable-runs CAP-3
+id: MARSHL-CAP-90

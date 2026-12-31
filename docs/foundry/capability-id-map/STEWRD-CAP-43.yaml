@@ -1,0 +1,11 @@
+handle: Channel publish + pixi feature (optional follow-on)
+marker: '(retired 2026-12-24: the operator ruled the `bmad-suite` metapackage out
+  of the lock; steward Story 173.2 removed the feature and the environment `bmad-suite-full`)'
+cited_as:
+- spec-pyforge-steward CAP-43
+- spec-pyforge-steward:CAP-43
+- pyforge-steward:CAP-43
+- spec-bmad-suite-metapackage CAP-4
+ledger: pyforge-steward:CAP-43
+provenance: spec-bmad-suite-metapackage CAP-4
+id: STEWRD-CAP-43

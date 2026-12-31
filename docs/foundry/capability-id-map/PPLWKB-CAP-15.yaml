@@ -1,0 +1,10 @@
+handle: WHERE a project owner has saved a secret, the run engine shall give it to
+  that project's runs alone, masked in every log. (E20, INV-12)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-pipeline-workbench CAP-15
+- spec-pyforge-pipeline-workbench:CAP-15
+- pyforge-pipeline-workbench:CAP-15
+ledger: pyforge-pipeline-workbench:CAP-15
+provenance: ''
+id: PPLWKB-CAP-15

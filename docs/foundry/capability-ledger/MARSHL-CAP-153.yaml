@@ -1,0 +1,7 @@
+id: MARSHL-CAP-153
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: fan-out has its own `dispatch.max_parallel` key, independent of bmad-loop's
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

@@ -1,0 +1,12 @@
+handle: VCS and registry fetches cover the full universe, credentialed on opt-in
+marker: '(shipped 2026-11-01; supersedes Story 27.2''s identity-derived batches; amended
+  2026-11-01 by the EGM fleet audit and Story 35.5: five registries are batched, a
+  plain run fills GitLab, Codeberg and the registries, and the switch holds whichever
+  state `pyforge.atlas.live_vcs_universe` reads)'
+cited_as:
+- spec-pyforge-atlas CAP-65
+- spec-pyforge-atlas:CAP-65
+- pyforge-atlas:CAP-65
+ledger: pyforge-atlas:CAP-65
+provenance: spec-pyforge-atlas CAP-65
+id: ATLAS-CAP-65

@@ -1,0 +1,10 @@
+handle: the intake guard
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-doctor CAP-34
+- spec-pyforge-doctor:CAP-34
+- pyforge-doctor:CAP-34
+- spec-deferred-work-resolution-sweep CAP-9
+ledger: pyforge-doctor:CAP-34
+provenance: spec-deferred-work-resolution-sweep CAP-9
+id: DOCTOR-CAP-34

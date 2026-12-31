@@ -1,0 +1,10 @@
+id: STEWRD-CAP-221
+spec: pyforge-steward
+station: pyforge-steward
+heading: Steward shall keep planning records apart per entry and prove that parallel
+  work lands without manual conflict repair
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: pending
+pending_on: parallel-work Q1
+note: never built; steward Epic 244 carries it with no Story yet, so rule 7 names
+  no mode

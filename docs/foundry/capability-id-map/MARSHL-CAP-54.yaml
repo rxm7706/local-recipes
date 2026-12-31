@@ -1,0 +1,10 @@
+handle: a found forward-dependent story is set to a non-actionable status
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-54
+- spec-pyforge-marshal:CAP-54
+- pyforge-marshal:CAP-54
+- spec-bmad-loop-forward-dependency-blindness CAP-2
+ledger: pyforge-marshal:CAP-54
+provenance: spec-bmad-loop-forward-dependency-blindness CAP-2
+id: MARSHL-CAP-54

@@ -1,0 +1,10 @@
+handle: churn-based cost filtering
+marker: (shipped 2026-10-03)
+cited_as:
+- spec-pyforge-doctor CAP-27
+- spec-pyforge-doctor:CAP-27
+- pyforge-doctor:CAP-27
+- spec-deferred-work-resolution-sweep CAP-2
+ledger: pyforge-doctor:CAP-27
+provenance: spec-deferred-work-resolution-sweep CAP-2
+id: DOCTOR-CAP-27

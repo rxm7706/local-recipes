@@ -1,0 +1,10 @@
+handle: declared model-cost catalog
+marker: (shipped 2026-09-01)
+cited_as:
+- spec-pyforge-marshal CAP-184
+- spec-pyforge-marshal:CAP-184
+- pyforge-marshal:CAP-184
+- spec-marshal-token-economy CAP-11
+ledger: pyforge-marshal:CAP-184
+provenance: spec-marshal-token-economy CAP-11
+id: MARSHL-CAP-184

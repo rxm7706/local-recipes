@@ -1,0 +1,10 @@
+handle: unpushed-work detection
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-89
+- spec-pyforge-marshal:CAP-89
+- pyforge-marshal:CAP-89
+- spec-durable-runs CAP-1
+ledger: pyforge-marshal:CAP-89
+provenance: spec-durable-runs CAP-1
+id: MARSHL-CAP-89

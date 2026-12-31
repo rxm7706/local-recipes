@@ -1,0 +1,10 @@
+handle: '`MRS-STATUS-002` keeps firing correctly for genuinely unrecoverable cases'
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-172
+- spec-pyforge-marshal:CAP-172
+- pyforge-marshal:CAP-172
+- spec-marshal-status-harness-run-id-poisoning CAP-2
+ledger: pyforge-marshal:CAP-172
+provenance: spec-marshal-status-harness-run-id-poisoning CAP-2
+id: MARSHL-CAP-172

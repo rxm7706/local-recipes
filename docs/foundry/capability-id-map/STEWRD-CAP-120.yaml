@@ -1,0 +1,10 @@
+handle: thin browse list
+marker: (shipped 2026-09-15)
+cited_as:
+- spec-pyforge-steward CAP-120
+- spec-pyforge-steward:CAP-120
+- pyforge-steward:CAP-120
+- spec-self-hosted-bmad-marketplace CAP-4
+ledger: pyforge-steward:CAP-120
+provenance: spec-self-hosted-bmad-marketplace CAP-4
+id: STEWRD-CAP-120

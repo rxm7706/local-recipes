@@ -1,0 +1,7 @@
+id: MASON-CAP-3
+spec: pyforge-mason
+station: pyforge-mason
+heading: '`mason package`: the dual-ship motion'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
+mode: rebuild
+state: planned

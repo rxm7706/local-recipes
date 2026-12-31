@@ -1,0 +1,7 @@
+id: WARDEN-CAP-7
+spec: pyforge-warden
+station: pyforge-warden
+heading: report and SBOM as data
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md
+mode: rebuild
+state: planned

@@ -1,0 +1,10 @@
+handle: a verification refusal goes back to the session that wrote the change for
+  one fix turn
+marker: (shipped 2026-10-10)
+cited_as:
+- spec-pyforge-marshal CAP-286
+- spec-pyforge-marshal:CAP-286
+- pyforge-marshal:CAP-286
+ledger: pyforge-marshal:CAP-286
+provenance: spec-pyforge-marshal CAP-286
+id: MARSHL-CAP-286

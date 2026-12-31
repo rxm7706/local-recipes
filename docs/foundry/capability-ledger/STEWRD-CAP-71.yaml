@@ -1,0 +1,7 @@
+id: STEWRD-CAP-71
+spec: pyforge-steward
+station: pyforge-steward
+heading: stdio wrap of a FastMCP 3 child
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: A-only
+expiry: steward:121.5

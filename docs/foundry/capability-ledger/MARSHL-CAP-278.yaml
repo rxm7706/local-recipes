@@ -1,0 +1,7 @@
+id: MARSHL-CAP-278
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: the switch script runs where it is documented to run, or says in one line
+  why it cannot
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: retire

@@ -1,0 +1,7 @@
+id: MASON-CAP-4
+spec: pyforge-mason
+station: pyforge-mason
+heading: '`mason environment`: dependency binding'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
+mode: rebuild
+state: planned

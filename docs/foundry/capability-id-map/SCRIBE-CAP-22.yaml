@@ -1,0 +1,11 @@
+handle: Marshal planning-graph retrieve names its recall mode, `planning` by default
+marker: '(shipped 2026-09-13; amended 2026-11-11, Story 31.2: `memory` is the other
+  mode)'
+cited_as:
+- spec-pyforge-scribe CAP-22
+- spec-pyforge-scribe:CAP-22
+- pyforge-scribe:CAP-22
+- spec-scribe-recall-mode-wiring CAP-1
+ledger: pyforge-scribe:CAP-22
+provenance: spec-scribe-recall-mode-wiring CAP-1
+id: SCRIBE-CAP-22

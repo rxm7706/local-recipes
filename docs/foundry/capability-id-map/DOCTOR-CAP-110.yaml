@@ -1,0 +1,10 @@
+handle: Doctor shall fail a branch that adds a capability, requirement, Epic or Story
+  id another branch holds with different text.
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-pyforge-doctor CAP-110
+- spec-pyforge-doctor:CAP-110
+- pyforge-doctor:CAP-110
+ledger: pyforge-doctor:CAP-110
+provenance: ''
+id: DOCTOR-CAP-110

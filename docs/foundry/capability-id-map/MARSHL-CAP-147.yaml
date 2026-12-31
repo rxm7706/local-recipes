@@ -1,0 +1,10 @@
+handle: the ATTENTION-block refused-verdict branch is pinned by its own fixture
+marker: (shipped 2026-09-11)
+cited_as:
+- spec-pyforge-marshal CAP-147
+- spec-pyforge-marshal:CAP-147
+- pyforge-marshal:CAP-147
+- spec-marshal-launch-environment-integrity CAP-4
+ledger: pyforge-marshal:CAP-147
+provenance: spec-marshal-launch-environment-integrity CAP-4
+id: MARSHL-CAP-147

@@ -1,0 +1,9 @@
+handle: the verdict lattice is declared once, and narrowing is expressed, not asserted.
+marker: (shipped 2026-08-13)
+cited_as:
+- spec-pyforge-core CAP-3
+- spec-pyforge-core:CAP-3
+- pyforge-core:CAP-3
+ledger: pyforge-core:CAP-3
+provenance: ''
+id: CORE-CAP-3

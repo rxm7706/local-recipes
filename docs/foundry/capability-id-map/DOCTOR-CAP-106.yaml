@@ -1,0 +1,10 @@
+handle: the specification linter's findings are relayed per station, and each is a
+  failure
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-pyforge-doctor CAP-106
+- spec-pyforge-doctor:CAP-106
+- pyforge-doctor:CAP-106
+ledger: pyforge-doctor:CAP-106
+provenance: ''
+id: DOCTOR-CAP-106

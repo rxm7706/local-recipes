@@ -1,0 +1,11 @@
+handle: '`seed version` reports the CLI clock and the model clock'
+marker: '(shipped 2026-10-26; minted 2026-10-26 on the Story 108.1 review under CHAIN-STANDARD
+  §12: a Constraint that promises a visible guarantee is a capability; the Constraint
+  stays as its provenance)'
+cited_as:
+- spec-pyforge-marshal CAP-297
+- spec-pyforge-marshal:CAP-297
+- pyforge-marshal:CAP-297
+ledger: pyforge-marshal:CAP-297
+provenance: Constraint "Two clocks"
+id: MARSHL-CAP-297

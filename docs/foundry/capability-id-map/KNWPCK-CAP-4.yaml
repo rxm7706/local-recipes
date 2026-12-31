@@ -1,0 +1,10 @@
+handle: The product shall read where a repository holds each version, from lock files,
+  manifests and keyed files. (E04)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-knowledge-packs CAP-4
+- spec-pyforge-knowledge-packs:CAP-4
+- pyforge-knowledge-packs:CAP-4
+ledger: pyforge-knowledge-packs:CAP-4
+provenance: ''
+id: KNWPCK-CAP-4

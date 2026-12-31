@@ -1,0 +1,7 @@
+id: WARDEN-CAP-28
+spec: pyforge-warden
+station: pyforge-warden
+heading: the public contract is one companion, and a test holds the code to it
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md
+mode: rebuild
+state: planned

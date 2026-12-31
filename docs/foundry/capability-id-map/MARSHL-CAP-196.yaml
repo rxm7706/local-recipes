@@ -1,0 +1,10 @@
+handle: '`marshal benchmark compare` runs per-layer legs with cache-hit rates'
+marker: (shipped 2026-10-08)
+cited_as:
+- spec-pyforge-marshal CAP-196
+- spec-pyforge-marshal:CAP-196
+- pyforge-marshal:CAP-196
+- spec-marshal-token-economy CAP-23
+ledger: pyforge-marshal:CAP-196
+provenance: spec-marshal-token-economy CAP-23
+id: MARSHL-CAP-196

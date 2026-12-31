@@ -1,0 +1,9 @@
+handle: atomic write has one implementation and twenty fewer copies.
+marker: (shipped 2026-08-13)
+cited_as:
+- spec-pyforge-core CAP-2
+- spec-pyforge-core:CAP-2
+- pyforge-core:CAP-2
+ledger: pyforge-core:CAP-2
+provenance: ''
+id: CORE-CAP-2

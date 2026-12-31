@@ -1,0 +1,9 @@
+handle: a dispatch carries its own scope, never the shared marker
+marker: (shipped 2026-09-28)
+cited_as:
+- spec-pyforge-marshal CAP-273
+- spec-pyforge-marshal:CAP-273
+- pyforge-marshal:CAP-273
+ledger: pyforge-marshal:CAP-273
+provenance: spec-pyforge-marshal CAP-273
+id: MARSHL-CAP-273

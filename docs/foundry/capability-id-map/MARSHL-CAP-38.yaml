@@ -1,0 +1,10 @@
+handle: Deferred-work intake reads both sources
+marker: (shipped 2026-08-23)
+cited_as:
+- spec-pyforge-marshal CAP-38
+- spec-pyforge-marshal:CAP-38
+- pyforge-marshal:CAP-38
+- spec-bmad-611-era-alignment CAP-6
+ledger: pyforge-marshal:CAP-38
+provenance: spec-bmad-611-era-alignment CAP-6
+id: MARSHL-CAP-38

@@ -1,0 +1,10 @@
+handle: TEA full adoption
+marker: (shipped 2026-09-13)
+cited_as:
+- spec-pyforge-steward CAP-33
+- spec-pyforge-steward:CAP-33
+- pyforge-steward:CAP-33
+- spec-bmad-suite-lifecycle CAP-4
+ledger: pyforge-steward:CAP-33
+provenance: spec-bmad-suite-lifecycle CAP-4
+id: STEWRD-CAP-33

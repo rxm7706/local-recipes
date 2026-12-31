@@ -1,0 +1,11 @@
+handle: kedro-skills guidance is adopted only after an audit against the architecture
+  invariants
+marker: '(shipped 2026-08-09; restored 2026-10-25: the 2026-09-17 fold minted no CAP
+  from that Spec''s plain-list capabilities)'
+cited_as:
+- spec-pyforge-atlas CAP-70
+- spec-pyforge-atlas:CAP-70
+- pyforge-atlas:CAP-70
+ledger: pyforge-atlas:CAP-70
+provenance: spec-kedro-org-tooling-adoption Capability 1
+id: ATLAS-CAP-70

@@ -1,0 +1,10 @@
+handle: The product shall list each tool that a repository uses beside the pack that
+  covers it, or none. (E09)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-knowledge-packs CAP-9
+- spec-pyforge-knowledge-packs:CAP-9
+- pyforge-knowledge-packs:CAP-9
+ledger: pyforge-knowledge-packs:CAP-9
+provenance: ''
+id: KNWPCK-CAP-9

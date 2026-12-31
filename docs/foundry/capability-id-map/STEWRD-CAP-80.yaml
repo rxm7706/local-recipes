@@ -1,0 +1,10 @@
+handle: Runner honesty
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-80
+- spec-pyforge-steward:CAP-80
+- pyforge-steward:CAP-80
+- spec-ocp-as-a-portability-profile CAP-3
+ledger: pyforge-steward:CAP-80
+provenance: spec-ocp-as-a-portability-profile CAP-3
+id: STEWRD-CAP-80

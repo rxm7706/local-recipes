@@ -1,0 +1,7 @@
+id: DOCTOR-CAP-30
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: cross-project reach
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

@@ -1,0 +1,10 @@
+handle: deploy gates on the verdict (already true on main — preserve)
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-warden CAP-22
+- spec-pyforge-warden:CAP-22
+- pyforge-warden:CAP-22
+- spec-golden-path-conda-blind-spot CAP-5
+ledger: pyforge-warden:CAP-22
+provenance: spec-golden-path-conda-blind-spot CAP-5
+id: WARDEN-CAP-22

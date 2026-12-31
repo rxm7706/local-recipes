@@ -1,0 +1,9 @@
+handle: a second implementation cannot appear unnoticed.
+marker: (shipped 2026-11-12)
+cited_as:
+- spec-pyforge-core CAP-7
+- spec-pyforge-core:CAP-7
+- pyforge-core:CAP-7
+ledger: pyforge-core:CAP-7
+provenance: ''
+id: CORE-CAP-7

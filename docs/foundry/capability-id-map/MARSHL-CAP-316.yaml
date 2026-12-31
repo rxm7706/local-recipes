@@ -1,0 +1,10 @@
+handle: Marshal shall keep the EGM knowledge base current with a BMAD 7.3 planning-set
+  review.
+marker: (shipped 2026-12-29)
+cited_as:
+- spec-pyforge-marshal CAP-316
+- spec-pyforge-marshal:CAP-316
+- pyforge-marshal:CAP-316
+ledger: pyforge-marshal:CAP-316
+provenance: ''
+id: MARSHL-CAP-316

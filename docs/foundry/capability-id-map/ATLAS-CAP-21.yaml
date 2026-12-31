@@ -1,0 +1,10 @@
+handle: every Constitution Mandate is classified as a Platform Invariant or a Domain
+  Default
+marker: '(retired 2026-11-10: never built)'
+cited_as:
+- spec-pyforge-atlas CAP-21
+- spec-pyforge-atlas:CAP-21
+- pyforge-atlas:CAP-21
+ledger: pyforge-atlas:CAP-21
+provenance: spec-pyforge-atlas CAP-21
+id: ATLAS-CAP-21

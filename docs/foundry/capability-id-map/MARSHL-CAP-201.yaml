@@ -1,0 +1,11 @@
+handle: worktree-aware `bmad-switch`
+marker: (shipped 2026-09-16; amended 2026-12-06, Epic 139; amended 2026-12-07, Epic
+  139)
+cited_as:
+- spec-pyforge-marshal CAP-201
+- spec-pyforge-marshal:CAP-201
+- pyforge-marshal:CAP-201
+- spec-multi-loop-isolation CAP-1
+ledger: pyforge-marshal:CAP-201
+provenance: spec-multi-loop-isolation CAP-1
+id: MARSHL-CAP-201

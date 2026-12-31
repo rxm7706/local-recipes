@@ -1,0 +1,10 @@
+handle: an externally stopped dispatch is retryable, not a failure
+marker: (shipped 2026-09-01)
+cited_as:
+- spec-pyforge-marshal CAP-188
+- spec-pyforge-marshal:CAP-188
+- pyforge-marshal:CAP-188
+- spec-marshal-token-economy CAP-15
+ledger: pyforge-marshal:CAP-188
+provenance: spec-marshal-token-economy CAP-15
+id: MARSHL-CAP-188

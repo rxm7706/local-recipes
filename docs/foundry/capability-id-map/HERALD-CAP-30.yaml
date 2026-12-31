@@ -1,0 +1,11 @@
+handle: Every presentation lives in the repository.
+marker: '(shipped 2026-11-28; amended 2026-11-28: the repository holds every presentation,
+  with no Design twin, Epic 67; first met 2026-09-18)'
+cited_as:
+- spec-pyforge-herald CAP-30
+- spec-pyforge-herald:CAP-30
+- pyforge-herald:CAP-30
+- spec-design-sync-loop CAP-2
+ledger: pyforge-herald:CAP-30
+provenance: spec-design-sync-loop CAP-2
+id: HERALD-CAP-30

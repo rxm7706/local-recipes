@@ -1,0 +1,8 @@
+id: DOCTOR-CAP-84
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: 'documentation currency: every mapped page is generated, authored-and-verified,
+  or a pointer, and the change that invalidates a page reds the PR that made it'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

@@ -1,0 +1,10 @@
+handle: a config key set at two paths of the central BMAD config is named before a
+  render halts on it
+marker: (shipped 2026-11-12)
+cited_as:
+- spec-pyforge-doctor CAP-99
+- spec-pyforge-doctor:CAP-99
+- pyforge-doctor:CAP-99
+ledger: pyforge-doctor:CAP-99
+provenance: ''
+id: DOCTOR-CAP-99

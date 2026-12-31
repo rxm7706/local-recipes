@@ -1,0 +1,10 @@
+handle: WHEN a pipeline's timer fires, the service shall request one run with its
+  setter's rights at that moment. (E18)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-pipeline-workbench CAP-16
+- spec-pyforge-pipeline-workbench:CAP-16
+- pyforge-pipeline-workbench:CAP-16
+ledger: pyforge-pipeline-workbench:CAP-16
+provenance: ''
+id: PPLWKB-CAP-16

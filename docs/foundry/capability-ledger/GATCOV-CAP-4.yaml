@@ -1,0 +1,8 @@
+id: GATCOV-CAP-4
+spec: coverage-gate-independence
+station: governance
+heading: the gate diffs against the remote-tracking ref, never a name a local ref
+  can wear
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
+mode: rebuild
+state: planned

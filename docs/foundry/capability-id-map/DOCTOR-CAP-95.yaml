@@ -1,0 +1,9 @@
+handle: every ledger row is true to its capability, its Spec and its expiry
+marker: (shipped 2026-11-12)
+cited_as:
+- spec-pyforge-doctor CAP-95
+- spec-pyforge-doctor:CAP-95
+- pyforge-doctor:CAP-95
+ledger: pyforge-doctor:CAP-95
+provenance: ''
+id: DOCTOR-CAP-95

@@ -1,0 +1,10 @@
+handle: Pre-flight diff (report-only)
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-9
+- spec-pyforge-steward:CAP-9
+- pyforge-steward:CAP-9
+- spec-bmad-method-core-upgrade CAP-1
+ledger: pyforge-steward:CAP-9
+provenance: spec-bmad-method-core-upgrade CAP-1
+id: STEWRD-CAP-9

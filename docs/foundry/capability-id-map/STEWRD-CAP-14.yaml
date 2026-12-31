@@ -1,0 +1,10 @@
+handle: Non-interactive installer drive
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-14
+- spec-pyforge-steward:CAP-14
+- pyforge-steward:CAP-14
+- spec-bmad-method-core-upgrade CAP-6
+ledger: pyforge-steward:CAP-14
+provenance: spec-bmad-method-core-upgrade CAP-6
+id: STEWRD-CAP-14

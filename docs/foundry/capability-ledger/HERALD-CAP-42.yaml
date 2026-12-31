@@ -1,0 +1,7 @@
+id: HERALD-CAP-42
+spec: pyforge-herald
+station: pyforge-herald
+heading: custom shapes + real autofit (→ 15.2, downstream)
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
+mode: rebuild
+state: planned

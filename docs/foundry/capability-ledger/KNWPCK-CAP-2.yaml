@@ -1,0 +1,11 @@
+id: KNWPCK-CAP-2
+spec: pyforge-knowledge-packs
+station: pyforge-scribe
+heading: The product shall hold every pack to one standard and name each rule that
+  a pack breaks. (E02)
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: A-only
+expiry: flip
+note: not built yet; its code is to stand here in one movable folder until the root
+  of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md,
+  2026-12-25)

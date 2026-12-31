@@ -1,0 +1,10 @@
+handle: fleet-wide drain is a marshal-orchestrated mode across eight stations
+marker: (shipped 2026-10-15)
+cited_as:
+- spec-pyforge-marshal CAP-166
+- spec-pyforge-marshal:CAP-166
+- pyforge-marshal:CAP-166
+- spec-marshal-single-story-dispatch CAP-7
+ledger: pyforge-marshal:CAP-166
+provenance: spec-marshal-single-story-dispatch CAP-7
+id: MARSHL-CAP-166

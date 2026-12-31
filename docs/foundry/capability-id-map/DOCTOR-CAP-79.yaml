@@ -1,0 +1,9 @@
+handle: '`ledger-direction` reads the station''s rekey map'
+marker: (shipped 2026-10-06)
+cited_as:
+- spec-pyforge-doctor CAP-79
+- spec-pyforge-doctor:CAP-79
+- pyforge-doctor:CAP-79
+ledger: pyforge-doctor:CAP-79
+provenance: spec-pyforge-doctor CAP-79
+id: DOCTOR-CAP-79

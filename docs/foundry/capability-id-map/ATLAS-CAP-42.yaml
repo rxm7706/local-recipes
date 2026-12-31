@@ -1,0 +1,10 @@
+handle: Vizro parity with identity canvases (Epic 22 follow-on)
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-atlas CAP-42
+- spec-pyforge-atlas:CAP-42
+- pyforge-atlas:CAP-42
+- spec-atlas-kedro-catalog-expansion CAP-7
+ledger: pyforge-atlas:CAP-42
+provenance: spec-atlas-kedro-catalog-expansion CAP-7
+id: ATLAS-CAP-42

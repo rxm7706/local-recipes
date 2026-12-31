@@ -1,0 +1,10 @@
+handle: a drain runs the follow-up review a landed story recommended, gated by its
+  deferred-work row, never by the ledger
+marker: (shipped 2026-10-26; amended 2026-09-28; amended 2026-10-01)
+cited_as:
+- spec-pyforge-marshal CAP-281
+- spec-pyforge-marshal:CAP-281
+- pyforge-marshal:CAP-281
+ledger: pyforge-marshal:CAP-281
+provenance: spec-pyforge-marshal CAP-281
+id: MARSHL-CAP-281

@@ -1,0 +1,10 @@
+handle: Sunset `docs/specs/` by frontmatter `status:`
+marker: (retired 2026-10-10)
+cited_as:
+- spec-pyforge-doctor CAP-50
+- spec-pyforge-doctor:CAP-50
+- pyforge-doctor:CAP-50
+- spec-docs-shelf-alignment CAP-3
+ledger: pyforge-doctor:CAP-50
+provenance: spec-docs-shelf-alignment CAP-3
+id: DOCTOR-CAP-50

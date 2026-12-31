@@ -1,0 +1,11 @@
+handle: every station verb that prints JSON accepts both spellings
+marker: (shipped 2026-11-26; minted from the station Dream's 2026-11-26 entry "one
+  way to ask any station for JSON" and the operator ruling of that day; works with
+  spec-pyforge-core:CAP-3; Epic 144)
+cited_as:
+- spec-pyforge-steward CAP-185
+- spec-pyforge-steward:CAP-185
+- pyforge-steward:CAP-185
+ledger: pyforge-steward:CAP-185
+provenance: spec-pyforge-steward CAP-185
+id: STEWRD-CAP-185

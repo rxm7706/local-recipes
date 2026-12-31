@@ -1,0 +1,10 @@
+handle: an intent-gap revert parks the attempt before discarding it
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-61
+- spec-pyforge-marshal:CAP-61
+- pyforge-marshal:CAP-61
+- spec-bmad-loop-intent-gap-work-preservation CAP-1
+ledger: pyforge-marshal:CAP-61
+provenance: spec-bmad-loop-intent-gap-work-preservation CAP-1
+id: MARSHL-CAP-61

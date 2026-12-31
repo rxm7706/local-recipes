@@ -1,0 +1,10 @@
+handle: Steward shall record, for each harness whose binary is installed, a live run
+  proving what it loads, naming what stays unverified.
+marker: (ready 2026-12-19)
+cited_as:
+- spec-pyforge-steward CAP-207
+- spec-pyforge-steward:CAP-207
+- pyforge-steward:CAP-207
+ledger: pyforge-steward:CAP-207
+provenance: ''
+id: STEWRD-CAP-207

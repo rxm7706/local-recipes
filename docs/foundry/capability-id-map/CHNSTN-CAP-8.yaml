@@ -1,0 +1,9 @@
+handle: The marshal pilot.
+marker: ''
+cited_as:
+- spec-one-chain-per-station CAP-8
+- spec-one-chain-per-station:CAP-8
+- one-chain-per-station:CAP-8
+ledger: one-chain-per-station:CAP-8
+provenance: ''
+id: CHNSTN-CAP-8

@@ -1,0 +1,36 @@
+id: SCRIBE-CAP-27
+handle: The session contract reaches every harness from one file
+marker: '(shipped 2026-11-11; minted 2026-09-19 from the Dream entry "Scribe serves
+  every harness"; research: `planning-artifacts/research/multi-harness-instruction-surface-2026-09-19.md`;
+  amended 2026-11-01 by the EGM fleet audit and Story 23.2: the Dream § 2026-09-26
+  end state is guarded, and the success names its test and exit code; amended 2026-11-10
+  at the cutover-readiness mint: the ruled writer lock and seed, Story 32.1; amended
+  2026-11-29: the first 16 KiB holds the non-negotiable rules and the legacy instruction
+  files retire, Epic 42; amended 2026-11-30: the root fits every harness''s window,
+  an invariants card is re-injected after compaction, the curated skills reach `.agents/skills`,
+  and the parity meta-test checks each harness''s window, skills, hooks and shadow
+  files, Epic 43; amended again 2026-11-30 by the Fable review of the Phase 3 chain,
+  rulings D39 and D42: the station skills reach `.claude/skills` at depth 1, one source
+  file reached by every harness, and the card''s re-injection is claimed only where
+  documented or observed; amended a third time 2026-11-30 by the re-review of the
+  fix commit `ee376d331d`, rulings D46 and D47: `shipped` holds for the built part,
+  each clause the 2026-11-30 amendments added reads `(unbuilt; Story 43.n)` until
+  that Story lands, and the card is mapped to `AGENTS.md` clause by clause; amended
+  2026-12-06 for the move to BMAD v7, the operator''s rulings (a), (b), (d) and (e)
+  of that day: the contract states the ticket-tree chain and the status ladder with
+  `built`, the on-trigger and notes pages and each harness''s rule files follow the
+  root, and the curated skills name skills the v7 install holds, clauses met when
+  Stories 44.5, 44.6 and 44.7 land; amended 2026-12-07 on the operator''s rulings
+  (s) to (bf) of that day: no curated set of skill links is projected, since every
+  skill is a real folder under `.agents/skills/` and each harness folder holds only
+  links (rulings (x), (aa) and (bd)), a clause met when Story 44.7 lands, and the
+  instruction files cite capabilities by prefixed ids, name no skill by a `.claude/skills/`
+  path and no removed script, and state the reconcile line, the seed and Tier 3 as
+  ruled (rulings (ae), (aj), (ak), (ao), (as), (bd) and (be)), clauses met when Stories
+  44.5 and 44.6 land)'
+cited_as:
+- spec-pyforge-scribe CAP-27
+- spec-pyforge-scribe:CAP-27
+- pyforge-scribe:CAP-27
+ledger: pyforge-scribe:CAP-27
+provenance: ''

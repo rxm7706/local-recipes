@@ -1,0 +1,7 @@
+id: DOCTOR-CAP-12
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: the fix ships as one classification rule in the file's dated-comment convention
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

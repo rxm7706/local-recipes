@@ -1,0 +1,10 @@
+handle: WHEN a run started elsewhere reports through the hook, the service shall list
+  it beside the others, each fact marked observed or reported. (E16, INV-24)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-pipeline-workbench CAP-8
+- spec-pyforge-pipeline-workbench:CAP-8
+- pyforge-pipeline-workbench:CAP-8
+ledger: pyforge-pipeline-workbench:CAP-8
+provenance: ''
+id: PPLWKB-CAP-8

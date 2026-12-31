@@ -1,0 +1,8 @@
+id: STEWRD-CAP-165
+spec: pyforge-steward
+station: pyforge-steward
+heading: the protected refs are declared once, the live rulesets are proven to match,
+  and no session deletes what would orphan commits
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned

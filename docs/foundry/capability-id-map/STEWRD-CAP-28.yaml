@@ -1,0 +1,10 @@
+handle: Class-correct wired-or-not
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-steward CAP-28
+- spec-pyforge-steward:CAP-28
+- pyforge-steward:CAP-28
+- spec-bmad-suite-install-class-wiring CAP-2
+ledger: pyforge-steward:CAP-28
+provenance: spec-bmad-suite-install-class-wiring CAP-2
+id: STEWRD-CAP-28

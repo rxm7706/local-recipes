@@ -1,0 +1,10 @@
+id: DOCTOR-CAP-112
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: Doctor shall fail an AGENTS.md Policy line that its enforcer map gives no
+  hook row, detector, test or prose-only reason
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned
+note: built and reviewed 2026-12-20 by doctor Story 86.3 (done), after an independent
+  review whose findings landed in the same pull request; modes.md rule 10

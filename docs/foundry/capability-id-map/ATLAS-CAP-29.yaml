@@ -1,0 +1,10 @@
+handle: one W3C trace ID correlates spans and lineage facets across every pipeline
+  stage
+marker: '(retired 2026-11-10: never built)'
+cited_as:
+- spec-pyforge-atlas CAP-29
+- spec-pyforge-atlas:CAP-29
+- pyforge-atlas:CAP-29
+ledger: pyforge-atlas:CAP-29
+provenance: spec-pyforge-atlas CAP-29
+id: ATLAS-CAP-29

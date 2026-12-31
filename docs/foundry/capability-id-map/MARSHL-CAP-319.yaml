@@ -1,0 +1,10 @@
+handle: Marshal shall dispatch independent Stories of one station together under a
+  fleet-wide cap
+marker: (ready 2026-12-29)
+cited_as:
+- spec-pyforge-marshal CAP-319
+- spec-pyforge-marshal:CAP-319
+- pyforge-marshal:CAP-319
+ledger: pyforge-marshal:CAP-319
+provenance: ''
+id: MARSHL-CAP-319

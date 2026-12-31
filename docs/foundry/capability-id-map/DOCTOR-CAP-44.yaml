@@ -1,0 +1,10 @@
+handle: loop-home branch staleness is visible without a human asking
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-doctor CAP-44
+- spec-pyforge-doctor:CAP-44
+- pyforge-doctor:CAP-44
+- spec-deferred-work-visibility CAP-10
+ledger: pyforge-doctor:CAP-44
+provenance: spec-deferred-work-visibility CAP-10
+id: DOCTOR-CAP-44

@@ -1,0 +1,7 @@
+id: STEWRD-CAP-125
+spec: pyforge-steward
+station: pyforge-steward
+heading: mybmad uses the estate PostgreSQL and OIDC, not its own
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned

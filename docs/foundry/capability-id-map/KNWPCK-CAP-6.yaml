@@ -1,0 +1,10 @@
+handle: The product shall give a procedure that brings a pack up to date and a command
+  that shows what moved. (E06)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-knowledge-packs CAP-6
+- spec-pyforge-knowledge-packs:CAP-6
+- pyforge-knowledge-packs:CAP-6
+ledger: pyforge-knowledge-packs:CAP-6
+provenance: ''
+id: KNWPCK-CAP-6

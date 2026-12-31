@@ -1,0 +1,10 @@
+handle: Worked-Example accumulation
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-doctor CAP-25
+- spec-pyforge-doctor:CAP-25
+- pyforge-doctor:CAP-25
+- spec-chain-currency-sweep CAP-6
+ledger: pyforge-doctor:CAP-25
+provenance: spec-chain-currency-sweep CAP-6
+id: DOCTOR-CAP-25

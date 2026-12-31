@@ -1,0 +1,7 @@
+id: DOCTOR-CAP-42
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: a fleet-wide hygiene sweep, generalizing the warden-only precedent
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

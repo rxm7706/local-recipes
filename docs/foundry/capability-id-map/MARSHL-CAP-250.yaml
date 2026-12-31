@@ -1,0 +1,9 @@
+handle: the landing record follows the session's write, not the primary's directory
+marker: (shipped 2026-09-19)
+cited_as:
+- spec-pyforge-marshal CAP-250
+- spec-pyforge-marshal:CAP-250
+- pyforge-marshal:CAP-250
+ledger: pyforge-marshal:CAP-250
+provenance: spec-pyforge-marshal CAP-250
+id: MARSHL-CAP-250

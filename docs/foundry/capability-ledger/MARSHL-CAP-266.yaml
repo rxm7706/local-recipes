@@ -1,0 +1,8 @@
+id: MARSHL-CAP-266
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: a landing refusal whose story has since landed is reported as superseded,
+  never as work owed
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

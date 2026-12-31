@@ -1,0 +1,12 @@
+handle: an NKP cluster is brought up, torn down and reported from one tracked config
+  through `steward deploy nic`
+marker: (ready 2026-10-31; amended 2026-11-01 (Story 113.7, then Stories 118.7 and
+  118.8) and 2026-11-28 (Story 151.1); extends CAP-62, CAP-65; works with CAP-1, CAP-3,
+  CAP-56, CAP-178)
+cited_as:
+- spec-pyforge-steward CAP-176
+- spec-pyforge-steward:CAP-176
+- pyforge-steward:CAP-176
+ledger: pyforge-steward:CAP-176
+provenance: spec-pyforge-steward CAP-176
+id: STEWRD-CAP-176

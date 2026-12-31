@@ -1,0 +1,7 @@
+id: MASON-CAP-1
+spec: pyforge-mason
+station: pyforge-mason
+heading: the CFE seam
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
+mode: rebuild
+state: planned

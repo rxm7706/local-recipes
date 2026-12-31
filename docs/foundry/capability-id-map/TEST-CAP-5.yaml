@@ -1,0 +1,9 @@
+handle: Test architecture stays current as stories land
+marker: (shipped 2026-08-23)
+cited_as:
+- spec-pyforge-testing-charter CAP-5
+- spec-pyforge-testing-charter:CAP-5
+- pyforge-testing-charter:CAP-5
+ledger: pyforge-testing-charter:CAP-5
+provenance: ''
+id: TEST-CAP-5

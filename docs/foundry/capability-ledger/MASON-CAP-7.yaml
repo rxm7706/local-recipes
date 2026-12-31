@@ -1,0 +1,7 @@
+id: MASON-CAP-7
+spec: pyforge-mason
+station: pyforge-mason
+heading: proving the seam holds, and closing the loop
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
+mode: rebuild
+state: planned

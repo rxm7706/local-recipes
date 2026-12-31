@@ -1,0 +1,10 @@
+handle: WHEN an agent proposes a description or a term, the service shall show it
+  as a proposal until a person accepts it. (E30, INV-28)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-pipeline-workbench CAP-35
+- spec-pyforge-pipeline-workbench:CAP-35
+- pyforge-pipeline-workbench:CAP-35
+ledger: pyforge-pipeline-workbench:CAP-35
+provenance: ''
+id: PPLWKB-CAP-35

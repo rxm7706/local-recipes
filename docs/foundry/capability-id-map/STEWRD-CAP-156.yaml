@@ -1,0 +1,10 @@
+handle: the pre-push gate's journal names what was pushed
+marker: (shipped 2026-10-04; amended 2026-09-27, Story 68.2 review 1; amended 2026-10-04,
+  CAP-165)
+cited_as:
+- spec-pyforge-steward CAP-156
+- spec-pyforge-steward:CAP-156
+- pyforge-steward:CAP-156
+ledger: pyforge-steward:CAP-156
+provenance: spec-pyforge-steward CAP-156
+id: STEWRD-CAP-156

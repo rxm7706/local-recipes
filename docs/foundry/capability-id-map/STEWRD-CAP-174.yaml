@@ -1,0 +1,10 @@
+handle: the Platform CI test job's time budget covers what it does on a slow runner,
+  and it installs only what its runner image lacks
+marker: (shipped 2026-10-26; works with CAP-166)
+cited_as:
+- spec-pyforge-steward CAP-174
+- spec-pyforge-steward:CAP-174
+- pyforge-steward:CAP-174
+ledger: pyforge-steward:CAP-174
+provenance: spec-pyforge-steward CAP-174
+id: STEWRD-CAP-174

@@ -1,0 +1,10 @@
+handle: No artifact survives that the toolchain no longer produces
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-109
+- spec-pyforge-marshal:CAP-109
+- pyforge-marshal:CAP-109
+- spec-fleet-consistency-standard CAP-3
+ledger: pyforge-marshal:CAP-109
+provenance: spec-fleet-consistency-standard CAP-3
+id: MARSHL-CAP-109

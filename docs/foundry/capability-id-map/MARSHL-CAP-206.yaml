@@ -1,0 +1,10 @@
+handle: marshal land -- the last mile, routed
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-206
+- spec-pyforge-marshal:CAP-206
+- pyforge-marshal:CAP-206
+- spec-one-front-door CAP-4
+ledger: pyforge-marshal:CAP-206
+provenance: spec-one-front-door CAP-4
+id: MARSHL-CAP-206

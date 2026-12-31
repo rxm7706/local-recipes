@@ -1,0 +1,10 @@
+handle: the offline OSV database is provisioned in CI
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-warden CAP-20
+- spec-pyforge-warden:CAP-20
+- pyforge-warden:CAP-20
+- spec-golden-path-conda-blind-spot CAP-3
+ledger: pyforge-warden:CAP-20
+provenance: spec-golden-path-conda-blind-spot CAP-3
+id: WARDEN-CAP-20

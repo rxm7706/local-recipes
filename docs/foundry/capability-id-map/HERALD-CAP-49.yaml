@@ -1,0 +1,9 @@
+handle: the docsite has a PR gate
+marker: '(retired 2026-10-15: carried by CAP-61, Story 43.7)'
+cited_as:
+- spec-pyforge-herald CAP-49
+- spec-pyforge-herald:CAP-49
+- pyforge-herald:CAP-49
+ledger: pyforge-herald:CAP-49
+provenance: spec-pyforge-herald CAP-49
+id: HERALD-CAP-49

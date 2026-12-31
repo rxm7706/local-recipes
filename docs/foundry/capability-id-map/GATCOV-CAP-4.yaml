@@ -1,0 +1,11 @@
+handle: the gate diffs against the remote-tracking ref, never a name a local ref can
+  wear.
+marker: (shipped 2026-09-27; kinships `marshal:CAP-270`, `pyforge-doctor:CAP-85`;
+  doctor Story 32.1)
+cited_as:
+- spec-coverage-gate-independence CAP-4
+- spec-coverage-gate-independence:CAP-4
+- coverage-gate-independence:CAP-4
+ledger: coverage-gate-independence:CAP-4
+provenance: ''
+id: GATCOV-CAP-4

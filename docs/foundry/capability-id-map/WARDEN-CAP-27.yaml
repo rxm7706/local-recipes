@@ -1,0 +1,10 @@
+handle: 'the PR-gate hook book: scanners are plugins, and only warden publishes the
+  verdict'
+marker: (shipped 2026-08-24; minted 2026-11-10)
+cited_as:
+- spec-pyforge-warden CAP-27
+- spec-pyforge-warden:CAP-27
+- pyforge-warden:CAP-27
+ledger: pyforge-warden:CAP-27
+provenance: spec-pyforge-warden CAP-27
+id: WARDEN-CAP-27

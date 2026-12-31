@@ -1,0 +1,11 @@
+handle: 'one publisher: marshal publishes run state and savings telemetry over one
+  hop'
+marker: (shipped 2026-09-12)
+cited_as:
+- spec-pyforge-marshal CAP-191
+- spec-pyforge-marshal:CAP-191
+- pyforge-marshal:CAP-191
+- spec-marshal-token-economy CAP-18
+ledger: pyforge-marshal:CAP-191
+provenance: spec-marshal-token-economy CAP-18
+id: MARSHL-CAP-191

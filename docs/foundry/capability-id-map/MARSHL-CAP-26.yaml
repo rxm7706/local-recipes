@@ -1,0 +1,10 @@
+handle: backlog-truth audit
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-26
+- spec-pyforge-marshal:CAP-26
+- pyforge-marshal:CAP-26
+- spec-artifact-chain-reconciliation CAP-2
+ledger: pyforge-marshal:CAP-26
+provenance: spec-artifact-chain-reconciliation CAP-2
+id: MARSHL-CAP-26

@@ -1,0 +1,7 @@
+id: SCRIBE-CAP-3
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: A developer or agent can run `scribe recall`
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: rebuild
+state: planned

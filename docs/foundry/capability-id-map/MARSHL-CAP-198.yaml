@@ -1,0 +1,10 @@
+handle: Verify-refusal terminalization (supervisor)
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-198
+- spec-pyforge-marshal:CAP-198
+- pyforge-marshal:CAP-198
+- spec-marshal-verify-fail-terminalization CAP-1
+ledger: pyforge-marshal:CAP-198
+provenance: spec-marshal-verify-fail-terminalization CAP-1
+id: MARSHL-CAP-198

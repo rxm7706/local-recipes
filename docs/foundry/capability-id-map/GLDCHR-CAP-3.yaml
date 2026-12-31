@@ -1,0 +1,9 @@
+handle: constants have exactly one home, and every reader reads it.
+marker: ''
+cited_as:
+- spec-pyforge-charter CAP-3
+- spec-pyforge-charter:CAP-3
+- pyforge-charter:CAP-3
+ledger: pyforge-charter:CAP-3
+provenance: ''
+id: GLDCHR-CAP-3

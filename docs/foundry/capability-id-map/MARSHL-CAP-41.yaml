@@ -1,0 +1,10 @@
+handle: Project-context surface follows 6.12
+marker: (shipped 2026-09-06)
+cited_as:
+- spec-pyforge-marshal CAP-41
+- spec-pyforge-marshal:CAP-41
+- pyforge-marshal:CAP-41
+- spec-bmad-611-era-alignment CAP-9
+ledger: pyforge-marshal:CAP-41
+provenance: spec-bmad-611-era-alignment CAP-9
+id: MARSHL-CAP-41
