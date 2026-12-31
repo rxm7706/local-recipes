@@ -502,7 +502,7 @@
    "docs/how-to/feedstock-failure-remediation.md": "255b5cf12586d1454ff522d1ab1cbb125b967fc4",
    "docs/how-to/feedstock-platform-expansion.md": "8e9e6cfb139bda5a1651152833548783f8cbc419",
    "docs/how-to/github-actions-recipe-ci.md": "b67f58e3d3b1a9732f31118c78550452978c647b",
-   "docs/how-to/host-nebari.md": "53cbf7978ce01a8a63f4f8a0a11978f80ce52c0f",
+   "docs/how-to/host-nebari.md": "52570fc051cbe61656aecd5b571b5b6b34549c16",
    "docs/how-to/launch-a-cost-saving-interactive-session.md": "54bc82a3878f151902c2e382d73719842631ab40",
    "docs/how-to/manage-worktrees-with-bmad.md": "07e9e4420cb4fe9aa553d2400abdfd9b79e568b2",
    "docs/how-to/manticore-studio.md": "1971fbaacfc6673c1bc9c61214f2b9abe76059b6",
@@ -530,7 +530,7 @@
    "docs/how-to/run-herald-live-backend-locally.md": "70f3e0b35a9255662ade1ecca5a6294380163eb8",
    "docs/how-to/scan-for-compliance-with-warden.md": "dd88dc1916a9b4362283d3b017628d3dd82c2523",
    "docs/how-to/schedule-the-scribe-nightly-compile.md": "ac566b3c28107bc6b4de93305abc43066e5e6ff7",
-   "docs/how-to/set-up-macos-windows-or-linux.md": "8643dcaf83fc7b1921e51b99d05ee860b60a5722",
+   "docs/how-to/set-up-macos-windows-or-linux.md": "a5d60a7e7e3ce6900da0a9e55e8515f22735982f",
    "docs/how-to/station-cli-operations.md": "3c14d978de9b686828a07689bb143237c156006b",
    "docs/how-to/track-upstream-todos.md": "5b68847f04bb8aeb291ae61ae9fe84747bbfe398",
    "docs/how-to/troubleshoot-bmad-agent-loops.md": "5c5e462fc3739e8034ee59d50a7ae4ac8e352372",
@@ -874,7 +874,7 @@
    "tests/scripts/test_record_loss_check.py": "dcbe1b795dd28fe101ebeed44018ed1e756281da",
    "tests/scripts/test_story_covers_check.py": "fb094a3e895a1c61199000b8195a601aedfbdde3"
   },
-  "memlog": "02b7184a491f45714dbaedd2bd65db34fc4d8171"
+  "memlog": "59085f560ac6ddb8a959111c23847d4cc92d4e14"
  },
  "guild/coverage-gate-independence": {
   "files": {
@@ -6735,6 +6735,7 @@
    "src/shared/packages/pyforge-steward/tests/unit/test_platform_ci_local_env_sync.py": "e4231ff27d75218a32856c8ac35516f97e52fae0",
    "src/shared/packages/pyforge-steward/tests/unit/test_platform_ci_local_killed_holder.py": "3ce3ee1ba5e271e93d6d218f98b5392f72a2701a",
    "src/shared/packages/pyforge-steward/tests/unit/test_pre_push_flag.py": "650f2b08f0338080d082f891d36349bd664b6140",
+   "src/shared/packages/pyforge-steward/tests/unit/test_pre_push_gate.py": "dcdca87c91d8907f98678ab63c1e7e5ef780307c",
    "src/shared/packages/pyforge-steward/tests/unit/test_pre_push_lane_switch.py": "01eb271dacc0b36a40cc613b6e91188d2b771a26",
    "src/shared/packages/pyforge-steward/tests/unit/test_precommit_ruff_fix.py": "1c0b3d625023bd8a0f1633eceed484d6892419a7",
    "src/shared/packages/pyforge-steward/tests/unit/test_preflight.py": "ddc7fdde2f7ce822fe2bf380fd81bf7e7d67b4d5",
@@ -6833,7 +6834,7 @@
    "tests/scripts/test_solve_group_edge_check.py": "4d0702e28addb6aa0b16447395313439bc677408",
    "tests/scripts/test_upstream_todos_check.py": "6ac3e2113d4588742fc8ea3b494956fb2b0ce39b"
   },
-  "memlog": "ccbbb3fe069c3e2ebe078ff720efd3afc5ab63f9"
+  "memlog": "6d18d0b08da23afd38e574ebebbd220b7bb56065"
  },
  "steward/pyforge-unifying-strategy": {
   "files": {
