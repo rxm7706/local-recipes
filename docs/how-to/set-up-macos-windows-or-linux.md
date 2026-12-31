@@ -331,7 +331,7 @@ The second line installs the git hooks. The third says what the machine still la
 
 - **The clone is not clean.** Three pairs of folders differ only by the case of their names, so `git status` shows changes that
   nobody made. Do not commit them. Steward Story 211.1 removes the pairs.
-- **A push from Windows is refused,** because the full preflight does not run there. Push from Ubuntu or macOS. Steward Story
+- **A push from Windows is refused,** because the pre-push hook's `pr-preflight` does not run there. Push from Ubuntu or macOS. Steward Story
   211.7 changes that.
 
 ## Programs you may want

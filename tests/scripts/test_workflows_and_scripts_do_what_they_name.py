@@ -189,9 +189,8 @@ def test_the_pre_push_hook_prints_the_budget_report_after_a_green_preflight(
         text=True,
         env=env,
     ).stdout.strip()
-    shutil.copy(SCRIPTS / "pre_push_preflight.sh", repo / "hook.sh")
     proc = subprocess.run(
-        ["bash", "hook.sh"],
+        ["bash", str(SCRIPTS / "pre_push_preflight.sh")],
         check=False,
         cwd=repo,
         input=f"refs/heads/work {head} refs/heads/work {'0' * 40}\n",
@@ -273,9 +272,8 @@ def _run_pre_push_hook(
         text=True,
         env=env,
     ).stdout.strip()
-    shutil.copy(SCRIPTS / "pre_push_preflight.sh", repo / "hook.sh")
     proc = subprocess.run(
-        ["bash", "hook.sh"],
+        ["bash", str(SCRIPTS / "pre_push_preflight.sh")],
         check=False,
         cwd=repo,
         input=f"refs/heads/work {head} refs/heads/work {'0' * 40}\n",

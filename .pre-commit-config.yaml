@@ -40,7 +40,7 @@ repos:
         pass_filenames: true
         require_serial: true
       - id: pre-push-preflight
-        name: "pr-preflight is green before a push leaves the machine (PYFORGE_PREFLIGHT_SKIP=1 to opt out, journaled)"
+        name: "pr-preflight is green before a push leaves the machine (PYFORGE_PREFLIGHT=off or PYFORGE_PREFLIGHT_SKIP=1 to opt out, journaled)"
         entry: scripts/pre_push_preflight.sh
         language: script
         stages: [pre-push]
