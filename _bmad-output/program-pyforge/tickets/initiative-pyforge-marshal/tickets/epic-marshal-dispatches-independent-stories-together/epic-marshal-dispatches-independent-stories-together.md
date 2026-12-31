@@ -44,6 +44,7 @@ Independent Stories of one station build at the same time, within a fleet-wide c
 - Decision: 2026-12-29 — MARSHL-CAP-319 declares the permanent flag `pyforge.marshal.parallel_dispatch`.
 - Decision: 2026-12-29 — the operator asked for epics for every phase and detailed Stories only for the flag groundwork and Phase 1. This epic stays at epic level until its phase is taken up.
 - Decision: 2026-12-29 — by the phase order of the steward Dream, this epic waits on steward Epic 241. Its Stories carry the matching needs lines when they are cut.
+- Decision: 2026-12-31 — operator ruling: this epic waits on steward Epic 241 only for the CI merge gate. Steward Story 241.5 is deferred out of Epic 241.
 
 Planned scope, to be cut into Stories when the epic is refined:
 

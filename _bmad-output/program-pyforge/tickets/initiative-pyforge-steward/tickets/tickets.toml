@@ -1817,7 +1817,7 @@ slug = "epic-several-preflights-share-one-machine"
 title = "Several preflights and worktrees share one machine (STEWRD-CAP-219)"
 description = "Four full preflights run at once on one machine and all pass."
 covers = ["STEWRD-CAP-219"]
-after = [{ epic = 241, needs = "the CI merge gate and the per-lane cache" }]
+after = [{ epic = 241, needs = "the CI merge gate" }]
 
 [[epic]]
 id = 243
@@ -1842,3 +1842,11 @@ title = "Planning records split, and parallel work is proven (STEWRD-CAP-221)"
 description = "Parallel mints on one station conflict only in files the sync command resolves, and the acceptance run shows the effort's goal met."
 covers = ["STEWRD-CAP-221"]
 after = [{ epic = 242, needs = "parallel preflights" }, { epic = 243, needs = "the derived registries" }, { epic = 246, needs = "the narrowed gates" }, { epic = 247, needs = "the post-merge workflow" }]
+
+[[epic]]
+id = 248
+slug = "epic-preflight-reuses-each-lane-by-its-inputs"
+title = "Preflight reuses each lane by its inputs (STEWRD-CAP-218)"
+description = "A later ruling decides whether lane reuse lands, after the preflight profile replay."
+covers = ["STEWRD-CAP-218"]
+after = []
