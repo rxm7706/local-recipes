@@ -129,6 +129,7 @@ import jsonschema
 import yaml
 
 from ..cli_bridge import CliBridgeError, run_check_script, run_git
+from ..derived_registries import derived_registries_enabled
 from ..models import UNEVALUABLE_EVIDENCE_KEY, DoctorStatus, Finding, Source
 from ..skill_tree import SKILLS_ROOT, SKILLS_ROOT_REL
 from . import degrade_on_exception, locate_checkout_script
@@ -714,11 +715,21 @@ def _check_authored_pages(target: Path, pages: list[dict]) -> tuple[list[Finding
     return unstamped, stale
 
 
+_ON_DEMAND_PIXI_PAGES = frozenset({"docs/how-to/pixi-tasks.md", "docs/reference/environments.md"})
+
+
+def _pixi_pages_render_on_demand() -> bool:
+    """Story 243.2: pixi-derived pages render on demand while derived registries are on."""
+    return derived_registries_enabled()
+
+
 def _check_generated_page(target: Path, page: dict) -> Finding | None:
     rel = f"docs/{page['path']}"
     page_path = target / rel
     if not page_path.is_file():
         return None  # never-yet-generated is docs-map-hygiene's territory
+    if rel in _ON_DEMAND_PIXI_PAGES and _pixi_pages_render_on_demand():
+        return None
 
     generator = page.get("generator")
     if not generator:

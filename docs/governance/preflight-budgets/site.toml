@@ -1,0 +1,17 @@
+[defaults]
+
+[lanes]
+"docs-site-install@site" = 12
+"pages-build@site" = 14
+"pages-check@site" = 3
+"docs-site-validate-links@site" = 1
+"docs-site-validate-sidebar-order@site" = 1
+"docs-site-validate-sidebar@site" = 1
+
+[work]
+"docs-site-install@site" = 10
+"pages-build@site" = 20
+"pages-check@site" = 3
+"docs-site-validate-links@site" = 1
+"docs-site-validate-sidebar-order@site" = 1
+"docs-site-validate-sidebar@site" = 1

@@ -1,0 +1,6 @@
+sources: []
+proof:
+- none
+tests: []
+notes: 'Declared slots: v1 runs no live collector and no outbound projection.'
+id: STEWRD-CAP-144

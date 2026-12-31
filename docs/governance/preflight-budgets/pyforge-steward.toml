@@ -1,0 +1,11 @@
+[defaults]
+
+[lanes]
+"pyforge-steward-test@pyforge-steward" = 126
+"pyforge-steward-live-test@pyforge-steward" = 174
+"pyforge-steward-coverage-gate@pyforge-steward" = 1
+
+[work]
+"pyforge-steward-test@pyforge-steward" = 164
+"pyforge-steward-live-test@pyforge-steward" = 346
+"pyforge-steward-coverage-gate@pyforge-steward" = 1

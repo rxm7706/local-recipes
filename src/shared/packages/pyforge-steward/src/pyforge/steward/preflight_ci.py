@@ -744,6 +744,11 @@ def _snapshot_env(
 
 
 def _load_ci_surfaces_registry(root: Path) -> dict[str, Any]:
+    from pyforge.steward.shared_registries import load_ci_surfaces
+
+    loaded = load_ci_surfaces(root)
+    if loaded:
+        return loaded
     path = root / "docs/governance/ci-surfaces.yaml"
     if not path.is_file():
         return {}

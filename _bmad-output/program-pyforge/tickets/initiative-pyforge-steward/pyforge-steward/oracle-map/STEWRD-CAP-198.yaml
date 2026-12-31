@@ -1,0 +1,27 @@
+sources:
+- cutover_ledger.py
+- cutover_ledger_check.py
+- frames.py
+proof:
+- package
+- live-tree
+- script
+tests:
+- unit/test_cutover_ledger.py
+- unit/test_cutover_ledger_check.py
+- unit/test_cutover.py
+- unit/test_frame_preflight.py
+- meta/test_capability_ledger_live.py
+- meta/test_cutover_case_list.py
+- tests/scripts/test_memlog_fidelity_check.py
+notes: 'Story 165.7 (done on the execution branch): each Frame names the Dream, the
+  initiative ticket and its memlog as seed and the archived `SPEC.md` as history,
+  and `frame-preflight` (`frames.py`) fails on a `Seed:`, `Derived:` or `History:`
+  path that does not exist; the capability ledger''s extract reads the requirement
+  lines of the nine initiative tickets joined to their Spec by `docs/foundry/capability-id-map.yaml`,
+  each row takes the map''s prefixed id and its `path` is the ticket (`cutover_ledger.py`,
+  written by `steward cutover plan --regenerate`; `cutover_ledger_check.py` refuses
+  a row in the form of before the move); and `scripts/memlog_fidelity_check.py` holds
+  the seed as ruled. The node ids of the case list and the launch slice that two tests
+  still read are the lead session''s (a deferral of the Story''s plan).'
+id: STEWRD-CAP-198

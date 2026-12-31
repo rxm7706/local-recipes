@@ -1,0 +1,8 @@
+sources:
+- cli.py
+proof:
+- package
+tests:
+- unit/test_retrofit_flags.py
+notes: The retrofit kill switches (Epic 114).
+id: spec-feature-flag-governance:FTFLAG-CAP-7

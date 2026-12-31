@@ -1,0 +1,26 @@
+sources:
+- capability_registries.py
+- shared_registries.py
+- cutover_ledger.py
+- cutover_ledger_check.py
+proof:
+- package
+- live-tree
+- script
+tests:
+- unit/test_capability_registries.py
+- unit/test_derived_registries.py
+- unit/test_derived_registries_flag.py
+- unit/test_shared_registries.py
+- meta/test_derived_registries_live.py
+- meta/test_shared_registries_live.py
+- unit/test_cutover_ledger.py
+- unit/test_bmad_v7_fold.py
+notes: 'Story 243.1 and 243.2 (Epic 243; the steward Dream entries of 2026-12-29 and
+  2026-12-30): the capability id map is derived from the initiative tickets, hand-decided
+  map fields and ledger decisions live one file per capability, a mint writes that
+  capability''s ledger file, and a landing writes the derived row. The oracle map
+  is derived from test metadata, contracts are split per capability, pixi-derived
+  pages render on demand, and the CI surface registry and preflight budgets are split
+  per workflow or station. Flag `pyforge.steward.derived_registries`.'
+id: STEWRD-CAP-220

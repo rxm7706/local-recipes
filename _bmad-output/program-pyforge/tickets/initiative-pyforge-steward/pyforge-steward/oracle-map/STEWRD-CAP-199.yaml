@@ -1,0 +1,12 @@
+sources: []
+proof:
+- script
+tests:
+- tests/scripts/test_bmad_v7_execution_branch_page.py
+notes: 'Story 164.8 (done on the execution branch, released by the operator on 2026-12-11):
+  the procedure page `docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md`.
+  The planning-freeze check `scripts/planning_freeze_check.py`, its test and its pixi
+  task `planning-freeze-check` ended with the freeze when the move merged into `main`
+  on 2026-12-18 (DW-steward-165-9). No steward source module. The runbook, the Tier-3
+  copy script and the run of the way back are Story 165.9''s, which is `blocked`.'
+id: STEWRD-CAP-199

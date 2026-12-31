@@ -1,0 +1,15 @@
+sources:
+- deploy_nic_packs.py
+- deploy_nic.py
+- cli.py
+proof:
+- package
+- attended
+tests:
+- unit/test_deploy_nic_packs.py
+- integration/test_nkp_hub_spawn.py
+- integration/test_nkp_landing_cards.py
+- integration/test_nkp_landing_signin.py
+- integration/test_nkp_probes_offline.py
+notes: The probes run in `pyforge-steward-nkp-probes`, attended.
+id: STEWRD-CAP-177

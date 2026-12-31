@@ -1,0 +1,21 @@
+workflow: .github/workflows/copilot-setup-steps.yml
+surfaces:
+- id: copilot-setup-steps
+  workflow: .github/workflows/copilot-setup-steps.yml
+  kind: workflow
+  cost: low
+  gate: false
+  switch: PAUSE_COPILOT_SETUP_STEPS
+  switch_class: pause
+  state: live
+  owner: pyforge-steward
+- id: copilot-setup-steps.copilot-setup-steps
+  workflow: .github/workflows/copilot-setup-steps.yml
+  job: copilot-setup-steps
+  kind: ci-job
+  cost: low
+  gate: false
+  switch: null
+  switch_class: pause
+  state: live
+  owner: pyforge-steward

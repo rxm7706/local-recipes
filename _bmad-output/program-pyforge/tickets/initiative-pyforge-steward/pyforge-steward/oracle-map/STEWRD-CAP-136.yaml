@@ -1,0 +1,9 @@
+sources: []
+proof:
+- script
+- other-station
+tests:
+- tests/scripts/test_deferred_work_promote.py
+- src/shared/packages/pyforge-doctor/tests/unit/test_sources_chain_deferred_work.py
+notes: ''
+id: STEWRD-CAP-136

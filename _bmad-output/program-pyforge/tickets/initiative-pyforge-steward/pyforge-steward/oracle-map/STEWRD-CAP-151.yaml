@@ -1,0 +1,12 @@
+sources: []
+proof:
+- script
+- live-tree
+tests:
+- tests/scripts/test_sbom_laptop_gate.py
+- meta/test_ticket_script_environments_carry_uv.py
+notes: 'The `pyforge-foundry-full` environment itself is `pixi.toml`. Story 164.16:
+  each environment that runs the ticket tree''s script through `uv` (`pyforge-core`,
+  `pyforge-testing-kit`, `pyforge-marshal`, `pyforge-steward`) declares and locks
+  `uv`.'
+id: STEWRD-CAP-151

@@ -64,8 +64,12 @@ def budgets_toml_path(repo_root: Path) -> Path:
 
 
 def load_budget_config(repo_root: Path) -> BudgetConfig:
-    path = budgets_toml_path(repo_root)
-    data = tomllib.loads(path.read_text(encoding="utf-8"))
+    from pyforge.steward.shared_registries import load_budgets
+
+    data = load_budgets(repo_root)
+    if not data:
+        path = budgets_toml_path(repo_root)
+        data = tomllib.loads(path.read_text(encoding="utf-8"))
     defaults = data.get("defaults") or {}
     single = float(defaults.get("single_station", 90))
     full = float(defaults.get("full", 240))

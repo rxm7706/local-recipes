@@ -1,0 +1,13 @@
+sources:
+- cli.py
+proof:
+- live-tree
+tests:
+- meta/test_public_contract.py
+- meta/test_cap_citations.py
+notes: The contract is the companion `contract.md`; `test_cap_citations.py` holds
+  every capability id in steward's help and output to `SPEC.md`, this map's source
+  modules and the contract (Story 122.3), every comment and docstring under the package's
+  `src` and `tests` (Story 122.4), and the three package-data files `data/sprint-ledger-query.schema.json`,
+  `measures/measures.yaml` and `catalog/catalog.yaml` (Story 136.2).
+id: STEWRD-CAP-179

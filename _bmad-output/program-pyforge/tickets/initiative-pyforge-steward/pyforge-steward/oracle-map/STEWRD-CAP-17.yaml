@@ -1,0 +1,7 @@
+sources: []
+proof:
+- none
+tests: []
+notes: 'Retired 2026-12-12 by Story 165.1: v7 ships no deprecation shims, and `--no-shims`
+  is gone from the parser.'
+id: STEWRD-CAP-17

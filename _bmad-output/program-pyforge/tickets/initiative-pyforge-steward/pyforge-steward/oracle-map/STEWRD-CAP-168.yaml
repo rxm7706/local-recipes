@@ -1,0 +1,21 @@
+sources:
+- pages.py
+- pages_duty.py
+- deploy.py
+- cli.py
+proof:
+- package
+- live-tree
+tests:
+- meta/test_pages_workflow.py
+- unit/test_pages.py
+- unit/test_pages_changes.py
+- unit/test_pages_duty.py
+- unit/test_pages_duty_flag_states.py
+- unit/test_pages_export.py
+- unit/test_pages_export_flag_states.py
+- unit/test_pages_flag_states.py
+- unit/test_pages_release.py
+- unit/test_pages_release_flag_states.py
+notes: ''
+id: STEWRD-CAP-168

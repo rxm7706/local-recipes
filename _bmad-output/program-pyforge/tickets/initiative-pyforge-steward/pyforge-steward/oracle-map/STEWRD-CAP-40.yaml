@@ -1,0 +1,10 @@
+sources:
+- suite.py
+proof:
+- package
+- other-station
+tests:
+- unit/test_suite_pipeline_truth.py
+- src/shared/packages/pyforge-doctor/tests/unit/test_sources_bmad_method.py
+notes: The manifest is `recipes/bmad-suite/suite-members.yaml`.
+id: STEWRD-CAP-40

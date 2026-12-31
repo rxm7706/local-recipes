@@ -1,0 +1,10 @@
+sources:
+- upgrade.py
+proof:
+- live-tree
+- attended
+tests:
+- unit/test_upgrade_preflight.py
+notes: The readiness checklist is the archived `cutover-readiness.md`; its live pre-flight
+  run is recorded by hand.
+id: STEWRD-CAP-38

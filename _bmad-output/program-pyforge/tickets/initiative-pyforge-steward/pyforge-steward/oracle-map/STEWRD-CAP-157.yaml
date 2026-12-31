@@ -1,0 +1,10 @@
+sources:
+- workspace.py
+proof:
+- package
+tests:
+- unit/test_workspace.py
+- unit/test_workspace_delete_tier3.py
+- unit/test_workspace_stacked_landing.py
+notes: ''
+id: STEWRD-CAP-157

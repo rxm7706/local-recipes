@@ -1,0 +1,9 @@
+[defaults]
+
+[lanes]
+"pyforge-doctor-scripts-test@pyforge-ci" = 119
+"pyforge-deps-test@pyforge-ci" = 13
+
+[work]
+"pyforge-doctor-scripts-test@pyforge-ci" = 215
+"pyforge-deps-test@pyforge-ci" = 12

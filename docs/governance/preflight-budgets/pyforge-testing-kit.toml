@@ -1,0 +1,9 @@
+[defaults]
+
+[lanes]
+"pyforge-testing-kit-package-test@pyforge-testing-kit" = 4
+"pyforge-testing-kit-live-test@pyforge-testing-kit" = 2
+
+[work]
+"pyforge-testing-kit-package-test@pyforge-testing-kit" = 4
+"pyforge-testing-kit-live-test@pyforge-testing-kit" = 2

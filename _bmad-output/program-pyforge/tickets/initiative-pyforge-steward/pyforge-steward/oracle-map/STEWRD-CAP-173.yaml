@@ -1,0 +1,7 @@
+sources: []
+proof:
+- none
+tests: []
+notes: 'Ready, not built: Story 109.4 ships no `bmp` and Story 109.5 automates nothing
+  until the desk test and the pilot pass.'
+id: STEWRD-CAP-173

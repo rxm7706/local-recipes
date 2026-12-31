@@ -1,0 +1,13 @@
+sources:
+- prove_row.py
+- preflight_verify.py
+- cli.py
+proof:
+- package
+tests:
+- unit/test_preflight_prove_row.py
+- unit/test_preflight_prove_row_plants.py
+notes: '`steward preflight prove-row` (Story 156.1): fixture repositories with a station
+  package and a runner that runs pytest in the scratch worktree; the real station-environment
+  run is the burn-down how-to''s and the reviewer''s.'
+id: STEWRD-CAP-186

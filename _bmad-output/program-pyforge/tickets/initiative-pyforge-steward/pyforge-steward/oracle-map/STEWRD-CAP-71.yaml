@@ -1,0 +1,7 @@
+sources: []
+proof:
+- script
+tests:
+- tests/scripts/test_mcp_factory_stdio_translator.py
+notes: ''
+id: STEWRD-CAP-71

@@ -1,0 +1,16 @@
+sources:
+- dashboard/audit.py
+- deploy.py
+- dashboard/models.py
+- dashboard/admin.py
+- dashboard/apps.py
+- dashboard/__init__.py
+- dashboard/migrations/0001_initial.py
+- dashboard/migrations/0006_auditaction_purge.py
+- dashboard/migrations/0007_auditentry_scope.py
+proof:
+- package
+tests:
+- unit/test_dashboard_audit.py
+notes: '`deploy.py` renders the audit table''s append-only grants (Story 84.1).'
+id: STEWRD-CAP-112

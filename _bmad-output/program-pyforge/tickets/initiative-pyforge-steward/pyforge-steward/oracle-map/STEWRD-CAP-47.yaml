@@ -1,0 +1,6 @@
+sources: []
+proof:
+- none
+tests: []
+notes: 'A declared slot: v1 implements no board.'
+id: STEWRD-CAP-47

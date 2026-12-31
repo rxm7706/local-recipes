@@ -1,4 +1,4 @@
-"""Story 246.2: unit coverage for pyforge.steward.catalog_versions.
+"""Story 246.2 (STEWRD-CAP-223): unit coverage for pyforge.steward.catalog_versions.
 
 The live-tree catalog proofs read the real checkout. These cases drive the
 same functions on fixture trees so the unit floor sees the remaining branches.

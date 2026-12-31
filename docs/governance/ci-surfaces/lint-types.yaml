@@ -1,0 +1,31 @@
+workflow: .github/workflows/lint-types.yml
+surfaces:
+- id: lint-types
+  workflow: .github/workflows/lint-types.yml
+  kind: workflow
+  cost: low
+  gate: false
+  switch: PAUSE_LINT_TYPES
+  switch_class: pause
+  state: live
+  owner: pyforge-steward
+- id: lint-types.changes
+  workflow: .github/workflows/lint-types.yml
+  job: changes
+  kind: ci-job
+  cost: low
+  gate: false
+  switch: null
+  switch_class: pause
+  state: live
+  owner: pyforge-steward
+- id: lint-types.lint-types
+  workflow: .github/workflows/lint-types.yml
+  job: lint-types
+  kind: ci-job
+  cost: low
+  gate: false
+  switch: null
+  switch_class: pause
+  state: live
+  owner: pyforge-steward

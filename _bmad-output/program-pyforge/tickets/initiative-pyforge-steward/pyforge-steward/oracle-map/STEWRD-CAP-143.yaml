@@ -1,0 +1,11 @@
+sources:
+- quarantine.py
+- dashboard/quarantine_admit.py
+- dashboard/views_htmx.py
+- dashboard/migrations/0008_quarantineshelfrow.py
+proof:
+- package
+tests:
+- unit/test_quarantine.py
+notes: ''
+id: STEWRD-CAP-143

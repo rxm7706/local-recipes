@@ -1,0 +1,17 @@
+sources:
+- cli.py
+- interfaces.py
+- __main__.py
+- __init__.py
+proof:
+- package
+- live-tree
+tests:
+- unit/test_cli.py
+- unit/test_duty_protocol.py
+- unit/test_cli_json_output.py
+- meta/test_invariants.py
+notes: 'One command grammar: the `steward` program, the Duty protocol, and `main()`
+  as the sole owner of the exit code (canopy:AD-7, canopy:AD-8); every leaf''s `--json`
+  and `--format json` (steward Story 22.9).'
+id: spec-pyforge-unifying-strategy:UNIFY-CAP-5

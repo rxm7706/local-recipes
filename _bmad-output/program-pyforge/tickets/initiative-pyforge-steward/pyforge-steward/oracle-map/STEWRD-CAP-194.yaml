@@ -1,0 +1,31 @@
+sources:
+- workspace.py
+- session.py
+proof:
+- package
+- live-tree
+- script
+tests:
+- unit/test_workspace_delete_tier3.py
+- unit/test_session.py
+- tests/scripts/test_fresh_clone_proof.py
+- meta/test_guild_covers_name_enforcing_work.py
+notes: 'Story 164.3 (done on the execution branch, released by the operator on 2026-12-11):
+  the conversion script `scripts/bmad_v7_convert.py` and its verifier `scripts/bmad_v7_verify.py`,
+  run by the test on fixture trees it builds. Story 165.8 (done on the execution branch):
+  `steward workspace start` links the Tier-3 folder `planning_store.execution_dir`
+  names for each station whose main checkout holds one, and no other (`workspace.py`,
+  held by `unit/test_workspace_delete_tier3.py`); the session check resolves its project
+  from `--project` and `BMAD_ACTIVE_PROJECT` and reads no marker (`session.py`, held
+  by `unit/test_session.py`); `.gitignore` and `.dockerignore` name the planning store''s
+  untracked parts (no test holds them: a deferral of the Story''s plan). Story 164.10
+  is done. Story 165.12 (done on the execution branch): `scripts/fresh_clone_proof.py`
+  proves that a disposable clone with an empty Tier 3 passes each check the tracked
+  list `docs/foundry/tier3-readers.toml` names and can dispatch, land and mark a fixture
+  ticket (held by `tests/scripts/test_fresh_clone_proof.py`); `session.py` and `workspace.py`
+  fail on no missing Tier-3 folder, so that Story changed neither. Story 166.4 (in
+  review on the completion branch): `meta/test_guild_covers_name_enforcing_work.py`
+  fails on a guild cover whose ticket names no enforcing work, which the guild''s
+  epics rely on to show each guild capability covered by the station Story that built
+  it.'
+id: STEWRD-CAP-194

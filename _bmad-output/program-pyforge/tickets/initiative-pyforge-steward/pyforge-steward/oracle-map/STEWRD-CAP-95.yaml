@@ -1,0 +1,7 @@
+sources: []
+proof:
+- script
+tests:
+- recipes/silo/recipe.yaml
+notes: ''
+id: STEWRD-CAP-95

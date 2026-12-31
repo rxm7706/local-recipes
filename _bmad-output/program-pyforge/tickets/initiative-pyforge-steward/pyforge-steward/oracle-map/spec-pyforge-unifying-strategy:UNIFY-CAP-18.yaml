@@ -1,0 +1,8 @@
+sources:
+- deploy_profiles.py
+proof:
+- live-tree
+tests:
+- unit/test_deploy_profile_plugins.py
+notes: Deploy-profile adapters as plugins (Story 32.2, canopy:FR-45).
+id: spec-pyforge-unifying-strategy:UNIFY-CAP-18

@@ -1,0 +1,8 @@
+sources: []
+proof:
+- none
+tests: []
+notes: 'Retired 2026-12-12 by Story 165.1: v7 has no installer that regenerates a
+  skill file, so there is nothing to scan and re-apply; the lock''s `computedHash`
+  names an edited skill folder (STEWRD-CAP-191).'
+id: STEWRD-CAP-16

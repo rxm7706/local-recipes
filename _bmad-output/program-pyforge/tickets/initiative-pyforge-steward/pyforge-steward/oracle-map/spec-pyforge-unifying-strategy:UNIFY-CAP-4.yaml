@@ -1,0 +1,8 @@
+sources: []
+proof:
+- live-tree
+tests:
+- meta/test_mcp_placement.py
+notes: Where a station's MCP code lives (canopy:AD-5, the placement clause of 2026-11-26;
+  Story 143.2). The faces themselves are the portals'.
+id: spec-pyforge-unifying-strategy:UNIFY-CAP-4

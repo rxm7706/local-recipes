@@ -1,0 +1,10 @@
+sources:
+- fresh_clone.py
+- provision.py
+- cli.py
+proof:
+- live-tree
+tests:
+- unit/test_fresh_clone_class_path.py
+notes: ''
+id: STEWRD-CAP-29

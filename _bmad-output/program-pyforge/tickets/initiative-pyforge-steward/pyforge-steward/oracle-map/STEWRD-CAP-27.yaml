@@ -1,0 +1,8 @@
+sources:
+- provision.py
+proof:
+- live-tree
+tests:
+- unit/test_provision_install_class_playbook.py
+notes: ''
+id: STEWRD-CAP-27

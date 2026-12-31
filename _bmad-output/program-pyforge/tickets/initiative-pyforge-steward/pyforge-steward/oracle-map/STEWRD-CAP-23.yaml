@@ -1,0 +1,13 @@
+sources:
+- provision.py
+proof:
+- package
+- live-tree
+tests:
+- unit/test_provision_module.py
+- unit/test_locked_utility_skills.py
+notes: 'A module is its row in the module set (Story 165.3): `tea` and `utility-skills`,
+  the 6.x name of the `utility` row, install by their rows. `bmb`, `cis` and `manticore`
+  have no row and are refused, and the conda packages'' installers that laid all five
+  are retired (Story 173.2).'
+id: STEWRD-CAP-23

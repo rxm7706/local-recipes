@@ -1,0 +1,40 @@
+workflow: .github/workflows/coverage-gates.yml
+surfaces:
+- id: coverage-gates
+  workflow: .github/workflows/coverage-gates.yml
+  kind: workflow
+  cost: low
+  gate: false
+  switch: PAUSE_COVERAGE_GATES
+  switch_class: pause
+  state: retired
+  retired_on: '2026-10-27'
+  reason: folded into the station jobs of pyforge-station-tests.yml (Story 117.2,
+    the gate reads the suite's own report)
+  owner: pyforge-steward
+- id: coverage-gates.changes
+  workflow: .github/workflows/coverage-gates.yml
+  job: changes
+  kind: ci-job
+  cost: low
+  gate: false
+  switch: null
+  switch_class: pause
+  state: retired
+  retired_on: '2026-10-27'
+  reason: folded into the station jobs of pyforge-station-tests.yml (Story 117.2,
+    the gate reads the suite's own report)
+  owner: pyforge-steward
+- id: coverage-gates.named-module-gates
+  workflow: .github/workflows/coverage-gates.yml
+  job: named-module-gates
+  kind: ci-job
+  cost: low
+  gate: false
+  switch: null
+  switch_class: pause
+  state: retired
+  retired_on: '2026-10-27'
+  reason: folded into the station jobs of pyforge-station-tests.yml (Story 117.2,
+    the gate reads the suite's own report)
+  owner: pyforge-steward

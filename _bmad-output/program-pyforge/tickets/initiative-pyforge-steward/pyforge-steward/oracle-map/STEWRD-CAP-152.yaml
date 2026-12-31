@@ -1,0 +1,14 @@
+sources:
+- provision.py
+- upgrade.py
+- suite.py
+- bootstrap.py
+proof:
+- live-tree
+tests:
+- meta/test_no_station_assumes_local_recipes.py
+- unit/test_platform_ci_local_concurrency.py
+- unit/test_platform_ci_local_env_sync.py
+- unit/test_platform_ci_local_killed_holder.py
+notes: ''
+id: STEWRD-CAP-152

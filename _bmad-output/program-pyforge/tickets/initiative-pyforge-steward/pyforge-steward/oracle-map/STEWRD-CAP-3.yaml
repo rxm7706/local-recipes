@@ -1,0 +1,13 @@
+sources:
+- provision.py
+- cli.py
+proof:
+- package
+tests:
+- unit/test_provision_env.py
+- unit/test_provision_list.py
+- unit/test_provision_verify.py
+- unit/test_provision_runner.py
+notes: '`test_provision_runner.py` proves the `--runner bmad-loop` wrap is gone (Story
+  5.1).'
+id: STEWRD-CAP-3

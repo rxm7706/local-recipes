@@ -1,0 +1,11 @@
+workflow: .github/workflows/test-all.yml
+surfaces:
+- id: test-all
+  workflow: .github/workflows/test-all.yml
+  kind: workflow
+  cost: low
+  gate: false
+  switch: null
+  switch_class: pause
+  state: live
+  owner: pyforge-steward

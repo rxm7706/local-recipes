@@ -1,0 +1,9 @@
+sources:
+- deploy.py
+- cli.py
+proof:
+- package
+tests:
+- unit/test_deploy_perimeter.py
+notes: ''
+id: STEWRD-CAP-114

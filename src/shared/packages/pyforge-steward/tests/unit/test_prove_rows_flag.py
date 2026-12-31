@@ -1,4 +1,4 @@
-"""Story 241.2: pyforge.steward.gate.prove_rows in each of its states."""
+"""Story 241.2 (STEWRD-CAP-218): pyforge.steward.gate.prove_rows in each of its states."""
 
 from __future__ import annotations
 

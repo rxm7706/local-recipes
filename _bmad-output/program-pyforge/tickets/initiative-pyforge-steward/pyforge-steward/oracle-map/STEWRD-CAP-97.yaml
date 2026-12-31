@@ -1,0 +1,9 @@
+sources: []
+proof:
+- platform
+- live-tree
+tests:
+- src/platform/tests/test_object_storage_client.py
+- meta/test_object_store_seam_boundaries.py
+notes: ''
+id: STEWRD-CAP-97

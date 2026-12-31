@@ -1,0 +1,11 @@
+workflow: .github/workflows/test-macos.yml
+surfaces:
+- id: test-macos
+  workflow: .github/workflows/test-macos.yml
+  kind: workflow
+  cost: low
+  gate: false
+  switch: null
+  switch_class: pause
+  state: live
+  owner: pyforge-steward

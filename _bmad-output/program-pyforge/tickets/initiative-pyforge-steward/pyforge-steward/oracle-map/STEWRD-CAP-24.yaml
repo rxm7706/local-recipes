@@ -1,0 +1,11 @@
+sources:
+- upgrade.py
+proof:
+- package
+- live-tree
+tests:
+- unit/test_upgrade_native_path_spot_checks.py
+- unit/test_native_path_spot_checks_live_tree.py
+notes: 'The matrix itself is the companion `install-matrix.md`. Story 173.3: the live-tree
+  module starts each entry''s command from the Guild environment.'
+id: STEWRD-CAP-24

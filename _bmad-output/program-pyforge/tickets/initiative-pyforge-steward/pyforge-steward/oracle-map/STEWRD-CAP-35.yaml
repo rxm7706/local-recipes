@@ -1,0 +1,11 @@
+sources:
+- provision.py
+- cli.py
+proof:
+- package
+- live-tree
+tests:
+- unit/test_provision_plugin.py
+- meta/test_adoption_register.py
+notes: ''
+id: STEWRD-CAP-35

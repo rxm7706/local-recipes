@@ -1,0 +1,18 @@
+sources:
+- root_layout.py
+- bootstrap.py
+- catalog.py
+- ci.py
+- corridor.py
+- marketplace_pages.py
+- measures.py
+- preflight_ci.py
+- sync.py
+- upgrade.py
+proof:
+- package
+tests:
+- meta/test_portability.py
+notes: '`root_layout.py` names the layout and the repository; the others derive from
+  it.'
+id: STEWRD-CAP-182

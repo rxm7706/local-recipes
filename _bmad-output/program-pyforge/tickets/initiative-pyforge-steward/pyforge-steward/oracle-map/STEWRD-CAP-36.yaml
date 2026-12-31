@@ -1,0 +1,8 @@
+sources: []
+proof:
+- script
+- attended
+tests:
+- evals/review-catches-planted-defect/test_driver.py
+notes: The one-trial live citation is the operator's run.
+id: STEWRD-CAP-36

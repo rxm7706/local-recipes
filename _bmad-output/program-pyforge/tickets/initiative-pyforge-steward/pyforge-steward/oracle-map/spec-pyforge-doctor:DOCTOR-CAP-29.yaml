@@ -1,0 +1,10 @@
+sources: []
+proof:
+- live-tree
+- script
+tests:
+- meta/test_detectors_blocking_steps.py
+- tests/scripts/test_detectors_blocking_steps.py
+notes: 'The two blocking Detectors steps of ruling D1 of 2026-11-29 (Story 155.1):
+  the citation rule and hunk survival, each a doctor source whose exit code stands.'
+id: spec-pyforge-doctor:DOCTOR-CAP-29

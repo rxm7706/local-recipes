@@ -1,0 +1,11 @@
+[defaults]
+
+[lanes]
+"pyforge-warden-test@pyforge-warden" = 99
+"pyforge-warden-live-test@pyforge-warden" = 21
+"pyforge-warden-coverage-gate@pyforge-warden" = 1
+
+[work]
+"pyforge-warden-test@pyforge-warden" = 202
+"pyforge-warden-live-test@pyforge-warden" = 34
+"pyforge-warden-coverage-gate@pyforge-warden" = 1

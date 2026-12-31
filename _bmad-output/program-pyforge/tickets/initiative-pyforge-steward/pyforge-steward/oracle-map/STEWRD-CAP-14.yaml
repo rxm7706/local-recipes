@@ -1,0 +1,10 @@
+sources:
+- upgrade.py
+- cli.py
+proof:
+- live-tree
+tests:
+- unit/test_upgrade_apply.py
+- unit/test_upgrade_next_rehearsal.py
+notes: ''
+id: STEWRD-CAP-14

@@ -1,0 +1,50 @@
+workflow: .github/workflows/kedro-viz-publish.yml
+surfaces:
+- id: kedro-viz-publish
+  workflow: .github/workflows/kedro-viz-publish.yml
+  kind: workflow
+  cost: low
+  gate: false
+  switch: PAUSE_KEDRO_VIZ_PUBLISH
+  switch_class: pause
+  state: live
+  owner: pyforge-steward
+- id: kedro-viz-publish.changes
+  workflow: .github/workflows/kedro-viz-publish.yml
+  job: changes
+  kind: ci-job
+  cost: low
+  gate: false
+  switch: null
+  switch_class: pause
+  state: live
+  owner: pyforge-steward
+  trigger: main
+  local_twin_waived: routes the two publishers by the push's own before commit (github.event.before),
+    which a local run does not have
+- id: kedro-viz-publish.publish
+  workflow: .github/workflows/kedro-viz-publish.yml
+  job: publish
+  kind: ci-job
+  cost: low
+  gate: false
+  switch: null
+  switch_class: pause
+  state: live
+  owner: pyforge-steward
+  trigger: main
+  local_twin_waived: uploads the kedro-viz export as a workflow artifact for Pages;
+    atlas's suite tests the export build (tests/unit/test_viz_publish_build.py)
+- id: kedro-viz-publish.vizro
+  workflow: .github/workflows/kedro-viz-publish.yml
+  job: vizro
+  kind: ci-job
+  cost: low
+  gate: false
+  switch: null
+  switch_class: pause
+  state: live
+  owner: pyforge-steward
+  trigger: main
+  local_twin_waived: builds the public atlas data from live sources, over an hour,
+    and uploads the Vizro export as a workflow artifact for Pages

@@ -1,0 +1,10 @@
+sources:
+- workspace.py
+- cli.py
+proof:
+- package
+tests:
+- unit/test_workspace_full_refs.py
+- unit/test_workspace_stacked_landing.py
+notes: ''
+id: STEWRD-CAP-158

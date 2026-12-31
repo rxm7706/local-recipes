@@ -1,0 +1,10 @@
+sources: []
+proof:
+- platform
+tests:
+- src/platform/tests/policy/test_coverage_policy.py
+- src/platform/tests/policy/test_credential_surface.py
+- src/platform/tests/policy/test_dependency_policy.py
+- src/platform/tests/policy/test_typing_policy.py
+notes: ''
+id: STEWRD-CAP-89

@@ -1,0 +1,12 @@
+sources: []
+proof:
+- script
+- other-station
+tests:
+- tests/scripts/test_spec_ladder_is_declared.py
+- src/shared/packages/pyforge-doctor/tests/unit/test_sources_board_chain_completeness.py
+- src/shared/packages/pyforge-doctor/tests/unit/test_sources_status_body_consistency.py
+- src/shared/packages/pyforge-doctor/tests/unit/test_sources_chain_dreams_hygiene.py
+notes: The doctor tests prove the detectors read the declaration (amended 2026-11-25,
+  Story 59.2).
+id: STEWRD-CAP-132

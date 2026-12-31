@@ -1,0 +1,14 @@
+sources: []
+proof:
+- script
+tests:
+- tests/scripts/test_cross_tool_scripts_live_in_the_neutral_folder.py
+notes: 'Story 168.5 (`built`, 2026-12-19; rulings 2026-12-19 (ek) principle P1 and
+  (el)): no steward module realizes it. The 64 conda-forge-expert command-line wrappers
+  moved to `.agents/scripts/conda-forge-expert/` (`.gitignore` tracks `/.agents/scripts/`
+  and `/.agents/hooks/`), with every pixi task, workflow path filter, skill file,
+  test and document re-pointed; the session guard''s move to `.agents/hooks/pre-shell.py`,
+  with the three hook registrations and the roster''s `session-guard-write` row, is
+  the operator''s patch. The test holds the wrapper half on the branch and the guard
+  half once the patch has moved the guard.'
+id: STEWRD-CAP-206

@@ -1,0 +1,13 @@
+sources:
+- upgrade.py
+- cli.py
+- skill_tree.py
+proof:
+- live-tree
+tests:
+- unit/test_skill_forge_row.py
+- unit/test_upgrade_apply.py
+- unit/test_upgrade_reconcile.py
+- unit/test_upgrade_next_rehearsal.py
+notes: ''
+id: STEWRD-CAP-15

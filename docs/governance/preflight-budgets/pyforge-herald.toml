@@ -1,0 +1,11 @@
+[defaults]
+
+[lanes]
+"pyforge-herald-test@pyforge-herald" = 37
+"pyforge-herald-live-test@pyforge-herald" = 112
+"pyforge-herald-coverage-gate@pyforge-herald" = 1
+
+[work]
+"pyforge-herald-test@pyforge-herald" = 41
+"pyforge-herald-live-test@pyforge-herald" = 621
+"pyforge-herald-coverage-gate@pyforge-herald" = 1

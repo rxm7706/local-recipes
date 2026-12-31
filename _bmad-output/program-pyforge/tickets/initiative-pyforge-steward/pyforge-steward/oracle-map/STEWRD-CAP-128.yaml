@@ -1,0 +1,7 @@
+sources: []
+proof:
+- script
+tests:
+- tests/packaging/test_containerfile_checkout_path.py
+notes: ''
+id: STEWRD-CAP-128

@@ -1,0 +1,26 @@
+sources:
+- upgrade.py
+- cli.py
+- estate.py
+- estate_realize.py
+proof:
+- package
+- live-tree
+tests:
+- meta/test_bmad_method_pin.py
+- unit/test_upgrade_preflight.py
+- unit/test_upgrade_apply.py
+- unit/test_upgrade_reconcile.py
+- unit/test_upgrade_prove_landed.py
+- unit/test_upgrade_prove_landed_v7_tree.py
+- unit/test_estate.py
+- unit/test_estate_realize.py
+notes: 'Story 164.5: the `bmad-method` pin, `>=7.2.1,<8` at both sites of `pixi.toml`,
+  its `cap` row in `docs/governance/pin-policy.yaml` and the lock. Story 165.1: `upgrade
+  bmad-core` moves the module set''s rows by pinned refs, judged before (the pre-flight)
+  and after (the lock check). Story 165.2 (done on the execution branch): prove-landed
+  judges a v7 tree (`upgrade.py`), the plan''s BMAD table reads the lock and the module
+  set (`estate.py`), and realize targets the module set''s ref and prints the BMAD
+  row (`estate_realize.py`). Provisioning on v7 is Story 165.3''s (done on the execution
+  branch).'
+id: STEWRD-CAP-196

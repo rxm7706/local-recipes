@@ -1,0 +1,9 @@
+[defaults]
+
+[lanes]
+"pyforge-core-package-test@pyforge-core" = 13
+"pyforge-core-live-test@pyforge-core" = 48
+
+[work]
+"pyforge-core-package-test@pyforge-core" = 12
+"pyforge-core-live-test@pyforge-core" = 47

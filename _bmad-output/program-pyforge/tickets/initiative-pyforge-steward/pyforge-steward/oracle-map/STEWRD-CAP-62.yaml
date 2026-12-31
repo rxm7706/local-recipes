@@ -1,0 +1,6 @@
+sources: []
+proof:
+- attended
+tests: []
+notes: A documented bring-up, recorded in `cluster-bringup-facts.md`.
+id: STEWRD-CAP-62

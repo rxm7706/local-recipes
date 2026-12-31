@@ -1,0 +1,11 @@
+workflow: .github/workflows/platform-deploy.yml
+surfaces:
+- id: platform-deploy
+  workflow: .github/workflows/platform-deploy.yml
+  kind: workflow
+  cost: low
+  gate: false
+  switch: null
+  switch_class: pause
+  state: live
+  owner: pyforge-steward

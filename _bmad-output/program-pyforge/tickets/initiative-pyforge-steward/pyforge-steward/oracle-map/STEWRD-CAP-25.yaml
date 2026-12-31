@@ -1,0 +1,7 @@
+sources: []
+proof:
+- other-station
+tests:
+- src/shared/packages/pyforge-doctor/tests/unit/test_sources_bmad_method.py
+notes: Doctor's suite-drift surfaces.
+id: STEWRD-CAP-25

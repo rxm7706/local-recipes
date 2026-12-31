@@ -1,0 +1,19 @@
+sources:
+- machine.py
+- estate_verify.py
+proof:
+- package
+- live-tree
+- script
+tests:
+- meta/test_no_station_assumes_local_recipes.py
+- unit/test_machine.py
+- meta/test_machine_readiness_data.py
+- meta/test_tracked_mcp_configs.py
+- unit/test_estate_verify.py
+- tests/scripts/test_pre_shell_hook.py
+notes: Epic 159 (Stories 159.1 and 159.4). The repository-scope guard reads tracked
+  code and configuration for an active reference to the `local-recipes` environment;
+  `tool-entry-in-factory-env` is the readiness row; the hook's outward-submission
+  denial is task-keyed in any environment.
+id: STEWRD-CAP-187

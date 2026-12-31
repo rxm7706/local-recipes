@@ -1,0 +1,7 @@
+[defaults]
+
+[lanes]
+"test-ci@cfe" = 103
+
+[work]
+"test-ci@cfe" = 171

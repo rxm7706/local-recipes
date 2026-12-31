@@ -1,0 +1,7 @@
+sources: []
+proof:
+- platform
+tests:
+- src/platform/tests/policy/test_platform_dev_local_leaf.py
+notes: ''
+id: STEWRD-CAP-85

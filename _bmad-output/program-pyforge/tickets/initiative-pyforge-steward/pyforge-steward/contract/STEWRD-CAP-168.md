@@ -1,0 +1,12 @@
+# Contract — STEWRD-CAP-168
+
+| `steward pages build` | `--json`, `--dry-run`, `--stamp`, `--site-url`, `--format` | — | STEWRD-CAP-168 | Writes `docs-site/src/content/fleet-status.json`, runs `pages-check`, reports the tree hash. |
+| `steward pages deploy` | `--dry-run`, `--wait`, `--json`, `--format` | — | STEWRD-CAP-168 | Triggers one `pages.yml` run on `main` and names it. |
+| `steward pages status` | `--json`, `--site-url`, `--format` | — | STEWRD-CAP-168 | The live root, the last `pages.yml` run and the registry verdict. Every `pages` verb sits behind `pyforge.steward.pages_duty`. |
+| `steward deploy dashboard` | 2026-10-15, Story 102.3 | `steward pages build` and `steward pages deploy`; the Pages artifact is built by the one Pages workflow | STEWRD-CAP-2 (retired 2026-10-15; superseded by STEWRD-CAP-168) |
+| `steward deploy status` | 2026-10-15, Story 102.3 | `steward pages status` | STEWRD-CAP-2 (retired 2026-10-15; superseded by STEWRD-CAP-168) |
+| `pyforge.steward.pages_duty` | off; dev on | `pages.py`, `pages_duty.py` (`steward pages`, and `pages.yml`'s no-op skip, mount and release asset) | STEWRD-CAP-168 |
+| `3` | `pages_duty.EXIT_PAGES_REFUSAL` | `steward` | `steward pages`: `pyforge.steward.pages_duty` is off; refused before any subprocess. | STEWRD-CAP-168 |
+| `scripts/pages_build_stamp.py`, `scripts/pages_fleet_status.py`, `scripts/pages_artifact_download.py` | from `pyforge.steward.pages`: `PAGES_DUTY_FLAG`, `build_json`, `decide_deploy`, `tree_hash`, `FLEET_STATUS_REL`, `fleet_status_document`, `ARTIFACTS_PER_PAGE`, `EXPORT_BRANCH`, `KEDRO_VIZ_ARTIFACT`, `KEDRO_VIZ_DEST_REL`, `KEDRO_VIZ_ENV_PREFIX`, `KEDRO_VIZ_WORKFLOW`, `export_artifacts_endpoint`, `newest_export_run` | STEWRD-CAP-168 |
+| `scripts/pages_build_stamp.py` | `steward pages build --stamp` | STEWRD-CAP-168 |
+| Pixi tasks it shells: `pages-check` (`-e site`), `pr-preflight` and `bmad-drift-check` (`-e pyforge-guild`), every lane of `pr-preflight-lanes`, `pre-commit install` and `steward --version` (setup, validate-fast), and the three attended rows of `steward estate verify` (`pyforge-atlas-test` under `CI=1`, `pyforge-herald-browser-check`, `scribe-pg-up` then `pyforge-scribe-test`) | `steward pages build`, `steward preflight verify-deferred`, `steward session check`, the preflight, `steward setup`, `steward validate-fast`, `steward estate verify` | STEWRD-CAP-168, STEWRD-CAP-159, STEWRD-CAP-162, STEWRD-CAP-48, STEWRD-CAP-167 |

@@ -1,0 +1,21 @@
+sources:
+- workspace.py
+proof:
+- package
+- script
+- other-station
+- live-tree
+tests:
+- unit/test_workspace_preserve_tag.py
+- tests/scripts/test_protected_refs_ruleset_check.py
+- tests/scripts/test_pre_shell_hook.py
+- tests/scripts/test_session_denial_forms.py
+- src/shared/packages/pyforge-marshal/tests/unit/test_protected_refs.py
+- meta/test_tracked_mcp_configs.py
+notes: 'The tracked Cursor MCP config holds to D10 by verification (Story 156.6, ruling
+  D29): it names no submission tool, carries only repo-relative paths, and is tracked
+  only while marshal''s Cursor profile records a live conda_forge_server submission
+  denial. The session hook''s loop-home guard reads pyforge-core''s resolver and guards
+  both roots it names, the override and the default (Story 158.6, ruling D42); `tests/scripts/test_pre_shell_hook.py`
+  proves it.'
+id: STEWRD-CAP-165

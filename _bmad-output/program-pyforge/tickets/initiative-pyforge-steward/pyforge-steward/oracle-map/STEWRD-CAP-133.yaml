@@ -1,0 +1,7 @@
+sources: []
+proof:
+- script
+tests:
+- tests/scripts/test_bmad_cross_walk_is_declared.py
+notes: ''
+id: STEWRD-CAP-133

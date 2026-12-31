@@ -1,0 +1,7 @@
+sources: []
+proof:
+- script
+tests:
+- tests/packaging/test_platform_image_one_pixi_env.py
+notes: ''
+id: STEWRD-CAP-91

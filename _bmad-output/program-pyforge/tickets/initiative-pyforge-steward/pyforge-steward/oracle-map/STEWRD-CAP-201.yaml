@@ -1,0 +1,11 @@
+sources: []
+proof:
+- live-tree
+tests:
+- unit/test_bmad_v7_fold.py
+notes: 'Story 167.1 (Epic 167; operator ruling 2026-12-19 (ej)): the fold script''s
+  `--append-row` (`scripts/bmad_v7_fold.py`) appends the id-map row of a capability
+  minted after the fold, read from its line on its initiative ticket, and refuses
+  an id that has a row, has no line or whose prefix the table lacks; the test module
+  runs it on a folded fixture tree. No steward source module.'
+id: STEWRD-CAP-201

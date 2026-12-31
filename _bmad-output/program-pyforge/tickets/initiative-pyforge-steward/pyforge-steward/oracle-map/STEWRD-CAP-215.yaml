@@ -1,0 +1,16 @@
+sources:
+- cutover_ledger_check.py
+proof:
+- package
+- live-tree
+tests:
+- unit/test_cutover_ledger_check.py
+- unit/test_bmad_v7_fold.py
+notes: 'Story 179.1 (Epic 179; the steward Dream entry of 2026-12-24, "A capability''s
+  marker moves to shipped through a tool, and a check holds it"): `why_not_shipped`
+  over `covering_stories` (a Story''s `covers` names the capability, or a requirement
+  whose line names it) is the one rule of the finding `stale-ready-marker` of `steward
+  cutover plan --check` and of the fold script''s `--ship` (`scripts/bmad_v7_fold.py`),
+  which moves a marker; the first test file proves the finding, the second runs the
+  script on a folded fixture tree.'
+id: STEWRD-CAP-215

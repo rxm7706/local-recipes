@@ -1,0 +1,13 @@
+workflow: .github/workflows/reusable-staged-recipes-linter-selftest.yml
+surfaces:
+- id: reusable-staged-recipes-linter-selftest
+  workflow: .github/workflows/reusable-staged-recipes-linter-selftest.yml
+  kind: workflow
+  cost: low
+  gate: false
+  switch: null
+  switch_class: pause
+  state: retired
+  retired_on: '2026-10-14'
+  reason: staged-recipes linting retired; local-recipes is not a staged-recipes fork
+  owner: pyforge-steward

@@ -1,0 +1,8 @@
+sources: []
+proof:
+- script
+tests:
+- tests/packaging/test_bmad_suite_full_feature.py
+notes: Story 173.2 removed the feature and the environment `bmad-suite-full` on the
+  operator's ruling of 2026-12-24; the test holds that they stay gone.
+id: STEWRD-CAP-43

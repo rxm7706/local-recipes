@@ -1,0 +1,13 @@
+sources:
+- upgrade.py
+proof:
+- live-tree
+tests:
+- unit/test_upgrade_apply.py
+notes: 'Story 170.1 (Epic 170; the steward Dream entry of 2026-12-22): after the Skills
+  CLI''s `remove`, the add form''s apply takes away the folder, the harness links
+  and the lock row the CLI leaves of a retired skill (`_remove_retired_skill`), and
+  names each skill in its notes. What only that removal changed is no install''s change,
+  so an apply whose CLI wrote nothing is still a refusal. The tests run a Skills CLI
+  that takes the links only, as 1.9.1 did in the v7.3.0 rehearsal of 2026-12-22.'
+id: STEWRD-CAP-209

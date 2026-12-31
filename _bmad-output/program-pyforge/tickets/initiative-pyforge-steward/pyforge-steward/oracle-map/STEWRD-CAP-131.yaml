@@ -1,0 +1,8 @@
+sources:
+- provision.py
+proof:
+- script
+tests:
+- tests/scripts/test_container_cli_smoke.py
+notes: ''
+id: STEWRD-CAP-131

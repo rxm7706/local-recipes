@@ -1,4 +1,4 @@
-"""Story 241.2: the Detectors job runs prove-rows, and the full preflight keeps the lane."""
+"""Story 241.2 (STEWRD-CAP-218): the Detectors job runs prove-rows, and the full preflight keeps the lane."""
 
 from __future__ import annotations
 

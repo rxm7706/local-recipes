@@ -1,0 +1,8 @@
+sources: []
+proof:
+- none
+tests: []
+notes: 'Ready, not built: Stories 181.1 and 181.2 (Epic 181; the steward Dream entry
+  of 2026-12-25, on the knowledge packs) carry it. `scripts/skill_lock_check.py` and
+  `scripts/harness_live_probe.py` will judge it, and no steward module realizes it.'
+id: STEWRD-CAP-216

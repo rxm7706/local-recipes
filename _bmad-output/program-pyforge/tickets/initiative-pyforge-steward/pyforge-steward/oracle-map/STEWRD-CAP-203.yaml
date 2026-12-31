@@ -1,0 +1,30 @@
+sources:
+- machine_baseline.py
+- session.py
+- bootstrap.py
+proof:
+- package
+- live-tree
+- platform
+- other-station
+tests:
+- unit/test_machine_baseline.py
+- unit/test_session_machine_baseline.py
+- unit/test_bootstrap_machine_baseline.py
+- meta/test_machine_baseline_policy.py
+- src/shared/packages/pyforge-core/tests/unit/test_flags.py
+- src/platform/tests/test_openfeature_file_flags.py
+notes: 'Story 168.2 (`in-review`, 2026-12-19; rulings 2026-12-19 (ek) principle P6,
+  (eq) and (eu)): the policy `docs/governance/machine-baseline.toml` and its reader
+  `machine_baseline.py` answer where a machine''s own harness settings depart from
+  the repository''s policy; `session.py` adds the three advisory rows `machine-allows`,
+  `machine-guards` and `machine-only-denials` after the eight (they never change the
+  exit code), and `bootstrap.py` adds `steward setup`''s baseline steps and `--dry-run`,
+  both behind the flag `pyforge.steward.machine_baseline`. The unit modules run the
+  reader, the three rows and the setup flow on fixture checkouts and fixture home
+  folders; `meta/test_machine_baseline_policy.py` holds each forbidden allow''s source
+  to the roster, AGENTS.md, team memory or the checked-in settings, and the flag to
+  its per-environment values; core''s and the platform''s flag tests cover the registration.
+  The checked-in `.claude/settings.json` change (ruling (eq)) is the operator''s patch,
+  with its parity test, not a steward module.'
+id: STEWRD-CAP-203

@@ -1,0 +1,11 @@
+sources:
+- cutover.py
+- upgrade.py
+- estate_realize.py
+proof:
+- package
+tests:
+- unit/test_loop_home_root_follows_the_resolver.py
+notes: Steward's loop-home readers ask `pyforge.core.loop_home` for the root (marshal
+  Story 136.1).
+id: spec-pyforge-core:CORE-CAP-15

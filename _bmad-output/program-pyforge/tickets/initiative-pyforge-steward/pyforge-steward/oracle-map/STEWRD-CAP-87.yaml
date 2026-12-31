@@ -1,0 +1,8 @@
+sources: []
+proof:
+- platform
+tests:
+- src/platform/tests/test_structlog_otel_correlation.py
+- src/platform/tests/test_telemetry_otlp_gate.py
+notes: ''
+id: STEWRD-CAP-87

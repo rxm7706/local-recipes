@@ -1,0 +1,13 @@
+sources:
+- bootstrap.py
+- cli.py
+proof:
+- package
+- live-tree
+tests:
+- unit/test_bootstrap.py
+- unit/test_bootstrap_remedies.py
+- unit/test_bootstrap_setup.py
+- unit/test_bootstrap_setup_flow.py
+notes: ''
+id: STEWRD-CAP-48

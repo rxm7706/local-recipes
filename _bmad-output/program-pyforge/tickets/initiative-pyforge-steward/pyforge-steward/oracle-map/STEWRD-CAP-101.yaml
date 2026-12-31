@@ -1,0 +1,7 @@
+sources: []
+proof:
+- platform
+tests:
+- src/platform/tests/test_celery_hardening_and_builds_pool.py
+notes: ''
+id: STEWRD-CAP-101

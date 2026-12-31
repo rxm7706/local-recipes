@@ -1,0 +1,8 @@
+sources:
+- provision.py
+proof:
+- script
+tests:
+- tests/packaging/test_containerfile_base_layer_convention.py
+notes: ''
+id: STEWRD-CAP-127

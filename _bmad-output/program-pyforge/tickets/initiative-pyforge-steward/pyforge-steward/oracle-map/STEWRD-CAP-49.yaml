@@ -1,0 +1,12 @@
+sources:
+- keys.py
+proof:
+- live-tree
+- other-station
+tests:
+- unit/test_keys_http_bridge.py
+- .agents/skills/conda-forge-expert/tests/unit/test_http_resolvers.py
+- .agents/skills/conda-forge-expert/tests/unit/test_http_skip_auth.py
+- .agents/skills/conda-forge-expert/tests/unit/test_http_jfrog_host_gate.py
+notes: The chokepoint is the conda-forge-expert `_http.py`.
+id: STEWRD-CAP-49

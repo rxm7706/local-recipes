@@ -1,0 +1,7 @@
+sources: []
+proof:
+- script
+tests:
+- recipes/bmad-suite/recipe.yaml
+notes: ''
+id: STEWRD-CAP-41

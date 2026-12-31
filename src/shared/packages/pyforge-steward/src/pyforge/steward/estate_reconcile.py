@@ -116,10 +116,17 @@ def _build_generators(
         # scribe's own command, in the Guild env: the steward env the duty runs in has no ``pyforge.scribe``, so
         # ``sys.executable -m pyforge.scribe.cli`` always exited 1 (Story 108.1).
         ("bmad-estate-catalog", _guild_python("-m", "pyforge.scribe.cli", "catalog", "bmad-estate", "--write"), None),
-        ("env-matrix", [py, "scripts/pixi_env_matrix.py", "--update", "--dream", ENV_MATRIX_DREAM], None),
-        ("docs-environments", [py, "scripts/docs_environments.py"], None),
-        ("docs-pixi-tasks", [py, "scripts/docs_pixi_tasks.py"], None),
     ]
+    from pyforge.steward.shared_registries import pixi_pages_on_demand
+
+    if not pixi_pages_on_demand():
+        gens.extend(
+            [
+                ("env-matrix", [py, "scripts/pixi_env_matrix.py", "--update", "--dream", ENV_MATRIX_DREAM], None),
+                ("docs-environments", [py, "scripts/docs_environments.py"], None),
+                ("docs-pixi-tasks", [py, "scripts/docs_pixi_tasks.py"], None),
+            ]
+        )
     if _journal_moves_include(journal, lambda pkg: pkg == "pixi"):
         gens.append(("bump-pixi-version", [py, "scripts/bump_pixi_version.py"], None))
     if _journal_moves_include(journal, lambda pkg: pkg == "bmad-method" or pkg.startswith("bmad-")):
@@ -148,6 +155,15 @@ GATING_CHECKS: tuple[tuple[str, list[str]], ...] = (
     ("pin-policy-check", _guild_python("scripts/pin_policy_check.py", "--check")),
     ("pixi-lock-check", ["pixi", "lock", "--check"]),
 )
+
+
+def _gating_checks() -> tuple[tuple[str, list[str]], ...]:
+    from pyforge.steward.shared_registries import pixi_pages_on_demand
+
+    if pixi_pages_on_demand():
+        return tuple(item for item in GATING_CHECKS if item[0] != "pixi-env-matrix-check")
+    return GATING_CHECKS
+
 
 # Checks that run after the gating ones and never fail the reconcile; each is journaled with ``warn_only``.
 # Empty since doctor Story 21.17 retired its one member, pixi-currency-staleness-check (2026-12-06).
@@ -464,7 +480,7 @@ def run_reconcile(deps: ReconcileDeps, *, journal_path: Path | None = None) -> D
     checks: list[dict] = []
     gating_failed = False
     first_fail_name = ""
-    for name, argv in GATING_CHECKS:
+    for name, argv in _gating_checks():
         code = _run_check(deps, name, argv, checks)
         if code != 0 and not gating_failed:
             gating_failed = True

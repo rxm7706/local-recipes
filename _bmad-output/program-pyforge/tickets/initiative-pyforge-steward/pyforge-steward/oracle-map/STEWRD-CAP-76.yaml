@@ -1,0 +1,9 @@
+sources:
+- workspace.py
+- cli.py
+proof:
+- package
+tests:
+- unit/test_workspace_repo_set.py
+notes: ''
+id: STEWRD-CAP-76

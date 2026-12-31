@@ -1,0 +1,11 @@
+[defaults]
+
+[lanes]
+"pyforge-mason-test@pyforge-mason" = 23
+"pyforge-mason-live-test@pyforge-mason" = 11
+"pyforge-mason-coverage-gate@pyforge-mason" = 1
+
+[work]
+"pyforge-mason-test@pyforge-mason" = 15
+"pyforge-mason-live-test@pyforge-mason" = 11
+"pyforge-mason-coverage-gate@pyforge-mason" = 2

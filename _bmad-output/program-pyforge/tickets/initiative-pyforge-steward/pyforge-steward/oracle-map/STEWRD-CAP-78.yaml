@@ -1,0 +1,8 @@
+sources: []
+proof:
+- attended
+tests:
+- .github/workflows/platform-ci.yml
+notes: The `ocp-portability-smoke` job, default off; a dispatch with `PLATFORM_CI_OCP_PORTABILITY_SMOKE=true`
+  runs it.
+id: STEWRD-CAP-78

@@ -11,7 +11,7 @@ sources:
   - scripts/pin_policy_check.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/policy.py
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/release-cadence.md
-verified: 2026-12-28
+verified: 2026-12-31
 ---
 
 # How to refresh the estate
@@ -172,10 +172,13 @@ row, and the pre-flight records why.
 ### 4. `reconcile`
 
 Regenerates, in order: `environment.yaml`, library-catalog floors (`llms_full_check --fix-floors`),
-BMAD-estate catalog (`scribe catalog bmad-estate --write`), env matrix, generated docs
-(`docs-environments`, `docs-pixi-tasks`), optional `bump-pixi-version` / `generate-bmad-suite` when
+BMAD-estate catalog (`scribe catalog bmad-estate --write`). While `pyforge.steward.derived_registries`
+is off, it also regenerates the env matrix and the generated docs (`docs-environments`,
+`docs-pixi-tasks`). While that flag is on (the default), those pixi-derived pages render on demand
+and reconcile skips them. Then optional `bump-pixi-version` / `generate-bmad-suite` when
 the journal says those packages moved — then runs gating checks (`llms-full-check`, `bmad-estate-check`,
-`pin-policy-check`, `pixi lock --check`, …). It appends one **spec-surface memlog event** per governing Spec for every
+`pin-policy-check`, `pixi lock --check`, …). With the flag on, `pixi-env-matrix-check` is not among
+them. It appends one **spec-surface memlog event** per governing Spec for every
 governed path that moved, on the `.memlog.md` of that Spec's initiative (the line names the Spec's
 slug; a governance Spec's line goes to the guild initiative), and runs **scoped**
 `spec_surface_check.py --write-baseline --spec …` (never a bare global stamp).

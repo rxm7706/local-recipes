@@ -427,7 +427,9 @@ def spec_text() -> str:
 
 @pytest.fixture(scope="module")
 def map_text() -> str:
-    return _unprefixed((_repo_root() / STEWARD_SPEC_DIR / "oracle-map.md").read_text(encoding="utf-8"))
+    from pyforge.steward.shared_registries import oracle_guard_text
+
+    return _unprefixed(oracle_guard_text(_repo_root()))
 
 
 @pytest.fixture(scope="module")

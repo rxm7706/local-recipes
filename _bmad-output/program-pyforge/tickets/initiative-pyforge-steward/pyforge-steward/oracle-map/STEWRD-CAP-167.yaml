@@ -1,0 +1,28 @@
+sources:
+- estate.py
+- estate_realize.py
+- estate_reconcile.py
+- estate_verify.py
+- preflight_ci.py
+- cli.py
+- data/estate-journal-schema.json
+proof:
+- package
+- live-tree
+- script
+tests:
+- unit/test_estate.py
+- unit/test_estate_realize.py
+- unit/test_estate_reconcile.py
+- unit/test_estate_verify.py
+- meta/test_atlas_environments_lock.py
+- tests/scripts/test_pin_policy_check.py
+- tests/scripts/test_pin_policy_restore.py
+- tests/scripts/test_realization_register_check.py
+notes: 'Story 180.1 (Epic 180, STEWRD-REQ-88; the steward Dream entry of 2026-12-24,
+  "The atlas-family environments lock the newest Kedro and Vizro, and dagster waits
+  for typer"): every environment whose features include `pyforge-atlas` locks `kedro`
+  1.9.0, `vizro` 1.0.1 and `kedro-telemetry` 0.9.0 or later, by floors the atlas member''s
+  `pixi.toml` and the atlas feature declare. `meta/test_atlas_environments_lock.py`
+  reads the lock and the two manifests; no steward module realizes the requirement.'
+id: STEWRD-CAP-167

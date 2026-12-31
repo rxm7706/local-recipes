@@ -1,0 +1,11 @@
+[defaults]
+
+[lanes]
+"pyforge-scribe-test@pyforge-scribe" = 10
+"pyforge-scribe-live-test@pyforge-scribe" = 7
+"pyforge-scribe-coverage-gate@pyforge-scribe" = 1
+
+[work]
+"pyforge-scribe-test@pyforge-scribe" = 9
+"pyforge-scribe-live-test@pyforge-scribe" = 6
+"pyforge-scribe-coverage-gate@pyforge-scribe" = 2

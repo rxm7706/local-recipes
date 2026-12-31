@@ -1,0 +1,10 @@
+sources:
+- suite_advance.py
+- suite.py
+- cli.py
+proof:
+- package
+tests:
+- unit/test_suite_advance.py
+notes: '`anaconda upload` stays the operator''s step by design.'
+id: STEWRD-CAP-22

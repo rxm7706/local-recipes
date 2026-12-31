@@ -1,0 +1,12 @@
+sources:
+- provision.py
+proof:
+- package
+- live-tree
+- platform
+tests:
+- meta/test_first_portal_slice_provision_list.py
+- meta/test_stations_index_boundaries.py
+- src/platform/tests/test_stations_index.py
+notes: Steward's portal slice and the stations index (Stories 33.2 and 91.1).
+id: spec-pyforge-unifying-strategy:UNIFY-CAP-3

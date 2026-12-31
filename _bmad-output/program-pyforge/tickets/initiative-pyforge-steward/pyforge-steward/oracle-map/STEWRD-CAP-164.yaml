@@ -1,0 +1,9 @@
+sources:
+- keys.py
+- cli.py
+proof:
+- live-tree
+tests:
+- unit/test_keys_ghe_credentials.py
+notes: ''
+id: STEWRD-CAP-164

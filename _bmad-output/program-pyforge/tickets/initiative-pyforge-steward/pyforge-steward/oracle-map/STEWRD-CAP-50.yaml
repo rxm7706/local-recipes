@@ -1,0 +1,8 @@
+sources: []
+proof:
+- other-station
+tests:
+- .agents/skills/conda-forge-expert/tests/unit/test_atlas_clis_smoke.py
+- .agents/skills/conda-forge-expert/tests/unit/test_detail_conda_forge_atlas.py
+notes: ''
+id: STEWRD-CAP-50
