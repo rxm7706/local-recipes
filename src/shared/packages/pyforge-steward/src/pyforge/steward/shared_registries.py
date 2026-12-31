@@ -28,6 +28,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from pyforge.core import planning_store
 from pyforge.core.atomic_write import atomic_write_text
 
 from .capability_registries import FLAG, flag_on
@@ -35,7 +36,7 @@ from .capability_registries import FLAG, flag_on
 __all__ = ["FLAG"]
 from .root_layout import STEWARD_PACKAGE_DIR
 
-STEWARD_SPEC = Path("_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward")
+STEWARD_SPEC = planning_store.initiative_dir(Path(), "steward") / "pyforge-steward"
 ORACLE_ASSEMBLED = STEWARD_SPEC / "oracle-map.md"
 CONTRACT_ASSEMBLED = STEWARD_SPEC / "contract.md"
 ORACLE_DIR = STEWARD_SPEC / "oracle-map"
