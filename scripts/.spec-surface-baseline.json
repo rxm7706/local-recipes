@@ -873,7 +873,7 @@
    "tests/scripts/test_record_loss_check.py": "dcbe1b795dd28fe101ebeed44018ed1e756281da",
    "tests/scripts/test_story_covers_check.py": "fb094a3e895a1c61199000b8195a601aedfbdde3"
   },
-  "memlog": "25776288d84638dd248653a843f0833ca80b4886"
+  "memlog": "9966d067cbac1e177c7fe4fa430fa05ffaffa72e"
  },
  "guild/coverage-gate-independence": {
   "files": {
@@ -2861,7 +2861,7 @@
    "src/shared/packages/pyforge-warden/src/pyforge/warden/vuln.py": "893fd0a7bc339ddb5960fb2e3faed0660ba9a074",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py": "d5e364d8d5dc66c2607fe6be6ddca93364ba26c0"
   },
-  "memlog": "4c498c9dedb3fa630813eece1ab077744637a693"
+  "memlog": "d34a6c1882846a2255e4d39f128038bd5813be2c"
  },
  "marshal/pyforge-marshal": {
   "files": {
@@ -6224,7 +6224,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "259657df6ad6db5a1f629a397ed858f90aac4b9d",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "a31ddc86b6c4bf56334477253948f9984402c3c3"
   },
-  "memlog": "88cfcba083b3407ec5df82b175189afc636d8473"
+  "memlog": "3199bfdf9e134f06a04672156721a9923f8f8d1a"
  },
  "steward/foundry-capability-ledger": {
   "files": {},
@@ -6796,7 +6796,7 @@
    "tests/scripts/test_solve_group_edge_check.py": "4d0702e28addb6aa0b16447395313439bc677408",
    "tests/scripts/test_upstream_todos_check.py": "6ac3e2113d4588742fc8ea3b494956fb2b0ce39b"
   },
-  "memlog": "a886397b89912a18ec7635d4df5dbd0eaab7ad81"
+  "memlog": "199ed62d9108a2c7bb1ad380063ec051623bc6b1"
  },
  "steward/pyforge-unifying-strategy": {
   "files": {
@@ -8128,7 +8128,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "259657df6ad6db5a1f629a397ed858f90aac4b9d",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "a31ddc86b6c4bf56334477253948f9984402c3c3"
   },
-  "memlog": "162a0c040bb45f56623a49024f6176e9242f677f"
+  "memlog": "2b8b40c7e7e826408f1540c7b13d00eb13dc66f7"
  },
  "steward/python-foundry-cutover": {
   "files": {},
