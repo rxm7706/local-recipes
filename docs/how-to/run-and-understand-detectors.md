@@ -27,7 +27,7 @@ The `pyforge doctor` CLI is a separate front door, for pre-flight checks and fee
 
 ## Running the Detectors
 
-The detector registry is `scripts/detectors.py`. While `pyforge.steward.narrowed_gates` is on, discovery skips `platform_ci_test_requirements_check`, `cap_citation_check` and `older_skill_name_check`; the citation and skill-name checks now run through `ad_citation_check` and `canonical_names_check`. Run it through its pixi tasks in the `pyforge-guild` environment (the session default), which carries the `pyforge.doctor` sources the registry threads in:
+The detector registry is `scripts/detectors.py`. While `pyforge.steward.narrowed_gates` is on, discovery skips `platform_ci_test_requirements_check`, `cap_citation_check` and `older_skill_name_check`; the citation and skill-name checks now run through `ad_citation_check` and `canonical_names_check`. A detector whose `pyforge.<owner>.gate.<name>` switch is `off` on `origin/main` (the pull request's base in CI) is listed as skipped and is not run, so a branch cannot turn a detector off only in its own working tree (steward Story 241.3). Run it through its pixi tasks in the `pyforge-guild` environment (the session default), which carries the `pyforge.doctor` sources the registry threads in:
 
 ```bash
 pixi run -e pyforge-guild detectors          # every detector, repo + runtime scope
@@ -111,7 +111,7 @@ The detector registry adheres strictly to a three-tier exit code system:
 
 | Exit Code | Status | Meaning |
 |-----------|--------|---------|
-| `0` | **Pass** | Every selected detector ran and passed, ran and measured nothing (`unmeasured`, below), or failed only as an `advisory` source (below). |
+| `0` | **Pass** | Every selected detector ran and passed, ran and measured nothing (`unmeasured`, below), failed only as an `advisory` source (below), or was listed as `skipped` because its gate switch is `off` on `origin/main` (the pull request's base in CI; steward Story 241.3). |
 | `1` | **FINDINGS** | At least one detector reported a violation of an invariant. |
 | `2` | **UNKNOWN** | At least one detector **could not run** (e.g., timed out, threw an exception, or a dependency like `pyforge.doctor` was unimportable), and no detector reported findings. |
 

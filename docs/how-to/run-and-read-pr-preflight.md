@@ -81,7 +81,7 @@ A run has one of two scopes, chosen by the variable `PYFORGE_PREFLIGHT_SCOPE`:
 
 | Scope | What runs |
 | --- | --- |
-| `full` | Every lane CI selects for the diff, the `lint-types` lanes whatever the diff touches, and `preflight-prove-rows`, which proves every fixed deferred-work row the branch resolves by reverting that row's whole fix, in the station environments the run installs first (steward Stories 157.2 and 241.2). Behind `pyforge.steward.gate.prove_rows`: off skips the lane and records the skip, and a green full run still records its receipt. The full scope always runs it, and the `pyforge/preflight-full` receipt requires it green or skipped by its switch. This is the merge bar. |
+| `full` | Every lane CI selects for the diff, the `lint-types` lanes whatever the diff touches, and `preflight-prove-rows`, which proves every fixed deferred-work row the branch resolves by reverting that row's whole fix, in the station environments the run installs first (steward Stories 157.2 and 241.2). Behind `pyforge.steward.gate.prove_rows`: off skips the lane and records the skip, and a green full run still records its receipt. The full scope always runs it, and the `pyforge/preflight-full` receipt requires it green or skipped by its switch. CI's Detectors sweep is the merge enforcement (steward Story 241.3); a green full run and its receipt are optional local evidence. |
 | `touched` | Only the lanes the diff changes, five fast detectors in place of `detectors-ci` (`spec-surface-check`, `flag-gate-check`, `story-status-check`, `ledger-regression-check` and `chain-completeness-check`; `ticket-trace` and `spec-lint` also fail a pull request, but neither is among the five, so they run only in `detectors-ci`), and the `lint-types` lanes whatever the diff touches. Every other lane is journaled as deferred: CI arbitrates it. |
 
 `lint-types.yml` reports on every pull request, though its `changes` job can still skip the lint job when no listed path changed; the merge CI tests can touch what your branch tip does not, and ruff and mypy are cheap, so the local run is stricter than CI by design and neither scope skips the `lint-types` lanes (`ruff`, `ruff-format`, both `mypy` lanes, `target-version-check`, `precommit-config-check`) by path (steward Story 169.1). A lane paused in CI stays paused.
@@ -133,7 +133,7 @@ PYFORGE_PREFLIGHT_REUSE=0 PYFORGE_PREFLIGHT_SCOPE=full pixi run -e pyforge-guild
 
 Read the exit code directly (`echo $?`), or write the output to a file and read it back. Never read it through a pipe such as `| tail`: a pipe reports the last command's status and turns a red run green.
 
-A green `touched` run is not the merge bar. Its deferred lanes have not run anywhere yet.
+A green `touched` run is not merge evidence. Its deferred lanes have not run anywhere yet. CI's Detectors sweep is the merge enforcement.
 
 ### 4. Let the hook run it on push
 

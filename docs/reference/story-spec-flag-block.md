@@ -8,7 +8,7 @@ sources:
   - src/shared/packages/pyforge-core/tests/unit/test_flags.py
   - _bmad/custom/bmad-agent-po.toml
   - _bmad/custom/bmad-agent-dev.toml
-verified: 2026-12-30
+verified: 2026-12-31
 ---
 
 # The story-spec flag block
@@ -75,10 +75,12 @@ When a story ships a new flag, register it in all four places before verificatio
 1. **`src/platform/config/flags.json`** — add the flag key, variants, default variant, and metadata.
 2. **`src/platform/config/flag-overlays.json`** — set per-environment variant values; they must follow the
    story's `flag.default` mapping (`production`, `staging`, `dev`).
-3. **`src/shared/packages/pyforge-core/tests/unit/test_flags.py`** — no table edit: the clock checks read
-   each flag's metadata from the registry (Story 96.3, DOCTOR-CAP-124).
-4. **`src/platform/tests/test_openfeature_file_flags.py`** — no table edit: the boolean checks read each
-   flag from the registry (Story 96.3, DOCTOR-CAP-124).
+3. **`src/shared/packages/pyforge-core/tests/unit/test_flags.py`** — add the key to `_FLAG_GATE_KEYS`.
+   Flag-gate reads that tuple as text for a landed story whose Verification names this file. The clock
+   checks read each flag's metadata from the registry (Story 96.3, DOCTOR-CAP-124).
+4. **`src/platform/tests/test_openfeature_file_flags.py`** — add the key to `_FLAG_GATE_KEYS`.
+   Flag-gate reads that tuple as text. The boolean checks read each flag from the registry
+   (Story 96.3, DOCTOR-CAP-124).
 
 Marshal's fix-turn prompt points here when verification or the story signals flag work; the first dev
 session should use the same checklist.

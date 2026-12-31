@@ -150,19 +150,108 @@ def _narrowed_gates_on() -> bool:
     return bool(value) if isinstance(value, bool) else False
 
 
+_FLAGS_REL = pathlib.Path("src") / "platform" / "config" / "flags.json"
+_OVERLAYS_REL = pathlib.Path("src") / "platform" / "config" / "flag-overlays.json"
+_ORIGIN_MAIN = "refs/remotes/origin/main"
+
+
+def _git_env() -> dict[str, str]:
+    return {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+
+
+def _git(repo: pathlib.Path, *args: str) -> str | None:
+    try:
+        done = subprocess.run(
+            ["git", *args],
+            cwd=repo,
+            env=_git_env(),
+            capture_output=True,
+            text=True,
+        )
+    except OSError:
+        return None
+    if done.returncode != 0:
+        return None
+    return done.stdout
+
+
+def _source_ref(repo: pathlib.Path) -> str:
+    """The commit or full ref skip listing takes switches from.
+
+    Story 241.3 / doctor 96.4: CI and a local detectors run both read
+    ``origin/main`` (the pull request's base in CI), so a branch cannot turn a
+    detector off only in its own working tree.
+    """
+    if os.environ.get("GITHUB_EVENT_NAME") == "pull_request":
+        base = (os.environ.get("GITHUB_BASE_SHA") or "").strip()
+        if base and _git(repo, "rev-parse", "-q", "--verify", f"{base}^{{commit}}"):
+            return base
+        base_ref = (os.environ.get("GITHUB_BASE_REF") or "main").strip() or "main"
+        remote = f"refs/remotes/origin/{base_ref}"
+        if _git(repo, "rev-parse", "-q", "--verify", f"{remote}^{{commit}}"):
+            return remote
+    return _ORIGIN_MAIN
+
+
+def _show(repo: pathlib.Path, ref: str, rel: pathlib.Path) -> str | None:
+    return _git(repo, "show", f"{ref}:{rel.as_posix()}")
+
+
+def _flag_environment() -> str:
+    raw = os.environ.get("PYFORGE_ENVIRONMENT")
+    return raw if raw in {"dev", "staging", "production"} else "dev"
+
+
+def _compose_overlays(payload: dict, overlays: object) -> dict:
+    if not isinstance(overlays, dict):
+        return payload
+    named = overlays.get(_flag_environment())
+    flags = payload.get("flags")
+    if not isinstance(named, dict) or not isinstance(flags, dict):
+        return payload
+    composed = json.loads(json.dumps(payload))
+    composed_flags = composed["flags"]
+    for key, variant in named.items():
+        entry = composed_flags.get(key)
+        if isinstance(entry, dict) and isinstance(variant, str):
+            entry["defaultVariant"] = variant
+    return composed
+
+
+def _flags_at_source() -> dict | None:
+    """Flags tree at the skip-listing source ref. ``None`` means unreadable."""
+    ref = _source_ref(ROOT)
+    text = _show(ROOT, ref, _FLAGS_REL)
+    if text is None:
+        return None
+    try:
+        payload = json.loads(text)
+    except json.JSONDecodeError:
+        return None
+    if not isinstance(payload, dict):
+        return None
+    overlays_text = _show(ROOT, ref, _OVERLAYS_REL)
+    if overlays_text is not None:
+        try:
+            payload = _compose_overlays(payload, json.loads(overlays_text))
+        except json.JSONDecodeError:
+            pass
+    return payload
+
+
 def _detector_enabled(name: str) -> bool:
     """True when this detector's gate switch is on. A missing key reads on.
 
     Story 241.3: a detector whose switch is ``off`` is listed as skipped and is
     not run. The key is ``pyforge.<owner>.gate.<name>``, with hyphens in
-    ``name`` read as underscores.
+    ``name`` read as underscores. The switch is read from ``origin/main`` (the
+    pull request's base in CI), the same source as the sweep switch, so a pull
+    request cannot skip a detector only on the branch.
     """
-    path = ROOT / "src" / "platform" / "config" / "flags.json"
-    try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-        flags = payload["flags"]
-    except (OSError, ValueError, KeyError, TypeError):
+    payload = _flags_at_source()
+    if payload is None:
         return True
+    flags = payload.get("flags")
     if not isinstance(flags, dict):
         return True
     wanted = {f".gate.{name}", f".gate.{name.replace('-', '_')}"}

@@ -483,7 +483,7 @@
    "docs/explanation/platform-requirements.md": "bf0cfe3d2f5a869cb666cd9c8db4f57c3bc82cde",
    "docs/explanation/pyforge-ecosystem-architecture.md": "287df2e7251791cbc958dd9e5e0688e4a7428d33",
    "docs/explanation/pyforge-estate-overview.md": "fa0f52faff9639bf93073dde90f849edfe3f67f4",
-   "docs/explanation/the-detector-framework.md": "48ea0019a139fa155e0e64cc11a7d9df030856c2",
+   "docs/explanation/the-detector-framework.md": "6c476abe1798ba443efbb494f8ec6d96ad44f70f",
    "docs/explanation/the-tier-model-and-data-flow.md": "e6e6ee8f13aad3f39b19b3881a5f4882372b1f43",
    "docs/how-to/README.md": "0ef4acf540a10706c0940b040de2a78d02645faf",
    "docs/how-to/adopt-the-operating-model-with-marshal-seed.md": "6f0b0df5215ac052d2b5ccddb411235e9ef99464",
@@ -524,8 +524,8 @@
    "docs/how-to/restore-operations.md": "6e4e57245f812b65b29897f1c4108d54d8ce8c61",
    "docs/how-to/rotate-platform-secrets.md": "232efdbb2c3d4b7473bb4e71afb7675a6188764b",
    "docs/how-to/run-a-deferral-burn-down.md": "ce6e0a195623edfbd8ee956a1854857869c2fda6",
-   "docs/how-to/run-and-read-pr-preflight.md": "30cc802714dcc55e8010a33803f4175e8f1a6d9d",
-   "docs/how-to/run-and-understand-detectors.md": "37488ded7c35f0c52772c37f3a4fcf9369e8ce11",
+   "docs/how-to/run-and-read-pr-preflight.md": "6bdc6fab16efe49c62e2ca93a16788a7df3e90d7",
+   "docs/how-to/run-and-understand-detectors.md": "9d8cbd21e013092379fc0a32e6ced627bac699b4",
    "docs/how-to/run-atlas-pipelines-and-read-datasets.md": "483e284060f874ca38bc8cd7ebb5d9df72af26c7",
    "docs/how-to/run-herald-live-backend-locally.md": "70f3e0b35a9255662ade1ecca5a6294380163eb8",
    "docs/how-to/scan-for-compliance-with-warden.md": "dd88dc1916a9b4362283d3b017628d3dd82c2523",
@@ -550,7 +550,7 @@
    "scripts/chain_currency_sweep_check.py": "6af8a296b68ec68da4aa022c169a5bc1e1e6abe8",
    "scripts/deferred_work_check.py": "dc695475b98999f404f16992ccaea8c5c77c3dbc",
    "scripts/deferred_work_intake.py": "a2fafd6a176579486c745a298447a42e6c19a517",
-   "scripts/detectors.py": "9e5c33d3ca1c43c0cd7f09817e65a55a888e0b8b",
+   "scripts/detectors.py": "ca4defdc0f1d9e783cc788a2afffff26446b1094",
    "scripts/docs_github_workflows.py": "6a1105b1cefa30e5792e60dd49856b42dba22e7e",
    "scripts/docs_map_render.py": "3d4bc16c02e9779b9299c1e632cb9ecc9f5dc161",
    "scripts/docs_station_verify.py": "3ecd5dca5694205dc84744b2981aa1bc87c54340",
@@ -874,7 +874,7 @@
    "tests/scripts/test_record_loss_check.py": "dcbe1b795dd28fe101ebeed44018ed1e756281da",
    "tests/scripts/test_story_covers_check.py": "fb094a3e895a1c61199000b8195a601aedfbdde3"
   },
-  "memlog": "ca5f03a4decd012188fa01711961b8c279f51ac6"
+  "memlog": "9d348eb991d30994c3d4cb4cbf272d9da0dd25d0"
  },
  "guild/coverage-gate-independence": {
   "files": {
@@ -6683,7 +6683,7 @@
    "src/shared/packages/pyforge-steward/tests/unit/test_derived_registries.py": "c30134f8692148b92f144f8bfdba72508d540b10",
    "src/shared/packages/pyforge-steward/tests/unit/test_derived_registries_flag.py": "aef1d6a0b67942f95af27824c731712dd2eda67b",
    "src/shared/packages/pyforge-steward/tests/unit/test_detectors_sweep_flag.py": "de3b1b878ef1d088949c5fa77f78481b78cc50a7",
-   "src/shared/packages/pyforge-steward/tests/unit/test_detectors_sweep_gate.py": "fe2898016f3f4976fac7ca7da744f9dd7f1048a3",
+   "src/shared/packages/pyforge-steward/tests/unit/test_detectors_sweep_gate.py": "4a27b429ea8ea985530604b8c709df84a9b2b891",
    "src/shared/packages/pyforge-steward/tests/unit/test_duty_protocol.py": "28ad6ed8175da028e163ccb79dd974d724f990f6",
    "src/shared/packages/pyforge-steward/tests/unit/test_estate.py": "d6520c2a4266f096fb34afa7ac6aa0f9245e3618",
    "src/shared/packages/pyforge-steward/tests/unit/test_estate_realize.py": "84f2370d1b43cd284495e4ead66bd8aa5c6ec6e2",
@@ -6829,7 +6829,7 @@
    "tests/scripts/test_solve_group_edge_check.py": "4d0702e28addb6aa0b16447395313439bc677408",
    "tests/scripts/test_upstream_todos_check.py": "6ac3e2113d4588742fc8ea3b494956fb2b0ce39b"
   },
-  "memlog": "735453597a58e540bc7f5603c409302059f74b5b"
+  "memlog": "5470ac0f0be80273170ce91569b1dab502df88c9"
  },
  "steward/pyforge-unifying-strategy": {
   "files": {
