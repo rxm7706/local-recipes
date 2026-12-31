@@ -1215,14 +1215,15 @@ def test_finalize_reads_the_spec_through_the_dispatch_worktree_when_the_primary_
     primary = tmp_path / "primary"
     _frr_setup(primary, spec=False)
     worktree = tmp_path / "dispatch-worktree"
-    _write_tracked_spec_79(worktree, text=_FRR_SPEC, name=_FRR_NAME)
+    plan = _write_tracked_spec_79(worktree, text=_FRR_SPEC, name=_FRR_NAME)
+    spec_rel = plan.relative_to(worktree).as_posix()
     vcs = _FrrVcs()
 
     assert _frr_finalize(monkeypatch, primary, vcs, worktree=worktree) == 0
 
     published = _frr_published_ledger(vcs)
-    assert published.count(f"### {_FRR_ID}:") == 1 and f"  location: {_FRR_SPEC_REL}" in published
-    assert (primary, ORIGIN_MAIN, _FRR_SPEC_REL) in vcs.read_calls
+    assert published.count(f"### {_FRR_ID}:") == 1 and f"  location: {spec_rel}" in published
+    assert (primary, ORIGIN_MAIN, spec_rel) in vcs.read_calls
     assert _frr_promoted_id(primary) == _FRR_ID
 
     bare = tmp_path / "bare"
@@ -1230,7 +1231,7 @@ def test_finalize_reads_the_spec_through_the_dispatch_worktree_when_the_primary_
     bare_vcs = _FrrVcs()
     assert _frr_finalize(monkeypatch, bare, bare_vcs) == 0
     assert bare_vcs.publishes == []
-    assert [path for _root, _ref, path in bare_vcs.read_calls if path == _FRR_SPEC_REL] == []
+    assert [path for _root, _ref, path in bare_vcs.read_calls if path == spec_rel] == []
     assert _journaled_findings_79(bare) == []
     assert _frr_promoted_id(bare) is None
 

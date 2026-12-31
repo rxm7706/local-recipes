@@ -372,6 +372,32 @@ jobs:
       - name: An id two branches mint carries one text (blocking — DOCTOR-CAP-110, ruling (ek) of 2026-12-19)
         run: ${{ steps.py.outputs.cmd }} -m pyforge.doctor.sources id-mint-collision --fail-unevaluable
 
+      # Story 241.2 (STEWRD-CAP-218): CI proves each fixed deferred-work row the pull request
+      # resolves, behind pyforge.steward.gate.prove_rows. The switch is read from the pull
+      # request's base. Off records a skip and exits 0. A branch that resolves no fixed row
+      # passes. A row whose test still passes without its whole fix fails this job. The
+      # local preflight-prove-rows lane stays.
+      - name: Prove each fixed deferred-work row (blocking — Story 241.2)
+        if: github.event_name == 'pull_request'
+        env:
+          GITHUB_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          GITHUB_BASE_REF: ${{ github.event.pull_request.base.ref }}
+        run: |
+          set -euo pipefail
+          pixi install --frozen -e pyforge-guild
+          # An empty branch_environments list prints one blank line. Piping that into
+          # `while read` makes `[ -n "$env" ]` fail, and with pipefail the step exits 1
+          # before prove_rows_gate runs. Capture the list, skip blanks, then prove.
+          row_envs="$(pixi run --frozen -e pyforge-guild python -c "from pyforge.steward.prove_row import branch_environments; from pathlib import Path; print('\n'.join(branch_environments(Path('.'))))")"
+          if [ -n "$row_envs" ]; then
+            while IFS= read -r env; do
+              if [ -n "$env" ]; then
+                pixi install --frozen -e "$env"
+              fi
+            done <<< "$row_envs"
+          fi
+          pixi run --frozen -e pyforge-guild python -m pyforge.steward.prove_rows_gate
+
       # Operator ruling D3 of 2026-11-29 (steward Story 156.2,
       # STEWRD-CAP-159): a pull request's head carries the full preflight's receipt. A full
       # `pr-preflight` that exits 0 on a clean tree posts the commit status
