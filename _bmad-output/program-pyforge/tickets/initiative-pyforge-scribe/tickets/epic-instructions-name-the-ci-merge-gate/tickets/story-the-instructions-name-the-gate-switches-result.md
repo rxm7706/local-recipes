@@ -22,6 +22,6 @@ Independent review is a later session. Full `pr-preflight` was not run.
 | SCRIBE-CAP-52 flag states | `src/shared/packages/pyforge-scribe/tests/unit/test_instruction_parity_flag.py` | `pixi run --frozen -e pyforge-scribe python -m pytest src/shared/packages/pyforge-scribe/tests/unit/test_instruction_parity_flag.py` | exit 0 |
 | first 16 KiB | `AGENTS.md` holds Policy, Dream-first workflow, and the merge bar | `test_agents_md_first_16_kib_holds_policy_dream_first_and_the_merge_bar` | exit 0 |
 | D6 cap | `AGENTS.md` is 16360 bytes and 187 lines | `test_agents_md_root_fits_the_d6_cap` | exit 0 |
-| station suites | scribe package and live-tree halves | `pixi run --frozen -e pyforge-scribe pyforge-scribe-test` then `pyforge-scribe-live-test` | exit 0, exit 0 |
+| station suites | scribe package and live-tree halves | `pixi run --frozen -e pyforge-scribe pyforge-scribe-test` then `pyforge-scribe-live-test` | package re-run exit 0; live-suite re-run after the Enforcement fix exit 0 |
 
 Ruling: the gate-switch sentences sit in Pre-PR item 2, outside the `bmad:context` markers. Ruling D6 left 22 bytes of headroom, so two restatements outside that block were shortened to keep the root under 16384 bytes.
