@@ -1,7 +1,7 @@
 ---
 title: "a story declares several flags and no new exemption"
 ticket: 2
-status: built
+status: done
 interactive: false
 review: medium
 baseline_revision: "aefb32e756acb4d51bf758e451b6fe3a418d37d8"
