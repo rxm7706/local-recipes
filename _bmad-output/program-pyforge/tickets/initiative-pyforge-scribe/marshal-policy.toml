@@ -637,6 +637,22 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/test-architecture.md",
 ]
 
+"19" = [  # Guild scribe recall loads with atlas installed thin (SCRIBE-CAP-28), added 2026-12-29.
+  "src/shared/packages/pyforge-scribe/**",
+  "src/shared/packages/pyforge-atlas/src/pyforge/atlas/cap18.py",
+  "src/shared/packages/pyforge-atlas/src/pyforge/atlas/admission.py",
+  "src/shared/packages/pyforge-atlas/src/pyforge/atlas/hooks.py",
+  "src/shared/packages/pyforge-atlas/src/pyforge/atlas/observability.py",
+  "src/shared/packages/pyforge-atlas/src/pyforge/atlas/validation.py",
+  "src/shared/packages/pyforge-atlas/pyproject.toml",
+  "src/shared/packages/pyforge-atlas/tests/**",
+  "src/shared/packages/pyforge-core/src/pyforge/core/hooks.py",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+]
+
 [model_tier_map.heavy]
 dev = { harness = "cursor", model = "composer-2.5-fast" }
 review = { harness = "cursor", model = "composer-2.5-fast" }

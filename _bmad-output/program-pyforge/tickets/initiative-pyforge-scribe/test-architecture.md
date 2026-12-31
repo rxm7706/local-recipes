@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: scribe
-source_fingerprint: 2716d8f1c4773134
-story_count: 187
+source_fingerprint: 61b211fd2b92196b
+story_count: 188
 test_file_count: 44
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-scribe`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 187
+- **Stories parsed:** 188
 - **Epics parsed:** 73
 - **Test files inventoried:** 44 under `src/shared/packages/pyforge-scribe/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `2716d8f1c4773134`
+- **Source fingerprint:** `61b211fd2b92196b`
 
 ## Risk Assessment
 
@@ -203,6 +203,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 19.2 | scribe capture and recall run from the session default environment | none observed |
 | 19.3 | The instruction surface is version-aware — Claude Code's built-in agents-md mod | none observed |
 | 19.4 | Every doc that teaches capture or recall names the session env, and a guard h... | none observed |
+| 19.5 | Guild scribe recall loads with atlas installed thin | none observed |
 | 20.1 | The parity meta-test reds a TODO inside the managed block | none observed |
 | 21.1 | `AGENTS.md` opens with what this repository is | none observed |
 | 21.2 | `AGENTS.md` says what runs `governance-currency` | none observed |
