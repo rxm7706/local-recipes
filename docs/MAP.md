@@ -26,7 +26,7 @@ general documentation:
 |-------|-------|--------------|
 | Dreams (Tier 0) | `docs/dreams/` | Raw aspirations; Herald/BMAD intake |
 | Legacy intake specs (Tier 1, retired) | `archive/docs/specs/` | The hand-authored spec tier is retired: doctor Story 37.1 emptied the old folder on 2026-10-10; its specs were archived under `archive/docs/specs/` (Story 23.3) or carried into a station chain as a Spec companion |
-| BMAD planning (Tier 2) | `_bmad-output/program-pyforge/` | The BMAD v7 program store: one initiative per station and the guild's, each with its folded Specs, epics, Story tickets and plans |
+| BMAD planning (Tier 2) | `_bmad-output/program-pyforge/` | The BMAD v7 program store: one initiative per station and the guild's, each with its folded Specs, epics, Story tickets, `story-<slug>-plan.md`, and `story-<slug>-result.md` |
 | BMAD execution (Tier 3) | `_bmad-output/projects/*/implementation-artifacts/` | Gitignored runtime scratch |
 | Tool entry points | `README.md`, `CLAUDE.md`, `AGENTS.md`, `.cursor/rules/` | Agent/human front doors; they point into this map |
 | Intake inbox | `docs/intake/` | Pre-triage staging; routes elsewhere per [`docs/intake/README.md`](intake/README.md) |
