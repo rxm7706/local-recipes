@@ -130,6 +130,7 @@
     "pyforge.marshal.gate.failed_review": "on",
     "pyforge.marshal.gate.red_ci": "on",
     "pyforge.guild.gate.session_denials": "on",
+    "pyforge.mason.gate.cfe_seam": "on",
     "pyforge.steward.gate.summary_checks": "on",
     "pyforge.steward.gate.prove_rows": "on"
   },
@@ -264,6 +265,7 @@
     "pyforge.marshal.gate.failed_review": "on",
     "pyforge.marshal.gate.red_ci": "on",
     "pyforge.guild.gate.session_denials": "on",
+    "pyforge.mason.gate.cfe_seam": "on",
     "pyforge.steward.gate.summary_checks": "on",
     "pyforge.steward.gate.prove_rows": "on"
   },
@@ -398,6 +400,7 @@
     "pyforge.marshal.gate.failed_review": "on",
     "pyforge.marshal.gate.red_ci": "on",
     "pyforge.guild.gate.session_denials": "on",
+    "pyforge.mason.gate.cfe_seam": "on",
     "pyforge.steward.gate.summary_checks": "on",
     "pyforge.steward.gate.prove_rows": "on"
   }

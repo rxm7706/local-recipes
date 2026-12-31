@@ -73,6 +73,9 @@ def test_detectors_blocking_steps_follow_the_ledger_regression_step() -> None:
 def test_detectors_blocking_header_names_ruling_d1_beside_the_two_earlier_rulings() -> None:
     header = _workflow_path().read_text(encoding="utf-8").split("\non:", 1)[0]
 
-    assert "WITH FOUR SCOPED" in header  # (4) is ruling D3, the preflight receipt (Story 156.2)
+    # mason Story 54.1 dropped the Story 12.2 CFE rebuild-guard blocking step, so three
+    # numbered scoped exceptions remain: ledger-regression, ruling D1, and ruling D3.
+    assert "WITH THREE SCOPED" in header  # (4) is ruling D3, the preflight receipt (Story 156.2)
     assert "Operator ruling D1 of 2026-11-29" in header
-    assert "Story 12.2" in header and "ruling 2026-09-14" in header
+    assert "ruling 2026-09-14" in header
+    assert "Story 12.2" not in header

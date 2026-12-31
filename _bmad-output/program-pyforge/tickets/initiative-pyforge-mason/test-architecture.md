@@ -306,7 +306,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 52.1 | mason's requirement lines pass spec lint, each changed through bmad-agent-po | none observed |
 | 52.2 | mason's plans and entries pass the ticket trace | none observed |
 | 53.1 | the skill's body is short, and no rule is lost | `src/shared/packages/pyforge-mason/tests/meta/test_no_recipe_knowledge.py` |
-| 54.1 | finished CFE history checks go | none observed |
+| 54.1 | finished CFE history checks go | `src/shared/packages/pyforge-mason/tests/meta/test_finished_cfe_history_checks_go.py`, `src/shared/packages/pyforge-mason/tests/unit/test_cfe_seam_flag.py` |
 
 ## Quality Gates
 
