@@ -67,3 +67,8 @@ protected = false
 name = "detectors_sweep"
 key = "pyforge.steward.gate.detectors_sweep"
 protected = false
+
+[[gate]]
+name = "pre_push"
+key = "pyforge.steward.gate.pre_push"
+protected = false

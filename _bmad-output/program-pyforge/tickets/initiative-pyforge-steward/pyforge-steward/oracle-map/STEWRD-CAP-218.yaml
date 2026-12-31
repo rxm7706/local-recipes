@@ -5,6 +5,8 @@ sources:
 - preflight.py
 - preflight_receipt.py
 - preflight_verify.py
+- detectors_sweep_gate.py
+- pre_push_gate.py
 proof:
 - package
 - live-tree
@@ -23,7 +25,10 @@ tests:
 - unit/test_preflight_receipt_still_posts.py
 - meta/test_ci_enforcement_replaces_receipt.py
 - meta/test_detectors_receipt_step.py
-notes: 'Stories 241.1, 241.2 and 241.3: each of the six path-filtered workflows reports
-  one summary check, prove-rows runs in CI behind its flag, and the Detectors sweep
-  is blocking behind its flag.'
+- unit/test_pre_push_flag.py
+- unit/test_pre_push_lane_switch.py
+- tests/scripts/test_pre_push_preflight_switch.py
+notes: 'Stories 241.1 to 241.4: each of the six path-filtered workflows reports one
+  summary check, prove-rows runs in CI behind its flag, the Detectors sweep is blocking
+  behind its flag, and the pre-push hook honors PYFORGE_PREFLIGHT.'
 id: STEWRD-CAP-218

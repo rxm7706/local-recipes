@@ -178,7 +178,7 @@ The pre-push hook runs `pr-preflight`. Never push with `PYFORGE_PREFLIGHT_SKIP=1
 pixi run -e pyforge-guild pyforge steward preflight verify-deferred
 ```
 
-Push with the full scope (`PYFORGE_PREFLIGHT_SCOPE=full`) from a clean tree; the hook already runs the full scope for every push ([How to run and read pr-preflight](run-and-read-pr-preflight.md) § *Let the hook run it on push*). A full run that exits `0` still posts its receipt, the commit status `pyforge/preflight-full`, on the exact commit it ran. The receipt is optional local evidence (steward Story 241.3): the Detectors job no longer waits for it, and a pull request with green CI and no receipt can merge. The pre-push run starts before the push, so it posts through a background waiter once the push lands. If the push outran it, post the recorded receipt by hand:
+Push with `PYFORGE_PREFLIGHT=full` from a clean tree when you want the full local run; the hook defaults to `touched` ([How to run and read pr-preflight](run-and-read-pr-preflight.md) § *Let the hook run it on push*). A full run that exits `0` still posts its receipt, the commit status `pyforge/preflight-full`, on the exact commit it ran. The receipt is optional local evidence (steward Story 241.3): the Detectors job no longer waits for it, and a pull request with green CI and no receipt can merge. The pre-push run starts before the push, so it posts through a background waiter once the push lands. If the push outran it, post the recorded receipt by hand:
 
 ```bash
 pixi run -e pyforge-guild pyforge steward preflight receipt post --sha "$(git rev-parse HEAD)" --wait 300

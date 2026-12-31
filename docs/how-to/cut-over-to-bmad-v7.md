@@ -7,7 +7,7 @@ sources:
   - scripts/fresh_clone_proof.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/refresh.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/status.py
-verified: 2026-12-27
+verified: 2026-12-31
 ---
 
 # Cut over to BMAD v7, and the way back
@@ -50,7 +50,7 @@ git tag -a pre-bmad-v7 -m "main before the move to BMAD v7" origin/main
 git push origin refs/tags/pre-bmad-v7
 ```
 
-The pre-push hook (`scripts/pre_push_preflight.sh`) skips only a push of `preserve/` or `archive/` tags, so it runs the full `pr-preflight` before this push. The tag names a commit `main` already holds; the hook's one opt-out, `PYFORGE_PREFLIGHT_SKIP=1` with a `PYFORGE_PREFLIGHT_SKIP_REASON` that names the tag, is journaled in `.steward/preflight-skips.log` and is the operator's choice.
+The pre-push hook (`scripts/pre_push_preflight.sh`) skips only a push of `preserve/` or `archive/` tags, so it runs `pr-preflight` before this push, at the `touched` scope unless `PYFORGE_PREFLIGHT=full`. The tag names a commit `main` already holds; the hook's opt-out, `PYFORGE_PREFLIGHT=off` or its alias `PYFORGE_PREFLIGHT_SKIP=1` with a `PYFORGE_PREFLIGHT_SKIP_REASON` that names the tag, is journaled in `.steward/preflight-skips.log` and is the operator's choice.
 
 **Operator, on GitHub.** The tag joins `protected_refs` in `docs/governance/guild-roster.json` with the move, so the session hook refuses its deletion once the merge lands, and the tracked ruleset document, `docs/governance/rulesets/protected-refs.json`, names `refs/tags/pre-bmad-v7` in its `protected-refs-tags` ruleset. Apply that ruleset's change on GitHub once the tag is pushed. Until the merge lands, `main`'s copy of the document lacks the tag, so `pixi run -e pyforge-guild protected-refs-ruleset-check` on `main` names that one difference; from the merge on, it exits 0.
 

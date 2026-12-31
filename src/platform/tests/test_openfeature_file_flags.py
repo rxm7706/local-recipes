@@ -1322,4 +1322,5 @@ _FLAG_GATE_KEYS = (
     "pyforge.steward.gate.summary_checks",
     "pyforge.steward.gate.prove_rows",
     "pyforge.steward.gate.detectors_sweep",
+    "pyforge.steward.gate.pre_push",
 )
