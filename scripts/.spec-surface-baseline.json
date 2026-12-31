@@ -2860,7 +2860,7 @@
    "src/shared/packages/pyforge-warden/src/pyforge/warden/vuln.py": "893fd0a7bc339ddb5960fb2e3faed0660ba9a074",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py": "d5e364d8d5dc66c2607fe6be6ddca93364ba26c0"
   },
-  "memlog": "34ed67d5273901575dd40cfdd7efe349cba51f9a"
+  "memlog": "d437446fe483016dfcd673e65dbd620e004fdc45"
  },
  "marshal/pyforge-marshal": {
   "files": {
@@ -3558,7 +3558,7 @@
    "src/shared/packages/pyforge-marshal/tests/unit/ticket_dispatch_fixture.py": "c5e6ef561695a926c4f50935bfd5c95b9365796c",
    "tests/scripts/test_tea_playwright_check.py": "f9ade4441b625b74b2a8bb53145646184b42ac6f"
   },
-  "memlog": "34ed67d5273901575dd40cfdd7efe349cba51f9a"
+  "memlog": "2aa561629f40f94cc28d3edc8e2f59b83cf6aa8f"
  },
  "marshal/pyforge-testing-charter": {
   "files": {
@@ -6808,7 +6808,7 @@
    "tests/scripts/test_solve_group_edge_check.py": "4d0702e28addb6aa0b16447395313439bc677408",
    "tests/scripts/test_upstream_todos_check.py": "6ac3e2113d4588742fc8ea3b494956fb2b0ce39b"
   },
-  "memlog": "e802d3525703083a0a218f4acdb9433f618bd297"
+  "memlog": "fbd7d8b2ee13f5c048e1c4889da3c30eb55b4ad7"
  },
  "steward/pyforge-unifying-strategy": {
   "files": {
