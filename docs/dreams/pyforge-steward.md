@@ -13864,3 +13864,72 @@ So, for steward:
 Out of scope: creating a GitHub App or granting its bypass; editing vendored BMAD scripts by hand.
 
 Owner `spec-pyforge-steward` (STEWRD-CAP-218 to STEWRD-CAP-224; Epics 241 to 247).
+
+## 2026-12-31 — The orchestrator operating card
+
+This entry is the harness-neutral operating card for a large parallel initiative. It records how the coordinating session runs this effort, including the adaptations made while Waves 0 to 3 landed. Pieces of it lived in PR descriptions, team memory, and session notes. The operator asked on 2026-12-31: "some of that in the PR descriptions, some is in your memory - and we have made changes and adatped - we should record it all - and keep it in the PR description too.. so that we can utilize this pattern in the future". The operator then named the record: "orchestrator operating card is a good choice for the name of what we are recording !" Asked to write the full card, then a PR after the deferral, the operator answered "yes" and added: "there can be a cursor grok specific section - but we want to write it so that we can use with other models / harnesses - and ideally these become rules or standards for marshal itself to adopt and guide any operator / harness and large initiative".
+
+**The operator's words this effort.** "I want one effort - the goal is to prevent constant merge conflicts when we run things in parallel". "how much more till we complete wave 3, i want to pause at the completion of wave 3 so that I can run some performance tests". "show me the revised board - with the new plan, the PR descrptions need be updated with new plan going forward based ont he standard we adopted". Asked whether the plan is to complete Wave 3, run performance tests, and take the big saves only after Wave 5, the operator answered "yes". Asked whether after the deferral PR, Stories 72.1 and 72.2 can land as one PR, the operator asked to adopt combining Stories into single PRs where possible from Wave 4. The proposed line was: "From Wave 4, land ready Stories in one PR when review PASS, after-deps, and mergeable surfaces all hold; build stays one Story per worktree." The operator answered "yes".
+
+Any harness reads this card. Commands are pixi, git, and `gh`. A harness-specific note sits only in the last section.
+
+### Roles
+
+- The operator rules scope, pauses, and any outward act.
+- The lead coordinates. It does not implement and review the same Story.
+- A builder works one Story in one worktree.
+- A reviewer is a different session. It changes nothing.
+
+### Build
+
+- One agent, one worktree, one Story. Parallel work is two worktrees, not two writers on one tree.
+- Start a worktree with `pixi run -e pyforge-steward pyforge steward workspace start <slug>` from `origin/main`. Do not `git worktree add` by hand. Never commit on the shared checkout.
+- Refresh every effort worktree onto the latest `main` before the next wave of builds. Leave a dirty leftover tree untouched.
+- Write the test first and run it red before the fix.
+- Implementation and review stay separate. A failed review sends the Story back.
+- From Wave 4, ready Stories may share one landing PR. Build stays split.
+- Brief a builder or reviewer with `docs/reference/agent-brief-template.md`. The lead fans work out. A started session starts no further writing session.
+
+### Land
+
+- Merges are serial. One PR lands, required CI goes green, then the next.
+- Create with `gh pr create --repo rxm7706/local-recipes`. Merge with `gh pr merge --merge`, never `--rebase` or `--admin`. Use the marshal subject `Merge <station>/<E-S> into main` for a Story PR.
+- The merge bar is green required CI checks. A full local `pr-preflight` and its `pyforge/preflight-full` receipt are optional local evidence.
+- Until Wave 5 lands, this machine still runs one full local `pr-preflight` at a time, at `--jobs 2`. Raising `--jobs` to 4 does not cut wall time: measured ~406–410 s, and `--jobs 4` times out on the `tickets.py` exclusive lock. Put `TMPDIR` on disk (`~/.cache/pyforge-preflight-tmp`) before a full run. Read every verdict from the exit code, never through a pipe.
+- After a landing, mark the Story `done` through `tickets.py mark`. A result file left at `built` reds `ledger-direction`. If the covering Stories of a capability are done, ship its marker with `scripts/bmad_v7_fold.py --ship`.
+- From Wave 4, combine ready Stories into one PR only when each has independent review PASS, every `after` dep is on `main` or in the same PR, and overlapping paths are memlogs, flags, the spec-surface baseline, or otherwise mergeable. Do not combine a FAIL review, a wait on a Story outside the PR, or conflicting files. One combined PR still takes one independent review of the combined HEAD.
+- A non-recipe PR gets the `maintenance` label.
+
+### Cost and wall clock
+
+- Wave 3 finishes, then the operator pauses for performance tests. Wave 4 does not start in that pause.
+- The big saves pay after Wave 5: Marshal Epic 146 fixes the `tickets.py` store lock; Steward Epic 242 gives parallel preflight resources. Until then, extra PRs and extra full preflights are the cost.
+- Combining Stories into one PR from Wave 4 cuts CI waits and merge round trips. It does not raise `--jobs` and does not run two full preflights at once.
+- Builds of disjoint Stories run in parallel. Landings do not.
+
+### Board and PR description standard
+
+Every PR of this effort uses the PR #77 layout, updated to the live plan:
+
+1. Summary of this PR
+2. Full plan by waves, with the revised tables
+3. How the work is coordinated, including this card
+4. Board checkpoint: Done / Running / Next / Blocked / Open PRs
+5. Test plan
+
+The lead reports the board after each landing or blocker. A later session reuses this card from the Dream and from the PR body. It does not reconstruct the rules from chat memory.
+
+### Marshal adoption
+
+Marshal does not author station verdicts. The operator wants this card to become a marshal standard that guides any operator, harness, and large initiative. That adoption is a marshal Dream seed of the same date. It is not built in this entry. Until those Stories land, the lead follows this card by hand.
+
+### Cursor and Grok
+
+This section is only for a Cursor session running Grok. Other harnesses skip it.
+
+- Caveman mode, when the operator turns it on, keeps technical terms and cuts fluff. It does not change a gate.
+- A Cursor subagent is a builder or a reviewer, never both. The lead reads the final report, not the stop notice.
+- Cursor loads `AGENTS.md` and `.cursor/rules/*.mdc`. Those files point at this card; they do not copy it.
+- Do not start another harness or send this repo to an outside service without the operator's ask.
+
+Owner `spec-pyforge-steward`. No new CAP. The Stories of Epics 241 to 248 stay the delivery.
