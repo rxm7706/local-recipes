@@ -319,7 +319,7 @@ def _prove_rows(ns: argparse.Namespace) -> DutyResult:
 
     skipped = skip_preflight_lane(repo=deps.root)
     if skipped.skipped:
-        report = {
+        report: dict[str, object] = {
             "base": None,
             "head": None,
             "rows": [],

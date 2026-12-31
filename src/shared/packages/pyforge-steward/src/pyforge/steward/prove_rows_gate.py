@@ -170,7 +170,10 @@ def _run_prove_rows(repo: Path | None) -> int:
     deps = ProveRowDeps(root=root)
     report = prove_fixed_rows(deps)
     write_rows_report(root, report)
-    return int(report["exit_code"])
+    exit_code = report["exit_code"]
+    if not isinstance(exit_code, int):
+        return 1
+    return exit_code
 
 
 def main(argv: list[str] | None = None) -> int:

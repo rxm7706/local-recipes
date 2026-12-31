@@ -2789,10 +2789,10 @@
    "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py": "b3609c6704a25899141c937b26a12db2c02a9284",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_receipt.py": "43342c4d65d121a439ccd5d80683985dcdd030a2",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_suite_reduction.py": "cfb83a522cdfdb7fbfd652e6ea66f3f6532b49d2",
-   "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_verify.py": "8b715352560e3ec6e916f078b62fe7c2bf26b8d0",
+   "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_verify.py": "0648fff6c089a82497e872cb9ba905fe673a40cd",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_xdist.py": "fccb34ce51a715696ecbe8e462cf0e3a2ed18502",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py": "1d9b9a4cf644003fc56c984b90a32516fb8c5515",
-   "src/shared/packages/pyforge-steward/src/pyforge/steward/prove_rows_gate.py": "ea4bf36e8a3c751bab7f2b1985d0c4f1fcb7f93d",
+   "src/shared/packages/pyforge-steward/src/pyforge/steward/prove_rows_gate.py": "143fee2e1a721c5303a545345a5bd2c4d228abb2",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py": "6240aa64ea949b0d167b8e7ba5fbd40a688d2b85",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/quarantine.py": "3be1e0edbed8a2e92f2a901bec029235493b985c",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/restore.py": "59c8cf91976c66033cd900761215f4ad660f3de7",
@@ -2860,7 +2860,7 @@
    "src/shared/packages/pyforge-warden/src/pyforge/warden/vuln.py": "893fd0a7bc339ddb5960fb2e3faed0660ba9a074",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py": "d5e364d8d5dc66c2607fe6be6ddca93364ba26c0"
   },
-  "memlog": "45f7143fb57a8a5ffafcf2631828cb08a8fb127b"
+  "memlog": "022511ef8a4bcf3cddf909e2d57ae4c179a4a717"
  },
  "marshal/pyforge-marshal": {
   "files": {
@@ -6520,10 +6520,10 @@
    "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py": "b3609c6704a25899141c937b26a12db2c02a9284",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_receipt.py": "43342c4d65d121a439ccd5d80683985dcdd030a2",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_suite_reduction.py": "cfb83a522cdfdb7fbfd652e6ea66f3f6532b49d2",
-   "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_verify.py": "8b715352560e3ec6e916f078b62fe7c2bf26b8d0",
+   "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_verify.py": "0648fff6c089a82497e872cb9ba905fe673a40cd",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_xdist.py": "fccb34ce51a715696ecbe8e462cf0e3a2ed18502",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py": "1d9b9a4cf644003fc56c984b90a32516fb8c5515",
-   "src/shared/packages/pyforge-steward/src/pyforge/steward/prove_rows_gate.py": "ea4bf36e8a3c751bab7f2b1985d0c4f1fcb7f93d",
+   "src/shared/packages/pyforge-steward/src/pyforge/steward/prove_rows_gate.py": "143fee2e1a721c5303a545345a5bd2c4d228abb2",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py": "6240aa64ea949b0d167b8e7ba5fbd40a688d2b85",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/quarantine.py": "3be1e0edbed8a2e92f2a901bec029235493b985c",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/restore.py": "59c8cf91976c66033cd900761215f4ad660f3de7",
@@ -6796,7 +6796,7 @@
    "tests/scripts/test_solve_group_edge_check.py": "4d0702e28addb6aa0b16447395313439bc677408",
    "tests/scripts/test_upstream_todos_check.py": "6ac3e2113d4588742fc8ea3b494956fb2b0ce39b"
   },
-  "memlog": "b36bcc334b6ef265b91e65a176d5b957c04c6ebf"
+  "memlog": "f7e8a215be6c4334fd0c3aa378b6aa585fa44062"
  },
  "steward/pyforge-unifying-strategy": {
   "files": {
