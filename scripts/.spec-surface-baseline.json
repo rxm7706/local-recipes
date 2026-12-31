@@ -523,7 +523,7 @@
    "docs/how-to/refresh-the-estate.md": "985088e0fdd8e3f44790f8ffe6c9612a39e56596",
    "docs/how-to/restore-operations.md": "6e4e57245f812b65b29897f1c4108d54d8ce8c61",
    "docs/how-to/rotate-platform-secrets.md": "232efdbb2c3d4b7473bb4e71afb7675a6188764b",
-   "docs/how-to/run-a-deferral-burn-down.md": "ce6e0a195623edfbd8ee956a1854857869c2fda6",
+   "docs/how-to/run-a-deferral-burn-down.md": "2d3e76304a5ea33aceb931b8f1d311c8e8f7c844",
    "docs/how-to/run-and-read-pr-preflight.md": "6bdc6fab16efe49c62e2ca93a16788a7df3e90d7",
    "docs/how-to/run-and-understand-detectors.md": "9d8cbd21e013092379fc0a32e6ced627bac699b4",
    "docs/how-to/run-atlas-pipelines-and-read-datasets.md": "483e284060f874ca38bc8cd7ebb5d9df72af26c7",
@@ -874,7 +874,7 @@
    "tests/scripts/test_record_loss_check.py": "dcbe1b795dd28fe101ebeed44018ed1e756281da",
    "tests/scripts/test_story_covers_check.py": "fb094a3e895a1c61199000b8195a601aedfbdde3"
   },
-  "memlog": "9d348eb991d30994c3d4cb4cbf272d9da0dd25d0"
+  "memlog": "5d4155a5aed49889d6b38a19a0e4f4dd46fb93b5"
  },
  "guild/coverage-gate-independence": {
   "files": {
@@ -6142,7 +6142,7 @@
    "archive/docs/intake/sentinel/tokens/tokens.light.json": "742207bf2a214268be3a6340e11b7a6cc2b8e9cb",
    "archive/docs/intake/sentinel/tokens/tokens.pptx.json": "9caa4c08bcb23dcbc41a7fd0fc1774b83dbbd4c6",
    "docs/reference/agent-instruction-notes.md": "3b5e24fb51e322bddc9419bc75c0eb8c80ee8df5",
-   "docs/reference/agents-md-on-trigger.md": "38bc19a28dcd7e32f7690e4b10206ae4370cf117",
+   "docs/reference/agents-md-on-trigger.md": "317c2cce8a338733f4631b7d31c539cf01536035",
    "scripts/bmad_estate_check.py": "8ed9b52aaa15dddf879eb2f8868cc49459eee778",
    "scripts/claude_instruction_mode_check.py": "3d64d49b07987e11de02da08ad5e79103be64978",
    "scripts/harness_projection.py": "c26e28f7d8af434731e1b9ba89d74b6c535928cd",
@@ -6231,7 +6231,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "259657df6ad6db5a1f629a397ed858f90aac4b9d",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "a31ddc86b6c4bf56334477253948f9984402c3c3"
   },
-  "memlog": "dca2eae711fab25a399864e28f65edba3455be3e"
+  "memlog": "42b4ca8807d2fa7b77045e6a1c7f6faecae8fcad"
  },
  "steward/foundry-capability-ledger": {
   "files": {},
