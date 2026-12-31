@@ -4,7 +4,7 @@ schema_version: 1
 context:
   version: "0.1.8"
 
-package:
+recipe:
   name: nebari-frames
   version: ${{ version }}
 
@@ -15,29 +15,71 @@ source:
 
 build:
   number: 0
-  script:
-    env:
-      GOTOOLCHAIN: local
-    content:
-      - cd src
-      - go-licenses save ./cli --save_path ../library_licenses
-      - if: unix
-        then: go build -v -trimpath -o $PREFIX/bin/frames -ldflags="-s -w -X github.com/nebari-dev/nebari-frames/cli/cmd.version=${{ version }}" ./cli
-        else: go build -v -trimpath -o %LIBRARY_BIN%\frames.exe -ldflags="-s -w -X github.com/nebari-dev/nebari-frames/cli/cmd.version=${{ version }}" ./cli
 
-requirements:
-  build:
-    - ${{ compiler("go-nocgo") }}
-    - go-licenses
+outputs:
+  - package:
+      name: nebari-frames-cli
+    build:
+      script:
+        env:
+          GOTOOLCHAIN: local
+        content:
+          - cd src
+          - go-licenses save ./cli --save_path ../library_licenses_cli
+          - if: unix
+            then: go build -v -trimpath -o $PREFIX/bin/frames -ldflags="-s -w -X github.com/nebari-dev/nebari-frames/cli/cmd.version=${{ version }}" ./cli
+            else: go build -v -trimpath -o %LIBRARY_BIN%\frames.exe -ldflags="-s -w -X github.com/nebari-dev/nebari-frames/cli/cmd.version=${{ version }}" ./cli
+    requirements:
+      build:
+        - ${{ compiler("go-nocgo") }}
+        - go-licenses
+    tests:
+      - script:
+          - frames --version
+          - frames --help
+      - package_contents:
+          bin:
+            - frames
+          strict: true
+    about:
+      summary: CLI for publishing, browsing, and resolving Nebari Frames
+      license: Apache-2.0
+      license_file:
+        - src/LICENSE
+        - library_licenses_cli/
 
-tests:
-  - script:
-      - frames --version
-      - frames --help
-  - package_contents:
-      bin:
-        - frames
-      strict: true
+  - package:
+      name: nebari-frames-backend
+    build:
+      skip: win
+      script:
+        env:
+          GOTOOLCHAIN: local
+        content:
+          - cd src/web
+          - npm ci
+          - npm run build
+          - cd ..
+          - go-licenses save ./backend/cmd/server --save_path ../library_licenses_backend --ignore github.com/segmentio/asm
+          - go build -v -trimpath -o $PREFIX/bin/nebari-frames-server -ldflags="-s -w" ./backend/cmd/server
+    requirements:
+      build:
+        - ${{ compiler("go-nocgo") }}
+        - go-licenses
+        - nodejs 22.*
+    tests:
+      - script:
+          - test -x "${PREFIX}/bin/nebari-frames-server"
+      - package_contents:
+          bin:
+            - nebari-frames-server
+          strict: true
+    about:
+      summary: Registry server and embedded web UI for Nebari Frames
+      license: Apache-2.0
+      license_file:
+        - src/LICENSE
+        - library_licenses_backend/
 
 about:
   homepage: https://packs.nebari.dev/nebari-frames/
