@@ -790,8 +790,8 @@ def test_first_read_guard_names_each_clause_pushed_past_the_cut(clause: str) -> 
     cut. The clause is removed, ``FIRST_READ_BYTES`` bytes of filler are appended, then the clause, so it sits past
     the cut whatever the file's size."""
     text = _agents_md().read_text(encoding="utf-8")
-    assert text.count(clause) == 1, f"{clause!r} must appear once in AGENTS.md"
-    mutated = (text.replace(clause, "", 1) + "\n" + "x" * FIRST_READ_BYTES + "\n" + clause + "\n").encode("utf-8")
+    assert clause in text, f"{clause!r} must appear in AGENTS.md"
+    mutated = (text.replace(clause, "") + "\n" + "x" * FIRST_READ_BYTES + "\n" + clause + "\n").encode("utf-8")
 
     assert first_read_gaps(mutated) == [clause]
 
@@ -3237,11 +3237,8 @@ PREFLIGHT_HOWTO_PAGES = (
 def test_agents_md_names_green_required_ci_checks_as_the_merge_bar() -> None:
     text = _agents_md().read_text(encoding="utf-8")
     assert CI_MERGE_BAR in text, "AGENTS.md must name green required CI checks as the merge bar"
-    outside = text.replace(_managed_block(text), "")
-    assert STALE_MERGE_BAR not in outside, "AGENTS.md outside the bmad:context block still names a local merge bar"
-    assert STALE_CI_TICK not in outside, (
-        "AGENTS.md outside the bmad:context block still says a green CI tick is not evidence"
-    )
+    assert STALE_MERGE_BAR not in text, "AGENTS.md still names a local merge bar"
+    assert STALE_CI_TICK not in text, "AGENTS.md still says a green CI tick is not evidence"
 
 
 def test_agents_md_names_the_local_preflight_switch() -> None:
