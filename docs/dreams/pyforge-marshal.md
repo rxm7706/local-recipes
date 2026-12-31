@@ -16395,3 +16395,7 @@ So:
 - **Leftover spec-surface stamp, sweep and reconcile scope is pruned** from Epic 145. Marshal's stamping still goes; no remaining work writes a stamp or a reconcile record.
 
 Owner `spec-pyforge-marshal` (MARSHL-CAP-318 and MARSHL-CAP-320; Epics 145 and 147).
+
+## 2026-12-31 — Marshal should adopt the parallel-work orchestrator card
+
+The operator, 2026-12-31: "ideally these become rules or standards for marshal itself to adopt and guide any operator / harness and large initiative". The card is the steward Dream entry of the same date, "The parallel-work orchestrator card". Marshal sequences on verdicts it never authors. A later Story, minted through `bmad-agent-po`, would make marshal read that card and brief any harness from it. This seed does not mint that Story and does not change marshal's non-goal against claiming to be the engine orchestrator.
