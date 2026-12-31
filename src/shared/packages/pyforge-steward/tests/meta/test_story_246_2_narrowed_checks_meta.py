@@ -2,7 +2,8 @@
 
 Meta cases: a change that touches one station runs only that station's live-tree
 jobs; catalog version cells are derived; a missing preflight budget row is
-allowed; cross-station meta-tests take foreign inputs from fixtures.
+allowed; cross-station meta-tests take foreign inputs from fixtures; a branch
+that adds one bad citation fails the citation check.
 """
 
 from __future__ import annotations
@@ -10,6 +11,7 @@ from __future__ import annotations
 import ast
 import os
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -95,25 +97,34 @@ def test_catalog_version_cells_are_derived() -> None:
         assert on_page, f"{page.name} has no version cells"
         overlap = sorted(set(on_page) & set(derived))
         assert overlap, f"{page.name} shares no version cell with the derived source"
-        if page.name != "library-llms-full.md":
-            for name in overlap:
-                cell, want = on_page[name], derived[name]
-                assert cell == want or want in cell or cell in want, (
-                    f"{page.name} {name}: page {cell!r} derived {want!r}"
-                )
+        for name in overlap:
+            cell, want = on_page[name], derived[name]
+            assert cell == want, f"{page.name} {name}: page {cell!r} derived {want!r}"
 
 
-def test_a_missing_preflight_budget_row_does_not_fail_the_keys_check() -> None:
+def test_a_missing_preflight_budget_row_does_not_fail_the_keys_check(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Plant a missing row and run the keys judgement with the flag on."""
+    from pyforge.steward.narrowed_gates import remaining_checks_narrowed
+    from pyforge.steward.preflight_budget import missing_budget_rows_exit
+
+    monkeypatch.setattr(
+        "pyforge.steward.narrowed_gates.remaining_checks_narrowed",
+        lambda: True,
+    )
+    monkeypatch.setattr(
+        "pyforge.steward.preflight_budget.remaining_checks_narrowed",
+        lambda: True,
+    )
+    assert remaining_checks_narrowed() is True
+    planted_missing = ["planted-lane@pyforge-guild"]
+    assert missing_budget_rows_exit(planted_missing) == 0
     source = BUDGET_KEYS.read_text(encoding="utf-8")
     tree = ast.parse(source)
     names = {node.name for node in ast.walk(tree) if isinstance(node, ast.FunctionDef)}
     assert "test_every_full_run_lane_has_a_budget_row" in names
-    assert "remaining_checks_narrowed" in source
-
-
-def _reads_live_foreign_station(path: Path) -> bool:
-    text = path.read_text(encoding="utf-8")
-    return "src/shared/packages/pyforge-" in text and "fixtures/cross_station" not in text
+    assert "missing_budget_rows_exit" in source
 
 
 def test_cross_station_meta_tests_take_foreign_inputs_from_fixtures() -> None:
@@ -123,14 +134,130 @@ def test_cross_station_meta_tests_take_foreign_inputs_from_fixtures() -> None:
         assert "fixtures/cross_station" in text or "FIXTURE" in text, path.name
 
 
-def test_a_planted_catalog_version_mismatch_is_named() -> None:
+def test_local_recipes_guard_still_scans_real_station_src_when_narrowed(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Flag on: the guard still reads real foreign station src/, not fixture stubs."""
+    import importlib.util
+
+    monkeypatch.setattr(
+        "pyforge.steward.narrowed_gates.remaining_checks_narrowed",
+        lambda: True,
+    )
+    guard = CROSS_STATION_META[0]
+    spec = importlib.util.spec_from_file_location("test_no_station_assumes_local_recipes", guard)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    dirs = module._station_src_dirs()
+    real_root = REPO_ROOT / "src/shared/packages"
+    real_dirs = [path for path in dirs if path.is_relative_to(real_root)]
+    assert real_dirs, dirs
+    steward_src = real_root / "pyforge-steward" / "src"
+    assert steward_src in real_dirs
+    planted = steward_src / "pyforge" / "steward" / "narrowed_gates.py"
+    assert planted.is_file()
+    atlas_src = real_root / "pyforge-atlas" / "src"
+    assert atlas_src in real_dirs
+
+
+def test_atlas_lock_meta_test_reads_a_committed_fixture_lock() -> None:
+    lock = FIXTURE_ROOT / "pixi.lock"
+    assert lock.is_file(), lock
+    tracked = subprocess.run(
+        ["git", "-C", str(REPO_ROOT), "ls-files", "--error-unmatch", str(lock.relative_to(REPO_ROOT))],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert tracked.returncode == 0, tracked.stdout + tracked.stderr
+    source = CROSS_STATION_META[1].read_text(encoding="utf-8")
+    assert "pixi.lock" in source
+    locked_fn = source.split("def _locked", 1)[1].split("\ndef ", 1)[0]
+    assert "for candidate in Path(__file__).resolve().parents" not in locked_fn
+    assert "committed fixture" in source
+
+
+def test_a_planted_catalog_version_mismatch_fails_the_catalog_checker(tmp_path: Path) -> None:
     from pyforge.steward.catalog_versions import derived_version_cells, version_cells_on_page
 
-    page = CATALOGS[2]
+    page = CATALOGS[1]
+    text = page.read_text(encoding="utf-8")
     derived = derived_version_cells(page.name, REPO_ROOT)
-    planted = dict(derived)
-    key = next(iter(planted))
-    planted[key] = "0.0.0-planted"
-    on_page = version_cells_on_page(page.name, page.read_text(encoding="utf-8"))
-    assert on_page != planted
-    assert planted[key] != derived[key]
+    on_page = version_cells_on_page(page.name, text)
+    key = next(name for name in sorted(on_page) if name in derived)
+    planted = text.replace(
+        f"**{key}** ({on_page[key]})",
+        f"**{key}** (0.0.0-planted)",
+        1,
+    )
+    assert planted != text
+    planted_page = tmp_path / page.name
+    planted_page.write_text(planted, encoding="utf-8")
+    proc = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "pyforge.steward.catalog_versions",
+            "--root",
+            str(REPO_ROOT),
+            "--page",
+            str(planted_page),
+        ],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode != 0, proc.stdout + proc.stderr
+
+
+def _run_citation_check(*args: str) -> subprocess.CompletedProcess[str]:
+    script = REPO_ROOT / "scripts" / "ad_citation_check.py"
+    return subprocess.run(
+        [sys.executable, str(script), *args],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+
+def test_citation_check_fails_on_a_bad_citation_the_branch_adds(tmp_path: Path) -> None:
+    """A planted unresolved citation on the branch fails the narrowed check."""
+    added = tmp_path / "added.md"
+    added.write_text("See MARSHL-" + "CAP-99999 for the missing capability.\n", encoding="utf-8")
+    proc = _run_citation_check("--added-only", str(added))
+    assert proc.returncode != 0, proc.stdout + proc.stderr
+
+
+def test_citation_check_fails_on_a_planted_bare_ad_the_branch_adds(tmp_path: Path) -> None:
+    """Bare AD-n stays in the narrowed citation scope and fails when unresolved."""
+    added = tmp_path / "added-ad.md"
+    added.write_text("See AD-99999 for the missing decision.\n", encoding="utf-8")
+    proc = _run_citation_check("--added-only", str(added))
+    assert proc.returncode != 0, proc.stdout + proc.stderr
+
+
+def test_citation_check_fails_on_a_planted_bare_cap_the_branch_adds(tmp_path: Path) -> None:
+    """Bare CAP-n stays in the narrowed citation scope and fails when unresolved."""
+    added = tmp_path / "added-cap.md"
+    added.write_text("See CAP-99999 for the missing capability.\n", encoding="utf-8")
+    proc = _run_citation_check("--added-only", str(added))
+    assert proc.returncode != 0, proc.stdout + proc.stderr
+
+
+def test_narrowed_citation_scan_judges_added_lines_not_the_whole_file(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A citation already on the merge-base line is out of scope; only added lines are judged."""
+    sys.path.insert(0, str(REPO_ROOT / "scripts"))
+    import ad_citation_check as citation_check
+
+    path = tmp_path / "touched.md"
+    path.write_text(
+        "See MARSHL-" + "CAP-99999 already on the merge-base.\nA clean line this branch adds.\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(citation_check, "_added_lines_by_file", lambda files: {path: {2}})
+    assert citation_check._scan_added_citations([path]) == 0

@@ -94,15 +94,19 @@ def _runtime_offenders(py_file: Path) -> list[tuple[int, str]]:
 def _station_src_dirs() -> list[Path]:
     from pyforge.steward.narrowed_gates import remaining_checks_narrowed
 
-    root = FIXTURE_PACKAGES if remaining_checks_narrowed() and FIXTURE_PACKAGES.is_dir() else PACKAGES
-    return sorted(p / "src" for p in root.glob("pyforge-*") if (p / "src").is_dir())
+    dirs = sorted(p / "src" for p in PACKAGES.glob("pyforge-*") if (p / "src").is_dir())
+    # Flag on: foreign fixture inputs join the scan; real station src/ stays in scope
+    # so a runtime `local-recipes` reference in a live package is still a finding.
+    if remaining_checks_narrowed() and FIXTURE_PACKAGES.is_dir():
+        dirs.extend(sorted(p / "src" for p in FIXTURE_PACKAGES.glob("pyforge-*") if (p / "src").is_dir()))
+    return dirs
 
 
 def test_every_station_has_a_src_tree_to_scan() -> None:
     assert len(_station_src_dirs()) >= 10, _station_src_dirs()
 
 
-@pytest.mark.parametrize("src_dir", _station_src_dirs(), ids=lambda p: p.parent.name)
+@pytest.mark.parametrize("src_dir", _station_src_dirs(), ids=lambda p: p.as_posix())
 def test_no_station_src_reaches_the_local_recipes_env_at_runtime(src_dir: Path) -> None:
     offenders: list[str] = []
     for py_file in sorted(src_dir.rglob("*.py")):

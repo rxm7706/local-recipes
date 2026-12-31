@@ -1,14 +1,12 @@
 """Steward Story 246.2 (STEWRD-CAP-223): remaining checks judge only what they need.
 
 Unit cases: workspace clean skips empty and dirty worktrees; a missing preflight
-budget row is allowed; a branch that adds one bad citation fails the citation
-check; a planted defect inside a narrowed check's scope fails that check.
+budget row is allowed.
 """
 
 from __future__ import annotations
 
 import subprocess
-import sys
 from pathlib import Path
 
 import pytest
@@ -16,8 +14,6 @@ import pytest
 from pyforge.steward.narrowed_gates import remaining_checks_narrowed
 from pyforge.steward.preflight_budget import evaluate_budget
 from pyforge.steward.workspace import clean_workspaces, start_workspace
-
-REPO_ROOT = Path(__file__).resolve().parents[6]
 
 
 def _git(*args: str, cwd: Path) -> subprocess.CompletedProcess[str]:
@@ -126,21 +122,39 @@ def test_a_missing_preflight_budget_row_is_allowed(tmp_path: Path) -> None:
     assert result.exit_code == 0
 
 
-def test_citation_check_fails_on_a_bad_citation_the_branch_adds(tmp_path: Path) -> None:
-    """A planted unresolved citation on the branch fails the narrowed check."""
-    script = REPO_ROOT / "scripts" / "ad_citation_check.py"
-    env_root = tmp_path / "cite-root"
-    env_root.mkdir()
-    added = env_root / "added.md"
-    added.write_text("See MARSHL-" + "CAP-99999 for the missing capability.\n", encoding="utf-8")
-    proc = subprocess.run(
-        [sys.executable, str(script), "--added-only", str(added)],
-        cwd=REPO_ROOT,
-        capture_output=True,
-        text=True,
-        check=False,
+def test_keys_check_allows_a_planted_missing_budget_row_when_narrowed(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The keys check itself, flag on, allows a lane that has no budget row."""
+    from pyforge.steward.preflight_budget import missing_budget_rows_exit
+
+    monkeypatch.setattr(
+        "pyforge.steward.narrowed_gates.remaining_checks_narrowed",
+        lambda: True,
     )
-    assert proc.returncode != 0, proc.stdout + proc.stderr
+    monkeypatch.setattr(
+        "pyforge.steward.preflight_budget.remaining_checks_narrowed",
+        lambda: True,
+    )
+    planted_missing = ["lint-types@pyforge-guild"]
+    assert missing_budget_rows_exit(planted_missing) == 0
+
+
+def test_keys_check_fails_a_planted_missing_budget_row_when_the_flag_is_off(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from pyforge.steward.preflight_budget import missing_budget_rows_exit
+
+    monkeypatch.setattr(
+        "pyforge.steward.narrowed_gates.remaining_checks_narrowed",
+        lambda: False,
+    )
+    monkeypatch.setattr(
+        "pyforge.steward.preflight_budget.remaining_checks_narrowed",
+        lambda: False,
+    )
+    planted_missing = ["lint-types@pyforge-guild"]
+    assert missing_budget_rows_exit(planted_missing) != 0
 
 
 def test_remaining_checks_narrowed_follows_the_flag(monkeypatch: pytest.MonkeyPatch) -> None:

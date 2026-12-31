@@ -530,13 +530,7 @@ def _narrowed_gates_on() -> bool:
     return bool(value) if isinstance(value, bool) else False
 
 
-def _added_only_files() -> list[pathlib.Path] | None:
-    if "--added-only" in sys.argv:
-        idx = sys.argv.index("--added-only")
-        files = [pathlib.Path(p) for p in sys.argv[idx + 1 :] if not p.startswith("-")]
-        return files
-    if not _narrowed_gates_on():
-        return None
+def _merge_base() -> str | None:
     base = os.environ.get("GITHUB_BASE_REF") or "origin/main"
     try:
         merge = subprocess.run(
@@ -556,8 +550,24 @@ def _added_only_files() -> list[pathlib.Path] | None:
             )
         if merge.returncode != 0:
             return None
+        return merge.stdout.strip()
+    except OSError:
+        return None
+
+
+def _added_only_files() -> list[pathlib.Path] | None:
+    if "--added-only" in sys.argv:
+        idx = sys.argv.index("--added-only")
+        files = [pathlib.Path(p) for p in sys.argv[idx + 1 :] if not p.startswith("-")]
+        return files
+    if not _narrowed_gates_on():
+        return None
+    merge = _merge_base()
+    if merge is None:
+        return None
+    try:
         diff = subprocess.run(
-            ["git", "diff", "--name-only", f"{merge.stdout.strip()}...HEAD"],
+            ["git", "diff", "--name-only", f"{merge}...HEAD"],
             cwd=ROOT,
             check=False,
             capture_output=True,
@@ -568,6 +578,99 @@ def _added_only_files() -> list[pathlib.Path] | None:
     if diff.returncode != 0:
         return None
     return [ROOT / line for line in diff.stdout.splitlines() if line.strip()]
+
+
+_DIFF_HUNK = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@")
+
+
+def _parse_added_line_numbers(diff_text: str) -> set[int]:
+    added: set[int] = set()
+    new_line = 0
+    for line in diff_text.splitlines():
+        hunk = _DIFF_HUNK.match(line)
+        if hunk:
+            new_line = int(hunk.group(1))
+            continue
+        if line.startswith("+++") or line.startswith("---") or line.startswith("\\"):
+            continue
+        if line.startswith("+"):
+            added.add(new_line)
+            new_line += 1
+        elif line.startswith("-"):
+            continue
+        else:
+            new_line += 1
+    return added
+
+
+def _added_lines_by_file(files: list[pathlib.Path]) -> dict[pathlib.Path, set[int] | None]:
+    """Line numbers this branch adds. ``None`` means every line of that file is added."""
+    if "--added-only" in sys.argv:
+        return {path: None for path in files}
+    merge = _merge_base()
+    out: dict[pathlib.Path, set[int] | None] = {}
+    for path in files:
+        if merge is None:
+            out[path] = None
+            continue
+        try:
+            rel = path.resolve().relative_to(ROOT.resolve()).as_posix()
+        except ValueError:
+            out[path] = None
+            continue
+        try:
+            diff = subprocess.run(
+                ["git", "diff", "-U0", "--no-color", f"{merge}...HEAD", "--", rel],
+                cwd=ROOT,
+                check=False,
+                capture_output=True,
+                text=True,
+            )
+        except OSError:
+            out[path] = None
+            continue
+        if diff.returncode != 0 or not diff.stdout.strip():
+            # A new file has no merge-base content: every line is added.
+            out[path] = None
+            continue
+        out[path] = _parse_added_line_numbers(diff.stdout)
+    return out
+
+
+def _defined_citation_ids() -> tuple[set[int], set[int]]:
+    """Bare AD and CAP ids any initiative defines, for a narrowed added-line scan."""
+    defined_ads: set[int] = set()
+    defined_caps: set[int] = set()
+    store = planning_store.store_root(ROOT)
+    if not store.is_dir():
+        return defined_ads, defined_caps
+    try:
+        idmap = _read_id_map(ROOT)
+    except (OSError, ValueError, yaml.YAMLError):
+        return defined_ads, defined_caps
+    prefixes = {row["prefix"]: row for row in idmap["prefixes"]}
+    requirements: dict[tuple[str, str], set[int]] = collections.defaultdict(set)
+    held: dict[str, set[str]] = {}
+    companions: dict[str, set[str]] = {}
+    for name in planning_store.initiatives():
+        folder = planning_store.initiative_dir(ROOT, name)
+        if not folder.is_dir():
+            continue
+        rows = [row for row in prefixes.values() if row.get("initiative") == folder.name]
+        held[name] = {row["prefix"] for row in rows if row.get("space") == "CAP"}
+        companions[name] = {str(row.get("companions") or ".") for row in rows} - {"."}
+        ticket = folder / f"{folder.name}.md"
+        if ticket.is_file():
+            for key, ids in _requirement_ids(_read(ticket)).items():
+                requirements[key] |= ids
+        spines = _spines(folder, companions[name])
+        for ids in _defined_ads(spines).values():
+            defined_ads |= ids
+        defined_caps |= _defined_caps(spines, requirements, held[name])
+        for (_prefix, kind), ids in requirements.items():
+            if kind == "CAP":
+                defined_caps |= ids
+    return defined_ads, defined_caps
 
 
 def _scan_added_citations(files: list[pathlib.Path]) -> int:
@@ -589,13 +692,18 @@ def _scan_added_citations(files: list[pathlib.Path]) -> int:
             if ticket.is_file():
                 for key, ids in _requirement_ids(_read(ticket)).items():
                     requirements[key] |= ids
+    defined_ads, defined_caps = _defined_citation_ids()
+    added_lines = _added_lines_by_file(files)
     findings: list[str] = []
     for path in files:
         if not path.is_file():
             continue
         text = path.read_text(encoding="utf-8")
         rel = path
+        allowed = added_lines.get(path)
         for line_no, line in enumerate(text.splitlines(), start=1):
+            if allowed is not None and line_no not in allowed:
+                continue
             for prefix, kind, raw in _PREFIXED_CITE.findall(line):
                 ident = f"{prefix}-{kind}-{raw}"
                 if ident in cited_as:
@@ -604,6 +712,14 @@ def _scan_added_citations(files: list[pathlib.Path]) -> int:
                     findings.append(f"{rel}:{line_no} cites {ident}, and the table of prefixes has no `{prefix}`")
                 elif int(raw) not in requirements.get((prefix, kind), set()):
                     findings.append(f"{rel}:{line_no} cites {ident}, which no requirement line defines")
+            for raw in _AD_CITE.findall(line):
+                n = int(raw)
+                if n not in defined_ads:
+                    findings.append(f"{rel}:{line_no} cites bare AD-{n}, which no initiative defines")
+            for raw in _CAP_CITE.findall(line):
+                n = int(raw)
+                if n not in defined_caps:
+                    findings.append(f"{rel}:{line_no} cites bare CAP-{n}, which no initiative defines")
     if findings:
         print(f"[ad-citation] {len(findings)} added citation(s) do not resolve:")
         for line in findings:
@@ -617,6 +733,12 @@ def main() -> int:
     added = _added_only_files()
     if added is not None and ("--added-only" in sys.argv or _narrowed_gates_on()):
         if "--write-dated-forms" not in sys.argv and "--write-baseline" not in sys.argv:
+            if "--added-only" not in sys.argv:
+                added = [
+                    path
+                    for path in added
+                    if "/tests/" not in path.as_posix() and not path.as_posix().startswith("tests/")
+                ]
             return _scan_added_citations(added)
     if "--write-dated-forms" in sys.argv:
         try:

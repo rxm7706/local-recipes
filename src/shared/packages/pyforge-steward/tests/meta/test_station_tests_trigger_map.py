@@ -2397,6 +2397,19 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "Story 173.4: `git ls-files` at the root lists the two harness folders' links and what each live-path "
             "array matches among them",
         ),
+        "src/shared/packages/pyforge-steward/tests/meta/test_story_246_2_narrowed_checks_meta.py": (
+            (
+                "scripts/ad_citation_check.py",
+                "docs/reference/skills-catalog.md",
+                "docs/reference/library-llms-full.md",
+                "docs/reference/bmad-estate-llms-full.md",
+                ".agents/skills/**",
+                "pixi.toml",
+                "src/shared/packages/pyforge-*/pixi.toml",
+            ),
+            "Story 246.2: the narrowed citation check, catalog derivation and planted catalog checker run from the "
+            "repo root against the tracked catalogs, pixi manifests and citation detector",
+        ),
         "src/shared/packages/pyforge-steward/tests/unit/test_ci_status.py": _H["CI_STATUS_CONSUMERS"],
         "src/shared/packages/pyforge-steward/tests/unit/test_bootstrap.py": _H["BOOTSTRAP_INPUTS"],
         "src/shared/packages/pyforge-steward/tests/unit/test_bootstrap_setup.py": _H["BOOTSTRAP_INPUTS"],

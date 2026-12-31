@@ -568,6 +568,7 @@ jobs:
             docs/reference/bmad-estate-llms-full.md
             docs/reference/environments.md
             docs/reference/library-llms-full.md
+            docs/reference/skills-catalog.md
             recipes/bmad-suite
             recipes/click-help-colors
             scripts/bmad-loop-worktree
@@ -576,6 +577,7 @@ jobs:
             scripts/cap_citation_files.toml
             scripts/ci_canary.py
             scripts/claude_instruction_mode_check.py
+            scripts/ad_citation_check.py
             scripts/coverage_gates_ci.py
             scripts/detectors.py
             scripts/lint_types.py

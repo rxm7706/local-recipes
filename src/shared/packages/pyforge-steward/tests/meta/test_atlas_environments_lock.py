@@ -49,7 +49,12 @@ _FLOOR = re.compile(r">=(\d+(?:\.\d+)*)")
 
 @functools.cache
 def _repo_root() -> Path:
-    if remaining_checks_narrowed() and (_FIXTURE / "pixi.toml").is_file():
+    if remaining_checks_narrowed():
+        lock = _FIXTURE / "pixi.lock"
+        manifest = _FIXTURE / "pixi.toml"
+        assert manifest.is_file() and lock.is_file(), (
+            "narrowed atlas lock meta-test reads the committed fixture pixi.toml and pixi.lock"
+        )
         return _FIXTURE
     for candidate in Path(__file__).resolve().parents:
         if (candidate / "pixi.toml").is_file() and (candidate / "pixi.lock").is_file():
@@ -102,12 +107,9 @@ def _atlas_environments() -> list[str]:
 def _locked() -> dict[str, dict[str, dict[str, list[tuple[int, ...]]]]]:
     """``{environment: {platform: {package: [locked versions]}}}`` for the three libraries."""
     lock_root = _repo_root()
-    if not (lock_root / "pixi.lock").is_file():
-        for candidate in Path(__file__).resolve().parents:
-            if (candidate / "pixi.lock").is_file() and (candidate / "pixi.toml").is_file():
-                lock_root = candidate
-                break
-    head = (lock_root / "pixi.lock").read_text(encoding="utf-8").split("\npackages:\n", 1)[0]
+    lock_path = lock_root / "pixi.lock"
+    assert lock_path.is_file(), f"missing lock at {lock_path}"
+    head = lock_path.read_text(encoding="utf-8").split("\npackages:\n", 1)[0]
     records = {
         package: re.compile(rf"/{re.escape(package)}-(\d+(?:\.\d+)*)-[^-/]+\.conda$") for package in REQUIREMENT_FLOORS
     }

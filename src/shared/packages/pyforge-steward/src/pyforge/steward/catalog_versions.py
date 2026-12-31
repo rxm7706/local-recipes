@@ -2,9 +2,14 @@
 
 from __future__ import annotations
 
+import argparse
 import re
 import tomllib
 from pathlib import Path
+
+from pyforge.steward.root_layout import STATION_PACKAGES_DIR
+
+_VERSION = re.compile(r"\d+(?:\.\d+)*")
 
 _SKILL_ROW = re.compile(r"^\| `([^`]+)` \| ([^|]+) \|")
 _LIB_ENTRY = re.compile(r"\*\*([A-Za-z0-9_.@ /-]+?)\*\* \(([^)]*)\)")
@@ -49,7 +54,7 @@ def derived_version_cells(page_name: str, repo_root: Path) -> dict[str, str]:
         return cells
     if page_name == "library-llms-full.md":
         manifest = tomllib.loads((repo_root / "pixi.toml").read_text(encoding="utf-8"))
-        cells = {}
+        collected: dict[str, set[str]] = {}
 
         def walk(node: object) -> None:
             if not isinstance(node, dict):
@@ -59,12 +64,21 @@ def derived_version_cells(page_name: str, repo_root: Path) -> dict[str, str]:
                     for name, spec in value.items():
                         if isinstance(spec, dict):
                             spec = str(spec.get("version", "*"))
-                        cells.setdefault(str(name), str(spec))
+                        collected.setdefault(str(name), set()).add(str(spec))
                 elif isinstance(value, dict):
                     walk(value)
 
         walk(manifest)
-        return cells
+        packages = repo_root / STATION_PACKAGES_DIR
+        if packages.is_dir():
+            for manifest_path in sorted(packages.glob("pyforge-*/pixi.toml")):
+                package = tomllib.loads(manifest_path.read_text(encoding="utf-8")).get("package", {})
+                tables = [package.get("run-dependencies", {}), *package.get("extra-dependencies", {}).values()]
+                for name, spec in (item for table in tables for item in table.items()):
+                    if isinstance(spec, dict):
+                        spec = str(spec.get("version", "*"))
+                    collected.setdefault(str(name), set()).add(str(spec))
+        return {name: _preferred_spec(specs) for name, specs in collected.items()}
     if page_name == "bmad-estate-llms-full.md":
         cells = {}
         skills = repo_root / ".agents" / "skills"
@@ -116,3 +130,56 @@ def version_cells_on_page(page_name: str, text: str) -> dict[str, str]:
                 cells[match.group(1)] = match.group(2).strip()
         return cells
     raise ValueError(page_name)
+
+
+def _first_version(spec: str) -> tuple[int, ...] | None:
+    match = _VERSION.search(spec or "")
+    if not match:
+        return None
+    return tuple(int(part) for part in match.group(0).split("."))
+
+
+def _preferred_spec(specs: set[str]) -> str:
+    ranked = sorted(specs, key=lambda spec: (_first_version(spec) or (), spec))
+    return ranked[-1]
+
+
+_CATALOG_PAGES = (
+    "skills-catalog.md",
+    "library-llms-full.md",
+    "bmad-estate-llms-full.md",
+)
+
+
+def catalog_findings(repo_root: Path, pages: list[Path] | None = None) -> list[str]:
+    findings: list[str] = []
+    targets = pages or [repo_root / "docs" / "reference" / name for name in _CATALOG_PAGES]
+    for page in targets:
+        name = page.name
+        on_page = version_cells_on_page(name, page.read_text(encoding="utf-8"))
+        derived = derived_version_cells(name, repo_root)
+        for cell_name in sorted(set(on_page) & set(derived)):
+            if on_page[cell_name] != derived[cell_name]:
+                findings.append(f"{name} {cell_name}: page {on_page[cell_name]!r} derived {derived[cell_name]!r}")
+    return findings
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="pyforge.steward.catalog_versions")
+    parser.add_argument("--root", type=Path, default=None)
+    parser.add_argument("--page", type=Path, action="append", default=None)
+    args = parser.parse_args(argv)
+    root = (args.root or Path.cwd()).resolve()
+    pages = [path.resolve() for path in args.page] if args.page else None
+    findings = catalog_findings(root, pages)
+    if findings:
+        print(f"catalog-versions: {len(findings)} version cell(s) are not derived:")
+        for line in findings:
+            print(f"  {line}")
+        return 1
+    print("catalog-versions: every version cell is derived")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
