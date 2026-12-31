@@ -40,3 +40,4 @@ A later ruling decides whether lane reuse lands, after that profile.
 ## Notes
 
 - Decision: 2026-12-31 — operator ruling: defer Story 241.5. Do not build or amend it now. Move it out of Epic 241. It comes back for a decision once the preflight profile has replayed it on real run pairs, including reuse of green lanes from red runs.
+- Decision: 2026-12-31 — Story 248.1 drops its after wait on 241.4. Story 241.4 is already on main, and Epic 248 does not declare a wait on Epic 241.

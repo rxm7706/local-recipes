@@ -4,7 +4,7 @@ type: story
 title: "preflight reuses each lane by its inputs"
 parent: epic-preflight-reuses-each-lane-by-its-inputs
 covers: [STEWRD-CAP-218]
-after: ["241.4"]
+after: []
 refined: true
 hitl: false
 risk: high
