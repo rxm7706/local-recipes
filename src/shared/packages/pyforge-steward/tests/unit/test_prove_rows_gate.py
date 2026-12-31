@@ -1,4 +1,4 @@
-"""Story 241.2: CI's prove-rows step, the whole-fix proof, and the skip the switch records."""
+"""Story 241.2 (STEWRD-CAP-218): CI's prove-rows step, the whole-fix proof, and the skip the switch records."""
 
 from __future__ import annotations
 

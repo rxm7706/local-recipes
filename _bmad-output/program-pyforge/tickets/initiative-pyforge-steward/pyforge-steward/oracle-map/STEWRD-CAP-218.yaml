@@ -1,6 +1,10 @@
 sources:
 - summary_checks.py
 - preflight_ci.py
+- prove_rows_gate.py
+- preflight.py
+- preflight_receipt.py
+- preflight_verify.py
 proof:
 - package
 - live-tree
@@ -11,6 +15,10 @@ tests:
 - meta/test_summary_checks_workflows.py
 - unit/test_preflight_selection.py
 - tests/scripts/test_protected_refs_ruleset_check.py
-notes: 'Story 241.1: each of the six path-filtered workflows reports one summary check.
-  Later Stories of Epic 241 add their modules and tests here.'
+- unit/test_prove_rows_flag.py
+- unit/test_prove_rows_gate.py
+- meta/test_prove_rows_ci_workflow.py
+notes: 'Stories 241.1 and 241.2: each of the six path-filtered workflows reports one
+  summary check, and prove-rows runs in CI behind its flag. Later Stories of Epic 241
+  add their modules and tests here.'
 id: STEWRD-CAP-218

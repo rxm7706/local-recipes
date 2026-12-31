@@ -1,10 +1,18 @@
 sources:
 - narrowed_gates.py
+- catalog_versions.py
+- workspace.py
+- preflight_budget.py
 proof:
 - package
+- live-tree
+- script
 tests:
 - unit/test_narrowed_gates_flag.py
+- unit/test_story_246_2_remaining_checks.py
+- unit/test_catalog_versions.py
+- meta/test_story_246_2_narrowed_checks_meta.py
 notes: 'Story 246.1: `pyforge.steward.narrowed_gates` is ON everywhere; ON, the duplicate
-  and finished gates of that Story do not run; OFF, they still run. Story 246.2 still
-  narrows the checks that remain.'
+  and finished gates of that Story do not run; OFF, they still run. Story 246.2: remaining
+  checks judge only what they need.'
 id: STEWRD-CAP-223
