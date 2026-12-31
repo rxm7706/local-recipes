@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import json
 import os
-import subprocess
 import sys
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
@@ -17,6 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from pyforge.core.flags import current_environment
+from pyforge.core.process import PosixProcess, ProcessError
 
 from pyforge.steward.prove_row import ProveRowDeps, prove_rows
 
@@ -44,15 +44,8 @@ def _git_env() -> dict[str, str]:
 
 def _git(repo: Path, *args: str) -> str | None:
     try:
-        done = subprocess.run(
-            ["git", *args],
-            cwd=repo,
-            capture_output=True,
-            text=True,
-            check=False,
-            env=_git_env(),
-        )
-    except OSError:
+        done = PosixProcess().run(["git", *args], cwd=repo, env=_git_env())
+    except ProcessError:
         return None
     if done.returncode != 0:
         return None

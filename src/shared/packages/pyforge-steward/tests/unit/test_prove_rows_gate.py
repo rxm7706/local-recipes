@@ -7,6 +7,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 import pytest
+from pyforge.core.process import ProcessError
 from test_preflight_prove_row import (
     _ALPHA,
     _PKG,
@@ -269,9 +270,9 @@ def test_a_git_oserror_reads_the_switch_on(tmp_path: Path, monkeypatch: pytest.M
     repo = _switch_repo(tmp_path, variant="off")
 
     def boom(*_a: object, **_k: object) -> None:
-        raise OSError("git missing")
+        raise ProcessError("git missing")
 
-    monkeypatch.setattr("pyforge.steward.prove_rows_gate.subprocess.run", boom)
+    monkeypatch.setattr("pyforge.steward.prove_rows_gate.PosixProcess.run", boom)
     assert enabled(repo=repo) is True
 
 
