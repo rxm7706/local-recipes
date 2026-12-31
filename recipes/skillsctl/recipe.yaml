@@ -37,7 +37,9 @@ outputs:
         - go-licenses
     tests:
       - script:
-          - skillsctl --version
+          - if: unix
+            then: skillsctl --version | grep -F "${{ version }}"
+            else: skillsctl --version | findstr "${{ version }}"
           - skillsctl --help
       - package_contents:
           bin:
@@ -68,9 +70,6 @@ outputs:
     tests:
       - script:
           - test -x "${PREFIX}/bin/skillsctl-server"
-      - package_contents:
-          bin:
-            - skillsctl-server
     about:
       summary: Registry server backend for discovering, installing, and publishing Claude Code skills
       license: Apache-2.0
@@ -79,9 +78,9 @@ outputs:
         - library_licenses_backend/
 
 about:
-  homepage: https://github.com/nebari-dev/skillsctl
+  homepage: https://packs.nebari.dev/skillsctl
   repository: https://github.com/nebari-dev/skillsctl
-  documentation: https://github.com/nebari-dev/skillsctl#readme
+  documentation: https://packs.nebari.dev/skillsctl
   summary: CLI and registry server for discovering, installing, and publishing Claude Code skills
   description: |
     skillsctl is the Nebari skill registry: a CLI for discovering, installing
@@ -89,22 +88,14 @@ about:
     Skills are versioned, governed artifacts an organization can host inside
     its own perimeter rather than re-pasting into each agent session.
 
-    This package ships both binaries upstream releases: `skillsctl`, the
-    client, and `skillsctl-server`, the registry backend (Unix only, matching
-    upstream's own release matrix). The server is configured entirely through
-    environment variables — `PORT`, `DB_PATH`, `OIDC_ISSUER_URL`,
-    `OIDC_CLIENT_ID` — and stores its data in SQLite via a pure-Go driver.
-
     skillsctl is the project Nebari Frames succeeds and borrows its registry
     foundations from; it continues to ship as the Claude Code skill registry.
   license: Apache-2.0
-  license_file:
-    - src/LICENSE
-    - library_licenses/
 
 extra:
   recipe-maintainers:
     - rxm7706
+    - praeclarum
 
 #### CFE metadata AND comments
 # CFE metadata
