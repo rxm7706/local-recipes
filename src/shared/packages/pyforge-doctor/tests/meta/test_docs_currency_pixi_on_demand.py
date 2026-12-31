@@ -79,7 +79,7 @@ def test_on_demand_pixi_pages_skip_generated_stale_when_derived_registries_are_o
 ) -> None:
     """Story 243.2: while derived registries are on, stale pixi-derived pages are not a docs-currency finding."""
     monkeypatch.setattr(
-        "pyforge.core.flags.read_boolean",
+        "pyforge.doctor.derived_registries.read_boolean",
         lambda key, default=False, **_: True if key == "pyforge.steward.derived_registries" else default,
     )
     _init_repo(tmp_path)
@@ -116,7 +116,7 @@ def test_stale_pixi_pages_still_fail_docs_currency_when_derived_registries_are_o
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setattr(
-        "pyforge.core.flags.read_boolean",
+        "pyforge.doctor.derived_registries.read_boolean",
         lambda key, default=False, **_: False if key == "pyforge.steward.derived_registries" else default,
     )
     _init_repo(tmp_path)

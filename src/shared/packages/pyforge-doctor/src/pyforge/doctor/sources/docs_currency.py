@@ -129,6 +129,7 @@ import jsonschema
 import yaml
 
 from ..cli_bridge import CliBridgeError, run_check_script, run_git
+from ..derived_registries import derived_registries_enabled
 from ..models import UNEVALUABLE_EVIDENCE_KEY, DoctorStatus, Finding, Source
 from ..skill_tree import SKILLS_ROOT, SKILLS_ROOT_REL
 from . import degrade_on_exception, locate_checkout_script
@@ -719,9 +720,7 @@ _ON_DEMAND_PIXI_PAGES = frozenset({"docs/how-to/pixi-tasks.md", "docs/reference/
 
 def _pixi_pages_render_on_demand() -> bool:
     """Story 243.2: pixi-derived pages render on demand while derived registries are on."""
-    from pyforge.core.flags import read_boolean
-
-    return read_boolean("pyforge.steward.derived_registries", default=False)
+    return derived_registries_enabled()
 
 
 def _check_generated_page(target: Path, page: dict) -> Finding | None:
