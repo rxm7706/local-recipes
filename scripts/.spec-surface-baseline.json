@@ -491,7 +491,7 @@
    "docs/how-to/air-gapped-mirror-setup.md": "f664966cdb0158a9a07688a899ad7f2834e4dbd6",
    "docs/how-to/antigravity-developer-startup.md": "e62961fc79079fbcab13ac4d3cf671028a8b454e",
    "docs/how-to/bootstrap-a-machine-with-steward.md": "05817b8d5e4a2093177a64979f9c966676caf44d",
-   "docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md": "5df9d9c51672321257399b0fa967118000fa8b4c",
+   "docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md": "f5d0298051cba9624711c96a26890089b96e3fd6",
    "docs/how-to/configure-your-coding-agent.md": "a321d4c2001dc445c1f3bb8fff427ea2b2ad3d11",
    "docs/how-to/cut-over-to-bmad-v7.md": "253e2e67ac883195a58c8dac4fdfa20edd64f0a0",
    "docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md": "e75c9f0309d94d947391f2ee0fe78f5c8e62c8ab",
@@ -523,7 +523,7 @@
    "docs/how-to/refresh-the-estate.md": "985088e0fdd8e3f44790f8ffe6c9612a39e56596",
    "docs/how-to/restore-operations.md": "6e4e57245f812b65b29897f1c4108d54d8ce8c61",
    "docs/how-to/rotate-platform-secrets.md": "232efdbb2c3d4b7473bb4e71afb7675a6188764b",
-   "docs/how-to/run-a-deferral-burn-down.md": "c1c0f7f45c9c62fe9d3c85d06b584dfbc0b44d56",
+   "docs/how-to/run-a-deferral-burn-down.md": "e284863726c89f9c82c8bb385a76dcc4aaff2692",
    "docs/how-to/run-and-read-pr-preflight.md": "322806d3fb90834e86058cf86b9b536cc91de179",
    "docs/how-to/run-and-understand-detectors.md": "9d8cbd21e013092379fc0a32e6ced627bac699b4",
    "docs/how-to/run-atlas-pipelines-and-read-datasets.md": "483e284060f874ca38bc8cd7ebb5d9df72af26c7",
@@ -874,7 +874,7 @@
    "tests/scripts/test_record_loss_check.py": "dcbe1b795dd28fe101ebeed44018ed1e756281da",
    "tests/scripts/test_story_covers_check.py": "fb094a3e895a1c61199000b8195a601aedfbdde3"
   },
-  "memlog": "59085f560ac6ddb8a959111c23847d4cc92d4e14"
+  "memlog": "5d5544d6eb9a1d094e953231b5898f3260f764e2"
  },
  "guild/coverage-gate-independence": {
   "files": {

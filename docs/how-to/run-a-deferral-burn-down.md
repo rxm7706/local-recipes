@@ -172,7 +172,7 @@ pixi run -e pyforge-guild lint-types
 
 ### 6. Push without skipping the preflight
 
-The pre-push hook runs `pr-preflight`. Never push with `PYFORGE_PREFLIGHT_SKIP=1` on the PR branch: a skip is journaled, and the Detectors and lint-types checks run again in CI. When a lane is red, fix it locally and push once per batch of fixes. To see what is owed, run:
+The pre-push hook runs `pr-preflight`. Never push with `PYFORGE_PREFLIGHT=off` (or its alias `PYFORGE_PREFLIGHT_SKIP=1`) on the PR branch: a skip is journaled, and the Detectors and lint-types checks run again in CI. When a lane is red, fix it locally and push once per batch of fixes. To see what is owed, run:
 
 ```bash
 pixi run -e pyforge-guild pyforge steward preflight verify-deferred
@@ -193,7 +193,7 @@ The receipt's shape is no secret, and CI no longer reads it. The session hook st
 The session hook denies the two session routes around the receipt:
 
 - `preflight-receipt-hand-post`: a `gh api` write of a commit status on this repository, whatever its context. Post a receipt only with `pyforge steward preflight receipt post --sha <sha>`.
-- `git-push-skips-pre-push-hook`: `git push --no-verify` (or `--no-veri` and longer), a `core.hooksPath` override or an included config file (`include.path`, `includeIf.<condition>.path`) on git's command line or through `GIT_CONFIG_*` variables, a config file the pre-push hook cannot read (`GIT_CONFIG_GLOBAL` or `GIT_CONFIG_SYSTEM` set, or `HOME` or `XDG_CONFIG_HOME` moved), or pre-commit's `SKIP` naming `pre-push-preflight`. Each is read whether it is set before the command, through `env`, or with `export` or `declare -x` earlier on the same line. The one opt-out is `PYFORGE_PREFLIGHT_SKIP=1` with a `PYFORGE_PREFLIGHT_SKIP_REASON`, which the pre-push hook journals to `.steward/preflight-skips.log`.
+- `git-push-skips-pre-push-hook`: `git push --no-verify` (or `--no-veri` and longer), a `core.hooksPath` override or an included config file (`include.path`, `includeIf.<condition>.path`) on git's command line or through `GIT_CONFIG_*` variables, a config file the pre-push hook cannot read (`GIT_CONFIG_GLOBAL` or `GIT_CONFIG_SYSTEM` set, or `HOME` or `XDG_CONFIG_HOME` moved), or pre-commit's `SKIP` naming `pre-push-preflight`. Each is read whether it is set before the command, through `env`, or with `export` or `declare -x` earlier on the same line. The opt-out is `PYFORGE_PREFLIGHT=off`, with `PYFORGE_PREFLIGHT_SKIP=1` as its alias, and a `PYFORGE_PREFLIGHT_SKIP_REASON`; the pre-push hook journals either to `.steward/preflight-skips.log`.
 
 Both are read behind a runner (`pixi run`, `uv run`, `conda run`, `xargs`, `setsid`, `stdbuf`, `flock` and a few more), inside an `eval` or a function the line defines, and with a redirect or `&` glued to a word.
 
