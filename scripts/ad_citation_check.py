@@ -637,40 +637,82 @@ def _added_lines_by_file(files: list[pathlib.Path]) -> dict[pathlib.Path, set[in
     return out
 
 
-def _defined_citation_ids() -> tuple[set[int], set[int]]:
-    """Bare AD and CAP ids any initiative defines, for a narrowed added-line scan."""
-    defined_ads: set[int] = set()
-    defined_caps: set[int] = set()
-    store = planning_store.store_root(ROOT)
-    if not store.is_dir():
-        return defined_ads, defined_caps
+def _citing_home(path: pathlib.Path) -> tuple[str | None, str | None, str]:
+    """The citing initiative of ``path``: (slug, station, kind).
+
+    ``kind`` is ``source``, ``prose``, or ``unknown``. A bare id resolves in that
+    initiative, the same rule the full checker applies.
+    """
     try:
-        idmap = _read_id_map(ROOT)
-    except (OSError, ValueError, yaml.YAMLError):
-        return defined_ads, defined_caps
+        rel = path.resolve().relative_to(ROOT.resolve()).as_posix()
+    except ValueError:
+        return None, None, "unknown"
+    if rel.startswith("src/shared/packages/") and "/src/" in rel and rel.endswith(".py"):
+        pkg = rel.split("/")[3]
+        slug = _SOURCE_HOME.get(pkg, pkg)
+        station = slug.removeprefix("pyforge-")
+        return slug, station, "source"
+    store = planning_store.store_root(ROOT)
+    try:
+        rel_store = path.resolve().relative_to(store.resolve())
+    except ValueError:
+        return None, None, "unknown"
+    for part in rel_store.parts:
+        if part.startswith("initiative-"):
+            slug = part.removeprefix("initiative-")
+            station = slug.removeprefix("pyforge-")
+            return slug, station, "prose"
+    return None, None, "unknown"
+
+
+def _citation_maps() -> tuple[
+    dict[str, dict],
+    set[str],
+    dict[tuple[str, str], set[int]],
+    dict[str, set[int]],
+    dict[str, set[int]],
+    dict[str, set[int]],
+    set[str],
+    dict[str, pathlib.Path],
+    dict[str, pathlib.Path],
+]:
+    """Prefix table, cited forms, and per-initiative AD/CAP definitions."""
+    idmap = _read_id_map(ROOT)
     prefixes = {row["prefix"]: row for row in idmap["prefixes"]}
+    cited_as = {form for row in idmap["capabilities"] for form in row.get("cited_as") or ()}
+    map_ids = {str(row["id"]) for row in idmap["capabilities"]}
+    cited_as |= {str(e["form"]) for e in idmap.get("dated_forms", []) if str(e["id"]) in map_ids}
+    qualifiers = {q for row in idmap["prefixes"] for q in row.get("cited_by") or ()}
     requirements: dict[tuple[str, str], set[int]] = collections.defaultdict(set)
     held: dict[str, set[str]] = {}
     companions: dict[str, set[str]] = {}
-    for name in planning_store.initiatives():
-        folder = planning_store.initiative_dir(ROOT, name)
-        if not folder.is_dir():
-            continue
-        rows = [row for row in prefixes.values() if row.get("initiative") == folder.name]
-        held[name] = {row["prefix"] for row in rows if row.get("space") == "CAP"}
-        companions[name] = {str(row.get("companions") or ".") for row in rows} - {"."}
-        ticket = folder / f"{folder.name}.md"
-        if ticket.is_file():
-            for key, ids in _requirement_ids(_read(ticket)).items():
-                requirements[key] |= ids
-        spines = _spines(folder, companions[name])
-        for ids in _defined_ads(spines).values():
-            defined_ads |= ids
-        defined_caps |= _defined_caps(spines, requirements, held[name])
-        for (_prefix, kind), ids in requirements.items():
-            if kind == "CAP":
-                defined_caps |= ids
-    return defined_ads, defined_caps
+    tickets: dict[str, pathlib.Path] = {}
+    folders: dict[str, pathlib.Path] = {}
+    defined: dict[str, set[int]] = {}
+    defined_caps: dict[str, set[int]] = {}
+    all_spines: list[pathlib.Path] = []
+    store = planning_store.store_root(ROOT)
+    if store.is_dir():
+        for name in planning_store.initiatives():
+            folder = planning_store.initiative_dir(ROOT, name)
+            if not folder.is_dir():
+                continue
+            rows = [row for row in prefixes.values() if row.get("initiative") == folder.name]
+            held[name] = {row["prefix"] for row in rows if row.get("space") == "CAP"}
+            companions[name] = {str(row.get("companions") or ".") for row in rows} - {"."}
+            tickets[name] = folder / f"{folder.name}.md"
+            folders[name] = folder
+            if tickets[name].is_file():
+                for key, ids in _requirement_ids(_read(tickets[name])).items():
+                    requirements[key] |= ids
+            spines = _spines(folder, companions[name])
+            all_spines.extend(spines)
+            slug = f"pyforge-{name}"
+            per_spine = _defined_ads(spines)
+            defined[slug] = set().union(*per_spine.values()) if per_spine else set()
+            defined_caps[slug] = _defined_caps(spines, requirements, held[name])
+    qualified = _qualified_ads(all_spines)
+    return prefixes, cited_as, requirements, defined, defined_caps, qualified, qualifiers, tickets, folders
 
 
 def _in_live_citation_scope(path: pathlib.Path) -> bool:
@@ -691,26 +733,36 @@ def _in_live_citation_scope(path: pathlib.Path) -> bool:
     return path.suffix == ".md"
 
 
+def _qualified_ad_ids(
+    prefix: str, qualified: dict[str, set[int]], defined: dict[str, set[int]]
+) -> set[int] | None:
+    """Ids a qualified AD prefix names, or ``None`` when no spine has that name."""
+    return next(
+        (
+            ids
+            for ids in (qualified.get(prefix), defined.get(prefix), defined.get(prefix.removeprefix("spec-")))
+            if ids is not None
+        ),
+        None,
+    )
+
+
 def _scan_added_citations(files: list[pathlib.Path]) -> int:
     try:
-        idmap = _read_id_map(ROOT)
+        (
+            prefixes,
+            cited_as,
+            requirements,
+            defined,
+            defined_caps,
+            qualified,
+            qualifiers,
+            tickets,
+            folders,
+        ) = _citation_maps()
     except (OSError, ValueError, yaml.YAMLError) as exc:
         print(f"[ad-citation] cannot run: {_ID_MAP_RELPATH} is unreadable: {exc}", file=sys.stderr)
         return 2
-    prefixes = {row["prefix"]: row for row in idmap["prefixes"]}
-    cited_as = {form for row in idmap["capabilities"] for form in row.get("cited_as") or ()}
-    map_ids = {str(row["id"]) for row in idmap["capabilities"]}
-    cited_as |= {str(e["form"]) for e in idmap.get("dated_forms", []) if str(e["id"]) in map_ids}
-    requirements: dict[tuple[str, str], set[int]] = collections.defaultdict(set)
-    store = planning_store.store_root(ROOT)
-    if store.is_dir():
-        for name in planning_store.initiatives():
-            folder = planning_store.initiative_dir(ROOT, name)
-            ticket = folder / f"{folder.name}.md"
-            if ticket.is_file():
-                for key, ids in _requirement_ids(_read(ticket)).items():
-                    requirements[key] |= ids
-    defined_ads, defined_caps = _defined_citation_ids()
     added_lines = _added_lines_by_file(files)
     findings: list[str] = []
     for path in files:
@@ -719,25 +771,77 @@ def _scan_added_citations(files: list[pathlib.Path]) -> int:
         text = path.read_text(encoding="utf-8")
         rel = path
         allowed = added_lines.get(path)
+        home, station, kind = _citing_home(path)
+        skip_lines: set[int] = set()
+        if kind == "prose" and station and station in tickets and tickets[station].is_file():
+            skip_lines = {i + 1 for i in _skipped_lines(path, text, tickets[station])}
+        own_ads = defined.get(home, set()) if home else set()
+        own_caps = defined_caps.get(home, set()) if home else set()
         for line_no, line in enumerate(text.splitlines(), start=1):
             if allowed is not None and line_no not in allowed:
                 continue
-            for prefix, kind, raw in _PREFIXED_CITE.findall(line):
-                ident = f"{prefix}-{kind}-{raw}"
+            if line_no in skip_lines:
+                continue
+            for prefix, cite_kind, raw in _PREFIXED_CITE.findall(line):
+                ident = f"{prefix}-{cite_kind}-{raw}"
                 if ident in cited_as:
                     continue
                 if prefix not in prefixes:
                     findings.append(f"{rel}:{line_no} cites {ident}, and the table of prefixes has no `{prefix}`")
-                elif int(raw) not in requirements.get((prefix, kind), set()):
+                elif int(raw) not in requirements.get((prefix, cite_kind), set()):
                     findings.append(f"{rel}:{line_no} cites {ident}, which no requirement line defines")
-            for raw in _AD_CITE.findall(line):
-                n = int(raw)
-                if n not in defined_ads:
-                    findings.append(f"{rel}:{line_no} cites bare AD-{n}, which no initiative defines")
-            for raw in _CAP_CITE.findall(line):
-                n = int(raw)
-                if n not in defined_caps:
-                    findings.append(f"{rel}:{line_no} cites bare CAP-{n}, which no initiative defines")
+            if kind == "source":
+                bare_ads = _bare_source_citations(line)
+                qualified_ads = _qualified_source_citations(line)
+            else:
+                bare_ads = [int(raw) for raw in _AD_CITE.findall(line)]
+                qualified_ads = [(m.group(1), int(m.group(2))) for m in _AD_QUALIFIED_CITE.finditer(line)]
+            scan_bare = station != _GUILD
+            if scan_bare:
+                for n in bare_ads:
+                    if home and n in own_ads:
+                        continue
+                    if kind == "prose" and station and home:
+                        folder = folders.get(station)
+                        inside = (
+                            path.relative_to(folder).as_posix()
+                            if folder is not None and folder in path.parents
+                            else ""
+                        )
+                        if _is_external_citation(station, inside, n):
+                            continue
+                    if home:
+                        findings.append(
+                            f"{rel}:{line_no} cites bare AD-{n}, which {home} does not define"
+                        )
+                    else:
+                        findings.append(
+                            f"{rel}:{line_no} cites bare AD-{n}, which no citing initiative defines"
+                        )
+                for raw in _CAP_CITE.findall(line):
+                    n = int(raw)
+                    if home and n in own_caps:
+                        continue
+                    if home:
+                        findings.append(
+                            f"{rel}:{line_no} cites bare CAP-{n}, which {home} does not define"
+                        )
+                    else:
+                        findings.append(
+                            f"{rel}:{line_no} cites bare CAP-{n}, which no citing initiative defines"
+                        )
+            for prefix, n in qualified_ads:
+                known = _qualified_ad_ids(prefix, qualified, defined)
+                if known is None:
+                    findings.append(f"{rel}:{line_no} cites {prefix}:AD-{n}, and no spine is named `{prefix}`")
+                elif n not in known:
+                    findings.append(f"{rel}:{line_no} cites {prefix}:AD-{n}, which `{prefix}` does not define")
+            for qualifier, sep, raw in _CAP_QUALIFIED_CITE.findall(line):
+                if qualifier not in qualifiers or (sep == " " and not qualifier.startswith("spec-")):
+                    continue
+                form = f"{qualifier}{sep}CAP-{raw}"
+                if form not in cited_as:
+                    findings.append(f"{rel}:{line_no} cites {form}, which {_ID_MAP_RELPATH} lacks")
     if findings:
         print(f"[ad-citation] {len(findings)} added citation(s) do not resolve:")
         for line in findings:

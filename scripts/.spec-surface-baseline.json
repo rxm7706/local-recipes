@@ -2876,7 +2876,7 @@
    "environment.yaml": "64d4a7f9d395248cae46b58309d5abd1094b9bc4",
    "pixi.toml": "df5433d3e20dfbde55e9ad1e06b3777ff8593918",
    "scripts/.ad-citation-baseline.json": "f06409800a1fac2ed8a2bba9eb7ee370b880c191",
-   "scripts/ad_citation_check.py": "de9518cb073527ecd4f4fdf60b81d203620e8766",
+   "scripts/ad_citation_check.py": "ffe858989a70448e4c43d2b9c7322fdf3ad604b6",
    "scripts/bmad-loop-worktree": "b9a6d87b6123ad59f7315b0a6941b39b64bc6a2e",
    "scripts/bmad_loop_baseline_drift_check.py": "273c1ea0960329fbe13fbd2c957163060c19994f",
    "scripts/fleet_scan.py": "43f27df33d43b203807a6dbcd338f8f7715d8420",
@@ -3557,7 +3557,7 @@
    "src/shared/packages/pyforge-marshal/tests/unit/ticket_dispatch_fixture.py": "c5e6ef561695a926c4f50935bfd5c95b9365796c",
    "tests/scripts/test_tea_playwright_check.py": "f9ade4441b625b74b2a8bb53145646184b42ac6f"
   },
-  "memlog": "45d138aba1c6e5c9e9e54332db7be13cf0206451"
+  "memlog": "0254bf95e67455e6804c6f5c62b9bbc1f49b4483"
  },
  "marshal/pyforge-testing-charter": {
   "files": {
@@ -6617,7 +6617,7 @@
    "src/shared/packages/pyforge-steward/tests/meta/test_stations_index_boundaries.py": "e8a07719b7390dc55507eadc5b93c9da4745dbd0",
    "src/shared/packages/pyforge-steward/tests/meta/test_steward_persona.py": "cd959d83ed52aa0e87d4753d7db1d2f6cf8b9edd",
    "src/shared/packages/pyforge-steward/tests/meta/test_steward_single_flag_tree.py": "5d8d08af8b2208cfa79006a39233a49a91a090f6",
-   "src/shared/packages/pyforge-steward/tests/meta/test_story_246_2_narrowed_checks_meta.py": "4b439ee7b267e9944daf9da30e404600f1699d07",
+   "src/shared/packages/pyforge-steward/tests/meta/test_story_246_2_narrowed_checks_meta.py": "bfa994d89eddecfd186215872ba7d9b91d29ad72",
    "src/shared/packages/pyforge-steward/tests/meta/test_summary_checks_workflows.py": "cd988a00a232c4f9c35c5cade2394b3c4149582a",
    "src/shared/packages/pyforge-steward/tests/meta/test_ticket_script_environments_carry_uv.py": "93b1ff2ba71b1a084e07dcf3c451c4298e2327b3",
    "src/shared/packages/pyforge-steward/tests/meta/test_tracked_mcp_configs.py": "6417092cfec59e25ad29bba681a5da4728ca00e5",
@@ -6800,7 +6800,7 @@
    "tests/scripts/test_solve_group_edge_check.py": "4d0702e28addb6aa0b16447395313439bc677408",
    "tests/scripts/test_upstream_todos_check.py": "6ac3e2113d4588742fc8ea3b494956fb2b0ce39b"
   },
-  "memlog": "3e2825ede1fdd7d427ab4c958925e44651e7f500"
+  "memlog": "63fe3ce364525e6dc4dd4df116e78e51a938bbb6"
  },
  "steward/pyforge-unifying-strategy": {
   "files": {

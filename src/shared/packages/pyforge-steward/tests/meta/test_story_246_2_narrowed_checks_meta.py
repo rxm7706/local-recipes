@@ -247,6 +247,103 @@ def test_citation_check_fails_on_a_planted_bare_cap_the_branch_adds(tmp_path: Pa
     assert proc.returncode != 0, proc.stdout + proc.stderr
 
 
+def _citation_root(tmp_path: Path) -> Path:
+    """A ROOT whose planning store and id map resolve citations."""
+    from pyforge.core import planning_store
+
+    root = tmp_path / "cite-root"
+    store = planning_store.store_root(REPO_ROOT)
+    rel_store = store.relative_to(REPO_ROOT)
+    (root / "docs/foundry").mkdir(parents=True)
+    (root / "src/shared/packages").mkdir(parents=True)
+    (root / rel_store).parent.mkdir(parents=True, exist_ok=True)
+    (root / "docs/foundry/capability-id-map.yaml").symlink_to(REPO_ROOT / "docs/foundry/capability-id-map.yaml")
+    (root / rel_store).symlink_to(store)
+    (root / "src/shared/packages/pyforge-core").symlink_to(REPO_ROOT / "src/shared/packages/pyforge-core")
+    return root
+
+
+def _scan_fixture_citation(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, relpath: str, text: str) -> int:
+    sys.path.insert(0, str(REPO_ROOT / "scripts"))
+    import ad_citation_check as citation_check
+
+    root = _citation_root(tmp_path)
+    path = root / relpath
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    monkeypatch.setattr(citation_check, "ROOT", root)
+    monkeypatch.setattr(sys, "argv", ["ad_citation_check.py", "--added-only", str(path)])
+    return citation_check._scan_added_citations([path])
+
+
+STEWARD_SOURCE = "src/shared/packages/pyforge-steward/src/pyforge/steward/planted.py"
+ATLAS_SOURCE = "src/shared/packages/pyforge-atlas/src/pyforge/atlas/planted.py"
+
+
+def test_citation_check_fails_when_steward_cites_bare_ad_24(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """AD-24 is atlas's; a bare cite in steward source does not resolve in steward."""
+    assert _scan_fixture_citation(tmp_path, monkeypatch, STEWARD_SOURCE, "# cites AD-24\n") != 0
+
+
+def test_citation_check_fails_when_atlas_cites_bare_capability_152(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The station-independence capability is not atlas's; a bare cite there does not resolve."""
+    text = "See CAP-" + "152 for station independence.\n"
+    assert _scan_fixture_citation(tmp_path, monkeypatch, ATLAS_SOURCE, text) != 0
+
+
+def test_citation_check_accepts_steward_bare_capability_152(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Steward defines that capability, so a bare cite in steward source resolves."""
+    text = "See CAP-" + "152 for station independence.\n"
+    assert _scan_fixture_citation(tmp_path, monkeypatch, STEWARD_SOURCE, text) == 0
+
+
+def test_citation_check_fails_on_a_planted_qualified_ad_the_branch_adds(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Qualified suite:AD-99 is in scope and fails when that spine does not define it."""
+    assert _scan_fixture_citation(tmp_path, monkeypatch, STEWARD_SOURCE, "# cites suite:AD-99\n") != 0
+
+
+def test_citation_check_fails_on_a_planted_qualified_capability_the_branch_adds(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A qualified steward capability form fails when the id map lacks that form."""
+    text = "# cites spec-pyforge-steward:" + "CAP-" + "99999\n"
+    assert _scan_fixture_citation(tmp_path, monkeypatch, STEWARD_SOURCE, text) != 0
+
+
+def _git_env() -> dict[str, str]:
+    return {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+
+
+def _git(repo: Path, *args: str) -> None:
+    subprocess.run(
+        ["git", *args],
+        cwd=repo,
+        env=_git_env(),
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+
+
+def _citation_fixture_repo(tmp_path: Path) -> tuple[Path, Path]:
+    """A git repo whose ROOT can resolve citations, with one steward source file."""
+    root = _citation_root(tmp_path)
+    planted = root / "src/shared/packages/pyforge-steward/src/pyforge/steward/touched.py"
+    planted.parent.mkdir(parents=True)
+    planted.write_text("# cites AD-99999 already on the merge-base.\n", encoding="utf-8")
+    _git(root, "init", "-b", "main")
+    _git(root, "config", "user.email", "cite@example.com")
+    _git(root, "config", "user.name", "Cite Fixture")
+    _git(root, "add", "-A")
+    _git(root, "commit", "-qm", "base")
+    _git(root, "update-ref", "refs/remotes/origin/main", "HEAD")
+    return root, planted
+
+
 def test_narrowed_citation_scan_judges_added_lines_not_the_whole_file(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -254,10 +351,22 @@ def test_narrowed_citation_scan_judges_added_lines_not_the_whole_file(
     sys.path.insert(0, str(REPO_ROOT / "scripts"))
     import ad_citation_check as citation_check
 
-    path = tmp_path / "touched.md"
+    root, path = _citation_fixture_repo(tmp_path)
     path.write_text(
-        "See MARSHL-" + "CAP-99999 already on the merge-base.\nA clean line this branch adds.\n",
+        "# cites AD-99999 already on the merge-base.\n# a clean line this branch adds.\n",
         encoding="utf-8",
     )
-    monkeypatch.setattr(citation_check, "_added_lines_by_file", lambda files: {path: {2}})
+    _git(root, "add", "-A")
+    _git(root, "commit", "-qm", "add clean line")
+    monkeypatch.setattr(citation_check, "ROOT", root)
+    monkeypatch.setattr(sys, "argv", ["ad_citation_check.py"])
+    monkeypatch.delenv("GITHUB_BASE_REF", raising=False)
     assert citation_check._scan_added_citations([path]) == 0
+
+    path.write_text(
+        "# cites AD-99999 already on the merge-base.\n# cites AD-99999 on the added line.\n",
+        encoding="utf-8",
+    )
+    _git(root, "add", "-A")
+    _git(root, "commit", "-qm", "add bad citation")
+    assert citation_check._scan_added_citations([path]) != 0
