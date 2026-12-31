@@ -1,0 +1,8 @@
+id: CUTOVR-CAP-4
+spec: python-foundry-cutover
+station: pyforge-steward
+heading: Factory island (Phase 3)
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned
+note: factory island already on B

@@ -1,0 +1,10 @@
+handle: the shape API + autofit engine (→ 15.2).
+marker: (shipped 2026-09-10)
+cited_as:
+- spec-pyforge-herald CAP-40
+- spec-pyforge-herald:CAP-40
+- pyforge-herald:CAP-40
+- spec-pptx-custom-shapes CAP-1
+ledger: pyforge-herald:CAP-40
+provenance: spec-pptx-custom-shapes CAP-1
+id: HERALD-CAP-40

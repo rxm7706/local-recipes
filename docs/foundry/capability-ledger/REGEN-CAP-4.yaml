@@ -1,0 +1,7 @@
+id: REGEN-CAP-4
+spec: foundry-regenerate-not-fold
+station: pyforge-steward
+heading: Rebuild marshal in foundry
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned

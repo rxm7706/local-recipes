@@ -1,0 +1,11 @@
+handle: every untracked packaging gap carries a visibility-gap disposition on the
+  board
+marker: '(retired 2026-11-10: closed one-time campaign)'
+cited_as:
+- spec-pyforge-doctor CAP-70
+- spec-pyforge-doctor:CAP-70
+- pyforge-doctor:CAP-70
+- spec-pixi-candidate-currency CAP-5
+ledger: pyforge-doctor:CAP-70
+provenance: spec-pixi-candidate-currency CAP-5
+id: DOCTOR-CAP-70

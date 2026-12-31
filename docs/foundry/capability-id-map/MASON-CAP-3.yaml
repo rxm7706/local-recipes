@@ -1,0 +1,9 @@
+handle: '`mason package`: the dual-ship motion'
+marker: (shipped 2026-09-11)
+cited_as:
+- spec-pyforge-mason CAP-3
+- spec-pyforge-mason:CAP-3
+- pyforge-mason:CAP-3
+ledger: pyforge-mason:CAP-3
+provenance: spec-pyforge-mason CAP-3
+id: MASON-CAP-3

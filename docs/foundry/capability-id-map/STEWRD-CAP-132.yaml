@@ -1,0 +1,11 @@
+handle: the Spec ladder is declared
+marker: '(shipped 2026-09-15; amended 2026-11-25, operator ruling "Amend CAP-132":
+  the status-set half Story 59.2 shipped 2026-09-18 joins it)'
+cited_as:
+- spec-pyforge-steward CAP-132
+- spec-pyforge-steward:CAP-132
+- pyforge-steward:CAP-132
+- spec-vocabulary-one-name-one-job CAP-1
+ledger: pyforge-steward:CAP-132
+provenance: spec-vocabulary-one-name-one-job CAP-1, and CAP-2's status-set half
+id: STEWRD-CAP-132

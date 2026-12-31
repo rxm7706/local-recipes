@@ -1,0 +1,9 @@
+handle: Access is revocable and secrets are delivered.
+marker: ''
+cited_as:
+- spec-pyforge-unifying-strategy CAP-12
+- spec-pyforge-unifying-strategy:CAP-12
+- pyforge-unifying-strategy:CAP-12
+ledger: pyforge-unifying-strategy:CAP-12
+provenance: ''
+id: UNIFY-CAP-12

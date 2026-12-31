@@ -1,0 +1,7 @@
+id: FTFLAG-CAP-2
+spec: feature-flag-governance
+station: governance
+heading: the gate ships outside every station
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
+mode: rebuild
+state: planned

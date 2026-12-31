@@ -1,0 +1,8 @@
+id: CORE-CAP-6
+spec: pyforge-core
+station: pyforge-marshal
+heading: the subprocess seam is reconciled, and the reconciliation is honest about
+  Marshal
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

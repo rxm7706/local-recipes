@@ -1,0 +1,10 @@
+handle: a drain can be asked, before it launches anything, whether each queued story
+  would dispatch
+marker: (shipped 2026-10-08)
+cited_as:
+- spec-pyforge-marshal CAP-274
+- spec-pyforge-marshal:CAP-274
+- pyforge-marshal:CAP-274
+ledger: pyforge-marshal:CAP-274
+provenance: spec-pyforge-marshal CAP-274
+id: MARSHL-CAP-274

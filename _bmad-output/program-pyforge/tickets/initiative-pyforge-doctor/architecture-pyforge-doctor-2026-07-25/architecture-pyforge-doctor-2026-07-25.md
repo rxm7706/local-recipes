@@ -9,7 +9,7 @@ scope: pyforge-doctor v1 — the doctor CLI (check/monitor/diagnose verbs) as an
   pixi workspace member consolidating pyforge-warden + conda_forge_atlas
 status: final
 created: '2026-07-25'
-updated: '2026-12-29'   # AMENDED 2026-12-29 (DOCTOR-CAP-121; prd->arch cascade for the PRD's section of this date; no AD added, amended or removed). Prior '2026-12-28'   # AMENDED 2026-12-28 (DOCTOR-CAP-117 through DOCTOR-CAP-120; prd->arch cascade for the PRD's section of this date; no AD added, amended or removed). Prior '2026-12-25'   # AMENDED 2026-12-25 (DOCTOR-CAP-116; prd->arch cascade for the PRD's section of this date; no AD added, amended or removed). Prior '2026-12-22'   # RE-STAMPED 2026-12-22 (chain-currency cascade for the PRD's section of this date)
+updated: '2026-12-30'   # AMENDED 2026-12-30 (see § Currency reconciliation — 2026-12-30 (parallel-work amendments)). Prior '2026-12-29'   # AMENDED 2026-12-29 (DOCTOR-CAP-122, DOCTOR-CAP-123, DOCTOR-CAP-124, DOCTOR-CAP-125; prd->arch cascade for the PRD's gate-flags section of this date; no AD added, amended or removed). Prior '2026-12-29'   # AMENDED 2026-12-29 (DOCTOR-CAP-122, DOCTOR-CAP-123; prd->arch cascade for the PRD's parallel-work section of this date; no AD added, amended or removed). Prior '2026-12-29'   # AMENDED 2026-12-29 (DOCTOR-CAP-121; prd->arch cascade for the PRD's section of this date; no AD added, amended or removed). Prior '2026-12-28'   # AMENDED 2026-12-28 (DOCTOR-CAP-117 through DOCTOR-CAP-120; prd->arch cascade for the PRD's section of this date; no AD added, amended or removed). Prior '2026-12-25'   # AMENDED 2026-12-25 (DOCTOR-CAP-116; prd->arch cascade for the PRD's section of this date; no AD added, amended or removed). Prior '2026-12-22'   # RE-STAMPED 2026-12-22 (chain-currency cascade for the PRD's section of this date)
 currency_review: 'Reviewed 2026-09-24 — prd→arch cascade (doctor Story 30.3 landing;
   the PRD re-dated 2026-09-24 reconciling against spec-pyforge-doctor''s 2026-09-24T06:55
   memlog move). No AD added or changed — the five reference-page generators are
@@ -1114,5 +1114,23 @@ ids and by modules, not by a line's wording, and no AD names a requirement line'
 ## Currency reconciliation — 2026-12-29 (DOCTOR-CAP-121)
 
 *Chain-currency cascade (prd -> arch).* The PRD's section of this date records DOCTOR-CAP-121. Classify gains one first-match rule for a ticket-tree Story result file. No port, adapter, package boundary or AD moves.
+
+**Content changed:** this section and `updated:`. No AD is added, amended or removed.
+
+## Currency reconciliation — 2026-12-29 (parallel work)
+
+*Chain-currency cascade (prd -> arch).* The PRD's parallel-work section of this date records DOCTOR-CAP-122, DOCTOR-CAP-123. The work changes existing modules of this station and the repository's own scripts and configuration. Any AD that a later phase would move is settled when that epic is refined. No port, adapter, package boundary or AD moves at this mint.
+
+**Content changed:** this section and `updated:`. No AD is added, amended or removed.
+
+## Currency reconciliation — 2026-12-29 (gate flags)
+
+*Chain-currency cascade (prd -> arch).* The PRD's gate-flags section of this date records DOCTOR-CAP-122, DOCTOR-CAP-123, DOCTOR-CAP-124, DOCTOR-CAP-125. Gate flags live in the one flag tree. Any AD that a later phase would move is settled when that epic is refined. No port, adapter, package boundary or AD moves at this mint.
+
+**Content changed:** this section and `updated:`. No AD is added, amended or removed.
+
+## Currency reconciliation — 2026-12-30 (parallel-work amendments)
+
+*Chain-currency cascade (prd -> arch).* The PRD's parallel-work amendments section of this date records the 2026-12-30 decisions. No port, adapter, package boundary or AD moves at this mint.
 
 **Content changed:** this section and `updated:`. No AD is added, amended or removed.

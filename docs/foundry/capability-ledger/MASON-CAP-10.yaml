@@ -1,0 +1,6 @@
+id: MASON-CAP-10
+spec: pyforge-mason
+station: pyforge-mason
+heading: LLM provider abstraction and tiering
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
+mode: retire

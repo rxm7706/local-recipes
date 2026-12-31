@@ -1,0 +1,10 @@
+handle: One test-suite vocabulary across the fleet
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-108
+- spec-pyforge-marshal:CAP-108
+- pyforge-marshal:CAP-108
+- spec-fleet-consistency-standard CAP-2
+ledger: pyforge-marshal:CAP-108
+provenance: spec-fleet-consistency-standard CAP-2
+id: MARSHL-CAP-108

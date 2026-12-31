@@ -1,0 +1,9 @@
+handle: the banner-skip family is complete
+marker: (shipped 2026-09-19)
+cited_as:
+- spec-pyforge-marshal CAP-256
+- spec-pyforge-marshal:CAP-256
+- pyforge-marshal:CAP-256
+ledger: pyforge-marshal:CAP-256
+provenance: spec-pyforge-marshal CAP-256
+id: MARSHL-CAP-256

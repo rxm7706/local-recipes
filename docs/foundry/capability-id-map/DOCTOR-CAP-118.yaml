@@ -1,0 +1,9 @@
+handle: Doctor shall name each dated record that a change takes out of the tree.
+marker: (shipped 2026-12-26)
+cited_as:
+- spec-pyforge-doctor CAP-118
+- spec-pyforge-doctor:CAP-118
+- pyforge-doctor:CAP-118
+ledger: pyforge-doctor:CAP-118
+provenance: ''
+id: DOCTOR-CAP-118

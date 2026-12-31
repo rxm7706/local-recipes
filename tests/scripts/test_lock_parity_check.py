@@ -63,9 +63,6 @@ def _run(tmp_path: Path, lock: dict, *extra: str) -> tuple[int, str]:
     return rc, buffer.getvalue()
 
 
-def test_the_live_lock_holds_parity_on_the_three_platforms() -> None:
-    assert _load().main([]) == 0
-
 
 def test_one_member_at_another_version_fails_naming_the_package_and_the_environments(tmp_path: Path) -> None:
     rc, out = _run(tmp_path, _lock(b_numpy="2.2.6"))

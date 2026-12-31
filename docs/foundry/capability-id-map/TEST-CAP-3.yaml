@@ -1,0 +1,9 @@
+handle: Shared test-support package (pyforge-testing-kit)
+marker: (shipped 2026-11-12)
+cited_as:
+- spec-pyforge-testing-charter CAP-3
+- spec-pyforge-testing-charter:CAP-3
+- pyforge-testing-charter:CAP-3
+ledger: pyforge-testing-charter:CAP-3
+provenance: ''
+id: TEST-CAP-3

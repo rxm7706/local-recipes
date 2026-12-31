@@ -1,0 +1,11 @@
+handle: the actor-attributed event record (Scribe records; Marshal and Doctor are
+  emission points)
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-100
+- spec-pyforge-marshal:CAP-100
+- pyforge-marshal:CAP-100
+- spec-fidelity-enforcement CAP-6
+ledger: pyforge-marshal:CAP-100
+provenance: spec-fidelity-enforcement CAP-6
+id: MARSHL-CAP-100

@@ -1,0 +1,10 @@
+handle: the hand ledger sync repairs unrelated feed drift itself and names every key
+  it repaired
+marker: (shipped 2026-10-25; re-scoped 2026-09-28)
+cited_as:
+- spec-pyforge-marshal CAP-265
+- spec-pyforge-marshal:CAP-265
+- pyforge-marshal:CAP-265
+ledger: pyforge-marshal:CAP-265
+provenance: spec-pyforge-marshal CAP-265
+id: MARSHL-CAP-265

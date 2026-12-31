@@ -16354,3 +16354,44 @@ Out of scope: changing `_bmad/method/scripts/tickets.py`; widening the join to a
 Owner `spec-pyforge-marshal` (MARSHL-CAP-317; Story 142.8).
 
 *Addendum 2026-12-29 — The status file is the `-plan.md` a v7.3.0 build wrote into, or the `-result.md`. Verification and landing refuse either file when it does not join.*
+
+## 2026-12-29 — Marshal lands and dispatches parallel work without manual repair
+
+This is marshal's part of the one effort that the steward Dream's entry of 2026-12-29, "Planning and building run in parallel without constant merge conflicts", leads. That entry holds the operator's 23 decisions. The operator said: "I want one effort - the goal is to prevent constant merge conflicts when we run things in parallel".
+
+So:
+
+- **One sync command merges the files that stay shared (Phase 4).** It merges `origin/main`, structurally merges memlogs, `tickets.toml`, initiative requirement lines and ledgers, and regenerates tracked derived files. Landing uses it. Epic 145.
+- **Finalize leaves `main` green (Phase 4).** The `done` mark and every tracked file that depends on it go in one commit. Epic 145.
+- **Marshal's shared planning files stop conflicting (Phase 3).** An epic's surface is read from its own ticket, the flag registry is split per station, and the test architecture is rendered on demand. Epic 145.
+- **Independent Stories dispatch together (Phases 2 and 5).** Read-only ticket-store calls go through a queue and a cache. Parallel dispatch is the default under a fleet-wide cap of 4, tickets resolve from `origin/main`, and a resolved conflict needs a review of the resolution alone. Epic 146.
+
+Out of scope: editing `_bmad/method/scripts/tickets.py`; removing review separation.
+
+Owner `spec-pyforge-marshal` (MARSHL-CAP-318 and MARSHL-CAP-319; Epics 145 and 146).
+
+## 2026-12-29 — Marshal defers reviews and adopts the BMAD 7.3 speedups
+
+This is marshal's part of the 12 decisions in the steward Dream's entry of 2026-12-29, "Every gate sits behind a flag, and work that can wait runs after the merge". The operator said: "we should also have the ability to defer reviews -- look for oppurtuanities even in bmad method 7.3 to be able to speed up parallelism and allow things to be built faster".
+
+So:
+
+- **Reviews may be deferred or batched.** `pyforge.marshal.review_modes` enables `before-merge`, `deferred`, `batched` and `off`. This amends D2, D14 and MARSHL-CAP-221. Epic 147.
+- **Each BMAD 7.3 speedup is adopted behind its own flag.** Epic 147.
+- **Marshal's spec-surface stamping goes.** MARSHL-CAP-218, MARSHL-CAP-242 and MARSHL-CAP-261 retire when Epic 145 removes it.
+- **Finalize moves to the post-merge bookkeeping workflow,** and each Story's own surface replaces the `epic_surfaces` allowlists. Epic 145.
+- **Dispatch narrows.** `pyforge.marshal.one_in_flight_per_station` turns off, `max_parallel` rises, verification runs the suite once and the drain lock is per station. Epic 146.
+
+Owner `spec-pyforge-marshal` (MARSHL-CAP-320; Epic 147).
+
+## 2026-12-30 — Marshal review modes become binary, and leftover stamp scope goes
+
+This is marshal's part of the eight decisions the operator approved on 2026-12-30, recorded on the steward Dream's entry of that date. Those decisions amend the 2026-12-29 parallel-work plan.
+
+So:
+
+- **Review modes are binary.** Protected surfaces and high-risk work review before merge. Low-risk work uses a lightweight review or none. Deferred and batched pending-state clocks go. Epic 147.
+- **The done mark stays on the existing landing path.** Epic 145 no longer moves finalize to a post-merge GitHub App writer.
+- **Leftover spec-surface stamp, sweep and reconcile scope is pruned** from Epic 145. Marshal's stamping still goes; no remaining work writes a stamp or a reconcile record.
+
+Owner `spec-pyforge-marshal` (MARSHL-CAP-318 and MARSHL-CAP-320; Epics 145 and 147).

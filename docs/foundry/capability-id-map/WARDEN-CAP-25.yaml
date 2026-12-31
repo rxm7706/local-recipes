@@ -1,0 +1,9 @@
+handle: 'SAST joins as an optional plugin: opengrep with estate-owned rules'
+marker: (shipped 2026-11-01)
+cited_as:
+- spec-pyforge-warden CAP-25
+- spec-pyforge-warden:CAP-25
+- pyforge-warden:CAP-25
+ledger: pyforge-warden:CAP-25
+provenance: spec-pyforge-warden CAP-25
+id: WARDEN-CAP-25

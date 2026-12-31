@@ -1,0 +1,10 @@
+handle: credentials never enter image layers
+marker: (shipped 2026-09-11)
+cited_as:
+- spec-pyforge-steward CAP-129
+- spec-pyforge-steward:CAP-129
+- pyforge-steward:CAP-129
+- spec-unified-container CAP-3
+ledger: pyforge-steward:CAP-129
+provenance: spec-unified-container CAP-3
+id: STEWRD-CAP-129

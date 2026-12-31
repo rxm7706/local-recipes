@@ -1,0 +1,10 @@
+handle: Steward shall let several preflights and worktrees run at once on one machine
+  without sharing their resources.
+marker: (ready 2026-12-29)
+cited_as:
+- spec-pyforge-steward CAP-219
+- spec-pyforge-steward:CAP-219
+- pyforge-steward:CAP-219
+ledger: pyforge-steward:CAP-219
+provenance: ''
+id: STEWRD-CAP-219

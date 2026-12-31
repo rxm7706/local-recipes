@@ -1,0 +1,10 @@
+handle: An operator can run `doctor monitor --fleet --watch <axis>[,<axis>...]` for
+  one normalized, source-tagged fleet-pulse view
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-doctor CAP-2
+- spec-pyforge-doctor:CAP-2
+- pyforge-doctor:CAP-2
+ledger: pyforge-doctor:CAP-2
+provenance: spec-pyforge-doctor CAP-2
+id: DOCTOR-CAP-2

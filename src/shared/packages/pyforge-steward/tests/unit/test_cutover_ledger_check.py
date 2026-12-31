@@ -45,6 +45,13 @@ from pyforge.steward.cutover_ledger_check import (
     why_not_shipped,
 )
 
+
+@pytest.fixture(autouse=True)
+def _legacy_shared_registries(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Story 243.1: this module still holds the flag-OFF fallback, one shared ledger file."""
+    monkeypatch.setattr("pyforge.steward.capability_registries.flag_on", lambda: False)
+
+
 # Story 124.2: tracked paths are spelled as joins here -- steward's trigger-map scan counts a bare
 # tracked-path literal as a read of the live tree, and this module reads none.
 LEDGER = Path("docs", "foundry", "capability-ledger.yaml")

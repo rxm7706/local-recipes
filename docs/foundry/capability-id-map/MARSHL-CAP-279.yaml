@@ -1,0 +1,10 @@
+handle: '`marshal seed check` judges the paths the manifest means, never its unrendered
+  placeholders'
+marker: (shipped 2026-10-26; amended 2026-09-28)
+cited_as:
+- spec-pyforge-marshal CAP-279
+- spec-pyforge-marshal:CAP-279
+- pyforge-marshal:CAP-279
+ledger: pyforge-marshal:CAP-279
+provenance: spec-pyforge-marshal CAP-279
+id: MARSHL-CAP-279

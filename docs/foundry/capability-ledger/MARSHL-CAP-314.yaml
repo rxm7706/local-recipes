@@ -1,0 +1,10 @@
+id: MARSHL-CAP-314
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: Marshal shall read a build's status, blocked reason and review verdict from
+  the keys and headings a v7.3.0 result file carries
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned
+note: built by marshal Story 142.1 (done 2026-12-24); Stories 142.2 to 142.4 carry
+  the rest; modes.md rule 10

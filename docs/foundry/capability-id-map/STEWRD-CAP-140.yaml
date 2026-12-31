@@ -1,0 +1,10 @@
+handle: work passport and frozen core schema
+marker: (shipped 2026-09-15)
+cited_as:
+- spec-pyforge-steward CAP-140
+- spec-pyforge-steward:CAP-140
+- pyforge-steward:CAP-140
+- spec-work-passports-dated-extracts CAP-2
+ledger: pyforge-steward:CAP-140
+provenance: spec-work-passports-dated-extracts CAP-2
+id: STEWRD-CAP-140

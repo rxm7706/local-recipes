@@ -1,0 +1,10 @@
+handle: The work ships as a new atlas Kedro
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-atlas CAP-35
+- spec-pyforge-atlas:CAP-35
+- pyforge-atlas:CAP-35
+- spec-artifactory-download-intelligence CAP-4
+ledger: pyforge-atlas:CAP-35
+provenance: spec-artifactory-download-intelligence CAP-4
+id: ATLAS-CAP-35

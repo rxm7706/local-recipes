@@ -1,0 +1,10 @@
+handle: Signed air-gapped image assembly
+marker: '(retired 2026-11-10: never built)'
+cited_as:
+- spec-pyforge-mason CAP-11
+- spec-pyforge-mason:CAP-11
+- pyforge-mason:CAP-11
+- spec-presenton-pixi-image CAP-4
+ledger: pyforge-mason:CAP-11
+provenance: spec-presenton-pixi-image CAP-4
+id: MASON-CAP-11

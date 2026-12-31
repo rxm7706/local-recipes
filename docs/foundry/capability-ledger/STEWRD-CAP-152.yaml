@@ -1,0 +1,7 @@
+id: STEWRD-CAP-152
+spec: pyforge-steward
+station: pyforge-steward
+heading: no station code assumes the `local-recipes` environment at runtime
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned

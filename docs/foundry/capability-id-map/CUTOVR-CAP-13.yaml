@@ -1,0 +1,10 @@
+handle: The SBOM is checkable.
+marker: (shipped 2026-10-10)
+cited_as:
+- spec-python-foundry-cutover CAP-13
+- spec-python-foundry-cutover:CAP-13
+- python-foundry-cutover:CAP-13
+- fnd:CAP-13
+ledger: fnd:CAP-13
+provenance: ''
+id: CUTOVR-CAP-13

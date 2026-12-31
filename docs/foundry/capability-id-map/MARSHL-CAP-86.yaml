@@ -1,0 +1,10 @@
+handle: the coverage caption partitions by true reason
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-86
+- spec-pyforge-marshal:CAP-86
+- pyforge-marshal:CAP-86
+- spec-dashboard-velocity-captures-hand-driven-work CAP-3
+ledger: pyforge-marshal:CAP-86
+provenance: spec-dashboard-velocity-captures-hand-driven-work CAP-3
+id: MARSHL-CAP-86

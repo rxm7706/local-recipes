@@ -1,0 +1,9 @@
+handle: landing evidence is intent-scoped, not just station-scoped
+marker: (shipped 2026-09-19)
+cited_as:
+- spec-pyforge-marshal CAP-255
+- spec-pyforge-marshal:CAP-255
+- pyforge-marshal:CAP-255
+ledger: pyforge-marshal:CAP-255
+provenance: spec-pyforge-marshal CAP-255
+id: MARSHL-CAP-255

@@ -120,6 +120,8 @@ pyforge-scribe, converted from its v6 planning folder.
 - SCRIBE-CAP-49: WHEN a person names a new pack, Scribe shall lay it from one command: card, snapshot record, questions file and registry row.
 - SCRIBE-CAP-50: WHEN the operator asks, Scribe shall ask a pack's questions with and without the pack and record the difference.
 - SCRIBE-CAP-51: Scribe shall keep living how-to and reference pages current with BMAD 7.3 result files.
+- SCRIBE-CAP-52: Scribe shall make the instructions and team memory state that CI holds the merge gate and that each gate sits behind one on-or-off switch.
+- SCRIBE-CAP-53: Scribe shall let parallel worktrees use its database, memory records and recall without conflict.
 - KNWPCK-CAP-1: WHEN a repository runs the product's first command, the product shall write a config and, for a named tool, a draft pack. (E01)
 - KNWPCK-CAP-2: The product shall hold every pack to one standard and name each rule that a pack breaks. (E02)
 - KNWPCK-CAP-3: WHEN a person names a tool, the product shall lay a draft pack that the standard accepts. (E03)
@@ -154,6 +156,7 @@ pyforge-scribe, converted from its v6 planning folder.
 - **`AGENTS.md` under SCRIBE-CAP-27's rules (SCRIBE-CAP-32):** the `bmad:context` block is refreshed only through `bmad-project-context`; the Read-on-trigger row is prose outside the markers; every edit reconciles this Spec's surface (memlog entry, `git add`, scoped `--write-baseline --spec pyforge-scribe/spec-pyforge-scribe`).
 - `pyforge-knowledge-packs` (Dream `docs/dreams/pyforge-knowledge-packs.md`) is a product built in this repository: independent and reusable, installed and used by another repository. No repository is made for it, and `python-foundry` eventually becomes the monorepo of the target state (operator rulings 9 and 10 of that Dream). It follows the estate's pattern for products, which steward's ticket holds in its Constraints, and its own decisions are cited here as `pyforge-knowledge-packs:AD-n`.
 - The PRD's invariants, INV-1 to INV-18, bind every epic of the `pyforge-knowledge-packs` unit as the PRD writes them; its spine's decisions are cited `pyforge-knowledge-packs:AD-n`. The station's Boundaries speak of Scribe; this unit's non-goals are the PRD's *Never*.
+- **Epic 72 policy surface (2026-12-29):** Epic 72's marshal-policy surface names only globs that match a tracked file. Story 72.1's flag-state test path stays on the Story surface. The glob `src/shared/packages/pyforge-scribe/tests/**` covers that test until the file is tracked.
 
 ## Boundaries
 
@@ -196,3 +199,5 @@ pyforge-scribe, converted from its v6 planning folder.
 - Open question (`pyforge-knowledge-packs`): Where does the public source stand after the cutover? The operator; blocks no release, and is due before the cutover.
 - Decision: 2026-12-26 — canonical alignment: the ticket's lines take the ruled names; the memlog holds the decision.
 - Decision: 2026-12-29 — SCRIBE-CAP-51 is minted with Epic 71, on the operator's word `mint`. The Duet leftover rides this Story. The knowledge-pack move stays out.
+- Decision: 2026-12-29 — SCRIBE-CAP-52, SCRIBE-CAP-53 minted with Epic 72, 73 for the parallel-work effort; the operator selected the recommended option on cards 1 to 22 and A plus C on card 23. The memlog holds the decisions.
+- Decision: 2026-12-29 — Epic 72's marshal-policy surface drops the untracked flag-state test path; the tests glob covers it. The memlog holds the correction.

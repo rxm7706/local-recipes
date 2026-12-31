@@ -1,0 +1,12 @@
+handle: the docs site and the herald pages share one menu
+marker: '(shipped 2026-10-15; amended 2026-10-15 by CAP-60 (Story 42.2) and CAP-61
+  (Story 43.7): the menus come from `docs/map.yaml` `sections:` and `site.yml`''s
+  nav list retired; restated 2026-11-01, EGM audit HER-M-Z3 / HER-M-D1 / HER-M-C1
+  / HER-D-C4)'
+cited_as:
+- spec-pyforge-herald CAP-58
+- spec-pyforge-herald:CAP-58
+- pyforge-herald:CAP-58
+ledger: pyforge-herald:CAP-58
+provenance: spec-pyforge-herald CAP-58
+id: HERALD-CAP-58

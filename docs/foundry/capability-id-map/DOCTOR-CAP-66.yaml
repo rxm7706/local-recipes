@@ -1,0 +1,10 @@
+handle: every commented-out `pixi.toml` candidate carries one of five dispositions
+marker: '(retired 2026-11-10: closed one-time campaign)'
+cited_as:
+- spec-pyforge-doctor CAP-66
+- spec-pyforge-doctor:CAP-66
+- pyforge-doctor:CAP-66
+- spec-pixi-candidate-currency CAP-1
+ledger: pyforge-doctor:CAP-66
+provenance: spec-pixi-candidate-currency CAP-1
+id: DOCTOR-CAP-66

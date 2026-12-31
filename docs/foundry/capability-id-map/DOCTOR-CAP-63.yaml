@@ -1,0 +1,10 @@
+handle: Design and adopt a Diátaxis-adapted information architecture
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-doctor CAP-63
+- spec-pyforge-doctor:CAP-63
+- pyforge-doctor:CAP-63
+- spec-general-docs-consistency CAP-4
+ledger: pyforge-doctor:CAP-63
+provenance: spec-general-docs-consistency CAP-4
+id: DOCTOR-CAP-63

@@ -258,3 +258,34 @@ The operator was asked on 2026-12-25 what such a Story carries, and of three cho
 How the value is used is the product owner's design and not the operator's words. The value stands in for a key in the estate's tree and for nothing else. A Story that changes something of the estate for the sake of such a product carries a `flag:` block or one of the other values. The value does not cover a capability in the flag inventory (`flag_retrofit_cover_exemptions` stays as it is). FTFLAG-CAP-1 keeps its words, and the guild's Constraint on the one tree names the case.
 
 Owner `initiative-pyforge-guild` (Epic 3; built by doctor Story 89.8, since the guild builds nothing itself; FTFLAG-CAP-1).
+
+## 2026-12-29 — Every capability and every gate sits behind a permanent flag
+
+The operator said: "I do want every gate behind a swith -- my goal was to always have every feature / capability itself behind a feature flag -- and that includes CI, Gates and detectors". The 12 decisions of that day are on the steward Dream's entry "Every gate sits behind a flag, and work that can wait runs after the merge".
+
+So:
+
+- **A permanent flag class has no 90-day clock.** This amends Q4. The clock stays for flags outside that class and becomes a warning.
+- **The `detector-or-gate` exemption retires for new Stories.** Existing exemptions stay valid. This amends Q2 and R4. A gate whose flag is off is a recorded skip, so it is never a silent green.
+- **`flag-default-env-mismatch` ignores permanent flags.**
+- **One Story may declare several flag keys.**
+- **Checks derived from the registry replace the hand-kept `_SHIPPED_CLOCKS` and `_SHIPPED_BOOLEANS` tables.**
+- **Each gate has one timing flag,** `pyforge.<owner>.gate.<name>` or `pyforge.guild.gate.<name>`, whose value is `pr`, `post-merge`, `both`, `scheduled` or `off`. Only the operator changes a protected gate's flag.
+- **Every new capability declares a flag.** Unflagged runtime and module capabilities are wired next, the rest are triaged per station, and finished one-time migrations retire. This amends R5.
+
+Owner `initiative-pyforge-guild` (Epic 3; built by doctor Epics 96 and 97, since the guild builds nothing itself; FTFLAG-CAP-1, FTFLAG-CAP-2, FTFLAG-CAP-5 and FTFLAG-CAP-7 amended).
+
+*Addendum 2026-12-29 — The operator answered: "Retire no-new-user-surface, docs-only and standalone-product as flag exemptions for new stories." A new Story that no remaining exemption covers declares a flag. Exemptions already carried by earlier Stories stay valid.*
+
+## 2026-12-30 — Gate flags are binary on/off switches
+
+The operator approved eight decisions on 2026-12-30, recorded on the steward Dream's entry of that date. Those decisions amend the 2026-12-29 flag-governance entry.
+
+So:
+
+- **Each gate has one binary on/off switch,** `pyforge.<owner>.gate.<name>` or `pyforge.guild.gate.<name>`, read from `origin/main`. The five-state timing values `pr`, `post-merge`, `both`, `scheduled` and `off` go.
+- **GitHub workflow triggers decide when work runs:** `pull_request`, `push` to `main`, and `schedule`.
+- **A missing or unreadable switch reads on.** A gate whose switch is off is a recorded skip that exits 0.
+- **Only the operator changes a protected gate's switch.**
+
+Owner `initiative-pyforge-guild` (FTFLAG-CAP-5 amended; built by doctor Story 96.4).

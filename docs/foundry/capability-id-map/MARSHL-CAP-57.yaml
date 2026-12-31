@@ -1,0 +1,10 @@
+handle: gated story loops
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-57
+- spec-pyforge-marshal:CAP-57
+- pyforge-marshal:CAP-57
+- spec-bmad-loop-governance CAP-1
+ledger: pyforge-marshal:CAP-57
+provenance: spec-bmad-loop-governance CAP-1
+id: MARSHL-CAP-57

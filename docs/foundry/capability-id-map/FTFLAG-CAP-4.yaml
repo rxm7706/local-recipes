@@ -1,0 +1,9 @@
+handle: both states are tested through one fixture.
+marker: ''
+cited_as:
+- spec-feature-flag-governance CAP-4
+- spec-feature-flag-governance:CAP-4
+- feature-flag-governance:CAP-4
+ledger: feature-flag-governance:CAP-4
+provenance: ''
+id: FTFLAG-CAP-4

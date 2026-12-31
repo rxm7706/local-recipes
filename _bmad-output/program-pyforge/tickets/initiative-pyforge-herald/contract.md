@@ -100,6 +100,7 @@ names no key.
 | `pyforge.herald.deck_viewer` | `twins.py` `DECK_VIEWER_FLAG` (`deck publish` uploads the HTML twins when it is on) |
 | `pyforge.herald.deck_refresh` | `refresh.py` `DECK_REFRESH_FLAG` (`deck sync-all` derives only where an input hash moved; gates `deck hand-merge` and `deck record-publish`) |
 | `pyforge.herald.deck_history` | `history.py` `DECK_HISTORY_FLAG` (gates `deck history`); `flags.ts` `deckHistory()` (the History pages) |
+| `pyforge.herald.gate.roadmap` | `roadmap_gate.py` `GATE_ROADMAP_FLAG`; `flags.ts` `gateRoadmap()` (the shelf renders the current roadmap at build) |
 | `pyforge.steward.marketplace_pages` | `flags.ts` `marketplacePages()`, as `PYFORGE_MARKETPLACE_PAGES` |
 
 ## Repository keys
@@ -142,6 +143,7 @@ the argument of `envFlagOn('X', …)`. Astro's build constants under `import.met
 | `PYFORGE_CI_SURFACES_TILE` | docs-site `src/lib/flags.ts` | `envFlagOn` argument |
 | `PYFORGE_MARKETPLACE_PAGES` | docs-site `src/lib/flags.ts`, `scripts/pages.mts` | `envFlagOn` argument |
 | `PYFORGE_DECK_HISTORY` | docs-site `src/lib/flags.ts`, `scripts/pages.mts` | `envFlagOn` argument |
+| `PYFORGE_GATE_ROADMAP` | docs-site `src/lib/flags.ts` | `envFlagOn` argument |
 | `PAGES_REUSE_RENDERED_DOCS` | docs-site `src/loaders/shelf-docs-loader.ts`, `astro.config.mjs` | `envFlagOn` argument; herald's test builds set it, the Pages build does not (Story 61.1) |
 | `PAGES_BUILD_INPUTS_DIR` | docs-site `src/lib/agent-surface.ts` | `process.env[INPUTS_DIR_ENV]` |
 | `SITE_URL` | docs-site `src/lib/site-url.mjs` | `process.env.X` |

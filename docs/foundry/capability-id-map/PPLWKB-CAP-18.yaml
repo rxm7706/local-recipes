@@ -1,0 +1,10 @@
+handle: WHEN a run saves a dataset to the store, the store shall keep its rows as
+  one version that loads back unchanged. (E04)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-pipeline-workbench CAP-18
+- spec-pyforge-pipeline-workbench:CAP-18
+- pyforge-pipeline-workbench:CAP-18
+ledger: pyforge-pipeline-workbench:CAP-18
+provenance: ''
+id: PPLWKB-CAP-18

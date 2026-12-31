@@ -1,0 +1,11 @@
+handle: the kit's own suite runs without the host
+marker: (shipped 2026-11-12)
+cited_as:
+- spec-pyforge-testing-charter CAP-7
+- spec-pyforge-testing-charter:CAP-7
+- pyforge-testing-charter:CAP-7
+ledger: pyforge-testing-charter:CAP-7
+provenance: 'Dream entry 2026-11-10 (The shared floor says what it is: core and the
+  testing kit before the cutover); decision D2 of the 2026-11-10 design pass; mechanism
+  spec-pyforge-steward:CAP-175'
+id: TEST-CAP-7

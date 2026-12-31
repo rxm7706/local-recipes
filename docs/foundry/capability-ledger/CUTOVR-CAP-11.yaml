@@ -1,0 +1,8 @@
+id: CUTOVR-CAP-11
+spec: python-foundry-cutover
+station: pyforge-steward
+heading: Foundry kernel regenerate
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned
+note: kernel 54.2-54.4 landed on B

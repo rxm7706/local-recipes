@@ -1,0 +1,8 @@
+id: STEWRD-CAP-163
+spec: pyforge-steward
+station: pyforge-steward
+heading: 'the object-storage seam gets its first consumer: a station streams bytes
+  in and out by sha256 key'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned

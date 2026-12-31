@@ -1,0 +1,47 @@
+[[entry]]
+id = 1
+type = "story"
+title = "a permanent flag has no cleanup clock"
+description = "A flag may be declared permanent, with no 90-day cleanup clock, and the flag gate stops comparing its declared default with the live tree."
+verify = "class: metadata validation passes; clock: no cleanup finding"
+covers = ["DOCTOR-CAP-124"]
+after = []
+hitl = false
+risk = "high"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "a story declares several flags and no new exemption"
+description = "One Story may declare several flag keys, and new Stories can no longer take a retired exemption."
+verify = "several: the block is valid; each: the gate names that key"
+covers = ["DOCTOR-CAP-124"]
+after = [1]
+hitl = false
+risk = "high"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "flag registry checks derive from the registry"
+description = "Checks derived from the flag registry replace the hand-kept _SHIPPED_CLOCKS and _SHIPPED_BOOLEANS tables."
+verify = "clocks: no hand-kept clock table; booleans: no hand-kept boolean table"
+covers = ["DOCTOR-CAP-124"]
+after = [1]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "each gate reads one on-or-off switch from main"
+description = "A gate registry maps each gate to one binary on/off switch, and one reader returns that switch from main."
+verify = "registry: each row names one well-formed key; guild: a pyforge.guild.gate key"
+covers = ["DOCTOR-CAP-124"]
+after = [2, 3]
+hitl = false
+risk = "high"
+refine = true

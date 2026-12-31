@@ -1,0 +1,9 @@
+id: DOCTOR-CAP-119
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: Doctor shall name each Story cover that its own initiative declares and its
+  epic does not cover
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned
+note: built by doctor Story 92.1 (done 2026-12-28); modes.md rule 10

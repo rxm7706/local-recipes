@@ -1,0 +1,10 @@
+handle: Multi-Format Export.
+marker: '(shipped 2026-11-28; amended 2026-11-28: the repository source, the operator''s
+  artifacts, a pptx re-exported only on input change, Epic 67; first met 2026-09-17)'
+cited_as:
+- spec-pyforge-herald CAP-9
+- spec-pyforge-herald:CAP-9
+- pyforge-herald:CAP-9
+ledger: pyforge-herald:CAP-9
+provenance: spec-pyforge-herald HER-9
+id: HERALD-CAP-9

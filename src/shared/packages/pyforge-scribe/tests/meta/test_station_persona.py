@@ -11,7 +11,6 @@ import re
 from pathlib import Path
 
 import pytest
-from pyforge.testing_kit import changed_paths_since, pyforge_import_offenders
 
 # Story 33.1 (SCRIBE-CAP-31, relay of STEWRD-CAP-175): the module reads the repository
 # outside this package, so it runs in the live-tree half.
@@ -330,10 +329,3 @@ def test_a_harness_skill_path_is_named(folder: str):
     planted = f"a consult of `.{folder}/skills/pyforge-scribe/SKILL.md`"
     assert [m.group(0) for m in _HARNESS_SKILL_PATH.finditer(planted)] == [f".{folder}/skills/"]
     assert not _HARNESS_SKILL_PATH.search("a consult of `.agents/skills/pyforge-scribe/SKILL.md`")
-
-
-def test_story_does_not_add_pyforge_under_src_platform():
-    root = _repo_root()
-    changed = changed_paths_since(root, pathspec="src/platform")
-    offenders = pyforge_import_offenders(changed, root)
-    assert not offenders, f"src/platform pyforge imports in this diff: {changed} {offenders}"

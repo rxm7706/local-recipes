@@ -1,0 +1,9 @@
+id: MARSHL-CAP-121
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: Dashboard build-campaign section shows exactly one pyforge-marshal row (total
+  stories = Epics 1-12 combined), no second genesis-installer row, and generate.py/index.html/IMPL_CAMPAIGN_LEDGER
+  no longer reference genesis-installer
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

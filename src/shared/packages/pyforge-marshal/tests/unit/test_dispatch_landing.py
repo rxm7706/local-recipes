@@ -4334,8 +4334,6 @@ def test_mutation_without_hold_path_merges_when_landing_review_required(tmp_path
 _FLAG_PATHS = (
     "/".join(("src", "platform", "config", "flag-overlays.json")),
     "/".join(("src", "platform", "config", "flags.json")),
-    "/".join(("src", "platform", "tests", "test_openfeature_file_flags.py")),
-    "/".join(("src", "shared", "packages", "pyforge-core", "tests", "unit", "test_flags.py")),
 )
 
 
@@ -4352,8 +4350,8 @@ def _flags_doc(*keys: str, story: str = "s") -> str:
 
 
 class _FlagRegistryVcs(HealCapableVcs):
-    """Main added one flag key and the branch another (or the same one, differently): the four registry
-    files conflict. The Python registries merge to one clean text through ``merge_file_diff3``."""
+    """Main added one flag key and the branch another (or the same one, differently): the two JSON
+    registry files conflict. Story 96.3 dropped the Python tables from the mechanical set."""
 
     def __init__(self, *, main_story: str = "s", branch_story: str = "s", same_key: bool = False) -> None:
         super().__init__(conflict_paths=_FLAG_PATHS, main_ledger="", branch_ledger="")
@@ -4429,7 +4427,7 @@ def test_execute_dispatch_land_heals_the_flag_registry_and_runs_the_three_checks
     assert result.verdict == DispatchLandingVerdict.LANDED
     assert not any(f.code == "MRS-DISP-038" for f in envelope.findings)
     assert forge.merge_calls == 2
-    assert [sorted(res) for _, _, res in vcs.merges] == [sorted(_FLAG_PATHS)]  # one merge resolves all four
+    assert [sorted(res) for _, _, res in vcs.merges] == [sorted(_FLAG_PATHS)]  # one merge resolves both JSON files
     pixi = [(argv, cwd) for argv, cwd, _t in process.calls if argv[0] == "pixi"]
     assert [argv[4:] for argv, _ in pixi] == [
         ["pyforge-guild", "flag-gate-check"],

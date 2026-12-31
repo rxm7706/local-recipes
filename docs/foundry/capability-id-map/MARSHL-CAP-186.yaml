@@ -1,0 +1,10 @@
+handle: graph-node staleness flag
+marker: (shipped 2026-09-10)
+cited_as:
+- spec-pyforge-marshal CAP-186
+- spec-pyforge-marshal:CAP-186
+- pyforge-marshal:CAP-186
+- spec-marshal-token-economy CAP-13
+ledger: pyforge-marshal:CAP-186
+provenance: spec-marshal-token-economy CAP-13
+id: MARSHL-CAP-186

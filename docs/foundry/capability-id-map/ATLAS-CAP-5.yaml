@@ -1,0 +1,9 @@
+handle: event-driven ingestion on the same plane
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-atlas CAP-5
+- spec-pyforge-atlas:CAP-5
+- pyforge-atlas:CAP-5
+ledger: pyforge-atlas:CAP-5
+provenance: spec-pyforge-atlas CAP-5
+id: ATLAS-CAP-5

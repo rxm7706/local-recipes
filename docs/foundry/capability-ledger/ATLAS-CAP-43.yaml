@@ -1,0 +1,7 @@
+id: ATLAS-CAP-43
+spec: pyforge-atlas
+station: pyforge-atlas
+heading: Complete inventory export, zero deferred (Epic 23 closure)
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
+mode: rebuild
+state: planned

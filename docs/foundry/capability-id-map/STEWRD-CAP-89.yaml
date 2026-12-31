@@ -1,0 +1,10 @@
+handle: policy-as-tests
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-89
+- spec-pyforge-steward:CAP-89
+- pyforge-steward:CAP-89
+- spec-platform-fifteen-factors CAP-4
+ledger: pyforge-steward:CAP-89
+provenance: spec-platform-fifteen-factors CAP-4
+id: STEWRD-CAP-89

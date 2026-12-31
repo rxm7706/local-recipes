@@ -1,0 +1,11 @@
+handle: A BYO-external-PostgreSQL deployment overlay exists, additive to the self-hosted
+  default
+marker: (shipped 2026-09-11)
+cited_as:
+- spec-pyforge-steward CAP-82
+- spec-pyforge-steward:CAP-82
+- pyforge-steward:CAP-82
+- spec-platform-datastores-consumed-not-self-hosted CAP-2
+ledger: pyforge-steward:CAP-82
+provenance: spec-platform-datastores-consumed-not-self-hosted CAP-2
+id: STEWRD-CAP-82

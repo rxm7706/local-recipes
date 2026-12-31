@@ -198,6 +198,8 @@ K_MISSING = "flag-missing"
 K_NO_STORY_FILE = "flag-story-file-missing"
 K_STORY_TYPE = "flag-story-type-unknown"
 K_EXEMPT_UNKNOWN = "flag-exempt-unknown"
+K_EXEMPT_RETIRED = "flag-exempt-retired"
+K_SEVERAL_KEYS = "flag-several-keys"
 K_NOT_IN_TREE = "flag-key-not-in-tree"
 K_ORPHAN = "flag-key-orphan"
 K_PRE_RULE = "flag-pre-rule"
@@ -646,10 +648,9 @@ def _landed(frontmatter: Mapping[str, Any]) -> bool:
     return _story_status(frontmatter) in LANDED_STORY_STATUSES
 
 
-def _flag_key(frontmatter: Mapping[str, Any]) -> str:
+def _flag_keys(frontmatter: Mapping[str, Any]) -> tuple[str, ...]:
     block = frontmatter.get("flag")
-    key = block.get("key") if isinstance(block, Mapping) else None
-    return key.strip() if isinstance(key, str) else ""
+    return flag_rule.flag_keys(block) if isinstance(block, Mapping) else ()
 
 
 def _story_key_tuple(rel: str) -> tuple[int, int] | None:
@@ -677,14 +678,15 @@ def env_default_judge_targets(
             continue
         if flag_rule.classify_frontmatter(frontmatter, exemptions).verdict != flag_rule.FLAG:
             continue
-        key = _flag_key(frontmatter)
-        if not key:
+        keys = _flag_keys(frontmatter)
+        if not keys:
             continue
         story_key = _story_key_tuple(rel)
         if story_key is None:
             continue
         station = station_of(rel)
-        groups.setdefault((station, key), []).append((story_key, rel))
+        for key in keys:
+            groups.setdefault((station, key), []).append((story_key, rel))
     winners: set[str] = set()
     for entries in groups.values():
         _story_key, latest_rel = max(entries, key=lambda item: item[0])
@@ -868,26 +870,22 @@ def judge_spec(
             )
 
     if frontmatter is not None:
-        key = _flag_key(frontmatter)
         # Only a landed story is judged: a story still in backlog has not added its key to the tree yet.
         # A retired key (``retired_gone``: retired by its owning station and gone from the tree) is the flag's
         # history; its readers are judged in ``judge_retired_reads``.
-        if (
-            key
-            and _landed(frontmatter)
-            and key not in tree_keys
-            and key not in retired_gone
-        ):
-            findings.append(
-                Finding(
-                    K_NOT_IN_TREE,
-                    FAIL,
-                    f"a `done` spec names flag key `{key}`, which {TREE_REL.as_posix()} does not hold",
-                    path=rel,
-                    station=station,
-                    key=key,
-                )
-            )
+        if _landed(frontmatter):
+            for key in _flag_keys(frontmatter):
+                if key and key not in tree_keys and key not in retired_gone:
+                    findings.append(
+                        Finding(
+                            K_NOT_IN_TREE,
+                            FAIL,
+                            f"a `done` spec names flag key `{key}`, which {TREE_REL.as_posix()} does not hold",
+                            path=rel,
+                            station=station,
+                            key=key,
+                        )
+                    )
     return findings
 
 
@@ -915,6 +913,7 @@ def _metadata_strings(entry: Mapping[str, Any]) -> tuple[dict[str, str] | None, 
 def judge_tree_metadata(flags: Mapping[str, Any], overlays: Mapping[str, Any], *, run_date: date) -> list[Finding]:
     """Clock and required metadata findings for every flag in the one tree."""
     findings: list[Finding] = []
+    permanent_on = flag_rule.permanent_class_enabled(flags, overlays)
     for key, entry in flags.items():
         if not isinstance(entry, dict):
             continue
@@ -958,6 +957,8 @@ def judge_tree_metadata(flags: Mapping[str, Any], overlays: Mapping[str, Any], *
                     station=f"pyforge-{station}",
                 )
             )
+        if permanent_on and flag_rule.is_permanent_tree_flag(entry):
+            continue
         on_date = flag_rule.parse_metadata_date(values["on_everywhere"])
         if on_date is None:
             continue
@@ -997,30 +998,34 @@ def judge_spec_env_defaults(
     block = frontmatter.get("flag")
     if not isinstance(block, Mapping):
         return []
-    key = _flag_key(frontmatter)
-    if not key or key not in flags:
-        return []
-    entry = flags[key]
-    if not isinstance(entry, dict):
-        return []
     station = station_of(rel)
     findings: list[Finding] = []
-    for environment in flag_rule.ENVIRONMENTS:
-        declared = flag_rule.declared_default_for_env(block, environment)
-        if declared is None:
+    for key in _flag_keys(frontmatter):
+        if not key or key not in flags:
             continue
-        rendered = flag_rule.tree_default_for_env(key, entry, overlays, environment)
-        if declared != rendered:
-            findings.append(
-                Finding(
-                    K_DEFAULT_ENV,
-                    FAIL,
-                    f"`done` spec declares `{environment}: {declared}` for flag `{key}` but the tree renders `{rendered}`",
-                    path=rel,
-                    station=station,
-                    key=key,
+        entry = flags[key]
+        if not isinstance(entry, dict):
+            continue
+        if flag_rule.permanent_class_enabled(flags, overlays) and flag_rule.is_permanent_tree_flag(
+            entry
+        ):
+            continue
+        for environment in flag_rule.ENVIRONMENTS:
+            declared = flag_rule.declared_default_for_env(block, environment)
+            if declared is None:
+                continue
+            rendered = flag_rule.tree_default_for_env(key, entry, overlays, environment)
+            if declared != rendered:
+                findings.append(
+                    Finding(
+                        K_DEFAULT_ENV,
+                        FAIL,
+                        f"`done` spec declares `{environment}: {declared}` for flag `{key}` but the tree renders `{rendered}`",
+                        path=rel,
+                        station=station,
+                        key=key,
+                    )
                 )
-            )
     return findings
 
 
@@ -1141,8 +1146,8 @@ def judge_two_state(
         return []
     if flag_rule.classify_frontmatter(frontmatter, exemptions).verdict != flag_rule.FLAG:
         return []
-    key = _flag_key(frontmatter)
-    if not key or key in retired_gone:
+    keys = [key for key in _flag_keys(frontmatter) if key and key not in retired_gone]
+    if not keys:
         return []
     station = station_of(rel)
     subject = subject_of(rel)
@@ -1153,33 +1158,43 @@ def judge_two_state(
     except OSError:
         return []  # the frontmatter was read a moment ago; a file that vanished is judged elsewhere
 
-    def finding(kind: str, message: str) -> list[Finding]:
-        return [Finding(kind, FAIL, message, path=rel, station=station, key=key)]
-
     named = _named_test_files(_verification_text(spec_text))
-    if not named:
-        return finding(
-            K_NO_TEST,
-            f"a `done` spec that declares flag `{key}` must name, in its `## Verification`, a test file that runs "
-            "both states (`test_*.py`, `*_test.py`, `*.test.*` or `*.spec.*` -- the testing kit's `flag_states`, "
-            "or two flagd trees); it names none",
-        )
-    texts = {path: _read_test(root, path) for path in named}
-    missing = [path for path, text in texts.items() if text is None]
-    if missing:
-        return finding(
-            K_TEST_MISSING,
-            f"the `## Verification` of a `done` spec that declares flag `{key}` names test file(s) that are not a "
-            f"readable file under the repo root: {', '.join(missing)}",
-        )
-    if not any(runs_both_states(text or "", key) for text in texts.values()):
-        return finding(
-            K_NOT_TWO_STATE,
-            f"no test file the `## Verification` names runs flag `{key}` in both states ({', '.join(named)}): each "
-            f"must name the key together with the testing kit's `{_KIT_HELPER}` "
-            '(`pyforge.testing_kit.flags`) or with two flagd trees, one `"on"` and one `"off"`',
-        )
-    return []
+    findings: list[Finding] = []
+    for key in keys:
+        def finding(kind: str, message: str, *, key: str = key) -> Finding:
+            return Finding(kind, FAIL, message, path=rel, station=station, key=key)
+
+        if not named:
+            findings.append(
+                finding(
+                    K_NO_TEST,
+                    f"a `done` spec that declares flag `{key}` must name, in its `## Verification`, a test file that runs "
+                    "both states (`test_*.py`, `*_test.py`, `*.test.*` or `*.spec.*` -- the testing kit's `flag_states`, "
+                    "or two flagd trees); it names none",
+                )
+            )
+            continue
+        texts = {path: _read_test(root, path) for path in named}
+        missing = [path for path, text in texts.items() if text is None]
+        if missing:
+            findings.append(
+                finding(
+                    K_TEST_MISSING,
+                    f"the `## Verification` of a `done` spec that declares flag `{key}` names test file(s) that are not a "
+                    f"readable file under the repo root: {', '.join(missing)}",
+                )
+            )
+            continue
+        if not any(runs_both_states(text or "", key) for text in texts.values()):
+            findings.append(
+                finding(
+                    K_NOT_TWO_STATE,
+                    f"no test file the `## Verification` names runs flag `{key}` in both states ({', '.join(named)}): each "
+                    f"must name the key together with the testing kit's `{_KIT_HELPER}` "
+                    '(`pyforge.testing_kit.flags`) or with two flagd trees, one `"on"` and one `"off"`',
+                )
+            )
+    return findings
 
 
 # --- the two modes --------------------------------------------------------------------------
@@ -1200,6 +1215,8 @@ class Inputs:
     declared: dict[str, str] = dataclass_field(default_factory=dict)
     #: The path of every subject of the planning store, listed once per run (doctor Story 83.6).
     subjects: tuple[str, ...] = ()
+    retired_exemptions: tuple[str, ...] = ()
+    kept_retired_exemptions: frozenset[str] = frozenset()
 
     @property
     def retired_gone(self) -> frozenset[str]:
@@ -1233,7 +1250,43 @@ def load_inputs(root: Path, *, run_date: date | None = None) -> Inputs:
         retired,
         declared,
         listed,
+        flag_rule.load_retired_exemptions(root),
+        flag_rule.load_retired_exemption_stories(root),
     )
+
+
+def judge_multi_key_and_retired(
+    rel: str, frontmatter: Mapping[str, Any], inputs: Inputs
+) -> list[Finding]:
+    """Story 96.2: several keys when the switch is ON; a retired exemption only on a kept Story."""
+    if not flag_rule.multi_key_flags_enabled(inputs.tree, inputs.overlays):
+        keys = _flag_keys(frontmatter)
+        if len(keys) > 1:
+            return [
+                Finding(
+                    K_SEVERAL_KEYS,
+                    FAIL,
+                    "a Story declares one flag key while "
+                    f"`{flag_rule.MULTI_KEY_FLAGS_FLAG}` is OFF; this block names {len(keys)}",
+                    path=rel,
+                    station=station_of(rel),
+                )
+            ]
+        return []
+    value = frontmatter.get("flag-exempt")
+    if not isinstance(value, str) or value.strip() not in inputs.retired_exemptions:
+        return []
+    if rel in inputs.kept_retired_exemptions:
+        return []
+    return [
+        Finding(
+            K_EXEMPT_RETIRED,
+            FAIL,
+            f"a new Story may not take retired `flag-exempt: {value.strip()}`",
+            path=rel,
+            station=station_of(rel),
+        )
+    ]
 
 
 def judge_one(
@@ -1255,6 +1308,7 @@ def judge_one(
         retired_gone=inputs.retired_gone,
     )
     if frontmatter is not None:
+        findings += judge_multi_key_and_retired(rel, frontmatter, inputs)
         findings += judge_spec_env_defaults(
             rel,
             frontmatter,

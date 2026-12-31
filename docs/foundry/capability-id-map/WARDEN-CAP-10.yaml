@@ -1,0 +1,9 @@
+handle: determinism and no residue
+marker: (shipped 2026-09-11)
+cited_as:
+- spec-pyforge-warden CAP-10
+- spec-pyforge-warden:CAP-10
+- pyforge-warden:CAP-10
+ledger: pyforge-warden:CAP-10
+provenance: spec-pyforge-warden CAP-10
+id: WARDEN-CAP-10

@@ -1,0 +1,10 @@
+handle: WHERE a person names a store, the product shall put the locked archive there
+  and fetch the newest. (E12)
+marker: (ready 2026-12-27)
+cited_as:
+- spec-pyforge-machine-setup CAP-12
+- spec-pyforge-machine-setup:CAP-12
+- pyforge-machine-setup:CAP-12
+ledger: pyforge-machine-setup:CAP-12
+provenance: ''
+id: MCHSTP-CAP-12

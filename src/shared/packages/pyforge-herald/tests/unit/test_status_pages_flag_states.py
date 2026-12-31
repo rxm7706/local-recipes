@@ -118,6 +118,7 @@ def test_the_export_prints_one_line_per_build_flag(tmp_path: Path, capsys: pytes
         "PYFORGE_CI_SURFACES_TILE": "0",
         "PYFORGE_SITE_SHELL": "0",
         "PYFORGE_DECK_HISTORY": "0",
+        "PYFORGE_GATE_ROADMAP": "1",
     }
     assert pages_env.main([]) == 0
     lines = capsys.readouterr().out.splitlines()
@@ -126,6 +127,7 @@ def test_the_export_prints_one_line_per_build_flag(tmp_path: Path, capsys: pytes
         "PYFORGE_CI_SURFACES_TILE",
         "PYFORGE_SITE_SHELL",
         "PYFORGE_DECK_HISTORY",
+        "PYFORGE_GATE_ROADMAP",
     ]
     assert all(re.fullmatch(r"PYFORGE_\w+=[01]", line) for line in lines)
 

@@ -1877,7 +1877,6 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "folder at the root, git log and git show answer for the files a closed citation names, and the retired "
             "design-thinking skill's folder and override are looked for under .agents/skills and _bmad/custom",
         ),
-        "src/shared/packages/pyforge-atlas/tests/meta/test_skf_skill_and_persona.py": _H["SKF_SKILL_TREE"],
         "src/shared/packages/pyforge-atlas/tests/unit/catalog/test_credential_scoping.py": _H["GITIGNORE_STATE"],
         # Story 30.1 AC1: `git ls-files` / `git check-ignore` prove the export left git.
         "src/shared/packages/pyforge-atlas/tests/unit/test_viz_export_artifact.py": _H["GITIGNORE_STATE"],
@@ -1890,9 +1889,6 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
         ),
         "src/shared/packages/pyforge-doctor/tests/meta/test_epics_status_tracks_the_ledger.py": _H["TICKET_STORE"],
         "src/shared/packages/pyforge-doctor/tests/meta/test_no_unheld_copy_of_a_roster_list.py": _H["ROSTER_COPY_SCAN"],
-        "src/shared/packages/pyforge-doctor/tests/meta/test_portal_fleet_pulse.py": _H["GIT_PLATFORM_DIFF"],
-        "src/shared/packages/pyforge-doctor/tests/meta/test_skf_domain_skill.py": _H["SKF_SKILL_TREE"],
-        "src/shared/packages/pyforge-doctor/tests/meta/test_station_persona.py": _H["GIT_PLATFORM_DIFF"],
         "src/shared/packages/pyforge-doctor/tests/unit/test_check_speed_budget.py": _H["DOCTOR_WHOLE_CHECK"],
         # Doctor Story 78.3 (DOCTOR-CAP-103): the detectors-row node starts its child, through the crash
         # guard, at the root, and the child imports scripts/detectors.py from there.
@@ -2085,7 +2081,6 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "capability of marshal's SPEC.md carries must resolve in `git ls-files` at the root; these are the trees "
             "those names resolve in",
         ),
-        "src/shared/packages/pyforge-marshal/tests/meta/test_station_persona.py": _H["GIT_PLATFORM_DIFF"],
         "src/shared/packages/pyforge-marshal/tests/meta/test_tea_architecture_drift.py": _H["TEA_GENERATOR"],
         "src/shared/packages/pyforge-marshal/tests/meta/test_tea_architecture_generator.py": _H["TEA_GENERATOR"],
         "src/shared/packages/pyforge-marshal/tests/meta/test_wire_store_ignored_not_the_seed_namespace.py": _H[
@@ -2208,7 +2203,6 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
         "src/shared/packages/pyforge-mason/tests/meta/test_skf_mason_skill.py": _H["SKF_SKILL_TREE"],
     },
     "scribe_live": {
-        "src/shared/packages/pyforge-scribe/tests/meta/test_first_portal_slice.py": _H["GIT_PLATFORM_DIFF"],
         "src/shared/packages/pyforge-scribe/tests/meta/test_harness_projection.py": (
             (
                 ".agents/rules/invariants-card.md",
@@ -2233,7 +2227,6 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "scribe Story 44.4: planning_store.initiative_dir names scribe's initiative folder at the root, where "
             "contract.md is read",
         ),
-        "src/shared/packages/pyforge-scribe/tests/meta/test_skf_skill_ownership.py": _H["GIT_PLATFORM_DIFF"],
         "src/shared/packages/pyforge-scribe/tests/meta/test_skill_follows_the_v7_store.py": (
             (
                 ".agents/skills/pyforge-scribe/**",
@@ -2253,7 +2246,6 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "scribe Stories 32.3 and 44.4 (SCRIBE-CAP-35): git log and git show at the root over every initiative's "
             "ticket and its .memlog.md, the entries classified by scripts/fleet_scan.py",
         ),
-        "src/shared/packages/pyforge-scribe/tests/meta/test_station_persona.py": _H["GIT_PLATFORM_DIFF"],
         "src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_currency.py": (
             (".gitignore", "pixi.toml", "scripts/*_check.py"),
             "scribe Story 46.3 (SCRIBE-CAP-41): the currency check lists the root's top-level entries and asks "
@@ -2336,6 +2328,17 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
         ),
         # Story 121.7 (CAPBLT-CAP-1): cutover_ledger_check.check and live_caps over this checkout.
         "src/shared/packages/pyforge-steward/tests/meta/test_capability_ledger_live.py": _H["LEDGER_AND_ROSTER"],
+        # Story 243.1 (STEWRD-CAP-220): derived_map_rows, live_caps and live_specs over this checkout.
+        "src/shared/packages/pyforge-steward/tests/meta/test_derived_registries_live.py": (
+            (
+                "docs/foundry/capability-id-map.yaml",
+                "docs/foundry/capability-id-map/**",
+                "docs/foundry/capability-ledger/**",
+                *_PLAN,
+            ),
+            "Story 243.1: derived_map_rows, live_caps and live_specs read the initiative tickets, the assembled id "
+            "map and each capability's own map and ledger file from the root",
+        ),
         # Story 120.5 (REGEN-CAP-1) as restated by Story 165.7 (STEWRD-CAP-198): the case
         # list and the launch slice sit in the steward initiative, and each node id they name is resolved against a
         # station's tests.
@@ -2350,9 +2353,6 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "Story 165.7: planning_store.initiative_dir names steward's initiative folder at the root, and every node "
             "id the two files name is resolved to a file under a package's tests/ and a def in it",
         ),
-        "src/shared/packages/pyforge-steward/tests/meta/test_first_portal_slice_provision_list.py": _H[
-            "GIT_PLATFORM_DIFF"
-        ],
         "src/shared/packages/pyforge-steward/tests/meta/test_five_tier_check.py": _H["FIVE_TIER"],
         # Stories 135.1 and 135.2 (STEWRD-CAP-183): load_data, the bootstrap prerequisite rows and
         # `init --list` read the data file from the root; the test holds each row to the files it is declared in.
@@ -2408,10 +2408,6 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "Story 173.4: `git ls-files` at the root lists the two harness folders' links and what each live-path "
             "array matches among them",
         ),
-        "src/shared/packages/pyforge-steward/tests/meta/test_skf_domain_skills.py": _H["SKF_SKILL_TREE"],
-        "src/shared/packages/pyforge-steward/tests/meta/test_skf_steward_skill.py": _H["GIT_PLATFORM_DIFF"],
-        "src/shared/packages/pyforge-steward/tests/meta/test_station_persona.py": _H["GIT_PLATFORM_DIFF"],
-        "src/shared/packages/pyforge-steward/tests/meta/test_steward_persona.py": _H["GIT_PLATFORM_DIFF"],
         "src/shared/packages/pyforge-steward/tests/unit/test_ci_status.py": _H["CI_STATUS_CONSUMERS"],
         "src/shared/packages/pyforge-steward/tests/unit/test_bootstrap.py": _H["BOOTSTRAP_INPUTS"],
         "src/shared/packages/pyforge-steward/tests/unit/test_bootstrap_setup.py": _H["BOOTSTRAP_INPUTS"],
@@ -2486,14 +2482,11 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             ("src/**", "scripts/**"),
             "the import-surface scan lists src/ and scripts/ from the root and reads every tracked text file there",
         ),
-        "src/shared/packages/pyforge-warden/tests/meta/test_portal_audit_start_get.py": _H["GIT_PLATFORM_DIFF"],
         "src/shared/packages/pyforge-warden/tests/meta/test_public_contract.py": (
             ("_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/contract.md",),
             "warden: planning_store.initiative_dir names warden's initiative folder at the root, where contract.md is "
             "read",
         ),
-        "src/shared/packages/pyforge-warden/tests/meta/test_skf_domain_skill.py": _H["SKF_SKILL_TREE"],
-        "src/shared/packages/pyforge-warden/tests/meta/test_station_persona.py": _H["GIT_PLATFORM_DIFF"],
     },
 }
 
@@ -2590,7 +2583,15 @@ def workflow_arrays(workflow_text: str) -> dict[str, list[str]]:
 
 def trigger_paths(workflow_text: str, event: str = "pull_request") -> list[str]:
     triggers = workflow_document(workflow_text)[True]
-    return list(triggers[event]["paths"])
+    block = triggers[event]
+    if isinstance(block, dict) and "paths" in block:
+        return list(block["paths"])
+    # Story 241.1: pull_request runs on every PR so the summary check reports; the old path list stays on push.
+    if event == "pull_request":
+        push = triggers.get("push")
+        if isinstance(push, dict) and "paths" in push:
+            return list(push["paths"])
+    raise KeyError(f"on.{event}.paths")
 
 
 def without_array_entry(workflow_text: str, output: str, entry: str) -> str:
@@ -2608,9 +2609,13 @@ def without_array_entry(workflow_text: str, output: str, entry: str) -> str:
 
 
 def without_trigger(workflow_text: str, glob: str) -> str:
-    """A copy of the workflow with one glob removed from ``on.pull_request.paths`` only."""
-    head, sep, tail = workflow_text.partition("  push:\n")
+    """A copy of the workflow with one glob removed from the remaining trigger path list."""
     needle = f"      - '{glob}'\n"
+    assert needle in workflow_text, f"mutation premise: {glob!r} is a trigger path"
+    # Story 241.1: pull_request has no paths; the list lives on push.
+    head, sep, tail = workflow_text.partition("  push:\n")
+    if needle in tail:
+        return head + sep + tail.replace(needle, "", 1)
     assert needle in head, f"mutation premise: {glob!r} is a pull_request path"
     return head.replace(needle, "", 1) + sep + tail
 
@@ -2830,6 +2835,11 @@ def test_every_job_but_the_fixed_rules_has_a_path_array(workflow_text: str) -> N
 
 
 def test_the_pull_request_and_push_path_lists_are_identical(workflow_text: str) -> None:
+    triggers = workflow_document(workflow_text)[True]
+    pull_request = triggers["pull_request"]
+    if pull_request in (None, {}) or (isinstance(pull_request, dict) and "paths" not in pull_request):
+        assert trigger_paths(workflow_text, "push")
+        return
     assert trigger_paths(workflow_text, "pull_request") == trigger_paths(workflow_text, "push")
 
 

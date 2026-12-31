@@ -2055,3 +2055,27 @@ So:
 The lead's design: the parts keep their headings; a file that cites a line of the old body is re-anchored in the same change; the change is a `retro(cfe):` commit with its CHANGELOG entry.
 
 Owner `spec-pyforge-mason`.
+
+## 2026-12-29 — Mason drops its finished CFE history checks
+
+This is mason's part of the 12 decisions in the steward Dream's entry of 2026-12-29, "Every gate sits behind a flag, and work that can wait runs after the merge". The operator said: "I do want every gate behind a swith -- my goal was to always have every feature / capability itself behind a feature flag -- and that includes CI, Gates and detectors".
+
+So:
+
+- **`mason_cfe_surface_check` goes.** It judges every commit in history that touches mason. The operator answered on 2026-12-29: "Remove only MASON-REQ-45 from MASON-CAP-7. Keep mason's seam tests."
+- **The CFE rebuild guard and its blocking CI step go.** The campaign it guarded closed in September.
+
+Owner `spec-pyforge-mason` (MASON-CAP-39; Epic 54).
+
+## 2026-12-30 — Mason Epic 54 moves forward
+
+This is mason's part of the eight decisions the operator approved on 2026-12-30, recorded on the steward Dream's entry of that date. Those decisions amend the 2026-12-29 parallel-work plan.
+
+So:
+
+- **Epic 54 no longer waits on steward Epic 245.** Finished CFE history checks go before gate switches.
+- **Story 54.1 does not wait on doctor Story 96.4.** The finished checks go in Wave 1.
+- **Epic 245 later puts the remaining seam tests behind one binary on/off gate switch.**
+- **The operator's 2026-12-29 answer still holds:** remove only MASON-REQ-45 from MASON-CAP-7, and keep mason's seam tests.
+
+Owner `spec-pyforge-mason` (MASON-CAP-39; Epic 54).

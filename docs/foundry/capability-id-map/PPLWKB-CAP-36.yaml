@@ -1,0 +1,10 @@
+handle: WHERE a team outgrows one machine, one chart shall install the service on
+  a cluster and spread its runs. (E11)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-pipeline-workbench CAP-36
+- spec-pyforge-pipeline-workbench:CAP-36
+- pyforge-pipeline-workbench:CAP-36
+ledger: pyforge-pipeline-workbench:CAP-36
+provenance: ''
+id: PPLWKB-CAP-36

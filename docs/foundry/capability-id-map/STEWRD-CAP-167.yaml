@@ -1,0 +1,11 @@
+handle: the estate's library and BMAD pins move on one policy-driven, measured, repeatable
+  path
+marker: (shipped 2026-10-17; extends CAP-5, CAP-9..17, CAP-21..25, CAP-37; works with
+  FR-14, FR-15 and spec-pyforge-doctor:CAP-66..:CAP-70)
+cited_as:
+- spec-pyforge-steward CAP-167
+- spec-pyforge-steward:CAP-167
+- pyforge-steward:CAP-167
+ledger: pyforge-steward:CAP-167
+provenance: spec-pyforge-steward CAP-167
+id: STEWRD-CAP-167

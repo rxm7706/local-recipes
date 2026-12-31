@@ -1,0 +1,9 @@
+handle: the ledger query answers done / running / next in one call
+marker: (shipped 2026-09-20)
+cited_as:
+- spec-pyforge-steward CAP-150
+- spec-pyforge-steward:CAP-150
+- pyforge-steward:CAP-150
+ledger: pyforge-steward:CAP-150
+provenance: spec-pyforge-steward CAP-150
+id: STEWRD-CAP-150

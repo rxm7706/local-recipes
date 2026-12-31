@@ -1,0 +1,10 @@
+handle: full-inventory audit
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-32
+- spec-pyforge-marshal:CAP-32
+- pyforge-marshal:CAP-32
+- spec-artifact-chain-reconciliation CAP-8
+ledger: pyforge-marshal:CAP-32
+provenance: spec-artifact-chain-reconciliation CAP-8
+id: MARSHL-CAP-32

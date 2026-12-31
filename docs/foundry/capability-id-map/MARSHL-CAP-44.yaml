@@ -1,0 +1,10 @@
+handle: Every live caller follows the shim retirement
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-44
+- spec-pyforge-marshal:CAP-44
+- pyforge-marshal:CAP-44
+- spec-bmad-611-era-alignment CAP-12
+ledger: pyforge-marshal:CAP-44
+provenance: spec-bmad-611-era-alignment CAP-12
+id: MARSHL-CAP-44

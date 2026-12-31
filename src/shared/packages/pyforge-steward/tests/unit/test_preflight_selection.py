@@ -84,7 +84,7 @@ LINT = {
     "steward-share-tree-test",
     "scribe-plane-and-portal-test",
 }
-SPEC_ALWAYS_ON = {"detectors-ci", "pyforge-doctor-scripts-test", "docs-map-render-test", "docs-gen-test"}
+SPEC_ALWAYS_ON = {"detectors-ci", "pyforge-doctor-scripts-test"}
 # Story 157.2: the full preflight's blocking prove-rows lane has no CI counterpart (it needs the station environments).
 ALWAYS_ON_SINCE_SPEC = {
     "pyforge-doctor-aggregate-scripts-test",
@@ -136,7 +136,7 @@ def gates_of(chosen: set[str]) -> set[str]:
     return {f"pyforge-{s}-coverage-gate" for s in STATIONS if f"pyforge-{s}-test" in chosen}
 
 
-NO_CI_COUNTERPART = {"docs-map-render-test", "docs-gen-test", "preflight-prove-rows"}
+NO_CI_COUNTERPART = {"preflight-prove-rows"}
 # Herald Story 45.1, carried to the live half by Story 124.2: herald-live-test runs docs-site-install, then herald's
 # live-tree half (its built-site tests build Astro), so a herald live job that fires runs the install too.
 HERALD_JOB_INSTALL = {"docs-site-install"}
@@ -402,10 +402,10 @@ def test_marshal_selection_journals_the_workflow_and_rule_that_skipped_each_lane
         skipped[gate("warden")]["workflow"] == "pyforge-station-tests.yml"
     )  # Story 117.2: the gate rides its suite's job
     assert skipped["test-ci-meta"]["workflow"] == "cfe-regression-net.yml"
-    assert "on.pull_request.paths" in skipped["test-ci-meta"]["rule"]
+    assert "needs.changes.outputs.run" in skipped["test-ci-meta"]["rule"]
     assert skipped[KIT_PACKAGE]["workflow"] == "pyforge-station-tests.yml"
-    assert {e["lane"] for e in journal["selected"]} >= {"docs-map-render-test", "docs-gen-test"}
-    assert "no CI counterpart" in next(e for e in journal["selected"] if e["lane"] == "docs-gen-test")["reason"]
+    assert {e["lane"] for e in journal["selected"]} >= {"detectors-ci", "pyforge-doctor-scripts-test"}
+    assert "no CI counterpart" in next(e for e in journal["selected"] if e["lane"] == "preflight-prove-rows")["reason"]
 
 
 def test_pixi_toml_triggers_lint_and_station_lanes_not_pages(tmp_path: Path) -> None:
@@ -532,9 +532,15 @@ def _oracle_match(pattern: list[str], segments: list[str]) -> bool:
     )
 
 
-def _oracle_fires(repo: Path, workflow: str, changed: list[str]) -> bool:
+def _oracle_fires(repo: Path, workflow: str, changed: list[str], tmp_path: Path | None = None) -> bool:
     data = yaml.safe_load((repo / ".github" / "workflows" / workflow).read_text(encoding="utf-8"))
     paths = data[True]["pull_request"]
+    jobs = data.get("jobs") or {}
+    if (not paths or "paths" not in paths) and "changes" in jobs and tmp_path is not None:
+        outputs = _oracle_outputs(repo, workflow, tmp_path)
+        if "run" in outputs:
+            return outputs.get("run") == "true"
+        return True
     if not paths or "paths" not in paths:
         return True
     return any(_oracle_match(p.split("/"), c.split("/")) for p in paths["paths"] for c in changed)
@@ -622,17 +628,17 @@ def oracle_selection(repo: Path, tmp_path: Path) -> set[str]:
         "scripts-lib-test",
         "pyforge-deps-test",
     }  # no paths filter
-    if _oracle_fires(repo, "cfe-regression-net.yml", changed):
+    if _oracle_fires(repo, "cfe-regression-net.yml", changed, tmp_path):
         chosen.add("test-ci-meta")  # Story 117.8 (ruling D1): the PR runs the CFE meta lane; the full net runs on main
     if _oracle_main_push_fires(repo, "cfe-regression-net.yml", changed):
         chosen.add("test-ci")  # Story 117.48: the full net's twin runs when the push to main that merges the diff would
-    if _oracle_fires(repo, "platform-ci.yml", changed):
+    if _oracle_fires(repo, "platform-ci.yml", changed, tmp_path):
         # Story 153.2: the registry names this lane the twin of the `checks` and `test` jobs, which run on every pull
         # request the workflow fires for while no pause is set.
         chosen.add(PLATFORM_TWIN)
-    if _oracle_fires(repo, "pages.yml", changed):
+    if _oracle_fires(repo, "pages.yml", changed, tmp_path):
         chosen |= DOCS_SITE_VALIDATE | PAGES_CHECK_LEAVES
-    if _oracle_fires(repo, "pyforge-station-tests.yml", changed):
+    if _oracle_fires(repo, "pyforge-station-tests.yml", changed, tmp_path):
         out = _oracle_outputs(repo, "pyforge-station-tests.yml", tmp_path)
         for key, lane in [*KERNEL_HALVES, *((s, suite(s)) for s in STATIONS)]:
             if out.get(key) == "true":
@@ -643,7 +649,7 @@ def oracle_selection(repo: Path, tmp_path: Path) -> set[str]:
             if out.get(f"{s}_live") == "true":
                 chosen.add(live(s))
     chosen |= gates_of(chosen)  # Story 117.2: the gate step is in the station job; it fires with the suite
-    if _oracle_fires(repo, "pyforge-station-tests.yml", changed):
+    if _oracle_fires(repo, "pyforge-station-tests.yml", changed, tmp_path):
         chosen |= _spurious_lint_tasks_from_station_tests_changes(repo)
     return chosen
 
@@ -717,7 +723,7 @@ def test_unrecognised_paths_ignore_runs_that_workflows_lane_and_names_the_rule(t
     repo = make_repo(
         tmp_path,
         {"docs/dreams/a-dream.md": "# dream\n"},
-        edits=[("cfe-regression-net.yml", "  pull_request:\n    paths:\n", "  pull_request:\n    paths-ignore:\n")],
+        edits=[("cfe-regression-net.yml", "  pull_request:\n", "  pull_request:\n    paths-ignore:\n      - '**'\n")],
     )
     selection = select(repo)
     assert "test-ci-meta" in selected_tasks(selection)
@@ -1189,7 +1195,7 @@ def test_a_single_station_diff_does_not_select_the_platform_ci_twin(tmp_path: Pa
     twin = verdict(select(repo), PLATFORM_TWIN)
     assert not twin.selected
     assert twin.workflow == "platform-ci.yml"
-    assert "on.pull_request.paths" in twin.rule
+    assert "needs.changes.outputs.run" in twin.rule
 
 
 def test_a_registry_whose_platform_rows_name_no_twin_selects_no_twin_lane(tmp_path: Path) -> None:
@@ -1526,8 +1532,15 @@ def test_a_skill_edit_selects_the_cfe_net_and_a_planted_harness_filter_does_not(
     assert "test-ci-meta" in selected_tasks(select(make_repo(tmp_path / "real", files)))
     text = (REPO_ROOT / ".github" / "workflows" / "cfe-regression-net.yml").read_text(encoding="utf-8")
     edit = ("cfe-regression-net.yml", ".agents/skills/conda-forge-expert/**", ".claude/skills/conda-forge-expert/**")
-    assert text.count(edit[1]) == 2  # on.pull_request and on.push
-    planted = make_repo(tmp_path / "planted", files, edits=[edit, edit])
+    assert text.count(edit[1]) == 1  # on.push; pull_request always starts (Story 241.1)
+    planted = make_repo(
+        tmp_path / "planted",
+        files,
+        edits=[
+            edit,
+            ("cfe-regression-net.yml", ".agents/skills/conda-forge-expert \\", ".claude/skills/conda-forge-expert \\"),
+        ],
+    )
     assert "test-ci-meta" not in selected_tasks(select(planted))
 
 

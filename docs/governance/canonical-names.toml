@@ -1,6 +1,6 @@
 # The names the estate spells one way. `scripts/canonical_names_check.py` fails on a ruled-out term in a tracked file.
-# A term joins this file only with the operator's ruling, quoted in [rulings]. BMAD v6 skill names and planning paths
-# are not judged yet: they need line-by-line review before the living files hold none.
+# A term joins this file only with the operator's ruling, quoted in [rulings]. Steward Story 246.1 folds the eight
+# BMAD v6 skill names into this file; planning paths stay with the v6 planning-path check.
 
 [rulings]
 product = "Pipeline Workbench (Recommended)"
@@ -163,3 +163,34 @@ id = "marshal-verb"
 state_only = true
 pattern = 'factory spin(?![a-z])|marshal spin(?![a-z])|MRS-SPIN-[0-9]+|`spin(?=[` ])|dispatch/spin(?![a-z])'
 use = "marshal factory loop (parked, MRS-LOOP-019); marshal factory dispatch runs a Story"
+
+# The eight BMAD v6 skill names Story 246.1 folds in: bmad-build-auto, bmad-dev-auto,
+# bmad-quick-dev, bmad-sprint-planning, bmad-create-epics-and-stories, bmad-create-story,
+# bmad-spec, bmad-architecture.
+[[term]]
+id = "bmad-v6-skill-name"
+state_only = true
+pattern = '(?<![\w-])bmad-(?:build-auto|dev-auto|quick-dev|sprint-planning|create-epics-and-stories|create-story|spec(?![\w-])|architecture(?![\w-]))'
+use = "the BMAD v7 skill names (bmad-agent-dev, bmad-agent-po, and the other v7 personas)"
+exempt = [
+    "src/",
+    "scripts/",
+    "tests/",
+    "_bmad/",
+    "_bmad-output/",
+    ".github/",
+    ".claude/",
+    "presentations/",
+    "docs/foundry/",
+    "docs/reference/agent-instruction-notes.md",
+    "evals/",
+    "pixi.toml",
+    ".agents/skills/bmad-loop-",
+    ".agents/skills/conda-forge-expert/tests/",
+    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/init.py",
+    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/status.py",
+    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/scope.py",
+    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py",
+    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/refresh.py",
+    "scripts/promote_sprint_status.py",
+]

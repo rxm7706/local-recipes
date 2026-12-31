@@ -1,0 +1,37 @@
+[[entry]]
+id = 1
+type = "story"
+title = "the instructions describe the CI merge gate"
+description = "AGENTS.md, the invariants card and the preflight how-to pages describe the CI merge gate and the local preflight switch."
+verify = "gate: the merge bar names green required CI checks; switch: the switch is named"
+covers = ["SCRIBE-CAP-52"]
+after = []
+hitl = false
+risk = "medium"
+notes = ["needs: steward:241.3", "needs: steward:241.4"]
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "team memory matches the CI merge gate"
+description = "Team memory corrects the skip-denial and auto-merge records and records the amendments to rulings D2 and D3."
+verify = "skip: it states that no hook denies the skip; auto: it states that auto-merge is on"
+covers = ["SCRIBE-CAP-52"]
+after = [1]
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "the instructions name the gate switches"
+description = "AGENTS.md and the invariants card say that each gate sits behind a binary on/off switch and that workflow triggers decide when work runs."
+verify = "flags: the gate switches are described; triggers: the workflow triggers are named"
+covers = ["SCRIBE-CAP-52"]
+after = [1]
+hitl = false
+risk = "medium"
+notes = ["needs: doctor:96.4"]
+refine = true

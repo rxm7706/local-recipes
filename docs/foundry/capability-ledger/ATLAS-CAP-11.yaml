@@ -1,0 +1,7 @@
+id: ATLAS-CAP-11
+spec: pyforge-atlas
+station: pyforge-atlas
+heading: bad data halts before it persists
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
+mode: rebuild
+state: planned

@@ -1,0 +1,10 @@
+handle: WHEN a person opens a project's page, the console shall describe its pipelines,
+  parameters and datasets from stored facts. (E28)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-pipeline-workbench CAP-27
+- spec-pyforge-pipeline-workbench:CAP-27
+- pyforge-pipeline-workbench:CAP-27
+ledger: pyforge-pipeline-workbench:CAP-27
+provenance: ''
+id: PPLWKB-CAP-27

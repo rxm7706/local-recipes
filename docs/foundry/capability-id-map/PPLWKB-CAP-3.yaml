@@ -1,0 +1,10 @@
+handle: IF a caller holds no grant on a project, THEN the service shall refuse every
+  act by every way in. (E22, INV-7, INV-8)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-pipeline-workbench CAP-3
+- spec-pyforge-pipeline-workbench:CAP-3
+- pyforge-pipeline-workbench:CAP-3
+ledger: pyforge-pipeline-workbench:CAP-3
+provenance: ''
+id: PPLWKB-CAP-3

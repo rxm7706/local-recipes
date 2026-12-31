@@ -57,12 +57,6 @@ def test_module_error_from_the_child_is_could_not_run(monkeypatch: pytest.Monkey
     assert lines[0].startswith("[bmad-estate] could-not-run")
 
 
-def test_committed_catalog_matches_its_sources() -> None:
-    pytest.importorskip("pyforge.scribe", reason="the scribe package is not installed in this environment")
-    proc = subprocess.run([sys.executable, str(SCRIPT)], capture_output=True, text=True, check=False)
-    assert proc.returncode == 0, proc.stdout + proc.stderr
-    assert "ok -- the catalog matches its sources" in proc.stdout
-
 
 def test_missing_sources_are_could_not_run_never_green(tmp_path: Path) -> None:
     pytest.importorskip("pyforge.scribe", reason="the scribe package is not installed in this environment")

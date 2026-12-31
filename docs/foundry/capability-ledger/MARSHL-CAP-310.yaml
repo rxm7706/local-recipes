@@ -1,0 +1,11 @@
+id: MARSHL-CAP-310
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: marshal's rules for a build session are overrides and gates, never edits
+  to the installed skill
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: B-only
+note: built 2026-12-12 by Story 139.9 (done on the execution branch), so modes.md
+  rule 10 replaces rule 7 in the landing change; Story 139.29 (done on the execution
+  branch) makes `marshal gate evaluate --story` read the ticket's plan, resolving
+  the story as the launch does

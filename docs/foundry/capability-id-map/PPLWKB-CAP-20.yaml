@@ -1,0 +1,10 @@
+handle: WHEN a person replays a finished run, the service shall start it from the
+  same ingredients and compare every output. (E07)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-pipeline-workbench CAP-20
+- spec-pyforge-pipeline-workbench:CAP-20
+- pyforge-pipeline-workbench:CAP-20
+ledger: pyforge-pipeline-workbench:CAP-20
+provenance: ''
+id: PPLWKB-CAP-20

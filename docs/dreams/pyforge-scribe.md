@@ -2246,3 +2246,53 @@ So:
 Out of scope: moving the knowledge packs; rewriting dated records.
 
 Owner `spec-pyforge-scribe` (SCRIBE-CAP-51; Epic 71).
+
+## 2026-12-29 — Scribe's instructions and stores follow parallel work
+
+This is scribe's part of the one effort that the steward Dream's entry of 2026-12-29, "Planning and building run in parallel without constant merge conflicts", leads. That entry holds the operator's 23 decisions. The operator said: "we also need agents to be able to turn off local preflight".
+
+So:
+
+- **The instructions name the new merge gate (Phase 1).** `AGENTS.md`, the invariants card and the preflight how-to say that CI holds the merge gate and that local preflight is the agent's choice. Only affected rules change, and the `bmad:context` markers stay. Epic 72.
+- **Team memory matches the live settings (Phase 1).** The record that claims a denial of `PYFORGE_PREFLIGHT_SKIP=1` and the record that says auto-merge is off are corrected, and the amendments to rulings D2 and D3 are recorded. Epic 72.
+- **Scribe's own stores run in parallel (Phases 2 to 5).** Each test session has its own database, SKF anchors resolve by symbol, memory hubs are derived from their records, projections come from one source, recall falls back to the primary checkout's graph, and the serial-landing and serial-planning records are superseded. Epic 73.
+
+Out of scope: rewriting the guard set; editing vendored BMAD scripts.
+
+Owner `spec-pyforge-scribe` (SCRIBE-CAP-52 and SCRIBE-CAP-53; Epics 72 and 73).
+
+## 2026-12-29 — Scribe renders the estate catalog on demand and re-anchors skills after the merge
+
+This is scribe's part of the 12 decisions in the steward Dream's entry of 2026-12-29, "Every gate sits behind a flag, and work that can wait runs after the merge". The operator said: "we should also what can move to github CI - after a merge to main ... we should be able to again control this with a feature flag - do it at PR time, or only after merge to main".
+
+So:
+
+- **The Phase 1 instructions describe gate flags.** Epic 72.
+- **The BMAD estate catalog is rendered on demand and post-merge.** Epic 73.
+- **SKF re-anchoring runs post-merge,** and team-memory hubs and currency narrow. Epic 73.
+
+Owner `spec-pyforge-scribe` (SCRIBE-CAP-52 and SCRIBE-CAP-53; Epics 72 and 73).
+
+## 2026-12-30 — Scribe Epic 72 waits only where its text depends on the gate design
+
+This is scribe's part of the eight decisions the operator approved on 2026-12-30, recorded on the steward Dream's entry of that date. Those decisions amend the 2026-12-29 parallel-work plan.
+
+So:
+
+- **Story 72.1 describes the CI merge gate and the local preflight switch without waiting on the gate reader.** It starts in Wave 1.
+- **Story 72.3 carries the text that names the gate switch, and waits on rewritten doctor Story 96.4.** The instructions say each gate sits behind a binary on/off switch read from `main`, and that workflow triggers decide when work runs.
+- **Story 72.2 records the eight decisions of 2026-12-30** beside the earlier parallel-work rulings. It follows 72.1 and does not wait on 96.4.
+
+Owner `spec-pyforge-scribe` (SCRIBE-CAP-52; Epic 72).
+
+## 2026-12-30 — Story 72.1 waits on steward Stories 241.3 and 241.4
+
+The operator decided on 2026-12-30: scribe Story 72.1 moves to after steward Stories 241.3 and 241.4 land, because its text would otherwise describe unbuilt behavior as current.
+
+So:
+
+- **Story 72.1 waits on steward Stories 241.3 and 241.4.** It leaves Wave 1 and starts after 241.4 in Wave 3.
+- **Story 72.2 still follows 72.1.** It starts after 241.4 in Wave 3 and does not wait on 96.4.
+- **Story 72.3 still follows 72.1 and waits on doctor Story 96.4.**
+
+Owner `spec-pyforge-scribe` (SCRIBE-CAP-52; Epic 72).

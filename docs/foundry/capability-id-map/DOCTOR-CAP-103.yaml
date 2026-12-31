@@ -1,0 +1,9 @@
+handle: a burn-down story reads done only after its independent audit is written
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-pyforge-doctor CAP-103
+- spec-pyforge-doctor:CAP-103
+- pyforge-doctor:CAP-103
+ledger: pyforge-doctor:CAP-103
+provenance: ''
+id: DOCTOR-CAP-103

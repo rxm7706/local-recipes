@@ -1,0 +1,12 @@
+handle: a dependency on another station's story holds a ticket back
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-pyforge-marshal CAP-308
+- spec-pyforge-marshal:CAP-308
+- pyforge-marshal:CAP-308
+ledger: pyforge-marshal:CAP-308
+provenance: Dream entry 2026-12-06 (Marshal runs on the ticket tree); operator ruling
+  (e) of 2026-12-06 and the rehearsal finding that one store for eight stations cannot
+  write such a dependency as `after` (docs/dreams/pyforge-steward.md); works with
+  CAP-187 and CAP-307; Epic 139, Story 139.5
+id: MARSHL-CAP-308

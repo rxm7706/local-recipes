@@ -1,0 +1,10 @@
+handle: backlog-intake check. SPLIT OUT 2026-08-21 — no longer part of this Spec
+marker: (retired 2026-08-21)
+cited_as:
+- spec-pyforge-doctor CAP-33
+- spec-pyforge-doctor:CAP-33
+- pyforge-doctor:CAP-33
+- spec-deferred-work-resolution-sweep CAP-8
+ledger: pyforge-doctor:CAP-33
+provenance: spec-deferred-work-resolution-sweep CAP-8
+id: DOCTOR-CAP-33

@@ -1,0 +1,12 @@
+handle: the query-plane estate source has a producer
+marker: '(ready 2026-10-18; reads spec-pyforge-unifying-strategy:CAP-19, the `query_plane_estate`
+  cache; deferred 2026-10-18 by operator ruling and kept deferred 2026-11-01: Story
+  36.3 waits on a steward export through `pyforge.core.station_port` that no steward
+  story owns yet, `DW-steward-egm-2026-11-1`)'
+cited_as:
+- spec-pyforge-atlas CAP-68
+- spec-pyforge-atlas:CAP-68
+- pyforge-atlas:CAP-68
+ledger: pyforge-atlas:CAP-68
+provenance: spec-pyforge-atlas CAP-68
+id: ATLAS-CAP-68

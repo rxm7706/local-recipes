@@ -1,0 +1,7 @@
+id: DOCTOR-CAP-98
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: the platform's policy suite is judged by Doctor, not by the platform
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

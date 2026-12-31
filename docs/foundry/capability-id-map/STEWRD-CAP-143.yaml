@@ -1,0 +1,10 @@
+handle: quarantine (no auto-link)
+marker: (shipped 2026-09-15)
+cited_as:
+- spec-pyforge-steward CAP-143
+- spec-pyforge-steward:CAP-143
+- pyforge-steward:CAP-143
+- spec-work-passports-dated-extracts CAP-5
+ledger: pyforge-steward:CAP-143
+provenance: spec-work-passports-dated-extracts CAP-5
+id: STEWRD-CAP-143

@@ -1,0 +1,10 @@
+handle: the placeholder scan flags every unfilled image slot, both spellings
+marker: (shipped 2026-09-10)
+cited_as:
+- spec-pyforge-herald CAP-27
+- spec-pyforge-herald:CAP-27
+- pyforge-herald:CAP-27
+- spec-deck-visual-qa CAP-2
+ledger: pyforge-herald:CAP-27
+provenance: spec-deck-visual-qa CAP-2
+id: HERALD-CAP-27

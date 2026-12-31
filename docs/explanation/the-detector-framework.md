@@ -5,7 +5,7 @@ sources:
   - docs/reference/judgement-vocabulary.md
   - archive/docs/dreams/fidelity-enforcement.md
   - docs/governance/guild-roster.json
-verified: 2026-12-27
+verified: 2026-12-30
 ---
 
 # The Detector Framework
@@ -18,7 +18,7 @@ For the `pyforge doctor` CLI itself, see [How to diagnose with doctor](../how-to
 
 ## Dynamic Registry Discovery
 
-Unlike many systems that maintain a hand-authored list of checks, PyForge's `scripts/detectors.py` registry is derived from the filesystem.
+Unlike many systems that maintain a hand-authored list of checks, PyForge's `scripts/detectors.py` registry is derived from the filesystem. While `pyforge.steward.narrowed_gates` is on, discovery skips the three duplicate or finished checks Story 246.1 folded or retired: `platform_ci_test_requirements_check`, `cap_citation_check` and `older_skill_name_check`.
 
 *Why?* A hand-written list almost always omits exactly the newest addition. On 2026-07-31 this repo had three registries of its own detectors and no two agreed. So the registry scans `scripts/*_check.py` and `docs/dashboard/check_*.py` (plus `scripts/ci_surface_gates.py`, a detector named outside the pattern, since steward Story 99.1), reads each file's `DETECTOR = {"scope": ...}` declaration with `ast` (never by importing — a detector's module body may open files or shell out), and fails on its own gaps.
 

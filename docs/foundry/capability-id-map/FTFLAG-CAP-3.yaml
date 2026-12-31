@@ -1,0 +1,9 @@
+handle: dispatch refuses before the session, not after.
+marker: ''
+cited_as:
+- spec-feature-flag-governance CAP-3
+- spec-feature-flag-governance:CAP-3
+- feature-flag-governance:CAP-3
+ledger: feature-flag-governance:CAP-3
+provenance: ''
+id: FTFLAG-CAP-3

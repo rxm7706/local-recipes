@@ -1,0 +1,10 @@
+handle: the supervisor checkpoints idle uncommitted changes as a local-only commit
+marker: (shipped 2026-09-11)
+cited_as:
+- spec-pyforge-marshal CAP-145
+- spec-pyforge-marshal:CAP-145
+- pyforge-marshal:CAP-145
+- spec-marshal-launch-environment-integrity CAP-2
+ledger: pyforge-marshal:CAP-145
+provenance: spec-marshal-launch-environment-integrity CAP-2
+id: MARSHL-CAP-145

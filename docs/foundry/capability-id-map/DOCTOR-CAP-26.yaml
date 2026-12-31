@@ -1,0 +1,10 @@
+handle: due-for-verification selection
+marker: (shipped 2026-10-03)
+cited_as:
+- spec-pyforge-doctor CAP-26
+- spec-pyforge-doctor:CAP-26
+- pyforge-doctor:CAP-26
+- spec-deferred-work-resolution-sweep CAP-1
+ledger: pyforge-doctor:CAP-26
+provenance: spec-deferred-work-resolution-sweep CAP-1
+id: DOCTOR-CAP-26

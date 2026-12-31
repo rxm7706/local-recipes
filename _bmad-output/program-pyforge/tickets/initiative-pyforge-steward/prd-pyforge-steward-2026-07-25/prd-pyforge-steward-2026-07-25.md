@@ -2,7 +2,7 @@
 fr-derivation-from: "2026-09-17"
 title: Steward (pyforge-steward)
 created: 2026-07-25
-updated: "2026-12-29"   # AMENDED 2026-12-29 (UNIFY-CAP-22, canopy:FR-53; see § Currency reconciliation — 2026-12-29 (UNIFY-CAP-22, canopy:FR-53)). Prior "2026-12-27"   # AMENDED 2026-12-27 (STEWRD-CAP-217, FR-91 to FR-98, Epic 211; the Spec unit pyforge-machine-setup joins; see § Currency reconciliation — 2026-12-27 (one checkout on three systems)). Prior "2026-12-26"   # AMENDED 2026-12-26 (one Constraints line's status on the shared page; no FR; see § Currency reconciliation — 2026-12-26 (the shared page's dispatch rules)). Prior "2026-12-25"   # AMENDED 2026-12-25 (one Constraints line on the shared page; no FR; see § Currency reconciliation — 2026-12-25 (the shared page's raised bar)). Prior "2026-12-25"   # AMENDED 2026-12-25 (the Spec unit pyforge-knowledge-packs moves to scribe; no FR; see § Currency reconciliation — 2026-12-25 (the pyforge-knowledge-packs unit moves to scribe)). Prior "2026-12-25"   # AMENDED 2026-12-25 (one pattern for products; five Constraints lines; no FR; see § Currency reconciliation — 2026-12-25 (the pattern for products)). Prior "2026-12-25"   # AMENDED 2026-12-25 (the Spec unit pyforge-knowledge-packs joins; no FR; see § Currency reconciliation — 2026-12-25 (the pyforge-knowledge-packs Spec unit)). Prior "2026-12-25"   # AMENDED 2026-12-25 (STEWRD-CAP-216 minted; FR-90 registered; see § Currency reconciliation — 2026-12-25 (knowledge packs)). Prior "2026-12-25"   # AMENDED 2026-12-25 (STEWRD-CAP-16 is retired by the operator's word: the customization line of § 4a follows it; no FR registered, renumbered or removed, no AD moves; the section of this date)
+updated: "2026-12-30"   # AMENDED 2026-12-30 (STEWRD-CAP-222, STEWRD-CAP-224; see § Currency reconciliation — 2026-12-30 (parallel-work amendments)). Prior "2026-12-29"   # AMENDED 2026-12-29 (STEWRD-CAP-218, STEWRD-CAP-219, STEWRD-CAP-220, STEWRD-CAP-221, STEWRD-CAP-222, STEWRD-CAP-223, STEWRD-CAP-224; see § Currency reconciliation — 2026-12-29 (gate flags)). Prior "2026-12-29"   # AMENDED 2026-12-29 (STEWRD-CAP-218, STEWRD-CAP-219, STEWRD-CAP-220, STEWRD-CAP-221; see § Currency reconciliation — 2026-12-29 (parallel work)). Prior "2026-12-29"   # AMENDED 2026-12-29 (UNIFY-CAP-22, canopy:FR-53; see § Currency reconciliation — 2026-12-29 (UNIFY-CAP-22, canopy:FR-53)). Prior "2026-12-27"   # AMENDED 2026-12-27 (STEWRD-CAP-217, FR-91 to FR-98, Epic 211; the Spec unit pyforge-machine-setup joins; see § Currency reconciliation — 2026-12-27 (one checkout on three systems)). Prior "2026-12-26"   # AMENDED 2026-12-26 (one Constraints line's status on the shared page; no FR; see § Currency reconciliation — 2026-12-26 (the shared page's dispatch rules)). Prior "2026-12-25"   # AMENDED 2026-12-25 (one Constraints line on the shared page; no FR; see § Currency reconciliation — 2026-12-25 (the shared page's raised bar)). Prior "2026-12-25"   # AMENDED 2026-12-25 (the Spec unit pyforge-knowledge-packs moves to scribe; no FR; see § Currency reconciliation — 2026-12-25 (the pyforge-knowledge-packs unit moves to scribe)). Prior "2026-12-25"   # AMENDED 2026-12-25 (one pattern for products; five Constraints lines; no FR; see § Currency reconciliation — 2026-12-25 (the pattern for products)). Prior "2026-12-25"   # AMENDED 2026-12-25 (the Spec unit pyforge-knowledge-packs joins; no FR; see § Currency reconciliation — 2026-12-25 (the pyforge-knowledge-packs Spec unit)). Prior "2026-12-25"   # AMENDED 2026-12-25 (STEWRD-CAP-216 minted; FR-90 registered; see § Currency reconciliation — 2026-12-25 (knowledge packs)). Prior "2026-12-25"   # AMENDED 2026-12-25 (STEWRD-CAP-16 is retired by the operator's word: the customization line of § 4a follows it; no FR registered, renumbered or removed, no AD moves; the section of this date)
 # 2026-12-22  # AMENDED 2026-12-22 (BMAD v7.3.0: STEWRD-CAP-209 and STEWRD-CAP-210, FR-77 and FR-78, Epic 170; the section of this date)
 # 2026-12-06  # AMENDED 2026-12-06 (spec-pyforge-steward gained nine capabilities that day for steward's part of the move to BMAD v7, from the station Dream's entry of that day, "Steward's part of the move to BMAD v7 is decomposed", and the operator's rulings (a) to (k)): FR-65 to FR-73 registered, one per capability; no FR renumbered or removed, no AD moves. See § Currency reconciliation — 2026-12-06 (the move to BMAD v7). Prior "2026-12-04"
 # 2026-12-04  # AMENDED 2026-12-04 (spec -> PRD for CAP-5 as the operator's ruling of that day amends it, "increase limit to 3 gb"; steward Story 163.1): FR-34 cites CAP-5's bound by reference, so no FR moves. See § Currency reconciliation — 2026-12-04 (CAP-5's bound is 3 GiB). Prior "2026-12-03"
@@ -2361,7 +2361,7 @@ run's id, and a green full run with no readable report posts nothing; `receipt p
 a run id, and one whose run id names no green full journal run on that SHA with the lane green. The shape is no secret:
 it stops an agent's hand-made status and a stale or copied receipt, not a person with the token, nor a session that
 writes the journal and a record by hand; both routes stay instruction-only. Story 157.2 built these clauses in PR #2469 and
-Story 157.3 in the Phase 3b PR, and STEWRD-CAP-159's tags dropped with them (rulings D46, D71 and D83).)
+Story 157.3 in the Phase 3b PR, and STEWRD-CAP-159's tags dropped with them (rulings D46, D71 and D83).) (Amended 2026-12-29, Epic 241, cards 1 to 3 of the parallel-work plan, which amend rulings D2 and D3:) once Epic 241 lands, CI no longer requires the `pyforge/preflight-full` receipt, which a full green run still posts as optional evidence; `PYFORGE_PREFLIGHT=off|touched|full` is the pre-push switch, `touched` by default, and `PYFORGE_PREFLIGHT_SKIP=1` stays as an alias of `off`; a lane's green result is reused while that lane's inputs are unchanged; and a receipt no longer requires the head to contain the tip of `main`.
 
 **ONE kernel FR space now FR-1..FR-32** (FR-33 = next free id; the `canopy:`, `suite:` and other
 prefixed satellite FR spaces are unchanged).
@@ -3420,6 +3420,8 @@ A caller can ask any station verb that prints JSON for it with either `--json` o
 
 #### FR-60: A fixed row's test is proved to fail without its fix ← STEWRD-CAP-186
 
+*(Amended 2026-12-29, decision 5:)* once Story 241.2 lands, prove-rows proves a fixed row by reverting its whole fix in its own files, behind its gate flag.
+
 A reviewer or a burn-down session can run `steward preflight prove-row <DW-id>` on a deferred-work row resolved as
 `fixed:` and learn whether its named test node actually tests the fix: the verb reverts the fix's hunks in a scratch
 worktree, runs the node in the row's station environment, restores them and runs it again, and also runs the node on
@@ -4217,3 +4219,27 @@ Ubuntu, macOS and Windows each ship their own copies, in their own versions. **C
 *Chain-currency cascade (spec -> PRD).* 2026-12-29: the initiative memlog minted UNIFY-CAP-22 from the unifying-strategy Dream entry of 2026-12-27, with UNIFY-REQ-1 to UNIFY-REQ-4. Epic 240 carries them. canopy:FR-53 registered. No FR renumbered or removed. No AD moves.
 
 **Content changed:** canopy:FR-53 added; this section; `updated:`. The section 12 table now names UNIFY-CAP-22 with canopy:FR-53.
+
+## Currency reconciliation — 2026-12-29 (parallel work)
+
+*Chain-currency cascade (spec -> PRD).* The initiative memlog minted STEWRD-CAP-218, STEWRD-CAP-219, STEWRD-CAP-220, STEWRD-CAP-221 on 2026-12-29 for the parallel-work effort. The lines minted no requirement line and no FR. STEWRD-CAP-218 (Epic 241): A pull request whose CI checks are green merges without a local full preflight, and a resolved conflict reruns only the preflight lanes it changed. STEWRD-CAP-219 (Epic 242): Four full preflights run at once on one machine and all pass. STEWRD-CAP-220 (Epic 243): Two branches that change unrelated capabilities, tests or CI jobs touch different registry files. STEWRD-CAP-221 (Epic 244): Parallel mints on one station conflict only in files the sync command resolves, and the acceptance run shows the effort's goal met.
+
+**FR space:** no FR registered. FR-32 (STEWRD-CAP-159) gains the amendment note of 2026-12-29.
+
+**Content changed:** FR-32's amendment note, this section and `updated:`. No FR is added, renumbered or removed.
+
+## Currency reconciliation — 2026-12-29 (gate flags)
+
+*Chain-currency cascade (spec -> PRD).* The initiative memlog recorded the 12 decisions of 2026-12-29 on gate flags, post-merge work and deferred reviews. No FR was minted. STEWRD-CAP-218 (Epic 241, flag pyforge.steward.gate.detectors_sweep): A pull request whose CI checks are green merges without a local full preflight, and a resolved conflict reruns only the preflight lanes it changed. STEWRD-CAP-219 (Epic 242, flag pyforge.steward.parallel_preflight): Four full preflights run at once on one machine and all pass. STEWRD-CAP-220 (Epic 243, flag pyforge.steward.derived_registries): Two branches that change unrelated capabilities, tests or CI jobs touch different registry files. STEWRD-CAP-221 (Epic 244, flag pyforge.steward.split_planning_records): Parallel mints on one station conflict only in files the sync command resolves, and the acceptance run shows the effort's goal met. STEWRD-CAP-222 (Epic 245, flag pyforge.steward.gate_flags): The operator turns any gate on or off, or moves it after the merge, with one flag. STEWRD-CAP-223 (Epic 246, flag pyforge.steward.narrowed_gates): Each rule has one check, and each check judges only what it needs. STEWRD-CAP-224 (Epic 247, flag pyforge.steward.post_merge_bookkeeping): Work that can wait runs on main after the merge, and one workflow writes the state it produces.
+
+**FR space:** no FR registered. FR-60 (STEWRD-CAP-186) gains the amendment note of 2026-12-29.
+
+**Content changed:** this section and `updated:`.
+
+## Currency reconciliation — 2026-12-30 (parallel-work amendments)
+
+*Chain-currency cascade (spec -> PRD).* The initiative memlog recorded the eight decisions of 2026-12-30. No FR was minted. STEWRD-CAP-222 (Epic 245): The operator turns any gate on or off with one switch read from main. STEWRD-CAP-224 (Epic 247): Work that can wait runs on main after the merge, and the done mark stays on the landing path. STEWRD-CAP-220 (Epic 243) and STEWRD-CAP-223 (Epic 246) gain Stories.
+
+**FR space:** no FR registered.
+
+**Content changed:** this section and `updated:`.

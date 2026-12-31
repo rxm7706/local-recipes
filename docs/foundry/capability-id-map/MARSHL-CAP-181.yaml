@@ -1,0 +1,10 @@
+handle: graduated compression ladder
+marker: (shipped 2026-09-01)
+cited_as:
+- spec-pyforge-marshal CAP-181
+- spec-pyforge-marshal:CAP-181
+- pyforge-marshal:CAP-181
+- spec-marshal-token-economy CAP-8
+ledger: pyforge-marshal:CAP-181
+provenance: spec-marshal-token-economy CAP-8
+id: MARSHL-CAP-181

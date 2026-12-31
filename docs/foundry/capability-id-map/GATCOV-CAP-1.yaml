@@ -1,0 +1,9 @@
+handle: the evaluator does not ship inside a station it judges.
+marker: ''
+cited_as:
+- spec-coverage-gate-independence CAP-1
+- spec-coverage-gate-independence:CAP-1
+- coverage-gate-independence:CAP-1
+ledger: coverage-gate-independence:CAP-1
+provenance: ''
+id: GATCOV-CAP-1

@@ -2056,6 +2056,41 @@ def test_the_files_a_v7_3_build_writes_outside_a_ticket_are_classified(tmp_path:
     assert factory.classify(path, repo) == expected
 
 
+def test_ticket_tree_story_result_plan_and_story_leaf_classify(tmp_path: Path) -> None:
+    """Doctor Story 93.1 (DOCTOR-CAP-121): a ticket-tree ``story-<slug>-result.md`` whose
+    sibling ticket ``story-<slug>.md`` exists is a run result, not a story leaf; a plan and a
+    story leaf each keep their own class."""
+    repo = tmp_path / "repo"
+    _bootstrap(repo)
+    epic_dir = factory._plan(repo) / "tickets" / "epic-one" / "tickets"
+    epic_dir.mkdir(parents=True, exist_ok=True)
+    for name in ("story-canary.md", "story-canary-result.md", "story-canary-plan.md"):
+        (epic_dir / name).write_text("x\n", encoding="utf-8")
+    assert factory.classify(epic_dir / "story-canary-result.md", repo) == "tracked:run-result"
+    assert factory.classify(epic_dir / "story-canary.md", repo) == "tracked:ticket"
+    assert factory.classify(epic_dir / "story-canary-plan.md", repo) == "tracked:plan"
+
+
+def test_ticket_tree_story_result_needs_sibling_to_classify_as_run_result(tmp_path: Path) -> None:
+    """Independent review FAIL fix (Story 93.1): a ticket file whose slug ends in ``-result``
+    (``story-read-a-result.md``, with no sibling ``story-read-a.md``) classifies as
+    ``tracked:ticket``, not ``tracked:run-result``.  A result file is ``tracked:run-result``
+    only when its sibling ticket (``story-canary.md`` for ``story-canary-result.md``) exists
+    beside it in the same directory."""
+    repo = tmp_path / "repo"
+    _bootstrap(repo)
+    epic_dir = factory._plan(repo) / "tickets" / "epic-one" / "tickets"
+    epic_dir.mkdir(parents=True, exist_ok=True)
+    # Ticket whose slug ends in -result — no sibling story-read-a.md exists:
+    (epic_dir / "story-read-a-result.md").write_text("x\n", encoding="utf-8")
+    # Result file — sibling story-canary.md exists beside it:
+    (epic_dir / "story-canary.md").write_text("x\n", encoding="utf-8")
+    (epic_dir / "story-canary-result.md").write_text("x\n", encoding="utf-8")
+
+    assert factory.classify(epic_dir / "story-read-a-result.md", repo) == "tracked:ticket"
+    assert factory.classify(epic_dir / "story-canary-result.md", repo) == "tracked:run-result"
+
+
 def test_failed_attempt_patch_is_kept_and_its_look_alikes_are_not(tmp_path: Path) -> None:
     """A failed attempt's preserved diff (``dispatch-runs/<run>/failed/<story>/changes.patch``,
     the only copy) is not a ``stray-file``; any other patch in a run record still is."""

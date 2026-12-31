@@ -1,0 +1,10 @@
+handle: OIDC-delegated identity
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-86
+- spec-pyforge-steward:CAP-86
+- pyforge-steward:CAP-86
+- spec-platform-fifteen-factors CAP-1
+ledger: pyforge-steward:CAP-86
+provenance: spec-platform-fifteen-factors CAP-1
+id: STEWRD-CAP-86

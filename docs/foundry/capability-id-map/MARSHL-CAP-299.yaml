@@ -1,0 +1,20 @@
+handle: the `[challenge]` policy block is the one configuration of the challenger,
+  and absent means off
+marker: (shipped 2026-11-05)
+cited_as:
+- spec-pyforge-marshal CAP-299
+- spec-pyforge-marshal:CAP-299
+- pyforge-marshal:CAP-299
+ledger: pyforge-marshal:CAP-299
+provenance: Dream entry 2026-11-01; operator answers 2026-11-01 (1) a different model,
+  (2) plugin pin; EGM audit findings MAR-M-D2, MAR-E3 (re-derived 2026-11-01, Story
+  113.10); EGM audit findings MAR-M-C4, MAR-D-R6 (re-derived 2026-11-01, Story 113.11);
+  EGM audit findings MAR-M-Z2, MAR-D-R4, MAR-E2, MAR-D-R1, MAR-M-C2 (re-derived 2026-11-01,
+  Story 113.12); EGM audit findings MAR-M-Z3, MAR-M-D5, MAR-D-C3 and the operator's
+  ruling of 2026-11-01 on the catalog (re-derived 2026-11-01, Story 113.9); EGM audit
+  finding MAR-M-C6 (re-derived 2026-11-01, Story 113.7); EGM audit finding MAR-M-D6
+  and the operator's ruling of 2026-11-01 on the stage ceilings (re-derived 2026-11-01,
+  Story 113.14); the first pilot of 2026-11-04 (re-derived 2026-11-04, Story 113.15)
+  and the operator's ruling of 2026-11-04 on the challenger's model (re-derived 2026-11-04,
+  Story 113.16)
+id: MARSHL-CAP-299

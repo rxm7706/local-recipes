@@ -1,0 +1,12 @@
+handle: When `ingest_repo()` is called with no `target`, it walks the named target
+  list
+marker: '(shipped 2026-09-13; amended 2026-11-11, Story 31.2: the list names A''s
+  tree)'
+cited_as:
+- spec-pyforge-scribe CAP-9
+- spec-pyforge-scribe:CAP-9
+- pyforge-scribe:CAP-9
+- spec-scribe-graphify-target-list CAP-1
+ledger: pyforge-scribe:CAP-9
+provenance: spec-scribe-graphify-target-list CAP-1
+id: SCRIBE-CAP-9

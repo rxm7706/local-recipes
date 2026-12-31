@@ -218,6 +218,14 @@ a pack is shown to help, or not (station Dream entry 2026-12-25, 'A new knowledg
 
 Several living pages still tell a builder to write a Story plan first, or name the plan as the source of record, while a 7.3 Story may hold its status in `story-<slug>-result.md` (station Dream entry of 2026-12-29). Success: a re-read of the pages Story 71.1 names finds each living page naming the result file beside the plan; the Duet how-to names the mission on `main`; dated Dreams, memlogs and historical records keep their words.
 
+## SCRIBE-CAP-52
+
+AGENTS.md, the invariants card and team memory still require a full preflight before a push, and two memory records describe settings that no longer hold. (station Dream entries of 2026-12-29, Phase 1 of the parallel-work effort). The instructions and the preflight how-to describe the CI merge gate, the binary gate switches and the preflight switch (C3). Team memory corrects the skip-denial and auto-merge records and records the amended rulings D2 and D3 (C12, C13). Flag: pyforge.scribe.gate.instruction_parity. Success: Stories 72.1, 72.2 and 72.3 are done, and SCRIBE-CAP-52 holds. The instructions and memory records match the live CI gate and GitHub settings.
+
+## SCRIBE-CAP-53
+
+Parallel worktrees share one scribe test database, SKF anchors break when lines shift, and each memory capture edits a shared hub. (station Dream entries of 2026-12-29, Phase 2 to 5 of the parallel-work effort). Each test session gets its own database on the shared scribe Postgres server (D6). The BMAD estate catalog is rendered on demand and post-merge. SKF anchors are checked by symbol name, and re-anchoring runs post-merge (A23, B7). Memory hub listings are derived from the records, and stale paths in old records are advisory (A18). Harness projections come from one source (A24). Recall in a worktree with no graph falls back to the primary checkout's graph (D17). The serial-landing and serial-planning records are superseded, and the instructions follow Phases 2 to 5 (D2, D13, C11). Scribe's live-tree tests read the new record formats (C7). Flag: pyforge.scribe.gate.bmad_estate. Success: Two concurrent scribe live suites pass. scribe capture writes only the new record. Recall in a fresh worktree returns cited results.
+
 ## KNWPCK-CAP-1
 
 A repository that has never been prepared installs a built package and runs one command. It then holds the one config file and, where a tool was named, that tool's pack in draft. A second run writes nothing. Success: On a clean fixture repository the installed product answers `--version`, `init` leaves a config, and a second `init` changes nothing (PRD `E01`).

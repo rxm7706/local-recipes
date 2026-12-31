@@ -2309,6 +2309,155 @@ def test_spec_mode_json_carries_the_per_environment_finding_and_verdict_red(
     assert "flag-default-env-mismatch" in _kinds(payload)
 
 
+# --- permanent flag class (Story 96.1, DOCTOR-CAP-124) -------------------------------------------
+
+PERMANENT_SWITCH = flag_rule.PERMANENT_CLASS_FLAG
+PERMANENT_CLEANUP = "permanent, no cleanup clock (decision 1 of 2026-12-29)"
+PERMANENT_KEY = "pyforge.test.permanent_cap"
+
+
+def _permanent_flag_block(key: str = PERMANENT_KEY) -> str:
+    return f"""flag:
+  key: {key}
+  provider: openfeature-file
+  default: {{production: off, staging: on, dev: on}}
+  scope: global
+  fallback: "the legacy behaviour"
+  cleanup: {PERMANENT_CLEANUP}
+"""
+
+
+def _install_permanent_switch(root: Path, *, on: bool = True) -> None:
+    entry = _boolean_flag_entry(PERMANENT_SWITCH, on_everywhere="2026-12-29")
+    entry["metadata"]["cleanup_by"] = "permanent"
+    if not on:
+        entry["defaultVariant"] = "off"
+    _patch_tree_flag(root, PERMANENT_SWITCH, entry)
+    _write(root, "scripts/read_permanent_switch.py", f'SWITCH = "{PERMANENT_SWITCH}"\n')
+    tree = json.loads((root / "src/platform/config/flags.json").read_text(encoding="utf-8"))["flags"]
+    variant = "on" if on else "off"
+    overlays = {
+        env: {key: tree[key].get("defaultVariant", "on") for key in tree}
+        for env in ("dev", "staging", "production")
+    }
+    for env in overlays:
+        overlays[env][PERMANENT_SWITCH] = variant
+    _write_overlays(root, overlays)
+
+
+def test_a_permanent_tree_flag_past_its_age_has_no_clock_finding_when_the_switch_is_on(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    root = _fixture(tmp_path, tree_keys=[PERMANENT_KEY])
+    _write(root, "src/pkg/reader.py", f'flag("{PERMANENT_KEY}")\n')
+    entry = _boolean_flag_entry(PERMANENT_KEY, on_everywhere="2020-01-01")
+    entry["metadata"]["cleanup_by"] = "permanent"
+    _patch_tree_flag(root, PERMANENT_KEY, entry)
+    _install_permanent_switch(root, on=True)
+
+    rc, payload = _tree_json(root, capsys, "--run-date", "2026-10-01")
+
+    assert rc == 0
+    assert "flag-clock-overdue" not in _kinds(payload)
+
+
+def test_the_same_permanent_tree_flag_is_clock_overdue_when_the_switch_is_off(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    root = _fixture(tmp_path, tree_keys=[PERMANENT_KEY])
+    _write(root, "src/pkg/reader.py", f'flag("{PERMANENT_KEY}")\n')
+    entry = _boolean_flag_entry(PERMANENT_KEY, on_everywhere="2020-01-01")
+    entry["metadata"]["cleanup_by"] = "permanent"
+    _patch_tree_flag(root, PERMANENT_KEY, entry)
+    _install_permanent_switch(root, on=False)
+
+    rc, payload = _tree_json(root, capsys, "--run-date", "2026-10-01")
+
+    assert rc == 1
+    assert "flag-clock-overdue" in _kinds(payload)
+
+
+def test_a_done_spec_with_permanent_cleanup_and_a_live_mismatch_has_no_env_finding_when_the_switch_is_on(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    root = _landed_root(tmp_path, key=PERMANENT_KEY)
+    entry = _boolean_flag_entry(PERMANENT_KEY, on_everywhere="2026-12-01")
+    entry["metadata"]["cleanup_by"] = "permanent"
+    _patch_tree_flag(root, PERMANENT_KEY, entry)
+    _install_permanent_switch(root, on=True)
+    _write_overlays(
+        root,
+        {
+            "dev": {PERMANENT_KEY: "on", PERMANENT_SWITCH: "on"},
+            "staging": {PERMANENT_KEY: "on", PERMANENT_SWITCH: "on"},
+            "production": {PERMANENT_KEY: "on", PERMANENT_SWITCH: "on"},
+        },
+    )
+    _spec(
+        root,
+        _permanent_flag_block(),
+        name="spec-1-1-landed.md",
+        status="done",
+        body=_verification("tests/test_flagged.py"),
+    )
+
+    rc, payload = _tree_json(root, capsys)
+
+    assert "flag-default-env-mismatch" not in _kinds(payload)
+
+
+def test_an_ordinary_tree_flag_with_a_story_permanent_cleanup_still_gets_env_mismatch(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    """DOCTOR-CAP-124 mismatch exempts a permanent tree flag, not a Story cleanup that starts with permanent."""
+    root = _landed_root(tmp_path, key=PERMANENT_KEY)
+    entry = _boolean_flag_entry(PERMANENT_KEY, on_everywhere="2026-12-01")
+    entry["metadata"]["cleanup_by"] = "2027-03-01"
+    _patch_tree_flag(root, PERMANENT_KEY, entry)
+    _install_permanent_switch(root, on=True)
+    _write_overlays(
+        root,
+        {
+            "dev": {PERMANENT_KEY: "on", PERMANENT_SWITCH: "on"},
+            "staging": {PERMANENT_KEY: "on", PERMANENT_SWITCH: "on"},
+            "production": {PERMANENT_KEY: "on", PERMANENT_SWITCH: "on"},
+        },
+    )
+    rel = _spec(
+        root,
+        _permanent_flag_block(),
+        name="spec-1-1-landed.md",
+        status="done",
+        body=_verification("tests/test_flagged.py"),
+    )
+
+    rc, payload = _tree_json(root, capsys)
+
+    assert rc == 1
+    env = [f for f in payload["findings"] if f["kind"] == "flag-default-env-mismatch"]
+    assert len(env) == 1
+    assert env[0]["path"] == rel
+    assert env[0]["key"] == PERMANENT_KEY
+
+
+def test_an_overdue_ordinary_flag_still_gets_flag_clock_overdue_with_the_switch_on(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    root = _fixture(tmp_path, tree_keys=[KEY])
+    _write(root, "src/pkg/reader.py", f'flag("{KEY}")\n')
+    _patch_tree_flag(
+        root,
+        KEY,
+        _boolean_flag_entry(KEY, on_everywhere="2020-01-01"),
+    )
+    _install_permanent_switch(root, on=True)
+
+    rc, payload = _tree_json(root, capsys, "--run-date", "2026-10-01")
+
+    assert rc == 1
+    assert "flag-clock-overdue" in _kinds(payload)
+
+
 # --- shared flag key: latest done declaration judged (Story 34.6) ---------------------------------
 
 
@@ -2660,38 +2809,6 @@ def test_a_malformed_overlay_document_is_exit_2_and_names_the_input(
 # --- the live tree: what holds whatever stories it carries ---------------------------------------
 
 
-@pytest.mark.skipif(git is None, reason="git is not installed")
-def test_every_key_the_live_tree_holds_is_read_in_src_or_scripts():
-    tree = flag_gate_check.load_tree(REPO_ROOT)
-
-    assert flag_gate_check.orphan_keys(REPO_ROOT, tree) == []
-
-
-@pytest.mark.skipif(git is None, reason="git is not installed")
-def test_the_live_tree_has_no_unknown_exemption_no_landed_key_missing_and_no_orphan():
-    # Deliberately not "exit 0": a post-rule story that lacks both blocks is a FAIL owned by its Smith,
-    # and this suite must not turn red for it a second time; the same holds for a `done` flagged story whose
-    # Verification names no two-state test (Story 34.5), which is equally its own Smith's to fix.
-    # It pins the honesty of the tree and the roster.
-    owned = {
-        flag_gate_check.K_MISSING,
-        flag_gate_check.K_NO_STORY_FILE,  # the same story, with no file to carry the block (doctor Story 89.2)
-        flag_gate_check.K_STORY_TYPE,  # the same story, in a file `tickets.py` does not read as its own
-        flag_gate_check.K_NO_TEST,
-        flag_gate_check.K_TEST_MISSING,
-        flag_gate_check.K_NOT_TWO_STATE,
-        flag_gate_check.K_DEFAULT_ENV,
-    }
-    inputs = flag_gate_check.load_inputs(REPO_ROOT)
-
-    _judged, findings = flag_gate_check.judge_tree(REPO_ROOT, inputs)
-
-    assert {f.kind for f in findings} <= {*owned, flag_gate_check.K_PRE_RULE}
-    assert [
-        f
-        for f in findings
-        if f.severity == flag_gate_check.FAIL and f.kind not in owned
-    ] == []
 
 
 # --- one declared source, outside every station --------------------------------------------------
@@ -3572,3 +3689,148 @@ def test_an_entry_of_an_unknown_kind_with_no_story_file_is_judged_as_a_story(
     rc, payload = _tree_json(root, capsys)
 
     assert (rc, _kinds(payload)) == (1, ["flag-story-file-missing"])
+
+
+# --- Story 96.2 (DOCTOR-CAP-124): several keys, retired exemptions --------------------------------
+
+MULTI_KEY_SWITCH = "pyforge.doctor.multi_key_flags"
+RETIRED_EXEMPTIONS = (
+    "detector-or-gate",
+    "no-new-user-surface",
+    "docs-only",
+    "standalone-product",
+)
+FIRST_KEY = "pyforge.test.first"
+SECOND_KEY = "pyforge.test.second"
+
+
+def _two_key_block(first: str = FIRST_KEY, second: str = SECOND_KEY) -> str:
+    return f"""flag:
+  key:
+    - {first}
+    - {second}
+  provider: openfeature-file
+  default: {{production: off, staging: on, dev: on}}
+  scope: global
+  fallback: "the legacy behaviour"
+  cleanup: 90 days after ON in every environment (Q4)
+"""
+
+
+def _install_multi_key_switch(root: Path, *, on: bool = True) -> None:
+    entry = _boolean_flag_entry(MULTI_KEY_SWITCH, on_everywhere="2026-12-30")
+    entry["metadata"]["cleanup_by"] = "permanent"
+    if not on:
+        entry["defaultVariant"] = "off"
+    _patch_tree_flag(root, MULTI_KEY_SWITCH, entry)
+    _write(root, "scripts/read_multi_key_switch.py", f'SWITCH = "{MULTI_KEY_SWITCH}"\n')
+    tree = json.loads((root / "src/platform/config/flags.json").read_text(encoding="utf-8"))["flags"]
+    variant = "on" if on else "off"
+    overlays = {
+        env: {key: tree[key].get("defaultVariant", "on") for key in tree}
+        for env in ("dev", "staging", "production")
+    }
+    for env in overlays:
+        overlays[env][MULTI_KEY_SWITCH] = variant
+    _write_overlays(root, overlays)
+
+
+def _stamp_retired_keepers(root: Path, paths: list[str]) -> None:
+    path = root / "docs" / "governance" / "flag-rule-baseline.json"
+    document = json.loads(path.read_text(encoding="utf-8"))
+    document["flag_exemptions_retired"] = list(RETIRED_EXEMPTIONS)
+    document["retired_exemption_stories"] = sorted(paths)
+    path.write_text(json.dumps(document), encoding="utf-8")
+
+
+def test_a_landed_story_whose_second_key_is_missing_from_the_tree_names_that_key(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    """DOCTOR-CAP-124 each: the gate names the second key the tree does not hold."""
+    root = _fixture(
+        tmp_path,
+        exemptions=RETIRED_EXEMPTIONS + ("flag-infrastructure",),
+        tree_keys=[FIRST_KEY],
+    )
+    _write(root, "src/pkg/reader.py", f'flag("{FIRST_KEY}")\n')
+    _install_multi_key_switch(root, on=True)
+    rel = _spec(root, _two_key_block(), status="done")
+    _write(
+        root,
+        "tests/test_two_keys.py",
+        "from pyforge.testing_kit.flags import flag_states\n"
+        f'@flag_states("{FIRST_KEY}")\n'
+        "def test_first(flag_provider):\n    assert True\n"
+        f'@flag_states("{SECOND_KEY}")\n'
+        "def test_second(flag_provider):\n    assert True\n",
+    )
+    path = root / rel
+    path.write_text(
+        path.read_text(encoding="utf-8")
+        + "\n## Verification\n\n- `tests/test_two_keys.py`\n",
+        encoding="utf-8",
+    )
+
+    rc, payload = _tree_json(root, capsys)
+
+    named = [
+        f
+        for f in payload["findings"]
+        if f["kind"] == "flag-key-not-in-tree" and SECOND_KEY in f["message"]
+    ]
+    assert rc == 1
+    assert named, payload["findings"]
+    assert named[0]["key"] == SECOND_KEY
+
+
+@pytest.mark.parametrize("value", RETIRED_EXEMPTIONS)
+def test_a_new_story_with_a_retired_exemption_fails(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], value: str
+):
+    """DOCTOR-CAP-124 retired: a new Story with each of the four retired exemptions, the gate fails."""
+    root = _fixture(tmp_path, exemptions=RETIRED_EXEMPTIONS + ("flag-infrastructure",))
+    _install_multi_key_switch(root, on=True)
+    rel = _spec(root, f"flag-exempt: {value}\n")
+    _stamp_retired_keepers(root, [])
+
+    rc, payload = _tree_json(root, capsys)
+
+    assert rc == 1, value
+    retired = [f for f in payload["findings"] if f["kind"] == "flag-exempt-retired"]
+    assert retired, payload["findings"]
+    assert retired[0]["path"] == rel
+    assert value in retired[0]["message"]
+
+
+@pytest.mark.parametrize("value", RETIRED_EXEMPTIONS)
+def test_an_existing_story_with_a_retired_exemption_passes(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], value: str
+):
+    """DOCTOR-CAP-124 kept: an existing Story with a retired exemption, the gate passes."""
+    root = _fixture(tmp_path, exemptions=RETIRED_EXEMPTIONS + ("flag-infrastructure",))
+    _install_multi_key_switch(root, on=True)
+    rel = _spec(root, f"flag-exempt: {value}\n")
+    _stamp_retired_keepers(root, [rel])
+
+    rc, payload = _tree_json(root, capsys)
+
+    assert rc == 0, payload["findings"]
+    assert "flag-exempt-retired" not in _kinds(payload)
+
+
+def test_two_keys_are_refused_when_the_multi_key_switch_is_off(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+):
+    root = _fixture(tmp_path, tree_keys=[FIRST_KEY, SECOND_KEY])
+    _write(
+        root,
+        "src/pkg/reader.py",
+        f'flag("{FIRST_KEY}")\nflag("{SECOND_KEY}")\n',
+    )
+    _install_multi_key_switch(root, on=False)
+    _spec(root, _two_key_block())
+
+    rc, payload = _tree_json(root, capsys)
+
+    assert rc == 1
+    assert any("one flag key" in f["message"] or "several" in f["message"] for f in payload["findings"])

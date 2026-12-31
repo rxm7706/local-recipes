@@ -1,0 +1,9 @@
+handle: Atlas keeps each scanned repo's dependency history
+marker: (shipped 2026-10-11)
+cited_as:
+- spec-pyforge-atlas CAP-61
+- spec-pyforge-atlas:CAP-61
+- pyforge-atlas:CAP-61
+ledger: pyforge-atlas:CAP-61
+provenance: spec-pyforge-atlas CAP-61
+id: ATLAS-CAP-61

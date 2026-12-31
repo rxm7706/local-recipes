@@ -10,7 +10,6 @@ from http import HTTPStatus
 from pathlib import Path
 
 import pytest
-from pyforge.testing_kit import changed_paths_since, pyforge_import_offenders
 
 # Story 33.1 (SCRIBE-CAP-31, relay of STEWRD-CAP-175): the module reads the repository
 # outside this package, so it runs in the live-tree half.
@@ -337,16 +336,6 @@ def test_portal_job_and_cursor_rule_inherit_default_recall() -> None:
     rule = (root / ".cursor" / "rules" / "scribe-recall.mdc").read_text(encoding="utf-8")
     assert "scribe recall" in rule
     assert "AGENTS.md" in rule
-
-
-def test_src_platform_has_no_pyforge_import() -> None:
-    root = _repo_root()
-    changed = changed_paths_since(root, pathspec="src/platform")
-    offenders = pyforge_import_offenders(changed, root)
-    # Story 34.1: the AST walk is the guard. A text search of the diff also matched a
-    # string that only mentions the phrase (a warden setup snippet in a platform test),
-    # and reds a branch that edits near it though no import was added.
-    assert not offenders, f"src/platform pyforge imports in this diff: {changed} {offenders}"
 
 
 def test_the_import_guard_reads_code_not_text() -> None:

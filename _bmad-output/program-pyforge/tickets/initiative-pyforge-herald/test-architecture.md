@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: herald
-source_fingerprint: 2cf5967fcebdeffe
-story_count: 219
-test_file_count: 109
+source_fingerprint: aa6f2000e9c04508
+story_count: 221
+test_file_count: 110
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-herald`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 219
-- **Epics parsed:** 76
-- **Test files inventoried:** 109 under `src/shared/packages/pyforge-herald/tests/`
+- **Stories parsed:** 221
+- **Epics parsed:** 77
+- **Test files inventoried:** 110 under `src/shared/packages/pyforge-herald/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `2cf5967fcebdeffe`
+- **Source fingerprint:** `aa6f2000e9c04508`
 
 ## Risk Assessment
 
@@ -96,6 +96,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 73: Herald's tests stop recompiling what node loads (spec-pyforge-steward:STEWRD-CAP-175)
 - Epic 75: Herald's converted history passes v7's rules (spec-pyforge-steward:STEWRD-CAP-200)
 - Epic 76: The pyforge-pipeline-workbench product gets a public face: a deck, a poster and docs pages (HERALD-CAP-68)
+- Epic 77: Herald renders derived pages at build time (HERALD-CAP-69)
 
 ### Low-risk epics
 
@@ -212,6 +213,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-herald/tests/unit/test_refresh.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_registry.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_reliability_epic11.py` | unit | none observed |
+| `src/shared/packages/pyforge-herald/tests/unit/test_roadmap_flag.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_scheduler.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_shelf_docs_loader_reuse.py` | unit | 61.1 |
 | `src/shared/packages/pyforge-herald/tests/unit/test_site_shell_flag_states.py` | unit | none observed |
@@ -451,6 +453,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 76.3 | a poster carries the product's whole subject, and a slide deck is derived fro... | none observed |
 | 76.4 | an executive summary and the export set carry the product's own figures | none observed |
 | 76.5 | two docs pages and a dossier entry explain the product and its plan | none observed |
+| 77.1 | a status change commits no generated page | none observed |
+| 77.2 | dossier facts and live tests follow the derived pages | none observed |
 
 ## Quality Gates
 

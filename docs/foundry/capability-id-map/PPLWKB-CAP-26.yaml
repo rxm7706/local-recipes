@@ -1,0 +1,10 @@
+handle: WHEN a person exports a run, comparison or dataset, the exporter shall write
+  a workbook or deck that names its source run. (E27, INV-27)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-pipeline-workbench CAP-26
+- spec-pyforge-pipeline-workbench:CAP-26
+- pyforge-pipeline-workbench:CAP-26
+ledger: pyforge-pipeline-workbench:CAP-26
+provenance: ''
+id: PPLWKB-CAP-26

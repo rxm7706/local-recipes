@@ -40,7 +40,7 @@ key built by an f-string is not derived, so the rows below that the scan cannot 
 also not derived.
 
 A literal that names a module is dropped from the flag-key scan even where the same string is also a flag key:
-`pyforge.steward.budget`, `pyforge.steward.machine_baseline`, `pyforge.steward.marketplace_pages` and `pyforge.steward.pages_duty` are modules and keys at
+`pyforge.steward.budget`, `pyforge.steward.machine_baseline`, `pyforge.steward.marketplace_pages`, `pyforge.steward.narrowed_gates` and `pyforge.steward.pages_duty` are modules and keys at
 once, and only the flag tree's ownership rule (their `pyforge.steward.*` namespace) brings them in. A key outside
 steward's namespace whose string is a listed module path would be missed by both. The test reds when a literal it
 drops this way is a key of the flag tree and this paragraph does not name it.
@@ -195,6 +195,7 @@ staging) whose value differs from it; production differs from no default here. A
 | `pyforge.steward.ci_pause_control` | off; dev on | `ci.py`, `preflight_ci.py`, `pages_duty.py` (`steward ci`, the preflight's pause filter) | STEWRD-CAP-166 |
 | `pyforge.steward.cutover_ledger_write` | on (kill switch) | `cutover.py` (`steward cutover plan --regenerate` and `--append`) | spec-python-foundry-cutover:CUTOVR-CAP-9 |
 | `pyforge.steward.deploy_perimeter` | on (kill switch) | `cli.py` (`steward deploy perimeter`) | STEWRD-CAP-114 |
+| `pyforge.steward.derived_registries` | on | `capability_registries.py` (the capability id map and ledger) | STEWRD-CAP-220 |
 | `pyforge.steward.estate_refresh` | off; dev on | `estate.py` (every `estate` verb) | STEWRD-CAP-167 |
 | `pyforge.steward.frame_upstream_check` | on (kill switch) | `frames.py` (`python -m pyforge.steward.frames --upstream-check`) | STEWRD-CAP-6 |
 | `pyforge.steward.ghe_fleet_credentials` | off | `keys.py`, `cli.py` (`steward keys exec`, the GitHub Enterprise host) | STEWRD-CAP-164 |
@@ -205,9 +206,11 @@ staging) whose value differs from it; production differs from no default here. A
 | `pyforge.steward.ledger_query_postgres_sync` | off | `sprint_ledger_query.py` (`--sync-postgres`) | STEWRD-CAP-147 |
 | `pyforge.steward.ledger_query_vizro_dataset` | off | `sprint_ledger_query.py` (`--format atlas-dataset`) | STEWRD-CAP-147 |
 | `pyforge.steward.marketplace_pages` | off; dev on | `marketplace_pages.py` (the marketplace Pages index; `--flag-env` hands it to `pages.yml`) | STEWRD-CAP-171 |
+| `pyforge.steward.narrowed_gates` | on (kill switch) | `narrowed_gates.py` (duplicate and finished gates still run when off) | STEWRD-CAP-223 |
 | `pyforge.steward.nkp_deploy` | on (kill switch) | `cli.py`, `deploy_nic.py` (`steward deploy nic`) | STEWRD-CAP-176 |
 | `pyforge.steward.nkp_gitops_branch` | on (kill switch) | `deploy_nic.py` (every `steward deploy nic` action on a `repository.existing` config) | STEWRD-CAP-178 |
 | `pyforge.steward.nkp_packs` | on (kill switch) | `deploy_nic_packs.py` (the pack step of `steward deploy nic up`) | STEWRD-CAP-177 |
+| `pyforge.steward.gate.summary_checks` | on (permanent) | `summary_checks.py` (the summary step's judge; Story 241.1 starts without the CI gate reader) | STEWRD-CAP-218 |
 | `pyforge.steward.pages_duty` | off; dev on | `pages.py`, `pages_duty.py` (`steward pages`, and `pages.yml`'s no-op skip, mount and release asset) | STEWRD-CAP-168 |
 | `pyforge.steward.preflight_ci_arbitrates` | off; dev on | `preflight.py` (the touched scope when `PYFORGE_PREFLIGHT_SCOPE` is unset) | STEWRD-CAP-159 |
 | `pyforge.steward.preflight_critical_path` | on (kill switch) | `preflight.py` (lanes admitted longest-first by cores) | STEWRD-CAP-175 |

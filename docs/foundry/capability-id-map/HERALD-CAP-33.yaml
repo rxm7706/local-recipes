@@ -1,0 +1,11 @@
+handle: The `.potx` path, and every derived file stamped.
+marker: '(shipped 2026-11-28; amended 2026-11-28: a stamp names its input hash and
+  tool versions, Epic 67; first met 2026-09-20)'
+cited_as:
+- spec-pyforge-herald CAP-33
+- spec-pyforge-herald:CAP-33
+- pyforge-herald:CAP-33
+- spec-design-sync-loop CAP-5
+ledger: pyforge-herald:CAP-33
+provenance: spec-design-sync-loop CAP-5
+id: HERALD-CAP-33

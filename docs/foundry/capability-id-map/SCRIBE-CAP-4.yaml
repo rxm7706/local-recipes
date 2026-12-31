@@ -1,0 +1,10 @@
+handle: Scribe ships as an installable package whose public contract is written down
+marker: '(shipped 2026-11-11; amended 2026-11-10 at the cutover-readiness mint: five
+  command groups and a written contract, Story 31.1)'
+cited_as:
+- spec-pyforge-scribe CAP-4
+- spec-pyforge-scribe:CAP-4
+- pyforge-scribe:CAP-4
+ledger: pyforge-scribe:CAP-4
+provenance: spec-pyforge-scribe CAP-4
+id: SCRIBE-CAP-4

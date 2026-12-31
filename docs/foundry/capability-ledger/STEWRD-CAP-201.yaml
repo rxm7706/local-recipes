@@ -1,0 +1,11 @@
+id: STEWRD-CAP-201
+spec: pyforge-steward
+station: pyforge-steward
+heading: A capability minted after the fold shall keep an id that resolves, the fold
+  script appending its id-map row from its initiative's capability line
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned
+note: built 2026-12-19 by steward Story 167.1 (done), the fold script's --append-row
+  on operator ruling (ej), which wrote this capability's own id-map row; modes.md
+  rule 10

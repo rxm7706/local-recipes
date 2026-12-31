@@ -1,0 +1,8 @@
+id: SCRIBE-CAP-9
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: When `ingest_repo()` is called with no `target`, it walks the named target
+  list
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: rebuild
+state: planned

@@ -1,0 +1,14 @@
+id: STEWRD-CAP-200
+spec: pyforge-steward
+station: pyforge-steward
+heading: converted history is rewritten until it passes v7's rules
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: B-only
+note: built 2026-12-19 by 28 Stories (done on the completion branch), the 21 released
+  2026-12-18 by ruling (da) (steward Stories 166.1, 166.2, 166.3 and 166.4, doctor
+  Stories 84.1, 84.2, 84.3 and 84.4, marshal Stories 140.1 and 140.2, herald Stories
+  74.6, 75.1 and 75.2, scribe Stories 45.1 and 45.2, atlas Stories 58.1 and 58.2,
+  mason Stories 52.1 and 52.2 and warden Stories 39.1 and 39.2), the triage Stories
+  steward 166.5, marshal 140.3, doctor 84.5, scribe 45.3 and herald 75.3 (added 2026-12-18
+  by rulings (dh) and (di)), and doctor Story 84.6 and scribe Story 45.4 (added 2026-12-18
+  by ruling (dm)), so modes.md rule 10 replaces rule 7 in the landing change

@@ -1,0 +1,9 @@
+handle: a harness's own usage-wall wording is a transient outcome
+marker: (shipped 2026-09-18)
+cited_as:
+- spec-pyforge-marshal CAP-245
+- spec-pyforge-marshal:CAP-245
+- pyforge-marshal:CAP-245
+ledger: pyforge-marshal:CAP-245
+provenance: spec-pyforge-marshal CAP-245
+id: MARSHL-CAP-245

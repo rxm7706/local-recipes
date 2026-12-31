@@ -1,0 +1,9 @@
+id: MARSHL-CAP-316
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: Marshal shall keep the EGM knowledge base current with a BMAD 7.3 planning-set
+  review
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: B-only
+note: never built; marshal Story 144.1 (minted 2026-12-29 on the operator's word 'mint',
+  not done yet) carries it (rule 7)

@@ -1,0 +1,10 @@
+handle: durability reported as a run/console property
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-91
+- spec-pyforge-marshal:CAP-91
+- pyforge-marshal:CAP-91
+- spec-durable-runs CAP-5
+ledger: pyforge-marshal:CAP-91
+provenance: spec-durable-runs CAP-5
+id: MARSHL-CAP-91

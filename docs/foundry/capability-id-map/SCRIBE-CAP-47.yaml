@@ -1,0 +1,10 @@
+handle: Scribe shall hold every knowledge pack to the tree with one registry, one
+  offline check and one runbook.
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-scribe CAP-47
+- spec-pyforge-scribe:CAP-47
+- pyforge-scribe:CAP-47
+ledger: pyforge-scribe:CAP-47
+provenance: ''
+id: SCRIBE-CAP-47

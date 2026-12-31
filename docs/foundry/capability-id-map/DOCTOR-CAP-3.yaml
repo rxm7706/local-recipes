@@ -1,0 +1,10 @@
+handle: An operator triaging a target can run `doctor diagnose --target <target> --prescribe`
+  for a partitioned, ranked prescription
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-doctor CAP-3
+- spec-pyforge-doctor:CAP-3
+- pyforge-doctor:CAP-3
+ledger: pyforge-doctor:CAP-3
+provenance: spec-pyforge-doctor CAP-3
+id: DOCTOR-CAP-3

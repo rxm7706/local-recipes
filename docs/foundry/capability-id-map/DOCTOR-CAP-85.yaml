@@ -1,0 +1,9 @@
+handle: Doctor names the refs it judges by their full refname
+marker: (shipped 2026-09-27)
+cited_as:
+- spec-pyforge-doctor CAP-85
+- spec-pyforge-doctor:CAP-85
+- pyforge-doctor:CAP-85
+ledger: pyforge-doctor:CAP-85
+provenance: ''
+id: DOCTOR-CAP-85

@@ -1,0 +1,10 @@
+handle: WHERE a team picks Dagster or Airflow, the service shall hand over the whole
+  run and record each guarantee given up. (E23, E24, INV-25)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-pipeline-workbench CAP-32
+- spec-pyforge-pipeline-workbench:CAP-32
+- pyforge-pipeline-workbench:CAP-32
+ledger: pyforge-pipeline-workbench:CAP-32
+provenance: ''
+id: PPLWKB-CAP-32

@@ -1,0 +1,10 @@
+handle: 'reverse gate: Success signal bound to verify command'
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-99
+- spec-pyforge-marshal:CAP-99
+- pyforge-marshal:CAP-99
+- spec-fidelity-enforcement CAP-4
+ledger: pyforge-marshal:CAP-99
+provenance: spec-fidelity-enforcement CAP-4
+id: MARSHL-CAP-99

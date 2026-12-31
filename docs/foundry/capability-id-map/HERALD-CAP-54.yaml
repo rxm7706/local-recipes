@@ -1,0 +1,9 @@
+handle: each current export is also kept in object storage
+marker: (shipped 2026-10-11)
+cited_as:
+- spec-pyforge-herald CAP-54
+- spec-pyforge-herald:CAP-54
+- pyforge-herald:CAP-54
+ledger: pyforge-herald:CAP-54
+provenance: spec-pyforge-herald CAP-54
+id: HERALD-CAP-54

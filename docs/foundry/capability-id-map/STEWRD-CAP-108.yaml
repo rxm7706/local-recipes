@@ -1,0 +1,10 @@
+handle: only the worktrees it created; Marshal's loop-homes stay invisible
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-108
+- spec-pyforge-steward:CAP-108
+- pyforge-steward:CAP-108
+- spec-scratch-worktree-lifecycle CAP-5
+ledger: pyforge-steward:CAP-108
+provenance: spec-scratch-worktree-lifecycle CAP-5
+id: STEWRD-CAP-108

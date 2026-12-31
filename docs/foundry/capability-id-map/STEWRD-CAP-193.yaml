@@ -1,0 +1,15 @@
+handle: Skill Forge runs beside v7, and a station skill still validates
+marker: '(ready 2026-12-06; minted from the station Dream''s 2026-12-06 entry "Steward''s
+  part of the move to BMAD v7 is decomposed"; the operator''s rulings of 2026-12-06
+  in the second Dream entry of that date: ''Finish Skill Forge 12'' and ''Keep <13
+  (Recommended)''; extends CAP-15; works with CAP-191, CAP-192 and spec-pyforge-unifying-strategy:CAP-15;
+  amended 2026-12-07 for operator rulings (y) and (bd) of that day: ''Outside, from
+  conda package (Recommended)'' and ''One real tree for everything''; operator act
+  open, DW-steward-164-7-2)'
+cited_as:
+- spec-pyforge-steward CAP-193
+- spec-pyforge-steward:CAP-193
+- pyforge-steward:CAP-193
+ledger: pyforge-steward:CAP-193
+provenance: spec-pyforge-steward CAP-193
+id: STEWRD-CAP-193

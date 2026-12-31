@@ -1,0 +1,10 @@
+handle: a CI surface that drifted, stuck or outlived its review date is a Doctor finding
+  where the operator already looks
+marker: (shipped 2026-11-01)
+cited_as:
+- spec-pyforge-doctor CAP-89
+- spec-pyforge-doctor:CAP-89
+- pyforge-doctor:CAP-89
+ledger: pyforge-doctor:CAP-89
+provenance: ''
+id: DOCTOR-CAP-89

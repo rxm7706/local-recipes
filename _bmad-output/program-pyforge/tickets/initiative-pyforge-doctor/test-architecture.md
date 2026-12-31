@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: doctor
-source_fingerprint: d40d5763f7026050
-story_count: 274
-test_file_count: 159
+source_fingerprint: 3a18e06bde8e9c52
+story_count: 278
+test_file_count: 165
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-doctor`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 274
-- **Epics parsed:** 92
-- **Test files inventoried:** 159 under `src/shared/packages/pyforge-doctor/tests/`
+- **Stories parsed:** 278
+- **Epics parsed:** 96
+- **Test files inventoried:** 165 under `src/shared/packages/pyforge-doctor/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `d40d5763f7026050`
+- **Source fingerprint:** `3a18e06bde8e9c52`
 
 ## Risk Assessment
 
@@ -129,6 +129,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 91: Two checks hold the ruled names and the dated records (DOCTOR-CAP-117, DOCTOR-CAP-118)
 - Epic 92: A Story cover sits in its epic, and a mint runs the linter (DOCTOR-CAP-119, DOCTOR-CAP-120)
 - Epic 93: Classify reads a ticket-tree result file (DOCTOR-CAP-121)
+- Epic 96: The flag rule holds permanent flags and gate flags (DOCTOR-CAP-124)
+- Epic 94: Doctor narrows its docs checks and runs fleet-wide checks after the merge (DOCTOR-CAP-122)
+- Epic 95: Parallel planning keeps records and ids apart (DOCTOR-CAP-123)
+- Epic 97: Every capability sits behind a flag (DOCTOR-CAP-125)
 
 ## Test Inventory
 
@@ -142,6 +146,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-doctor/tests/meta/test_env_hygiene_no_execution.py` | meta | none observed |
 | `src/shared/packages/pyforge-doctor/tests/meta/test_epics_status_tracks_the_ledger.py` | meta | 83.12 |
 | `src/shared/packages/pyforge-doctor/tests/meta/test_flag_gate_stays_outside_every_station.py` | meta | none observed |
+| `src/shared/packages/pyforge-doctor/tests/meta/test_gate_flag_registry.py` | meta | none observed |
 | `src/shared/packages/pyforge-doctor/tests/meta/test_hatchling_floor_agrees.py` | meta | none observed |
 | `src/shared/packages/pyforge-doctor/tests/meta/test_no_reader_reaches_a_skill_through_a_harness_folder.py` | meta | 83.14 |
 | `src/shared/packages/pyforge-doctor/tests/meta/test_no_source_reads_a_retired_planning_path.py` | meta | 83.1, 83.2, 83.12, 83.15 |
@@ -174,12 +179,15 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-doctor/tests/unit/test_cli_monitor.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_cutover_parity_chain_and_deps.py` | unit | 83.2 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_cutover_parity_spec_surface.py` | unit | 83.4, 84.5 |
+| `src/shared/packages/pyforge-doctor/tests/unit/test_derived_flag_checks_flag.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_detector_incident_log.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_feed_status.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_flag_kill_switch.py` | unit | 58.2, 62.1 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_fleet_scan_currency_feeds.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_fleet_scan_pitch_roster.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_fleet_surface.py` | unit | none observed |
+| `src/shared/packages/pyforge-doctor/tests/unit/test_gate_flag_reader.py` | unit | none observed |
+| `src/shared/packages/pyforge-doctor/tests/unit/test_gate_flag_reader_flag.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_hooks_plugins.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_hygiene_definitions.py` | unit | 58.1, 83.12 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_landing_evidence_conformance.py` | unit | none observed |
@@ -218,6 +226,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_ticket_trace.py` | unit | 83.11, 84.3 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_main_stub.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_models.py` | unit | 21.17, 56.3, 56.5, 83.11 |
+| `src/shared/packages/pyforge-doctor/tests/unit/test_multi_key_flags_flag.py` | unit | none observed |
+| `src/shared/packages/pyforge-doctor/tests/unit/test_permanent_flags_flag.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_prescribe_partition.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_prescribe_rank.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_prescribe_root_cause.py` | unit | none observed |
@@ -572,6 +582,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 91.1 | two checks hold the ruled names and the dated records | none observed |
 | 92.1 | a story cover sits in its epic and a mint runs the linter | none observed |
 | 93.1 | classify a ticket-tree Story result file as a run result | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_factory.py` |
+| 96.1 | a permanent flag has no cleanup clock | none observed |
+| 96.2 | a story declares several flags and no new exemption | none observed |
+| 96.3 | flag registry checks derive from the registry | none observed |
+| 96.4 | each gate reads one on-or-off switch from main | none observed |
 
 ## Quality Gates
 

@@ -1,0 +1,10 @@
+handle: WHEN a source's last touch is a root commit, Doctor's docs-currency source
+  shall read the source as current.
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-pyforge-doctor CAP-113
+- spec-pyforge-doctor:CAP-113
+- pyforge-doctor:CAP-113
+ledger: pyforge-doctor:CAP-113
+provenance: ''
+id: DOCTOR-CAP-113

@@ -8,34 +8,6 @@ name: marshal-local-recipes-seed-oracle
 # test_workflow_path_filters_match.py).
 on:
   pull_request:
-    paths:
-      - '.github/workflows/marshal-local-recipes-seed-oracle.yml'
-      - '.marshal/**'
-      - 'src/shared/packages/pyforge-marshal/**'
-      - 'pixi.toml'
-      - 'pixi.lock'
-      - 'scripts/bmad-loop-worktree'
-      - 'scripts/detectors.py'
-      - '.github/workflows/detectors.yml'
-      - 'docs/dreams/README.md'
-      - 'docs/specs/**'
-      - '.gitignore'
-      - 'README.md'
-      - 'AGENTS.md'
-      - 'CLAUDE.md'
-      - 'GEMINI.md'
-      - '.claude/**'
-      - '.devin/**'
-      # The skills' real folder (steward Story 164.11): the harness folders hold only links to it, and git
-      # tracks nothing below a link.
-      - '.agents/skills/**'
-      # The neutral folders of the session guard and the conda-forge-expert wrappers (steward Story 168.5).
-      - '.agents/hooks/**'
-      - '.agents/scripts/**'
-      - '.cursor/**'
-      - '.gemini/**'
-      - '.github/copilot-instructions.md'
-      - '_bmad-output/harness-profiles/**'
   push:
     branches: [main]
     paths:
@@ -68,11 +40,71 @@ on:
       - '_bmad-output/harness-profiles/**'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
+  changes:
+    # ci-surfaces: marshal-local-recipes-seed-oracle.changes
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_MARSHAL_LOCAL_RECIPES_SEED_ORACLE != 'true') }}
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.filter.outputs.run }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - name: Did a path this workflow reads change?
+        id: filter
+        env:
+          GITHUB_BASE_REF: ${{ github.base_ref || 'main' }}
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if git rev-parse -q --verify "refs/remotes/origin/${GITHUB_BASE_REF}" >/dev/null; then
+            BASE="refs/remotes/origin/${GITHUB_BASE_REF}"
+          else
+            BASE="$(git rev-parse HEAD^1)"
+          fi
+          if git diff --quiet "$BASE"...HEAD -- \
+              .github/workflows/marshal-local-recipes-seed-oracle.yml \
+              .marshal \
+              src/shared/packages/pyforge-marshal \
+              pixi.toml \
+              pixi.lock \
+              scripts/bmad-loop-worktree \
+              scripts/detectors.py \
+              .github/workflows/detectors.yml \
+              docs/dreams/README.md \
+              docs/specs \
+              .gitignore \
+              README.md \
+              AGENTS.md \
+              CLAUDE.md \
+              GEMINI.md \
+              .claude \
+              .devin \
+              .agents/skills \
+              .agents/hooks \
+              .agents/scripts \
+              .cursor \
+              .gemini \
+              .github/copilot-instructions.md \
+              _bmad-output/harness-profiles; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
   oracle:
     # ci-surfaces: marshal-local-recipes-seed-oracle.oracle
     # render: python scripts/ci_surface_gates.py --render
-    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_MARSHAL_LOCAL_RECIPES_SEED_ORACLE != 'true') }}
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_MARSHAL_LOCAL_RECIPES_SEED_ORACLE != 'true' && needs.changes.outputs.run == 'true') }}
+    needs: changes
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -89,3 +121,31 @@ jobs:
           frozen: true
       - name: local-recipes seed adopt empty-plan oracle
         run: pixi run --frozen -e pyforge-marshal marshal-local-recipes-seed-oracle
+
+  marshal-local-recipes-seed-oracle-summary:
+    # ci-surfaces: marshal-local-recipes-seed-oracle.marshal-local-recipes-seed-oracle-summary
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ always() && (github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_MARSHAL_LOCAL_RECIPES_SEED_ORACLE != 'true')) }}
+    needs: [changes, oracle]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report the workflow summary check
+        env:
+          SUMMARY_RESULT_CHANGES: ${{ needs.changes.result }}
+          SUMMARY_RESULT_ORACLE: ${{ needs.oracle.result }}
+        run: |
+          set -euo pipefail
+          failed=0
+          for name in ${!SUMMARY_RESULT_@}; do
+            result="${!name}"
+            case "$result" in
+              failure|cancelled)
+                echo "suite job failed or was cancelled: ${name}=${result}"
+                failed=1
+                ;;
+            esac
+          done
+          if [ "$failed" -ne 0 ]; then
+            exit 1
+          fi
+          echo "suite jobs succeeded or skipped"

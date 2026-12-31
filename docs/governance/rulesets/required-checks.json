@@ -28,6 +28,24 @@
               },
               {
                 "context": "lint-types"
+              },
+              {
+                "context": "cfe-regression-net-summary"
+              },
+              {
+                "context": "pages-summary"
+              },
+              {
+                "context": "pyforge-pip-install-summary"
+              },
+              {
+                "context": "pyforge-station-tests-summary"
+              },
+              {
+                "context": "marshal-local-recipes-seed-oracle-summary"
+              },
+              {
+                "context": "platform-ci-summary"
               }
             ],
             "strict_required_status_checks_policy": false

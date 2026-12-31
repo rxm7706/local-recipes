@@ -1,0 +1,10 @@
+handle: tiered verification, mechanical first
+marker: (shipped 2026-10-03)
+cited_as:
+- spec-pyforge-doctor CAP-28
+- spec-pyforge-doctor:CAP-28
+- pyforge-doctor:CAP-28
+- spec-deferred-work-resolution-sweep CAP-3
+ledger: pyforge-doctor:CAP-28
+provenance: spec-deferred-work-resolution-sweep CAP-3
+id: DOCTOR-CAP-28

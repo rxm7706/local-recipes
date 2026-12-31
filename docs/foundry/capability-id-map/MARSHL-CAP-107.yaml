@@ -1,0 +1,10 @@
+handle: The operating-model standard is 6.12-accurate, and derives what it can
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-107
+- spec-pyforge-marshal:CAP-107
+- pyforge-marshal:CAP-107
+- spec-fleet-consistency-standard CAP-1
+ledger: pyforge-marshal:CAP-107
+provenance: spec-fleet-consistency-standard CAP-1
+id: MARSHL-CAP-107

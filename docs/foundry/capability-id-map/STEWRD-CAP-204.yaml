@@ -1,0 +1,10 @@
+handle: Every session and subagent brief shall follow one checked-in template that
+  pre-assigns ids, bars further sessions and gives each agent its own scratch folder.
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-pyforge-steward CAP-204
+- spec-pyforge-steward:CAP-204
+- pyforge-steward:CAP-204
+ledger: pyforge-steward:CAP-204
+provenance: ''
+id: STEWRD-CAP-204

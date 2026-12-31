@@ -1,0 +1,9 @@
+handle: the map of what no agent can verify without a live proof
+marker: (shipped 2026-10-04)
+cited_as:
+- spec-pyforge-doctor CAP-77
+- spec-pyforge-doctor:CAP-77
+- pyforge-doctor:CAP-77
+ledger: pyforge-doctor:CAP-77
+provenance: spec-pyforge-doctor CAP-77
+id: DOCTOR-CAP-77

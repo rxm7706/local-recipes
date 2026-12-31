@@ -165,6 +165,48 @@ def load_exemptions(repo_root: Path | None = None) -> tuple[str, ...]:
     return tuple(values)
 
 
+RETIRED_EXEMPTIONS_FIELD = "flag_exemptions_retired"
+RETIRED_EXEMPTION_STORIES_FIELD = "retired_exemption_stories"
+MULTI_KEY_FLAGS_FLAG = "pyforge.doctor.multi_key_flags"
+
+
+def load_retired_exemptions(repo_root: Path | None = None) -> tuple[str, ...]:
+    """The exemption values a new Story may no longer take (Story 96.2).
+
+    Read from the flag-rule baseline: the roster file is operator-owned, and a Story that already
+    carried one of these values stays on the closed list. A baseline with no list retires none.
+    """
+    values = read_baseline(repo_root).get(RETIRED_EXEMPTIONS_FIELD, [])
+    if not isinstance(values, list) or not all(isinstance(v, str) for v in values):
+        raise BaselineUnreadable(
+            f"{BASELINE_REL.as_posix()} `{RETIRED_EXEMPTIONS_FIELD}` is not a list of strings"
+        )
+    return tuple(values)
+
+
+def load_retired_exemption_stories(repo_root: Path | None = None) -> frozenset[str]:
+    """Story paths that already carried a retired exemption when Story 96.2 stamped the list."""
+    listed = read_baseline(repo_root).get(RETIRED_EXEMPTION_STORIES_FIELD, [])
+    if not isinstance(listed, list) or not all(isinstance(rel, str) for rel in listed):
+        raise BaselineUnreadable(
+            f"{BASELINE_REL.as_posix()} `{RETIRED_EXEMPTION_STORIES_FIELD}` is not a list of strings"
+        )
+    return frozenset(listed)
+
+
+def multi_key_flags_enabled(
+    flags: Mapping[str, Any], overlays: Mapping[str, Any]
+) -> bool:
+    """True when :data:`MULTI_KEY_FLAGS_FLAG` renders ON in every environment (Story 96.2).
+
+    When the switch is OFF or absent from the tree, a Story declares one flag key.
+    """
+    entry = flags.get(MULTI_KEY_FLAGS_FLAG)
+    if not isinstance(entry, dict):
+        return False
+    return all(renders_on(MULTI_KEY_FLAGS_FLAG, entry, overlays, env) for env in ENVIRONMENTS)
+
+
 def read_baseline(repo_root: Path | None = None) -> dict[str, Any]:
     """The whole baseline document (`ruling_sha`, `rule_date`, `specs`, ...)."""
     data = _read_json(BASELINE_REL, repo_root, BaselineUnreadable)
@@ -277,14 +319,32 @@ def _classify_block(block: Any) -> Classification:
             reasons.append(f"`flag:` block is missing `{field}`")
         elif _blank(block[field]):
             reasons.append(f"`flag:` block field `{field}` is empty")
-    key = block.get("key")
-    if isinstance(key, str) and key.strip() and not _has_station_prefix(key.strip()):
-        # doctor Story 34.7: the block's key is `pyforge.<station>.<capability>` (the block page's shape). A key
-        # with no station segment has no owner once it leaves the tree, so its `done` spec could never be retired.
-        reasons.append(
-            f"`flag:` block key `{key.strip()}` has no `pyforge.<station>.` prefix"
-        )
+    keys = flag_keys(block)
+    raw_key = block.get("key")
+    if isinstance(raw_key, list) and any(not isinstance(item, str) or not item.strip() for item in raw_key):
+        reasons.append("`flag:` block field `key` holds a value that is not a flag key")
+    for key in keys:
+        if not _has_station_prefix(key):
+            # doctor Story 34.7: the block's key is `pyforge.<station>.<capability>` (the block page's shape). A key
+            # with no station segment has no owner once it leaves the tree, so its `done` spec could never be retired.
+            reasons.append(
+                f"`flag:` block key `{key}` has no `pyforge.<station>.` prefix"
+            )
+    if isinstance(raw_key, str) and raw_key.strip() and not keys:
+        reasons.append("`flag:` block field `key` is empty")
     return Classification(NEITHER if reasons else FLAG, tuple(reasons))
+
+
+def flag_keys(block: Mapping[str, Any] | Any) -> tuple[str, ...]:
+    """Every flag key a ``flag:`` block declares: one string, or a list of strings (Story 96.2)."""
+    if not isinstance(block, Mapping):
+        return ()
+    raw = block.get("key")
+    if isinstance(raw, str) and raw.strip():
+        return (raw.strip(),)
+    if isinstance(raw, list):
+        return tuple(item.strip() for item in raw if isinstance(item, str) and item.strip())
+    return ()
 
 
 def _has_station_prefix(key: str) -> bool:
@@ -527,3 +587,50 @@ def tree_default_for_env(
     ):
         return "on" if variants[variant] else "off"
     return variant
+
+
+# DOCTOR-CAP-124 (Story 96.1): the permanent flag class — no 90-day clock, no default-env mismatch.
+PERMANENT_CLASS_FLAG = "pyforge.doctor.permanent_flags"
+METADATA_CLEANUP_PERMANENT = "permanent"
+
+
+STORY_CLEANUP_PERMANENT = "permanent, no cleanup clock (decision 1 of 2026-12-29)"
+
+
+def is_permanent_story_cleanup(value: Any) -> bool:
+    """True when a story ``flag.cleanup`` declares the permanent class (decision 1 of 2026-12-29).
+
+    The documented value matches, as does a cleanup whose first token is exactly ``permanent``
+    followed by a comma or the end of the string. A cleanup that merely starts with those letters
+    (``permanently-later``) is not the permanent class.
+    """
+    if not isinstance(value, str):
+        return False
+    text = value.strip()
+    if text.lower() == STORY_CLEANUP_PERMANENT:
+        return True
+    lowered = text.lower()
+    return lowered == "permanent" or lowered.startswith("permanent,")
+
+
+def is_permanent_tree_flag(entry: object) -> bool:
+    """True when a tree flag's ``metadata.cleanup_by`` marks the permanent class."""
+    if not isinstance(entry, dict):
+        return False
+    metadata = entry.get("metadata")
+    if not isinstance(metadata, dict):
+        return False
+    return metadata.get("cleanup_by") == METADATA_CLEANUP_PERMANENT
+
+
+def permanent_class_enabled(
+    flags: Mapping[str, Any], overlays: Mapping[str, Any]
+) -> bool:
+    """True when :data:`PERMANENT_CLASS_FLAG` renders ON in every environment (Story 96.1).
+
+    When the switch is OFF or absent from the tree, every flag keeps the 90-day clock.
+    """
+    entry = flags.get(PERMANENT_CLASS_FLAG)
+    if not isinstance(entry, dict):
+        return False
+    return all(renders_on(PERMANENT_CLASS_FLAG, entry, overlays, env) for env in ENVIRONMENTS)

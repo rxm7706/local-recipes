@@ -64,7 +64,3 @@ def test_the_detector_is_registered_with_a_task() -> None:
     assert tasks["older-skill-name-check"]["cmd"] == "python scripts/older_skill_name_check.py"
 
 
-def test_the_check_exits_0_on_this_checkout(capsys: pytest.CaptureFixture[str]) -> None:
-    code = m.main([])
-    captured = capsys.readouterr()
-    assert code == 0, captured.out + captured.err

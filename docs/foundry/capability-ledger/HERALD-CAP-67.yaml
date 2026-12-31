@@ -1,0 +1,8 @@
+id: HERALD-CAP-67
+spec: pyforge-herald
+station: pyforge-herald
+heading: every version of a deck's outputs stays reachable
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
+mode: rebuild
+state: planned
+defaulted: '2026-11-29'

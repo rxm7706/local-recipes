@@ -1,0 +1,10 @@
+handle: The CDN-URL-rewriting concern for air-gapped deployment is carried
+marker: '(retired 2026-09-09: operator decision batch § 2.3 C1; superseded by CAP-50)'
+cited_as:
+- spec-pyforge-atlas CAP-47
+- spec-pyforge-atlas:CAP-47
+- pyforge-atlas:CAP-47
+- spec-atlas-query-dashboards CAP-4
+ledger: pyforge-atlas:CAP-47
+provenance: spec-atlas-query-dashboards CAP-4
+id: ATLAS-CAP-47

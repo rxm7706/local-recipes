@@ -1,0 +1,10 @@
+handle: Push the dispatch branch before verify can strand it
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-138
+- spec-pyforge-marshal:CAP-138
+- pyforge-marshal:CAP-138
+- spec-marshal-drain-self-resolution CAP-4
+ledger: pyforge-marshal:CAP-138
+provenance: spec-marshal-drain-self-resolution CAP-4
+id: MARSHL-CAP-138

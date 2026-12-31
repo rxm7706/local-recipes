@@ -1,0 +1,10 @@
+handle: Suite metapackage (2026-09-01)
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-26
+- spec-pyforge-steward:CAP-26
+- pyforge-steward:CAP-26
+- spec-bmad-suite-channel-product CAP-6
+ledger: pyforge-steward:CAP-26
+provenance: spec-bmad-suite-channel-product CAP-6
+id: STEWRD-CAP-26

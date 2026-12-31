@@ -1,0 +1,9 @@
+id: MARSHL-CAP-47
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: '`.mdc` routing layer'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: retire
+note: retired 2026-12-23 (marshal Story 141.2); its pilot subjects bmad-build and
+  bmad-build-auto left the estate in steward Story 170.5, so the .cursor .mdc generator-detector
+  is removed

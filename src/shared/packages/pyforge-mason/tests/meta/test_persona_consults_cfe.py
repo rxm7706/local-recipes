@@ -12,10 +12,8 @@ from pathlib import Path
 import pytest
 from pyforge.testing_kit import (
     cfe_surface,
-    changed_paths_since,
     commit_files,
     commits_since,
-    pyforge_import_offenders,
     unsanctioned_commits,
 )
 
@@ -651,13 +649,6 @@ def test_a_deleted_platform_file_is_named(planted_branch: Path):
     _planted_git(planted_branch, "commit", "-q", "-m", "remove a platform file")
     sha = _planted_git(planted_branch, "rev-parse", "HEAD")[:10]
     assert _planted_judged(planted_branch) == [f"{sha} {_PLANTED_PLATFORM_PY}"]
-
-
-def test_story_does_not_add_pyforge_under_src_platform():
-    root = _repo_root()
-    changed = changed_paths_since(root, pathspec="src/platform")
-    offenders = pyforge_import_offenders(changed, root)
-    assert not offenders, f"src/platform pyforge imports in this diff: {changed} {offenders}"
 
 
 # Steward Story 165.6: the persona's activation is v7's. The customization call passes `--project-root` and the

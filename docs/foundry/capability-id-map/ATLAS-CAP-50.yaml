@@ -1,0 +1,10 @@
+handle: 'The deferred Vizro page inventory completes: the CIS'
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-atlas CAP-50
+- spec-pyforge-atlas:CAP-50
+- pyforge-atlas:CAP-50
+- spec-atlas-query-dashboards CAP-7
+ledger: pyforge-atlas:CAP-50
+provenance: spec-atlas-query-dashboards CAP-7
+id: ATLAS-CAP-50

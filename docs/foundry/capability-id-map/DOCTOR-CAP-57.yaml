@@ -1,0 +1,11 @@
+handle: '`chain-completeness`''s INV-A parses capability ids, not a bare substring
+  match'
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-doctor CAP-57
+- spec-pyforge-doctor:CAP-57
+- pyforge-doctor:CAP-57
+- spec-fleet-hygiene-verification-exemplar-program CAP-3
+ledger: pyforge-doctor:CAP-57
+provenance: spec-fleet-hygiene-verification-exemplar-program CAP-3
+id: DOCTOR-CAP-57

@@ -1,0 +1,10 @@
+handle: a session's self-report is input to verification, never the verdict
+marker: (shipped 2026-10-26)
+cited_as:
+- spec-pyforge-marshal CAP-161
+- spec-pyforge-marshal:CAP-161
+- pyforge-marshal:CAP-161
+- spec-marshal-single-story-dispatch CAP-3
+ledger: pyforge-marshal:CAP-161
+provenance: spec-marshal-single-story-dispatch CAP-3
+id: MARSHL-CAP-161

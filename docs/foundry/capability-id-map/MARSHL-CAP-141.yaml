@@ -1,0 +1,10 @@
+handle: Supervisor finalizes when the harness cannot run shell
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-141
+- spec-pyforge-marshal:CAP-141
+- pyforge-marshal:CAP-141
+- spec-marshal-drain-self-resolution CAP-7
+ledger: pyforge-marshal:CAP-141
+provenance: spec-marshal-drain-self-resolution CAP-7
+id: MARSHL-CAP-141

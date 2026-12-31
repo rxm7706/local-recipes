@@ -660,3 +660,35 @@ slug = "epic-classify-reads-a-ticket-tree-result-file"
 title = "Classify reads a ticket-tree result file (DOCTOR-CAP-121)"
 description = "Minted 2026-12-29 from the station Dream's entry of that date, \"A ticket-tree Story result file is a run result\"."
 covers = ["DOCTOR-CAP-121"]
+
+[[epic]]
+id = 96
+slug = "epic-the-flag-rule-holds-permanent-and-gate-flags"
+title = "The flag rule holds permanent flags and gate flags (DOCTOR-CAP-124)"
+description = "A Story can declare several permanent flags, and any runner can read a gate's on-or-off switch from main."
+covers = ["DOCTOR-CAP-124"]
+after = []
+
+[[epic]]
+id = 94
+slug = "epic-doctor-judges-a-branch-by-what-it-changed"
+title = "Doctor narrows its docs checks and runs fleet-wide checks after the merge (DOCTOR-CAP-122)"
+description = "Doctor's docs checks judge what a branch changed, and its fleet-wide checks run after the merge."
+covers = ["DOCTOR-CAP-122"]
+after = [{ epic = 96, needs = "the gate-flag reader" }]
+
+[[epic]]
+id = 95
+slug = "epic-parallel-planning-keeps-records-and-ids-apart"
+title = "Parallel planning keeps records and ids apart (DOCTOR-CAP-123)"
+description = "Two branches plan on one station at once without conflicting records or colliding ids."
+covers = ["DOCTOR-CAP-123"]
+after = [{ epic = 94, needs = "the narrowed docs checks and the post-merge fleet checks" }]
+
+[[epic]]
+id = 97
+slug = "epic-every-capability-sits-behind-a-flag"
+title = "Every capability sits behind a flag (DOCTOR-CAP-125)"
+description = "Every live capability declares the flag that switches it."
+covers = ["DOCTOR-CAP-125"]
+after = [{ epic = 96, needs = "the permanent flag class" }]

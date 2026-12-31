@@ -144,6 +144,12 @@ def _forget_trees() -> Any:
     _TREES.clear()
 
 
+@pytest.fixture(autouse=True)
+def _legacy_shared_registries(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Story 243.1: this module still holds the flag-OFF fallback, one shared ledger file."""
+    monkeypatch.setattr("pyforge.steward.capability_registries.flag_on", lambda: False)
+
+
 def _ledger(root: Path, rows: list[dict[str, Any]], **extra: Any) -> Path:
     doc: dict[str, Any] = {"schema": "pyforge.capability-ledger/v1", "capabilities": rows, **extra}
     return _write(root, LEDGER.as_posix(), yaml.safe_dump(doc, sort_keys=False))

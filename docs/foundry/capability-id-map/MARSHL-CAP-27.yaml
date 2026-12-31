@@ -1,0 +1,10 @@
+handle: completed-station audit at equal rigor
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-27
+- spec-pyforge-marshal:CAP-27
+- pyforge-marshal:CAP-27
+- spec-artifact-chain-reconciliation CAP-3
+ledger: pyforge-marshal:CAP-27
+provenance: spec-artifact-chain-reconciliation CAP-3
+id: MARSHL-CAP-27

@@ -1,0 +1,10 @@
+handle: every CI surface the operator can pause is declared once, switched by one
+  convention, visible in one place and judged
+marker: (shipped 2026-11-12; extends CAP-159, CAP-154; works with CAP-131)
+cited_as:
+- spec-pyforge-steward CAP-166
+- spec-pyforge-steward:CAP-166
+- pyforge-steward:CAP-166
+ledger: pyforge-steward:CAP-166
+provenance: spec-pyforge-steward CAP-166
+id: STEWRD-CAP-166

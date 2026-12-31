@@ -76,25 +76,6 @@ name: Platform CI
 # files. Keep them in step by hand.
 on:
   pull_request:
-    paths:
-      - 'src/platform/**'
-      - 'pixi.toml'
-      - 'pixi.lock'
-      - '.pixi/config.toml'
-      - '.dockerignore'
-      - 'scripts/container-gates'
-      - 'scripts/build-pixi-mirror.py'
-      - 'scripts/platform_ci_test_requirements_check.py'
-      - 'src/shared/packages/pyforge-steward/**'
-      - 'src/shared/packages/pyforge-core/**'
-      - 'src/shared/packages/django-*/**'
-      - 'src/platform/compose/dbgpt/**'
-      - '.github/workflows/platform-ci.yml'
-      - '.github/workflows/platform-deploy.yml'
-      - '.github/actions/platform-test-setup/**'
-      - 'scripts/platform-golden-path-promotion.sh'
-      - 'scripts/platform-provision-osv-offline-db.sh'
-      - 'scripts/platform-deploy-verify-promotion.py'
   push:
     branches: [main]
     paths:
@@ -105,7 +86,6 @@ on:
       - '.dockerignore'
       - 'scripts/container-gates'
       - 'scripts/build-pixi-mirror.py'
-      - 'scripts/platform_ci_test_requirements_check.py'
       - 'src/shared/packages/pyforge-steward/**'
       - 'src/shared/packages/pyforge-core/**'
       - 'src/shared/packages/django-*/**'
@@ -165,10 +145,60 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  changes:
+    # ci-surfaces: platform-ci.changes
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PLATFORM_CI != 'true') }}
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.filter.outputs.run }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - name: Did a path this workflow reads change?
+        id: filter
+        env:
+          GITHUB_BASE_REF: ${{ github.base_ref || 'main' }}
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if git rev-parse -q --verify "refs/remotes/origin/${GITHUB_BASE_REF}" >/dev/null; then
+            BASE="refs/remotes/origin/${GITHUB_BASE_REF}"
+          else
+            BASE="$(git rev-parse HEAD^1)"
+          fi
+          if git diff --quiet "$BASE"...HEAD -- \
+              src/platform \
+              pixi.toml \
+              pixi.lock \
+              .pixi/config.toml \
+              .dockerignore \
+              scripts/container-gates \
+              scripts/build-pixi-mirror.py \
+              src/shared/packages/pyforge-steward \
+              src/shared/packages/pyforge-core \
+              src/shared/packages/django-* \
+              src/platform/compose/dbgpt \
+              .github/workflows/platform-ci.yml \
+              .github/workflows/platform-deploy.yml \
+              .github/actions/platform-test-setup \
+              scripts/platform-golden-path-promotion.sh \
+              scripts/platform-provision-osv-offline-db.sh \
+              scripts/platform-deploy-verify-promotion.py; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
   test:
     # ci-surfaces: platform-ci.test
     # render: python scripts/ci_surface_gates.py --render
-    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PLATFORM_CI != 'true' && (github.event_name != 'workflow_dispatch' || inputs.jobs == 'all')) }}
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PLATFORM_CI != 'true' && (github.event_name != 'workflow_dispatch' || inputs.jobs == 'all') && needs.changes.outputs.run == 'true') }}
+    needs: changes
     runs-on: ubuntu-latest
     # 25, not 15 (steward Story 112.1 / CAP-174), sized from the step times of
     # the last 200 test jobs (2026-10-11..26). Every step but the Chromium
@@ -299,7 +329,8 @@ jobs:
   checks:
     # ci-surfaces: platform-ci.checks
     # render: python scripts/ci_surface_gates.py --render
-    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PLATFORM_CI != 'true' && (github.event_name != 'workflow_dispatch' || inputs.jobs == 'all')) }}
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PLATFORM_CI != 'true' && (github.event_name != 'workflow_dispatch' || inputs.jobs == 'all') && needs.changes.outputs.run == 'true') }}
+    needs: changes
     runs-on: ubuntu-latest
     # Story 117.12 (STEWRD-CAP-175): the checks that ran inside `test` before — the Django system
     # checks, ruff, ruff format, mypy, the policy suite and the sqlmigrate extraction — in a job beside the suite,
@@ -383,7 +414,8 @@ jobs:
   build-platform-image:
     # ci-surfaces: platform-ci.build-platform-image.PLATFORM_CI_OCP_PORTABILITY_SMOKE
     # render: python scripts/ci_surface_gates.py --render
-    if: ${{ (github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PLATFORM_CI != 'true')) && (( github.event_name == 'workflow_dispatch' && ( (inputs.jobs == 'all' && (inputs.air_gap_parity || inputs.gke_portability_smoke || inputs.ocp_portability_smoke)) || (inputs.jobs == 'air-gap-parity-only' && inputs.air_gap_parity) ) ) || ( github.event_name != 'workflow_dispatch' && (vars.PLATFORM_CI_AIR_GAP_PARITY == 'true' || vars.PLATFORM_CI_GKE_PORTABILITY_SMOKE == 'true' || vars.PLATFORM_CI_OCP_PORTABILITY_SMOKE == 'true') )) }}
+    if: ${{ (github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PLATFORM_CI != 'true')) && (( github.event_name == 'workflow_dispatch' && ( (inputs.jobs == 'all' && (inputs.air_gap_parity || inputs.gke_portability_smoke || inputs.ocp_portability_smoke)) || (inputs.jobs == 'air-gap-parity-only' && inputs.air_gap_parity) ) ) || ( github.event_name != 'workflow_dispatch' && (vars.PLATFORM_CI_AIR_GAP_PARITY == 'true' || vars.PLATFORM_CI_GKE_PORTABILITY_SMOKE == 'true' || vars.PLATFORM_CI_OCP_PORTABILITY_SMOKE == 'true') ) && needs.changes.outputs.run == 'true') }}
+    needs: changes
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -442,7 +474,7 @@ jobs:
   container:
     # ci-surfaces: platform-ci.container
     # render: python scripts/ci_surface_gates.py --render
-    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PLATFORM_CI != 'true' && ((github.event_name == 'workflow_dispatch' && inputs.jobs == 'all') || (github.event_name == 'push' && vars.PAUSE_PLATFORM_CONTAINER_BUILDS != 'true'))) }}
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PLATFORM_CI != 'true' && ((github.event_name == 'workflow_dispatch' && inputs.jobs == 'all') || (github.event_name == 'push' && vars.PAUSE_PLATFORM_CONTAINER_BUILDS != 'true')))  }}
     strategy:
       fail-fast: false
       matrix:
@@ -874,7 +906,7 @@ jobs:
     # Story 117.6 (CAP-175, ruling D1): with its container builds off the pull_request path, the promotion that
     # needs them runs on push-to-main (and workflow_dispatch); registry row platform-ci.golden-path-promotion, trigger: main.
     # Story 117.46: no `needs: container`, so it honours the container builds' pause itself, as container-dbgpt does.
-    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PLATFORM_CI != 'true' && ((github.event_name == 'push' && vars.PAUSE_PLATFORM_CONTAINER_BUILDS != 'true') || (github.event_name == 'workflow_dispatch' && inputs.jobs == 'all'))) }}
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PLATFORM_CI != 'true' && ((github.event_name == 'push' && vars.PAUSE_PLATFORM_CONTAINER_BUILDS != 'true') || (github.event_name == 'workflow_dispatch' && inputs.jobs == 'all')))  }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -1003,7 +1035,7 @@ jobs:
   golden-path-gate:
     # ci-surfaces: platform-ci.golden-path-gate
     # render: python scripts/ci_surface_gates.py --render
-    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PLATFORM_CI != 'true' && ((github.event_name == 'push' && vars.PAUSE_PLATFORM_CONTAINER_BUILDS != 'true') || (github.event_name == 'workflow_dispatch' && inputs.jobs == 'all'))) }}
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PLATFORM_CI != 'true' && ((github.event_name == 'push' && vars.PAUSE_PLATFORM_CONTAINER_BUILDS != 'true') || (github.event_name == 'workflow_dispatch' && inputs.jobs == 'all')))  }}
     needs: [container, golden-path-promotion]
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -1033,7 +1065,7 @@ jobs:
   container-dbgpt:
     # ci-surfaces: platform-ci.container-dbgpt
     # render: python scripts/ci_surface_gates.py --render
-    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PLATFORM_CI != 'true' && ((github.event_name == 'workflow_dispatch' && inputs.jobs == 'all') || (github.event_name == 'push' && vars.PAUSE_PLATFORM_CONTAINER_BUILDS != 'true'))) }}
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PLATFORM_CI != 'true' && ((github.event_name == 'workflow_dispatch' && inputs.jobs == 'all') || (github.event_name == 'push' && vars.PAUSE_PLATFORM_CONTAINER_BUILDS != 'true')))  }}
     strategy:
       fail-fast: false
       matrix:
@@ -1263,8 +1295,8 @@ jobs:
   gke-portability-smoke:
     # ci-surfaces: platform-ci.gke-portability-smoke
     # render: python scripts/ci_surface_gates.py --render
-    if: ${{ (github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PLATFORM_CI != 'true')) && (( (github.event_name == 'workflow_dispatch' && inputs.gke_portability_smoke) || (github.event_name != 'workflow_dispatch' && vars.PLATFORM_CI_GKE_PORTABILITY_SMOKE == 'true') ) && (github.event_name != 'workflow_dispatch' || inputs.jobs == 'all')) }}
-    needs: build-platform-image
+    if: ${{ (github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PLATFORM_CI != 'true')) && (( (github.event_name == 'workflow_dispatch' && inputs.gke_portability_smoke) || (github.event_name != 'workflow_dispatch' && vars.PLATFORM_CI_GKE_PORTABILITY_SMOKE == 'true') ) && (github.event_name != 'workflow_dispatch' || inputs.jobs == 'all') && needs.changes.outputs.run == 'true') }}
+    needs: [changes, build-platform-image]
     runs-on: ubuntu-latest
     # kind + ingress + helm; image build happens in build-platform-image.
     timeout-minutes: 45
@@ -1521,8 +1553,8 @@ jobs:
   ocp-portability-smoke:
     # ci-surfaces: platform-ci.ocp-portability-smoke
     # render: python scripts/ci_surface_gates.py --render
-    if: ${{ (github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PLATFORM_CI != 'true')) && (( (github.event_name == 'workflow_dispatch' && inputs.ocp_portability_smoke) || (github.event_name != 'workflow_dispatch' && vars.PLATFORM_CI_OCP_PORTABILITY_SMOKE == 'true') ) && (github.event_name != 'workflow_dispatch' || inputs.jobs == 'all')) }}
-    needs: build-platform-image
+    if: ${{ (github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PLATFORM_CI != 'true')) && (( (github.event_name == 'workflow_dispatch' && inputs.ocp_portability_smoke) || (github.event_name != 'workflow_dispatch' && vars.PLATFORM_CI_OCP_PORTABILITY_SMOKE == 'true') ) && (github.event_name != 'workflow_dispatch' || inputs.jobs == 'all') && needs.changes.outputs.run == 'true') }}
+    needs: [changes, build-platform-image]
     runs-on: ubuntu-latest
     # CRC preset (4 cores, 10.5 GiB RAM, 35 GiB disk) + bundle download +
     # internal-registry push + helm/Routes -- sized above gke-smoke's 45m.
@@ -1736,8 +1768,8 @@ jobs:
   air-gap-parity:
     # ci-surfaces: platform-ci.air-gap-parity
     # render: python scripts/ci_surface_gates.py --render
-    if: ${{ (github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PLATFORM_CI != 'true')) && (( (github.event_name == 'workflow_dispatch' && inputs.air_gap_parity) || (github.event_name != 'workflow_dispatch' && vars.PLATFORM_CI_AIR_GAP_PARITY == 'true') ) && ( github.event_name != 'workflow_dispatch' || inputs.jobs == 'all' || inputs.jobs == 'air-gap-parity-only' )) }}
-    needs: build-platform-image
+    if: ${{ (github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PLATFORM_CI != 'true')) && (( (github.event_name == 'workflow_dispatch' && inputs.air_gap_parity) || (github.event_name != 'workflow_dispatch' && vars.PLATFORM_CI_AIR_GAP_PARITY == 'true') ) && ( github.event_name != 'workflow_dispatch' || inputs.jobs == 'all' || inputs.jobs == 'air-gap-parity-only' ) && needs.changes.outputs.run == 'true') }}
+    needs: [changes, build-platform-image]
     runs-on: ubuntu-latest
     # 60: mirror build (428 conda packages, network-limited) plus the same
     # image `gke-portability-smoke` builds (see pixi.lock), minus ingress-nginx
@@ -2209,3 +2241,40 @@ jobs:
             kill "$(cat /tmp/port-forward.pid)" 2>/dev/null || true
           fi
           kind delete cluster --name air-gap-smoke || true
+
+  platform-ci-summary:
+    # ci-surfaces: platform-ci.platform-ci-summary
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ always() && (github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PLATFORM_CI != 'true')) }}
+    needs: [changes, test, checks, build-platform-image, container, golden-path-promotion, golden-path-gate, container-dbgpt, gke-portability-smoke, ocp-portability-smoke, air-gap-parity]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report the workflow summary check
+        env:
+          SUMMARY_RESULT_CHANGES: ${{ needs.changes.result }}
+          SUMMARY_RESULT_TEST: ${{ needs.test.result }}
+          SUMMARY_RESULT_CHECKS: ${{ needs.checks.result }}
+          SUMMARY_RESULT_BUILD_PLATFORM_IMAGE: ${{ needs.build-platform-image.result }}
+          SUMMARY_RESULT_CONTAINER: ${{ needs.container.result }}
+          SUMMARY_RESULT_GOLDEN_PATH_PROMOTION: ${{ needs.golden-path-promotion.result }}
+          SUMMARY_RESULT_GOLDEN_PATH_GATE: ${{ needs.golden-path-gate.result }}
+          SUMMARY_RESULT_CONTAINER_DBGPT: ${{ needs.container-dbgpt.result }}
+          SUMMARY_RESULT_GKE_PORTABILITY_SMOKE: ${{ needs.gke-portability-smoke.result }}
+          SUMMARY_RESULT_OCP_PORTABILITY_SMOKE: ${{ needs.ocp-portability-smoke.result }}
+          SUMMARY_RESULT_AIR_GAP_PARITY: ${{ needs.air-gap-parity.result }}
+        run: |
+          set -euo pipefail
+          failed=0
+          for name in ${!SUMMARY_RESULT_@}; do
+            result="${!name}"
+            case "$result" in
+              failure|cancelled)
+                echo "suite job failed or was cancelled: ${name}=${result}"
+                failed=1
+                ;;
+            esac
+          done
+          if [ "$failed" -ne 0 ]; then
+            exit 1
+          fi
+          echo "suite jobs succeeded or skipped"

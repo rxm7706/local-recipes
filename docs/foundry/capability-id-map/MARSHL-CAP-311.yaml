@@ -1,0 +1,12 @@
+handle: a dispatch worktree is its own project root
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-pyforge-marshal CAP-311
+- spec-pyforge-marshal:CAP-311
+- pyforge-marshal:CAP-311
+ledger: pyforge-marshal:CAP-311
+provenance: Dream entry 2026-12-06 (Marshal runs on the ticket tree); operator ruling
+  (b) of 2026-12-06 (docs/dreams/pyforge-steward.md) and the v7.1 rule that a linked
+  worktree with no `_bmad/` resolves its main checkout's; works with CAP-159, CAP-273
+  and spec-pyforge-core:CAP-17; Epic 139, Story 139.10
+id: MARSHL-CAP-311

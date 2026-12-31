@@ -1,0 +1,9 @@
+handle: one execution plane, orchestrated and budgeted
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-atlas CAP-4
+- spec-pyforge-atlas:CAP-4
+- pyforge-atlas:CAP-4
+ledger: pyforge-atlas:CAP-4
+provenance: spec-pyforge-atlas CAP-4
+id: ATLAS-CAP-4

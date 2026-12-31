@@ -1,0 +1,9 @@
+handle: '`chain-sprawl-check`.'
+marker: ''
+cited_as:
+- spec-one-chain-per-station CAP-2
+- spec-one-chain-per-station:CAP-2
+- one-chain-per-station:CAP-2
+ledger: one-chain-per-station:CAP-2
+provenance: ''
+id: CHNSTN-CAP-2

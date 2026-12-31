@@ -1,0 +1,10 @@
+handle: review depth varies by weight, the independent reviewer never skipped
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-221
+- spec-pyforge-marshal:CAP-221
+- pyforge-marshal:CAP-221
+- spec-risk-tiered-review-depth CAP-2
+ledger: pyforge-marshal:CAP-221
+provenance: spec-risk-tiered-review-depth CAP-2
+id: MARSHL-CAP-221

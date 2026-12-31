@@ -1,0 +1,10 @@
+handle: ship backends
+marker: (shipped 2026-09-15)
+cited_as:
+- spec-pyforge-steward CAP-119
+- spec-pyforge-steward:CAP-119
+- pyforge-steward:CAP-119
+- spec-self-hosted-bmad-marketplace CAP-3
+ledger: pyforge-steward:CAP-119
+provenance: spec-self-hosted-bmad-marketplace CAP-3
+id: STEWRD-CAP-119

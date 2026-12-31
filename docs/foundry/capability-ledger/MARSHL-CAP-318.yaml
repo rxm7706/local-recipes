@@ -1,0 +1,10 @@
+id: MARSHL-CAP-318
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: Marshal shall land parallel branches without manual conflict repair and leave
+  main green after the done mark
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: pending
+pending_on: parallel-work Q1
+note: never built; marshal Epic 145 carries it with no Story yet, so rule 7 names
+  no mode

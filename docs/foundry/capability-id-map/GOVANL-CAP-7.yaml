@@ -1,0 +1,10 @@
+handle: The product shall offer, when switched on, a git remote stored in plain PostgreSQL
+  tables. (E07)
+marker: (ready 2026-12-28)
+cited_as:
+- spec-pyforge-governed-analytics CAP-7
+- spec-pyforge-governed-analytics:CAP-7
+- pyforge-governed-analytics:CAP-7
+ledger: pyforge-governed-analytics:CAP-7
+provenance: ''
+id: GOVANL-CAP-7

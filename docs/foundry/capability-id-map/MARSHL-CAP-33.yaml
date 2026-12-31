@@ -1,0 +1,10 @@
+handle: Retired-ID purge + regression guard
+marker: (shipped 2026-08-22)
+cited_as:
+- spec-pyforge-marshal CAP-33
+- spec-pyforge-marshal:CAP-33
+- pyforge-marshal:CAP-33
+- spec-bmad-611-era-alignment CAP-1
+ledger: pyforge-marshal:CAP-33
+provenance: spec-bmad-611-era-alignment CAP-1
+id: MARSHL-CAP-33

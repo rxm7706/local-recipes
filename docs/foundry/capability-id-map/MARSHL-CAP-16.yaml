@@ -1,0 +1,9 @@
+handle: adapters from one contract
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-16
+- spec-pyforge-marshal:CAP-16
+- pyforge-marshal:CAP-16
+ledger: pyforge-marshal:CAP-16
+provenance: spec-pyforge-marshal CAP-16
+id: MARSHL-CAP-16

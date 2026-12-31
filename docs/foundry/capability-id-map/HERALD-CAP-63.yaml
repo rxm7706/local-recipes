@@ -1,0 +1,11 @@
+handle: the Pages site reads as one product
+marker: (shipped 2026-11-22; minted from the station Dream's 2026-11-22 entry "the
+  Pages site reads as one product" and the operator rulings of that day; extends CAP-58,
+  CAP-60 and CAP-61; Epic 53)
+cited_as:
+- spec-pyforge-herald CAP-63
+- spec-pyforge-herald:CAP-63
+- pyforge-herald:CAP-63
+ledger: pyforge-herald:CAP-63
+provenance: spec-pyforge-herald CAP-63
+id: HERALD-CAP-63

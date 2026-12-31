@@ -1,0 +1,10 @@
+handle: Route and SCC proof
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-79
+- spec-pyforge-steward:CAP-79
+- pyforge-steward:CAP-79
+- spec-ocp-as-a-portability-profile CAP-2
+ledger: pyforge-steward:CAP-79
+provenance: spec-ocp-as-a-portability-profile CAP-2
+id: STEWRD-CAP-79

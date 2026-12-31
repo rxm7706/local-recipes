@@ -1,0 +1,9 @@
+handle: adopt onto a living repo
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-12
+- spec-pyforge-marshal:CAP-12
+- pyforge-marshal:CAP-12
+ledger: pyforge-marshal:CAP-12
+provenance: spec-pyforge-marshal CAP-12
+id: MARSHL-CAP-12

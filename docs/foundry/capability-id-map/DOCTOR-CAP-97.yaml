@@ -1,0 +1,10 @@
+handle: Doctor's public contract is written once, and the package-local half is the
+  oracle
+marker: (shipped 2026-11-12)
+cited_as:
+- spec-pyforge-doctor CAP-97
+- spec-pyforge-doctor:CAP-97
+- pyforge-doctor:CAP-97
+ledger: pyforge-doctor:CAP-97
+provenance: ''
+id: DOCTOR-CAP-97

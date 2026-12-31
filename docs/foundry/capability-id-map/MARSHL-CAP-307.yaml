@@ -1,0 +1,11 @@
+handle: a story key names its initiative, and the story feed is the ticket tree
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-pyforge-marshal CAP-307
+- spec-pyforge-marshal:CAP-307
+- pyforge-marshal:CAP-307
+ledger: pyforge-marshal:CAP-307
+provenance: Dream entry 2026-12-06 (Marshal runs on the ticket tree); operator rulings
+  (a), (e) and (g) of 2026-12-06 (docs/dreams/pyforge-steward.md); works with spec-pyforge-core:CAP-16
+  and spec-pyforge-core:CAP-17; Epic 139, Story 139.4
+id: MARSHL-CAP-307

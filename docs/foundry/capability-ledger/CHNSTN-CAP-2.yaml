@@ -1,0 +1,7 @@
+id: CHNSTN-CAP-2
+spec: one-chain-per-station
+station: governance
+heading: '`chain-sprawl-check`'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
+mode: rebuild
+state: planned

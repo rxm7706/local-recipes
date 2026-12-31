@@ -1,0 +1,10 @@
+handle: pixi-sourced deps
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-90
+- spec-pyforge-steward:CAP-90
+- pyforge-steward:CAP-90
+- spec-platform-fifteen-factors CAP-5
+ledger: pyforge-steward:CAP-90
+provenance: spec-platform-fifteen-factors CAP-5
+id: STEWRD-CAP-90

@@ -1,0 +1,10 @@
+handle: WHEN a person names a tool, the product shall lay a draft pack that the standard
+  accepts. (E03)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-knowledge-packs CAP-3
+- spec-pyforge-knowledge-packs:CAP-3
+- pyforge-knowledge-packs:CAP-3
+ledger: pyforge-knowledge-packs:CAP-3
+provenance: ''
+id: KNWPCK-CAP-3

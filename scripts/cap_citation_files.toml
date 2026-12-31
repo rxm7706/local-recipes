@@ -68,6 +68,8 @@
 
 [kept]
 "docs/foundry/capability-id-map.yaml" = "the map: its `cited_as` forms are the forms of before the move, read and never rewritten"
+"docs/foundry/capability-id-map/**" = "steward Story 243.1: each capability's map file keeps the `cited_as` and `provenance` forms of before the move, read and never rewritten"
+"docs/foundry/capability-ledger/**" = "steward Story 243.1: each capability's ledger file keeps the decided fields the assembled ledger holds, including a note that names a form of before the move"
 "docs/governance/bmad-v7-conversion-judgments.toml" = "the conversion's and the fold's judgments: each quotes the forms it decided"
 "scripts/ad_citation_check.py" = "marshal Story 139.19's citation check: its text names the forms it resolves"
 "scripts/.ad-citation-baseline.json" = "marshal Story 139.19's stamped baseline: each row is the check's own finding text"

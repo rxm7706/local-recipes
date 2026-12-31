@@ -1,0 +1,10 @@
+handle: mybmad uses the estate PostgreSQL and OIDC, not its own
+marker: '(shipped 2026-09-13; not met: no environment holds the mybmad launcher, DW-steward-173-2-2)'
+cited_as:
+- spec-pyforge-steward CAP-125
+- spec-pyforge-steward:CAP-125
+- pyforge-steward:CAP-125
+- spec-suite-scaffold-and-mybmad-sidecar CAP-2
+ledger: pyforge-steward:CAP-125
+provenance: spec-suite-scaffold-and-mybmad-sidecar CAP-2
+id: STEWRD-CAP-125

@@ -1,0 +1,10 @@
+handle: WHERE a project carries the agent settings, one agent shall write a pipeline,
+  ask for its run and show the result. (E26)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-pipeline-workbench CAP-30
+- spec-pyforge-pipeline-workbench:CAP-30
+- pyforge-pipeline-workbench:CAP-30
+ledger: pyforge-pipeline-workbench:CAP-30
+provenance: ''
+id: PPLWKB-CAP-30

@@ -1,0 +1,10 @@
+id: MARSHL-CAP-68
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-68
+- spec-pyforge-marshal:CAP-68
+- pyforge-marshal:CAP-68
+- spec-bmad-output-hygiene CAP-2
+ledger: pyforge-marshal:CAP-68
+provenance: spec-bmad-output-hygiene CAP-2
+handle: hollow `sprint-status.yaml` archival

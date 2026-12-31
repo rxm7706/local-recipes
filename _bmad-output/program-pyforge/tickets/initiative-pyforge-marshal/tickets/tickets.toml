@@ -1019,3 +1019,27 @@ slug = "epic-the-egm-knowledge-base-reviews-a-7-3-planning-set"
 title = "The EGM knowledge base reviews a 7.3 planning set (MARSHL-CAP-316)"
 description = "Minted 2026-12-29 from the station Dream's entry of that date, \"The EGM knowledge base reviews a 7.3 planning set\"."
 covers = ["MARSHL-CAP-316"]
+
+[[epic]]
+id = 145
+slug = "epic-marshal-lands-parallel-branches-cleanly"
+title = "Marshal lands parallel branches cleanly (MARSHL-CAP-318)"
+description = "Two dispatch branches land back to back without manual repair, and main stays green."
+covers = ["MARSHL-CAP-318"]
+after = []
+
+[[epic]]
+id = 146
+slug = "epic-marshal-dispatches-independent-stories-together"
+title = "Marshal dispatches independent Stories together (MARSHL-CAP-319)"
+description = "Independent Stories of one station build at the same time, within a fleet-wide cap of 4."
+covers = ["MARSHL-CAP-319"]
+after = []
+
+[[epic]]
+id = 147
+slug = "epic-marshal-defers-reviews-and-speeds-up-builds"
+title = "Marshal reviews by risk and speeds up builds (MARSHL-CAP-320)"
+description = "Protected and high-risk work is reviewed before merge, and low-risk work uses a light review or none."
+covers = ["MARSHL-CAP-320"]
+after = [{ epic = 146, needs = "parallel dispatch" }]

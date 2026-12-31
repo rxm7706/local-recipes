@@ -1,0 +1,9 @@
+handle: bad data halts before it persists
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-atlas CAP-11
+- spec-pyforge-atlas:CAP-11
+- pyforge-atlas:CAP-11
+ledger: pyforge-atlas:CAP-11
+provenance: spec-pyforge-atlas CAP-11
+id: ATLAS-CAP-11

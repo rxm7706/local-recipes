@@ -13712,3 +13712,155 @@ requirement line:
 Marshal is 22.6, scribe 22.7, herald 22.8 and steward 22.9. Doctor's one command goes with its cheat-sheet Story, 30.7.
 
 Owner `spec-pyforge-steward` (UNIFY-CAP-5, Epic 22, Stories 22.6 to 22.9; no requirement changes).
+
+## 2026-12-29 — Planning and building run in parallel without constant merge conflicts
+
+Of the 176 merges since 2026-12-20, 35 conflicted, mostly on memlogs, the generated roadmap and the spec-surface baseline. The preflight receipt is issued only to a branch that holds the current tip of `main`, so each landing sends the others back through a full preflight. After a dispatch lands, the `done` mark leaves `main` red until a follow-up pull request regenerates the roadmap. An inventory of the same day found 77 items: 28 sources of merge conflicts (A1 to A28), 18 stale SHA, hash and stamp checks (B1 to B18), 13 merge blockers (C1 to C13) and 18 blockers of parallel planning and building (D1 to D18, in the operator's numbering, which leaves out the planning freeze and the baseline write lock).
+
+**The operator's words (2026-12-29).** "I want one effort - the goal is to prevent constant merge conflicts when we run things in parallel". "github CI needs to change first - we are blocking CI merge if we dont have a full preflight reciept". "we also need agents to be able to turn off local preflight".
+
+The operator approved the plan and selected the recommended option on cards 1 to 22, and A plus C on card 23. On card 22 the operator chose to update only affected rows and rules, and to keep the `bmad:context` markers. Dream entries and epics are minted for every phase, and detailed Stories for Phase 1 only.
+
+### The 23 decisions
+
+1. **Merge gate (a).** CI enforces the detectors and the suites, and the preflight receipt becomes optional evidence. The operator adds the new summary jobs to the required checks. (B2, C1, C2, C4, C10, C13)
+2. **Local preflight (a).** A three-way switch, `PYFORGE_PREFLIGHT=off|touched|full`, defaults to `touched`, and each opt-out is journaled. (C3, C12)
+3. **Rerun after a conflict (a).** Each preflight lane reuses its green result while its inputs are unchanged, and the receipt no longer requires the head to contain the live tip of `main`. (B1, B3)
+4. **Vendored BMAD (a).** Vendored BMAD scripts stay unedited. Overrides, caller-side workarounds and upstream to-dos carry each change. A patched copy that only the estate's callers run is pre-approved as the fallback for the ticket-store lock. (D4, D12, A4, B9)
+5. **Delivery (a).** One pull request per phase. (D2, D13)
+6. **Parallel preflights (a).** A shared machine-wide worker budget and a calibrated speed test. (D1, D3, D5)
+7. **Ticket-store lock (a).** A caller-side queue and a content-keyed cache, with an upstream to-do for shared read locks. (D4)
+8. **Shared local services (a).** Each run or worktree is isolated. (D6, D7, D8, D9, D17)
+9. **Generated artifacts (a).** They are rendered on demand or at build time. (A2, A3, A14, A21, B4, B10, B17)
+10. **Spec surface (a).** The check compares against the branch's merge base, with one reconcile record per Story. (A5, A6, A7, B5)
+11. **Memlog writes (a).** Bookkeeping goes to per-Story files, and `.memlog.md` is merged structurally. (A4, B9)
+12. **Capability id map and ledger (a).** Both are derived, and hand-made decisions are stored per capability. (A10, A11, B11, B12)
+13. **Planning records (a).** The files the estate owns are split, and BMAD's files are merged structurally. (A12, A13, A15, A16, A17, A18, B13)
+14. **Id allocation (a).** Ids are reserved through a ref on `origin`. (D12)
+15. **Files that stay shared (a).** A local sync command merges them structurally before a push. (A1, A28, C9)
+16. **Finalize (a).** One finalize commit holds everything that depends on the `done` mark. (C8, B18)
+17. **Stale anchors and dates (a).** References anchor by content or by symbol. (A8, A9, A20, A23, B6, B7, B8, B14)
+18. **Other shared registries (a) and (b).** Flags, pixi-derived pages, the trigger map and the dossier are split or derived. `skills-lock.json` and the durations files go through the sync command. (A19, A22, A24, A25, A26, A27, B15, B16)
+19. **Detector scope (a).** Branch-sensitive checks judge what the branch changed. (C5, C6, C7, D14)
+20. **Dispatch (a).** Parallel dispatch under a fleet-wide cap of 4, reading `origin/main`. (D10, D11, D18)
+21. **Review and consent (a).** Both stay, with reviews of the resolution alone after a conflict and batched consent. (D15, D16)
+22. **Session denials and instructions (a).** Only the affected rows and rules change, and the `bmad:context` markers stay. The operator applies the hook patch. (C11, A24)
+23. **Acceptance (a) and (c).** Replay the 35 historical conflicts and run the four-branch trial, then measure conflicts over the following weeks.
+
+### Amended rulings
+
+- **D2 (2026-11-29).** An agent merges its own pull request after an independent review and once the required CI checks are green on the head. A full `pr-preflight` exit 0 on the head is no longer a condition of that merge. `gh pr merge --merge` stays the only merge form.
+- **D3 (2026-11-29).** A full green `pr-preflight` still posts the `pyforge/preflight-full` status, now as optional evidence. CI no longer requires it. CI's own blocking detectors and suites hold the merge gate.
+- **(ak) (2026-12-07).** A change to a governed path is recorded in a per-Story reconcile record, which covers every Spec that governs that path, in place of a `Surface reconcile` line on the initiative memlog. This takes effect when doctor Epic 94 lands.
+
+### Phases
+
+| Phase | Content | Waits on |
+| --- | --- | --- |
+| 1 | CI gate, local preflight switch, per-lane cache | these decisions |
+| 2 | Parallel preflight resources | 1 |
+| 3 | Remove or split generated artifacts, baselines and stamps | 1 |
+| 4 | Planning records, id allocator, sync command, atomic finalize | 3 |
+| 5 | Dispatch parallelism, detector scoping, instruction and memory updates | 2 and 4 |
+| 6 | Acceptance run | 5 |
+
+So, for steward:
+
+- **CI holds the merge gate, and local preflight is the agent's choice (Phase 1).** The repo-scope detector sweep blocks in CI, each path-filtered workflow reports through a summary job, prove-rows runs in CI, the pre-push hook honors the switch, and each lane reuses its result by its inputs. Epic 241.
+- **Several preflights share the machine (Phase 2).** Up to four run at once under one worker budget. Each `platform-ci-local` run has its own ports and containers, each worktree has its own Tier-3 folder, and CI concurrency is capped. Epic 242.
+- **Steward's registries are derived or split (Phase 3).** The capability id map and ledger, the oracle map and contracts, the pixi-derived pages, the station-test trigger map and the CI configuration. Epic 243.
+- **Planning records split, and the guards follow (Phases 4 to 6).** New Dream entries and capability-companion sections become separate files. The Product Owner's overrides take allocated ids and reopen a done epic. The hook patch and batched consent go to the operator. The acceptance run closes the effort. Epic 244.
+
+The other stations carry their parts: doctor Epics 94 and 95, marshal Epics 145 and 146, herald Epic 77, and scribe Epics 72 and 73. Atlas, mason and warden change only where their tests pin a removed file.
+
+**Acceptance.** At least 90% of the conflicted paths of the 35 replayed merges merge cleanly, and the sync command resolves the rest except genuine code conflicts. Four branches, two on one station, each mint a capability and a Story, build and merge with no manual conflict resolution and at most one full preflight each. Four full preflights at `--jobs 4` pass together. `detectors-ci` passes on `main` after every finalize. Conflicts are then measured over the following weeks.
+
+**Question Q1, answered.** Rule 7 of the capability ledger's modes gives `B-only` only to a capability that a live Story carries. The operator answered on 2026-12-29: "Later-phase capabilities stay pending in the ledger until their stories are minted."
+
+Out of scope: editing vendored BMAD scripts by hand, and any upstream pull request without an explicit ask.
+
+Owner `spec-pyforge-steward` (STEWRD-CAP-218 to STEWRD-CAP-221; Epics 241 to 244).
+
+## 2026-12-29 — Every gate sits behind a flag, and work that can wait runs after the merge
+
+This entry extends the entry above, "Planning and building run in parallel without constant merge conflicts". The operator is willing to change earlier decisions.
+
+**The operator's words (2026-12-29).** "I do want every gate behind a swith -- my goal was to always have every feature / capability itself behind a feature flag -- and that includes CI, Gates and detectors". "we should also what can move to github CI - after a merge to main ... we should be able to again control this with a feature flag - do it at PR time, or only after merge to main". "we should also have the ability to defer reviews -- look for oppurtuanities even in bmad method 7.3 to be able to speed up parallelism and allow things to be built faster".
+
+### The 12 decisions
+
+1. **Flag groundwork lands before Phase 1.** A permanent flag class has no 90-day clock. The `detector-or-gate` exemption retires for new Stories, and existing exemptions stay valid. `flag-default-env-mismatch` ignores permanent flags. One Story may declare several keys. Checks derived from the registry replace the hand-kept `_SHIPPED_CLOCKS` and `_SHIPPED_BOOLEANS` tables. Doctor Epic 96.
+2. **One flag per gate.** Each gate has a key `pyforge.<owner>.gate.<name>` in `src/platform/config/flags.json`, or `pyforge.guild.gate.<name>` for a cross-station gate, mapped in a registry such as `scripts/gate_flags.toml`. The flag is read from `origin/main`, and in CI from the pull request's base. Off is a clean, recorded skip that exits 0. A missing or unreadable flag reads on. One key serves CI, preflight, marshal, pytest and the hooks. Only the operator changes a protected set: `flag_gate_check`, `ledger-regression`, `writer-lock`, `record_loss_check`, the secret scans, `lint-types`, the station suites, marshal's verification, failed-review and red-CI gates, and the core session denials. `PAUSE_*` stays as the temporary pause.
+3. **About 40 duplicate or finished gates go.** The CFE rebuild guard; `dashboard-drift` and `check-layout`; `platform_ci_test_requirements_check`; `platform-policy-suite`; the `capability-effect` detector, whose module stays; `general-docs-consistency`, `docs-shelf-occupancy` and `sibling-dreams-drift`; the `deferred_work_check.py` wrapper; `older_skill_name_check`, folded into `canonical_names_check`; `cap_citation_check`, folded into `ad_citation_check`; `tea_playwright_check` and the matrix tests; `mint_lint_check`; `followup_review_carried` and the follow-up half of `deferred-work`; the receipt step; the `docs-map-render-test` and `docs-gen-test` lanes; the `gh-pr-merge-squash` denial; `MRS-GATE-006`, `MRS-GATE-022` and `MRS-DISP-030`; `deps_parsers_agree_on_the_fleets_epics`; three finished v7-move tests; 21 copies of the platform import guard; six copies of the CFE retro guard, of which one stays; and 20 live reruns of detectors. The parked-loop checks `story-status`, `loop_stall_check`, `index_freshness_check`, `missing_preserve_check` and `bmad_loop_baseline_drift_check` are switched off and kept.
+4. **Spec-surface stamping, the chain-currency sweep and `mason_cfe_surface_check` go.** The capabilities named are MARSHL-CAP-218, MARSHL-CAP-242, MARSHL-CAP-261, DOCTOR-CAP-88, DOCTOR-CAP-20, DOCTOR-CAP-22 and MASON-CAP-7. The BMAD estate catalog is rendered on demand.
+5. **Narrowings come with the flags.** Live-tree CI fan-out; docs-currency dates as warnings; the flag clock as a warning; `ledger-direction` to the merge base; dispatch overlap that ignores bookkeeping; dispatch verification that runs the suite once and reverifies on a code change; a per-station drain lock; dispatch that reads `origin/main`; the herald deck test without `retired-cap`; citation checks that judge only added citations; whole-fix prove-rows; scheduled timing tests; `bmad-drift` classification; team-memory hubs and currency; `ticket-trace` and `spec-lint` on changed tickets; `id-mint-collision` limited to open pull requests; a workspace clean that skips empty and dirty worktrees; deferred-work intake for the Story's own deferrals; shared catalogs; cross-station meta-tests; `pyforge.marshal.one_in_flight_per_station` off and `max_parallel` raised; and each Story's own surface in place of the `epic_surfaces` allowlists.
+6. **Each gate or item flag holds one timing value:** `pr`, `post-merge`, `both`, `scheduled` or `off`. CI, the detectors through `--phase`, and local preflight read it.
+7. **The post-merge list.** The roadmap and generated docs render at the Pages build. Live-tree halves run post-merge unless the station's package changed. One post-merge bookkeeping job writes the done mark, the deferred-work intake and capability shipping. The test architecture is a post-merge artifact. Derived capability-ledger rows are written post-merge. Fleet and clock detectors run post-merge or on a schedule. Platform CI on indirect changes runs post-merge. The scripts suite is filtered at pull-request time and runs in full post-merge. `pip-install` runs at pull-request time only for manifests. SKF re-anchoring runs post-merge. The Pages build runs post-merge except for `docs-site/**`. Deck refresh, durations and the speed budget are scheduled. The flag inventory, the estate catalog and the seed oracle run post-merge.
+8. **Post-merge state reaches `main` through one serialized bookkeeping workflow,** using a GitHub App with a ruleset bypass. The operator creates the App and grants the bypass. A trailer, write-on-change and one concurrency group prevent loops.
+9. **A failed post-merge item opens one issue and pauses that station's landings except the fix.** Capabilities ship automatically when their covering Stories are done.
+10. **Deferred reviews.** `pyforge.marshal.review_modes` enables the modes `before-merge`, `deferred`, `batched` and `off`. Deferred and batched reviews serve low-risk work and work whose flag is off. The pending state sits on the Story's result file. A review is due at 48 hours, at 5 pending, or before the flag turns on, the capability ships or the epic closes, and due reviews run first. Protected surfaces always review before merge: security, secrets, hooks, CI permissions, merge gates, migrations, core contracts and high risk.
+11. **Every BMAD 7.3 speedup is adopted, each behind a flag:** epic orchestration through ORCHESTRATE; shorter dependency chains and critical-path order; deferred and batched reviews; parallel per-station planning and batch refinement; risk-based review depth; scoped build verification; a light Story path; incremental re-review; review model routing; facilitate fast mode; a parallel TEA lens; and archiving finished epics.
+12. **Every new capability declares a flag now.** Unflagged runtime and module capabilities are wired next, the rest are triaged per station, and finished one-time migrations retire.
+
+### Superseded earlier cards
+
+- **Card 10 (spec surface)** is superseded by decision 4: spec-surface stamping is removed.
+- **Card 13 (planning records)** is superseded in two parts: the chain-currency sweep is removed by decision 4, and decision 5 drops the `epic_surfaces` allowlists in favor of each Story's surface.
+- **Card 16 (finalize)** is superseded by decisions 7 to 9: the done mark, deferred-work intake and capability shipping move to the post-merge bookkeeping workflow.
+- **Card 17 (anchors and dates)** is narrowed by decision 5: docs-currency dates become warnings, and citation checks judge only added citations.
+- **Card 21 (review)** is superseded by decision 10: reviews may be deferred or batched.
+- **Card 9 (generated artifacts)** is carried by decision 7, with each item's timing behind a flag.
+
+### Amended rulings
+
+- **D2 (2026-11-29)** is amended again: a Story in deferred, batched or off review mode may merge before an independent review.
+- **D14 (2026-11-29)** is amended: a burn-down's review may follow the review modes of decision 10.
+- **MARSHL-CAP-221** is amended: the independent review may be deferred, batched or waived under decision 10.
+- **(ak) (2026-12-07)** is superseded by decision 4: no spec-surface reconcile record is written.
+- **D1 and D35 (2026-11-29 and 2026-11-30)** stay on by default and become switchable through their gate flags. Prove-rows proves the whole fix.
+- **The flag-governance rulings** are amended on `docs/dreams/feature-flag-governance.md`.
+
+### Order
+
+Doctor Epic 96 lands first. Phase 1, steward Epic 241 and scribe Epic 72, follows and declares its gate flags. Then steward Epics 245, 246 and 247, marshal Epic 147, doctor Epic 97 and mason Epic 54 join the later phases, and steward Epic 244 still closes the effort.
+
+So, for steward:
+
+- **Every gate sits behind one timing flag.** Epic 245.
+- **Duplicate and finished gates go, and the rest narrow.** Epic 246.
+- **Work that can wait runs after the merge, and one bookkeeping workflow writes its state to `main`.** Epic 247.
+
+Out of scope: creating the GitHub App or granting its bypass, which are the operator's acts; editing vendored BMAD scripts by hand.
+
+Owner `spec-pyforge-steward` (STEWRD-CAP-222 to STEWRD-CAP-224; Epics 245 to 247).
+
+## 2026-12-30 — Parallel work is reordered, and gate switches stay binary
+
+This entry amends the two entries of 2026-12-29, "Planning and building run in parallel without constant merge conflicts" and "Every gate sits behind a flag, and work that can wait runs after the merge". The operator approved eight decisions on 2026-12-30.
+
+### The 8 decisions
+
+1. **Steward Epic 241 is decoupled from doctor Epic 96.** Story 241.1 starts without the gate reader. Stories 241.2 to 241.5 wait only on the rewritten Story 96.4. Scribe Epic 72 waits only where its text depends on the new gate design. Story 96.1 stays as built. Stories 96.2 and 96.3 stay. Epic 96 is not skipped.
+2. **Steward Epic 246 and mason Epic 54 move forward.** Duplicate or finished gates go before gate switches. They no longer wait on Epic 245.
+3. **Steward Epic 243 and herald Epic 77 move forward.** Generated pages and shared registries stop being committed on status changes. They no longer wait on Epic 241.
+4. **The post-merge GitHub App writer on main is dropped.** The done mark stays on the existing landing path. A failed post-merge item opens one issue.
+5. **The five-state timing flag is replaced.** GitHub workflow triggers (`pull_request`, `push` to `main`, `schedule`) decide when work runs. Each gate has a binary on/off switch read from `origin/main`. Story 96.4, Epic 245 and STEWRD-CAP-222 are rewritten, with every story or capability line that named a timing value.
+6. **Doctor Epic 95 no longer reserves ids through a ref on origin.** Two branches mint deterministic, collision-resistant ids without contacting origin.
+7. **Marshal Epic 147 review modes become binary.** Protected surfaces and high-risk work review before merge. Low-risk work uses a lightweight review or none. Deferred and batched pending-state clocks go.
+8. **Leftover spec-surface stamp, sweep and reconcile scope is pruned** from doctor Epic 94, doctor Epic 95 and marshal Epic 145.
+
+### Order after these decisions
+
+Doctor Epic 96 still lands, and Story 96.1 stays done. Story 241.1 may start at once. Stories 241.2 to 241.5 and any scribe text that names the gate switch wait on rewritten Story 96.4. Epics 246, 54, 243 and 77 are Wave 1 and no longer wait on Epics 245 or 241. Epic 245 still wires the binary gate switches. Epic 247 runs deferrable work from workflow triggers, with no App writer. Epic 244 still closes the effort.
+
+So, for steward:
+
+- **CI holds the merge gate.** Epic 241. Story 241.1 starts without the gate reader.
+- **Shared registries are derived or split.** Epic 243, pulled forward.
+- **Duplicate and finished gates go.** Epic 246, pulled forward.
+- **Every gate sits behind one on-or-off switch.** Epic 245. Its Stories are minted when that wave starts.
+- **Deferrable work runs from workflow triggers.** Epic 247. The done mark stays on the landing path. Its Stories are minted when that wave starts.
+
+Out of scope: creating a GitHub App or granting its bypass; editing vendored BMAD scripts by hand.
+
+Owner `spec-pyforge-steward` (STEWRD-CAP-218 to STEWRD-CAP-224; Epics 241 to 247).

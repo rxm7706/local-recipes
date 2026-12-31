@@ -33,6 +33,12 @@ from pyforge.steward.interfaces import DutyResult
 flag_provider = make_flag_provider_fixture()
 
 
+@pytest.fixture(autouse=True)
+def _legacy_shared_registries(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Story 243.1: this module still holds the flag-OFF fallback, one shared ledger file."""
+    monkeypatch.setattr("pyforge.steward.capability_registries.flag_on", lambda: False)
+
+
 def test_flip_refused_while_loop_running(tmp_path: Path) -> None:
     flags = tmp_path / "flags.json"
     flags.write_text(

@@ -1,0 +1,7 @@
+id: MARSHL-CAP-165
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: one `harness_preference` resolves a CLI profile for both engines
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

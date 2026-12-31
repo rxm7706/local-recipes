@@ -1,0 +1,10 @@
+handle: Steward shall move a capability's id-map marker from `ready` to `shipped`
+  through one tool, a check failing on a marker the Stories contradict.
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-pyforge-steward CAP-215
+- spec-pyforge-steward:CAP-215
+- pyforge-steward:CAP-215
+ledger: pyforge-steward:CAP-215
+provenance: ''
+id: STEWRD-CAP-215

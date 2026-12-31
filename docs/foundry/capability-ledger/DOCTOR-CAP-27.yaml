@@ -1,0 +1,7 @@
+id: DOCTOR-CAP-27
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: churn-based cost filtering
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

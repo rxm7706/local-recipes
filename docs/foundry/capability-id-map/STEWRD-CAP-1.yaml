@@ -1,0 +1,9 @@
+handle: '`steward keys`: one CLI for the credential lifecycle, host-gated'
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-steward CAP-1
+- spec-pyforge-steward:CAP-1
+- pyforge-steward:CAP-1
+ledger: pyforge-steward:CAP-1
+provenance: spec-pyforge-steward CAP-1
+id: STEWRD-CAP-1

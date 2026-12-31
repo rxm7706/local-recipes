@@ -4510,3 +4510,46 @@ So:
 Out of scope: editing `_bmad/method/scripts/tickets.py`; moving the knowledge packs; starting governed-analytics.
 
 Owner `spec-pyforge-doctor` (DOCTOR-CAP-121; Epic 93).
+
+## 2026-12-29 — Doctor's checks judge each branch by what it changed
+
+This is doctor's part of the one effort that the steward Dream's entry of 2026-12-29, "Planning and building run in parallel without constant merge conflicts", leads. That entry holds the operator's 23 decisions. The operator said: "I want one effort - the goal is to prevent constant merge conflicts when we run things in parallel".
+
+So:
+
+- **The spec surface is judged from the merge base (Phase 3).** Each governed path a branch changes is named in one per-Story reconcile record that covers every governor of that path. This amends ruling (ak). Allowlist entries move to per-station files. Epic 94.
+- **Baselines and docs currency anchor by content (Phase 3).** No baseline row stores a line number. A page goes stale when the section it cites changes. Generated docs pages and the page registry are rendered when read. Epic 94.
+- **Planning records split, and ids are reserved (Phases 4 and 5).** Bookkeeping entries and deferred-work rows become separate files. An allocator reserves ids through a ref on `origin`. Chain currency is judged by content coverage. Epic 95.
+- **Detectors answer for the branch (Phase 5).** Branch-sensitive checks judge what the branch changed. Ledger-direction reads `origin/main`. A done epic reopens with a fix-forward Story. The speed budget is calibrated in the same run, and expiries are reported ahead of time. Epic 95.
+
+Out of scope: editing `_bmad/method/scripts/tickets.py`.
+
+Owner `spec-pyforge-doctor` (DOCTOR-CAP-122 and DOCTOR-CAP-123; Epics 94 and 95).
+
+## 2026-12-29 — Doctor lays the flag groundwork and drops its stamping and sweep checks
+
+This is doctor's part of the 12 decisions in the steward Dream's entry of 2026-12-29, "Every gate sits behind a flag, and work that can wait runs after the merge". The operator said: "I do want every gate behind a swith -- my goal was to always have every feature / capability itself behind a feature flag -- and that includes CI, Gates and detectors".
+
+So:
+
+- **The flag groundwork lands before Phase 1.** A permanent flag class, the retirement of `detector-or-gate` for new Stories, several keys per Story, registry-derived flag checks, and the gate-flag reader and registry. Epic 96.
+- **Spec-surface stamping and the chain-currency sweep go.** DOCTOR-CAP-88, DOCTOR-CAP-20 and DOCTOR-CAP-22 retire when Epic 94 removes them. This supersedes the earlier spec-surface and chain-currency rework.
+- **Doctor's duplicate detectors go, and the rest narrow.** Epics 94 and 95.
+- **Every capability gets a flag.** Epic 97 wires the unflagged runtime and module capabilities, triages the rest per station and retires finished one-time migrations.
+
+Owner `spec-pyforge-doctor` (DOCTOR-CAP-124 and DOCTOR-CAP-125; Epics 96 and 97).
+
+*Addendum 2026-12-29 — The operator answered: "Retire no-new-user-surface, docs-only and standalone-product as flag exemptions for new stories." Doctor Story 96.2 carries it, and Epic 97 covers product capabilities.*
+
+## 2026-12-30 — Doctor's flag reader, ids and leftover stamp scope follow the amended plan
+
+This is doctor's part of the eight decisions the operator approved on 2026-12-30, recorded on the steward Dream's entry of that date. Those decisions amend the 2026-12-29 parallel-work plan.
+
+So:
+
+- **Story 96.1 stays as built. Stories 96.2 and 96.3 stay. Epic 96 is not skipped.**
+- **Story 96.4 is rewritten.** A gate registry maps each gate to one binary on/off switch, and one reader returns that switch from `origin/main`. Timing is a GitHub workflow trigger, not a flag value.
+- **Epic 95 mints deterministic, collision-resistant ids** that two branches can mint without contacting origin. The origin-ref reservation goes.
+- **Leftover spec-surface stamp, sweep and reconcile scope is pruned** from Epics 94 and 95. The stamp and the chain-currency sweep still go; no remaining work writes a stamp or a reconcile record.
+
+Owner `spec-pyforge-doctor` (DOCTOR-CAP-122, DOCTOR-CAP-123 and DOCTOR-CAP-124; Epics 94, 95 and 96).

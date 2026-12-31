@@ -1,0 +1,10 @@
+handle: the image proves itself at build time
+marker: (shipped 2026-09-11)
+cited_as:
+- spec-pyforge-steward CAP-131
+- spec-pyforge-steward:CAP-131
+- pyforge-steward:CAP-131
+- spec-unified-container CAP-5
+ledger: pyforge-steward:CAP-131
+provenance: spec-unified-container CAP-5
+id: STEWRD-CAP-131

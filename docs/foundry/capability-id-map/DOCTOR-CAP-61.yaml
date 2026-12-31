@@ -1,0 +1,11 @@
+handle: The four confirmed decay findings in the repo's two highest-visibility docs
+  are corrected
+marker: '(retired 2026-11-10: closed one-time campaign)'
+cited_as:
+- spec-pyforge-doctor CAP-61
+- spec-pyforge-doctor:CAP-61
+- pyforge-doctor:CAP-61
+- spec-general-docs-consistency CAP-2
+ledger: pyforge-doctor:CAP-61
+provenance: spec-general-docs-consistency CAP-2
+id: DOCTOR-CAP-61

@@ -1,0 +1,10 @@
+handle: idempotent update processing
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-steward CAP-59
+- spec-pyforge-steward:CAP-59
+- pyforge-steward:CAP-59
+- spec-jira-github-projects-sync CAP-3
+ledger: pyforge-steward:CAP-59
+provenance: spec-jira-github-projects-sync CAP-3
+id: STEWRD-CAP-59

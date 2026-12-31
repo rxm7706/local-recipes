@@ -183,6 +183,37 @@ def test_an_empty_field_is_a_reason_but_a_scalar_off_default_is_a_value(tmp_path
     )
 
 
+def test_a_story_block_with_permanent_cleanup_is_flag(tmp_path: Path):
+    root = _repo(tmp_path)
+    block = FLAG_BLOCK.replace(
+        "cleanup: 90 days after ON in every environment (Q4)",
+        "cleanup: permanent, no cleanup clock (decision 1 of 2026-12-29)",
+    )
+
+    result = flag_rule.classify(_spec(root, block), repo_root=root)
+
+    assert result == flag_rule.Classification(flag_rule.FLAG, ())
+
+
+def test_metadata_cleanup_by_permanent_is_a_permanent_tree_flag():
+    entry = {
+        "metadata": {
+            "owner": "doctor",
+            "story": "96-1",
+            "created": "2026-12-29",
+            "on_everywhere": "",
+            "cleanup_by": "permanent",
+        }
+    }
+
+    assert flag_rule.is_permanent_tree_flag(entry)
+    assert flag_rule.is_permanent_story_cleanup(
+        "permanent, no cleanup clock (decision 1 of 2026-12-29)"
+    )
+    assert flag_rule.is_permanent_story_cleanup("permanent")
+    assert not flag_rule.is_permanent_story_cleanup("permanently-later")
+
+
 @pytest.mark.parametrize(
     "key",
     ["pyforge.cutover_root", "pyforge.herald.", "pyforge..x", "other.herald.x", "solo"],
@@ -978,3 +1009,40 @@ def test_read_frontmatter_keeps_each_refusal(tmp_path: Path):
         for _ in range(2):  # the second read comes from the kept parse
             mapping, reason = flag_rule.read_frontmatter(bad)
             assert mapping is None and reason.startswith(why), reason
+
+
+# --- Story 96.2 (DOCTOR-CAP-124): several keys on one Story ---------------------------------------
+
+TWO_KEY_BLOCK = """\
+flag:
+  key:
+    - pyforge.atlas.one
+    - pyforge.atlas.two
+  provider: openfeature-file
+  default: {production: off, staging: on, dev: on}
+  scope: global
+  fallback: "the legacy behaviour"
+  cleanup: 90 days after ON in every environment (Q4)
+"""
+
+
+def test_a_story_with_two_keys_is_flag(tmp_path: Path):
+    """DOCTOR-CAP-124 several: a Story with two keys, the block is valid."""
+    root = _repo(tmp_path)
+
+    result = flag_rule.classify(_spec(root, TWO_KEY_BLOCK), repo_root=root)
+
+    assert result.verdict == flag_rule.FLAG
+    assert result.reasons == ()
+    keys = flag_rule.flag_keys({"key": ["pyforge.atlas.one", "pyforge.atlas.two"]})
+    assert keys == ("pyforge.atlas.one", "pyforge.atlas.two")
+
+
+def test_a_two_key_block_whose_second_key_has_no_station_prefix_is_neither(tmp_path: Path):
+    root = _repo(tmp_path)
+    block = TWO_KEY_BLOCK.replace("pyforge.atlas.two", "atlas.two")
+
+    result = flag_rule.classify(_spec(root, block), repo_root=root)
+
+    assert result.verdict == flag_rule.NEITHER
+    assert any("atlas.two" in reason for reason in result.reasons)

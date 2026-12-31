@@ -1,0 +1,7 @@
+id: SCRIBE-CAP-6
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: An operator can ingest code through `scribe index` and report on it
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: rebuild
+state: planned

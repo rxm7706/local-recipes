@@ -43,9 +43,6 @@ def _edge(*rows: dict) -> dict:
     return {"group": "estate", "outside": list(rows)}
 
 
-def test_the_live_edge_list_matches_pixi_toml() -> None:
-    assert _load().main([]) == 0
-
 
 def test_a_complete_edge_list_passes() -> None:
     findings = _load().edge_findings(MANIFEST, _edge(_row("lab"), _row("pair", group="platform")), set())

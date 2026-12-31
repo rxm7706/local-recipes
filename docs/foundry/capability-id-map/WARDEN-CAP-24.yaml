@@ -1,0 +1,9 @@
+handle: the fix-PR actuator finishes the fix on the estate's repos
+marker: (shipped 2026-11-01)
+cited_as:
+- spec-pyforge-warden CAP-24
+- spec-pyforge-warden:CAP-24
+- pyforge-warden:CAP-24
+ledger: pyforge-warden:CAP-24
+provenance: spec-pyforge-warden CAP-24
+id: WARDEN-CAP-24

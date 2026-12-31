@@ -1,0 +1,10 @@
+handle: a Cursor-catalogued model is never written onto a `claude` adapter
+marker: (shipped 2026-11-04)
+cited_as:
+- spec-pyforge-marshal CAP-79
+- spec-pyforge-marshal:CAP-79
+- pyforge-marshal:CAP-79
+- spec-cursor-native-tier-map CAP-2
+ledger: pyforge-marshal:CAP-79
+provenance: spec-cursor-native-tier-map CAP-2 (re-derived 2026-11-04, Story 33.16)
+id: MARSHL-CAP-79

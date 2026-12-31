@@ -1,0 +1,10 @@
+handle: a genuinely unreconciled change is still caught exactly as today
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-243
+- spec-pyforge-marshal:CAP-243
+- pyforge-marshal:CAP-243
+- spec-surface-overlap-tolerance CAP-2
+ledger: pyforge-marshal:CAP-243
+provenance: spec-surface-overlap-tolerance CAP-2
+id: MARSHL-CAP-243

@@ -130,6 +130,7 @@ It's 11pm in a SCIF.
 - MASON-CAP-36: `mason recipe build` shall build a factory-island recipe, named `factory/recipes/<r>` or `./factory/recipes/<r>`, natively from either root.
 - MASON-CAP-37: Three modules of the package shall extend Mason without adding a verb: the build-engine hook, the air-gap contract and the boot re-index.
 - MASON-CAP-38: Mason shall keep the conda-forge-expert skill's body within the size the skill standard advises, with every rule in a file the body names.
+- MASON-CAP-39: Mason shall drop the finished checks of its commit history against the conda-forge-expert surface and keep its seam tests.
 
 ## Constraints
 
@@ -200,3 +201,5 @@ It's 11pm in a SCIF.
 - Assumption: Mason's own package is representative enough to prove shipping. It is **pure Python**; a compiled package would exercise paths this self-hosting test does not.
 - Assumption: `pixi publish`'s documented silence on PyPI reflects an absent feature — not verified against its source.
 - Decision: 2026-12-26 — canonical alignment: the ticket's lines take the ruled names; the memlog holds the decision.
+- Decision: 2026-12-29 — MASON-CAP-39 minted with Epic 54 for the 12 decisions on gate flags, post-merge work and deferred reviews. The memlog holds the decisions.
+- Decision: 2026-12-29 — MASON-REQ-45 retires when Epic 54 lands. The memlog holds the decision.

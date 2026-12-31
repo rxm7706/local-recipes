@@ -1,0 +1,8 @@
+id: MARSHL-CAP-262
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: the dispatched Claude session is launched with the instruction-file mode
+  pinned
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

@@ -1,0 +1,10 @@
+handle: Mason shall keep the conda-forge-expert skill's body within the size the skill
+  standard advises, with every rule in a file the body names.
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-mason CAP-38
+- spec-pyforge-mason:CAP-38
+- pyforge-mason:CAP-38
+ledger: pyforge-mason:CAP-38
+provenance: ''
+id: MASON-CAP-38

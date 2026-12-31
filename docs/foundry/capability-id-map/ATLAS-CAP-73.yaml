@@ -1,0 +1,12 @@
+handle: the public contract is written beside the Spec and held to the code
+marker: (shipped 2026-11-11; minted from the cutover readiness audit's finding MUST
+  7 and decision D1; Story 47.1 realizes it and Story 47.2 its catalog and gate half;
+  FR-78 derives from it)
+cited_as:
+- spec-pyforge-atlas CAP-73
+- spec-pyforge-atlas:CAP-73
+- pyforge-atlas:CAP-73
+ledger: pyforge-atlas:CAP-73
+provenance: the station Dream `docs/dreams/pyforge-atlas.md`, Realization log entry
+  2026-11-10, cutover readiness
+id: ATLAS-CAP-73

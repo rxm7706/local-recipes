@@ -1,0 +1,10 @@
+handle: Pilot contract `review-catches-planted-defect`
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-8
+- spec-pyforge-steward:CAP-8
+- pyforge-steward:CAP-8
+- spec-bmad-eval-quality CAP-2
+ledger: pyforge-steward:CAP-8
+provenance: spec-bmad-eval-quality CAP-2
+id: STEWRD-CAP-8
