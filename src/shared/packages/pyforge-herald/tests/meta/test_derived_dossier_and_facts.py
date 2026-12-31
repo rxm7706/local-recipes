@@ -18,6 +18,7 @@ from pathlib import Path
 
 import pytest
 import yaml
+from pages_astro import apply_derived_statuses, derived_facts_file, needs_node
 from pyforge.core import planning_store
 from pyforge.testing_kit import ticket_store as kit
 
@@ -29,10 +30,6 @@ PAGES = REPO_ROOT / ".github/workflows/pages.yml"
 DECK_HISTORY = Path(__file__).resolve().parents[1] / "unit" / "test_deck_history.py"
 FACTS = REPO_ROOT / "scripts" / "deck_facts.py"
 INSTALL = REPO_ROOT / "docs-site/scripts/docs-site-install.mts"
-PAGES_MTS = REPO_ROOT / "docs-site/scripts/pages.mts"
-LOADER = REPO_ROOT / "docs-site/src/loaders/dossier-loader.ts"
-HERALD_PAGES = REPO_ROOT / "docs-site/src/loaders/herald-pages-loader.ts"
-AGENT_DATA = REPO_ROOT / "docs-site/src/lib/agent-data.ts"
 PIXITOML = REPO_ROOT / "pixi.toml"
 
 HERALD_BODY = """## Requirements
@@ -114,32 +111,6 @@ def _tree(tmp_path: Path) -> Path:
         root / "presentations/pyforge-herald/facts.yaml",
         "deck: pyforge-herald\nfacts:\n  - id: caps_retired\n    value: '0'\n",
     )
-    return root
-
-
-def _retire_live_cap(root: Path) -> None:
-    path = root / "docs/foundry/capability-id-map.yaml"
-    doc = yaml.safe_load(path.read_text(encoding="utf-8"))
-    for row in doc["capabilities"]:
-        if row["id"] == "HERALD-CAP-1":
-            row["marker"] = "(retired 2026-12-30)"
-    path.write_text(yaml.safe_dump(doc, sort_keys=False), encoding="utf-8")
-
-
-def _facts_emit(root: Path, slug: str = "pyforge-herald") -> dict:
-    done = subprocess.run(
-        [sys.executable, str(FACTS), slug, "--emit", "-", "--root", str(root)],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    assert done.returncode == 0, done.stderr
-    return yaml.safe_load(done.stdout)
-
-
-def test_retiring_a_capability_needs_no_dossier_edit(tmp_path: Path) -> None:
-    """HERALD-CAP-69 dossier: retiring a capability leaves dossier.yml byte-identical."""
-    root = _tree(tmp_path)
     subprocess.run(
         ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false", "init", "-q"],
         cwd=root,
@@ -170,6 +141,123 @@ def test_retiring_a_capability_needs_no_dossier_edit(tmp_path: Path) -> None:
         check=True,
         capture_output=True,
     )
+    return root
+
+
+def _retire_live_cap(root: Path) -> None:
+    path = root / "docs/foundry/capability-id-map.yaml"
+    doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+    for row in doc["capabilities"]:
+        if row["id"] == "HERALD-CAP-1":
+            row["marker"] = "(retired 2026-12-30)"
+    path.write_text(yaml.safe_dump(doc, sort_keys=False), encoding="utf-8")
+
+
+def _facts_emit(root: Path, slug: str = "pyforge-herald") -> dict:
+    done = subprocess.run(
+        [sys.executable, str(FACTS), slug, "--emit", "-", "--root", str(root)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert done.returncode == 0, done.stderr
+    return yaml.safe_load(done.stdout)
+
+
+def _nested_status_asserts(doc: object) -> list[str]:
+    found: list[str] = []
+
+    def walk(value: object) -> None:
+        if isinstance(value, dict):
+            for child in value.values():
+                walk(child)
+        elif isinstance(value, list):
+            for child in value:
+                walk(child)
+        elif isinstance(value, str) and (value.startswith("story:") or value.startswith("epic:")):
+            found.append(value)
+
+    walk(doc)
+    return found
+
+
+def _live_statuses(root: Path) -> dict:
+    done = subprocess.run(
+        [sys.executable, str(REPO_ROOT / "scripts" / "docs_roadmap.py"), "--statuses", "-", "--root", str(root)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert done.returncode == 0, done.stderr
+    return json.loads(done.stdout)
+
+
+def _assert_matches_tree(asserts: list[str], payload: dict) -> None:
+    mismatches = []
+    for entry in asserts:
+        if entry.startswith("story:"):
+            key, typed = entry[len("story:") :].split("=", 1)
+            live = payload.get("stories", {}).get(key)
+        else:
+            key, typed = entry[len("epic:") :].split("=", 1)
+            live = payload.get("epics", {}).get(key)
+        if live != typed:
+            mismatches.append(f"{entry} live={live}")
+    assert mismatches == []
+
+
+def _plant_stale_nested_assert(doc: dict) -> str:
+    """Write a wrong nested story status; return the planted assert."""
+    planted = "story:steward/44-3=backlog"
+
+    def walk(value: object) -> bool:
+        if isinstance(value, dict):
+            asserts = value.get("asserts")
+            if isinstance(asserts, list):
+                for index, item in enumerate(asserts):
+                    if isinstance(item, str) and item.startswith("story:"):
+                        asserts[index] = planted
+                        return True
+                    if isinstance(item, list):
+                        for inner, entry in enumerate(item):
+                            if isinstance(entry, str) and entry.startswith("story:"):
+                                item[inner] = planted
+                                return True
+            return any(walk(child) for child in value.values())
+        if isinstance(value, list):
+            return any(walk(child) for child in value)
+        return False
+
+    if not walk(doc):
+        doc.setdefault("sections", []).append(
+            {
+                "id": "estate",
+                "blocks": [{"type": "table", "rows": [{"cells": ["x"], "asserts": [planted]}]}],
+            }
+        )
+    return planted
+
+
+@needs_node
+def test_nested_dossier_asserts_rewrite_from_the_ticket_tree() -> None:
+    """HERALD-CAP-69 facts: nested story/epic asserts rewrite from live ticket-tree statuses."""
+    typed = yaml.safe_load(DOSSIER.read_text(encoding="utf-8"))
+    nested = _nested_status_asserts(typed)
+    assert nested, "dossier.yml has no nested story/epic asserts"
+    assert "asserts" not in typed
+    stale = yaml.safe_load(DOSSIER.read_text(encoding="utf-8"))
+    planted = _plant_stale_nested_assert(stale)
+    rewritten = apply_derived_statuses(stale, root=REPO_ROOT, gate_on=True)
+    built = _nested_status_asserts(rewritten)
+    assert planted not in built
+    _assert_matches_tree(built, _live_statuses(REPO_ROOT))
+    live = apply_derived_statuses(typed, root=REPO_ROOT, gate_on=True)
+    _assert_matches_tree(_nested_status_asserts(live), _live_statuses(REPO_ROOT))
+
+
+def test_retiring_a_capability_needs_no_dossier_edit(tmp_path: Path) -> None:
+    """HERALD-CAP-69 dossier: retiring a capability leaves dossier.yml byte-identical."""
+    root = _tree(tmp_path)
     dossier = root / "docs-site/src/content/dossier/dossier.yml"
     before = dossier.read_bytes()
     _retire_live_cap(root)
@@ -177,18 +265,11 @@ def test_retiring_a_capability_needs_no_dossier_edit(tmp_path: Path) -> None:
     derived = _facts_emit(root)
     rows = {row["id"]: row["value"] for row in derived["facts"]}
     assert rows["caps_retired"] == "2"
-    source = LOADER.read_text(encoding="utf-8")
-    assert "applyDerivedStatuses" in source
 
 
-def test_a_pages_build_derives_facts_from_live_sources() -> None:
+@needs_node
+def test_a_pages_build_derives_facts_from_live_sources(tmp_path: Path) -> None:
     """HERALD-CAP-69 facts: the Pages build derives deck facts; loaders read the derived ledger."""
-    pages = PAGES_MTS.read_text(encoding="utf-8")
-    assert "deriveDeckFacts" in pages
-    herald = HERALD_PAGES.read_text(encoding="utf-8")
-    agent = AGENT_DATA.read_text(encoding="utf-8")
-    assert "derivedFactsPath" in herald or "docs-site/build/facts" in herald
-    assert "derivedFactsPath" in agent or "docs-site/build/facts" in agent
     derived = _facts_emit(REPO_ROOT)
     again = _facts_emit(REPO_ROOT)
     derived_rows = {row["id"]: str(row["value"]) for row in derived["facts"]}
@@ -202,6 +283,35 @@ def test_a_pages_build_derives_facts_from_live_sources() -> None:
         if str(row.get("marker", "")).startswith("(retired ") and str(row["id"]).startswith("HERALD-CAP-")
     }
     assert derived_rows["caps_retired"] == str(len(retired))
+    tracked = yaml.safe_load((REPO_ROOT / "presentations/pyforge-herald/facts.yaml").read_text(encoding="utf-8"))
+    tracked_rows = {row["id"]: str(row["value"]) for row in tracked["facts"]}
+    root = _tree(tmp_path)
+    stale = root / "presentations/pyforge-herald/facts.yaml"
+    path = derived_facts_file(root, "pyforge-herald", gate_on=True)
+    assert isinstance(path, str) and "error" not in str(path)
+    loaded = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    loaded_rows = {row["id"]: str(row["value"]) for row in loaded["facts"]}
+    fixture_emit = {row["id"]: str(row["value"]) for row in _facts_emit(root)["facts"]}
+    assert loaded_rows == fixture_emit
+    live_path = derived_facts_file(REPO_ROOT, "pyforge-herald", gate_on=True)
+    assert isinstance(live_path, str)
+    live_loaded = yaml.safe_load(Path(live_path).read_text(encoding="utf-8"))
+    live_rows = {row["id"]: str(row["value"]) for row in live_loaded["facts"]}
+    assert live_rows == derived_rows
+    if tracked_rows != derived_rows:
+        assert live_rows != tracked_rows
+    stale.write_text("deck: pyforge-herald\nfacts:\n  - id: caps_retired\n    value: '0'\n", encoding="utf-8")
+
+
+@needs_node
+def test_derived_facts_emit_failure_fails_the_build(tmp_path: Path) -> None:
+    """Gate on: emit failure is visible; the loader does not fall back to tracked facts.yaml."""
+    root = _tree(tmp_path)
+    tracked = root / "presentations/pyforge-herald/facts.yaml"
+    before = tracked.read_text(encoding="utf-8")
+    result = derived_facts_file(root, "pyforge-herald", gate_on=True, python="/bin/false")
+    assert isinstance(result, dict) and "error" in result, result
+    assert tracked.read_text(encoding="utf-8") == before
 
 
 def test_an_exported_artifact_keeps_its_content_hash_stamp() -> None:

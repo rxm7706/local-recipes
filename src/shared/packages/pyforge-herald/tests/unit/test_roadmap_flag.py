@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 import pytest
+import yaml
 from pyforge.core import planning_store
 from pyforge.testing_kit import make_flag_provider_fixture
 from pyforge.testing_kit import ticket_store as kit
@@ -22,7 +23,7 @@ from pyforge.testing_kit.flags import flag_states, flagd_tree
 from pyforge.herald import pages_env
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "meta"))
-from pages_astro import DOCS_SITE, needs_node, ts  # noqa: E402 -- the shared Pages helpers
+from pages_astro import DOCS_SITE, apply_derived_statuses, derived_facts_file, needs_node, ts  # noqa: E402
 
 pytestmark = pytest.mark.live_tree
 
@@ -124,6 +125,7 @@ def test_the_key_is_the_one_the_tree_declares() -> None:
     }
 
 
+@needs_node
 @flag_states("pyforge.herald.gate.roadmap")
 def test_each_flag_state_behaves_as_declared(flag_provider: dict[str, bool], tmp_path: Path) -> None:
     """Two states: on, a status change leaves the tracked page untouched and ``--check`` stays 0; off, ``--check``
@@ -153,17 +155,54 @@ def test_each_flag_state_behaves_as_declared(flag_provider: dict[str, bool], tmp
         assert _page(root).read_bytes() != before
     env = pages_env.build_env(flags_path=flags)
     assert env["PYFORGE_GATE_ROADMAP"] == ("1" if enabled else "0")
-    # Story 77.2: on, facts emit without writing the tracked ledger; off, the fallback keeps hand-kept facts.
-    facts_py = REPO_ROOT / "scripts" / "deck_facts.py"
+    # Story 77.2: on, nested dossier asserts and deck facts derive; off, the typed/hand-kept fallback stays.
+    dossier = yaml.safe_load((REPO_ROOT / "docs-site/src/content/dossier/dossier.yml").read_text(encoding="utf-8"))
+    planted = "story:steward/44-3=backlog"
+    row = next(
+        r
+        for section in dossier["sections"]
+        for block in section.get("blocks", [])
+        if block.get("type") == "table"
+        for r in block.get("rows", [])
+        if r.get("asserts")
+    )
+    typed = row["asserts"][0]
+    row["asserts"][0] = planted
+    rewritten = apply_derived_statuses(dossier, root=REPO_ROOT, gate_on=enabled)
+    built = next(
+        r
+        for section in rewritten["sections"]
+        for block in section.get("blocks", [])
+        if block.get("type") == "table"
+        for r in block.get("rows", [])
+        if r.get("asserts")
+    )
+    tracked = REPO_ROOT / "presentations/pyforge-herald/facts.yaml"
+    facts_path = derived_facts_file(REPO_ROOT, "pyforge-herald", gate_on=enabled)
     if enabled:
-        source = (REPO_ROOT / "docs-site/src/loaders/dossier-loader.ts").read_text(encoding="utf-8")
-        assert "applyDerivedStatuses" in source
-        pages = (REPO_ROOT / "docs-site/scripts/pages.mts").read_text(encoding="utf-8")
-        assert "deriveDeckFacts" in pages
+        assert built["asserts"][0] != planted
+        assert built["asserts"][0] == typed or str(built["asserts"][0]).startswith("story:steward/44-3=")
+        assert isinstance(facts_path, str)
+        derived = yaml.safe_load(Path(facts_path).read_text(encoding="utf-8"))
+        emit = subprocess.run(
+            [
+                sys.executable,
+                str(REPO_ROOT / "scripts" / "deck_facts.py"),
+                "pyforge-herald",
+                "--emit",
+                "-",
+                "--root",
+                str(REPO_ROOT),
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert emit.returncode == 0, emit.stderr
+        assert derived["facts"] == yaml.safe_load(emit.stdout)["facts"]
     else:
-        pages = (REPO_ROOT / "docs-site/scripts/pages.mts").read_text(encoding="utf-8")
-        assert "PYFORGE_GATE_ROADMAP" in pages
-    del facts_py
+        assert built["asserts"][0] == planted
+        assert facts_path == str(tracked)
 
 
 @needs_node

@@ -116,7 +116,7 @@ const EPIC_ASSERT = /^epic:([a-z]+)\/(\d+)=([a-z-]+)$/;
  * Story 77.2 (HERALD-CAP-69): with the gate on, each story and epic assert shows the live ticket-tree
  * status, so retiring a capability or moving a story needs no dossier.yml edit. Off, the typed asserts stay.
  */
-function applyDerivedStatuses(doc: Record<string, unknown>): void {
+export function applyDerivedStatuses(doc: Record<string, unknown>): void {
   if (!gateRoadmap()) {
     return;
   }
@@ -155,7 +155,7 @@ function applyDerivedStatuses(doc: Record<string, unknown>): void {
     if (value && typeof value === 'object') {
       const out: Record<string, unknown> = {};
       for (const [key, child] of Object.entries(value as Record<string, unknown>)) {
-        out[key] = key === 'asserts' ? walk(child) : child;
+        out[key] = walk(child);
       }
       return out;
     }

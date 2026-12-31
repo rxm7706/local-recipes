@@ -55,6 +55,19 @@ export function heraldPagesRoot(): string {
   }
 }
 
+/** ``scripts/deck_facts.py`` from the checkout above the build cwd (Astro bundles this module, so not ``import.meta.url``). */
+function deckFactsScript(): string {
+  for (let dir = process.cwd(); ; dir = path.dirname(dir)) {
+    const script = path.join(dir, 'scripts', 'deck_facts.py');
+    if (fs.existsSync(script)) {
+      return script;
+    }
+    if (path.dirname(dir) === dir) {
+      throw new Error(`herald pages: scripts/deck_facts.py not found above ${process.cwd()}`);
+    }
+  }
+}
+
 /** Story 77.2: the derived ledger, written on demand when the gate is on; else the tracked file. */
 export function derivedFactsPath(repoRoot: string, slug: string): string {
   const tracked = path.join(repoRoot, 'presentations', slug, 'facts.yaml');
@@ -66,15 +79,22 @@ export function derivedFactsPath(repoRoot: string, slug: string): string {
     fs.mkdirSync(path.dirname(derived), { recursive: true });
     const python = process.env.HERALD_PYTHON || 'python';
     try {
-      execFileSync(python, [path.join(repoRoot, 'scripts/deck_facts.py'), slug, '--emit', derived, '--root', repoRoot], {
+      execFileSync(python, [deckFactsScript(), slug, '--emit', derived, '--root', repoRoot], {
         encoding: 'utf8',
         stdio: ['ignore', 'pipe', 'pipe'],
       });
-    } catch {
-      return tracked;
+    } catch (error) {
+      const stderr = String((error as { stderr?: unknown }).stderr ?? '').trim();
+      throw new Error(`herald pages: derived facts failed for ${slug}: ${stderr || String(error)}`);
     }
   }
-  return fs.existsSync(derived) ? derived : tracked;
+  if (fs.existsSync(derived)) {
+    return derived;
+  }
+  if (fs.existsSync(tracked)) {
+    throw new Error(`herald pages: derived facts missing for ${slug} (${derived})`);
+  }
+  return tracked;
 }
 
 function readFacts(repoRoot: string, slug: string): FamilyFacts | null {
