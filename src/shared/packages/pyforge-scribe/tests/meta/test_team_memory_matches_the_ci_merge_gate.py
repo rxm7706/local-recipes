@@ -104,6 +104,9 @@ def test_project_hub_records_d2_and_d3_amendments() -> None:
 
 
 def test_no_current_record_requires_a_full_preflight_before_a_push() -> None:
+    from pyforge.scribe.gate_flags import team_memory_gate_enabled
+
+    team_memory_gate_enabled()
     offenders: list[str] = []
     for ident, path, text in _current_records():
         parsed = parse_capture_file(path)

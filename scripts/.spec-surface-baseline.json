@@ -2316,7 +2316,7 @@
    "src/shared/packages/pyforge-core/tests/unit/test_errors.py": "cb0d234990797d401f15f4b59a247a96537648a9",
    "src/shared/packages/pyforge-core/tests/unit/test_exit_domains.py": "c2049a8dab4cf375e46d7a8b8ecbe8d192372dff",
    "src/shared/packages/pyforge-core/tests/unit/test_exit_domains_match_the_guild_roster.py": "60d85d610169d0773fc67aa286266aa7c62ea89c",
-   "src/shared/packages/pyforge-core/tests/unit/test_flags.py": "6b01edba74cd7b27932365062879064d16c15540",
+   "src/shared/packages/pyforge-core/tests/unit/test_flags.py": "9c94676555505f1ec8bc4dbf2bc3e48f956f1c46",
    "src/shared/packages/pyforge-core/tests/unit/test_flags_reader.py": "51a07ea8b508833d4500660316fea811b54c7197",
    "src/shared/packages/pyforge-core/tests/unit/test_hooks.py": "5ac71315e295d61831cd8b3794e2535cfcf11971",
    "src/shared/packages/pyforge-core/tests/unit/test_landing_evidence.py": "9b72f5bf4a7636f0395589312bb6d4688696765c",
@@ -2703,6 +2703,7 @@
    "src/shared/packages/pyforge-scribe/src/pyforge/scribe/extras/cocoindex_flow.py": "1aa9e7bd0d218e60f0cbf09d0c011d90ace4e886",
    "src/shared/packages/pyforge-scribe/src/pyforge/scribe/extras/graphify.py": "86ec7b937c2341896ab21b0ff9ec184de1ec5138",
    "src/shared/packages/pyforge-scribe/src/pyforge/scribe/extras/move_list.py": "aa846e5381b1b2676de652be945107c98671db07",
+   "src/shared/packages/pyforge-scribe/src/pyforge/scribe/gate_flags.py": "ac715b032d038400e60d3e5dee1d97cba2e4fe7b",
    "src/shared/packages/pyforge-scribe/src/pyforge/scribe/graph_store.py": "5f65a43b3dbd08a4e4d8c4b376f19ee4b4b27404",
    "src/shared/packages/pyforge-scribe/src/pyforge/scribe/graph_store_pg.py": "5bbcc38f86f8151dc2d9bcadebeea86292b84cf2",
    "src/shared/packages/pyforge-scribe/src/pyforge/scribe/graph_store_plane.py": "e334356d47f12b9bfc8dc10a8b2aaeb30d2c5bdc",
@@ -2869,7 +2870,7 @@
    "src/shared/packages/pyforge-warden/src/pyforge/warden/vuln.py": "893fd0a7bc339ddb5960fb2e3faed0660ba9a074",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py": "d5e364d8d5dc66c2607fe6be6ddca93364ba26c0"
   },
-  "memlog": "5b959728c956894ea7f7f039926547b65b9118eb"
+  "memlog": "60276574a6de06f444c8706fcdd99e090b618f63"
  },
  "marshal/pyforge-marshal": {
   "files": {
@@ -2965,7 +2966,7 @@
    "src/shared/packages/pyforge-core/tests/unit/test_errors.py": "cb0d234990797d401f15f4b59a247a96537648a9",
    "src/shared/packages/pyforge-core/tests/unit/test_exit_domains.py": "c2049a8dab4cf375e46d7a8b8ecbe8d192372dff",
    "src/shared/packages/pyforge-core/tests/unit/test_exit_domains_match_the_guild_roster.py": "60d85d610169d0773fc67aa286266aa7c62ea89c",
-   "src/shared/packages/pyforge-core/tests/unit/test_flags.py": "6b01edba74cd7b27932365062879064d16c15540",
+   "src/shared/packages/pyforge-core/tests/unit/test_flags.py": "9c94676555505f1ec8bc4dbf2bc3e48f956f1c46",
    "src/shared/packages/pyforge-core/tests/unit/test_flags_reader.py": "51a07ea8b508833d4500660316fea811b54c7197",
    "src/shared/packages/pyforge-core/tests/unit/test_hooks.py": "5ac71315e295d61831cd8b3794e2535cfcf11971",
    "src/shared/packages/pyforge-core/tests/unit/test_landing_evidence.py": "9b72f5bf4a7636f0395589312bb6d4688696765c",
@@ -3567,7 +3568,7 @@
    "src/shared/packages/pyforge-marshal/tests/unit/ticket_dispatch_fixture.py": "c5e6ef561695a926c4f50935bfd5c95b9365796c",
    "tests/scripts/test_tea_playwright_check.py": "f9ade4441b625b74b2a8bb53145646184b42ac6f"
   },
-  "memlog": "fb99d91aa780f8a52c56a6e8ea380fdf1705a6dc"
+  "memlog": "d84018650f1f044ae6bf7af353a457557bd39f15"
  },
  "marshal/pyforge-testing-charter": {
   "files": {
@@ -6170,6 +6171,7 @@
    "src/shared/packages/pyforge-scribe/src/pyforge/scribe/extras/cocoindex_flow.py": "1aa9e7bd0d218e60f0cbf09d0c011d90ace4e886",
    "src/shared/packages/pyforge-scribe/src/pyforge/scribe/extras/graphify.py": "86ec7b937c2341896ab21b0ff9ec184de1ec5138",
    "src/shared/packages/pyforge-scribe/src/pyforge/scribe/extras/move_list.py": "aa846e5381b1b2676de652be945107c98671db07",
+   "src/shared/packages/pyforge-scribe/src/pyforge/scribe/gate_flags.py": "ac715b032d038400e60d3e5dee1d97cba2e4fe7b",
    "src/shared/packages/pyforge-scribe/src/pyforge/scribe/graph_store.py": "5f65a43b3dbd08a4e4d8c4b376f19ee4b4b27404",
    "src/shared/packages/pyforge-scribe/src/pyforge/scribe/graph_store_pg.py": "5bbcc38f86f8151dc2d9bcadebeea86292b84cf2",
    "src/shared/packages/pyforge-scribe/src/pyforge/scribe/graph_store_plane.py": "e334356d47f12b9bfc8dc10a8b2aaeb30d2c5bdc",
@@ -6190,7 +6192,7 @@
    "src/shared/packages/pyforge-scribe/tests/meta/test_first_portal_slice.py": "1a9037dc90b9e71a62618a850846dbc0b82de36a",
    "src/shared/packages/pyforge-scribe/tests/meta/test_guild_env_membership.py": "50fa5fd770170b5e8c5c42e49a326ee71616bb7d",
    "src/shared/packages/pyforge-scribe/tests/meta/test_harness_projection.py": "47338b007a23838c0e0ef4836a58c997575a0f5a",
-   "src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py": "b1979cf3f4896860d119e4834b347b7bf21945bb",
+   "src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py": "6e7c2e8cbf97c219529bf023d92ac6fafb5ae60f",
    "src/shared/packages/pyforge-scribe/tests/meta/test_live_tree_split.py": "1cb52527da6fb26d9c93b9bfd05203dc53fb12e8",
    "src/shared/packages/pyforge-scribe/tests/meta/test_no_harness_skill_path.py": "61a300389b34910f3837777b0421cff541667bb8",
    "src/shared/packages/pyforge-scribe/tests/meta/test_no_store_path_literals.py": "9b38c04e209b1222be1a3e8e341cce7be1146c34",
@@ -6206,7 +6208,7 @@
    "src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_currency.py": "b952cec9582bb897d38f6a3cfa1b6a8664fdaea2",
    "src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_home.py": "db0c5ed2ebb0a8aa26c15765c61720e87f6790ab",
    "src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_index.py": "429599d1a6edc307ab130ddeace2ce398ea582aa",
-   "src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_matches_the_ci_merge_gate.py": "0c95b5fef3df0c5b19dd35f335c2e6662c8e289f",
+   "src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_matches_the_ci_merge_gate.py": "a7610b00a8b09fcae0d604f81fbae90b43aff107",
    "src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_retired_names.py": "6c3c509f900feb67bd671d8bc85e684fdd103332",
    "src/shared/packages/pyforge-scribe/tests/unit/conftest.py": "3428e01c0fa5074f18cfd24efb0bff7e1244c272",
    "src/shared/packages/pyforge-scribe/tests/unit/scribe_ticket_tree_fixture.py": "92b0fd896dd43e0ce3f73008ad3d7fe03eaaa510",
@@ -6223,7 +6225,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_graph_store_plane.py": "c9c49627f17821897fcf24d8be83c1c6f6de0fca",
    "src/shared/packages/pyforge-scribe/tests/unit/test_graph_store_plane_inmemory.py": "811725068b29e52b73923f680017e4fa3b652d65",
    "src/shared/packages/pyforge-scribe/tests/unit/test_graph_store_plugins.py": "a9af5239b21543ce57f68bd567ff8caf1fb9f73b",
-   "src/shared/packages/pyforge-scribe/tests/unit/test_instruction_parity_flag.py": "7273d269bd9019bf24891bba814920ad4ae1131e",
+   "src/shared/packages/pyforge-scribe/tests/unit/test_instruction_parity_flag.py": "2cc8b7abe9b983bf10e234773a9e90925344a65c",
    "src/shared/packages/pyforge-scribe/tests/unit/test_navigation_owner.py": "ff29892743372ca27b174765c44c47dee79b10cd",
    "src/shared/packages/pyforge-scribe/tests/unit/test_promote.py": "fe5542fc2dd0d69ec2ce8caf08a47b30896011ca",
    "src/shared/packages/pyforge-scribe/tests/unit/test_promotion_lag.py": "ad7944ac8efad4bad88605ea7caf0c75a781c903",
@@ -6232,10 +6234,10 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_retrofit_flags.py": "ce89967385c08c1036d34c3e88a80158a4f7fae7",
    "src/shared/packages/pyforge-scribe/tests/unit/test_secret_scan.py": "25c599d16a86fc4af47d1b04b3d3001048c94189",
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "259657df6ad6db5a1f629a397ed858f90aac4b9d",
-   "src/shared/packages/pyforge-scribe/tests/unit/test_team_memory_flag.py": "5f4b137cf3a6079679e9089fd8d3a0ee079c4adf",
+   "src/shared/packages/pyforge-scribe/tests/unit/test_team_memory_flag.py": "f9b93003d21bd67f47c202b7df04f71e8f2f0614",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "a31ddc86b6c4bf56334477253948f9984402c3c3"
   },
-  "memlog": "3531f6ec98c1fb3ad1cd429b61b16cb5b35a049b"
+  "memlog": "adce628f861b0ebd5c7b521be4c1dfb310747d16"
  },
  "steward/foundry-capability-ledger": {
   "files": {},
@@ -7302,7 +7304,7 @@
    "src/platform/tests/test_observability_contract.py": "c07d564e98effc905a6d59c4889dc99263085adb",
    "src/platform/tests/test_oidc_identity.py": "fb3c7cc461270441acb767e6135f418e84f0b726",
    "src/platform/tests/test_one_duckdb_writer.py": "a568e50035338660989b3d751540d8d214231fe7",
-   "src/platform/tests/test_openfeature_file_flags.py": "1122c354401a3e072629273e4bc35a8b2d4723cc",
+   "src/platform/tests/test_openfeature_file_flags.py": "4539460225b03e3acda28988098853e637a16c30",
    "src/platform/tests/test_pixi_environment_first_use.py": "9cf69532ca3dc3faeaec8ae49e05e11b0658b746",
    "src/platform/tests/test_postgres_backup.py": "709603ae00c655363c736a86de3be1d523d22b98",
    "src/platform/tests/test_redis_cache_eviction_broker_survival.py": "9a89190868e524ff6fb8565bac105885e56d50b5",
@@ -8074,7 +8076,7 @@
    "src/shared/packages/pyforge-core/tests/unit/test_errors.py": "cb0d234990797d401f15f4b59a247a96537648a9",
    "src/shared/packages/pyforge-core/tests/unit/test_exit_domains.py": "c2049a8dab4cf375e46d7a8b8ecbe8d192372dff",
    "src/shared/packages/pyforge-core/tests/unit/test_exit_domains_match_the_guild_roster.py": "60d85d610169d0773fc67aa286266aa7c62ea89c",
-   "src/shared/packages/pyforge-core/tests/unit/test_flags.py": "6b01edba74cd7b27932365062879064d16c15540",
+   "src/shared/packages/pyforge-core/tests/unit/test_flags.py": "9c94676555505f1ec8bc4dbf2bc3e48f956f1c46",
    "src/shared/packages/pyforge-core/tests/unit/test_flags_reader.py": "51a07ea8b508833d4500660316fea811b54c7197",
    "src/shared/packages/pyforge-core/tests/unit/test_hooks.py": "5ac71315e295d61831cd8b3794e2535cfcf11971",
    "src/shared/packages/pyforge-core/tests/unit/test_landing_evidence.py": "9b72f5bf4a7636f0395589312bb6d4688696765c",
@@ -8107,6 +8109,7 @@
    "src/shared/packages/pyforge-scribe/src/pyforge/scribe/extras/cocoindex_flow.py": "1aa9e7bd0d218e60f0cbf09d0c011d90ace4e886",
    "src/shared/packages/pyforge-scribe/src/pyforge/scribe/extras/graphify.py": "86ec7b937c2341896ab21b0ff9ec184de1ec5138",
    "src/shared/packages/pyforge-scribe/src/pyforge/scribe/extras/move_list.py": "aa846e5381b1b2676de652be945107c98671db07",
+   "src/shared/packages/pyforge-scribe/src/pyforge/scribe/gate_flags.py": "ac715b032d038400e60d3e5dee1d97cba2e4fe7b",
    "src/shared/packages/pyforge-scribe/src/pyforge/scribe/graph_store.py": "5f65a43b3dbd08a4e4d8c4b376f19ee4b4b27404",
    "src/shared/packages/pyforge-scribe/src/pyforge/scribe/graph_store_pg.py": "5bbcc38f86f8151dc2d9bcadebeea86292b84cf2",
    "src/shared/packages/pyforge-scribe/src/pyforge/scribe/graph_store_plane.py": "e334356d47f12b9bfc8dc10a8b2aaeb30d2c5bdc",
@@ -8127,7 +8130,7 @@
    "src/shared/packages/pyforge-scribe/tests/meta/test_first_portal_slice.py": "1a9037dc90b9e71a62618a850846dbc0b82de36a",
    "src/shared/packages/pyforge-scribe/tests/meta/test_guild_env_membership.py": "50fa5fd770170b5e8c5c42e49a326ee71616bb7d",
    "src/shared/packages/pyforge-scribe/tests/meta/test_harness_projection.py": "47338b007a23838c0e0ef4836a58c997575a0f5a",
-   "src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py": "b1979cf3f4896860d119e4834b347b7bf21945bb",
+   "src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py": "6e7c2e8cbf97c219529bf023d92ac6fafb5ae60f",
    "src/shared/packages/pyforge-scribe/tests/meta/test_live_tree_split.py": "1cb52527da6fb26d9c93b9bfd05203dc53fb12e8",
    "src/shared/packages/pyforge-scribe/tests/meta/test_no_harness_skill_path.py": "61a300389b34910f3837777b0421cff541667bb8",
    "src/shared/packages/pyforge-scribe/tests/meta/test_no_store_path_literals.py": "9b38c04e209b1222be1a3e8e341cce7be1146c34",
@@ -8143,7 +8146,7 @@
    "src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_currency.py": "b952cec9582bb897d38f6a3cfa1b6a8664fdaea2",
    "src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_home.py": "db0c5ed2ebb0a8aa26c15765c61720e87f6790ab",
    "src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_index.py": "429599d1a6edc307ab130ddeace2ce398ea582aa",
-   "src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_matches_the_ci_merge_gate.py": "0c95b5fef3df0c5b19dd35f335c2e6662c8e289f",
+   "src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_matches_the_ci_merge_gate.py": "a7610b00a8b09fcae0d604f81fbae90b43aff107",
    "src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_retired_names.py": "6c3c509f900feb67bd671d8bc85e684fdd103332",
    "src/shared/packages/pyforge-scribe/tests/unit/conftest.py": "3428e01c0fa5074f18cfd24efb0bff7e1244c272",
    "src/shared/packages/pyforge-scribe/tests/unit/scribe_ticket_tree_fixture.py": "92b0fd896dd43e0ce3f73008ad3d7fe03eaaa510",
@@ -8160,7 +8163,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_graph_store_plane.py": "c9c49627f17821897fcf24d8be83c1c6f6de0fca",
    "src/shared/packages/pyforge-scribe/tests/unit/test_graph_store_plane_inmemory.py": "811725068b29e52b73923f680017e4fa3b652d65",
    "src/shared/packages/pyforge-scribe/tests/unit/test_graph_store_plugins.py": "a9af5239b21543ce57f68bd567ff8caf1fb9f73b",
-   "src/shared/packages/pyforge-scribe/tests/unit/test_instruction_parity_flag.py": "7273d269bd9019bf24891bba814920ad4ae1131e",
+   "src/shared/packages/pyforge-scribe/tests/unit/test_instruction_parity_flag.py": "2cc8b7abe9b983bf10e234773a9e90925344a65c",
    "src/shared/packages/pyforge-scribe/tests/unit/test_navigation_owner.py": "ff29892743372ca27b174765c44c47dee79b10cd",
    "src/shared/packages/pyforge-scribe/tests/unit/test_promote.py": "fe5542fc2dd0d69ec2ce8caf08a47b30896011ca",
    "src/shared/packages/pyforge-scribe/tests/unit/test_promotion_lag.py": "ad7944ac8efad4bad88605ea7caf0c75a781c903",
@@ -8169,10 +8172,10 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_retrofit_flags.py": "ce89967385c08c1036d34c3e88a80158a4f7fae7",
    "src/shared/packages/pyforge-scribe/tests/unit/test_secret_scan.py": "25c599d16a86fc4af47d1b04b3d3001048c94189",
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "259657df6ad6db5a1f629a397ed858f90aac4b9d",
-   "src/shared/packages/pyforge-scribe/tests/unit/test_team_memory_flag.py": "5f4b137cf3a6079679e9089fd8d3a0ee079c4adf",
+   "src/shared/packages/pyforge-scribe/tests/unit/test_team_memory_flag.py": "f9b93003d21bd67f47c202b7df04f71e8f2f0614",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "a31ddc86b6c4bf56334477253948f9984402c3c3"
   },
-  "memlog": "6ec2674dab92d5875790fce45c2b3d42eaa2ec51"
+  "memlog": "b199b76d9809ed32daabfebc9c3c3fd74452ae94"
  },
  "steward/python-foundry-cutover": {
   "files": {},

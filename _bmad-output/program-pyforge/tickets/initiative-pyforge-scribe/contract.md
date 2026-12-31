@@ -53,6 +53,8 @@ start the host and send a request: `docs/how-to/reach-a-station-mcp-endpoint.md`
 | Key | Default | What it gates |
 |---|---|---|
 | `pyforge.scribe.bmad_estate_catalog` | on (kill switch) | `scribe catalog bmad-estate`. Off keeps the verb listed in `--help`, marked disabled, and refuses with exit 2. Read only through `pyforge.core.flags`; registered in `src/platform/config/flags.json`. |
+| `pyforge.scribe.gate.instruction_parity` | on (permanent) | Story 72.1: the instruction-parity gate requires the CI merge bar. Off keeps the older parity test. Read only through `pyforge.core.flags`; registered in `src/platform/config/flags.json`. |
+| `pyforge.scribe.gate.team_memory` | on (permanent) | Story 72.2: the team-memory check runs. Off keeps the same check. Read only through `pyforge.core.flags`; registered in `src/platform/config/flags.json`. |
 
 ## Environment variables
 

@@ -3235,6 +3235,10 @@ PREFLIGHT_HOWTO_PAGES = (
 
 
 def test_agents_md_names_green_required_ci_checks_as_the_merge_bar() -> None:
+    from pyforge.scribe.gate_flags import instruction_parity_requires_ci_merge_bar
+
+    if not instruction_parity_requires_ci_merge_bar():
+        return
     text = _agents_md().read_text(encoding="utf-8")
     assert CI_MERGE_BAR in text, "AGENTS.md must name green required CI checks as the merge bar"
     assert STALE_MERGE_BAR not in text, "AGENTS.md still names a local merge bar"
@@ -3242,11 +3246,19 @@ def test_agents_md_names_green_required_ci_checks_as_the_merge_bar() -> None:
 
 
 def test_agents_md_names_the_local_preflight_switch() -> None:
+    from pyforge.scribe.gate_flags import instruction_parity_requires_ci_merge_bar
+
+    if not instruction_parity_requires_ci_merge_bar():
+        return
     text = _agents_md().read_text(encoding="utf-8")
     assert PREFLIGHT_SWITCH in text, f"AGENTS.md must name {PREFLIGHT_SWITCH}"
 
 
 def test_invariants_card_and_projection_name_the_same_bar_and_switch() -> None:
+    from pyforge.scribe.gate_flags import instruction_parity_requires_ci_merge_bar
+
+    if not instruction_parity_requires_ci_merge_bar():
+        return
     card = _card_text()
     rule = (_repo_root() / CURSOR_INVARIANTS_RULE).read_text(encoding="utf-8")
     for label, text in (("card", card), ("projection", rule)):
@@ -3259,6 +3271,10 @@ def test_invariants_card_and_projection_name_the_same_bar_and_switch() -> None:
 
 @pytest.mark.parametrize("rel", PREFLIGHT_HOWTO_PAGES)
 def test_preflight_howto_pages_describe_the_switch_and_the_optional_receipt(rel: str) -> None:
+    from pyforge.scribe.gate_flags import instruction_parity_requires_ci_merge_bar
+
+    if not instruction_parity_requires_ci_merge_bar():
+        return
     text = (_repo_root() / rel).read_text(encoding="utf-8")
     assert PREFLIGHT_SWITCH in text, f"{rel} must describe {PREFLIGHT_SWITCH}"
     lowered = text.lower()

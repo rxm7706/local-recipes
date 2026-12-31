@@ -10,27 +10,25 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-from pyforge.core.flags import read_boolean
 from pyforge.testing_kit import make_flag_provider_fixture
 from pyforge.testing_kit.flags import flag_states, flagd_tree
 
+from pyforge.scribe.gate_flags import (
+    INSTRUCTION_PARITY_FLAG,
+    instruction_parity_requires_ci_merge_bar,
+)
+
 flag_provider = make_flag_provider_fixture()
 
-KEY = "pyforge.scribe.gate.instruction_parity"
 FALLBACK = "the instruction parity test runs"
 
 
-def instruction_parity_requires_ci_merge_bar(*, flags_path: Path | None = None) -> bool:
-    """True when the permanent gate is ON: the new merge-bar clauses are required."""
-    return read_boolean(KEY, default=True, flags_path=flags_path)
-
-
-@flag_states(KEY)
+@flag_states(INSTRUCTION_PARITY_FLAG)
 def test_instruction_parity_flag_states(
     flag_provider: dict[str, bool], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    on = flag_provider[KEY]
-    tree = flagd_tree(tmp_path, {KEY: "on" if on else "off"})
+    on = flag_provider[INSTRUCTION_PARITY_FLAG]
+    tree = flagd_tree(tmp_path, {INSTRUCTION_PARITY_FLAG: "on" if on else "off"})
     monkeypatch.setenv("PYFORGE_FLAGS_PATH", str(tree))
     required = instruction_parity_requires_ci_merge_bar(flags_path=tree)
     assert required is on
