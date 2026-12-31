@@ -172,7 +172,7 @@ pixi run -e pyforge-guild lint-types
 
 ### 6. Push without skipping the preflight
 
-The pre-push hook runs `pr-preflight`. Never push with `PYFORGE_PREFLIGHT=off` (or its alias `PYFORGE_PREFLIGHT_SKIP=1`) on the PR branch: a skip is journaled, and the Detectors and lint-types checks run again in CI. When a lane is red, fix it locally and push once per batch of fixes. To see what is owed, run:
+The pre-push hook runs `pr-preflight`. The local preflight switch is `PYFORGE_PREFLIGHT=off|touched|full`. Never push with `PYFORGE_PREFLIGHT=off` (or its alias `PYFORGE_PREFLIGHT_SKIP=1`) on the PR branch: a skip is journaled, and the Detectors and lint-types checks run again in CI. When a lane is red, fix it locally and push once per batch of fixes. To see what is owed, run:
 
 ```bash
 pixi run -e pyforge-guild pyforge steward preflight verify-deferred

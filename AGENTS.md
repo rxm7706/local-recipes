@@ -12,7 +12,7 @@ The framework-neutral contract for every agent and harness (§ *How each harness
 6. **Address BMAD projects deliberately**: from a worktree, set `BMAD_ACTIVE_PROJECT=pyforge-<station>` and write the station's initiative by its path.
 
 <!-- bmad:context -->
-<!-- Verified 2026-12-18 against c288664df0 (steward Story 165.9: the dated planning-freeze Policy line removed in the move's own diff, ruling (r); the operator's approval in session, ruling (cy)). Managed by bmad-project-context; edits inside this block are replaced on refresh. Keep anything you want preserved outside the markers. -->
+<!-- Verified 2026-12-31 against cb74c7414 (scribe Story 72.1: the merge bar is green required CI checks; the operator approved the bmad:context refresh in session). Managed by bmad-project-context; edits inside this block are replaced on refresh. Keep anything you want preserved outside the markers. -->
 
 ## local-recipes (PyForge)
 
@@ -45,7 +45,7 @@ A (`rxm7706/local-recipes`) is the PyForge control plane: Dreams, the planning s
 
 ## Running and verifying
 
-- The merge bar is a local `detectors-ci` exit 0, run by hand or through `PYFORGE_PREFLIGHT_SCOPE=full pixi run -e pyforge-guild pr-preflight`; a green CI tick is not evidence.
+- The merge bar is green required CI checks. The local preflight switch is `PYFORGE_PREFLIGHT=off|touched|full`. A green full `pr-preflight` and its `pyforge/preflight-full` receipt are optional local evidence.
 - Lint and types: `pixi run -e pyforge-guild lint-types`.
 - `pyforge-guild` is the session default; recipe work runs in `-e cfe`.
 - Run one full `pr-preflight` at a time per machine.
@@ -111,7 +111,7 @@ The Dream and the neutral Spec, the station's initiative ticket, stay framework-
 ## Pre-PR Pre-flight Checklist & Station Invariants
 
 1. **Station suites**: Run both halves of the station's suite, each in `-e pyforge-<station>`.
-2. **The local gate, before any push**: `PYFORGE_PREFLIGHT_SCOPE=full pixi run -e pyforge-guild pr-preflight` exits 0; read every verdict from the exit code, never through a pipe. Before a full run, put `TMPDIR` on disk (`~/.cache/pyforge-preflight-tmp`), never on a tmpfs `/tmp`.
+2. **The merge bar**: green required CI checks. The local preflight switch is `PYFORGE_PREFLIGHT=off|touched|full`. Read every verdict from the exit code, never through a pipe. Before a full run, put `TMPDIR` on disk (`~/.cache/pyforge-preflight-tmp`), never on a tmpfs `/tmp`.
 3. **Django models**: a model change carries its migration.
 4. **Steward duties**: a new duty updates the duty-count tests.
 5. **Spec surface**: a `Surface reconcile` line on each governing initiative's memlog, `git add`, then a scoped stamp.
