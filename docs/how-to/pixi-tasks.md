@@ -520,7 +520,7 @@ Environments: `site`
 | Task | Description |
 |---|---|
 | `docs-site-build` | Build the Pages site with Astro to docs-site/build/site/ (pages-build also sets the site URL and the build time). |
-| `docs-site-install` | Install docs-site npm dependencies (npm ci in docs-site/). |
+| `docs-site-install` | Install docs-site npm dependencies (npm ci in docs-site/; Story 77.2 skips npm ci when node_modules already matches package-lock.json). |
 | `docs-site-validate` | Story 27.4: vendored BMAD doc link + sidebar validators and the docs/map.yaml check. |
 | `docs-site-validate-links` | Story 27.4 (HERALD-CAP-52 D5): upstream validate-doc-links.js over docs/ — dead links exit 1. |
 | `docs-site-validate-sidebar` | Story 27.4: sidebar-order validator then the docs/map.yaml check (every quadrant page mapped once, a sections list; herald Story 43.7). |

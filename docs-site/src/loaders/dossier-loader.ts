@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import type { Loader } from 'astro/loaders';
 import { parse as parseYaml } from 'yaml';
 
-import { ciSurfacesTile } from '../lib/flags.ts';
+import { ciSurfacesTile, gateRoadmap } from '../lib/flags.ts';
 import { CI_STATUS_SNAPSHOT, loadCiStatus, tileBlock } from '../lib/status.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -20,6 +20,8 @@ const DOSSIER_YML = path.join(DATA_ROOT, DOSSIER_REL);
 const CI_STATUS = path.join(REPO_ROOT, 'docs-site/src/content', CI_STATUS_SNAPSHOT);
 /** The one measurer (CAP-46), never a second measurement: Story 43.5 reads what it emits. */
 const MEASURER = path.join(REPO_ROOT, 'docs-site/scripts/verify_claims.py');
+/** Story 77.2: live story and epic statuses for the dossier's asserts. */
+const STATUSES = path.join(REPO_ROOT, 'scripts/docs_roadmap.py');
 
 type Stat = { value: string; label: string; check?: string };
 type Row = { cells: string[]; section?: string };
@@ -107,6 +109,65 @@ function applyMeasuredRows(doc: Record<string, unknown>, measured: Measured): vo
  * the snapshot's tile -- one line per surface that is not live, or the one all-live line (`src/lib/status.ts`); a
  * missing or malformed snapshot fails the build naming the file. Off, the block is dropped.
  */
+const STORY_ASSERT = /^story:([a-z]+)\/(\d+)-(\d+)=([a-z-]+)$/;
+const EPIC_ASSERT = /^epic:([a-z]+)\/(\d+)=([a-z-]+)$/;
+
+/**
+ * Story 77.2 (HERALD-CAP-69): with the gate on, each story and epic assert shows the live ticket-tree
+ * status, so retiring a capability or moving a story needs no dossier.yml edit. Off, the typed asserts stay.
+ */
+export function applyDerivedStatuses(doc: Record<string, unknown>): void {
+  if (!gateRoadmap()) {
+    return;
+  }
+  const python = process.env.HERALD_PYTHON || 'python';
+  let payload: { stories?: Record<string, string>; epics?: Record<string, string> };
+  try {
+    const out = execFileSync(python, [STATUSES, '--statuses', '-', '--root', DATA_ROOT], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    payload = JSON.parse(out) as { stories?: Record<string, string>; epics?: Record<string, string> };
+  } catch (error) {
+    const stderr = String((error as { stderr?: unknown }).stderr ?? '').trim();
+    throw new Error(`dossier: derived statuses failed (${STATUSES} --statuses): ${stderr || String(error)}`);
+  }
+  const rewrite = (entry: string): string => {
+    const story = STORY_ASSERT.exec(entry);
+    if (story) {
+      const live = payload.stories?.[`${story[1]}/${story[2]}-${story[3]}`];
+      return live ? `story:${story[1]}/${story[2]}-${story[3]}=${live}` : entry;
+    }
+    const epic = EPIC_ASSERT.exec(entry);
+    if (epic) {
+      const live = payload.epics?.[`${epic[1]}/${epic[2]}`];
+      return live ? `epic:${epic[1]}/${epic[2]}=${live}` : entry;
+    }
+    return entry;
+  };
+  const walk = (value: unknown): unknown => {
+    if (typeof value === 'string' && (STORY_ASSERT.test(value) || EPIC_ASSERT.test(value))) {
+      return rewrite(value);
+    }
+    if (Array.isArray(value)) {
+      return value.map(walk);
+    }
+    if (value && typeof value === 'object') {
+      const out: Record<string, unknown> = {};
+      for (const [key, child] of Object.entries(value as Record<string, unknown>)) {
+        out[key] = walk(child);
+      }
+      return out;
+    }
+    return value;
+  };
+  const rewritten = walk(doc) as Record<string, unknown>;
+  for (const key of Object.keys(doc)) {
+    delete doc[key];
+  }
+  Object.assign(doc, rewritten);
+}
+
 function applyCiSurfaces(doc: Record<string, unknown>): void {
   const sections = (doc.sections as Array<Record<string, unknown>>) ?? [];
   const payload = ciSurfacesTile() ? tileBlock(loadCiStatus(CI_STATUS)) : null;
@@ -129,6 +190,7 @@ export function dossierLoader(): Loader {
       const measured = measure();
       applyMeasured(doc, measured);
       applyMeasuredRows(doc, measured);
+      applyDerivedStatuses(doc);
       applyCiSurfaces(doc);
       // An object loader validates through parseData (Story 43.5): the schema's refusals reach the build.
       const data = await parseData({ id: 'dossier', data: doc });
