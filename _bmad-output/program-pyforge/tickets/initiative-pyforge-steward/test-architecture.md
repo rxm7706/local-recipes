@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: 009421c33547c17c
+source_fingerprint: 4ebb4b9fe05ae7e4
 story_count: 1160
-test_file_count: 238
+test_file_count: 241
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -21,11 +21,11 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
 - **Stories parsed:** 1160
-- **Epics parsed:** 247
-- **Test files inventoried:** 238 under `src/shared/packages/pyforge-steward/tests/`
+- **Epics parsed:** 248
+- **Test files inventoried:** 241 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `009421c33547c17c`
+- **Source fingerprint:** `4ebb4b9fe05ae7e4`
 
 ## Risk Assessment
 
@@ -267,6 +267,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 243: Steward's shared registries are derived or split (STEWRD-CAP-220)
 - Epic 247: Deferrable work runs after the merge (STEWRD-CAP-224)
 - Epic 244: Planning records split, and parallel work is proven (STEWRD-CAP-221)
+- Epic 248: Preflight reuses each lane by its inputs (STEWRD-CAP-218)
 
 ### Low-risk epics
 
@@ -444,6 +445,9 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/unit/test_platform_ci_local_concurrency.py` | unit | 117.20 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_platform_ci_local_env_sync.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_platform_ci_local_killed_holder.py` | unit | 117.20, 156.4 |
+| `src/shared/packages/pyforge-steward/tests/unit/test_pre_push_flag.py` | unit | none observed |
+| `src/shared/packages/pyforge-steward/tests/unit/test_pre_push_gate.py` | unit | none observed |
+| `src/shared/packages/pyforge-steward/tests/unit/test_pre_push_lane_switch.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_precommit_ruff_fix.py` | unit | 169.1 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight.py` | unit | 124.1, 165.5 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_alone_tail.py` | unit | 117.30 |
@@ -1687,11 +1691,11 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 241.2 | prove-rows runs in CI behind its flag | none observed |
 | 241.3 | CI enforcement replaces the preflight receipt step | none observed |
 | 241.4 | the pre-push hook honors the local preflight switch | none observed |
-| 241.5 | preflight reuses each lane by its inputs | none observed |
 | 243.1 | the capability id map and ledger stop being one shared rewrite | none observed |
 | 243.2 | oracle, pixi pages and CI config stop being one shared rewrite | none observed |
 | 246.1 | duplicate and finished gates go | none observed |
 | 246.2 | remaining checks judge only what they need | `src/shared/packages/pyforge-steward/tests/meta/test_story_246_2_narrowed_checks_meta.py`, `src/shared/packages/pyforge-steward/tests/unit/test_story_246_2_remaining_checks.py` |
+| 248.1 | preflight reuses each lane by its inputs | none observed |
 
 ## Quality Gates
 
