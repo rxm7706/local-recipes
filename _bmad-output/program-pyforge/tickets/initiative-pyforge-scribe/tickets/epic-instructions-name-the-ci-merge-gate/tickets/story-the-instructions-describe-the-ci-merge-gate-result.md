@@ -1,7 +1,7 @@
 ---
 title: "the instructions describe the CI merge gate"
 ticket: 1
-status: in-review
+status: done
 interactive: false
 review: none
 baseline_revision: "c15cca2fd05ea0ada6a4fed26cfde9eb36154e80"
