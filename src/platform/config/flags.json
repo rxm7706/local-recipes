@@ -2024,6 +2024,36 @@
         "on_everywhere": "2026-12-31",
         "cleanup_by": "permanent"
       }
+    },
+    "pyforge.scribe.gate.instruction_parity": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "scribe",
+        "story": "72-1-the-instructions-describe-the-ci-merge-gate",
+        "created": "2026-12-31",
+        "on_everywhere": "2026-12-31",
+        "cleanup_by": "permanent"
+      }
+    },
+    "pyforge.scribe.gate.team_memory": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "scribe",
+        "story": "72-2-team-memory-matches-the-ci-merge-gate",
+        "created": "2026-12-31",
+        "on_everywhere": "2026-12-31",
+        "cleanup_by": "permanent"
+      }
     }
   }
 }

@@ -8,7 +8,7 @@ sources:
   - src/shared/packages/pyforge-steward/src/pyforge/steward/session.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py
-verified: 2026-12-30
+verified: 2026-12-31
 ---
 
 # Work from a fresh clone or a throwaway machine
@@ -43,6 +43,8 @@ a result file or of a plan a BMAD v7.3.0 build wrote into, or a row of the initi
    Behind the flag `pyforge.steward.machine_baseline` the same check also lists three advisory `WARN` rows on the
    machine's own harness settings; they read the machine and never change its exit code.
 3. **`gh` signed in**, for a real landing: the landing opens and merges a pull request on GitHub.
+
+The merge bar is green required CI checks. Local preflight is the switch `PYFORGE_PREFLIGHT=off|touched|full` (`touched` by default; `PYFORGE_PREFLIGHT_SKIP=1` is the alias of `off`). A green full `pr-preflight` and its `pyforge/preflight-full` receipt are optional local evidence.
 
 ## What a fresh machine does not need
 

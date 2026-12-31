@@ -453,10 +453,12 @@ Before creating or pushing any PR touching `src/shared/packages/pyforge-<station
    red on any `.py` under `src/platform/` that the branch changes against `origin/main` and that imports `pyforge`,
    with no carve-out: editing a file of `src/platform/ingest/github_projects/` reds them, though steward's seam test
    allowlists it.
-2. **The local gate, before any push — Detector & Merge Gate Audit**:
-   Run the full local twin of every lane that reds a PR:
-   `PYFORGE_PREFLIGHT_SCOPE=full pixi run -e pyforge-guild pr-preflight` (bare, it follows the flag, whose touched
-   scope leaves lanes to CI; `pyforge steward preflight verify-deferred` runs the full one too) — `detectors-ci` alone misses the `test-ci`
+2. **The merge bar — Detector & Merge Gate Audit**:
+   The merge bar is green required CI checks. The local preflight switch is
+   `PYFORGE_PREFLIGHT=off|touched|full` (`touched` by default). A full run is
+   `PYFORGE_PREFLIGHT=full` or `PYFORGE_PREFLIGHT_SCOPE=full pixi run -e pyforge-guild pr-preflight`
+   (`pyforge steward preflight verify-deferred` runs the full one too). A green full run and its
+   `pyforge/preflight-full` receipt are optional local evidence. `detectors-ci` alone misses the `test-ci`
    spec-surface meta-test, the station suites and the touched-module coverage floors. Read
    every verdict from the exit code (`$?`, or write output to a file and read it back) — never
    through a pipe (`cmd | tail`, `cmd | grep`), which reports the pipe's status and false-greens

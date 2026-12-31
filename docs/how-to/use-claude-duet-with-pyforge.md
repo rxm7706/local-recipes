@@ -4,7 +4,7 @@ sources:
   - docs/how-to/plan-and-build-a-pyforge-product.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/pyforge-knowledge-packs/ready-to-build-pyforge-knowledge-packs-2026-12-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ready-to-build-pyforge-pipeline-workbench-2026-12-25.md
-verified: 2026-12-30
+verified: 2026-12-31
 ---
 
 # How to use Claude Duet to finish work and build the two products
@@ -91,7 +91,7 @@ Rules, always:
 - Remove or retire nothing until I say yes to that item on a list.
 - A ticket's requirement lines change only through bmad-agent-po, with the decision on its memlog first.
 - Never edit the session hook, its tests, the hook settings or the roster's denial rows. Draft a patch and give it to me.
-- Write each test first and show it failing. Before any push, run the full local gate to exit 0 (mission section 8). Read every verdict from its exit code.
+- Write each test first and show it failing. The merge bar is green required CI checks. Local preflight is `PYFORGE_PREFLIGHT=off|touched|full`. Read every verdict from its exit code.
 - No Co-Authored-By line and no AI attribution in a commit or a pull request.
 - Tell me before you narrow scope, delete, loosen a check or change behaviour. Say what you did not verify.
 - Do not use the three bmad-loop skills: the loop is parked and they use the older layout. Do not follow an older planning folder that a station skill cites. Status and planning live in the ticket store, _bmad-output/program-pyforge/tickets/.
