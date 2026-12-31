@@ -9769,7 +9769,7 @@ capabilities:
     ledger: "pyforge-scribe:CAP-51"
     cited_as: ["spec-pyforge-scribe CAP-51", "spec-pyforge-scribe:CAP-51", "pyforge-scribe:CAP-51"]
     handle: "Scribe shall keep living how-to and reference pages current with BMAD 7.3 result files."
-    marker: "(ready 2026-12-29)"
+    marker: "(shipped 2026-12-31)"
     provenance: ""
   - id: "SCRIBE-CAP-52"
     spec: "pyforge-scribe"
