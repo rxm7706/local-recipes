@@ -1,0 +1,8 @@
+sources:
+- sprint_ledger_query.py
+proof:
+- package
+tests:
+- meta/test_steward_single_flag_tree.py
+notes: Steward reads flags from the one tree (Story 76.3, canopy:AD-11).
+id: spec-feature-flag-governance:FTFLAG-CAP-5

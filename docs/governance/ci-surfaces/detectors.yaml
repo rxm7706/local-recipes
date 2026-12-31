@@ -1,0 +1,31 @@
+workflow: .github/workflows/detectors.yml
+surfaces:
+- id: detectors
+  workflow: .github/workflows/detectors.yml
+  kind: workflow
+  cost: low
+  gate: false
+  switch: PAUSE_DETECTORS
+  switch_class: pause
+  state: live
+  owner: pyforge-steward
+- id: detectors.scripts-suite
+  workflow: .github/workflows/detectors.yml
+  job: scripts-suite
+  kind: ci-job
+  cost: low
+  gate: false
+  switch: null
+  switch_class: pause
+  state: live
+  owner: pyforge-steward
+- id: detectors.detectors
+  workflow: .github/workflows/detectors.yml
+  job: detectors
+  kind: ci-job
+  cost: low
+  gate: false
+  switch: null
+  switch_class: pause
+  state: live
+  owner: pyforge-steward

@@ -1,0 +1,31 @@
+workflow: .github/workflows/ci-canary.yml
+surfaces:
+- id: ci-canary
+  workflow: .github/workflows/ci-canary.yml
+  kind: workflow
+  cost: low
+  gate: false
+  switch: PAUSE_CI_CANARY
+  switch_class: pause
+  state: live
+  owner: pyforge-steward
+- id: ci-canary.plan
+  workflow: .github/workflows/ci-canary.yml
+  job: plan
+  kind: ci-job
+  cost: low
+  gate: false
+  switch: PAUSE_CI_CANARY
+  switch_class: pause
+  state: live
+  owner: pyforge-steward
+- id: ci-canary.build
+  workflow: .github/workflows/ci-canary.yml
+  job: build
+  kind: ci-job
+  cost: low
+  gate: false
+  switch: PAUSE_CI_CANARY
+  switch_class: pause
+  state: live
+  owner: pyforge-steward

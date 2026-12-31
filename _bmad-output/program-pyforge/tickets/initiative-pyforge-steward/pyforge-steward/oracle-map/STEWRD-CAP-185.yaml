@@ -1,0 +1,13 @@
+sources:
+- cli.py
+proof:
+- live-tree
+- script
+- other-station
+tests:
+- meta/test_public_contract.py
+- tests/scripts/test_json_output_spellings.py
+- src/shared/packages/pyforge-core/tests/unit/test_cli_output.py
+notes: The helper is `pyforge.core.cli_output`; each station's parser builder calls
+  it, and each station's own contract test holds the added spelling on every verb.
+id: STEWRD-CAP-185

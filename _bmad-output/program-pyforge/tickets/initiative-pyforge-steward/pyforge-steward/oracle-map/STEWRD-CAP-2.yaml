@@ -1,0 +1,9 @@
+sources: []
+proof:
+- live-tree
+tests:
+- meta/test_public_contract.py
+notes: 'Retired 2026-10-15, superseded by STEWRD-CAP-168: Story 102.3 removed `steward
+  deploy dashboard` and `deploy status`; the contract''s *Retired verbs* table, held
+  by `test_public_contract.py`, keeps them out of the parser.'
+id: STEWRD-CAP-2

@@ -1,0 +1,8 @@
+sources: []
+proof:
+- none
+tests: []
+notes: 'Ready, not built: Epic 211 (the steward Dream entry of 2026-12-26, "One checkout
+  works the same on Windows, macOS and Linux") carries it in nine Stories. Each Story
+  that lands names its modules and tests here.'
+id: STEWRD-CAP-217

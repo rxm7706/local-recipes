@@ -1,0 +1,9 @@
+[defaults]
+
+[lanes]
+"mypy@pyforge-foundry-full" = 59
+"scribe-plane-and-portal-test@pyforge-foundry-full" = 4
+
+[work]
+"mypy@pyforge-foundry-full" = 60
+"scribe-plane-and-portal-test@pyforge-foundry-full" = 4

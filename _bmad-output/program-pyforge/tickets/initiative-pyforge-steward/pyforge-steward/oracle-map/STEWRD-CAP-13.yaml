@@ -1,0 +1,11 @@
+sources:
+- upgrade.py
+- cli.py
+proof:
+- package
+- live-tree
+tests:
+- unit/test_upgrade_prove_landed.py
+- unit/test_upgrade_prove_landed_v7_tree.py
+notes: ''
+id: STEWRD-CAP-13

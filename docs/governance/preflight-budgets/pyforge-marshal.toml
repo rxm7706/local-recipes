@@ -1,0 +1,11 @@
+[defaults]
+
+[lanes]
+"pyforge-marshal-test@pyforge-marshal" = 164
+"pyforge-marshal-live-test@pyforge-marshal" = 131
+"pyforge-marshal-coverage-gate@pyforge-marshal" = 1
+
+[work]
+"pyforge-marshal-test@pyforge-marshal" = 566
+"pyforge-marshal-live-test@pyforge-marshal" = 207
+"pyforge-marshal-coverage-gate@pyforge-marshal" = 2

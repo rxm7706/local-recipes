@@ -1,0 +1,13 @@
+sources: []
+proof:
+- live-tree
+tests:
+- meta/test_agent_brief_template.py
+notes: 'Story 168.3 (`in-review`, 2026-12-19; operator rulings (ek), principle P5,
+  and (er)): the brief template `docs/reference/agent-brief-template.md` holds eleven
+  clause sections, each citing the team-memory record, or linking the docs page, that
+  holds its rule; the meta-test fails on a copy that lacks a clause, a word a clause
+  must say, a record citation or a resolving link, on a link that leaves `docs/`,
+  on an AGENTS.md Policy that lacks the (er) line, and on a steward live-tree CI path
+  list that does not watch the cited records'' folders. No steward source module.'
+id: STEWRD-CAP-204

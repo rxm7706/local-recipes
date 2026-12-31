@@ -380,7 +380,11 @@ def lane_work_medians(journal_path: Path, *, last_n: int = LANE_MEDIAN_RUNS) -> 
 def _budget_table(repo_root: Path, table: str) -> dict[LaneKey, float]:
     """One ``"task@environment" = number`` table of the tracked budgets file, keyed as the journal keys a lane."""
     try:
-        data = tomllib.loads((repo_root / BUDGETS_RELATIVE).read_text(encoding="utf-8"))
+        from pyforge.steward.shared_registries import load_budgets
+
+        data = load_budgets(repo_root)
+        if not data:
+            data = tomllib.loads((repo_root / BUDGETS_RELATIVE).read_text(encoding="utf-8"))
     except OSError, ValueError:
         return {}
     rows = data.get(table)

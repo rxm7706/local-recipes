@@ -1,0 +1,16 @@
+sources:
+- summary_checks.py
+- preflight_ci.py
+proof:
+- package
+- live-tree
+- script
+tests:
+- unit/test_summary_checks.py
+- unit/test_summary_checks_flag.py
+- meta/test_summary_checks_workflows.py
+- unit/test_preflight_selection.py
+- tests/scripts/test_protected_refs_ruleset_check.py
+notes: 'Story 241.1: each of the six path-filtered workflows reports one summary check.
+  Later Stories of Epic 241 add their modules and tests here.'
+id: STEWRD-CAP-218

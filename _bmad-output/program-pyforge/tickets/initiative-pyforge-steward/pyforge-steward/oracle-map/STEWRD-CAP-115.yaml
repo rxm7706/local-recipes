@@ -1,0 +1,12 @@
+sources:
+- dashboard/filtering.py
+- dashboard/views.py
+- dashboard/navigation.py
+- dashboard/export.py
+- dashboard/cache.py
+proof:
+- package
+tests:
+- unit/test_dashboard_isolation_proof.py
+notes: ''
+id: STEWRD-CAP-115

@@ -1,0 +1,7 @@
+sources: []
+proof:
+- platform
+tests:
+- src/platform/tests/policy/test_dependency_policy.py
+notes: ''
+id: STEWRD-CAP-102

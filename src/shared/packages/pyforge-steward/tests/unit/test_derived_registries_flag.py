@@ -1,7 +1,8 @@
-"""Story 243.1 (STEWRD-CAP-220): ``pyforge.steward.derived_registries`` in each of its states.
+"""Story 243.1 and 243.2 (STEWRD-CAP-220): ``pyforge.steward.derived_registries`` in each of its states.
 
 Flag ON: a capability mint writes that capability's ledger file and refreshes the assembled
-ledger. Flag OFF (the story's fallback): the id map and ledger stay one shared file each.
+ledger; a CI job edit writes that workflow's own surface file. Flag OFF (the story's fallback):
+the id map, ledger, oracle map, pixi pages and CI config stay one shared file each.
 """
 
 from __future__ import annotations
@@ -17,6 +18,7 @@ from pyforge.testing_kit.flags import flag_states
 
 from pyforge.steward.capability_registries import FLAG, ledger_decision_path
 from pyforge.steward.cutover_ledger import append
+from pyforge.steward.shared_registries import ci_surface_path, write_ci_surface
 
 _FLAG = "pyforge.steward.derived_registries"
 
@@ -126,3 +128,26 @@ def test_a_mint_follows_the_derived_registries_flag(
 def test_the_flag_key_is_the_literal_the_story_names(flag_provider: dict[str, bool]) -> None:
     assert FLAG == "pyforge.steward.derived_registries"
     assert isinstance(flag_provider["pyforge.steward.derived_registries"], bool)
+
+
+@flag_states(_FLAG)
+def test_a_ci_job_edit_follows_the_derived_registries_flag(
+    flag_provider: dict[str, bool], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(
+        "pyforge.core.flags.read_boolean",
+        lambda key, default=False, **_: flag_provider[key] if key == _FLAG else default,
+    )
+    write_ci_surface(
+        tmp_path,
+        "pages.yml",
+        {"id": "pages", "workflow": "pages.yml", "kind": "workflow"},
+    )
+    split = ci_surface_path(tmp_path, "pages.yml")
+    assembled = tmp_path / "docs" / "governance" / "ci-surfaces.yaml"
+    if flag_provider[_FLAG]:
+        assert split.is_file()
+        assert assembled.is_file()
+    else:
+        assert not split.exists()
+        assert assembled.is_file()

@@ -2339,6 +2339,22 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "Story 243.1: derived_map_rows, live_caps and live_specs read the initiative tickets, the assembled id "
             "map and each capability's own map and ledger file from the root",
         ),
+        # Story 243.2 (STEWRD-CAP-220): derived_oracle_rows and the split registry folders over this checkout.
+        "src/shared/packages/pyforge-steward/tests/meta/test_shared_registries_live.py": (
+            (
+                "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map.md",
+                "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map/**",
+                "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/contract.md",
+                "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/contract/**",
+                "docs/governance/ci-surfaces/**",
+                "docs/governance/preflight-budgets/**",
+                "pixi.lock",
+                "environment.yaml",
+                *_PLAN,
+            ),
+            "Story 243.2: derived_oracle_rows, the per-capability oracle and contract files, and the split CI "
+            "and budget records are read from the root",
+        ),
         # Story 120.5 (REGEN-CAP-1) as restated by Story 165.7 (STEWRD-CAP-198): the case
         # list and the launch slice sit in the steward initiative, and each node id they name is resolved against a
         # station's tests.

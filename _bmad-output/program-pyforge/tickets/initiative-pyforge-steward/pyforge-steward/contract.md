@@ -195,7 +195,7 @@ staging) whose value differs from it; production differs from no default here. A
 | `pyforge.steward.ci_pause_control` | off; dev on | `ci.py`, `preflight_ci.py`, `pages_duty.py` (`steward ci`, the preflight's pause filter) | STEWRD-CAP-166 |
 | `pyforge.steward.cutover_ledger_write` | on (kill switch) | `cutover.py` (`steward cutover plan --regenerate` and `--append`) | spec-python-foundry-cutover:CUTOVR-CAP-9 |
 | `pyforge.steward.deploy_perimeter` | on (kill switch) | `cli.py` (`steward deploy perimeter`) | STEWRD-CAP-114 |
-| `pyforge.steward.derived_registries` | on | `capability_registries.py` (the capability id map and ledger) | STEWRD-CAP-220 |
+| `pyforge.steward.derived_registries` | on | `capability_registries.py`, `shared_registries.py` (the capability id map, ledger, oracle map, pixi pages and CI config) | STEWRD-CAP-220 |
 | `pyforge.steward.estate_refresh` | off; dev on | `estate.py` (every `estate` verb) | STEWRD-CAP-167 |
 | `pyforge.steward.frame_upstream_check` | on (kill switch) | `frames.py` (`python -m pyforge.steward.frames --upstream-check`) | STEWRD-CAP-6 |
 | `pyforge.steward.ghe_fleet_credentials` | off | `keys.py`, `cli.py` (`steward keys exec`, the GitHub Enterprise host) | STEWRD-CAP-164 |

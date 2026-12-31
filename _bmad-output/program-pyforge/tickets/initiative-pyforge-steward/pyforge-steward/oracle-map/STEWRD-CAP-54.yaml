@@ -1,0 +1,12 @@
+sources:
+- track.py
+- cli.py
+- data/track.schema.json
+proof:
+- package
+- live-tree
+tests:
+- unit/test_track.py
+- unit/test_track_readers.py
+notes: ''
+id: STEWRD-CAP-54

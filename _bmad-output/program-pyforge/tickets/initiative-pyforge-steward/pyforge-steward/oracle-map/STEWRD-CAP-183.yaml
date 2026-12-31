@@ -1,0 +1,17 @@
+sources:
+- machine.py
+- bootstrap.py
+- session.py
+- cli.py
+proof:
+- package
+- live-tree
+tests:
+- unit/test_machine.py
+- meta/test_machine_readiness_data.py
+- unit/test_bootstrap.py
+- unit/test_bootstrap_setup_flow.py
+notes: '`steward init`''s profiles. The data file is `docs/governance/machine-readiness.yaml`;
+  the container, pod, ocp and nkp profiles reach READY only on a machine that has
+  their software, which is an attended run recorded on the story specs.'
+id: STEWRD-CAP-183

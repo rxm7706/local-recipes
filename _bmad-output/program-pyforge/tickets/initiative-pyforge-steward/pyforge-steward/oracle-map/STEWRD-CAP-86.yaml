@@ -1,0 +1,7 @@
+sources: []
+proof:
+- platform
+tests:
+- src/platform/tests/test_oidc_identity.py
+notes: ''
+id: STEWRD-CAP-86

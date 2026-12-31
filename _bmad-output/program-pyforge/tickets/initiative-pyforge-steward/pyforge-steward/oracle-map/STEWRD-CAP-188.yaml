@@ -1,0 +1,14 @@
+sources: []
+proof:
+- live-tree
+- other-station
+- script
+tests:
+- meta/test_pixi_task_names_one_per_environment.py
+- .agents/skills/conda-forge-expert/tests/meta/test_conda_smithy_pin_spelled_once.py
+- .agents/skills/conda-forge-expert/tests/unit/test_stub_smithy_maintainer_lookups.py
+- .agents/skills/conda-forge-expert/tests/unit/test_migrate_to_v1_refuses_a_local_recipe.py
+- tests/scripts/test_pre_shell_hook.py
+notes: Epic 159 (Stories 159.2 to 159.4). The `cfe` environment itself is `pixi.toml`;
+  its 2.5 GiB size bound is measured by hand.
+id: STEWRD-CAP-188

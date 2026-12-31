@@ -1,0 +1,10 @@
+sources:
+- narrowed_gates.py
+proof:
+- package
+tests:
+- unit/test_narrowed_gates_flag.py
+notes: 'Story 246.1: `pyforge.steward.narrowed_gates` is ON everywhere; ON, the duplicate
+  and finished gates of that Story do not run; OFF, they still run. Story 246.2 still
+  narrows the checks that remain.'
+id: STEWRD-CAP-223

@@ -1,0 +1,12 @@
+sources:
+- dashboard/declarations.py
+- dashboard/filtering.py
+- dashboard/cache.py
+proof:
+- package
+tests:
+- unit/test_dashboard_filtering.py
+- unit/test_dashboard_cache.py
+- unit/test_dashboard_declarations.py
+notes: ''
+id: STEWRD-CAP-110

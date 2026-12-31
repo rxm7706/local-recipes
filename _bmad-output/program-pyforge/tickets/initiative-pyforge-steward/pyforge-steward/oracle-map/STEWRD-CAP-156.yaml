@@ -1,0 +1,10 @@
+sources:
+- workspace.py
+proof:
+- package
+- script
+tests:
+- unit/test_workspace.py
+- tests/scripts/test_lint_types_gate.py
+notes: The journal is written by `scripts/pre_push_preflight.sh`.
+id: STEWRD-CAP-156

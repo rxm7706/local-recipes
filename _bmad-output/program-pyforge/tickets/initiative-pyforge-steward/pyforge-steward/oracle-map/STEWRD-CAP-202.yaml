@@ -1,0 +1,25 @@
+sources:
+- bootstrap.py
+proof:
+- package
+- live-tree
+- script
+- other-station
+tests:
+- unit/test_bootstrap_mcp_config.py
+- meta/test_tracked_mcp_configs.py
+- tests/scripts/test_mcp_manifest.py
+- tests/scripts/test_bmad_drift_check_mcp_tool_count.py
+- .agents/skills/conda-forge-expert/tests/unit/test_mcp_call_client.py
+- .agents/skills/conda-forge-expert/tests/unit/test_query_atlas_guard.py
+notes: 'Story 168.1 (`in-review`, 2026-12-19): the manifest `.agents/mcp/servers.toml`
+  and the generator `scripts/mcp_manifest.py` (stdlib only, run as a script) render
+  every harness''s MCP file; the tracked Cursor and Antigravity files are held to
+  a fresh render and to the manifest''s server list by `meta/test_tracked_mcp_configs.py`,
+  and `tests/scripts/test_mcp_manifest.py` runs the generator on the live tree and
+  on planted trees. The one steward module is the `mcp-config` step of `setup` in
+  `bootstrap.py`, which runs the generator for this clone''s untracked `.mcp.json`
+  (ruling 2026-12-19 (es)). The conda-forge server and its shell client moved to `.agents/mcp/`;
+  the skill''s two unit tests prove the client answers and the server finds its data
+  directory there.'
+id: STEWRD-CAP-202

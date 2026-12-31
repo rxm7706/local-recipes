@@ -1,0 +1,8 @@
+sources: []
+proof:
+- script
+- attended
+tests:
+- evals/review-catches-planted-defect/test_driver.py
+notes: A live `--trials N` twin run costs API spend and is the operator's.
+id: STEWRD-CAP-8

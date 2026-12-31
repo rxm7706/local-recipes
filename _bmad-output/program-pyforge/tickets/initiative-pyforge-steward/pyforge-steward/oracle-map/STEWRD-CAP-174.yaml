@@ -1,0 +1,8 @@
+sources: []
+proof:
+- platform
+tests:
+- src/platform/tests/test_herald_portal_deck_viewer.py
+notes: The budget is the Platform CI `test` job's own; this browser check must pass
+  there, not skip.
+id: STEWRD-CAP-174

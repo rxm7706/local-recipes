@@ -1,0 +1,18 @@
+sources: []
+proof:
+- script
+- live-tree
+tests:
+- tests/scripts/test_bmad_setup.py
+- tests/scripts/test_bmad_override_check.py
+- tests/scripts/test_bmad_resolve_config.py
+- tests/scripts/test_lint_types_gate.py
+- meta/test_lint_types_bmad_scripts.py
+- unit/test_suite_wired_class_predicates.py
+notes: 'Story 164.2 (done on the execution branch, released by the operator on 2026-12-11):
+  the estate''s setup step `scripts/bmad_setup.py` (pixi task `bmad-setup`) over `docs/governance/bmad-setup-answers.toml`
+  and `docs/governance/bmad-estate-scripts.toml`, the override check `scripts/bmad_override_check.py`
+  (pixi task `bmad-override-check`) over `docs/governance/bmad-override-dispositions.toml`,
+  the estate''s copy of the resolver `scripts/bmad_resolve_config.py`, and `scripts/memlog.py`.
+  Steward source: the installer-tree probe in `suite.py` and the memlog argv in `estate_reconcile.py`.'
+id: STEWRD-CAP-192

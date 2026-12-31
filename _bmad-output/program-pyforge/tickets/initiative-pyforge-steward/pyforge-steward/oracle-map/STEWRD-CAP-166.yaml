@@ -1,0 +1,16 @@
+sources:
+- ci.py
+- preflight_ci.py
+- cli.py
+- data/ci-status-schema.json
+proof:
+- live-tree
+- script
+tests:
+- unit/test_ci_status.py
+- unit/test_ci_pause.py
+- unit/test_preflight_ci.py
+- tests/scripts/test_ci_surface_gates.py
+- tests/scripts/test_ci_pause_twin_banners.py
+notes: ''
+id: STEWRD-CAP-166

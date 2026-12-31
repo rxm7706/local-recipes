@@ -1,0 +1,9 @@
+sources:
+- upgrade.py
+- cli.py
+proof:
+- live-tree
+tests:
+- unit/test_upgrade_apply.py
+notes: ''
+id: STEWRD-CAP-10

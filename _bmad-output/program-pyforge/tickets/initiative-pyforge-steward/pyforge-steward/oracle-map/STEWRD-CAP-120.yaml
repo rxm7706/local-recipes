@@ -1,0 +1,9 @@
+sources:
+- catalog.py
+- cli.py
+proof:
+- live-tree
+tests:
+- unit/test_catalog.py
+notes: STEWRD-CAP-121 is the `skillsctl` slot, declared `off` in config.
+id: STEWRD-CAP-120

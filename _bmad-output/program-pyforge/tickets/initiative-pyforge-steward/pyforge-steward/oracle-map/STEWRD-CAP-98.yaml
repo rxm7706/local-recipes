@@ -1,0 +1,8 @@
+sources: []
+proof:
+- platform
+tests:
+- src/platform/tests/test_health_endpoint.py
+- src/platform/tests/test_asgi_seam.py
+notes: ''
+id: STEWRD-CAP-98

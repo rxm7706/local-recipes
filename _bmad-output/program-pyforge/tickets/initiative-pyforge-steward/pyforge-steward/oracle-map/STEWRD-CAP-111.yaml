@@ -1,0 +1,10 @@
+sources:
+- dashboard/navigation.py
+- dashboard/views.py
+proof:
+- package
+tests:
+- unit/test_dashboard_navigation.py
+- unit/test_dashboard_views.py
+notes: ''
+id: STEWRD-CAP-111

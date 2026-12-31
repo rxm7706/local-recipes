@@ -1,0 +1,11 @@
+sources: []
+proof:
+- platform
+- script
+tests:
+- src/platform/tests/test_mcp_host_sidecar.py
+- src/platform/tests/test_atlas_mcp_host.py
+- src/platform/tests/test_chart_invariants.py
+- tests/packaging/test_mcp_era_isolation.py
+notes: ''
+id: STEWRD-CAP-68

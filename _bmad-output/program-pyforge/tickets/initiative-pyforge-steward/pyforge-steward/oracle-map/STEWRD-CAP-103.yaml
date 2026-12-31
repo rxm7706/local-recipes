@@ -1,0 +1,7 @@
+sources: []
+proof:
+- script
+tests:
+- tests/scripts/test_build_pixi_mirror.py
+notes: ''
+id: STEWRD-CAP-103

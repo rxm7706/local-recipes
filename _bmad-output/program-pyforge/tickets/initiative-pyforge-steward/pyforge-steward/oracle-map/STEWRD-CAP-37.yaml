@@ -1,0 +1,9 @@
+sources:
+- upgrade.py
+proof:
+- live-tree
+tests:
+- meta/test_release_cadence_runbook.py
+- unit/test_upgrade_next_rehearsal.py
+notes: ''
+id: STEWRD-CAP-37

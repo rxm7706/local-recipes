@@ -1,0 +1,25 @@
+workflow: .github/workflows/docsite-check.yml
+surfaces:
+- id: docsite-check
+  workflow: .github/workflows/docsite-check.yml
+  kind: workflow
+  cost: low
+  gate: false
+  switch: PAUSE_DOCSITE_CHECK
+  switch_class: pause
+  state: retired
+  retired_on: '2026-10-14'
+  reason: folded into pages.yml build job (Story 102.2)
+  owner: pyforge-steward
+- id: docsite-check.check
+  workflow: .github/workflows/docsite-check.yml
+  job: check
+  kind: ci-job
+  cost: low
+  gate: false
+  switch: null
+  switch_class: pause
+  state: retired
+  retired_on: '2026-10-14'
+  reason: folded into pages.yml build job (Story 102.2)
+  owner: pyforge-steward

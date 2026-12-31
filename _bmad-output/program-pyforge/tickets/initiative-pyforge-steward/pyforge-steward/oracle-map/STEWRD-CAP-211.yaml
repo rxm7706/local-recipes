@@ -1,0 +1,16 @@
+sources:
+- provision.py
+proof:
+- package
+- live-tree
+tests:
+- meta/test_deprecated_build_skills_gone.py
+- unit/test_provision_list_modules.py
+notes: 'Story 170.5 (Epic 170; the steward Dream entry of 2026-12-23, "The deprecated
+  build skills leave the estate"): the `method` row of the module set, `skills-lock.json`,
+  the three skill folders, `.cursor/rules/` and `_bmad/custom/` hold neither `bmad-build`
+  nor `bmad-build-auto`, and the live-tree test names what is left. `provision.py`
+  reads the module set as the estate''s choice of a module''s skills (`read_install_record`),
+  so `--list-modules` reads `method installed`; `upgrade.py` installs the skills a
+  row lists and no others, so it does not bring the two back.'
+id: STEWRD-CAP-211

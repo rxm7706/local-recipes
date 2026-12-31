@@ -1,0 +1,19 @@
+sources:
+- provision.py
+proof:
+- package
+- live-tree
+- script
+tests:
+- meta/test_bmad_packages_come_from_conda_forge.py
+- unit/test_provision_module.py
+- tests/packaging/test_bmad_suite_full_feature.py
+notes: 'Story 173.2 (Epic 173; the steward Dream entry of 2026-12-24, "The estate''s
+  bmad packages come from conda-forge, and the operator rules the rest of the v7.3.0
+  move"): `pixi.lock` holds no `bmad-*` or `mybmad-*` record from another channel
+  than conda-forge, no pixi task runs a command that left, and the lens `tea-test-review`
+  in `_bmad/custom/bmad-review.toml` runs the skill `bmad-tea-test-review`; the live-tree
+  test reads all three. `provision.py` keeps one way to install a module, its row
+  in the module set; the backends that ran the departed packages'' installers are
+  gone.'
+id: STEWRD-CAP-214

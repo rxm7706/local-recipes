@@ -1,0 +1,7 @@
+sources: []
+proof:
+- script
+tests:
+- recipes/bmad-eval-quality/recipe.yaml
+notes: The recipe's test asserts `eval-quality --version` equals the recipe version.
+id: STEWRD-CAP-7

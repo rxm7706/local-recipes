@@ -1,0 +1,20 @@
+sources:
+- keys.py
+- cli.py
+proof:
+- package
+- live-tree
+tests:
+- unit/test_keys_audit_cli.py
+- unit/test_keys_audit_drift.py
+- unit/test_keys_encrypt_decrypt.py
+- unit/test_keys_host_scoping.py
+- unit/test_keys_list.py
+- unit/test_keys_plaintext_secret_scan.py
+- unit/test_keys_revoke.py
+- unit/test_keys_rotate.py
+- unit/test_keys_http_bridge.py
+- meta/test_invariants.py
+notes: The host-gating regression is `test_keys_host_scoping.py`; the never-a-secret
+  and no-rotation-scheduler invariants are in `test_invariants.py`.
+id: STEWRD-CAP-1

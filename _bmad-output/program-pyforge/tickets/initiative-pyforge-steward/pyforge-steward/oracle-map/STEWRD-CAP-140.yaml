@@ -1,0 +1,17 @@
+sources:
+- passport.py
+- dashboard/passport_mint.py
+- dashboard/passport_sync.py
+- dashboard/models.py
+- dashboard/admin.py
+- dashboard/migrations/0002_workpassport.py
+- dashboard/migrations/0004_workpassport_vendor_id.py
+- cli.py
+proof:
+- package
+- live-tree
+tests:
+- unit/test_passport_mint.py
+- unit/test_dashboard_admin_and_htmx.py
+notes: ''
+id: STEWRD-CAP-140

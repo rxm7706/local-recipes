@@ -1,0 +1,11 @@
+sources:
+- deploy_nic.py
+- deploy_nic_packs.py
+- cli.py
+proof:
+- package
+tests:
+- unit/test_deploy_nic.py
+- unit/test_deploy_nic_packs.py
+notes: The `gitops/**` ruleset is proven by STEWRD-CAP-165's ruleset check.
+id: STEWRD-CAP-178

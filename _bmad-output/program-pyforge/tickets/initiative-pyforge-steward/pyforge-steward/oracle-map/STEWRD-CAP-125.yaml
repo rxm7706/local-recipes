@@ -1,0 +1,9 @@
+sources: []
+proof:
+- live-tree
+- platform
+tests:
+- unit/test_story_52_1_consume_sidecar.py
+- src/platform/tests/test_story_52_1_mybmad_sidecar.py
+notes: ''
+id: STEWRD-CAP-125

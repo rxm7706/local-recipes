@@ -1,0 +1,21 @@
+workflow: .github/workflows/substrate-nightly.yml
+surfaces:
+- id: substrate-nightly
+  workflow: .github/workflows/substrate-nightly.yml
+  kind: workflow
+  cost: low
+  gate: false
+  switch: PAUSE_SUBSTRATE_NIGHTLY
+  switch_class: pause
+  state: live
+  owner: pyforge-steward
+- id: substrate-nightly.publish
+  workflow: .github/workflows/substrate-nightly.yml
+  job: publish
+  kind: ci-job
+  cost: low
+  gate: false
+  switch: null
+  switch_class: pause
+  state: live
+  owner: pyforge-steward

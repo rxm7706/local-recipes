@@ -1,0 +1,7 @@
+sources: []
+proof:
+- live-tree
+tests:
+- meta/test_guild_environment_stations.py
+notes: ''
+id: STEWRD-CAP-161

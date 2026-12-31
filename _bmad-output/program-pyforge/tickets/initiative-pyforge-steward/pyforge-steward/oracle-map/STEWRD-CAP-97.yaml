@@ -1,0 +1,7 @@
+sources: []
+proof:
+- platform
+tests:
+- src/platform/tests/test_object_storage_client.py
+notes: ''
+id: STEWRD-CAP-97

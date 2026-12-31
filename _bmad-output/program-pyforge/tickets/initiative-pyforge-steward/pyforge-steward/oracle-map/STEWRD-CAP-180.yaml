@@ -1,0 +1,11 @@
+sources:
+- restore.py
+- revoke.py
+- cli.py
+proof:
+- package
+tests:
+- unit/test_restore_duty.py
+- unit/test_revoke_duty.py
+notes: ''
+id: STEWRD-CAP-180

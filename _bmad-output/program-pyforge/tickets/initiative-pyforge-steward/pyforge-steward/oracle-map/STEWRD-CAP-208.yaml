@@ -1,0 +1,23 @@
+sources:
+- preflight.py
+- preflight_ci.py
+- preflight_receipt.py
+proof:
+- live-tree
+tests:
+- unit/test_precommit_ruff_fix.py
+- unit/test_preflight_ci_parity.py
+- meta/test_preflight_ci_job_setup.py
+notes: 'Story 169.1 (Epic 169; the steward Dream entry of 2026-12-20): the pre-commit
+  hook `scripts/precommit_ruff_fix.py` (stdlib only, run as a script; its owners are
+  `scripts/lint_types.py`''s) fixes ruff''s fixable lint in the staged files, in the
+  working tree, with each owner''s config, stages nothing and stops the commit naming
+  each file it changed and each finding ruff cannot fix (operator ruling (fe), 2026-12-20);
+  `preflight.py` never skips the `lint-types` lanes by path, runs the hook''s fixes
+  under `--fix`, gives a lane what its CI job installs and sets (`CI_LANE_SETUP`,
+  which the meta-test holds to the workflows) and warns of a head without `origin/main`
+  and of refs `origin` lacks (`preflight_ci.py`); `preflight_receipt.py` posts no
+  receipt for a head without the tip `origin` serves for its base (`git ls-remote`,
+  the local ref only when origin cannot be read, and then the output says so). Every
+  test module runs on fixture checkouts with a stand-in ruff.'
+id: STEWRD-CAP-208

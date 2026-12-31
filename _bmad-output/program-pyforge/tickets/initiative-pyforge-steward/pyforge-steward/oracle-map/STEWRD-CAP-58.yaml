@@ -1,0 +1,15 @@
+sources:
+- sync.py
+- cli.py
+proof:
+- package
+- live-tree
+- attended
+tests:
+- unit/test_sync_config.py
+- unit/test_sync_duty.py
+- unit/test_sync_reconcile_propagation.py
+- unit/test_sync_retry.py
+- unit/test_sync_github_only_marker.py
+notes: STEWRD-CAP-57's run against a live board and a live Jira project is the operator's.
+id: STEWRD-CAP-58

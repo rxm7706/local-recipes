@@ -1,0 +1,11 @@
+sources:
+- upgrade.py
+- cli.py
+proof:
+- live-tree
+tests:
+- unit/test_upgrade_preflight.py
+notes: 'On v7 since Story 165.1: the pre-flight reads the target''s own records; the
+  6.x catalogs under `data/bmad_core_releases/` are archived and read by no steward
+  code (the recipe skill''s `test_no_retired_bmad_skill_ids.py` still globs them).'
+id: STEWRD-CAP-9

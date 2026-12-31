@@ -1,0 +1,14 @@
+sources:
+- workspace.py
+- cli.py
+proof:
+- package
+- live-tree
+tests:
+- unit/test_workspace.py
+- unit/test_workspace_edges.py
+- unit/test_workspace_clean_delete.py
+- unit/test_workspace_mypy_caches.py
+- meta/test_workspace_lock_sentinels_are_ignored.py
+notes: 'Story 117.24: `start` and `clean` copy the per-environment mypy caches.'
+id: STEWRD-CAP-108

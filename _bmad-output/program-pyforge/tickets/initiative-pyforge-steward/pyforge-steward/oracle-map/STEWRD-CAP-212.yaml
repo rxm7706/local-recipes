@@ -1,0 +1,14 @@
+sources: []
+proof:
+- script
+tests:
+- tests/scripts/test_commit_msg_hook.py
+notes: 'Story 171.1 (Epic 171; the steward Dream entry of 2026-12-23, "A commit under
+  a fixture identity is refused"): `scripts/commit_msg_hook.py` reads the author and
+  the committer git will write and refuses the commit when either email has no domain
+  or sits in a reserved or single-label one, listing each configuration key that sets
+  an email, with the scope and file git reports. Run by the `pyforge-doctor-scripts-test`
+  task; its git tests commit in a scratch repository whose hook is the script, and
+  one test scans the lines where a tracked test names a git identity key for an address
+  the hook would pass.'
+id: STEWRD-CAP-212

@@ -1,0 +1,8 @@
+sources: []
+proof:
+- other-station
+tests:
+- src/shared/packages/pyforge-warden/tests/unit/test_tea_advisory.py
+- src/shared/packages/pyforge-marshal/tests/unit/test_harness_policy_render.py
+notes: The Warden advisory finding and Marshal's review lens.
+id: STEWRD-CAP-33

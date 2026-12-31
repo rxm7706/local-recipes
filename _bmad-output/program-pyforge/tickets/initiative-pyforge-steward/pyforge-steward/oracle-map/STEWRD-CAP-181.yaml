@@ -1,0 +1,7 @@
+sources: []
+proof:
+- live-tree
+tests:
+- meta/test_oracle_map.py
+notes: This companion.
+id: STEWRD-CAP-181

@@ -1,0 +1,13 @@
+sources:
+- five_tier.py
+proof:
+- live-tree
+tests:
+- meta/test_five_tier_check.py
+- meta/test_skf_domain_skills.py
+- meta/test_skf_steward_skill.py
+- meta/test_station_persona.py
+- meta/test_steward_persona.py
+notes: Domain skills, personas and the five-tier check (canopy:FR-37, canopy:FR-38,
+  canopy:FR-39).
+id: spec-pyforge-unifying-strategy:UNIFY-CAP-15

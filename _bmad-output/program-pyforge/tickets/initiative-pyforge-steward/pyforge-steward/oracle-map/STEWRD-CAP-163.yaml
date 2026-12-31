@@ -1,0 +1,9 @@
+sources: []
+proof:
+- live-tree
+- platform
+tests:
+- meta/test_object_store_seam_boundaries.py
+- src/platform/tests/test_object_store_seam.py
+notes: The contract lives in `django_pyforge.object_store`.
+id: STEWRD-CAP-163

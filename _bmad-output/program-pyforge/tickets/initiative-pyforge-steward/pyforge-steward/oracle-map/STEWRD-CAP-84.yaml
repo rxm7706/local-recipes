@@ -1,0 +1,7 @@
+sources: []
+proof:
+- platform
+tests:
+- src/platform/tests/test_chart_invariants.py
+notes: ''
+id: STEWRD-CAP-84

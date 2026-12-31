@@ -1,0 +1,15 @@
+sources:
+- marketplace_pages.py
+- catalog.py
+- cli.py
+proof:
+- package
+- live-tree
+tests:
+- unit/test_marketplace_flag_env.py
+- unit/test_marketplace_listing.py
+- unit/test_marketplace_manifests.py
+- unit/test_marketplace_markdown.py
+- unit/test_marketplace_pages.py
+notes: ''
+id: STEWRD-CAP-171

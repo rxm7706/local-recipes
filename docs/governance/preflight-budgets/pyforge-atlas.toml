@@ -1,0 +1,11 @@
+[defaults]
+
+[lanes]
+"pyforge-atlas-test@pyforge-atlas" = 143
+"pyforge-atlas-live-test@pyforge-atlas" = 116
+"pyforge-atlas-coverage-gate@pyforge-atlas" = 1
+
+[work]
+"pyforge-atlas-test@pyforge-atlas" = 235
+"pyforge-atlas-live-test@pyforge-atlas" = 204
+"pyforge-atlas-coverage-gate@pyforge-atlas" = 2

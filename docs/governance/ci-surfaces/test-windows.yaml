@@ -1,0 +1,11 @@
+workflow: .github/workflows/test-windows.yml
+surfaces:
+- id: test-windows
+  workflow: .github/workflows/test-windows.yml
+  kind: workflow
+  cost: low
+  gate: false
+  switch: null
+  switch_class: pause
+  state: live
+  owner: pyforge-steward

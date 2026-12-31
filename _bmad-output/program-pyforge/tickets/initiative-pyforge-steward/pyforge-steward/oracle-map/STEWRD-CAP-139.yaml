@@ -1,0 +1,12 @@
+sources:
+- corridor.py
+- dashboard/corridor_load.py
+- dashboard/models.py
+- dashboard/migrations/0003_corridorload.py
+- cli.py
+proof:
+- package
+tests:
+- unit/test_corridor.py
+notes: ''
+id: STEWRD-CAP-139

@@ -1,0 +1,7 @@
+sources: []
+proof:
+- live-tree
+tests:
+- unit/test_pilot_skills.py
+notes: The pilot skills live under `docs/foundry/marketplace/skills/`.
+id: STEWRD-CAP-170

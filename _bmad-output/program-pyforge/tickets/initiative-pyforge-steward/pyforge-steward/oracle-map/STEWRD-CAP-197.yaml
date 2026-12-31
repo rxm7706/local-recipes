@@ -1,0 +1,54 @@
+sources:
+- sprint_ledger_query.py
+- estate_reconcile.py
+- prove_row.py
+- skill_tree.py
+- pages.py
+proof:
+- package
+- live-tree
+- script
+- other-station
+tests:
+- unit/test_steward_names_one_skill_root.py
+- unit/test_sprint_ledger_query.py
+- unit/test_estate_reconcile.py
+- unit/test_preflight_prove_row.py
+- tests/scripts/test_v6_planning_path_check.py
+- src/shared/packages/pyforge-atlas/tests/meta/test_planning_record.py
+- src/shared/packages/pyforge-mason/tests/meta/test_public_contract.py
+- src/shared/packages/pyforge-warden/tests/meta/test_public_contract.py
+- unit/test_pages.py
+- unit/test_pages_duty.py
+- meta/test_lint_types_bmad_scripts.py
+- meta/test_tracked_mcp_configs.py
+- tests/scripts/test_runtime_catalog_store_layout.py
+- tests/scripts/test_pre_push_preflight_scope.py
+notes: 'Story 165.4 (done on the execution branch): the repository-scope guard `scripts/v6_planning_path_check.py`
+  (pixi task `v6-planning-path-check`) and its baseline `scripts/v6_planning_path_baseline.toml`,
+  held by `tests/scripts/test_v6_planning_path_check.py`. Story 165.5 (done on the
+  execution branch): steward''s own duties read the ticket tree and the skill root
+  comes from one place: the ledger query (`sprint_ledger_query.py`, with `built` and
+  `dropped` counted apart from done), the estate reconcile''s line on the initiative
+  memlog (`estate_reconcile.py`), the row prover (`prove_row.py`) and the skill root
+  `skill_tree.CANONICAL`, which `unit/test_steward_names_one_skill_root.py` holds
+  every other steward module to take. Story 165.6 (done on the execution branch):
+  atlas''s, mason''s and warden''s tests, skills and personas read the ticket tree
+  and name the real skill tree, held in each station''s own suite (atlas `test_planning_record.py`,
+  mason''s and warden''s `test_public_contract.py`). Story 165.10 (done on the execution
+  branch): steward''s persona, its golden transcript and its `customize.toml` activate
+  as v7''s personas do and name the content skill under `.agents/skills/`, the skill
+  brief names the contract where the store holds it, and the compiled skill is rebuilt
+  as 0.1.8 by the operator''s Skill Forge run, held by the four steward skill and
+  persona meta-tests (`meta/test_steward_persona.py`, `meta/test_station_persona.py`,
+  `meta/test_skf_steward_skill.py`, `meta/test_skf_domain_skills.py`). Story 165.11
+  (done on the execution branch): the readers no other Story owned read the v7 store:
+  the fleet status''s `built` count (`pages.py`), the lint-types workflow''s trigger,
+  the tracked MCP config test, the platform''s runtime catalog (`src/platform/platformapp/front_door/runtime_catalog.py`,
+  held by `tests/scripts/test_runtime_catalog_store_layout.py`), the loop-baseline
+  drift check, the preserve-manifest scripts, the missing-preserve check, the deferral-ledger
+  normaliser, the conda-forge-expert rebuild guard, the dossier''s claim verifier,
+  core''s league measure, scribe''s estate catalog and the pre-push hook''s scope
+  (`scripts/pre_push_preflight.sh`, held by `tests/scripts/test_pre_push_preflight_scope.py`);
+  each script has its own test under `tests/scripts/`.'
+id: STEWRD-CAP-197

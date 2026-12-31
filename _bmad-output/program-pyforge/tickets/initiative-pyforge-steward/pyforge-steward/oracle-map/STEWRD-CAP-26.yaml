@@ -1,0 +1,10 @@
+sources: []
+proof:
+- script
+- other-station
+tests:
+- recipes/bmad-suite/recipe.yaml
+- tests/packaging/test_bmad_suite_full_feature.py
+- .agents/skills/conda-forge-expert/tests/unit/test_bmad_suite_metapackage_rewrite.py
+notes: Detailed by STEWRD-CAP-40..STEWRD-CAP-43.
+id: STEWRD-CAP-26

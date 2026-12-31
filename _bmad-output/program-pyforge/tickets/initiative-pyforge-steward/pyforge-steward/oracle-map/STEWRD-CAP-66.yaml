@@ -1,0 +1,8 @@
+sources: []
+proof:
+- script
+tests:
+- src/platform/ingest/github_projects/test_github_metrics_dlt.py
+notes: Run by the `github-metrics-dlt-test` task, not Platform CI's test job, which
+  ignores it.
+id: STEWRD-CAP-66

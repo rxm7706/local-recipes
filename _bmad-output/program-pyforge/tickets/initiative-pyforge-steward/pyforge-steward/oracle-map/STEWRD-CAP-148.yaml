@@ -1,0 +1,12 @@
+sources:
+- sprint_ledger_query.py
+- data/sprint-ledger-query.schema.json
+- dashboard/views_htmx.py
+- cli.py
+proof:
+- live-tree
+tests:
+- unit/test_sprint_ledger_query.py
+- unit/test_dashboard_admin_and_htmx.py
+notes: ''
+id: STEWRD-CAP-148

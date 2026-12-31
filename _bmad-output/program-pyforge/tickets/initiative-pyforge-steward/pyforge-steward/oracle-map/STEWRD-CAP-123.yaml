@@ -1,0 +1,10 @@
+sources:
+- catalog.py
+- frames.py
+- cli.py
+proof:
+- live-tree
+tests:
+- unit/test_catalog.py
+notes: ''
+id: STEWRD-CAP-123

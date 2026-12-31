@@ -1,0 +1,8 @@
+sources: []
+proof:
+- none
+tests: []
+notes: Stories 170.2 and 170.3 (in review) installed v7.3.0 and moved the build settings;
+  `scripts/skill_lock_check.py` and `scripts/bmad_override_check.py` judge the tree,
+  and no steward module realizes it.
+id: STEWRD-CAP-210

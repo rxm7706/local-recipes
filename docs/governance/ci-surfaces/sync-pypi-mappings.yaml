@@ -1,0 +1,11 @@
+workflow: .github/workflows/sync-pypi-mappings.yml
+surfaces:
+- id: sync-pypi-mappings
+  workflow: .github/workflows/sync-pypi-mappings.yml
+  kind: workflow
+  cost: low
+  gate: false
+  switch: null
+  switch_class: pause
+  state: live
+  owner: pyforge-steward

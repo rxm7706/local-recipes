@@ -1,0 +1,7 @@
+sources: []
+proof:
+- other-station
+tests:
+- src/shared/packages/pyforge-doctor/tests/unit/test_sources_atlas.py
+notes: ''
+id: STEWRD-CAP-138

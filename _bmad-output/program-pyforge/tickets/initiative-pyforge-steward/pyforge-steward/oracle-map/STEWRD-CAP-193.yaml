@@ -1,0 +1,15 @@
+sources:
+- skill_forge.py
+proof:
+- live-tree
+tests:
+- unit/test_skill_forge_row.py
+- unit/test_skill_forge_beside_v7.py
+notes: 'Story 173.1: Skill Forge is a row of the module set at a v14 tag, and the
+  first file holds the lock and each `skf-*` folder to it. Story 164.7: `python -m
+  pyforge.steward.skill_forge` links a skill Skill Forge compiled and runs the sixteen
+  customization lookups through v7''s resolver. The brief-validator clause is held
+  by `meta/test_skf_domain_skills.py` (the spec-pyforge-unifying-strategy:UNIFY-CAP-15
+  row). The clause on a skill Skill Forge compiles on the v7 tree is open: the link
+  step has fixture proof only.'
+id: STEWRD-CAP-193

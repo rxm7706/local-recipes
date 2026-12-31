@@ -1,0 +1,15 @@
+sources: []
+proof:
+- script
+tests:
+- tests/scripts/test_pre_shell_hook.py
+- tests/scripts/fixtures/claude_hooks/session-lineage-2.1.347.json
+notes: 'Story 168.4 (rulings 2026-12-19 (ek), P2 and P5, and (er)): no steward module
+  realizes it. The session hook `.claude/hooks/pre-shell.py` does, with four `session_denials`
+  rows of `docs/governance/guild-roster.json` (`outside-model-session`, `session-guard-write`,
+  `gh-pr-merge-finalize-unchained`, `child-session-spawn`) and Claude Code''s `mcp__.*`
+  registration in `.claude/settings.json`. Those files and the hook''s tests change
+  only by a patch the operator applies; until it lands, the hook test module holds
+  none of the Story''s `test_168_4_*` cases, and the fixture records what tells a
+  child session from its parent.'
+id: STEWRD-CAP-205

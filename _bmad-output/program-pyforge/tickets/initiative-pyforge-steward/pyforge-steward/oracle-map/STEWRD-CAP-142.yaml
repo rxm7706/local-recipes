@@ -1,0 +1,10 @@
+sources:
+- corridor.py
+- dashboard/corridor_load.py
+- dashboard/migrations/0005_corridorload_signer_corridorload_slice_name.py
+proof:
+- package
+tests:
+- unit/test_corridor.py
+notes: ''
+id: STEWRD-CAP-142

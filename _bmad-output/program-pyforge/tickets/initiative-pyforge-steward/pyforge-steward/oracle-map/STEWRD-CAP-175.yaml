@@ -1,0 +1,20 @@
+sources:
+- preflight.py
+- preflight_budget.py
+- preflight_xdist.py
+- ci.py
+proof:
+- package
+- live-tree
+tests:
+- unit/test_preflight_alone_tail.py
+- unit/test_preflight_budget.py
+- unit/test_preflight_critical_path.py
+- unit/test_preflight_verdict_reuse.py
+- unit/test_preflight_workers.py
+- meta/test_pull_request_exempt_surfaces.py
+- meta/test_workflows_have_no_duplicate_keys.py
+- meta/test_preflight_alone_tail_tasks.py
+- meta/test_preflight_budget_keys.py
+notes: ''
+id: STEWRD-CAP-175

@@ -1,0 +1,9 @@
+sources:
+- measures.py
+- cli.py
+proof:
+- package
+tests:
+- unit/test_measures.py
+notes: ''
+id: STEWRD-CAP-44

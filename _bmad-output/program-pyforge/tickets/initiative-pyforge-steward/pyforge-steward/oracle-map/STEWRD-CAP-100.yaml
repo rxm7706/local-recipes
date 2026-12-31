@@ -1,0 +1,8 @@
+sources: []
+proof:
+- platform
+tests:
+- src/platform/tests/test_engine_patterns.py
+- src/platform/tests/test_isolation_and_statelessness.py
+notes: ''
+id: STEWRD-CAP-100

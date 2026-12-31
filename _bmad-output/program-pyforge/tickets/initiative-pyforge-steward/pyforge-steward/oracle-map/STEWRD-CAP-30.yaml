@@ -1,0 +1,9 @@
+sources:
+- suite.py
+- provision.py
+proof:
+- live-tree
+tests:
+- meta/test_adoption_register.py
+notes: ''
+id: STEWRD-CAP-30

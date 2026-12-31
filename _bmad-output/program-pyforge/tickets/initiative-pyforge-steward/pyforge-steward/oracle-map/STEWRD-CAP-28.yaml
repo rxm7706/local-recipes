@@ -1,0 +1,8 @@
+sources:
+- suite.py
+proof:
+- live-tree
+tests:
+- unit/test_suite_wired_class_predicates.py
+notes: ''
+id: STEWRD-CAP-28

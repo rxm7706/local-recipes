@@ -1,0 +1,11 @@
+sources: []
+proof:
+- live-tree
+tests:
+- meta/test_guild_covers_name_enforcing_work.py
+notes: Minted 2026-12-07. Epic 166's five Stories are done on the completion branch
+  (2026-12-19); no steward source module realizes it. The one test it has is Story
+  166.4's, which fails on a guild cover whose ticket names no enforcing work; the
+  rewrite's other checks are doctor's `spec-lint` and `ticket-trace` sources and `tickets.py
+  trace`.
+id: STEWRD-CAP-200

@@ -1,0 +1,9 @@
+sources: []
+proof:
+- script
+tests:
+- tests/scripts/test_lock_parity_check.py
+- tests/scripts/test_solve_group_edge_check.py
+notes: Epic 159 (Story 159.5). The solve-groups are `pixi.toml`; the checks are the
+  repo detectors `scripts/lock_parity_check.py` and `scripts/solve_group_edge_check.py`.
+id: STEWRD-CAP-189

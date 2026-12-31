@@ -1,0 +1,16 @@
+sources:
+- bootstrap.py
+- session.py
+- cli.py
+proof:
+- live-tree
+- script
+tests:
+- unit/test_bootstrap_setup.py
+- unit/test_session.py
+- meta/test_bootstrap_installs_hooks.py
+- tests/scripts/test_commit_msg_hook.py
+- tests/scripts/test_lint_types_gate.py
+notes: 'Story 155.3: the three cloud bootstraps install the hook set, and `session
+  check`''s `git-hooks` finding reports it.'
+id: STEWRD-CAP-154

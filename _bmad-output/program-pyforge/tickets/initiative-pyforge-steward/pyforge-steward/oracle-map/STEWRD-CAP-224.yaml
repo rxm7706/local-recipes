@@ -1,0 +1,9 @@
+sources: []
+proof:
+- none
+tests: []
+notes: 'Ready, not built: Epic 247 (the steward Dream entry of 2026-12-29, "Every
+  gate sits behind a flag, and work that can wait runs after the merge") carries it
+  at epic level until its Stories are cut. Each Story that lands names its modules
+  and tests here.'
+id: STEWRD-CAP-224

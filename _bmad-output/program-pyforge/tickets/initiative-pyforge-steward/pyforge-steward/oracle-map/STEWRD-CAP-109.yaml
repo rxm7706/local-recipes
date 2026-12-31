@@ -1,0 +1,10 @@
+sources:
+- dashboard/middleware.py
+- dashboard/declarations.py
+proof:
+- package
+tests:
+- unit/test_dashboard_middleware.py
+- unit/test_dashboard_declarations.py
+notes: ''
+id: STEWRD-CAP-109

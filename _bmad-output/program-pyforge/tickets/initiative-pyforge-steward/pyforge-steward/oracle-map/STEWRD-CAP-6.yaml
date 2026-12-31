@@ -1,0 +1,9 @@
+sources:
+- frames.py
+proof:
+- live-tree
+tests:
+- unit/test_frame_preflight.py
+notes: The opt-in `frame-upstream-check` task's own run against the pinned SHAs needs
+  the network and is the operator's.
+id: STEWRD-CAP-6

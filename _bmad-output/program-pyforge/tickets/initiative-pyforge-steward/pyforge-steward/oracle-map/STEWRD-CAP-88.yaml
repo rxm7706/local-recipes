@@ -1,0 +1,9 @@
+sources: []
+proof:
+- platform
+tests:
+- src/platform/tests/test_startup_required_settings.py
+- src/platform/tests/test_startup_stage_two.py
+- src/platform/tests/test_startup_locality.py
+notes: ''
+id: STEWRD-CAP-88

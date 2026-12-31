@@ -1,0 +1,27 @@
+[defaults]
+
+[lanes]
+"detectors-ci@pyforge-guild" = 130
+"ruff@pyforge-guild" = 1
+"ruff-format@pyforge-guild" = 1
+"mypy@pyforge-guild" = 34
+"target-version-check@pyforge-guild" = 1
+"precommit-config-check@pyforge-guild" = 1
+"test-ci-meta@pyforge-guild" = 101
+"scripts-lib-test@pyforge-guild" = 119
+"steward-share-tree-test@pyforge-guild" = 1
+"platform-ci-local-test@pyforge-guild" = 124
+"preflight-prove-rows@pyforge-guild" = 1
+
+[work]
+"detectors-ci@pyforge-guild" = 166
+"test-ci-meta@pyforge-guild" = 193
+"ruff@pyforge-guild" = 2
+"ruff-format@pyforge-guild" = 2
+"mypy@pyforge-guild" = 34
+"target-version-check@pyforge-guild" = 1
+"precommit-config-check@pyforge-guild" = 1
+"steward-share-tree-test@pyforge-guild" = 1
+"scripts-lib-test@pyforge-guild" = 223
+"platform-ci-local-test@pyforge-guild" = 270
+"preflight-prove-rows@pyforge-guild" = 1

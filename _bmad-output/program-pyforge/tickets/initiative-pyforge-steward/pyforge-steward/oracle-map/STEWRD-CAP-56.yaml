@@ -1,0 +1,7 @@
+sources: []
+proof:
+- script
+tests:
+- recipes/nebari-infrastructure-core/recipe.yaml
+notes: A green local build ends the task.
+id: STEWRD-CAP-56

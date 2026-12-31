@@ -1,0 +1,12 @@
+sources:
+- dashboard/consumers.py
+- dashboard/routing.py
+- dashboard/asgi.py
+proof:
+- live-tree
+- platform
+tests:
+- unit/test_events_stream_consumer.py
+- src/platform/tests/test_ws_events.py
+notes: The events stream (Story 48.6).
+id: spec-pyforge-unifying-strategy:UNIFY-CAP-8

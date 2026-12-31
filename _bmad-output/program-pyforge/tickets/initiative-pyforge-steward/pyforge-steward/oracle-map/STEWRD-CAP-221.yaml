@@ -1,0 +1,9 @@
+sources: []
+proof:
+- none
+tests: []
+notes: 'Ready, not built: Epic 244 (the steward Dream entry of 2026-12-29, "Planning
+  and building run in parallel without constant merge conflicts") carries it at epic
+  level until its Stories are cut. Each Story that lands names its modules and tests
+  here.'
+id: STEWRD-CAP-221

@@ -1,0 +1,15 @@
+sources: []
+proof:
+- script
+tests:
+- tests/scripts/test_harness_live_probe.py
+notes: 'Story 168.6 (`built`, 2026-12-19; operator rulings (ek), principle P1, and
+  (er)): no steward module realizes it. The probe `scripts/harness_live_probe.py`
+  names what a harness session must quote (the first and last lines of `AGENTS.md`,
+  the team-memory index''s first hub line, the invariants card''s first clause, the
+  MCP manifest''s server names), builds the one prompt, grades a transcript and renders
+  the record the Story''s Result keeps; only `--run`, which refuses without `--operator-ask`,
+  starts a harness, and the test runs it with a stub launcher, so no test starts one.
+  No live run is recorded yet: each starts on the operator''s ask (ruling (er)), so
+  the Result names each harness and surface that stays unverified.'
+id: STEWRD-CAP-207

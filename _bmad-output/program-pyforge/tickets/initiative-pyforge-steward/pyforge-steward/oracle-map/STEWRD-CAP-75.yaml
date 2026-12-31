@@ -1,0 +1,9 @@
+sources: []
+proof:
+- platform
+- attended
+tests:
+- src/platform/tests/test_mcp_host_sidecar.py
+- src/platform/tests/test_seven_mcp_faces.py
+notes: STEWRD-CAP-75's deployed proof is an attended cluster run.
+id: STEWRD-CAP-75

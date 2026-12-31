@@ -1,0 +1,13 @@
+sources:
+- budget.py
+- cli.py
+proof:
+- package
+- live-tree
+tests:
+- unit/test_budget_set.py
+- unit/test_budget_show.py
+- unit/test_budget_check.py
+- meta/test_invariants.py
+notes: The no-cost-SDK clause is `test_invariants.py`.
+id: STEWRD-CAP-4

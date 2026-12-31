@@ -1,0 +1,9 @@
+sources:
+- deploy_nic.py
+- cli.py
+proof:
+- package
+tests:
+- unit/test_deploy_nic.py
+notes: A Hetzner up is attended and operator-gated.
+id: STEWRD-CAP-176

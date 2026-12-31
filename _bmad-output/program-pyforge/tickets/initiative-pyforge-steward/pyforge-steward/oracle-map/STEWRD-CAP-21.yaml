@@ -1,0 +1,10 @@
+sources:
+- suite.py
+- cli.py
+proof:
+- package
+tests:
+- unit/test_suite_pipeline_truth.py
+- unit/test_suite_fetchers_fail_open.py
+notes: ''
+id: STEWRD-CAP-21

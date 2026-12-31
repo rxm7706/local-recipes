@@ -1,0 +1,13 @@
+[defaults]
+
+[lanes]
+"pyforge-doctor-test@pyforge-doctor" = 53
+"pyforge-doctor-live-test@pyforge-doctor" = 102
+"pyforge-doctor-coverage-gate@pyforge-doctor" = 1
+"pyforge-doctor-aggregate-scripts-test@pyforge-doctor" = 10
+
+[work]
+"pyforge-doctor-aggregate-scripts-test@pyforge-doctor" = 8
+"pyforge-doctor-test@pyforge-doctor" = 92
+"pyforge-doctor-live-test@pyforge-doctor" = 216
+"pyforge-doctor-coverage-gate@pyforge-doctor" = 1

@@ -49,6 +49,7 @@ on:
       - '.github/workflows/pyforge-station-tests.yml'
       - 'pixi.toml'
       - 'pixi.lock'
+      - 'environment.yaml'
       - '.claude/**'
       - '.devin/**'
       - '.agents/**'
@@ -545,6 +546,7 @@ jobs:
             docs/foundry
             docs/foundry/capability-ledger.yaml
             docs/governance
+            environment.yaml
             docs/index.md
             docs/map.yaml
             docs/how-to/bootstrap-a-machine-with-steward.md

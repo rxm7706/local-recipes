@@ -1,0 +1,16 @@
+sources:
+- cutover.py
+- cutover_ledger.py
+- cutover_ledger_check.py
+- cli.py
+proof:
+- package
+- live-tree
+tests:
+- unit/test_cutover.py
+- unit/test_cutover_ledger.py
+- unit/test_cutover_ledger_check.py
+- meta/test_capability_ledger_live.py
+- meta/test_cutover_case_list.py
+notes: The `cutover` duty (control-plane Stories 120.5, 121.1, 121.2, 121.6 and 121.7).
+id: spec-python-foundry-cutover:CUTOVR-CAP-8

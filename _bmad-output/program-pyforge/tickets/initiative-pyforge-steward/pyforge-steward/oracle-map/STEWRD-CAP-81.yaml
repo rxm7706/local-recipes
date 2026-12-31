@@ -1,0 +1,7 @@
+sources: []
+proof:
+- none
+tests: []
+notes: 'A Spec amendment: the exception bullet dated 2026-09-11 in the Constraints
+  of `spec-pyforge-unifying-strategy`; no code.'
+id: STEWRD-CAP-81

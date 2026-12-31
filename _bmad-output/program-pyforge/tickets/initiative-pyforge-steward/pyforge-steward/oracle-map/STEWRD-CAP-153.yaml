@@ -1,0 +1,13 @@
+sources: []
+proof:
+- live-tree
+- script
+tests:
+- meta/test_lint_types_django_tables.py
+- meta/test_lint_types_bmad_scripts.py
+- meta/test_lint_types_platform.py
+- unit/test_lint_types_not_yet_clean.py
+- unit/test_target_version_check_surfaces.py
+- tests/scripts/test_lint_types_gate.py
+notes: The gate is `scripts/lint_types.py`.
+id: STEWRD-CAP-153

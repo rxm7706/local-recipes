@@ -1,0 +1,9 @@
+sources: []
+proof:
+- other-station
+tests:
+- .agents/skills/conda-forge-expert/tests/unit/test_recipe_optimizer_python_floor.py
+- .agents/skills/conda-forge-expert/tests/meta/test_no_redundant_python_min.py
+notes: Epic 159 (Story 159.2). The pinning is read from the running prefix by the
+  conda-forge-expert scripts and `.agents/mcp/conda_forge_server.py`.
+id: STEWRD-CAP-190

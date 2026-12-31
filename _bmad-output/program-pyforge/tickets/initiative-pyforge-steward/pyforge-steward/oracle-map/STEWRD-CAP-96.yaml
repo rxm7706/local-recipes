@@ -1,0 +1,7 @@
+sources: []
+proof:
+- attended
+tests: []
+notes: The `platform-object-storage-up`, `-down` and `-status` tasks; no test runs
+  them.
+id: STEWRD-CAP-96

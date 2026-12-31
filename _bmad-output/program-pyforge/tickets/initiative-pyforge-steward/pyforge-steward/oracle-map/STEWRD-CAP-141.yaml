@@ -1,0 +1,11 @@
+sources:
+- glass.py
+- dashboard/glass_query.py
+- dashboard/views_htmx.py
+- cli.py
+proof:
+- package
+tests:
+- unit/test_glass.py
+notes: ''
+id: STEWRD-CAP-141
