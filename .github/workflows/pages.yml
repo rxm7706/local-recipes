@@ -137,7 +137,7 @@ jobs:
       - uses: prefix-dev/setup-pixi@v0.11.3
         with:
           pixi-version: v0.87.0
-          environments: site
+          environments: site pyforge-guild pyforge-herald
           locked: true
           cache: true
           cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
@@ -226,6 +226,13 @@ jobs:
             git fetch --no-tags --filter=blob:none --unshallow origin "$(git rev-parse HEAD)"
           fi
           pixi run --frozen -e pyforge-guild python scripts/pages_changes.py --out docs-site/src/content/changes.json
+
+      # Story 77.2 (HERALD-CAP-69): deck refresh runs on the Pages schedule. The refreshed
+      # decks feed this run's build; publishing the result is still the operator's act, and
+      # this workflow writes no commit.
+      - name: Refresh decks on the Pages schedule
+        if: ${{ github.event_name == 'schedule' }}
+        run: pixi run --frozen -e pyforge-herald herald deck sync-all
 
       # configure-pages is authoritative on every host (Story 102.5, herald Story 42.3): the
       # deploying host's base URL and path reach pages-check and the Astro build, no flag.

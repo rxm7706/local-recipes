@@ -22,6 +22,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
@@ -460,8 +461,16 @@ def test_ac2_facts_json_is_one_object_per_facts_yaml(full_build: Path) -> None:
     files = sorted((_repo_root() / "presentations").glob("*/facts.yaml"))
     decks = {yaml.safe_load(f.read_text(encoding="utf-8"))["deck"]: f for f in files}
     assert sorted(document) == sorted(decks)
+    facts_py = _repo_root() / "scripts" / "deck_facts.py"
     for deck, path in decks.items():
-        assert document[deck]["facts"] == yaml.safe_load(path.read_text(encoding="utf-8"))["facts"], deck
+        derived = subprocess.run(
+            [sys.executable, str(facts_py), path.parent.name, "--emit", "-", "--root", str(_repo_root())],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert derived.returncode == 0, derived.stderr
+        assert document[deck]["facts"] == yaml.safe_load(derived.stdout)["facts"], deck
 
 
 @needs_astro

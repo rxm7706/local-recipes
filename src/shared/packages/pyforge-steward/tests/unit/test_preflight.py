@@ -533,7 +533,7 @@ def _guarded(call):  # type: ignore[no-untyped-def]
         raise AssertionError(f"crash: {traceback.format_exception_only(exc)[0].strip()}") from None
 
 
-def _branch_with_a_fixed_row(tmp_path: Path) -> Path:
+def _branch_with_a_fixed_row(tmp_path: Path, *, prove_rows: str | None = None) -> Path:
     import subprocess
 
     repo = tmp_path / "repo"
@@ -549,6 +549,23 @@ def _branch_with_a_fixed_row(tmp_path: Path) -> Path:
         git("config", key, value)
     git("config", "core.hooksPath", "/dev/null")
     ledger.write_text("# Deferred work\n\n## DW-a-1: a finding\n  status: open\n", encoding="utf-8")
+    if prove_rows is not None:
+        flags = repo / "src/platform/config/flags.json"
+        flags.parent.mkdir(parents=True)
+        flags.write_text(
+            json.dumps(
+                {
+                    "flags": {
+                        "pyforge.steward.gate.prove_rows": {
+                            "state": "ENABLED",
+                            "variants": {"on": True, "off": False},
+                            "defaultVariant": prove_rows,
+                        }
+                    }
+                }
+            ),
+            encoding="utf-8",
+        )
     git("add", "-A")
     git("commit", "-q", "-m", "seed")
     git("update-ref", "refs/remotes/origin/main", git("rev-parse", "HEAD").strip())
@@ -599,6 +616,35 @@ def test_a_run_with_the_prove_rows_lane_installs_the_rows_environments_and_hands
     assert "pyforge-alpha" in installed and installed.index("pyforge-alpha") >= 0
     record = _run_journal_record(repo)
     assert run_ids == {"a": record["run_id"], "preflight-prove-rows": record["run_id"]}
+
+
+def test_the_prove_rows_lane_skips_and_records_when_its_switch_is_off(tmp_path: Path) -> None:
+    """STEWRD-CAP-218 flag: pr-preflight skips prove-rows and records the skip."""
+    repo = _branch_with_a_fixed_row(tmp_path, prove_rows="off")
+    pixi_path = tmp_path / "pixi.toml"
+    pixi_path.write_text(_PROVE_ROWS_TOML, encoding="utf-8")
+    ran: list[str] = []
+
+    def run_ctx(ctx: preflight.LaneRunContext) -> int:
+        ran.append(ctx.lane.task)
+        return 0
+
+    code = _guarded(
+        lambda: preflight.run_preflight(
+            repo,
+            pixi_path=pixi_path,
+            run_lane_ctx=run_ctx,
+            jobs=1,
+            install_environment=lambda _env: 0,
+            scratch_parent=tmp_path / "scratch",
+        )
+    )
+
+    assert code == preflight.EXIT_OK
+    assert "preflight-prove-rows" not in ran
+    record = _run_journal_record(repo)
+    lane = next(item for item in record["lanes"] if item["task"] == "preflight-prove-rows")
+    assert "skip" in str(lane).lower()
 
 
 def test_a_lane_that_crashes_is_red_and_said_with_its_class(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

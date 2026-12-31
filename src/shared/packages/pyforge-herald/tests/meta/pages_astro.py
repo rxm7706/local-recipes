@@ -171,6 +171,11 @@ def node_env() -> dict[str, str]:
 def ts(module: Path, expression: str, **inputs: object) -> object:
     """Evaluate ``expression`` with ``module`` imported as ``m`` and ``inputs`` bound as ``inp``, through node's type
     stripping; a thrown error comes back as ``{"error": name, "message": ...}``."""
+    return ts_env(module, expression, None, **inputs)
+
+
+def ts_env(module: Path, expression: str, extra_env: dict[str, str] | None, **inputs: object) -> object:
+    """``ts`` with ``extra_env`` merged over the node child environment (Pages flags, fixture roots)."""
     script = (
         f"import * as m from {json.dumps(module.as_uri())};\n"
         f"const inp = {json.dumps(inputs)};\n"
@@ -181,10 +186,13 @@ def ts(module: Path, expression: str, **inputs: object) -> object:
         "  process.stdout.write(JSON.stringify({ error: exc.name, message: exc.message }));\n"
         "}\n"
     )
+    env = node_env()
+    if extra_env:
+        env.update(extra_env)
     done = subprocess.run(
         [NODE or "node", "--experimental-strip-types", "--no-warnings", "--input-type=module", "-e", script],
         cwd=DOCS_SITE,
-        env=node_env(),
+        env=env,
         capture_output=True,
         text=True,
         check=False,
@@ -192,6 +200,55 @@ def ts(module: Path, expression: str, **inputs: object) -> object:
     assert done.returncode == 0, done.stderr
     result = json.loads(done.stdout)
     return result if "error" in result else result["value"]
+
+
+def apply_derived_statuses(
+    doc: dict[str, Any],
+    *,
+    root: Path,
+    gate_on: bool,
+    python: str | None = None,
+) -> dict[str, Any]:
+    """Run the dossier loader's ``applyDerivedStatuses`` over ``doc`` (Story 77.2)."""
+    extra = {
+        "HERALD_PAGES_REPO_ROOT": str(root),
+        "HERALD_PYTHON": python or sys.executable,
+        "PYFORGE_GATE_ROADMAP": "1" if gate_on else "0",
+    }
+    result = ts_env(
+        DOCS_SITE / "src" / "loaders" / "dossier-loader.ts",
+        "m.applyDerivedStatuses(inp.doc); return inp.doc;",
+        extra,
+        doc=doc,
+    )
+    assert isinstance(result, dict) and "error" not in result, result
+    return result
+
+
+def derived_facts_file(
+    root: Path,
+    slug: str,
+    *,
+    gate_on: bool,
+    python: str | None = None,
+    refresh: bool = True,
+) -> object:
+    """``derivedFactsPath`` for ``slug`` under ``root`` (Story 77.2)."""
+    derived = root / "docs-site" / "build" / "facts" / slug / "facts.yaml"
+    if gate_on and refresh and derived.is_file():
+        derived.unlink()
+    extra = {
+        "HERALD_PAGES_REPO_ROOT": str(root),
+        "HERALD_PYTHON": python or sys.executable,
+        "PYFORGE_GATE_ROADMAP": "1" if gate_on else "0",
+    }
+    return ts_env(
+        DOCS_SITE / "src" / "loaders" / "herald-pages-loader.ts",
+        "return m.derivedFactsPath(inp.root, inp.slug);",
+        extra,
+        root=str(root),
+        slug=slug,
+    )
 
 
 def pages_check(
@@ -413,6 +470,38 @@ def fixture_tree(root: Path, *, second_pptx: bool = False, exports: bool = False
         write(dashboard / "vizro" / "manifest.json", json.dumps({**manifest, "boards": []}))
         write(dashboard / "fleet-board" / "index.html", "<!doctype html><title>Fleet board</title><p>board</p>\n")
         write(dashboard / ".vizro-staging" / "index.html", "<p>a gitignored staging leftover: never mounted</p>\n")
+    # Story 77.2: gate on, the Pages loader derives facts and fails the build on emit failure.
+    write(root / "docs/governance/guild-roster.json", json.dumps({"stations": list(STATIONS)}))
+    subprocess.run(
+        ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false", "init", "-q"],
+        cwd=root,
+        check=True,
+        capture_output=True,
+    )
+    subprocess.run(
+        ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false", "add", "-A"],
+        cwd=root,
+        check=True,
+        capture_output=True,
+    )
+    subprocess.run(
+        [
+            "git",
+            "-c",
+            "user.name=t",
+            "-c",
+            "user.email=t@example.invalid",
+            "-c",
+            "commit.gpgsign=false",
+            "commit",
+            "-q",
+            "-m",
+            "fixture",
+        ],
+        cwd=root,
+        check=True,
+        capture_output=True,
+    )
     return root
 
 

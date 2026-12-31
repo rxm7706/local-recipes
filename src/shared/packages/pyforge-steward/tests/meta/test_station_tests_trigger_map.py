@@ -1734,6 +1734,36 @@ _H: dict[str, tuple[tuple[str, ...], str]] = {
         "station's console entry and, in the program store, its initiative ticket (the Spec's capabilities and "
         "markers), its contract.md and its ticket tree -- and git's tracked and ignored paths",
     ),
+    "DECK_FACTS_ROOT": (
+        (
+            "scripts/deck_facts.py",
+            "presentations/**",
+            "docs/**",
+            "archive/docs/dreams/**",
+            "_bmad-output/program-pyforge/**",
+            "pixi.lock",
+            ".agents/skills/conda-forge-expert/SKILL.md",
+            "src/shared/packages/pyforge-*/pyproject.toml",
+            "recipes/**",
+            ".agents/mcp/conda_forge_server.py",
+            "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py",
+        ),
+        "herald Story 77.2 (HERALD-CAP-69): deck_facts.py --emit --root derives a deck's ledger from the root it is "
+        "handed -- presentations/, the Dreams (live and archive/docs/dreams), the roster, the capability id map, the "
+        "ticket tree, pixi.lock, the CFE skill version, each station package's pyproject, tracked recipes/ "
+        "(git ls-files -- recipes), and the groundtruth inputs .agents/mcp/conda_forge_server.py and "
+        "pyforge.doctor.sources.factory",
+    ),
+    "ROADMAP_STATUSES_ROOT": (
+        (
+            "scripts/docs_roadmap.py",
+            "docs/governance/guild-roster.json",
+            "docs/foundry/capability-id-map.yaml",
+            "_bmad-output/program-pyforge/**",
+        ),
+        "herald Story 77.2 (HERALD-CAP-69): docs_roadmap.py --statuses --root reads the roster, the capability id map "
+        "and every initiative's ticket tree from the root it is handed",
+    ),
     "PLANNING_SPECS_TRACKED": (
         ("archive/_bmad-output/projects/*/planning-artifacts/specs/**",),
         "`git ls-files` at the root, then the tracked story specs' frontmatter; the conversion (Story 164.3) moved the "
@@ -1988,6 +2018,17 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "herald Story 59.1 (spec-pyforge-steward CAP-175): the build helper copies docs-site/'s sources from the "
             "root it is handed into each worker's build tree, and links the root's other entries for the build to read",
         ),
+        "src/shared/packages/pyforge-herald/tests/meta/test_agent_surface_and_changes.py": _H["DECK_FACTS_ROOT"],
+        "src/shared/packages/pyforge-herald/tests/meta/test_derived_dossier_and_facts.py": (
+            (
+                *_H["DECK_FACTS_ROOT"][0],
+                *_H["ROADMAP_STATUSES_ROOT"][0],
+                "docs-site/**",
+            ),
+            "herald Story 77.2 (HERALD-CAP-69): apply_derived_statuses and derived_facts_file hand the root to the "
+            "dossier and herald-pages loaders, which run docs_roadmap.py --statuses and deck_facts.py --emit from that "
+            "root; the tests also hand the same root to those two scripts directly",
+        ),
         "src/shared/packages/pyforge-herald/tests/meta/test_one_generator.py": (
             ("docs-site/**", "docs/**", "presentations/**", ".github/workflows/**"),
             "Story 43.7: the one generator builds the tracked tree (the shelf, the herald pages over presentations/) "
@@ -2026,6 +2067,16 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "the A/B case list is a companion of the regenerate-not-fold Spec",
         ),
         "src/shared/packages/pyforge-herald/tests/unit/test_pptx_native.py": _H["PRESENTATIONS"],
+        "src/shared/packages/pyforge-herald/tests/unit/test_roadmap_flag.py": (
+            (
+                *_H["DECK_FACTS_ROOT"][0],
+                *_H["ROADMAP_STATUSES_ROOT"][0],
+                "docs-site/**",
+            ),
+            "herald Stories 77.1 and 77.2: the flag-state test hands the live root to apply_derived_statuses, "
+            "derived_facts_file and deck_facts.py --emit, which read the ticket tree, the roster, the capability id "
+            "map, presentations/ and docs-site/ from that root",
+        ),
     },
     "marshal_live": {
         "src/shared/packages/pyforge-marshal/tests/integration/test_local_recipes_empty_plan.py": _H[
@@ -2444,6 +2495,19 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "Story 173.4: `git ls-files` at the root lists the two harness folders' links and what each live-path "
             "array matches among them",
         ),
+        "src/shared/packages/pyforge-steward/tests/meta/test_story_246_2_narrowed_checks_meta.py": (
+            (
+                "scripts/ad_citation_check.py",
+                "docs/reference/skills-catalog.md",
+                "docs/reference/library-llms-full.md",
+                "docs/reference/bmad-estate-llms-full.md",
+                ".agents/skills/**",
+                "pixi.toml",
+                "src/shared/packages/pyforge-*/pixi.toml",
+            ),
+            "Story 246.2: the narrowed citation check, catalog derivation and planted catalog checker run from the "
+            "repo root against the tracked catalogs, pixi manifests and citation detector",
+        ),
         "src/shared/packages/pyforge-steward/tests/unit/test_ci_status.py": _H["CI_STATUS_CONSUMERS"],
         "src/shared/packages/pyforge-steward/tests/unit/test_bootstrap.py": _H["BOOTSTRAP_INPUTS"],
         "src/shared/packages/pyforge-steward/tests/unit/test_bootstrap_setup.py": _H["BOOTSTRAP_INPUTS"],
@@ -2802,13 +2866,42 @@ def run_changes(workflow_text: str, paths: Iterable[str]) -> dict[str, dict[str,
     return results
 
 
+def _foreign_station_read(job: str, read: str) -> bool:
+    """Story 246.2: a live half need not fire on another station's package."""
+    if not job.endswith("_live"):
+        return False
+    own = job[: -len("_live")]
+    if read in {"src", "src/shared/packages", "*.py", "**/*.py"}:
+        return True
+    prefix = f"{PACKAGES}/pyforge-"
+    if read.startswith(prefix) and not read.startswith(f"{PACKAGES}/pyforge-{own}"):
+        return True
+    if "*" in read and ("/pyforge" in read or read.endswith("/tests") or "/*/tests" in read):
+        return True
+    return False
+
+
 def fire_failures(workflow_text: str, targets: Sequence[Target]) -> list[str]:
     """One message per (job, read) whose representative path does not fire the job, naming the half."""
     outputs = run_changes(workflow_text, {t.rep for t in targets})
     patterns = trigger_paths(workflow_text)
     failures: list[str] = []
+    narrowed = True
+    try:
+        import json as _json
+
+        flag = _json.loads((Path(__file__).resolve().parents[6] / "src/platform/config/flags.json").read_text())[
+            "flags"
+        ]["pyforge.steward.narrowed_gates"]
+        narrowed = (
+            flag.get("state") != "DISABLED" and flag.get("variants", {}).get(flag.get("defaultVariant", "off")) is True
+        )
+    except OSError, ValueError, KeyError, TypeError:
+        narrowed = False
     for t in targets:
         who = f"{t.job}: read `{t.read}` (from {', '.join(t.sources)}); representative path `{t.rep}`"
+        if narrowed and _foreign_station_read(t.job, t.read):
+            continue
         if outputs[t.rep].get(t.job) != "true":
             failures.append(f"{who}: the `changes` step left output `{t.job}` false")
         if not preflight_ci.filter_matches(patterns, t.rep):
@@ -3042,7 +3135,8 @@ def test_a_steward_src_edit_runs_steward_core_and_the_live_halves_and_no_other_s
     and the live halves whose derived reads cover ``src`` (doctor's ``src/**`` env-hygiene walk) fire; no other
     package half does."""
     fired = fan_out[STEWARD_SRC_EDIT]
-    assert {"steward", "core", "steward_live", "doctor_live"} <= fired
+    assert {"steward", "core", "steward_live"} <= fired
+    assert "doctor_live" not in fired  # Story 246.2: a one-station change runs that station's live half
     assert "doctor" not in fired  # the split package half of another station
     assert (fired & PACKAGE_OUTPUTS) - {"steward"} == UNSPLIT_ON_A_STATION_SRC_EDIT, sorted(fired)
 

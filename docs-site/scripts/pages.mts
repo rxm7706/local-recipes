@@ -86,9 +86,45 @@ function basePathOf(siteUrl: string): string {
 
 // ------------------------------------------------------------------------------------------------ build
 
+/** Story 77.2: derive each deck's facts ledger into docs-site/build/facts/<slug>/facts.yaml. */
+export function deriveDeckFacts(env: Env = process.env): void {
+  const gate = (env.PYFORGE_GATE_ROADMAP ?? '1').trim();
+  if (gate === '0' || gate.toLowerCase() === 'false' || gate.toLowerCase() === 'off') {
+    return;
+  }
+  const presentations = path.join(REPO, 'presentations');
+  if (!fs.existsSync(presentations)) {
+    return;
+  }
+  for (const entry of fs.readdirSync(presentations, { withFileTypes: true })) {
+    if (!entry.isDirectory()) {
+      continue;
+    }
+    const tracked = path.join(presentations, entry.name, 'facts.yaml');
+    if (!fs.existsSync(tracked)) {
+      continue;
+    }
+    const dest = path.join(DOCS_SITE, 'build', 'facts', entry.name, 'facts.yaml');
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    const done = spawnSync(
+      'pixi',
+      ['run', '--frozen', '-e', 'pyforge-guild', 'python', 'scripts/deck_facts.py', entry.name, '--emit', dest, '--root', REPO],
+      {
+        cwd: REPO,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'pipe'],
+      },
+    );
+    if (done.status !== 0) {
+      throw new Error(`deriveDeckFacts: ${entry.name} failed: ${done.stderr || done.stdout || done.status}`);
+    }
+  }
+}
+
 /** Build the artifact; returns the site URL it was built for. */
 export function build(env: Env = process.env): string {
   const siteUrl = resolveSiteUrl(env);
+  deriveDeckFacts(env);
   // a given time reaches the build as given: `built-from.ts` judges it (a byte-order mark, which trim() drops, included)
   const given = env.PAGES_BUILT_AT ?? '';
   const builtAt = given.trim() ? given : new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');

@@ -85,8 +85,10 @@ from __future__ import annotations
 import collections
 import datetime
 import json
+import os
 import pathlib
 import re
+import subprocess
 import sys
 import tomllib
 
@@ -514,7 +516,348 @@ def _folded_cap_form_findings() -> tuple[int, list[str]]:
         return 2, []
 
 
+def _narrowed_gates_on() -> bool:
+    path = ROOT / "src" / "platform" / "config" / "flags.json"
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        flag = payload["flags"]["pyforge.steward.narrowed_gates"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+    if flag.get("state") == "DISABLED":
+        return False
+    variant = flag.get("defaultVariant", "off")
+    value = flag.get("variants", {}).get(variant)
+    return bool(value) if isinstance(value, bool) else False
+
+
+def _merge_base() -> str | None:
+    base = os.environ.get("GITHUB_BASE_REF") or "origin/main"
+    try:
+        merge = subprocess.run(
+            ["git", "merge-base", "HEAD", base],
+            cwd=ROOT,
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+        if merge.returncode != 0:
+            merge = subprocess.run(
+                ["git", "merge-base", "HEAD", "HEAD~1"],
+                cwd=ROOT,
+                check=False,
+                capture_output=True,
+                text=True,
+            )
+        if merge.returncode != 0:
+            return None
+        return merge.stdout.strip()
+    except OSError:
+        return None
+
+
+def _added_only_files() -> list[pathlib.Path] | None:
+    if "--added-only" in sys.argv:
+        idx = sys.argv.index("--added-only")
+        files = [pathlib.Path(p) for p in sys.argv[idx + 1 :] if not p.startswith("-")]
+        return files
+    if not _narrowed_gates_on():
+        return None
+    merge = _merge_base()
+    if merge is None:
+        return None
+    try:
+        diff = subprocess.run(
+            ["git", "diff", "--name-only", f"{merge}...HEAD"],
+            cwd=ROOT,
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+    except OSError:
+        return None
+    if diff.returncode != 0:
+        return None
+    return [ROOT / line for line in diff.stdout.splitlines() if line.strip()]
+
+
+_DIFF_HUNK = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@")
+
+
+def _parse_added_line_numbers(diff_text: str) -> set[int]:
+    added: set[int] = set()
+    new_line = 0
+    for line in diff_text.splitlines():
+        hunk = _DIFF_HUNK.match(line)
+        if hunk:
+            new_line = int(hunk.group(1))
+            continue
+        if line.startswith("+++") or line.startswith("---") or line.startswith("\\"):
+            continue
+        if line.startswith("+"):
+            added.add(new_line)
+            new_line += 1
+        elif line.startswith("-"):
+            continue
+        else:
+            new_line += 1
+    return added
+
+
+def _added_lines_by_file(files: list[pathlib.Path]) -> dict[pathlib.Path, set[int] | None]:
+    """Line numbers this branch adds. ``None`` means every line of that file is added."""
+    if "--added-only" in sys.argv:
+        return {path: None for path in files}
+    merge = _merge_base()
+    out: dict[pathlib.Path, set[int] | None] = {}
+    for path in files:
+        if merge is None:
+            out[path] = None
+            continue
+        try:
+            rel = path.resolve().relative_to(ROOT.resolve()).as_posix()
+        except ValueError:
+            out[path] = None
+            continue
+        try:
+            diff = subprocess.run(
+                ["git", "diff", "-U0", "--no-color", f"{merge}...HEAD", "--", rel],
+                cwd=ROOT,
+                check=False,
+                capture_output=True,
+                text=True,
+            )
+        except OSError:
+            out[path] = None
+            continue
+        if diff.returncode != 0 or not diff.stdout.strip():
+            # A new file has no merge-base content: every line is added.
+            out[path] = None
+            continue
+        out[path] = _parse_added_line_numbers(diff.stdout)
+    return out
+
+
+def _citing_home(path: pathlib.Path) -> tuple[str | None, str | None, str]:
+    """The citing initiative of ``path``: (slug, station, kind).
+
+    ``kind`` is ``source``, ``prose``, or ``unknown``. A bare id resolves in that
+    initiative, the same rule the full checker applies.
+    """
+    try:
+        rel = path.resolve().relative_to(ROOT.resolve()).as_posix()
+    except ValueError:
+        return None, None, "unknown"
+    if rel.startswith("src/shared/packages/") and "/src/" in rel and rel.endswith(".py"):
+        pkg = rel.split("/")[3]
+        slug = _SOURCE_HOME.get(pkg, pkg)
+        station = slug.removeprefix("pyforge-")
+        return slug, station, "source"
+    store = planning_store.store_root(ROOT)
+    try:
+        rel_store = path.resolve().relative_to(store.resolve())
+    except ValueError:
+        return None, None, "unknown"
+    for part in rel_store.parts:
+        if part.startswith("initiative-"):
+            slug = part.removeprefix("initiative-")
+            station = slug.removeprefix("pyforge-")
+            return slug, station, "prose"
+    return None, None, "unknown"
+
+
+def _citation_maps() -> tuple[
+    dict[str, dict],
+    set[str],
+    dict[tuple[str, str], set[int]],
+    dict[str, set[int]],
+    dict[str, set[int]],
+    dict[str, set[int]],
+    set[str],
+    dict[str, pathlib.Path],
+    dict[str, pathlib.Path],
+]:
+    """Prefix table, cited forms, and per-initiative AD/CAP definitions."""
+    idmap = _read_id_map(ROOT)
+    prefixes = {row["prefix"]: row for row in idmap["prefixes"]}
+    cited_as = {form for row in idmap["capabilities"] for form in row.get("cited_as") or ()}
+    map_ids = {str(row["id"]) for row in idmap["capabilities"]}
+    cited_as |= {str(e["form"]) for e in idmap.get("dated_forms", []) if str(e["id"]) in map_ids}
+    qualifiers = {q for row in idmap["prefixes"] for q in row.get("cited_by") or ()}
+    requirements: dict[tuple[str, str], set[int]] = collections.defaultdict(set)
+    held: dict[str, set[str]] = {}
+    companions: dict[str, set[str]] = {}
+    tickets: dict[str, pathlib.Path] = {}
+    folders: dict[str, pathlib.Path] = {}
+    defined: dict[str, set[int]] = {}
+    defined_caps: dict[str, set[int]] = {}
+    all_spines: list[pathlib.Path] = []
+    store = planning_store.store_root(ROOT)
+    if store.is_dir():
+        for name in planning_store.initiatives():
+            folder = planning_store.initiative_dir(ROOT, name)
+            if not folder.is_dir():
+                continue
+            rows = [row for row in prefixes.values() if row.get("initiative") == folder.name]
+            held[name] = {row["prefix"] for row in rows if row.get("space") == "CAP"}
+            companions[name] = {str(row.get("companions") or ".") for row in rows} - {"."}
+            tickets[name] = folder / f"{folder.name}.md"
+            folders[name] = folder
+            if tickets[name].is_file():
+                for key, ids in _requirement_ids(_read(tickets[name])).items():
+                    requirements[key] |= ids
+            spines = _spines(folder, companions[name])
+            all_spines.extend(spines)
+            slug = f"pyforge-{name}"
+            per_spine = _defined_ads(spines)
+            defined[slug] = set().union(*per_spine.values()) if per_spine else set()
+            defined_caps[slug] = _defined_caps(spines, requirements, held[name])
+    qualified = _qualified_ads(all_spines)
+    return prefixes, cited_as, requirements, defined, defined_caps, qualified, qualifiers, tickets, folders
+
+
+def _in_live_citation_scope(path: pathlib.Path) -> bool:
+    """Live narrowed scan judges the same files the full checker judges: initiative prose and station source."""
+    try:
+        rel = path.resolve().relative_to(ROOT.resolve()).as_posix()
+    except ValueError:
+        return True
+    if "/tests/" in rel or rel.startswith("tests/"):
+        return False
+    if rel.startswith("src/shared/packages/") and "/src/" in rel and rel.endswith(".py"):
+        return True
+    store = planning_store.store_root(ROOT)
+    try:
+        path.resolve().relative_to(store.resolve())
+    except ValueError:
+        return False
+    return path.suffix == ".md"
+
+
+def _qualified_ad_ids(
+    prefix: str, qualified: dict[str, set[int]], defined: dict[str, set[int]]
+) -> set[int] | None:
+    """Ids a qualified AD prefix names, or ``None`` when no spine has that name."""
+    return next(
+        (
+            ids
+            for ids in (qualified.get(prefix), defined.get(prefix), defined.get(prefix.removeprefix("spec-")))
+            if ids is not None
+        ),
+        None,
+    )
+
+
+def _scan_added_citations(files: list[pathlib.Path]) -> int:
+    try:
+        (
+            prefixes,
+            cited_as,
+            requirements,
+            defined,
+            defined_caps,
+            qualified,
+            qualifiers,
+            tickets,
+            folders,
+        ) = _citation_maps()
+    except (OSError, ValueError, yaml.YAMLError) as exc:
+        print(f"[ad-citation] cannot run: {_ID_MAP_RELPATH} is unreadable: {exc}", file=sys.stderr)
+        return 2
+    added_lines = _added_lines_by_file(files)
+    findings: list[str] = []
+    for path in files:
+        if not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8")
+        rel = path
+        allowed = added_lines.get(path)
+        home, station, kind = _citing_home(path)
+        skip_lines: set[int] = set()
+        if kind == "prose" and station and station in tickets and tickets[station].is_file():
+            skip_lines = {i + 1 for i in _skipped_lines(path, text, tickets[station])}
+        own_ads = defined.get(home, set()) if home else set()
+        own_caps = defined_caps.get(home, set()) if home else set()
+        for line_no, line in enumerate(text.splitlines(), start=1):
+            if allowed is not None and line_no not in allowed:
+                continue
+            if line_no in skip_lines:
+                continue
+            for prefix, cite_kind, raw in _PREFIXED_CITE.findall(line):
+                ident = f"{prefix}-{cite_kind}-{raw}"
+                if ident in cited_as:
+                    continue
+                if prefix not in prefixes:
+                    findings.append(f"{rel}:{line_no} cites {ident}, and the table of prefixes has no `{prefix}`")
+                elif int(raw) not in requirements.get((prefix, cite_kind), set()):
+                    findings.append(f"{rel}:{line_no} cites {ident}, which no requirement line defines")
+            if kind == "source":
+                bare_ads = _bare_source_citations(line)
+                qualified_ads = _qualified_source_citations(line)
+            else:
+                bare_ads = [int(raw) for raw in _AD_CITE.findall(line)]
+                qualified_ads = [(m.group(1), int(m.group(2))) for m in _AD_QUALIFIED_CITE.finditer(line)]
+            scan_bare = station != _GUILD
+            if scan_bare:
+                for n in bare_ads:
+                    if home and n in own_ads:
+                        continue
+                    if kind == "prose" and station and home:
+                        folder = folders.get(station)
+                        inside = (
+                            path.relative_to(folder).as_posix()
+                            if folder is not None and folder in path.parents
+                            else ""
+                        )
+                        if _is_external_citation(station, inside, n):
+                            continue
+                    if home:
+                        findings.append(
+                            f"{rel}:{line_no} cites bare AD-{n}, which {home} does not define"
+                        )
+                    else:
+                        findings.append(
+                            f"{rel}:{line_no} cites bare AD-{n}, which no citing initiative defines"
+                        )
+                for raw in _CAP_CITE.findall(line):
+                    n = int(raw)
+                    if home and n in own_caps:
+                        continue
+                    if home:
+                        findings.append(
+                            f"{rel}:{line_no} cites bare CAP-{n}, which {home} does not define"
+                        )
+                    else:
+                        findings.append(
+                            f"{rel}:{line_no} cites bare CAP-{n}, which no citing initiative defines"
+                        )
+            for prefix, n in qualified_ads:
+                known = _qualified_ad_ids(prefix, qualified, defined)
+                if known is None:
+                    findings.append(f"{rel}:{line_no} cites {prefix}:AD-{n}, and no spine is named `{prefix}`")
+                elif n not in known:
+                    findings.append(f"{rel}:{line_no} cites {prefix}:AD-{n}, which `{prefix}` does not define")
+            for qualifier, sep, raw in _CAP_QUALIFIED_CITE.findall(line):
+                if qualifier not in qualifiers or (sep == " " and not qualifier.startswith("spec-")):
+                    continue
+                form = f"{qualifier}{sep}CAP-{raw}"
+                if form not in cited_as:
+                    findings.append(f"{rel}:{line_no} cites {form}, which {_ID_MAP_RELPATH} lacks")
+    if findings:
+        print(f"[ad-citation] {len(findings)} added citation(s) do not resolve:")
+        for line in findings:
+            print(f"[ad-citation]   NEW: {line}")
+        return 1
+    print("[ad-citation] ok: every citation this branch adds resolves")
+    return 0
+
+
 def main() -> int:
+    added = _added_only_files()
+    if added is not None and ("--added-only" in sys.argv or _narrowed_gates_on()):
+        if "--write-dated-forms" not in sys.argv and "--write-baseline" not in sys.argv:
+            if "--added-only" not in sys.argv:
+                added = [path for path in added if _in_live_citation_scope(path)]
+            return _scan_added_citations(added)
     if "--write-dated-forms" in sys.argv:
         try:
             forms = derive_dated_forms(ROOT)

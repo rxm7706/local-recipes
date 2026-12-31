@@ -8,12 +8,13 @@
  * repository is); unset, it is this repository.
  */
 
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
 import { parse as parseYaml } from 'yaml';
 
-import { deckHistory } from '../lib/flags.ts';
+import { deckHistory, gateRoadmap } from '../lib/flags.ts';
 import {
   collectFamilies,
   collectInfographics,
@@ -54,8 +55,63 @@ export function heraldPagesRoot(): string {
   }
 }
 
+/** ``scripts/deck_facts.py`` from the checkout above the build cwd (Astro bundles this module, so not ``import.meta.url``). */
+function deckFactsScript(): string {
+  for (let dir = process.cwd(); ; dir = path.dirname(dir)) {
+    const script = path.join(dir, 'scripts', 'deck_facts.py');
+    if (fs.existsSync(script)) {
+      return script;
+    }
+    if (path.dirname(dir) === dir) {
+      throw new Error(`herald pages: scripts/deck_facts.py not found above ${process.cwd()}`);
+    }
+  }
+}
+
+/** The checkout pixi owns: a test build links ``.pixi`` into a copy, and pixi refuses that moved path. */
+function pixiOwnerRoot(repoRoot: string): string {
+  const pixiDir = path.join(repoRoot, '.pixi');
+  try {
+    if (fs.lstatSync(pixiDir).isSymbolicLink()) {
+      return path.dirname(fs.realpathSync(pixiDir));
+    }
+  } catch {
+    // Fixture trees have no ``.pixi``; derive from the root the caller named.
+  }
+  return repoRoot;
+}
+
+/** Story 77.2: the derived ledger, written on demand when the gate is on; else the tracked file. */
+export function derivedFactsPath(repoRoot: string, slug: string): string {
+  const tracked = path.join(repoRoot, 'presentations', slug, 'facts.yaml');
+  if (!gateRoadmap()) {
+    return tracked;
+  }
+  const derived = path.join(repoRoot, 'docs-site/build/facts', slug, 'facts.yaml');
+  if (!fs.existsSync(derived) && fs.existsSync(tracked)) {
+    fs.mkdirSync(path.dirname(derived), { recursive: true });
+    const python = process.env.HERALD_PYTHON || 'python';
+    try {
+      execFileSync(python, [deckFactsScript(), slug, '--emit', derived, '--root', pixiOwnerRoot(repoRoot)], {
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'pipe'],
+      });
+    } catch (error) {
+      const stderr = String((error as { stderr?: unknown }).stderr ?? '').trim();
+      throw new Error(`herald pages: derived facts failed for ${slug}: ${stderr || String(error)}`);
+    }
+  }
+  if (fs.existsSync(derived)) {
+    return derived;
+  }
+  if (fs.existsSync(tracked)) {
+    throw new Error(`herald pages: derived facts missing for ${slug} (${derived})`);
+  }
+  return tracked;
+}
+
 function readFacts(repoRoot: string, slug: string): FamilyFacts | null {
-  const file = path.join(repoRoot, 'presentations', slug, 'facts.yaml');
+  const file = derivedFactsPath(repoRoot, slug);
   if (!fs.existsSync(file)) {
     return null;
   }

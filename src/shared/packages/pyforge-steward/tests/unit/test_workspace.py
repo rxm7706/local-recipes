@@ -56,6 +56,12 @@ def repo(tmp_path: Path) -> Path:
     return _make_repo(tmp_path)
 
 
+@pytest.fixture(autouse=True)
+def _earlier_clean_reach(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Story 246.2 narrows clean; these earlier archive cases keep the flag-off reach."""
+    monkeypatch.setattr("pyforge.steward.workspace.remaining_checks_narrowed", lambda: False)
+
+
 def test_start_creates_worktree_records_and_prints_path(repo: Path, tmp_path: Path):
     bookkeeping = repo / ".steward" / "workspaces.yaml"
     dest = tmp_path / "scratch-a"
@@ -758,7 +764,10 @@ def test_a_worktree_with_an_unlanded_commit_still_archives(repo: Path, tmp_path:
     assert _clean_one(repo, tmp_path, "ahead").name.endswith(".tar.gz")
 
 
-def test_a_worktree_with_an_uncommitted_edit_still_archives(repo: Path, tmp_path: Path):
+def test_a_worktree_with_an_uncommitted_edit_still_archives(
+    repo: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    monkeypatch.setattr("pyforge.steward.workspace.remaining_checks_narrowed", lambda: False)
     bookkeeping = repo / ".steward" / "workspaces.yaml"
     wt = tmp_path / "dirty"
     start_workspace("dirty", root=repo, bookkeeping=bookkeeping, path=wt, from_ref="origin/main")
@@ -786,7 +795,8 @@ def test_a_worktree_whose_source_git_cannot_resolve_still_archives(repo: Path, t
     assert _clean_one(repo, tmp_path, "unproven").name.endswith(".tar.gz")
 
 
-def test_a_worktree_with_an_untracked_file_still_archives(repo: Path, tmp_path: Path):
+def test_a_worktree_with_an_untracked_file_still_archives(repo: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setattr("pyforge.steward.workspace.remaining_checks_narrowed", lambda: False)
     bookkeeping = repo / ".steward" / "workspaces.yaml"
     wt = tmp_path / "untracked"
     start_workspace("untracked", root=repo, bookkeeping=bookkeeping, path=wt, from_ref="origin/main")
@@ -812,7 +822,10 @@ def _started(repo: Path, tmp_path: Path, slug: str) -> Path:
     return wt
 
 
-def test_an_untracked_file_archives_even_when_config_hides_untracked_files(repo: Path, tmp_path: Path):
+def test_an_untracked_file_archives_even_when_config_hides_untracked_files(
+    repo: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    monkeypatch.setattr("pyforge.steward.workspace.remaining_checks_narrowed", lambda: False)
     _git("config", "status.showUntrackedFiles", "no", cwd=repo)
     wt = _started(repo, tmp_path, "hidden-untracked")
     (wt / "precious.txt").write_text("work\n", encoding="utf-8")

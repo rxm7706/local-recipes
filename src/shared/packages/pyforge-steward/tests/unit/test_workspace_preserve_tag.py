@@ -20,6 +20,12 @@ from pyforge.steward.workspace import (
 
 _FLAG = "pyforge.steward.workspace_preserve_tag"
 
+
+@pytest.fixture(autouse=True)
+def _earlier_clean_reach(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("pyforge.steward.workspace.remaining_checks_narrowed", lambda: False)
+
+
 _FLAG_METADATA = {
     "owner": "steward",
     "story": "85-5-workspace-clean-parks-unlanded-commits-as-a-preserve-tag-before-removing-the-worktree",

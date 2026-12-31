@@ -57,3 +57,8 @@ protected = true
 name = "session_denials"
 key = "pyforge.guild.gate.session_denials"
 protected = true
+
+[[gate]]
+name = "prove_rows"
+key = "pyforge.steward.gate.prove_rows"
+protected = false
