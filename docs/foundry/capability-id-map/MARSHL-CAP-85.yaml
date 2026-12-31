@@ -1,0 +1,10 @@
+handle: fidelity is visible, never blended
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-85
+- spec-pyforge-marshal:CAP-85
+- pyforge-marshal:CAP-85
+- spec-dashboard-velocity-captures-hand-driven-work CAP-2
+ledger: pyforge-marshal:CAP-85
+provenance: spec-dashboard-velocity-captures-hand-driven-work CAP-2
+id: MARSHL-CAP-85

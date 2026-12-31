@@ -1,0 +1,9 @@
+handle: Deckcraft Framework.
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-herald CAP-5
+- spec-pyforge-herald:CAP-5
+- pyforge-herald:CAP-5
+ledger: pyforge-herald:CAP-5
+provenance: spec-pyforge-herald HER-5
+id: HERALD-CAP-5

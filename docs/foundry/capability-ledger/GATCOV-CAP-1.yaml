@@ -1,0 +1,7 @@
+id: GATCOV-CAP-1
+spec: coverage-gate-independence
+station: governance
+heading: the evaluator does not ship inside a station it judges
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
+mode: rebuild
+state: planned

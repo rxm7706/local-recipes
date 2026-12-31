@@ -1,0 +1,9 @@
+handle: adoption on-ramp
+marker: (shipped 2026-09-11)
+cited_as:
+- spec-pyforge-warden CAP-9
+- spec-pyforge-warden:CAP-9
+- pyforge-warden:CAP-9
+ledger: pyforge-warden:CAP-9
+provenance: spec-pyforge-warden CAP-9
+id: WARDEN-CAP-9

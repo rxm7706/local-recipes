@@ -1,0 +1,8 @@
+id: SCRIBE-CAP-29
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: the instruction surface is version-aware, not version-dependent (Claude Code's
+  built-in `agents-md` mod, 2.1.277+)
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: rebuild
+state: planned

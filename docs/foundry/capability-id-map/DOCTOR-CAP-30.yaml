@@ -1,0 +1,10 @@
+handle: cross-project reach
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-doctor CAP-30
+- spec-pyforge-doctor:CAP-30
+- pyforge-doctor:CAP-30
+- spec-deferred-work-resolution-sweep CAP-5
+ledger: pyforge-doctor:CAP-30
+provenance: spec-deferred-work-resolution-sweep CAP-5
+id: DOCTOR-CAP-30

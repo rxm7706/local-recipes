@@ -1,0 +1,10 @@
+handle: WHERE a dataset is too large for JSONB, the store shall keep it in DuckLake
+  under the same ledger and grants. (E15)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-pipeline-workbench CAP-33
+- spec-pyforge-pipeline-workbench:CAP-33
+- pyforge-pipeline-workbench:CAP-33
+ledger: pyforge-pipeline-workbench:CAP-33
+provenance: ''
+id: PPLWKB-CAP-33

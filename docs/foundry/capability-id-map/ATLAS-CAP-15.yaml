@@ -1,0 +1,9 @@
+handle: the derived layer regenerates and refuses to go stale
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-atlas CAP-15
+- spec-pyforge-atlas:CAP-15
+- pyforge-atlas:CAP-15
+ledger: pyforge-atlas:CAP-15
+provenance: spec-pyforge-atlas CAP-15
+id: ATLAS-CAP-15

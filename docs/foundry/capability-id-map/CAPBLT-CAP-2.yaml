@@ -1,0 +1,10 @@
+handle: Extract detector.
+marker: (shipped 2026-11-10, Story 55.2, doctor Story 56.2 and Story 121.6)
+cited_as:
+- spec-foundry-capability-ledger CAP-2
+- spec-foundry-capability-ledger:CAP-2
+- foundry-capability-ledger:CAP-2
+- fcl:CAP-2
+ledger: fcl:CAP-2
+provenance: ''
+id: CAPBLT-CAP-2

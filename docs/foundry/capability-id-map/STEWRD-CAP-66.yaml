@@ -1,0 +1,10 @@
+handle: dlt Projects V2 bridge (→ Story 12.8)
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-steward CAP-66
+- spec-pyforge-steward:CAP-66
+- pyforge-steward:CAP-66
+- spec-local-ocp-hybrid-environment CAP-5
+ledger: pyforge-steward:CAP-66
+provenance: spec-local-ocp-hybrid-environment CAP-5
+id: STEWRD-CAP-66

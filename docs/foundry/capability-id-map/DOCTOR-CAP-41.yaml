@@ -1,0 +1,10 @@
+handle: the grandfather baseline stays in lockstep with `--fix`
+marker: '(retired 2026-11-10: closed one-time campaign)'
+cited_as:
+- spec-pyforge-doctor CAP-41
+- spec-pyforge-doctor:CAP-41
+- pyforge-doctor:CAP-41
+- spec-deferred-work-visibility CAP-7
+ledger: pyforge-doctor:CAP-41
+provenance: spec-deferred-work-visibility CAP-7
+id: DOCTOR-CAP-41

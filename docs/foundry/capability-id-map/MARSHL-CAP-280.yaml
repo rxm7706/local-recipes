@@ -1,0 +1,9 @@
+handle: the dispatch supervisor judges merge facts from origin/main, never local main
+marker: (shipped 2026-10-02; widened 2026-09-28)
+cited_as:
+- spec-pyforge-marshal CAP-280
+- spec-pyforge-marshal:CAP-280
+- pyforge-marshal:CAP-280
+ledger: pyforge-marshal:CAP-280
+provenance: spec-pyforge-marshal CAP-280
+id: MARSHL-CAP-280

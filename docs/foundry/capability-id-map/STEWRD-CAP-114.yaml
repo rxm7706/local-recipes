@@ -1,0 +1,10 @@
+handle: the deployment perimeter ships with the pattern
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-114
+- spec-pyforge-steward:CAP-114
+- pyforge-steward:CAP-114
+- spec-secure-live-dashboards CAP-6
+ledger: pyforge-steward:CAP-114
+provenance: spec-secure-live-dashboards CAP-6
+id: STEWRD-CAP-114

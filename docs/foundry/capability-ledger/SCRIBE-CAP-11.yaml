@@ -1,0 +1,8 @@
+id: SCRIBE-CAP-11
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: After a full rebuild, a node is stale only when its source file's latest
+  git commit is authored after this compile started
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: rebuild
+state: planned

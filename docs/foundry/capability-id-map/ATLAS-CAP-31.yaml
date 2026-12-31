@@ -1,0 +1,9 @@
+handle: One Pixi toolchain builds every artifact the pipeline
+marker: '(retired 2026-11-10: never built)'
+cited_as:
+- spec-pyforge-atlas CAP-31
+- spec-pyforge-atlas:CAP-31
+- pyforge-atlas:CAP-31
+ledger: pyforge-atlas:CAP-31
+provenance: spec-pyforge-atlas CAP-31
+id: ATLAS-CAP-31

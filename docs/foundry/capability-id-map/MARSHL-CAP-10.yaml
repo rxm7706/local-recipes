@@ -1,0 +1,9 @@
+handle: operating model as data
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-10
+- spec-pyforge-marshal:CAP-10
+- pyforge-marshal:CAP-10
+ledger: pyforge-marshal:CAP-10
+provenance: spec-pyforge-marshal CAP-10
+id: MARSHL-CAP-10

@@ -1,0 +1,11 @@
+id: GOVANL-CAP-4
+spec: pyforge-governed-analytics
+station: pyforge-steward
+heading: The product shall gate every route by corporate OIDC groups and catalogue
+  team environments. (E04)
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: A-only
+expiry: flip
+note: not built yet; its code is to stand here in one movable folder until the root
+  of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md,
+  2026-12-25)

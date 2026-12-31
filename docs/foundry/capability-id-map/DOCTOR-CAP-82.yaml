@@ -1,0 +1,10 @@
+handle: the sibling drift check honours a per-Dream acknowledgement and follows the
+  sibling's rename
+marker: (shipped 2026-09-20)
+cited_as:
+- spec-pyforge-doctor CAP-82
+- spec-pyforge-doctor:CAP-82
+- pyforge-doctor:CAP-82
+ledger: pyforge-doctor:CAP-82
+provenance: ''
+id: DOCTOR-CAP-82

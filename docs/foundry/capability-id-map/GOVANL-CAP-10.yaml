@@ -1,0 +1,10 @@
+handle: The product shall, when switched on, bridge AutoSys to Airflow so that a retried
+  call starts one run. (E10)
+marker: (ready 2026-12-28)
+cited_as:
+- spec-pyforge-governed-analytics CAP-10
+- spec-pyforge-governed-analytics:CAP-10
+- pyforge-governed-analytics:CAP-10
+ledger: pyforge-governed-analytics:CAP-10
+provenance: ''
+id: GOVANL-CAP-10

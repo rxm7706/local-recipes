@@ -1,0 +1,11 @@
+handle: a real httpx-backed `Opener` replaces the mock at the module's sole network
+  seam
+marker: '(shipped 2026-09-17; not met: the attended live session, DW-H3)'
+cited_as:
+- spec-pyforge-atlas CAP-59
+- spec-pyforge-atlas:CAP-59
+- pyforge-atlas:CAP-59
+- spec-wagtail-corporate-brain CAP-2
+ledger: pyforge-atlas:CAP-59
+provenance: spec-wagtail-corporate-brain CAP-2
+id: ATLAS-CAP-59

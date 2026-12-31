@@ -1,0 +1,9 @@
+id: TEST-CAP-1
+spec: pyforge-testing-charter
+station: pyforge-marshal
+heading: Correct fleet-wide TEA signal
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: A-only
+expiry: steward:44.14
+note: A-only until Story 44.14, the rebuild harness and oracle gate (second addendum
+  ruling 4)

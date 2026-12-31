@@ -1,0 +1,7 @@
+id: WARDEN-CAP-4
+spec: pyforge-warden
+station: pyforge-warden
+heading: per-axis verdict
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md
+mode: rebuild
+state: planned

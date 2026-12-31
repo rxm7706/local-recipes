@@ -1,0 +1,10 @@
+handle: orchestrated chain regeneration
+marker: '(retired 2026-12-27: marshal planning chain-regenerate left with Story 139.22)'
+cited_as:
+- spec-pyforge-marshal CAP-102
+- spec-pyforge-marshal:CAP-102
+- pyforge-marshal:CAP-102
+- spec-fleet-chain-completeness CAP-1
+ledger: pyforge-marshal:CAP-102
+provenance: spec-fleet-chain-completeness CAP-1
+id: MARSHL-CAP-102

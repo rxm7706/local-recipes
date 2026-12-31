@@ -1,0 +1,10 @@
+handle: WHEN a person asks, Doctor shall name each upstream release that no knowledge
+  pack has read.
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-doctor CAP-116
+- spec-pyforge-doctor:CAP-116
+- pyforge-doctor:CAP-116
+ledger: pyforge-doctor:CAP-116
+provenance: ''
+id: DOCTOR-CAP-116

@@ -1,0 +1,10 @@
+handle: TEA adoption is marshal Epic 31 (relay)
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-45
+- spec-pyforge-marshal:CAP-45
+- pyforge-marshal:CAP-45
+- spec-bmad-611-era-alignment CAP-13
+ledger: pyforge-marshal:CAP-45
+provenance: spec-bmad-611-era-alignment CAP-13
+id: MARSHL-CAP-45

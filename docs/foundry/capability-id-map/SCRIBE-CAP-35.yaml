@@ -1,0 +1,15 @@
+handle: No Spec is behind its memlog
+marker: '(shipped 2026-11-11; minted 2026-11-10 at the cutover-readiness mint; Dream
+  § Realization log, the 2026-11-10 entry; Story 32.3; amended on the operator''s
+  ruling (n) of 2026-12-06 for the move to BMAD v7: each container ticket is judged
+  against its own `.memlog.md`, a clause met when Story 44.4 lands; amended 2026-12-07
+  on the operator''s rulings (ah), (ai), (ak), (al) and (bf) of that day: the guild''s
+  initiative ticket is a live subject, and no Spec folder under `docs/governance/`
+  is)'
+cited_as:
+- spec-pyforge-scribe CAP-35
+- spec-pyforge-scribe:CAP-35
+- pyforge-scribe:CAP-35
+ledger: pyforge-scribe:CAP-35
+provenance: ''
+id: SCRIBE-CAP-35

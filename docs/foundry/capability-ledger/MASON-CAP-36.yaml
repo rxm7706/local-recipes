@@ -1,0 +1,8 @@
+id: MASON-CAP-36
+spec: pyforge-mason
+station: pyforge-mason
+heading: '`mason recipe build` builds a factory-island recipe natively from either
+  root'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
+mode: rebuild
+state: planned

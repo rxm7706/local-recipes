@@ -1,0 +1,11 @@
+id: MCHSTP-CAP-7
+spec: pyforge-machine-setup
+station: pyforge-steward
+heading: The product shall ship a skill with which an agent checks, and refuse each
+  write that no person started. (E07)
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: A-only
+expiry: flip
+note: not built yet; its code is to stand here in one movable folder until the root
+  of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md,
+  2026-12-25)

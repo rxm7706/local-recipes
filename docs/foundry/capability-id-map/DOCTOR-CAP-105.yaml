@@ -1,0 +1,9 @@
+handle: a ticket tree's coverage gaps are named per station
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-pyforge-doctor CAP-105
+- spec-pyforge-doctor:CAP-105
+- pyforge-doctor:CAP-105
+ledger: pyforge-doctor:CAP-105
+provenance: ''
+id: DOCTOR-CAP-105

@@ -1,0 +1,15 @@
+handle: '`marshal factory challenge` runs a fresh-context review of one chain artifact'
+marker: (shipped 2026-11-05; amended 2026-12-06, Epic 139; amended 2026-12-07, Epic
+  139)
+cited_as:
+- spec-pyforge-marshal CAP-298
+- spec-pyforge-marshal:CAP-298
+- pyforge-marshal:CAP-298
+ledger: pyforge-marshal:CAP-298
+provenance: 'Dream entry 2026-11-01 (A stranger reads the chain: EGM goldfish as the
+  fleet''s challenger); EGM audit finding MAR-M-D1 (re-derived 2026-11-01, Story 113.8);
+  EGM audit findings MAR-M-Z6, MAR-M-D3, MAR-M-C3, MAR-D-C4, MAR-M-Z1, MAR-D-C2 (re-derived
+  2026-11-01, Story 113.11); EGM audit findings MAR-M-C1, MAR-M-D4, MAR-M-C6 (re-derived
+  2026-11-01, Story 113.7); EGM audit finding MAR-M-D6 and the operator''s ruling
+  of 2026-11-01 on the stage ceilings (re-derived 2026-11-01, Story 113.14)'
+id: MARSHL-CAP-298

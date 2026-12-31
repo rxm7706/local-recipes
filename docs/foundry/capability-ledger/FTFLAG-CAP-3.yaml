@@ -1,0 +1,7 @@
+id: FTFLAG-CAP-3
+spec: feature-flag-governance
+station: governance
+heading: dispatch refuses before the session, not after
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
+mode: rebuild
+state: planned

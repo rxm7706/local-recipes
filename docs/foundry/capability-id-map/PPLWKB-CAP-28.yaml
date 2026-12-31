@@ -1,0 +1,10 @@
+handle: WHEN a person starts from a dataset version, the console shall show the path
+  back to its first inputs. (E29)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-pipeline-workbench CAP-28
+- spec-pyforge-pipeline-workbench:CAP-28
+- pyforge-pipeline-workbench:CAP-28
+ledger: pyforge-pipeline-workbench:CAP-28
+provenance: ''
+id: PPLWKB-CAP-28

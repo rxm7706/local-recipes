@@ -1,0 +1,10 @@
+handle: declared-vs-installed drift
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-doctor CAP-13
+- spec-pyforge-doctor:CAP-13
+- pyforge-doctor:CAP-13
+- spec-bmad-method-version-drift CAP-1
+ledger: pyforge-doctor:CAP-13
+provenance: spec-bmad-method-version-drift CAP-1
+id: DOCTOR-CAP-13

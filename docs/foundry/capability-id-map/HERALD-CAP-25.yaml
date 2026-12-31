@@ -1,0 +1,10 @@
+handle: the transport speaks the mcp SDK it actually has pinned
+marker: '(retired 2026-11-28: standalone Claude Design closes 2026-12-14)'
+cited_as:
+- spec-pyforge-herald CAP-25
+- spec-pyforge-herald:CAP-25
+- pyforge-herald:CAP-25
+- spec-deck-family-lockstep CAP-6
+ledger: pyforge-herald:CAP-25
+provenance: spec-deck-family-lockstep CAP-6
+id: HERALD-CAP-25

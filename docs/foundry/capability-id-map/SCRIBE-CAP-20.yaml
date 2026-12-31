@@ -1,0 +1,11 @@
+handle: Compile each named planning artifact as one `kind=doc` pointer node
+marker: '(shipped 2026-09-13; amended 2026-12-06 for the move to BMAD v7: the pointers
+  name the ticket tree''s documents, a clause met when Story 44.1 lands)'
+cited_as:
+- spec-pyforge-scribe CAP-20
+- spec-pyforge-scribe:CAP-20
+- pyforge-scribe:CAP-20
+- spec-scribe-planning-pointers CAP-1
+ledger: pyforge-scribe:CAP-20
+provenance: spec-scribe-planning-pointers CAP-1
+id: SCRIBE-CAP-20

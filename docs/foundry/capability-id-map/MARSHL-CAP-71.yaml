@@ -1,0 +1,10 @@
+handle: orphaned single-file archival
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-71
+- spec-pyforge-marshal:CAP-71
+- pyforge-marshal:CAP-71
+- spec-bmad-output-hygiene CAP-5
+ledger: pyforge-marshal:CAP-71
+provenance: spec-bmad-output-hygiene CAP-5
+id: MARSHL-CAP-71

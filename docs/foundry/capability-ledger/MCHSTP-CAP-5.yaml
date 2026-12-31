@@ -1,0 +1,11 @@
+id: MCHSTP-CAP-5
+spec: pyforge-machine-setup
+station: pyforge-steward
+heading: WHEN a person saves, the product shall write the listed private files into
+  one new archive that only their passphrase or recovery code opens. (E05)
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: A-only
+expiry: flip
+note: not built yet; its code is to stand here in one movable folder until the root
+  of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md,
+  2026-12-25)

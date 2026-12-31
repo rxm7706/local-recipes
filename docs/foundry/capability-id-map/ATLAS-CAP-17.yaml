@@ -1,0 +1,9 @@
+handle: the knowledge factory maintains itself and never writes back
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-atlas CAP-17
+- spec-pyforge-atlas:CAP-17
+- pyforge-atlas:CAP-17
+ledger: pyforge-atlas:CAP-17
+provenance: spec-pyforge-atlas CAP-17
+id: ATLAS-CAP-17

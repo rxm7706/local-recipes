@@ -1,0 +1,10 @@
+handle: '`factory drain` dispatches in declared-dependency order, not raw ledger order'
+marker: (shipped 2026-09-01)
+cited_as:
+- spec-pyforge-marshal CAP-187
+- spec-pyforge-marshal:CAP-187
+- pyforge-marshal:CAP-187
+- spec-marshal-token-economy CAP-14
+ledger: pyforge-marshal:CAP-187
+provenance: spec-marshal-token-economy CAP-14
+id: MARSHL-CAP-187

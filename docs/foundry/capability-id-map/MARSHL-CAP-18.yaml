@@ -1,0 +1,9 @@
+handle: air-gap by construction
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-18
+- spec-pyforge-marshal:CAP-18
+- pyforge-marshal:CAP-18
+ledger: pyforge-marshal:CAP-18
+provenance: spec-pyforge-marshal CAP-18
+id: MARSHL-CAP-18

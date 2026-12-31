@@ -1,0 +1,10 @@
+handle: a baseline-drift defer is loud and names its recovery inputs
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-51
+- spec-pyforge-marshal:CAP-51
+- pyforge-marshal:CAP-51
+- spec-bmad-loop-baseline-drift CAP-2
+ledger: pyforge-marshal:CAP-51
+provenance: spec-bmad-loop-baseline-drift CAP-2
+id: MARSHL-CAP-51

@@ -1,0 +1,7 @@
+id: WARDEN-CAP-26
+spec: pyforge-warden
+station: pyforge-warden
+heading: Warden scans the enterprise fleet, one verdict per repo
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md
+mode: rebuild
+state: planned

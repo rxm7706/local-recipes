@@ -1,0 +1,12 @@
+handle: The family is browsable and downloadable on Pages.
+marker: '(shipped 2026-11-28; amended 2026-11-28: the stamp shown is the input hash,
+  Epic 67; first met 2026-10-15; amended 2026-10-15 by CAP-61, Story 43.7: the one
+  generator builds the family pages and `pages-check` is the gate)'
+cited_as:
+- spec-pyforge-herald CAP-35
+- spec-pyforge-herald:CAP-35
+- pyforge-herald:CAP-35
+- spec-design-sync-loop CAP-7
+ledger: pyforge-herald:CAP-35
+provenance: spec-design-sync-loop CAP-7
+id: HERALD-CAP-35

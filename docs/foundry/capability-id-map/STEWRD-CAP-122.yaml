@@ -1,0 +1,10 @@
+handle: Hub Layer 3 (SKU C)
+marker: (shipped 2026-09-15)
+cited_as:
+- spec-pyforge-steward CAP-122
+- spec-pyforge-steward:CAP-122
+- pyforge-steward:CAP-122
+- spec-self-hosted-bmad-marketplace CAP-6
+ledger: pyforge-steward:CAP-122
+provenance: spec-self-hosted-bmad-marketplace CAP-6
+id: STEWRD-CAP-122

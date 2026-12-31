@@ -1,0 +1,10 @@
+handle: '`docs/dashboard/kedro-viz/` stays the Kedro-Viz upload root'
+marker: (retired 2026-10-15)
+cited_as:
+- spec-pyforge-doctor CAP-53
+- spec-pyforge-doctor:CAP-53
+- pyforge-doctor:CAP-53
+- spec-docs-shelf-alignment CAP-6
+ledger: pyforge-doctor:CAP-53
+provenance: spec-docs-shelf-alignment CAP-6
+id: DOCTOR-CAP-53

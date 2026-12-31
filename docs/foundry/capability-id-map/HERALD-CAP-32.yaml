@@ -1,0 +1,11 @@
+handle: The ledger re-applies, and says what it overrode.
+marker: '(shipped 2026-11-28; amended 2026-11-28: re-applied without a Design pull,
+  Epic 67; first met 2026-09-17)'
+cited_as:
+- spec-pyforge-herald CAP-32
+- spec-pyforge-herald:CAP-32
+- pyforge-herald:CAP-32
+- spec-design-sync-loop CAP-4
+ledger: pyforge-herald:CAP-32
+provenance: spec-design-sync-loop CAP-4
+id: HERALD-CAP-32

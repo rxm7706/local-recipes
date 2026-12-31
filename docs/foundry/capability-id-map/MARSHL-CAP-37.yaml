@@ -1,0 +1,10 @@
+handle: 0.11 status vocabulary
+marker: (shipped 2026-08-22)
+cited_as:
+- spec-pyforge-marshal CAP-37
+- spec-pyforge-marshal:CAP-37
+- pyforge-marshal:CAP-37
+- spec-bmad-611-era-alignment CAP-5
+ledger: pyforge-marshal:CAP-37
+provenance: spec-bmad-611-era-alignment CAP-5
+id: MARSHL-CAP-37

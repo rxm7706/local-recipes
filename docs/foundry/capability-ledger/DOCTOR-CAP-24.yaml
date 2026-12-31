@@ -1,0 +1,7 @@
+id: DOCTOR-CAP-24
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: no stamp without reconcile
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

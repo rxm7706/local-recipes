@@ -1,0 +1,10 @@
+handle: '`workspace clean` archives the work, never the environments, and one undecidable
+  record never stops the sweep'
+marker: (shipped 2026-10-10; amended 2026-09-27, Story 68.1 review 1)
+cited_as:
+- spec-pyforge-steward CAP-155
+- spec-pyforge-steward:CAP-155
+- pyforge-steward:CAP-155
+ledger: pyforge-steward:CAP-155
+provenance: spec-pyforge-steward CAP-155
+id: STEWRD-CAP-155

@@ -1,0 +1,10 @@
+handle: The product shall give analysts Superset dashboards behind corporate sign-in
+  with roles from groups. (E11)
+marker: (ready 2026-12-28)
+cited_as:
+- spec-pyforge-governed-analytics CAP-11
+- spec-pyforge-governed-analytics:CAP-11
+- pyforge-governed-analytics:CAP-11
+ledger: pyforge-governed-analytics:CAP-11
+provenance: ''
+id: GOVANL-CAP-11

@@ -1,0 +1,16 @@
+handle: the dossier shows which CI surfaces are not live, from the steward's own status
+  answer
+marker: '(shipped 2026-11-01; extends CAP-11; works with CAP-43, CAP-47; reads spec-pyforge-steward:CAP-166;
+  amended 2026-10-15 by CAP-61, Story 43.7: the snapshot is `docs-site/src/content/ci-status.json`,
+  the tile and its shape check are the one generator''s (`docs-site/src/lib/status.ts`),
+  `pages-check` replaces the retired `site-check`, and `pages.yml` is the deploy caller;
+  intent restated and the refresh rule added 2026-11-01, EGM audit HER-M-D4 / HER-M-C5
+  / HER-M-Z4 / HER-M-D6 and the operator''s ruling of that day; operator act open,
+  DW-herald-egm-2026-11-01-1)'
+cited_as:
+- spec-pyforge-herald CAP-59
+- spec-pyforge-herald:CAP-59
+- pyforge-herald:CAP-59
+ledger: pyforge-herald:CAP-59
+provenance: spec-pyforge-herald CAP-59
+id: HERALD-CAP-59

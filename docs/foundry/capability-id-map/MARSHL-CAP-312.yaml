@@ -1,0 +1,11 @@
+handle: one table maps every ticket status marshal reads or shows, `built` among them
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-pyforge-marshal CAP-312
+- spec-pyforge-marshal:CAP-312
+- pyforge-marshal:CAP-312
+ledger: pyforge-marshal:CAP-312
+provenance: Dream entry 2026-12-06 (Marshal runs on the ticket tree); operator ruling
+  (b) of 2026-12-06 (docs/dreams/pyforge-steward.md); works with CAP-37, CAP-160,
+  CAP-252 and CAP-307; Epic 139, Story 139.11
+id: MARSHL-CAP-312

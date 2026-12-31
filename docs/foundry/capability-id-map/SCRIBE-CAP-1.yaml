@@ -1,0 +1,13 @@
+handle: A developer or agent can capture a decision
+marker: '(shipped 2026-11-11; success amended 2026-11-10 at the cutover-readiness
+  mint: the index clause, Story 32.2; amended 2026-11-11, Story 31.2: the nested `metadata.type`
+  schema and `--source`; amended 2026-11-28: capture files each index line under a
+  hub, a clause met when Story 37.3 lands, and the index clause moves to CAP-36; amended
+  again 2026-11-28: `--description`, a clause met when Story 37.4 lands)'
+cited_as:
+- spec-pyforge-scribe CAP-1
+- spec-pyforge-scribe:CAP-1
+- pyforge-scribe:CAP-1
+ledger: pyforge-scribe:CAP-1
+provenance: spec-pyforge-scribe CAP-1
+id: SCRIBE-CAP-1

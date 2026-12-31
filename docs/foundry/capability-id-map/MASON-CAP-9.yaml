@@ -1,0 +1,10 @@
+handle: Clean-room deck export pipeline
+marker: '(retired 2026-11-10: never built)'
+cited_as:
+- spec-pyforge-mason CAP-9
+- spec-pyforge-mason:CAP-9
+- pyforge-mason:CAP-9
+- spec-presenton-pixi-image CAP-2
+ledger: pyforge-mason:CAP-9
+provenance: spec-presenton-pixi-image CAP-2
+id: MASON-CAP-9

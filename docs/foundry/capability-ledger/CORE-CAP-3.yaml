@@ -1,0 +1,7 @@
+id: CORE-CAP-3
+spec: pyforge-core
+station: pyforge-marshal
+heading: the verdict lattice is declared once, and narrowing is expressed, not asserted
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

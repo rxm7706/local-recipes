@@ -1,0 +1,7 @@
+id: DOCTOR-CAP-83
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: '`docs/MAP.md` is enforced within its own scope'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

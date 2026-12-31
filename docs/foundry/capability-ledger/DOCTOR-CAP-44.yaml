@@ -1,0 +1,7 @@
+id: DOCTOR-CAP-44
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: loop-home branch staleness is visible without a human asking
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

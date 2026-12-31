@@ -1,0 +1,9 @@
+handle: the campaign reads the ledger it just promoted
+marker: (shipped 2026-10-01)
+cited_as:
+- spec-pyforge-marshal CAP-251
+- spec-pyforge-marshal:CAP-251
+- pyforge-marshal:CAP-251
+ledger: pyforge-marshal:CAP-251
+provenance: spec-pyforge-marshal CAP-251
+id: MARSHL-CAP-251

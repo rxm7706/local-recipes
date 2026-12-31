@@ -1,0 +1,11 @@
+handle: the GitOps source is NIC's local directory on kind, or the monorepo on a branch
+  only `nic`'s deploy key writes
+marker: (ready 2026-10-31; amended 2026-11-01; extends CAP-165; works with CAP-1,
+  CAP-164, CAP-176, CAP-177)
+cited_as:
+- spec-pyforge-steward CAP-178
+- spec-pyforge-steward:CAP-178
+- pyforge-steward:CAP-178
+ledger: pyforge-steward:CAP-178
+provenance: spec-pyforge-steward CAP-178
+id: STEWRD-CAP-178

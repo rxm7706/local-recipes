@@ -1,0 +1,9 @@
+handle: the floor is enforced where the build happens.
+marker: (shipped 2026-11-12)
+cited_as:
+- spec-pyforge-core CAP-8
+- spec-pyforge-core:CAP-8
+- pyforge-core:CAP-8
+ledger: pyforge-core:CAP-8
+provenance: ''
+id: CORE-CAP-8

@@ -1,0 +1,10 @@
+handle: the capability-effect finding renders where the operator already looks
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-doctor CAP-19
+- spec-pyforge-doctor:CAP-19
+- pyforge-doctor:CAP-19
+- spec-capability-effect-check CAP-3
+ledger: pyforge-doctor:CAP-19
+provenance: spec-capability-effect-check CAP-3
+id: DOCTOR-CAP-19

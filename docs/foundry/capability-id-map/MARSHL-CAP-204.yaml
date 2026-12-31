@@ -1,0 +1,10 @@
+handle: marshal run -- wraps the engine, never absorbs it
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-204
+- spec-pyforge-marshal:CAP-204
+- pyforge-marshal:CAP-204
+- spec-one-front-door CAP-1
+ledger: pyforge-marshal:CAP-204
+provenance: spec-one-front-door CAP-1
+id: MARSHL-CAP-204

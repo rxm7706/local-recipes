@@ -1,0 +1,10 @@
+handle: The product shall hold every pack to one standard and name each rule that
+  a pack breaks. (E02)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-knowledge-packs CAP-2
+- spec-pyforge-knowledge-packs:CAP-2
+- pyforge-knowledge-packs:CAP-2
+ledger: pyforge-knowledge-packs:CAP-2
+provenance: ''
+id: KNWPCK-CAP-2

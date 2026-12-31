@@ -1,0 +1,10 @@
+handle: neither fix can silently regress to the blanket behavior
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-238
+- spec-pyforge-marshal:CAP-238
+- pyforge-marshal:CAP-238
+- spec-surface-drift-reconciliation CAP-4
+ledger: pyforge-marshal:CAP-238
+provenance: spec-surface-drift-reconciliation CAP-4
+id: MARSHL-CAP-238

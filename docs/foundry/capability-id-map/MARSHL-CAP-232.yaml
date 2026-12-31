@@ -1,0 +1,10 @@
+id: MARSHL-CAP-232
+handle: never races the orchestrator
+marker: (shipped 2026-08-23)
+ledger: pyforge-marshal:CAP-232
+cited_as:
+- spec-pyforge-marshal CAP-232
+- spec-pyforge-marshal:CAP-232
+- pyforge-marshal:CAP-232
+- spec-sprint-status-auto-promote CAP-4
+provenance: spec-sprint-status-auto-promote CAP-4

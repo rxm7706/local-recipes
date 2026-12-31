@@ -1,0 +1,10 @@
+handle: The portal recall job may name a mode, and the MCP face runs a recall
+marker: '(shipped 2026-09-13; amended 2026-11-11, Story 31.2: the MCP face)'
+cited_as:
+- spec-pyforge-scribe CAP-23
+- spec-pyforge-scribe:CAP-23
+- pyforge-scribe:CAP-23
+- spec-scribe-recall-mode-wiring CAP-2
+ledger: pyforge-scribe:CAP-23
+provenance: spec-scribe-recall-mode-wiring CAP-2
+id: SCRIBE-CAP-23

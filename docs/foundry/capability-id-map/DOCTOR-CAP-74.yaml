@@ -1,0 +1,10 @@
+handle: promissory language under a terminal status
+marker: (shipped 2026-10-04)
+cited_as:
+- spec-pyforge-doctor CAP-74
+- spec-pyforge-doctor:CAP-74
+- pyforge-doctor:CAP-74
+- spec-status-body-consistency CAP-3
+ledger: pyforge-doctor:CAP-74
+provenance: spec-status-body-consistency CAP-3
+id: DOCTOR-CAP-74

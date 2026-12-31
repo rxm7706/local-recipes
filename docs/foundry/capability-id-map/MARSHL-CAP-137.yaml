@@ -1,0 +1,10 @@
+handle: Mechanical land-conflict union + local-clean when DIRTY
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-137
+- spec-pyforge-marshal:CAP-137
+- pyforge-marshal:CAP-137
+- spec-marshal-drain-self-resolution CAP-3
+ledger: pyforge-marshal:CAP-137
+provenance: spec-marshal-drain-self-resolution CAP-3
+id: MARSHL-CAP-137

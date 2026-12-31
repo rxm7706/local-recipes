@@ -1,0 +1,8 @@
+id: STEWRD-CAP-157
+spec: pyforge-steward
+station: pyforge-steward
+heading: '`workspace clean` keeps a note, not a tarball, for a worktree already on
+  its source'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned

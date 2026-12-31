@@ -1,0 +1,10 @@
+handle: savings telemetry
+marker: (shipped 2026-09-12)
+cited_as:
+- spec-pyforge-marshal CAP-180
+- spec-pyforge-marshal:CAP-180
+- pyforge-marshal:CAP-180
+- spec-marshal-token-economy CAP-7
+ledger: pyforge-marshal:CAP-180
+provenance: spec-marshal-token-economy CAP-7
+id: MARSHL-CAP-180

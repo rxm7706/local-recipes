@@ -1,0 +1,9 @@
+handle: Mason's five-tier skill cell counts only its own station `SKILL.md`
+marker: (shipped 2026-10-10)
+cited_as:
+- spec-pyforge-steward CAP-160
+- spec-pyforge-steward:CAP-160
+- pyforge-steward:CAP-160
+ledger: pyforge-steward:CAP-160
+provenance: spec-pyforge-steward CAP-160
+id: STEWRD-CAP-160

@@ -1,0 +1,8 @@
+id: DOCTOR-CAP-101
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: doctor judges whether herald's outputs are current
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned
+defaulted: '2026-11-28'

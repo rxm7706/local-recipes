@@ -1,0 +1,10 @@
+handle: The deployed proof is exercised and recorded
+marker: (shipped 2026-09-12)
+cited_as:
+- spec-pyforge-marshal CAP-226
+- spec-pyforge-marshal:CAP-226
+- pyforge-marshal:CAP-226
+- spec-run-state-one-publisher CAP-3
+ledger: pyforge-marshal:CAP-226
+provenance: spec-run-state-one-publisher CAP-3
+id: MARSHL-CAP-226

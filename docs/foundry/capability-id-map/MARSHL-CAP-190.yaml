@@ -1,0 +1,10 @@
+handle: scope-violation enforcement is per-station hard, warn or off, default warn
+marker: (shipped 2026-10-01)
+cited_as:
+- spec-pyforge-marshal CAP-190
+- spec-pyforge-marshal:CAP-190
+- pyforge-marshal:CAP-190
+- spec-marshal-token-economy CAP-17
+ledger: pyforge-marshal:CAP-190
+provenance: spec-marshal-token-economy CAP-17
+id: MARSHL-CAP-190

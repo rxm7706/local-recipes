@@ -1,0 +1,9 @@
+handle: '`spec-surface` names a Spec surface glob that matches nothing'
+marker: (shipped 2026-10-03)
+cited_as:
+- spec-pyforge-doctor CAP-88
+- spec-pyforge-doctor:CAP-88
+- pyforge-doctor:CAP-88
+ledger: pyforge-doctor:CAP-88
+provenance: ''
+id: DOCTOR-CAP-88

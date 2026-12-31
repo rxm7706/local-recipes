@@ -1,0 +1,11 @@
+handle: Unique operational steps from marshal's binders land in the existing tutorial,
+  how-to and explanation files
+marker: '(retired 2026-11-10: closed one-time campaign)'
+cited_as:
+- spec-pyforge-doctor CAP-49
+- spec-pyforge-doctor:CAP-49
+- pyforge-doctor:CAP-49
+- spec-docs-shelf-alignment CAP-2
+ledger: pyforge-doctor:CAP-49
+provenance: spec-docs-shelf-alignment CAP-2
+id: DOCTOR-CAP-49

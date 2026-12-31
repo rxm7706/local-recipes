@@ -1,0 +1,7 @@
+id: DOCTOR-CAP-8
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: A Prescription from `diagnose --prescribe` can name a specific next-safe
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

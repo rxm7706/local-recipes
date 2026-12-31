@@ -1,0 +1,7 @@
+id: MARSHL-CAP-250
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: the landing record follows the session's write, not the primary's directory
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

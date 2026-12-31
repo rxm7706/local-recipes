@@ -1,0 +1,8 @@
+id: DOCTOR-CAP-97
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: Doctor's public contract is written once, and the package-local half is the
+  oracle
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

@@ -1,0 +1,10 @@
+handle: An operator can ingest code through `scribe index` and report on it
+marker: '(shipped 2026-09-13; amended 2026-11-11, Story 31.2: `scribe index report`)'
+cited_as:
+- spec-pyforge-scribe CAP-6
+- spec-pyforge-scribe:CAP-6
+- pyforge-scribe:CAP-6
+- spec-scribe-graphify-nightly-currency CAP-1
+ledger: pyforge-scribe:CAP-6
+provenance: spec-scribe-graphify-nightly-currency CAP-1
+id: SCRIBE-CAP-6

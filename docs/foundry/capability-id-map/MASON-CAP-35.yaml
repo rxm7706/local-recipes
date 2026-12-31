@@ -1,0 +1,10 @@
+handle: 'The feedstock refresh campaign is Mason''s: every feedstock `rxm7706` can
+  modify has a local recipe at its published version'
+marker: '(retired 2026-11-10: closed one-time campaign)'
+cited_as:
+- spec-pyforge-mason CAP-35
+- spec-pyforge-mason:CAP-35
+- pyforge-mason:CAP-35
+ledger: pyforge-mason:CAP-35
+provenance: Epic 25, minted 2026-09-29
+id: MASON-CAP-35

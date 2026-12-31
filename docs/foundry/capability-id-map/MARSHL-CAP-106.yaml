@@ -1,0 +1,10 @@
+handle: configurable per-project invocation
+marker: '(retired 2026-12-27: marshal planning chain-regenerate left with Story 139.22)'
+cited_as:
+- spec-pyforge-marshal CAP-106
+- spec-pyforge-marshal:CAP-106
+- pyforge-marshal:CAP-106
+- spec-fleet-chain-completeness CAP-5
+ledger: pyforge-marshal:CAP-106
+provenance: spec-fleet-chain-completeness CAP-5
+id: MARSHL-CAP-106

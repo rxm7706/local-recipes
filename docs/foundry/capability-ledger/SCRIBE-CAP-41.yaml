@@ -1,0 +1,10 @@
+id: SCRIBE-CAP-41
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: A scribe check shall fail a team-memory record that cites a missing path
+  or a retired name, or names no enforcement tier
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: rebuild
+state: planned
+note: built 2026-12-19 by scribe Story 46.3 (done), on operator rulings (ek) to (eu);
+  modes.md rule 10

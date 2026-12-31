@@ -1,0 +1,7 @@
+id: STEWRD-CAP-49
+spec: pyforge-steward
+station: pyforge-steward
+heading: runtime-driven routing
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned

@@ -1,0 +1,10 @@
+handle: Metered minutes budget.
+marker: (ready 2026-09-13)
+cited_as:
+- spec-python-foundry-cutover CAP-10
+- spec-python-foundry-cutover:CAP-10
+- python-foundry-cutover:CAP-10
+- fnd:CAP-10
+ledger: fnd:CAP-10
+provenance: ''
+id: CUTOVR-CAP-10

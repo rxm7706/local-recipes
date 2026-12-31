@@ -1,0 +1,9 @@
+handle: the teammate CLI bmp shares the catalog engine
+marker: (ready 2026-10-21)
+cited_as:
+- spec-pyforge-steward CAP-172
+- spec-pyforge-steward:CAP-172
+- pyforge-steward:CAP-172
+ledger: pyforge-steward:CAP-172
+provenance: spec-pyforge-steward CAP-172 (ready 2026-10-21); Story 109.4
+id: STEWRD-CAP-172

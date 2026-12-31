@@ -1,0 +1,10 @@
+handle: '`pyforge-foundry-full`: the fleet''s whole dependency closure is one locked
+  artifact'
+marker: (shipped 2026-09-20, Story 63.5)
+cited_as:
+- spec-pyforge-steward CAP-151
+- spec-pyforge-steward:CAP-151
+- pyforge-steward:CAP-151
+ledger: pyforge-steward:CAP-151
+provenance: spec-pyforge-steward CAP-151
+id: STEWRD-CAP-151

@@ -1,0 +1,10 @@
+handle: suite-vs-upstream drift
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-doctor CAP-16
+- spec-pyforge-doctor:CAP-16
+- pyforge-doctor:CAP-16
+- spec-bmad-method-version-drift CAP-4
+ledger: pyforge-doctor:CAP-16
+provenance: spec-bmad-method-version-drift CAP-4
+id: DOCTOR-CAP-16

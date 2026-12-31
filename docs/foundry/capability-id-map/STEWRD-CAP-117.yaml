@@ -1,0 +1,10 @@
+handle: estate catalog and config
+marker: (shipped 2026-09-15)
+cited_as:
+- spec-pyforge-steward CAP-117
+- spec-pyforge-steward:CAP-117
+- pyforge-steward:CAP-117
+- spec-self-hosted-bmad-marketplace CAP-1
+ledger: pyforge-steward:CAP-117
+provenance: spec-self-hosted-bmad-marketplace CAP-1
+id: STEWRD-CAP-117

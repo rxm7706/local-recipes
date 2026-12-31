@@ -1,0 +1,11 @@
+handle: a fact useful to an operator lives once under `docs/`, and the instruction
+  files point
+marker: (shipped 2026-09-18)
+cited_as:
+- spec-pyforge-doctor CAP-48
+- spec-pyforge-doctor:CAP-48
+- pyforge-doctor:CAP-48
+- spec-docs-shelf-alignment CAP-1
+ledger: pyforge-doctor:CAP-48
+provenance: spec-docs-shelf-alignment CAP-1
+id: DOCTOR-CAP-48

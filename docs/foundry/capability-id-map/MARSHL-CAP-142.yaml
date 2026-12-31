@@ -1,0 +1,10 @@
+handle: the GitHub PR-merge pattern is scoped to `project_slug`
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-142
+- spec-pyforge-marshal:CAP-142
+- pyforge-marshal:CAP-142
+- spec-marshal-land-cross-project-story-key-collision CAP-1
+ledger: pyforge-marshal:CAP-142
+provenance: spec-marshal-land-cross-project-story-key-collision CAP-1
+id: MARSHL-CAP-142

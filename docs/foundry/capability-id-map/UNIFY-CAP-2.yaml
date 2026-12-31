@@ -1,0 +1,9 @@
+handle: Lane 1 is CMS-managed, and it is the only front door.
+marker: ''
+cited_as:
+- spec-pyforge-unifying-strategy CAP-2
+- spec-pyforge-unifying-strategy:CAP-2
+- pyforge-unifying-strategy:CAP-2
+ledger: pyforge-unifying-strategy:CAP-2
+provenance: ''
+id: UNIFY-CAP-2

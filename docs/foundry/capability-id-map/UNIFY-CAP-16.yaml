@@ -1,0 +1,9 @@
+handle: Every station can be addressed as a persona.
+marker: ''
+cited_as:
+- spec-pyforge-unifying-strategy CAP-16
+- spec-pyforge-unifying-strategy:CAP-16
+- pyforge-unifying-strategy:CAP-16
+ledger: pyforge-unifying-strategy:CAP-16
+provenance: ''
+id: UNIFY-CAP-16

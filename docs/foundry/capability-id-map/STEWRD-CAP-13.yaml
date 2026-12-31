@@ -1,0 +1,10 @@
+handle: Post-apply verification gate
+marker: (shipped 2026-09-09; amended 2026-12-06, Story 100.14)
+cited_as:
+- spec-pyforge-steward CAP-13
+- spec-pyforge-steward:CAP-13
+- pyforge-steward:CAP-13
+- spec-bmad-method-core-upgrade CAP-5
+ledger: pyforge-steward:CAP-13
+provenance: spec-bmad-method-core-upgrade CAP-5
+id: STEWRD-CAP-13

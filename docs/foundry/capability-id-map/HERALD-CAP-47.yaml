@@ -1,0 +1,15 @@
+handle: the Claude Artifact host gets a body-only render, same templates
+marker: '(shipped 2026-10-14; amended 2026-10-15 by CAP-61, Story 43.7: the artifact
+  build `herald/artifact/dossier.html` is made at build end by `docs-site/src/lib/artifact.ts`,
+  and herald''s `test_one_generator.py` asserts no `<html>`, `<head>` or `<body>`
+  in place of the retired `build.py --check`; amended 2026-11-01, EGM audit HER-M-Z5
+  / HER-M-D5 and the operator''s ruling of that day: an operator-owned scheduled routine
+  republishes the shared artifact; operator act open, DW-herald-egm-2026-11-01-1)'
+cited_as:
+- spec-pyforge-herald CAP-47
+- spec-pyforge-herald:CAP-47
+- pyforge-herald:CAP-47
+- spec-pyforge-pages CAP-5
+ledger: pyforge-herald:CAP-47
+provenance: spec-pyforge-pages CAP-5
+id: HERALD-CAP-47

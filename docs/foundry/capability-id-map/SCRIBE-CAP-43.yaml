@@ -1,0 +1,10 @@
+handle: Team memory shall live under a neutral path that no single harness owns, with
+  every import, test and harness copy pointing there.
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-pyforge-scribe CAP-43
+- spec-pyforge-scribe:CAP-43
+- pyforge-scribe:CAP-43
+ledger: pyforge-scribe:CAP-43
+provenance: ''
+id: SCRIBE-CAP-43

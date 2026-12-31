@@ -1,0 +1,7 @@
+id: STEWRD-CAP-150
+spec: pyforge-steward
+station: pyforge-steward
+heading: the ledger query answers done / running / next in one call
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned

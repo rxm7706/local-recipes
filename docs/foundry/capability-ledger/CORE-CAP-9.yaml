@@ -1,0 +1,7 @@
+id: CORE-CAP-9
+spec: pyforge-core
+station: pyforge-marshal
+heading: the six accumulated violations are cleared
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

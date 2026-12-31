@@ -1,0 +1,10 @@
+handle: state outlives the container
+marker: (shipped 2026-09-11)
+cited_as:
+- spec-pyforge-steward CAP-130
+- spec-pyforge-steward:CAP-130
+- pyforge-steward:CAP-130
+- spec-unified-container CAP-4
+ledger: pyforge-steward:CAP-130
+provenance: spec-unified-container CAP-4
+id: STEWRD-CAP-130

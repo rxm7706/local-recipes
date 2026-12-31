@@ -1,0 +1,17 @@
+handle: nothing tracked names a v6 planning path outside dated records
+marker: '(ready 2026-12-06; minted from the station Dream''s 2026-12-06 entry "Steward''s
+  part of the move to BMAD v7 is decomposed"; operator rulings (a) and (f) of 2026-12-06:
+  ''Full ticket tree'' and ''Upstream migration'', whose guide lists a reference outside
+  the store and never edits it; in the kind of CAP-152 and CAP-187; works with CAP-146,
+  CAP-194 and spec-pyforge-marshal; amended 2026-12-07 for operator rulings (ak),
+  (aw) and (bd) of that day: ''Line on the initiative memlog (Recommended)'', ''Its
+  own count, never done (Recommended)'' and ''One real tree for everything''; not
+  met: 583 files may name a path of the v6 store, each with its reason in scripts/v6_planning_path_baseline.toml;
+  those that wait mostly wait on marshal Story 139.24)'
+cited_as:
+- spec-pyforge-steward CAP-197
+- spec-pyforge-steward:CAP-197
+- pyforge-steward:CAP-197
+ledger: pyforge-steward:CAP-197
+provenance: spec-pyforge-steward CAP-197
+id: STEWRD-CAP-197

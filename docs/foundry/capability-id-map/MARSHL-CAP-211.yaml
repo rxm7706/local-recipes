@@ -1,0 +1,10 @@
+handle: a verdict and paper trail for the last mile
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-211
+- spec-pyforge-marshal:CAP-211
+- pyforge-marshal:CAP-211
+- spec-pr-lifecycle CAP-4
+ledger: pyforge-marshal:CAP-211
+provenance: spec-pr-lifecycle CAP-4
+id: MARSHL-CAP-211

@@ -1,0 +1,8 @@
+id: MARSHL-CAP-162
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: dispatch lands through existing landing machinery, never a second path
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned
+launch: true

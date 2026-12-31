@@ -1,0 +1,10 @@
+handle: a memlog entry reconciles only the governed files it names
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-236
+- spec-pyforge-marshal:CAP-236
+- pyforge-marshal:CAP-236
+- spec-surface-drift-reconciliation CAP-2
+ledger: pyforge-marshal:CAP-236
+provenance: spec-surface-drift-reconciliation CAP-2
+id: MARSHL-CAP-236

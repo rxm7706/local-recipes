@@ -1,0 +1,10 @@
+handle: backfill waves
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-217
+- spec-pyforge-marshal:CAP-217
+- pyforge-marshal:CAP-217
+- spec-regenerable-factory CAP-2
+ledger: pyforge-marshal:CAP-217
+provenance: spec-regenerable-factory CAP-2
+id: MARSHL-CAP-217

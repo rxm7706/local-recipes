@@ -1,0 +1,10 @@
+handle: An operator or agent can request `--json` on every verb (`check`, `monitor`,
+  `diagnose`) and get one schema-validated `DoctorReport`
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-doctor CAP-4
+- spec-pyforge-doctor:CAP-4
+- pyforge-doctor:CAP-4
+ledger: pyforge-doctor:CAP-4
+provenance: spec-pyforge-doctor CAP-4
+id: DOCTOR-CAP-4

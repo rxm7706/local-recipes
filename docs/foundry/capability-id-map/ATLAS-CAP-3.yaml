@@ -1,0 +1,9 @@
+handle: incremental state is a dataset concern, not a node concern
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-atlas CAP-3
+- spec-pyforge-atlas:CAP-3
+- pyforge-atlas:CAP-3
+ledger: pyforge-atlas:CAP-3
+provenance: spec-pyforge-atlas CAP-3
+id: ATLAS-CAP-3

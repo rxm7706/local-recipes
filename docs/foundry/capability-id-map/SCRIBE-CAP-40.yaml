@@ -1,0 +1,10 @@
+handle: Scribe's promotion shall file each private rule in its topic hub from any
+  worktree and report each unpromoted rule's age.
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-pyforge-scribe CAP-40
+- spec-pyforge-scribe:CAP-40
+- pyforge-scribe:CAP-40
+ledger: pyforge-scribe:CAP-40
+provenance: ''
+id: SCRIBE-CAP-40

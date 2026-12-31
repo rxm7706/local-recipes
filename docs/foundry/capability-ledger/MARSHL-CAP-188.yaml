@@ -1,0 +1,7 @@
+id: MARSHL-CAP-188
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: an externally stopped dispatch is retryable, not a failure
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

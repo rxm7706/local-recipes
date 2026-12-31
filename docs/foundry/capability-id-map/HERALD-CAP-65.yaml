@@ -1,0 +1,15 @@
+handle: herald's outputs state the present
+marker: '(shipped 2026-11-28; minted from the station Dream''s 2026-11-28 entry "herald''s
+  outputs state the present and stay current" and the operator rulings of that day;
+  extends CAP-14, CAP-16 and CAP-64; Epic 67; amended 2026-12-06 for the move to BMAD
+  v7: the roadmap is counted from the ticket tree, a clause met when Story 74.1 lands;
+  that clause amended 2026-12-07 on the operator''s answers of that day: the four
+  governance Specs are read from the ninth initiative, an id is printed with its prefix,
+  and a `built` story is listed apart)'
+cited_as:
+- spec-pyforge-herald CAP-65
+- spec-pyforge-herald:CAP-65
+- pyforge-herald:CAP-65
+ledger: pyforge-herald:CAP-65
+provenance: spec-pyforge-herald CAP-65
+id: HERALD-CAP-65

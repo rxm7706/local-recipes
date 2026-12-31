@@ -1,0 +1,10 @@
+handle: Module wave lands by install class
+marker: (shipped 2026-09-13)
+cited_as:
+- spec-pyforge-steward CAP-31
+- spec-pyforge-steward:CAP-31
+- pyforge-steward:CAP-31
+- spec-bmad-suite-lifecycle CAP-2
+ledger: pyforge-steward:CAP-31
+provenance: spec-bmad-suite-lifecycle CAP-2
+id: STEWRD-CAP-31

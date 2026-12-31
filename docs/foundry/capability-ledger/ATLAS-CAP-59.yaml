@@ -1,0 +1,8 @@
+id: ATLAS-CAP-59
+spec: pyforge-atlas
+station: pyforge-atlas
+heading: a real httpx-backed `Opener` replaces the mock at the module's sole network
+  seam
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
+mode: A-only
+expiry: steward:121.5

@@ -1,0 +1,7 @@
+id: MARSHL-CAP-295
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: every wrong detector answer is logged with the fixture that pins it
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

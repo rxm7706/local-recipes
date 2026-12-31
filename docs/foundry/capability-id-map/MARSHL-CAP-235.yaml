@@ -1,0 +1,10 @@
+handle: baseline stamping is scopeable
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-235
+- spec-pyforge-marshal:CAP-235
+- pyforge-marshal:CAP-235
+- spec-surface-drift-reconciliation CAP-1
+ledger: pyforge-marshal:CAP-235
+provenance: spec-surface-drift-reconciliation CAP-1
+id: MARSHL-CAP-235

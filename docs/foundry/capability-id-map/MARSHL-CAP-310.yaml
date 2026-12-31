@@ -1,0 +1,13 @@
+handle: marshal's rules for a build session are overrides and gates, never edits to
+  the installed skill
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-pyforge-marshal CAP-310
+- spec-pyforge-marshal:CAP-310
+- pyforge-marshal:CAP-310
+ledger: pyforge-marshal:CAP-310
+provenance: Dream entry 2026-12-06 (Marshal runs on the ticket tree); operator rulings
+  (b) and (c) of 2026-12-06 (docs/dreams/pyforge-steward.md); works with CAP-169,
+  CAP-176, CAP-177, CAP-179, CAP-220 and CAP-287; the overrides are converted by steward
+  Story 164.2; Epic 139, Story 139.9
+id: MARSHL-CAP-310

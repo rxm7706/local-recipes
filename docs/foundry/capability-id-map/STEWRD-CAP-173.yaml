@@ -1,0 +1,9 @@
+handle: contribution lanes wait on a desk test
+marker: (ready 2026-10-21)
+cited_as:
+- spec-pyforge-steward CAP-173
+- spec-pyforge-steward:CAP-173
+- pyforge-steward:CAP-173
+ledger: pyforge-steward:CAP-173
+provenance: spec-pyforge-steward CAP-173 (ready 2026-10-21); Story 109.5
+id: STEWRD-CAP-173

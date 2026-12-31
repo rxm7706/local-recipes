@@ -1,0 +1,6 @@
+id: DOCTOR-CAP-51
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: Route intake using `docs/intake/README.md`
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: retire

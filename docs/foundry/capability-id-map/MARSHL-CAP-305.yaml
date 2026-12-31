@@ -1,0 +1,11 @@
+handle: marshal's suite is an oracle off the monorepo
+marker: (shipped 2026-11-11)
+cited_as:
+- spec-pyforge-marshal CAP-305
+- spec-pyforge-marshal:CAP-305
+- pyforge-marshal:CAP-305
+ledger: pyforge-marshal:CAP-305
+provenance: Dream entry 2026-11-10 (The Spec says what marshal is, and its roots come
+  from one place); decision D2 of the 2026-11-10 design pass; mechanism spec-pyforge-steward:CAP-175;
+  realized by Stories 116.1 to 116.4
+id: MARSHL-CAP-305

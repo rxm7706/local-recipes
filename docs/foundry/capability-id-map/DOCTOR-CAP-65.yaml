@@ -1,0 +1,11 @@
+handle: '`README.md`, `CLAUDE.md` and `AGENTS.md` point cleanly into the reorganized
+  general-docs structure'
+marker: '(retired 2026-11-10: closed one-time campaign)'
+cited_as:
+- spec-pyforge-doctor CAP-65
+- spec-pyforge-doctor:CAP-65
+- pyforge-doctor:CAP-65
+- spec-general-docs-consistency CAP-6
+ledger: pyforge-doctor:CAP-65
+provenance: spec-general-docs-consistency CAP-6
+id: DOCTOR-CAP-65

@@ -1,0 +1,9 @@
+handle: one install yields the whole stack
+marker: (shipped 2026-09-09; amended 2026-12-06, Epic 139)
+cited_as:
+- spec-pyforge-marshal CAP-8
+- spec-pyforge-marshal:CAP-8
+- pyforge-marshal:CAP-8
+ledger: pyforge-marshal:CAP-8
+provenance: spec-pyforge-marshal CAP-8
+id: MARSHL-CAP-8

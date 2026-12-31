@@ -1,0 +1,10 @@
+handle: 'the object-storage seam gets its first consumer: a station streams bytes
+  in and out by sha256 key'
+marker: (shipped 2026-10-07; extends CAP-94..97)
+cited_as:
+- spec-pyforge-steward CAP-163
+- spec-pyforge-steward:CAP-163
+- pyforge-steward:CAP-163
+ledger: pyforge-steward:CAP-163
+provenance: spec-pyforge-steward CAP-163
+id: STEWRD-CAP-163

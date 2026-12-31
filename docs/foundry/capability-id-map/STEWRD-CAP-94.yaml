@@ -1,0 +1,10 @@
+handle: object storage is consumed through an S3 client, never a server pyforge deploys
+marker: (shipped 2026-09-10)
+cited_as:
+- spec-pyforge-steward CAP-94
+- spec-pyforge-steward:CAP-94
+- pyforge-steward:CAP-94
+- spec-platform-object-storage-kind CAP-1
+ledger: pyforge-steward:CAP-94
+provenance: spec-platform-object-storage-kind CAP-1
+id: STEWRD-CAP-94

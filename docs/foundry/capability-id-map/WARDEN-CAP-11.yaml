@@ -1,0 +1,9 @@
+handle: air-gapped operation
+marker: (shipped 2026-09-11)
+cited_as:
+- spec-pyforge-warden CAP-11
+- spec-pyforge-warden:CAP-11
+- pyforge-warden:CAP-11
+ledger: pyforge-warden:CAP-11
+provenance: spec-pyforge-warden CAP-11
+id: WARDEN-CAP-11

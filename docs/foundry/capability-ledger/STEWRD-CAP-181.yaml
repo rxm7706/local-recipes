@@ -1,0 +1,8 @@
+id: STEWRD-CAP-181
+spec: pyforge-steward
+station: pyforge-steward
+heading: every capability names its source modules and the tests that prove it, and
+  every test names a capability
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned

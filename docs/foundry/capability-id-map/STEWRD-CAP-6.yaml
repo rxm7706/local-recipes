@@ -1,0 +1,10 @@
+handle: 'Frame draft re-grounding: the estate claims conformance the way the draft
+  now asks'
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-steward CAP-6
+- spec-pyforge-steward:CAP-6
+- pyforge-steward:CAP-6
+ledger: pyforge-steward:CAP-6
+provenance: spec-pyforge-steward CAP-6
+id: STEWRD-CAP-6

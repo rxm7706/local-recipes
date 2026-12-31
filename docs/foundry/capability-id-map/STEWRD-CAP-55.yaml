@@ -1,0 +1,10 @@
+handle: Guards as a library
+marker: (shipped 2026-09-13)
+cited_as:
+- spec-pyforge-steward CAP-55
+- spec-pyforge-steward:CAP-55
+- pyforge-steward:CAP-55
+- spec-intelligence-hub CAP-4
+ledger: pyforge-steward:CAP-55
+provenance: spec-intelligence-hub CAP-4
+id: STEWRD-CAP-55

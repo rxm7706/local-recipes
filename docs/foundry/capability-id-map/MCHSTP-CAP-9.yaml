@@ -1,0 +1,10 @@
+handle: WHEN a computer has only pixi, one line shall start a named version of the
+  product with no checkout. (E09)
+marker: (ready 2026-12-27)
+cited_as:
+- spec-pyforge-machine-setup CAP-9
+- spec-pyforge-machine-setup:CAP-9
+- pyforge-machine-setup:CAP-9
+ledger: pyforge-machine-setup:CAP-9
+provenance: ''
+id: MCHSTP-CAP-9

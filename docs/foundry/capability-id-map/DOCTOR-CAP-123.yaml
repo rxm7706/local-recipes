@@ -1,0 +1,10 @@
+handle: Doctor shall keep planning records apart and mint collision-resistant ids
+  without contacting origin.
+marker: (ready 2026-12-29)
+cited_as:
+- spec-pyforge-doctor CAP-123
+- spec-pyforge-doctor:CAP-123
+- pyforge-doctor:CAP-123
+ledger: pyforge-doctor:CAP-123
+provenance: ''
+id: DOCTOR-CAP-123
