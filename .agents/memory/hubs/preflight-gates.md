@@ -27,3 +27,5 @@ Read when: running, reading or changing the local pr-preflight before a push.
 - [no-session-hook-denies-a-skipped-local-preflight-the-pre-pus](../feedback/no-session-hook-denies-a-skipped-local-preflight-the-pre-pus.md) — No session hook denies a skipped local preflight
 - [ci-holds-the-merge-gate-a-full-local-pr-preflight-before-a-p](../feedback/ci-holds-the-merge-gate-a-full-local-pr-preflight-before-a-p.md) — CI holds the merge gate; a full local preflight before a push is optional
 - [a-skip-of-local-preflight-is-not-denied-by-the-session-hook](../feedback/a-skip-of-local-preflight-is-not-denied-by-the-session-hook.md) — A skip of local preflight is not denied by the session hook
+- [the-detectors-job-no-longer-waits-for-the-pyforge-preflight](../feedback/the-detectors-job-no-longer-waits-for-the-pyforge-preflight.md) — The Detectors job no longer waits for pyforge/preflight-full; the receipt is optional evidence
+- [a-green-full-pr-preflight-on-a-clean-tree-still-posts-its-py](../feedback/a-green-full-pr-preflight-on-a-clean-tree-still-posts-its-py.md) — A systemd-unit full preflight still posts its receipt; Detectors no longer waits for it

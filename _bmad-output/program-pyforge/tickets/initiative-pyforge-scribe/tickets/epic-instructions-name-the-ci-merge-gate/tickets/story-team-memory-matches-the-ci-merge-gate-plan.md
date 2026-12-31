@@ -60,4 +60,4 @@ Team memory states that CI holds the merge gate, that no session hook denies a s
 | SCRIBE-CAP-52 exemption answer | `.agents/memory/hubs/project.md` | live read-through test | three exemptions retired for new Stories |
 | SCRIBE-CAP-52 flag states | `src/platform/config/flags.json` | `src/shared/packages/pyforge-scribe/tests/unit/test_team_memory_flag.py` | ON and OFF both run; live key default on |
 
-Commands: `pixi run -e pyforge-scribe pyforge-scribe-test` exit 0 (769 passed); `pixi run -e pyforge-scribe pyforge-scribe-live-test` exit 0 (732 passed).
+Commands: `pixi run -e pyforge-scribe python -m pytest src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_matches_the_ci_merge_gate.py src/shared/packages/pyforge-scribe/tests/unit/test_team_memory_flag.py -q` exit 0 (12 passed). Review FAIL heal: leftover live records superseded; the stale-record test now catches `run the full preflight, push`, `never push between`, `Detectors receipt check refuses`, and `Detectors job … waits`.

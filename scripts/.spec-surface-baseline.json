@@ -479,10 +479,10 @@
    "docs/explanation/herald-four-moments.md": "60e426a64f425e2751ecb858a7f4c8b09a349391",
    "docs/explanation/mcp-server-architecture.md": "532b025e59f1df18a628e0b7a9ddd9b24b6d8ab8",
    "docs/explanation/one-chain-lock-and-mop.md": "59a0f4b6e0ce9704729775e30c749dba6b1de94e",
-   "docs/explanation/platform-deployment-architecture.md": "a14d4df574a475bfb652d185ba8e7d0fda4f3cf8",
+   "docs/explanation/platform-deployment-architecture.md": "d21eb636946a4cdad4debc31358a45af9414e711",
    "docs/explanation/platform-requirements.md": "bf0cfe3d2f5a869cb666cd9c8db4f57c3bc82cde",
    "docs/explanation/pyforge-ecosystem-architecture.md": "287df2e7251791cbc958dd9e5e0688e4a7428d33",
-   "docs/explanation/pyforge-estate-overview.md": "fa0f52faff9639bf93073dde90f849edfe3f67f4",
+   "docs/explanation/pyforge-estate-overview.md": "c4a51ae50be60ec25434da89f8c67d793d04314f",
    "docs/explanation/the-detector-framework.md": "6c476abe1798ba443efbb494f8ec6d96ad44f70f",
    "docs/explanation/the-tier-model-and-data-flow.md": "785220014e03c125d60e4c95accd85bcfeb914e0",
    "docs/how-to/README.md": "0ef4acf540a10706c0940b040de2a78d02645faf",
@@ -527,7 +527,7 @@
    "docs/how-to/run-and-read-pr-preflight.md": "322806d3fb90834e86058cf86b9b536cc91de179",
    "docs/how-to/run-and-understand-detectors.md": "9d8cbd21e013092379fc0a32e6ced627bac699b4",
    "docs/how-to/run-atlas-pipelines-and-read-datasets.md": "483e284060f874ca38bc8cd7ebb5d9df72af26c7",
-   "docs/how-to/run-herald-live-backend-locally.md": "70f3e0b35a9255662ade1ecca5a6294380163eb8",
+   "docs/how-to/run-herald-live-backend-locally.md": "c958d6a5b4339567d2aa96e104d90c73d5d526fd",
    "docs/how-to/scan-for-compliance-with-warden.md": "dd88dc1916a9b4362283d3b017628d3dd82c2523",
    "docs/how-to/schedule-the-scribe-nightly-compile.md": "ac566b3c28107bc6b4de93305abc43066e5e6ff7",
    "docs/how-to/set-up-macos-windows-or-linux.md": "a5d60a7e7e3ce6900da0a9e55e8515f22735982f",
@@ -544,7 +544,7 @@
    "docs/map.yaml": "88f0c08a14779852d9363f9e584b33fece0072a4",
    "docs/tutorials/README.md": "86e06be35f14e42696e998bb9cc113b5a4da47fb",
    "docs/tutorials/getting-started.md": "320d4a013679900166f30ccef306cf527ce3f46c",
-   "docs/tutorials/local-platform-development.md": "6434ce14964c7094ff5a8a59e14b2239df95bd7b",
+   "docs/tutorials/local-platform-development.md": "a73348a7685b1225529d19989ed875183cf48d85",
    "docs/tutorials/onboard-a-machine.md": "fe41d632dac3a44e53471e6d5658da875a525329",
    "scripts/canonical_names_check.py": "10d85ffb35d657e811c97a23deb185562da50bba",
    "scripts/chain_currency_sweep_check.py": "6af8a296b68ec68da4aa022c169a5bc1e1e6abe8",
@@ -874,7 +874,7 @@
    "tests/scripts/test_record_loss_check.py": "dcbe1b795dd28fe101ebeed44018ed1e756281da",
    "tests/scripts/test_story_covers_check.py": "fb094a3e895a1c61199000b8195a601aedfbdde3"
   },
-  "memlog": "5d5544d6eb9a1d094e953231b5898f3260f764e2"
+  "memlog": "284361cc427023fb264f10b26d3fb153a564cd0b"
  },
  "guild/coverage-gate-independence": {
   "files": {
@@ -6206,7 +6206,7 @@
    "src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_currency.py": "b952cec9582bb897d38f6a3cfa1b6a8664fdaea2",
    "src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_home.py": "db0c5ed2ebb0a8aa26c15765c61720e87f6790ab",
    "src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_index.py": "429599d1a6edc307ab130ddeace2ce398ea582aa",
-   "src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_matches_the_ci_merge_gate.py": "04884c524b5293be9d48ae6243092cab11ee85e8",
+   "src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_matches_the_ci_merge_gate.py": "0c95b5fef3df0c5b19dd35f335c2e6662c8e289f",
    "src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_retired_names.py": "6c3c509f900feb67bd671d8bc85e684fdd103332",
    "src/shared/packages/pyforge-scribe/tests/unit/conftest.py": "3428e01c0fa5074f18cfd24efb0bff7e1244c272",
    "src/shared/packages/pyforge-scribe/tests/unit/scribe_ticket_tree_fixture.py": "92b0fd896dd43e0ce3f73008ad3d7fe03eaaa510",
@@ -6234,7 +6234,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_team_memory_flag.py": "5f4b137cf3a6079679e9089fd8d3a0ee079c4adf",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "a31ddc86b6c4bf56334477253948f9984402c3c3"
   },
-  "memlog": "9bcc5bf738dc005e8d37dc8a250063c60f29b771"
+  "memlog": "e3e1cd56614a9e7ff0f213d44848429098c80332"
  },
  "steward/foundry-capability-ledger": {
   "files": {},
@@ -8142,7 +8142,7 @@
    "src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_currency.py": "b952cec9582bb897d38f6a3cfa1b6a8664fdaea2",
    "src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_home.py": "db0c5ed2ebb0a8aa26c15765c61720e87f6790ab",
    "src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_index.py": "429599d1a6edc307ab130ddeace2ce398ea582aa",
-   "src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_matches_the_ci_merge_gate.py": "04884c524b5293be9d48ae6243092cab11ee85e8",
+   "src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_matches_the_ci_merge_gate.py": "0c95b5fef3df0c5b19dd35f335c2e6662c8e289f",
    "src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_retired_names.py": "6c3c509f900feb67bd671d8bc85e684fdd103332",
    "src/shared/packages/pyforge-scribe/tests/unit/conftest.py": "3428e01c0fa5074f18cfd24efb0bff7e1244c272",
    "src/shared/packages/pyforge-scribe/tests/unit/scribe_ticket_tree_fixture.py": "92b0fd896dd43e0ce3f73008ad3d7fe03eaaa510",
@@ -8170,7 +8170,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_team_memory_flag.py": "5f4b137cf3a6079679e9089fd8d3a0ee079c4adf",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "a31ddc86b6c4bf56334477253948f9984402c3c3"
   },
-  "memlog": "54e6643fd98adf8c90a2e175326f3573da4e5e2f"
+  "memlog": "8fc6670cb6bc694c885bd17bbeec8e40a2daa358"
  },
  "steward/python-foundry-cutover": {
   "files": {},

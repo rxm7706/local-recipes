@@ -22,13 +22,25 @@ _REQUIRES_FULL_PREFLIGHT_BEFORE_PUSH = re.compile(
     r"|"
     r"run the full preflight.{0,80}before pushing"
     r"|"
+    r"run the full preflight.{0,40}push"
+    r"|"
+    r"full preflight only after.{0,80}never push"
+    r"|"
+    r"never push between"
+    r"|"
     r"full pr-preflight exit 0"
     r"|"
     r"one full run per review round"
     r"|"
     r"new full run before the push"
     r"|"
-    r"needs a new full run",
+    r"needs a new full run"
+    r"|"
+    r"Detectors receipt check refuses"
+    r"|"
+    r"Detectors job.{0,80}waits"
+    r"|"
+    r"last step waits.{0,80}preflight-full",
     re.IGNORECASE | re.DOTALL,
 )
 
@@ -97,7 +109,7 @@ def test_no_current_record_requires_a_full_preflight_before_a_push() -> None:
         parsed = parse_capture_file(path)
         blob = f"{parsed.description}\n{parsed.text}".replace("`", "")
         if _REQUIRES_FULL_PREFLIGHT_BEFORE_PUSH.search(blob) and not re.search(
-            r"no longer|is optional|not a (merge )?condition|not a requirement",
+            r"no longer|is optional|not a (merge )?condition|not a requirement|optional evidence",
             blob,
             re.IGNORECASE,
         ):
