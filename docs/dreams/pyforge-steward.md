@@ -13902,7 +13902,7 @@ Any harness reads this card. Commands are pixi, git, and `gh`. A harness-specifi
 
 ### Cost and wall clock
 
-- Wave 3 Stories have landed. Closeout is in this PR. Then the operator pauses for performance tests. Wave 4 does not start in that pause.
+- Wave 3 Stories have landed. Closeout is in this PR. Then the operator pauses for performance tests. Wave 4 does not start in that pause. After the profile, Wave 4 starts with Story 248.1.
 - The big saves pay after Wave 5: Marshal Epic 146 fixes the `tickets.py` store lock; Steward Epic 242 gives parallel preflight resources. Until then, extra PRs and extra full preflights are the cost.
 - Combining Stories into one PR from Wave 4 cuts CI waits and merge round trips. It does not raise `--jobs` and does not run two full preflights at once.
 - Builds of disjoint Stories run in parallel. Landings do not.
@@ -13933,3 +13933,11 @@ This section is only for a Cursor session running Grok. Other harnesses skip it.
 - Do not start another harness or send this repo to an outside service without the operator's ask.
 
 Owner `spec-pyforge-steward`. No new CAP. The Stories of Epics 241 to 248 stay the delivery.
+
+## 2026-12-31 — Story 248.1 is the first step of Wave 4, after the profile
+
+The operator ruled on 2026-12-31: "give it a later wave after the profile - even if its the first step of wave 4 after the profile - i am fine with it - but I dont want the board which relies on waves - to be missing work".
+
+Story 248.1, deferred from Wave 3 as former Story 241.5, is the first step of Wave 4. Wave 4 does not start until the operator's performance tests and the preflight profile replay. Then the operator rules keep or drop. If kept, 248.1 is built. If dropped, Epic 248 is dropped with it. STEWRD-CAP-218 stays `(ready)` until 248.1 is done or dropped. Epic 245 follows 248.1 in Wave 4. The board that relies on waves names Story 248.1.
+
+Owner `spec-pyforge-steward`. No new CAP.
