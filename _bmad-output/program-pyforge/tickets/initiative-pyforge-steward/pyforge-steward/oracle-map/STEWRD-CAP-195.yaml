@@ -3,6 +3,8 @@ proof:
 - live-tree
 tests:
 - unit/test_bmad_v7_fold.py
+- meta/test_cap_citations.py
+- meta/test_guild_covers_name_enforcing_work.py
 notes: 'Stories 164.4 and 164.10 (done on the execution branch): the fold script `scripts/bmad_v7_fold.py`,
   its check `scripts/bmad_v7_fold_check.py` and its guild step `scripts/bmad_v7_fold_guild.py`
   write each initiative''s requirement lines under their prefixes and the id map `docs/foundry/capability-id-map.yaml`;

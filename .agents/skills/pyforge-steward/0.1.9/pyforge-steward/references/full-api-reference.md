@@ -22,11 +22,11 @@ components still act through the CLI (see Usage).
 ### `src/pyforge/steward/ci.py`
 
 - `class CiDeps` — dataclass of the duty's seams: `root: Path`, `runner: SubprocessRunner`, `repo: str`, `flag_on`, `now`, `registry_path: Path | None`. [AST:src/pyforge/steward/ci.py:L57]
-- `def run_status(deps: CiDeps, *, json_out: bool) -> DutyResult` — the `ci status` verb. [AST:src/pyforge/steward/ci.py:L918]
-- `def run_vars(deps: CiDeps, *, refresh: bool) -> DutyResult` — the `ci vars` verb. [AST:src/pyforge/steward/ci.py:L991]
-- `def run_pause(deps: CiDeps, *, target: str, reason: str, review_by: str, yes: bool, remove_merge_gate: bool) -> DutyResult` — the `ci pause` verb. [AST:src/pyforge/steward/ci.py:L1180]
-- `def run_resume(deps: CiDeps, *, target: str, yes: bool) -> DutyResult` — the `ci resume` verb. [AST:src/pyforge/steward/ci.py:L1297]
-- `class CiDuty` — `name = "ci"`; `run(ns)` dispatches on `ns.ci_verb` to the four functions above. [AST:src/pyforge/steward/ci.py:L1402]
+- `def run_status(deps: CiDeps, *, json_out: bool) -> DutyResult` — the `ci status` verb. [AST:src/pyforge/steward/ci.py:L925]
+- `def run_vars(deps: CiDeps, *, refresh: bool) -> DutyResult` — the `ci vars` verb. [AST:src/pyforge/steward/ci.py:L998]
+- `def run_pause(deps: CiDeps, *, target: str, reason: str, review_by: str, yes: bool, remove_merge_gate: bool) -> DutyResult` — the `ci pause` verb. [AST:src/pyforge/steward/ci.py:L1187]
+- `def run_resume(deps: CiDeps, *, target: str, yes: bool) -> DutyResult` — the `ci resume` verb. [AST:src/pyforge/steward/ci.py:L1304]
+- `class CiDuty` — `name = "ci"`; `run(ns)` dispatches on `ns.ci_verb` to the four functions above. [AST:src/pyforge/steward/ci.py:L1409]
 
 ### `src/pyforge/steward/cutover.py`
 

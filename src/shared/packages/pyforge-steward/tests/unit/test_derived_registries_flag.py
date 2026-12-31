@@ -18,7 +18,18 @@ from pyforge.testing_kit.flags import flag_states
 
 from pyforge.steward.capability_registries import FLAG, ledger_decision_path
 from pyforge.steward.cutover_ledger import append
-from pyforge.steward.shared_registries import ci_surface_path, write_ci_surface
+from pyforge.steward.shared_registries import (
+    PIXI_DERIVED_PAGES,
+    budget_decision_path,
+    ci_surface_path,
+    derived_oracle_rows,
+    oracle_decision_path,
+    pixi_task_edit_paths,
+    refresh_pixi_derived_pages,
+    write_budget_row,
+    write_ci_surface,
+    write_oracle_decision,
+)
 
 _FLAG = "pyforge.steward.derived_registries"
 
@@ -151,3 +162,116 @@ def test_a_ci_job_edit_follows_the_derived_registries_flag(
     else:
         assert not split.exists()
         assert assembled.is_file()
+
+
+def _stub_pixi_generators(root: Path) -> None:
+    scripts = root / "scripts"
+    scripts.mkdir(parents=True, exist_ok=True)
+    (scripts / "docs_pixi_tasks.py").write_text(
+        "from pathlib import Path\n"
+        "Path('docs/how-to/pixi-tasks.md').write_text('regenerated pixi-tasks\\n', encoding='utf-8')\n",
+        encoding="utf-8",
+    )
+    (scripts / "docs_environments.py").write_text(
+        "from pathlib import Path\n"
+        "Path('docs/reference/environments.md').write_text('regenerated environments\\n', encoding='utf-8')\n",
+        encoding="utf-8",
+    )
+    (scripts / "pixi_env_matrix.py").write_text(
+        "from pathlib import Path\n"
+        "Path('docs/dreams/pyforge-unifying-strategy.md').write_text('regenerated matrix\\n', encoding='utf-8')\n",
+        encoding="utf-8",
+    )
+
+
+@flag_states(_FLAG)
+def test_a_pixi_task_edit_follows_the_derived_registries_flag(
+    flag_provider: dict[str, bool], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(
+        "pyforge.core.flags.read_boolean",
+        lambda key, default=False, **_: flag_provider[key] if key == _FLAG else default,
+    )
+    _write(tmp_path, "pixi.toml", '[feature.guild-tasks.tasks.demo]\ndescription = "one"\ncmd = "true"\n')
+    for rel in PIXI_DERIVED_PAGES:
+        _write(tmp_path, rel, f"generated from pixi.toml: {rel}\n")
+    _stub_pixi_generators(tmp_path)
+    before = {rel: (tmp_path / rel).read_bytes() for rel in PIXI_DERIVED_PAGES}
+    (tmp_path / "pixi.toml").write_text(
+        '[feature.guild-tasks.tasks.demo]\ndescription = "two"\ncmd = "true"\n',
+        encoding="utf-8",
+    )
+    ran = refresh_pixi_derived_pages(tmp_path)
+    changed = pixi_task_edit_paths(tmp_path)
+    if flag_provider[_FLAG]:
+        assert ran == ()
+        assert changed == ("pixi.toml",)
+        for rel in PIXI_DERIVED_PAGES:
+            assert (tmp_path / rel).read_bytes() == before[rel]
+    else:
+        assert set(ran) == set(PIXI_DERIVED_PAGES)
+        assert "pixi.toml" in changed
+        for rel in PIXI_DERIVED_PAGES:
+            assert rel in changed
+            assert (tmp_path / rel).read_bytes() != before[rel]
+
+
+@flag_states(_FLAG)
+def test_an_oracle_write_follows_the_derived_registries_flag(
+    flag_provider: dict[str, bool], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(
+        "pyforge.core.flags.read_boolean",
+        lambda key, default=False, **_: flag_provider[key] if key == _FLAG else default,
+    )
+    assembled = tmp_path.joinpath(
+        "_bmad-output",
+        "program-pyforge",
+        "tickets",
+        "initiative-pyforge-steward",
+        "pyforge-steward",
+        "oracle-map.md",
+    )
+    assembled.parent.mkdir(parents=True)
+    assembled.write_text(
+        "## Capabilities\n\n| Capability | Source modules | Proof | Tests | Notes |\n"
+        "|---|---|---|---|---|\n| STEWRD-CAP-1 | `keys.py` | package | `unit/test_keys_list.py` | |\n",
+        encoding="utf-8",
+    )
+    tests = tmp_path / "src" / "shared" / "packages" / "pyforge-steward" / "tests" / "unit"
+    tests.mkdir(parents=True)
+    (tests / "test_keys_list.py").write_text('"""STEWRD-CAP-1: keys list."""\n', encoding="utf-8")
+    write_oracle_decision(tmp_path, "STEWRD-CAP-1", {"tests": ["unit/test_keys_list.py"], "notes": "held"})
+    split = oracle_decision_path(tmp_path, "STEWRD-CAP-1")
+    if flag_provider[_FLAG]:
+        assert split.is_file()
+        rows = {row["id"]: row for row in derived_oracle_rows(tmp_path)}
+        assert "unit/test_keys_list.py" in rows["STEWRD-CAP-1"]["tests"]
+    else:
+        assert assembled.is_file()
+        assert "unit/test_keys_list.py" in assembled.read_text(encoding="utf-8")
+
+
+@flag_states(_FLAG)
+def test_a_budget_write_follows_the_derived_registries_flag(
+    flag_provider: dict[str, bool], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(
+        "pyforge.core.flags.read_boolean",
+        lambda key, default=False, **_: flag_provider[key] if key == _FLAG else default,
+    )
+    assembled = tmp_path / "docs" / "governance" / "preflight-budgets.toml"
+    assembled.parent.mkdir(parents=True)
+    assembled.write_text(
+        "[defaults]\nsingle_station = 90\nfull = 240\n\n[lanes]\n\n[work]\n",
+        encoding="utf-8",
+    )
+    write_budget_row(tmp_path, "pyforge-steward", "pyforge-steward-test@pyforge-steward", 10, 12)
+    split = budget_decision_path(tmp_path, "pyforge-steward")
+    if flag_provider[_FLAG]:
+        assert split.is_file()
+        assert assembled.is_file()
+    else:
+        assert not split.exists()
+        assert assembled.is_file()
+        assert "pyforge-steward-test@pyforge-steward" in assembled.read_text(encoding="utf-8")

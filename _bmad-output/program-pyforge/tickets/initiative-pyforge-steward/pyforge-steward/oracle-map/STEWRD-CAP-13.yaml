@@ -7,5 +7,7 @@ proof:
 tests:
 - unit/test_upgrade_prove_landed.py
 - unit/test_upgrade_prove_landed_v7_tree.py
+- unit/test_upgrade_native_path_spot_checks.py
+- meta/test_oracle_map.py
 notes: ''
 id: STEWRD-CAP-13

@@ -37,6 +37,23 @@ from pyforge.steward.estate_reconcile import (
 pytestmark = pytest.mark.live_tree
 
 flag_provider = make_flag_provider_fixture()
+_DERIVED_FLAG = "pyforge.steward.derived_registries"
+
+
+@pytest.fixture(autouse=True)
+def _derived_registries_off_unless_marked(monkeypatch: pytest.MonkeyPatch, request: pytest.FixtureRequest) -> None:
+    """Existing reconcile cases keep the shared generated pages; Story 243.2 ON cases opt in."""
+    if request.node.name == "test_reconcile_leaves_pixi_pages_and_the_env_matrix_on_demand":
+        monkeypatch.setattr(
+            "pyforge.core.flags.read_boolean",
+            lambda key, default=False, **_: True if key == _DERIVED_FLAG else default,
+        )
+        return
+    monkeypatch.setattr(
+        "pyforge.core.flags.read_boolean",
+        lambda key, default=False, **_: False if key == _DERIVED_FLAG else default,
+    )
+
 
 # tests/unit -> tests -> pyforge-steward -> packages -> shared -> src -> repo root
 REPO_ROOT = Path(__file__).resolve().parents[6]
@@ -874,3 +891,21 @@ def test_an_uncaught_error_in_the_suite_generator_keeps_its_last_line(tmp_path: 
 
     assert result.summary.splitlines()[0].endswith("(non-zero exit): KeyError: 'holds'")
     assert step["output_tail"] == "KeyError: 'holds'"
+
+
+def test_reconcile_leaves_pixi_pages_and_the_env_matrix_on_demand(tmp_path: Path) -> None:
+    root = _root(tmp_path)
+    runner = RecordingRunner()
+    result = run_reconcile(_deps(root, runner))
+    assert result.ok
+    joined = [" ".join(step["argv"]) for step in result.details["reconcile"]["generators"]]
+    assert not any("docs_pixi_tasks.py" in line for line in joined)
+    assert not any("docs_environments.py" in line for line in joined)
+    assert not any("pixi_env_matrix.py" in line for line in joined)
+    checks = [check["name"] for check in result.details["reconcile"]["checks"]]
+    assert "pixi-env-matrix-check" not in checks
+    gens = _build_generators({"moves": []}, root)
+    labels = [label for label, _argv, _out in gens]
+    assert "docs-pixi-tasks" not in labels
+    assert "docs-environments" not in labels
+    assert "env-matrix" not in labels

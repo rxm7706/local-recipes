@@ -6,5 +6,6 @@ proof:
 tests:
 - unit/test_dashboard_middleware.py
 - unit/test_dashboard_declarations.py
+- unit/test_dashboard_isolation_proof.py
 notes: ''
 id: STEWRD-CAP-109

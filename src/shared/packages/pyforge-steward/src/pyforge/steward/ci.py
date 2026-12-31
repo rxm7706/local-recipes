@@ -116,7 +116,14 @@ def _load_registry(deps: CiDeps) -> dict[str, Any]:
         sys.path.insert(0, str(scripts))
     from _ci_surface_gates_lib import REGISTRY_REL, load_registry  # noqa: PLC0415
 
-    path = deps.registry_path or (deps.root / REGISTRY_REL)
+    if deps.registry_path is not None:
+        return load_registry(deps.registry_path)
+    from pyforge.steward.shared_registries import load_ci_surfaces
+
+    loaded = load_ci_surfaces(deps.root)
+    if loaded:
+        return loaded
+    path = deps.root / REGISTRY_REL
     return load_registry(path)
 
 

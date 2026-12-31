@@ -14,11 +14,15 @@ import pytest
 import yaml
 
 from pyforge.steward.shared_registries import (
+    _ids_in,
+    _tables,
+    _tokens,
     budget_decision_dir,
     ci_surface_dir,
     contract_decision_dir,
     derived_oracle_rows,
     oracle_decision_dir,
+    oracle_guard_text,
 )
 
 pytestmark = pytest.mark.live_tree
@@ -49,15 +53,26 @@ def _repo_root() -> Path:
     raise AssertionError("could not locate the repository root")
 
 
+def _assembled_oracle_by_capability(text: str) -> dict[str, list[str]]:
+    assembled: dict[str, list[str]] = {}
+    tables = _tables(text)
+    for section in ("Capabilities", "Capabilities of other Specs this package realizes"):
+        for cells in tables.get(section, []):
+            tests = _tokens(cells.get("Tests") or "")
+            for cap_id in _ids_in(cells.get("Capability") or ""):
+                assembled[cap_id] = tests
+    return assembled
+
+
 def test_the_oracle_map_matches_the_rows_derived_from_test_metadata() -> None:
     root = _repo_root()
     derived = {row["id"]: row for row in derived_oracle_rows(root)}
     assert derived
     folder = oracle_decision_dir(root)
     assert folder.is_dir()
-    assembled = (root / ORACLE).read_text(encoding="utf-8")
+    assembled = _assembled_oracle_by_capability((root / ORACLE).read_text(encoding="utf-8"))
     missing = []
-    unnamed = []
+    mismatched = []
     for cap_id, row in sorted(derived.items()):
         path = folder / f"{cap_id}.yaml"
         if not path.is_file():
@@ -65,14 +80,28 @@ def test_the_oracle_map_matches_the_rows_derived_from_test_metadata() -> None:
             continue
         held = yaml.safe_load(path.read_text(encoding="utf-8"))
         assert held["id"] == cap_id
-        for test in held.get("tests") or []:
-            if test not in assembled:
-                unnamed.append(f"{cap_id} {test}")
-        for test in row["tests"]:
-            if test not in assembled:
-                unnamed.append(f"{cap_id} derived {test}")
+        derived_tests = list(row["tests"])
+        yaml_tests = list(held.get("tests") or [])
+        assembled_tests = list(assembled.get(cap_id) or [])
+        if yaml_tests != derived_tests:
+            mismatched.append(f"{cap_id} yaml {yaml_tests} != derived {derived_tests}")
+        if assembled_tests != derived_tests:
+            mismatched.append(f"{cap_id} assembled {assembled_tests} != derived {derived_tests}")
     assert missing == []
-    assert unnamed == []
+    assert mismatched == []
+
+
+def test_live_oracle_guards_read_the_derived_record_formats() -> None:
+    root = _repo_root()
+    text = oracle_guard_text(root)
+    derived = {row["id"]: row for row in derived_oracle_rows(root)}
+    assembled = _assembled_oracle_by_capability(text)
+    mismatched = []
+    for cap_id, row in sorted(derived.items()):
+        if list(assembled.get(cap_id) or []) != list(row["tests"]):
+            mismatched.append(cap_id)
+    assert mismatched == []
+    assert "unit/test_workspace_delete_tier3.py" in (assembled.get("STEWRD-CAP-104") or [])
 
 
 def test_each_capability_contract_is_its_own_file() -> None:

@@ -10,5 +10,6 @@ tests:
 - unit/test_workspace_clean_delete.py
 - unit/test_workspace_mypy_caches.py
 - meta/test_workspace_lock_sentinels_are_ignored.py
+- unit/test_workspace_delete_tier3.py
 notes: 'Story 117.24: `start` and `clean` copy the per-environment mypy caches.'
 id: STEWRD-CAP-104

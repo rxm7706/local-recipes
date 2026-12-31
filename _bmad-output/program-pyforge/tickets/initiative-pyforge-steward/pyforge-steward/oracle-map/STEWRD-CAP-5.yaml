@@ -7,6 +7,7 @@ tests:
 - unit/test_session.py
 - meta/test_session_check_entry_points.py
 - meta/test_marp_in_guild_env_story_63_8.py
+- meta/test_guild_environment_stations.py
 notes: The Guild environment itself is `pixi.toml`; its size bound is measured by
   hand.
 id: STEWRD-CAP-5

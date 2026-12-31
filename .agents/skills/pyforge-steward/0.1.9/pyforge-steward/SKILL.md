@@ -288,7 +288,7 @@ remedy and who may run it (`agent` or `operator`).
 `reconcile` → `EstateDuty` [AST:src/pyforge/steward/estate.py:L751].
 
 **CI pause inventory:** `pyforge steward ci status` → `CiDuty`
-[AST:src/pyforge/steward/ci.py:L1402].
+[AST:src/pyforge/steward/ci.py:L1409].
 
 **Deferred lanes:** `pyforge steward preflight verify-deferred` → `PreflightDuty`
 [AST:src/pyforge/steward/preflight_verify.py:L259].

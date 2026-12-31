@@ -3,7 +3,9 @@ sources:
 - cli.py
 proof:
 - package
+- live-tree
 tests:
 - unit/test_upgrade_pin_fan_out.py
+- meta/test_cap_citations.py
 notes: ''
 id: STEWRD-CAP-12

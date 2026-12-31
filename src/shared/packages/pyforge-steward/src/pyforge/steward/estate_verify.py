@@ -196,10 +196,20 @@ def _du_sm_mb(runner: SubprocessRunner, path: Path, cwd: Path) -> int | None:
 def _load_ci_pauses(deps: VerifyDeps) -> dict[str, tuple[str, str]]:
     if deps.pause_overrides is not None:
         return dict(deps.pause_overrides)
-    path = deps.ci_surfaces_path if deps.ci_surfaces_path is not None else deps.root / CI_SURFACES_REL
-    if not path.is_file():
-        return {}
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if deps.ci_surfaces_path is not None:
+        path = deps.ci_surfaces_path
+        if not path.is_file():
+            return {}
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    else:
+        from pyforge.steward.shared_registries import load_ci_surfaces
+
+        data = load_ci_surfaces(deps.root)
+        if not data:
+            path = deps.root / CI_SURFACES_REL
+            if not path.is_file():
+                return {}
+            data = yaml.safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
         return {}
     pauses: dict[str, tuple[str, str]] = {}

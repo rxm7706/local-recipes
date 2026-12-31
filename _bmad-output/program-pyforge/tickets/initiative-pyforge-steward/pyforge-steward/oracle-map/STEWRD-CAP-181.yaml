@@ -3,5 +3,6 @@ proof:
 - live-tree
 tests:
 - meta/test_oracle_map.py
+- meta/test_capability_ledger_live.py
 notes: This companion.
 id: STEWRD-CAP-181
