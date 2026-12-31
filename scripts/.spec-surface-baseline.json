@@ -6647,6 +6647,7 @@
    "src/shared/packages/pyforge-steward/tests/unit/test_budget_show.py": "96ce4521fed3373d4febc52e41ebdf23d2e372b3",
    "src/shared/packages/pyforge-steward/tests/unit/test_capability_registries.py": "03907981a1c3917e093231d91e0eae3c46a9174a",
    "src/shared/packages/pyforge-steward/tests/unit/test_catalog.py": "dbf484a7e3b3d078f7559b4289ecf290898868df",
+   "src/shared/packages/pyforge-steward/tests/unit/test_catalog_versions.py": "3c3fd6ae9e6a71452447ec3673d1f35ed5e8f55d",
    "src/shared/packages/pyforge-steward/tests/unit/test_ci_pause.py": "532cd06384a2c991e7d30515785d23358e457ef7",
    "src/shared/packages/pyforge-steward/tests/unit/test_ci_status.py": "9ec2f0117455d22e8840651907afddd2099efc9b",
    "src/shared/packages/pyforge-steward/tests/unit/test_cli.py": "da72759c1e64266485c235d408558ab621f0b7e6",
@@ -6815,7 +6816,7 @@
    "tests/scripts/test_solve_group_edge_check.py": "4d0702e28addb6aa0b16447395313439bc677408",
    "tests/scripts/test_upstream_todos_check.py": "6ac3e2113d4588742fc8ea3b494956fb2b0ce39b"
   },
-  "memlog": "9083c60f8b6d5276cd2b50834084ca784209090f"
+  "memlog": "0a12fb06bd6c22c91092dc1513efeec0d7c0a502"
  },
  "steward/pyforge-unifying-strategy": {
   "files": {
