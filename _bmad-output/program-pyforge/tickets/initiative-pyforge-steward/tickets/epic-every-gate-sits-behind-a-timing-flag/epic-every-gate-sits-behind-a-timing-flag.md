@@ -42,6 +42,7 @@ The operator turns any gate on or off with one switch read from main.
 - Decision: 2026-12-29 — STEWRD-CAP-222 declares the permanent flag `pyforge.steward.gate_flags`.
 - Decision: 2026-12-29 — the operator asked for epics for every phase and detailed Stories only for the flag groundwork and Phase 1. This epic stays at epic level until its phase is taken up.
 - Decision: 2026-12-29 — this epic waits on Epic 241 for the CI merge gate and the summary checks.
+- Decision: 2026-12-31 — operator ruling: this epic waits on Epic 241 only for the CI merge gate. Story 241.5 is deferred out of Epic 241.
 - Decision: 2026-12-29 — by the phase order of the steward Dream, this epic waits on doctor Epic 96. Its Stories carry the matching needs lines when they are cut.
 - Decision: 2026-12-29 — the operator lands the session-hook patch that protects the protected gate flags.
 - Decision: 2026-12-30 — each gate switch is binary on/off, read from origin/main. GitHub workflow triggers pull_request, push to main and schedule decide when work runs. The five-state timing flag goes.

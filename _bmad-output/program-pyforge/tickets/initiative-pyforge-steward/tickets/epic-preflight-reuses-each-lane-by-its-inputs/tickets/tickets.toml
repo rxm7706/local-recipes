@@ -1,0 +1,13 @@
+next_id = 1
+
+[[entry]]
+id = 1
+type = "story"
+title = "preflight reuses each lane by its inputs"
+description = "Each preflight lane reuses its green result while its inputs are unchanged, and the receipt no longer requires the head to contain the tip of main."
+verify = "reuse: only the lanes whose inputs changed run; flag state: that lane runs"
+covers = ["STEWRD-CAP-218"]
+after = []
+hitl = false
+risk = "high"
+refine = true

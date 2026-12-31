@@ -729,6 +729,7 @@ pyforge-steward, converted from its v6 planning folder.
 - `pyforge-pipeline-workbench`: every release is cut into Stories now (operator ruling 69 of `docs/dreams/pyforge-pipeline-workbench.md`, "All of it - I want to reach a point where the entire product and all releases and planning complete"); that those of the later releases are drafts is the lead session's choice. In the lead session's reading, each release after Run is revisited before any of it is built, and the first Story of that release does it.
 - A `PPLWKB` success names scenarios of the test design and no command, because no code exists. The first Story of an epic names the command and the exit code that prove each success it covers.
 - Where a workbench release Run Story's Description or Verify has changed since commit e39dc15a, no session shall dispatch it before a new approval (ruling 123).
+- Epic 241 closes on Stories 241.1 to 241.4. Epic 242 waits only for the CI merge gate.
 
 ## Boundaries
 
@@ -967,3 +968,4 @@ pyforge-steward, converted from its v6 planning folder.
 - Decision: 2026-12-28 — `pyforge-governed-analytics`: the operator answered the remaining ready-to-build asks at 17:23-17:30. The name and prefix are confirmed; two namespaces with the single-namespace overlay as fallback; no privileged container on CI runners, admission in a client test namespace on a real cluster; IAM issues deployed test identities as CI secrets; feedstock bumps are held; the harness is marshal factory dispatch and the release yes stays held; desktop option A is the default and WSL2 is the only Windows path. GOVANL-REQ-12 is restated.
 - Decision: 2026-12-29 — STEWRD-CAP-218, STEWRD-CAP-219, STEWRD-CAP-220, STEWRD-CAP-221 minted with Epic 241, 242, 243, 244 for the parallel-work effort; the operator selected the recommended option on cards 1 to 22 and A plus C on card 23. The memlog holds the decisions.
 - Decision: 2026-12-29 — STEWRD-CAP-222, STEWRD-CAP-223, STEWRD-CAP-224 minted with Epic 245, 246, 247 for the 12 decisions on gate flags, post-merge work and deferred reviews. The memlog holds the decisions.
+- Decision: 2026-12-31 — operator ruling: defer Story 241.5 out of Epic 241. Epic 241 closes on 241.1 to 241.4. Epic 242 waits on Epic 241 only for the CI merge gate. The memlog holds the decision.

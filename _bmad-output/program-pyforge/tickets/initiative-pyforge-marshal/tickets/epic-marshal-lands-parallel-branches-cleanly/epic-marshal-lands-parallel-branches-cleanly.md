@@ -44,6 +44,7 @@ Two dispatch branches land back to back without manual repair, and main stays gr
 - Decision: 2026-12-29 — MARSHL-CAP-318 declares the permanent flag `pyforge.marshal.sync_command`.
 - Decision: 2026-12-29 — the operator asked for epics for every phase and detailed Stories only for the flag groundwork and Phase 1. This epic stays at epic level until its phase is taken up.
 - Decision: 2026-12-29 — by the phase order of the steward Dream, this epic waits on steward Epic 241, steward Epic 247. Its Stories carry the matching needs lines when they are cut.
+- Decision: 2026-12-31 — operator ruling: this epic waits on steward Epic 241 only for the CI merge gate. Steward Story 241.5 is deferred out of Epic 241.
 - Decision: 2026-12-30 — the done mark stays on the existing landing path. Leftover spec-surface stamp, sweep and reconcile scope is pruned. Marshal's stamping still goes.
 
 Planned scope, to be cut into Stories when the epic is refined:

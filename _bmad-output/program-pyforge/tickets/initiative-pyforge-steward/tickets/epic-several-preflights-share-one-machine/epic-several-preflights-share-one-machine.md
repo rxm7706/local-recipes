@@ -43,6 +43,7 @@ Four full preflights run at once on one machine and all pass.
 - Decision: 2026-12-29 — STEWRD-CAP-219 declares the permanent flag `pyforge.steward.parallel_preflight`.
 - Decision: 2026-12-29 — the operator asked for epics for every phase and detailed Stories only for the flag groundwork and Phase 1. This epic stays at epic level until its phase is taken up.
 - Decision: 2026-12-29 — this epic waits on Epic 241 for the CI merge gate and the per-lane cache.
+- Decision: 2026-12-31 — operator ruling: this epic waits on Epic 241 only for the CI merge gate. The per-lane cache is deferred with Story 241.5.
 
 Planned scope, to be cut into Stories when the epic is refined:
 

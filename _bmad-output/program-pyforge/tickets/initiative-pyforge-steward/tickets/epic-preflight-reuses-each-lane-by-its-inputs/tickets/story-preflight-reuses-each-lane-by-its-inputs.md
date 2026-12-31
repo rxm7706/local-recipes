@@ -1,10 +1,10 @@
 ---
-id: 5
+id: 1
 type: story
 title: "preflight reuses each lane by its inputs"
-parent: epic-ci-holds-the-merge-gate
+parent: epic-preflight-reuses-each-lane-by-its-inputs
 covers: [STEWRD-CAP-218]
-after: [4]
+after: []
 refined: true
 hitl: false
 risk: high
@@ -71,7 +71,7 @@ Verify:
 
 ## References
 
-- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-ci-holds-the-merge-gate/epic-ci-holds-the-merge-gate.md, Requirements
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-preflight-reuses-each-lane-by-its-inputs/epic-preflight-reuses-each-lane-by-its-inputs.md
 - capability — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/capabilities-pyforge-steward/capabilities-pyforge-steward.md, STEWRD-CAP-218
 - dream — docs/dreams/pyforge-steward.md, 2026-12-30
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md, Currency reconciliation — 2026-12-30 (parallel-work amendments)

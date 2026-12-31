@@ -20,7 +20,7 @@ Minted 2026-12-29 from the station Dream's entry of that date, "Planning and bui
 
 ## Outcome
 
-A pull request whose CI checks are green merges without a local full preflight, and a resolved conflict reruns only the preflight lanes it changed.
+A pull request whose CI checks are green merges without a local full preflight.
 
 ## Requirements
 
@@ -34,11 +34,10 @@ A pull request whose CI checks are green merges without a local full preflight, 
 | 241.2 | prove-rows runs in CI behind its flag | STEWRD-CAP-218 |
 | 241.3 | CI enforcement replaces the preflight receipt step | STEWRD-CAP-218 |
 | 241.4 | the pre-push hook honors the local preflight switch | STEWRD-CAP-218 |
-| 241.5 | preflight reuses each lane by its inputs | STEWRD-CAP-218 |
 
 ## Done when
 
-- Stories 241.1 to 241.5 are done, and STEWRD-CAP-218 holds.
+- Stories 241.1 to 241.4 are done, and STEWRD-CAP-218 holds.
 - The operator has applied the ruleset change, and the live rules on main list each summary check.
 - A pull request with no receipt and green CI is mergeable, and one with a planted detector failure is blocked.
 
@@ -62,3 +61,5 @@ A pull request whose CI checks are green merges without a local full preflight, 
 - Decision: 2026-12-29 — the operator applies the ruleset change on GitHub (Story 241.1).
 - Decision: 2026-12-29 — the Stories land with scribe Epic 72 in one Phase 1 pull request.
 - Decision: 2026-12-29 — the operator approved the wording of each Story, and each Story reads refined: true.
+- Decision: 2026-12-31 — operator ruling: defer Story 241.5 and move it out of Epic 241. Epic 241 closes on Stories 241.1 to 241.4. Do not build or amend 241.5 now.
+- Decision: 2026-12-31 — Epic 241 tickets.toml description drops the lane-reuse clause so it matches the epic Outcome.
