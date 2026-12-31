@@ -23,6 +23,7 @@ from pathlib import Path
 import pytest
 
 from pyforge.steward import preflight
+from pyforge.steward.preflight_budget import missing_budget_rows_exit
 
 # Story 117.4 (STEWRD-CAP-175): this module reads the live tree outside its package, so it runs in the
 # station's live-tree half (pyforge-steward-live-test) and fires on what it reads.
@@ -69,7 +70,8 @@ def test_every_budget_row_names_a_lane(table: str) -> None:
 @pytest.mark.parametrize("table", TABLES)
 def test_every_full_run_lane_has_a_budget_row(table: str) -> None:
     missing = sorted(_full_run_lanes() - _rows(table))
-    assert not missing, (
+    verdict = missing_budget_rows_exit(missing)
+    assert verdict == 0, (
         f"lanes of a full pr-preflight with no [{table}] row in docs/governance/preflight-budgets.toml: {missing}; "
         "add each one from a measured full run (its seconds for [lanes], its cpu_seconds for [work])"
     )

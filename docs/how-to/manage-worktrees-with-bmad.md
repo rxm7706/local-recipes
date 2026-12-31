@@ -4,7 +4,7 @@ sources:
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py
   - scripts/worktree_sweep.py
   - scripts/bmad_resolve_config.py
-verified: 2026-12-27
+verified: 2026-12-30
 ---
 
 # How to Manage Worktrees with BMAD
@@ -51,4 +51,4 @@ The sweep is dry-run by default. It classifies every registered worktree (`KEEP`
 
 **Explicit retirement (`--retire <branch>…`).** Retires only the branch names given on the command line (never globs or patterns), with the same manifest-before-delete and archive-twin rules. Ruleset-protected names (`loop/`, `attempt-preserve/`, `gitops/`) and `main` are refused with a finding; use this for operator-approved retirement of other protected prefixes (for example legacy `recover/` or `rescue/` branches) after review.
 
-Per-story loop-home branch retirement remains `marshal retire` (dry-run by default, `--execute` to delete). The sweeper is the permanent home for worktree and remote branch hygiene (2026-10-03 ruling). Scratch worktrees made by steward are archived by default with `steward workspace clean` (a clean worktree that git proves already landed gets a `.landed.txt` note, not a tarball); use `steward workspace clean --delete` to drop gone or proven-landed workspaces without an archive. Either way, `clean` first copies the worktree's mypy caches into the checkout it runs from, for the next `start`; a cache is only ever copied, never shared between worktrees, and a failed copy is reported without stopping the clean.
+Per-story loop-home branch retirement remains `marshal retire` (dry-run by default, `--execute` to delete). The sweeper is the permanent home for worktree and remote branch hygiene (2026-10-03 ruling). Scratch worktrees made by steward are archived by default with `steward workspace clean` (a clean worktree that git proves already landed gets a `.landed.txt` note, not a tarball). While `pyforge.steward.narrowed_gates` is on, `clean` skips an empty worktree directory and a dirty worktree and keeps each record. Use `steward workspace clean --delete` to drop gone or proven-landed workspaces without an archive. Either way, `clean` first copies the worktree's mypy caches into the checkout it runs from, for the next `start`; a cache is only ever copied, never shared between worktrees, and a failed copy is reported without stopping the clean.

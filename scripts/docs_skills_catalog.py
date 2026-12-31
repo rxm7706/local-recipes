@@ -180,12 +180,30 @@ def discover_skills(root: Path) -> list[dict]:
             continue
         name = frontmatter.get("name") or entry.name
         description = _clean(frontmatter.get("description") or "")
+        version = str(frontmatter.get("version") or "").strip()
+        if not version:
+            brief = entry / "skill-brief.yaml"
+            if brief.is_file():
+                import yaml
+
+                try:
+                    data = yaml.safe_load(brief.read_text(encoding="utf-8")) or {}
+                except yaml.YAMLError:
+                    data = {}
+                version = str(data.get("version") or "").strip()
+        if not version:
+            bmod = entry / "bmod.toml"
+            if bmod.is_file():
+                import tomllib
+
+                version = str((tomllib.loads(bmod.read_text(encoding="utf-8")).get("bmod") or {}).get("version") or "")
         skills.append(
             {
                 "dir": entry.name,
                 "name": name,
                 "description": description,
                 "category": _category(entry.name),
+                "version": version or "—",
             }
         )
     return skills
@@ -205,12 +223,13 @@ def render(root: Path, stamp: dict[str, str]) -> str:
         "",
         _INTRO,
         f"{len(skills)} skills ({counts}), as of this render.\n",
-        "| Skill | Category | Description |",
-        "|---|---|---|",
+        "| Skill | Version | Category | Description |",
+        "|---|---|---|---|",
     ]
     for skill in sorted(skills, key=lambda s: s["name"]):
         description = skill["description"].replace("|", "\\|")
-        lines.append(f"| `{skill['name']}` | {skill['category']} | {description} |")
+        version = skill.get("version") or "—"
+        lines.append(f"| `{skill['name']}` | {version} | {skill['category']} | {description} |")
     lines.append("")
 
     return "\n".join(lines).rstrip("\n") + "\n"

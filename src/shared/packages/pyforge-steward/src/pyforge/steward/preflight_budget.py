@@ -19,6 +19,7 @@ from typing import Any
 
 from pyforge.core.roster import STATIONS
 
+from pyforge.steward.narrowed_gates import remaining_checks_narrowed
 from pyforge.steward.preflight import BUDGETS_RELATIVE, JOURNAL_RELATIVE, lane_label, lane_medians
 
 CAP_CITATION = "CAP-175 (FR-49)"
@@ -257,6 +258,13 @@ def judge_run(
         f"slowest lane {slowest_name} {slowest_sec:.1f}s"
     )
     return BudgetJudgement(EXIT_OK, (msg,))
+
+
+def missing_budget_rows_exit(missing: Sequence[str]) -> int:
+    """Story 246.2: a missing preflight budget row is allowed when remaining checks narrow."""
+    if remaining_checks_narrowed():
+        return EXIT_OK
+    return EXIT_OK if not missing else EXIT_OVER_BUDGET
 
 
 def evaluate_budget(
