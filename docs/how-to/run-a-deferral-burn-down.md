@@ -9,7 +9,7 @@ sources:
   - scripts/preflight_receipt_check.py
   - docs/governance/machine-readiness.yaml
   - AGENTS.md
-verified: 2026-12-27
+verified: 2026-12-30
 ---
 
 # How to run a deferral burn-down
@@ -87,7 +87,7 @@ pixi run -e pyforge-guild pyforge steward preflight prove-row <DW-id> --station 
 
 It reverts the fix in a scratch worktree, never in your checkout, and runs the test node in the station's environment, which must be installed (`pixi install --frozen -e pyforge-<station>`). `--station` names the ledger, since row ids repeat across stations. Exit `0` means the row is proved. Exit `1` names the half that failed: a test that passes without the fix, one that fails with it, or one that already passes on `origin/main`. Exit `2` means the row cannot be judged, and the message says why: no test node in its line, or no commit that changed code. A new test may go in a test file that already exists: on `origin/main` it reads `absent`, which counts as not passing. A test under the repository's own `tests/` (such as `tests/scripts/`) runs from the root in `pyforge-guild`. On a branch without `prove-row`, do it by hand: revert the fix's hunks outside the tests, run the test node in the station's environment and see it fail, then restore the hunks and see it pass.
 
-Prove it hunk by hunk too, as the full preflight's blocking lane `preflight-prove-rows` does for every fixed row the branch resolves (steward Stories 157.1 and 157.2, ruling D35):
+The full preflight's blocking lane `preflight-prove-rows` proves every fixed row the branch resolves by reverting that row's whole fix (steward Stories 157.2 and 241.2). `--per-hunk` remains available when a burn-down session wants each judged hunk pinned:
 
 ```bash
 pixi run -e pyforge-guild pyforge steward preflight prove-row <DW-id> --station <station> --per-hunk
@@ -105,7 +105,7 @@ Each judged hunk of the fix (a `.py` file outside tests and planning files, `git
 - Land each row's fix commit, its independent review and the review's follow-ups before any other work on its files: a commit that touches them before the fix commit is judged as its preparation, and one between the fix and a follow-up sits in the follow-up's window. Merge `origin/main` in after the fix commits of the rows whose `.py` files the merge resolves a conflict in.
 - A review follow-up that changes a row's fix re-cites the row in the same commit, its `fixed` line naming a node for each judged hunk; the row's fix-writing commits are then judged as one fix (ruling D64). A test-only follow-up that adds a node re-cites the row too.
 - A node proves only its own row's hunks, so a commit that resolves two rows names, in each, a node for each judged hunk. A source-reading meta-test (one that reads a file's text instead of running its code) is never a row's proof node.
-- The lane lists every `inert` and `not-judged` hunk by path with its `why`, and writes its report under the preflight run's id (`.steward/preflight/prove-rows/<run_id>.json`); the `pyforge/preflight-full` receipt requires the lane green and records the proved rows and the `not-judged` count.
+- The lane writes its report under the preflight run's id (`.steward/preflight/prove-rows/<run_id>.json`); the `pyforge/preflight-full` receipt requires the lane green, or skipped by `pyforge.steward.gate.prove_rows`, and records the proved rows. `--per-hunk` still lists every `inert` and `not-judged` hunk by path with its `why`.
 
 ### 3. Write a resolution line that carries its evidence
 
