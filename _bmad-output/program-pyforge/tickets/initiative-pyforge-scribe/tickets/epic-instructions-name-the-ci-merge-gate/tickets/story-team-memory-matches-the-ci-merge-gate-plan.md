@@ -3,7 +3,7 @@ title: '72.2: team memory matches the CI merge gate'
 type: feature
 ticket: 2
 created: '2026-12-31'
-status: in-review
+status: done
 story: 72-2-team-memory-matches-the-ci-merge-gate
 spec: spec-pyforge-scribe
 difficulty: low

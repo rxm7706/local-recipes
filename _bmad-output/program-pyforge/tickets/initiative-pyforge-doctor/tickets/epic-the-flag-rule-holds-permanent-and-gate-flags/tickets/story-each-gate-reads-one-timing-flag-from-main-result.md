@@ -1,7 +1,7 @@
 ---
 title: "each gate reads one on-or-off switch from main"
 ticket: 4
-status: built
+status: done
 baseline_revision: "6c670e3a2f37ff5f7d310e2f57711427061e1149"
 ---
 
