@@ -62,3 +62,8 @@ protected = true
 name = "prove_rows"
 key = "pyforge.steward.gate.prove_rows"
 protected = false
+
+[[gate]]
+name = "detectors_sweep"
+key = "pyforge.steward.gate.detectors_sweep"
+protected = false

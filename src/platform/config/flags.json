@@ -1994,6 +1994,21 @@
         "on_everywhere": "2026-12-30",
         "cleanup_by": "permanent"
       }
+    },
+    "pyforge.steward.gate.detectors_sweep": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "steward",
+        "story": "241-3-ci-enforcement-replaces-the-preflight-receipt-step",
+        "created": "2026-12-31",
+        "on_everywhere": "2026-12-31",
+        "cleanup_by": "permanent"
+      }
     }
   }
 }

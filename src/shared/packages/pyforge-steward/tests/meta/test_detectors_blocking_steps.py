@@ -1,7 +1,7 @@
 """steward Story 155.1 (operator ruling D1 of 2026-11-29): the Detectors workflow blocks on the citation rule and on hunk
 survival.
 
-``.github/workflows/detectors.yml`` runs the repo-scope sweep as advisory and blocks only on dedicated steps that re-run
+``.github/workflows/detectors.yml`` runs the repo-scope sweep as a blocking step (Story 241.3) and still blocks on dedicated steps that re-run
 one source and let its exit code stand. Ruling D1 adds two of them, in the same shape, after the ``ledger-regression``
 step (ruling 2026-09-14): ``python -m pyforge.doctor.sources deferred-work`` (doctor Story 77.1, the resolution-line
 citation rule) and ``python -m pyforge.doctor.sources hunk-survival --fail-unevaluable`` (doctor Stories 77.2 and
@@ -73,9 +73,9 @@ def test_detectors_blocking_steps_follow_the_ledger_regression_step() -> None:
 def test_detectors_blocking_header_names_ruling_d1_beside_the_two_earlier_rulings() -> None:
     header = _workflow_path().read_text(encoding="utf-8").split("\non:", 1)[0]
 
-    # mason Story 54.1 dropped the Story 12.2 CFE rebuild-guard blocking step, so three
-    # numbered scoped exceptions remain: ledger-regression, ruling D1, and ruling D3.
-    assert "WITH THREE SCOPED" in header  # (4) is ruling D3, the preflight receipt (Story 156.2)
+    # Story 241.3 made the repo-scope sweep blocking and removed the receipt step.
+    assert "BLOCKING SWEEP" in header
+    assert "Story 241.3" in header
     assert "Operator ruling D1 of 2026-11-29" in header
     assert "ruling 2026-09-14" in header
     assert "Story 12.2" not in header

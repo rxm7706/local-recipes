@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: a6c18cfe2bc167a9
+source_fingerprint: 009421c33547c17c
 story_count: 1160
-test_file_count: 225
+test_file_count: 238
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -22,10 +22,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
 - **Stories parsed:** 1160
 - **Epics parsed:** 247
-- **Test files inventoried:** 225 under `src/shared/packages/pyforge-steward/tests/`
+- **Test files inventoried:** 238 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `a6c18cfe2bc167a9`
+- **Source fingerprint:** `009421c33547c17c`
 
 ## Risk Assessment
 
@@ -302,9 +302,11 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/meta/test_cap_citations.py` | meta | 122.3, 122.4, 136.2, 152.1, 165.5, 165.13 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_capability_ledger_live.py` | meta | 121.7, 165.7 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_cfe_regression_net_paths.py` | meta | 164.11 |
+| `src/shared/packages/pyforge-steward/tests/meta/test_ci_enforcement_replaces_receipt.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_ci_twin_coverage.py` | meta | 117.48 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_cutover_case_list.py` | meta | 120.5, 165.7 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_deprecated_build_skills_gone.py` | meta | none observed |
+| `src/shared/packages/pyforge-steward/tests/meta/test_derived_registries_live.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_detectors_blocking_steps.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_detectors_receipt_step.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_exit_codes_match_the_exit_declaration.py` | meta | 142.1 |
@@ -338,6 +340,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/meta/test_pull_request_exempt_surfaces.py` | meta | 117.48 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_release_cadence_runbook.py` | meta | 165.1, 165.5 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_session_check_entry_points.py` | meta | none observed |
+| `src/shared/packages/pyforge-steward/tests/meta/test_shared_registries_live.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_skf_domain_skills.py` | meta | 100.11, 165.10 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_skf_steward_skill.py` | meta | 165.10 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_skill_path_filters.py` | meta | 164.11, 166.5 |
@@ -346,6 +349,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/meta/test_stations_index_boundaries.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_steward_persona.py` | meta | 136.4, 165.10 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_steward_single_flag_tree.py` | meta | none observed |
+| `src/shared/packages/pyforge-steward/tests/meta/test_story_246_2_narrowed_checks_meta.py` | meta | 246.2 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_summary_checks_workflows.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_ticket_script_environments_carry_uv.py` | meta | 164.16, 164.17 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_tracked_mcp_configs.py` | meta | 158.1, 158.2, 158.3, 158.4, 158.5, 165.11, 168.1 |
@@ -362,7 +366,9 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/unit/test_budget_check.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_budget_set.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_budget_show.py` | unit | none observed |
+| `src/shared/packages/pyforge-steward/tests/unit/test_capability_registries.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_catalog.py` | unit | 165.3, 166.5 |
+| `src/shared/packages/pyforge-steward/tests/unit/test_catalog_versions.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_ci_pause.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_ci_status.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_cli.py` | unit | 133.1, 135.1, 152.1 |
@@ -386,6 +392,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/unit/test_deploy_perimeter.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_deploy_profile_plugins.py` | unit | 146.1 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_deploy_static.py` | unit | none observed |
+| `src/shared/packages/pyforge-steward/tests/unit/test_derived_registries.py` | unit | none observed |
+| `src/shared/packages/pyforge-steward/tests/unit/test_derived_registries_flag.py` | unit | none observed |
+| `src/shared/packages/pyforge-steward/tests/unit/test_detectors_sweep_flag.py` | unit | none observed |
+| `src/shared/packages/pyforge-steward/tests/unit/test_detectors_sweep_gate.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_duty_protocol.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_estate.py` | unit | 123.3, 164.2, 166.5 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_estate_realize.py` | unit | 117.14, 165.2, 166.5 |
@@ -450,6 +460,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py` | unit | 117.52, 165.5 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row_plants.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py` | unit | 71.15, 117.49, 169.1 |
+| `src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt_still_posts.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_scope.py` | unit | 169.1 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_scratch.py` | unit | 117.19 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_scratch_root.py` | unit | none observed |
@@ -475,12 +486,14 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/unit/test_revoke_duty.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_session.py` | unit | 123.3, 155.3, 165.3, 165.8, 166.5, 168.2 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_session_machine_baseline.py` | unit | none observed |
+| `src/shared/packages/pyforge-steward/tests/unit/test_shared_registries.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_skill_forge_beside_v7.py` | unit | 164.7, 166.5 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_skill_forge_row.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_skill_forge_writes_the_one_tree.py` | unit | 164.13 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_skill_writers_keep_one_tree.py` | unit | 164.13, 165.1, 165.3, 166.5 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_sprint_ledger_query.py` | unit | 165.5, 166.5 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_steward_names_one_skill_root.py` | unit | 165.5 |
+| `src/shared/packages/pyforge-steward/tests/unit/test_story_246_2_remaining_checks.py` | unit | 246.2 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_story_52_1_consume_sidecar.py` | unit | 52.1, 165.5 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_suite_advance.py` | unit | 124.2, 133.1, 165.5 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_suite_fetchers_fail_open.py` | unit | 165.5 |
@@ -1678,7 +1691,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 243.1 | the capability id map and ledger stop being one shared rewrite | none observed |
 | 243.2 | oracle, pixi pages and CI config stop being one shared rewrite | none observed |
 | 246.1 | duplicate and finished gates go | none observed |
-| 246.2 | remaining checks judge only what they need | none observed |
+| 246.2 | remaining checks judge only what they need | `src/shared/packages/pyforge-steward/tests/meta/test_story_246_2_narrowed_checks_meta.py`, `src/shared/packages/pyforge-steward/tests/unit/test_story_246_2_remaining_checks.py` |
 
 ## Quality Gates
 

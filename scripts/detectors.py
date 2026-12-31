@@ -149,6 +149,35 @@ def _narrowed_gates_on() -> bool:
     value = flag.get("variants", {}).get(variant)
     return bool(value) if isinstance(value, bool) else False
 
+
+def _detector_enabled(name: str) -> bool:
+    """True when this detector's gate switch is on. A missing key reads on.
+
+    Story 241.3: a detector whose switch is ``off`` is listed as skipped and is
+    not run. The key is ``pyforge.<owner>.gate.<name>``, with hyphens in
+    ``name`` read as underscores.
+    """
+    path = ROOT / "src" / "platform" / "config" / "flags.json"
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        flags = payload["flags"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return True
+    if not isinstance(flags, dict):
+        return True
+    wanted = {f".gate.{name}", f".gate.{name.replace('-', '_')}"}
+    for key, flag in flags.items():
+        if not isinstance(key, str) or not any(key.endswith(suffix) for suffix in wanted):
+            continue
+        if not isinstance(flag, dict):
+            return True
+        if flag.get("state") == "DISABLED":
+            return True
+        variant = flag.get("defaultVariant", "on")
+        value = flag.get("variants", {}).get(variant)
+        return not (value is False or variant == "off")
+    return True
+
 # Sentinel for `_declared_scope`: a file matches the `*_check.py`/`check_*.py`
 # glob but explicitly opts out via `DETECTOR = None` -- a residual mutation-only
 # script (Story 6.9 reduced `spec_surface_check.py`/`bmad_drift_check.py` this
@@ -721,7 +750,21 @@ def main() -> int:
     # origins are gone once retired; nothing left on disk to AST-scan), so
     # without this the registry would silently discover fewer detectors
     # rather than reporting them as unknown.
+    skipped = [d for d in selected if not _detector_enabled(d["name"])]
+    selected = [d for d in selected if _detector_enabled(d["name"])]
     results = _run_detectors_and_sources(selected, args.timeout, args.jobs, args.scope)
+    for detector in skipped:
+        results.append(
+            {
+                "name": detector["name"],
+                "path": detector["path"],
+                "status": "skipped",
+                "rc": 0,
+                "secs": 0.0,
+                "summary": "switch off",
+                "output": "",
+            }
+        )
 
     if args.json:
         for r in results:
@@ -733,7 +776,14 @@ def main() -> int:
     else:
         print(f"detectors — scope={args.scope}, {len(results)} selected\n")
         for r in results:
-            mark = {"pass": "✔", "FINDINGS": "✗", "unknown": "?", "unmeasured": "○", "advisory": "△"}[r["status"]]
+            mark = {
+                "pass": "✔",
+                "FINDINGS": "✗",
+                "unknown": "?",
+                "unmeasured": "○",
+                "advisory": "△",
+                "skipped": "–",
+            }[r["status"]]
             print(f"  {mark} {r['name']:22} {r['status']:10} {r['secs']:5.1f}s  {r['summary']}")
         for f in registry_findings:
             print(f"\n  ✗ registry: {f}")
