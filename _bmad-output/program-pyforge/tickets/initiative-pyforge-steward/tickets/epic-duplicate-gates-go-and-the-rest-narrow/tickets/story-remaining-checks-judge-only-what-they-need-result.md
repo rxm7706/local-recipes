@@ -18,7 +18,7 @@ Independent review FAIL on `1bcce4567b` is closed on this build: narrowed citati
 | ID | Implementation (file:line) | Executed Test / Command | Observed Result |
 | --- | --- | --- | --- |
 | STEWRD-CAP-223 fan-out | `.github/workflows/pyforge-station-tests.yml:232` | `tests/meta/test_story_246_2_narrowed_checks_meta.py` `test_a_one_station_change_runs_only_that_station_live_tree_jobs` | pass; steward src edit fires `steward_live` only |
-| STEWRD-CAP-223 citations | `scripts/ad_citation_check.py:606`; `scripts/ad_citation_check.py:676` | meta citation tests for prefixed, bare AD-99999, bare CAP-99999, and added-lines vs whole file; `python scripts/ad_citation_check.py` | pass; planted in-scope defects fail; this branch exit 0 |
+| STEWRD-CAP-223 citations | `scripts/ad_citation_check.py:606`; `scripts/ad_citation_check.py:676` | meta citation tests for prefixed ids, planted unresolved bare architecture and capability ids, and added-lines vs whole file; `python scripts/ad_citation_check.py` | pass; planted in-scope defects fail; this branch exit 0 |
 | STEWRD-CAP-223 clean | `workspace.py:1927` | `unit/test_story_246_2_remaining_checks.py` empty and dirty cases | pass; both skipped |
 | STEWRD-CAP-223 catalogs | `docs/reference/library-llms-full.md`; `catalog_versions.py:73` | `test_catalog_version_cells_are_derived`; `python -m pyforge.steward.catalog_versions` | pass; library cells match derived pixi specs, including a2a-sdk `>=1.4.1` |
 | STEWRD-CAP-223 budget | `preflight_budget.py:263`; `test_preflight_budget_keys.py` | unit keys-check tests with planted missing row, flag on and off | pass; flag on allows the missing row; flag off fails it |

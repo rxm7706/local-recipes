@@ -673,6 +673,24 @@ def _defined_citation_ids() -> tuple[set[int], set[int]]:
     return defined_ads, defined_caps
 
 
+def _in_live_citation_scope(path: pathlib.Path) -> bool:
+    """Live narrowed scan judges the same files the full checker judges: initiative prose and station source."""
+    try:
+        rel = path.resolve().relative_to(ROOT.resolve()).as_posix()
+    except ValueError:
+        return True
+    if "/tests/" in rel or rel.startswith("tests/"):
+        return False
+    if rel.startswith("src/shared/packages/") and "/src/" in rel and rel.endswith(".py"):
+        return True
+    store = planning_store.store_root(ROOT)
+    try:
+        path.resolve().relative_to(store.resolve())
+    except ValueError:
+        return False
+    return path.suffix == ".md"
+
+
 def _scan_added_citations(files: list[pathlib.Path]) -> int:
     try:
         idmap = _read_id_map(ROOT)
@@ -734,11 +752,7 @@ def main() -> int:
     if added is not None and ("--added-only" in sys.argv or _narrowed_gates_on()):
         if "--write-dated-forms" not in sys.argv and "--write-baseline" not in sys.argv:
             if "--added-only" not in sys.argv:
-                added = [
-                    path
-                    for path in added
-                    if "/tests/" not in path.as_posix() and not path.as_posix().startswith("tests/")
-                ]
+                added = [path for path in added if _in_live_citation_scope(path)]
             return _scan_added_citations(added)
     if "--write-dated-forms" in sys.argv:
         try:
