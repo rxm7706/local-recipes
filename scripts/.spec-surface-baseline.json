@@ -492,7 +492,7 @@
    "docs/how-to/antigravity-developer-startup.md": "e62961fc79079fbcab13ac4d3cf671028a8b454e",
    "docs/how-to/bootstrap-a-machine-with-steward.md": "05817b8d5e4a2093177a64979f9c966676caf44d",
    "docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md": "f5d0298051cba9624711c96a26890089b96e3fd6",
-   "docs/how-to/configure-your-coding-agent.md": "a321d4c2001dc445c1f3bb8fff427ea2b2ad3d11",
+   "docs/how-to/configure-your-coding-agent.md": "202f7c80ef9e27e8276b8c864c7059bb220e27c6",
    "docs/how-to/cut-over-to-bmad-v7.md": "253e2e67ac883195a58c8dac4fdfa20edd64f0a0",
    "docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md": "e75c9f0309d94d947391f2ee0fe78f5c8e62c8ab",
    "docs/how-to/detect-concurrent-agent-activity.md": "5bd01d2d644cd607d707ea192e2d787c7fbbbdd8",
@@ -874,7 +874,7 @@
    "tests/scripts/test_record_loss_check.py": "dcbe1b795dd28fe101ebeed44018ed1e756281da",
    "tests/scripts/test_story_covers_check.py": "fb094a3e895a1c61199000b8195a601aedfbdde3"
   },
-  "memlog": "0c844d62c8d90d31d79b0280b45f37519f62162b"
+  "memlog": "bd32e69a48cdfbd6066e5f73d839cade649a96ad"
  },
  "guild/coverage-gate-independence": {
   "files": {
@@ -6113,7 +6113,7 @@
    ".gemini/settings.json": "0e37d00cae3c091c91cd7a53792762eb300fa527",
    ".github/copilot-instructions.md": "1c734ebf7a2acb916f82dcaff31fafebd0d84e17",
    ".vscode/settings.json": "ad2dd74b3c4beb75ce2a8ef0fb422844c65086bd",
-   "AGENTS.md": "f8af6d4d9609e220b6a5bbcfc52ac81179f0739c",
+   "AGENTS.md": "da41164643668901d2bab88161831b49cefea028",
    "CLAUDE.md": "e9b830764a6cf9fc93278da3d26184f33a2161a2",
    "GEMINI.md": "9703386993c1565fc66f9cff8949cb54a2dacab7",
    "archive/docs/intake/sentinel/COMMIT_MSG.txt": "78f3f441533d2c8adb0c530519eb358ee650a23d",
@@ -6190,7 +6190,7 @@
    "src/shared/packages/pyforge-scribe/tests/meta/test_first_portal_slice.py": "1a9037dc90b9e71a62618a850846dbc0b82de36a",
    "src/shared/packages/pyforge-scribe/tests/meta/test_guild_env_membership.py": "50fa5fd770170b5e8c5c42e49a326ee71616bb7d",
    "src/shared/packages/pyforge-scribe/tests/meta/test_harness_projection.py": "47338b007a23838c0e0ef4836a58c997575a0f5a",
-   "src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py": "d76313de2aa505c36eb817055ca8404f4439f96e",
+   "src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py": "b1979cf3f4896860d119e4834b347b7bf21945bb",
    "src/shared/packages/pyforge-scribe/tests/meta/test_live_tree_split.py": "1cb52527da6fb26d9c93b9bfd05203dc53fb12e8",
    "src/shared/packages/pyforge-scribe/tests/meta/test_no_harness_skill_path.py": "61a300389b34910f3837777b0421cff541667bb8",
    "src/shared/packages/pyforge-scribe/tests/meta/test_no_store_path_literals.py": "9b38c04e209b1222be1a3e8e341cce7be1146c34",
@@ -6233,7 +6233,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "259657df6ad6db5a1f629a397ed858f90aac4b9d",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "a31ddc86b6c4bf56334477253948f9984402c3c3"
   },
-  "memlog": "bcc4b27d2dc9f26c0266ad2e08b3de9d16e9554a"
+  "memlog": "a547c579fa533762355bb3cad72ef35f85a5a448"
  },
  "steward/foundry-capability-ledger": {
   "files": {},
@@ -8125,7 +8125,7 @@
    "src/shared/packages/pyforge-scribe/tests/meta/test_first_portal_slice.py": "1a9037dc90b9e71a62618a850846dbc0b82de36a",
    "src/shared/packages/pyforge-scribe/tests/meta/test_guild_env_membership.py": "50fa5fd770170b5e8c5c42e49a326ee71616bb7d",
    "src/shared/packages/pyforge-scribe/tests/meta/test_harness_projection.py": "47338b007a23838c0e0ef4836a58c997575a0f5a",
-   "src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py": "d76313de2aa505c36eb817055ca8404f4439f96e",
+   "src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py": "b1979cf3f4896860d119e4834b347b7bf21945bb",
    "src/shared/packages/pyforge-scribe/tests/meta/test_live_tree_split.py": "1cb52527da6fb26d9c93b9bfd05203dc53fb12e8",
    "src/shared/packages/pyforge-scribe/tests/meta/test_no_harness_skill_path.py": "61a300389b34910f3837777b0421cff541667bb8",
    "src/shared/packages/pyforge-scribe/tests/meta/test_no_store_path_literals.py": "9b38c04e209b1222be1a3e8e341cce7be1146c34",
@@ -8168,7 +8168,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "259657df6ad6db5a1f629a397ed858f90aac4b9d",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "a31ddc86b6c4bf56334477253948f9984402c3c3"
   },
-  "memlog": "6a3d13e6409946cf9f96c5adc439e66276aaf0f5"
+  "memlog": "d738ad6771540eada311d44485bb8613b5bee736"
  },
  "steward/python-foundry-cutover": {
   "files": {},
