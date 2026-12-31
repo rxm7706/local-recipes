@@ -19,12 +19,14 @@ from pyforge.steward.shared_registries import (
     derived_oracle_rows,
     load_budgets,
     load_ci_surfaces,
+    oracle_decision_path,
     pixi_task_edit_paths,
     refresh_assembled_budgets,
     refresh_assembled_ci,
     refresh_pixi_derived_pages,
     write_budget_row,
     write_ci_surface,
+    write_oracle_decision,
 )
 
 _FLAG = "pyforge.steward.derived_registries"
@@ -147,6 +149,38 @@ def test_flag_on_ci_loader_reads_the_per_workflow_files(flag_on: None, tmp_path:
     assert assembled.is_file()
     data = yaml.safe_load(assembled.read_text(encoding="utf-8"))
     assert {row["id"] for row in data["surfaces"]} == {"pages"}
+
+
+def test_flag_off_oracle_write_updates_the_shared_map(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(
+        "pyforge.core.flags.read_boolean",
+        lambda key, default=False, **_: False if key == _FLAG else default,
+    )
+    assembled = tmp_path.joinpath(
+        "_bmad-output",
+        "program-pyforge",
+        "tickets",
+        "initiative-pyforge-steward",
+        "pyforge-steward",
+        "oracle-map.md",
+    )
+    assembled.parent.mkdir(parents=True)
+    assembled.write_text(
+        "## Capabilities\n\n| Capability | Source modules | Proof | Tests | Notes |\n"
+        "|---|---|---|---|---|\n| STEWRD-CAP-1 | `keys.py` | package | `unit/test_keys_list.py` | |\n",
+        encoding="utf-8",
+    )
+    write_oracle_decision(
+        tmp_path,
+        "STEWRD-CAP-1",
+        {"tests": ["unit/test_keys_list.py"], "notes": "held"},
+    )
+    assert not oracle_decision_path(tmp_path, "STEWRD-CAP-1").exists()
+    assert not (assembled.parent / "oracle-map").exists()
+    text = assembled.read_text(encoding="utf-8")
+    assert "held" in text
+    assert "`unit/test_keys_list.py`" in text
+    assert "`keys.py`" in text
 
 
 def test_flag_off_budget_write_keeps_the_shared_file(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

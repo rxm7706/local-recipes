@@ -248,8 +248,11 @@ def test_an_oracle_write_follows_the_derived_registries_flag(
         rows = {row["id"]: row for row in derived_oracle_rows(tmp_path)}
         assert "unit/test_keys_list.py" in rows["STEWRD-CAP-1"]["tests"]
     else:
+        assert not split.exists()
         assert assembled.is_file()
-        assert "unit/test_keys_list.py" in assembled.read_text(encoding="utf-8")
+        text = assembled.read_text(encoding="utf-8")
+        assert "held" in text
+        assert "unit/test_keys_list.py" in text
 
 
 @flag_states(_FLAG)

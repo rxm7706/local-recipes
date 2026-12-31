@@ -412,9 +412,108 @@ def refresh_assembled_oracle(root: Path) -> Path:
     return path
 
 
+def _oracle_field_list(value: Any) -> list[str]:
+    if value is None:
+        return []
+    if isinstance(value, str):
+        return [value] if value else []
+    return [str(item) for item in value]
+
+
+def _rewrite_assembled_oracle_row(root: Path, cap_id: str, fields: Mapping[str, Any]) -> Path:
+    """Update one capability row in the shared oracle-map.md. Flag OFF writes this file only."""
+    path = root / ORACLE_ASSEMBLED
+    original = path.read_text(encoding="utf-8") if path.is_file() else ""
+    sections = {"Capabilities", "Capabilities of other Specs this package realizes"}
+    lines = original.splitlines()
+    heading: str | None = None
+    header: list[str] | None = None
+    found = False
+    out: list[str] = []
+    last_table_index: int | None = None
+    for line in lines:
+        match = _HEADING.match(line)
+        if match:
+            heading, header = match.group(1), None
+            out.append(line)
+            continue
+        if heading in sections and line.lstrip().startswith("|"):
+            cells = _cells(line)
+            if header is None:
+                header = cells
+                out.append(line)
+                continue
+            if all(_SEPARATOR.match(cell) for cell in cells if cell):
+                out.append(line)
+                last_table_index = len(out)
+                continue
+            row = dict(zip(header, cells, strict=False))
+            if cap_id in _ids_in(row.get("Capability") or ""):
+                found = True
+                sources = (
+                    _oracle_field_list(fields["sources"])
+                    if "sources" in fields
+                    else _tokens(row.get("Source modules") or "")
+                )
+                proof = (
+                    _oracle_field_list(fields["proof"])
+                    if "proof" in fields
+                    else [item.strip() for item in (row.get("Proof") or "").split(",") if item.strip()]
+                )
+                tests = _oracle_field_list(fields["tests"]) if "tests" in fields else _tokens(row.get("Tests") or "")
+                notes = str(fields["notes"]) if "notes" in fields else (row.get("Notes") or "")
+                out.append(
+                    "| "
+                    + " | ".join(
+                        [
+                            row.get("Capability") or cap_id,
+                            _tick_cell(sources),
+                            _proof_cell(proof),
+                            _tick_cell(tests),
+                            notes,
+                        ]
+                    )
+                    + " |"
+                )
+                last_table_index = len(out)
+                continue
+            out.append(line)
+            last_table_index = len(out)
+            continue
+        out.append(line)
+    if not found:
+        sources = _oracle_field_list(fields.get("sources"))
+        proof = _oracle_field_list(fields.get("proof"))
+        tests = _oracle_field_list(fields.get("tests"))
+        notes = str(fields.get("notes") or "")
+        new_row = "| " + " | ".join([cap_id, _tick_cell(sources), _proof_cell(proof), _tick_cell(tests), notes]) + " |"
+        if last_table_index is not None:
+            out.insert(last_table_index, new_row)
+        else:
+            if out and out[-1].strip():
+                out.append("")
+            out.extend(
+                [
+                    "## Capabilities",
+                    "",
+                    "| Capability | Source modules | Proof | Tests | Notes |",
+                    "|---|---|---|---|---|",
+                    new_row,
+                ]
+            )
+    rendered = "\n".join(out)
+    if original.endswith("\n") or not original:
+        rendered += "\n"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if rendered != original:
+        atomic_write_text(path, rendered)
+    return path
+
+
 def write_oracle_decision(root: Path, cap_id: str, fields: Mapping[str, Any]) -> Path:
+    """Write one oracle decision. Flag ON: that capability's file. Flag OFF: the shared oracle-map.md only."""
     if not flag_on():
-        return root / ORACLE_ASSEMBLED
+        return _rewrite_assembled_oracle_row(root, cap_id, fields)
     path = oracle_decision_path(root, cap_id)
     held = _load_yaml(path)
     held.update(dict(fields))
