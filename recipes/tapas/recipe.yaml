@@ -1,0 +1,112 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.5.71"
+
+recipe:
+  name: tapas
+  version: ${{ version }}
+
+source:
+  url: https://github.com/nebari-dev/tapas/archive/refs/tags/v${{ version }}.tar.gz
+  sha256: bd7dcfd6226a1053356ad4e1d8a052223baa8194c1dad765b683f3a9899c21ce
+  target_directory: src
+
+build:
+  number: 0
+
+outputs:
+  - package:
+      name: tapas-cli
+    build:
+      skip: win
+      script:
+        env:
+          GOTOOLCHAIN: local
+        content:
+          - cd src
+          - go-licenses save ./cmd/javo --save_path ../library_licenses_javo --ignore github.com/segmentio/asm
+          - go build -v -trimpath -o $PREFIX/bin/javo -ldflags="-s -w -X github.com/nebari-dev/javo/internal/buildinfo.version=v${{ version }}" ./cmd/javo
+    requirements:
+      build:
+        - ${{ compiler("go-nocgo") }}
+        - go-licenses
+    tests:
+      - script:
+          - javo --help
+      - package_contents:
+          bin:
+            - javo
+          strict: true
+    about:
+      summary: Javo server and CLI for Tapas
+      license: Apache-2.0
+      license_file:
+        - src/LICENSE
+        - library_licenses_javo/
+
+  - package:
+      name: tapas-sandbox
+    build:
+      skip: not linux
+      script:
+        env:
+          GOTOOLCHAIN: local
+        content:
+          - cd src
+          - go-licenses save ./cmd/javo-sandbox --save_path ../library_licenses_sandbox
+          - go build -v -trimpath -o $PREFIX/bin/javo-sandbox -ldflags="-s -w" ./cmd/javo-sandbox
+    requirements:
+      build:
+        - ${{ compiler("go-nocgo") }}
+        - go-licenses
+    tests:
+      - script:
+          - test -x "${PREFIX}/bin/javo-sandbox"
+      - package_contents:
+          bin:
+            - javo-sandbox
+          strict: true
+    about:
+      summary: Landlock sandbox helper binary for Tapas
+      license: Apache-2.0
+      license_file:
+        - src/LICENSE
+        - library_licenses_sandbox/
+
+  - package:
+      name: tapas-ui
+    build:
+      noarch: generic
+      script:
+        content:
+          - cd src/ui
+          - corepack enable pnpm
+          - pnpm install --frozen-lockfile --ignore-scripts
+          - pnpm build
+          - mkdir -p "${PREFIX}/share/tapas/ui"
+          - cp -r dist/* "${PREFIX}/share/tapas/ui/"
+    requirements:
+      build:
+        - nodejs 22.*
+    tests:
+      - script:
+          - test -f "${PREFIX}/share/tapas/ui/index.html"
+    about:
+      summary: Web UI static assets for Tapas
+      license: Apache-2.0
+      license_file:
+        - src/LICENSE
+
+about:
+  homepage: https://github.com/nebari-dev/tapas
+  repository: https://github.com/nebari-dev/tapas
+  summary: Tapas (Javo) — governed workspace and agent platform
+  license: Apache-2.0
+  license_file:
+    - src/LICENSE
+
+extra:
+  recipe-maintainers:
+    - rxm7706
