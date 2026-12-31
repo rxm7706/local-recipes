@@ -50,6 +50,28 @@ def _isolate_git_env(monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.delenv(var, raising=False)
 
 
+@pytest.fixture(autouse=True)
+def _cfe_seam_off_for_residual_cli(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Story 54.1: the shipped flag is ON and skips the residual CLI. These
+    tests exercise the OFF fallback, where the finished check still runs."""
+    tree = tmp_path / "cfe-seam-off-flags.json"
+    tree.write_text(
+        json.dumps({
+            "flags": {
+                "pyforge.mason.gate.cfe_seam": {
+                    "state": "ENABLED",
+                    "variants": {"on": True, "off": False},
+                    "defaultVariant": "off",
+                }
+            }
+        }),
+        encoding="utf-8",
+    )
+    monkeypatch.setenv("PYFORGE_FLAGS_PATH", str(tree))
+
+
 def _git(repo: Path, *args: str) -> str:
     result = subprocess.run(
         ["git", *args],

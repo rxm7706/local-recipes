@@ -117,10 +117,40 @@ supported.
 """
 from __future__ import annotations
 
-# Registry declaration — see scripts/detectors.py. `repo`: every input
-# (campaign-state.yaml, git log) is tracked/committed state — nothing
-# runtime-only, so this runs identically in CI and locally.
-DETECTOR = {"scope": "repo"}
+# Story 54.1 (MASON-CAP-39): this finished campaign guard no longer runs in
+# detectors-ci or CI. DETECTOR = None opts the residual CLI out of the
+# registry (scripts/detectors.py).
+DETECTOR = None
+
+# Permanent gate key (MASON-CAP-39). Residual CLI stays callable; detectors-ci
+# no longer runs this check. ON skips the scan; OFF is the fallback and the
+# finished check still runs. Epic 245 later puts mason's seam tests behind it.
+CFE_SEAM_FLAG = "pyforge.mason.gate.cfe_seam"
+
+
+def _cfe_seam_on() -> bool:
+    """True when the residual CLI should skip: the gate is on.
+
+    A missing flag reader is the fallback, so the finished check still runs.
+    """
+    try:
+        from pyforge.core.flags import read_boolean
+    except ImportError:
+        return False
+    return read_boolean(CFE_SEAM_FLAG, True)
+
+
+def _skip_finished_check(as_json: bool) -> int:
+    if as_json:
+        print(json.dumps({
+            "skipped": True,
+            "flag": CFE_SEAM_FLAG,
+            "retros_scanned": None,
+            "findings": [],
+        }))
+    else:
+        print(f"cfe-rebuild-guard-check: skipped — {CFE_SEAM_FLAG} is on")
+    return 0
 
 import argparse
 import importlib.util
@@ -740,6 +770,9 @@ def main() -> int:
                      help="lower bound (exclusive) of the clause-(b) retro scan; "
                           "defaults to the Story-6.1 landing merge (PR #570)")
     args = ap.parse_args()
+
+    if _cfe_seam_on():
+        return _skip_finished_check(args.json)
 
     state = campaign_state(CAMPAIGN_STATE_PATH)
     if state is None:

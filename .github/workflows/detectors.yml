@@ -24,12 +24,10 @@ name: Detectors
 # observation plane yet — see archive/docs/dreams/fidelity-enforcement.md. Their absence
 # here is that gap, surfacing as a deployment constraint.
 #
-# ADVISORY, NOT BLOCKING — operator decision 2026-07-31 — WITH FOUR SCOPED
+# ADVISORY, NOT BLOCKING — operator decision 2026-07-31 — WITH THREE SCOPED
 # EXCEPTIONS, each a dedicated blocking step below whose exit code stands.
-# (1) Story 12.2, pyforge-mason, 2026-08-27: `cfe_rebuild_guard_check`. The
-# CFE-rebuild campaign's re-scope gate named CI enforcement as pre-condition (a)
-# for continuing to slice 2, and SPEC.md's CAP-3 promises a detector that
-# "fails CI". (2) Operator ruling 2026-09-14 (DW-VOCAB-2026-09-14-16): Doctor's
+# mason Story 54.1 removed the finished CFE rebuild guard blocking step.
+# (2) Operator ruling 2026-09-14 (DW-VOCAB-2026-09-14-16): Doctor's
 # durability verdict on Marshal's row — `ledger-regression`. Charter §6 makes
 # Doctor the judge of Marshal so Marshal never grades itself, and §5 assumes
 # the judge's verdict is the one with force; but this sweep was advisory while
@@ -283,17 +281,6 @@ jobs:
             *) echo "::warning title=Detectors::Runner exited ${rc}." ;;
           esac
           exit 0
-
-      # Story 12.2 (pyforge-mason, spec-conda-forge-expert-rebuild CAP-3 /
-      # re-scope pre-condition (a)): cfe_rebuild_guard_check ALONE is blocking.
-      # This deliberately re-runs the one detector after the advisory sweep
-      # (which already surfaced its findings as annotations) and lets its exit
-      # code stand: 0 clean · 1 findings · 2 could-not-run — and 2 must never
-      # read as success, so ANY non-zero reds this job. Scoped on purpose: the
-      # 2026-07-31 advisory posture for every OTHER repo-scope detector is
-      # unchanged (see the header comment above).
-      - name: CFE rebuild guard (blocking — Story 12.2)
-        run: ${{ steps.py.outputs.cmd }} scripts/cfe_rebuild_guard_check.py
 
       # Operator ruling 2026-09-14 (DW-VOCAB-2026-09-14-16, the inverted force
       # ratio): Doctor's durability verdict on Marshal's row is blocking. Same

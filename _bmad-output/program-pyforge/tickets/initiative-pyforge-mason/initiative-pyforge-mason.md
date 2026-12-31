@@ -71,7 +71,7 @@ It's 11pm in a SCIF.
 - MASON-REQ-42 (FR-42): A meta-test, proven by planted violations, shall assert that `pyforge/mason/` holds no CFE gotcha identifier, policy constant, pin table or recipe-format field default. ← MASON-CAP-7
 - MASON-REQ-43 (FR-43): A meta-test shall assert that no module outside `pyforge/mason/cfe.py` references a CFE path or script name. ← MASON-CAP-7
 - MASON-REQ-44 (FR-44): A meta-test shall run every `mason package` and `mason environment` verb with the CFE root unresolvable, allowing exactly one named exception, the `conda-forge` ship target. ← MASON-CAP-7
-- MASON-REQ-45 (FR-45): Mason's implementation commits shall leave CFE's skill, scripts and server file unchanged, except the closing Rule-2 retrospective's one commit. ← MASON-CAP-7
+- MASON-REQ-45 (FR-45): Mason's implementation commits shall leave CFE's skill, scripts and server file unchanged, except the closing Rule-2 retrospective's one commit. *(retired)* ← MASON-CAP-7
 - MASON-REQ-46 (FR-46): A delegation-fidelity test shall match Mason's result for a representative recipe operation against the direct CFE result, skipping when no CFE root resolves. ← MASON-CAP-7
 - MASON-REQ-47 (FR-47): The effort shall close with a Rule-2 retrospective that lands edits to the conda-forge-expert skill and a dated `CHANGELOG.md` entry with a semver bump. ← MASON-CAP-7
 - MASON-REQ-48 (FR-48): Mason shall expose each runtime knob as a flag and an environment variable, resolved flag, environment, default, with no configuration file. ← MASON-CAP-5, MASON-CAP-1, MASON-CAP-36
@@ -202,4 +202,4 @@ It's 11pm in a SCIF.
 - Assumption: `pixi publish`'s documented silence on PyPI reflects an absent feature — not verified against its source.
 - Decision: 2026-12-26 — canonical alignment: the ticket's lines take the ruled names; the memlog holds the decision.
 - Decision: 2026-12-29 — MASON-CAP-39 minted with Epic 54 for the 12 decisions on gate flags, post-merge work and deferred reviews. The memlog holds the decisions.
-- Decision: 2026-12-29 — MASON-REQ-45 retires when Epic 54 lands. The memlog holds the decision.
+- Decision: 2026-12-30 — MASON-REQ-45 retired with mason_cfe_surface_check (mason Story 54.1). The memlog holds the decision.
