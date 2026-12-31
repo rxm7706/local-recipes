@@ -1799,7 +1799,7 @@ after = []
 id = 245
 slug = "epic-every-gate-sits-behind-a-timing-flag"
 title = "Every gate sits behind an on-or-off switch (STEWRD-CAP-222)"
-description = "The operator turns any gate on or off with one switch read from main."
+description = "Wave 4 step 2, after Story 248.1. The operator turns any gate on or off with one switch read from main."
 covers = ["STEWRD-CAP-222"]
 after = [{ epic = 241, needs = "the CI merge gate and the summary checks" }]
 
