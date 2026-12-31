@@ -843,6 +843,9 @@ CARD_ANCHORS: dict[str, tuple[tuple[str, str], ...]] = {
     "the local preflight switch is `PYFORGE_PREFLIGHT=off|touched|full`": (
         ("Pre-PR Pre-flight Checklist", "PYFORGE_PREFLIGHT=off|touched|full"),
     ),
+    "each gate sits behind a binary on/off switch read from `main`": (
+        ("Pre-PR Pre-flight Checklist", "Each gate sits behind a binary on/off switch read from `main`"),
+    ),
     "Run a station's two suites in its own env (`-e pyforge-<station>`)": (
         ("Pre-PR Pre-flight Checklist", "Run both halves of the station's suite"),
         ("Pre-PR Pre-flight Checklist", "-e pyforge-<station>"),
@@ -3282,6 +3285,54 @@ def test_preflight_howto_pages_describe_the_switch_and_the_optional_receipt(rel:
 
 
 def test_agents_md_keeps_the_bmad_context_markers() -> None:
+    text = _agents_md().read_text(encoding="utf-8")
+    assert text.count("<!-- bmad:context -->") == 1
+    assert text.count("<!-- /bmad:context -->") == 1
+
+
+# ---------------------------------------------------------------- Story 72.3: the gate switches
+# SCRIBE-CAP-52: AGENTS.md names each gate's binary on/off switch read from main, and that GitHub
+# workflow triggers decide when work runs. The invariants card and its Cursor projection state the
+# same gate-switch rule. The bmad:context markers stay.
+
+GATE_SWITCH_RULE = "each gate sits behind a binary on/off switch read from `main`"
+WORKFLOW_TRIGGERS_RULE = "GitHub workflow triggers decide when work runs"
+
+
+def test_agents_md_names_the_binary_gate_switch() -> None:
+    from pyforge.scribe.gate_flags import instruction_parity_requires_ci_merge_bar
+
+    if not instruction_parity_requires_ci_merge_bar():
+        return
+    text = _agents_md().read_text(encoding="utf-8")
+    assert GATE_SWITCH_RULE in text.casefold(), f"AGENTS.md must say that {GATE_SWITCH_RULE}"
+
+
+def test_agents_md_names_github_workflow_triggers() -> None:
+    from pyforge.scribe.gate_flags import instruction_parity_requires_ci_merge_bar
+
+    if not instruction_parity_requires_ci_merge_bar():
+        return
+    text = _agents_md().read_text(encoding="utf-8")
+    assert WORKFLOW_TRIGGERS_RULE in text, f"AGENTS.md must say that {WORKFLOW_TRIGGERS_RULE}"
+
+
+def test_invariants_card_and_projection_name_the_same_gate_switch_rule() -> None:
+    from pyforge.scribe.gate_flags import instruction_parity_requires_ci_merge_bar
+
+    if not instruction_parity_requires_ci_merge_bar():
+        return
+    card = _card_text()
+    rule = (_repo_root() / CURSOR_INVARIANTS_RULE).read_text(encoding="utf-8")
+    for label, text in (("card", card), ("projection", rule)):
+        assert GATE_SWITCH_RULE in text.casefold(), f"the {label} must state that {GATE_SWITCH_RULE}"
+
+
+def test_agents_md_keeps_the_bmad_context_markers_for_gate_switches() -> None:
+    from pyforge.scribe.gate_flags import instruction_parity_requires_ci_merge_bar
+
+    if not instruction_parity_requires_ci_merge_bar():
+        return
     text = _agents_md().read_text(encoding="utf-8")
     assert text.count("<!-- bmad:context -->") == 1
     assert text.count("<!-- /bmad:context -->") == 1

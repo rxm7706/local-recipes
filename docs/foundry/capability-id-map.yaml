@@ -9778,7 +9778,7 @@ capabilities:
     ledger: "pyforge-scribe:CAP-52"
     cited_as: ["spec-pyforge-scribe CAP-52", "spec-pyforge-scribe:CAP-52", "pyforge-scribe:CAP-52"]
     handle: "Scribe shall make the instructions and team memory state that CI holds the merge gate and that each gate sits behind one on-or-off switch."
-    marker: "(ready 2026-12-29)"
+    marker: "(shipped 2026-12-31)"
     provenance: ""
   - id: "SCRIBE-CAP-53"
     spec: "pyforge-scribe"
