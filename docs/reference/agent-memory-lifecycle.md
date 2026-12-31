@@ -9,7 +9,7 @@ sources:
   - scripts/pre_push_preflight.sh
   - CLAUDE.md
   - src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_retired_names.py
-verified: 2026-12-28
+verified: 2026-12-29
 ---
 
 # Agent Memory Lifecycle

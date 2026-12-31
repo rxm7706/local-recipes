@@ -471,7 +471,7 @@
  "doctor/pyforge-doctor": {
   "files": {
    "_bmad/custom/bmad-agent-po.toml": "177a0c583ec2d2d2180f533cf0c5167e05df15b1",
-   "docs/MAP.md": "c813b27d6bb6ac018b9b80af73c2f796e99ece7e",
+   "docs/MAP.md": "3823725af8a2bd18573465f4a0f3aa68f492a859",
    "docs/_STYLE_GUIDE.md": "3c9efd460abbbb5ab2666d05c9d711c2174d7cf6",
    "docs/explanation/README.md": "20100245856a54b74eb867eaf8716275976e3c63",
    "docs/explanation/airgap-distribution-contract.md": "535be735ee1e284419b9a80c4455c767777c09a6",
@@ -491,8 +491,8 @@
    "docs/how-to/air-gapped-mirror-setup.md": "9132532d5a6e5de7105a9559a295451884f191bc",
    "docs/how-to/antigravity-developer-startup.md": "e62961fc79079fbcab13ac4d3cf671028a8b454e",
    "docs/how-to/bootstrap-a-machine-with-steward.md": "514adffccea60fa7d1055f4d129483877440f979",
-   "docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md": "652b15b69c4706bd0d8cb80a3f9e41793f046153",
-   "docs/how-to/configure-your-coding-agent.md": "72db84b092c3e13cc23fb4a4e0e3ae9bd418887e",
+   "docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md": "a06daadf0d33719bc7b9a9f2ea01c2094d3256bc",
+   "docs/how-to/configure-your-coding-agent.md": "a321d4c2001dc445c1f3bb8fff427ea2b2ad3d11",
    "docs/how-to/cut-over-to-bmad-v7.md": "5f2f02b166f3b58d2aa92200f0bd4522b783952b",
    "docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md": "92d770b8688bb2e2581b4330266238fbd94c3002",
    "docs/how-to/detect-concurrent-agent-activity.md": "5bd01d2d644cd607d707ea192e2d787c7fbbbdd8",
@@ -503,7 +503,7 @@
    "docs/how-to/feedstock-platform-expansion.md": "8e9e6cfb139bda5a1651152833548783f8cbc419",
    "docs/how-to/github-actions-recipe-ci.md": "b67f58e3d3b1a9732f31118c78550452978c647b",
    "docs/how-to/host-nebari.md": "53cbf7978ce01a8a63f4f8a0a11978f80ce52c0f",
-   "docs/how-to/launch-a-cost-saving-interactive-session.md": "1efd6826c54d0bd45aac35aff3a8ad25da6c31c9",
+   "docs/how-to/launch-a-cost-saving-interactive-session.md": "54bc82a3878f151902c2e382d73719842631ab40",
    "docs/how-to/manage-worktrees-with-bmad.md": "cee0a84ce8999c1cd047eeb0b5364498dbafe058",
    "docs/how-to/manticore-studio.md": "1971fbaacfc6673c1bc9c61214f2b9abe76059b6",
    "docs/how-to/monitor-the-fleet.md": "57aeee429bfd8168084826eb56551605deb42a2a",
@@ -537,7 +537,7 @@
    "docs/how-to/troubleshoot-herald-moments.md": "e4c228166844e5d9751f32b60e11da76629d00e3",
    "docs/how-to/troubleshooting-recipe-builds.md": "1feb7a4b9a92f3333f0758c9e7835fd029628d03",
    "docs/how-to/upgrade-bmad-core.md": "13d7728412d2c9e2c6b1679b222649024419b075",
-   "docs/how-to/use-claude-duet-with-pyforge.md": "3894f467f87c4c0dc7aa9c3880285d1056584454",
+   "docs/how-to/use-claude-duet-with-pyforge.md": "fa63056353494794175dcbaca70fb78002ca1ab6",
    "docs/how-to/use-marshal-in-an-air-gapped-site.md": "a79f9158a3b9c564d8a527e1485aba1d1a7c41b7",
    "docs/how-to/use-steward-duties-that-need-operator-consent.md": "2b44cdfc835d5d07d9537182fee85e87b68be74e",
    "docs/how-to/work-from-a-fresh-clone.md": "b2af43ddfcb6f3d502b0e5ca6902dc3859be2b68",
@@ -872,7 +872,7 @@
    "tests/scripts/test_record_loss_check.py": "dcbe1b795dd28fe101ebeed44018ed1e756281da",
    "tests/scripts/test_story_covers_check.py": "fb094a3e895a1c61199000b8195a601aedfbdde3"
   },
-  "memlog": "c34cae2a7b94c43a96da989915466cda39e43a9e"
+  "memlog": "831ddd56eb83043ec6da9566b9d49334fe3fcadc"
  },
  "guild/coverage-gate-independence": {
   "files": {
@@ -6105,7 +6105,7 @@
    ".github/copilot-instructions.md": "1c734ebf7a2acb916f82dcaff31fafebd0d84e17",
    ".vscode/settings.json": "ad2dd74b3c4beb75ce2a8ef0fb422844c65086bd",
    "AGENTS.md": "1c7d2815fb9fed0cef56c3cefe0bfb5da78e03ae",
-   "CLAUDE.md": "3fff78c4a663eb0f2870e207fefb94e3d3509512",
+   "CLAUDE.md": "e9b830764a6cf9fc93278da3d26184f33a2161a2",
    "GEMINI.md": "9703386993c1565fc66f9cff8949cb54a2dacab7",
    "archive/docs/intake/sentinel/COMMIT_MSG.txt": "78f3f441533d2c8adb0c530519eb358ee650a23d",
    "archive/docs/intake/sentinel/PR_BODY.md": "6146fa6dee292d17b30d19bc8d2652613157629a",
@@ -6133,7 +6133,7 @@
    "archive/docs/intake/sentinel/tokens/tokens.json": "08181761b99e028b10f9b7f8b31b7f942fbc95df",
    "archive/docs/intake/sentinel/tokens/tokens.light.json": "742207bf2a214268be3a6340e11b7a6cc2b8e9cb",
    "archive/docs/intake/sentinel/tokens/tokens.pptx.json": "9caa4c08bcb23dcbc41a7fd0fc1774b83dbbd4c6",
-   "docs/reference/agent-instruction-notes.md": "68609e5a8879f9f87d5ea1886a7047607a88a0d5",
+   "docs/reference/agent-instruction-notes.md": "299761ae7d3e40e6e544b48b7bd0edcae7c59420",
    "docs/reference/agents-md-on-trigger.md": "38bc19a28dcd7e32f7690e4b10206ae4370cf117",
    "scripts/bmad_estate_check.py": "8ed9b52aaa15dddf879eb2f8868cc49459eee778",
    "scripts/claude_instruction_mode_check.py": "3d64d49b07987e11de02da08ad5e79103be64978",
@@ -6223,7 +6223,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "259657df6ad6db5a1f629a397ed858f90aac4b9d",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "a31ddc86b6c4bf56334477253948f9984402c3c3"
   },
-  "memlog": "846f2e2cc893c4dfcb7570f838dc06255cae61ad"
+  "memlog": "c493778ea854c055a576e90c1c98892e8e9c169f"
  },
  "steward/foundry-capability-ledger": {
   "files": {},
