@@ -13861,6 +13861,237 @@ So, for steward:
 - **Every gate sits behind one on-or-off switch.** Epic 245. Its Stories are minted when that wave starts.
 - **Deferrable work runs from workflow triggers.** Epic 247. The done mark stays on the landing path. Its Stories are minted when that wave starts.
 
+Amended 2026-12-31: Story 241.5 left Epic 241 and became Story 248.1, the first step of Wave 4 after the preflight profile. Epic 241 closes on Stories 241.1 to 241.4.
+
 Out of scope: creating a GitHub App or granting its bypass; editing vendored BMAD scripts by hand.
 
 Owner `spec-pyforge-steward` (STEWRD-CAP-218 to STEWRD-CAP-224; Epics 241 to 247).
+
+## 2026-12-31 — The orchestrator operating card
+
+This entry is the harness-neutral operating card for a large parallel initiative. It records how the coordinating session runs this effort, including the adaptations made while Waves 0 to 3 landed. Pieces of it lived in PR descriptions, team memory, and session notes. The operator asked on 2026-12-31: "some of that in the PR descriptions, some is in your memory - and we have made changes and adatped - we should record it all - and keep it in the PR description too.. so that we can utilize this pattern in the future". The operator then named the record: "orchestrator operating card is a good choice for the name of what we are recording !" Asked to write the full card, then a PR after the deferral, the operator answered "yes" and added: "there can be a cursor grok specific section - but we want to write it so that we can use with other models / harnesses - and ideally these become rules or standards for marshal itself to adopt and guide any operator / harness and large initiative".
+
+**The operator's words this effort.** "I want one effort - the goal is to prevent constant merge conflicts when we run things in parallel". "how much more till we complete wave 3, i want to pause at the completion of wave 3 so that I can run some performance tests". "show me the revised board - with the new plan, the PR descrptions need be updated with new plan going forward based ont he standard we adopted". Asked whether the plan is to complete Wave 3, run performance tests, and take the big saves only after Wave 5, the operator answered "yes". Asked whether after the deferral PR, Stories 72.1 and 72.2 can land as one PR, the operator asked to adopt combining Stories into single PRs where possible from Wave 4. The proposed line was: "From Wave 4, land ready Stories in one PR when review PASS, after-deps, and mergeable surfaces all hold; build stays one Story per worktree." The operator answered "yes".
+
+Any harness reads this card. Commands are pixi, git, and `gh`. A harness-specific note sits only in the last section.
+
+### Roles
+
+- The operator rules scope, pauses, and any outward act.
+- The lead coordinates. It does not implement and review the same Story.
+- A builder works one Story in one worktree.
+- A reviewer is a different session. It changes nothing.
+
+### Build
+
+- One agent, one worktree, one Story. Parallel work is two worktrees, not two writers on one tree.
+- Start a worktree with `pixi run -e pyforge-steward pyforge steward workspace start <slug>` from `origin/main`. Do not `git worktree add` by hand. Never commit on the shared checkout.
+- Refresh every effort worktree onto the latest `main` before the next wave of builds. Leave a dirty leftover tree untouched.
+- Write the test first and run it red before the fix.
+- Implementation and review stay separate. A failed review sends the Story back.
+- From Wave 4, ready Stories may share one landing PR. Build stays split.
+- Brief a builder or reviewer with `docs/reference/agent-brief-template.md`. The lead fans work out. A started session starts no further writing session.
+
+### Land
+
+- Merges are serial. One PR lands, required CI goes green, then the next.
+- Create with `gh pr create --repo rxm7706/local-recipes`. Merge with `gh pr merge --merge`, never `--rebase` or `--admin`. Use the marshal subject `Merge <station>/<E-S> into main` for a Story PR.
+- The merge bar is green required CI checks. A full local `pr-preflight` and its `pyforge/preflight-full` receipt are optional local evidence.
+- Until Wave 5 lands, this machine still runs one full local `pr-preflight` at a time, at `--jobs 2`. Raising `--jobs` to 4 does not cut wall time: measured ~406–410 s, and `--jobs 4` times out on the `tickets.py` exclusive lock. Put `TMPDIR` on disk (`~/.cache/pyforge-preflight-tmp`) before a full run. Read every verdict from the exit code, never through a pipe.
+- After a landing, mark the Story `done` through `tickets.py mark`. A result file left at `built` reds `ledger-direction`. If the covering Stories of a capability are done, ship its marker with `scripts/bmad_v7_fold.py --ship`.
+- From Wave 4, combine ready Stories into one PR only when each has independent review PASS, every `after` dep is on `main` or in the same PR, and overlapping paths are memlogs, flags, the spec-surface baseline, or otherwise mergeable. Do not combine a FAIL review, a wait on a Story outside the PR, or conflicting files. One combined PR still takes one independent review of the combined HEAD.
+- A non-recipe PR gets the `maintenance` label.
+
+### Cost and wall clock
+
+- Wave 3 Stories have landed. Closeout is PR #99, https://github.com/rxm7706/local-recipes/pull/99. After it merges, the operator pauses for performance tests. Wave 4 does not start in that pause. After the profile, Wave 4 starts with Story 248.1.
+- The big saves pay after Wave 5: Marshal Epic 146 fixes the `tickets.py` store lock; Steward Epic 242 gives parallel preflight resources. Until then, extra PRs and extra full preflights are the cost.
+- Combining Stories into one PR from Wave 4 cuts CI waits and merge round trips. It does not raise `--jobs` and does not run two full preflights at once.
+- Builds of disjoint Stories run in parallel. Landings do not.
+
+### Board and PR description standard
+
+Every PR of this effort uses the PR #77 layout, updated to the live plan:
+
+1. Summary of this PR
+2. Full plan by waves, with the revised tables
+3. How the work is coordinated, including this card
+4. Board checkpoint: Done / Running / Next / Blocked / Open PRs
+5. Test plan
+
+The lead reports the board after each landing or blocker. A later session reuses this card from the Dream and from the PR body. It does not reconstruct the rules from chat memory.
+
+A pause or checkpoint is the resume record for a new machine, session, agent, or model. After merge, the tracked record is this Dream: the operating card, the Wave 4 assignment, the pause checkpoint, and the Wave 3 closeout board. PR #99, https://github.com/rxm7706/local-recipes/pull/99, carries the same board in GitHub form. PR #77 remains the five-part layout standard; its Wave 3 still lists Story 241.5, so a session that reads only #77 rebuilds a stale board. Live capability markers: `docs/foundry/capability-id-map.yaml`.
+
+### Marshal adoption
+
+Marshal does not author station verdicts. The operator wants this card to become a marshal standard that guides any operator, harness, and large initiative. That adoption is a marshal Dream seed of the same date. It is not built in this entry. Until those Stories land, the lead follows this card by hand.
+
+### Cursor and Grok
+
+This section is only for a Cursor session running Grok. Other harnesses skip it.
+
+- Caveman mode, when the operator turns it on, keeps technical terms and cuts fluff. It does not change a gate.
+- A Cursor subagent is a builder or a reviewer, never both. The lead reads the final report, not the stop notice.
+- Cursor loads `AGENTS.md` and `.agents/memory/MEMORY.md`. Those files do not copy this card. A new session opens this Dream, the 2026-12-31 entries, and PR #99.
+- Do not start another harness or send this repo to an outside service without the operator's ask.
+
+Owner `spec-pyforge-steward`. No new CAP. The Stories of Epics 241 to 248 stay the delivery.
+
+## 2026-12-31 — Story 248.1 is the first step of Wave 4, after the profile
+
+The operator ruled on 2026-12-31: "give it a later wave after the profile - even if its the first step of wave 4 after the profile - i am fine with it - but I dont want the board which relies on waves - to be missing work".
+
+Story 248.1, deferred from Wave 3 as former Story 241.5, is the first step of Wave 4. Wave 4 does not start until the operator's performance tests and the preflight profile replay. Then the operator rules keep or drop. If kept, 248.1 is built. If dropped, Epic 248 is dropped with it. STEWRD-CAP-218 stays `(ready)` until 248.1 is done or dropped. Epic 245 follows 248.1 in Wave 4. The board that relies on waves names Story 248.1.
+
+Owner `spec-pyforge-steward`. No new CAP.
+
+## 2026-12-31 — Wave 3 closeout PR is the pause checkpoint
+
+The operator ruled on 2026-12-31: "the PR body is good - but still not as comprehensive as https://github.com/rxm7706/local-recipes/pull/77  -- since this is a pause and checkpoint - and both me and agents and sessions need to know the big picture, where we paused, the side bar to performance testing and then continue from wave 4 to close out in wave 6 - lets make the PR body and any other saved related information as comprehensive as possible -- and new machine, new session, new agent, new model will rely on what we put into this close out PR.."
+
+The Wave 3 closeout PR is PR #99, https://github.com/rxm7706/local-recipes/pull/99. After it lands, the operator pauses for performance tests. Wave 4 does not start in that pause. After the tests and the Story 248.1 profile, Wave 4 starts with 248.1, then Epic 245, then Wave 5, then Wave 6. A new session reads this Dream's 2026-12-31 entries, including the Wave 3 closeout board, and PR #99. It does not reconstruct the board from chat memory. After merge, GitHub still serves the PR #99 body; the tracked resume record is this Dream.
+
+Owner `spec-pyforge-steward`. No new CAP.
+
+## 2026-12-31 — Wave 3 closeout board
+
+This entry is the tracked resume board for the parallel-work pause. PR #99, https://github.com/rxm7706/local-recipes/pull/99, carries the same board in GitHub form. After that PR merges, a new machine, session, agent, or model reads this entry. Live capability markers: `docs/foundry/capability-id-map.yaml`. Do not reconstruct the board from chat memory or from PR #77 alone.
+
+The effort goal, in the operator's words: "I want one effort - the goal is to prevent constant merge conflicts when we run things in parallel".
+
+Pause order:
+
+1. Land PR #99.
+2. Stop. Do not start Wave 4 in the pause.
+3. Operator runs performance tests.
+4. Replay Story 248.1 on real preflight run pairs, including reuse of green lanes from red runs.
+5. Operator rules keep or drop on 248.1.
+6. Then Wave 4 starts with 248.1, then Epic 245, then Wave 5, then Wave 6 closeout.
+
+## Capability ledger at this checkpoint
+
+Each row names the capability id, the live `shall` line, the marker after PR #99, the wave and epic, and the covering work. Live markers: `docs/foundry/capability-id-map.yaml`. Ship only with `scripts/bmad_v7_fold.py --ship` after every covering Story is `done`.
+
+| Id | What it is | Marker after PR #99 | Wave / epic | Covering work |
+| --- | --- | --- | --- | --- |
+| DOCTOR-CAP-124 | Doctor shall let the flag rule hold permanent flags, several keys per Story and one on-or-off switch per gate. | shipped 2026-12-31 | Waves 1–2 / doctor Epic 96 | doctor 96.1–96.4 done |
+| STEWRD-CAP-220 | Steward shall derive or split each shared registry that unrelated branches rewrite. | shipped 2026-12-31 | Waves 1 and 3 / steward Epic 243 | steward 243.1–243.2 done |
+| STEWRD-CAP-223 | Steward shall remove duplicate and finished gates and narrow the gates that remain. | shipped 2026-12-31 | Waves 1 and 3 / steward Epic 246 | steward 246.1–246.2 done |
+| HERALD-CAP-69 | Herald shall render the roadmap, dossier statuses and deck facts at build time, so no branch commits them. | shipped 2026-12-31 | Waves 1 and 3 / herald Epic 77 | herald 77.1–77.2 done |
+| MASON-CAP-39 | Mason shall drop the finished checks of its commit history against the conda-forge-expert surface and keep its seam tests. | shipped 2026-12-31 | Wave 1 / mason Epic 54 | mason 54.1 done |
+| SCRIBE-CAP-52 | Scribe shall make the instructions and team memory state that CI holds the merge gate and that each gate sits behind one on-or-off switch. | shipped 2026-12-31 | Waves 1 and 3 / scribe Epic 72 | scribe 72.1–72.3 done |
+| STEWRD-CAP-218 | Steward shall hold a pull request's merge gate in CI, with local preflight left to the agent. | ready 2026-12-29 | Waves 1 and 3 landed Epic 241; Wave 4 holds lane reuse | Epic 241 closes on 241.1–241.4. Story 248.1 still covers this CAP and stays backlog until the Wave 4 keep-or-drop ruling. `--ship` refuses while 248.1 is not done. |
+| STEWRD-CAP-222 | Steward shall put every gate behind one on-or-off switch read from the tip of main. | ready 2026-12-29 | Wave 4 / steward Epic 245 | Stories minted when Wave 4 step 2 starts |
+| STEWRD-CAP-219 | Steward shall let several preflights and worktrees run at once on one machine without sharing their resources. | ready 2026-12-29 | Wave 5 / steward Epic 242 | Stories minted when Wave 5 starts |
+| DOCTOR-CAP-122 | Doctor shall narrow its docs checks and run fleet-wide checks after the merge. | ready 2026-12-29 | Wave 5 / doctor Epic 94 | Stories minted when Wave 5 starts |
+| DOCTOR-CAP-123 | Doctor shall keep planning records apart and mint collision-resistant ids without contacting origin. | ready 2026-12-29 | Wave 5 / doctor Epic 95 | Stories minted when Wave 5 starts |
+| DOCTOR-CAP-125 | Doctor shall bring every live capability behind a declared flag. | ready 2026-12-29 | Wave 5 / doctor Epic 97 | Stories minted when Wave 5 starts |
+| MARSHL-CAP-318 | Marshal shall land parallel branches without manual conflict repair and leave main green after the done mark. | ready 2026-12-29 | Wave 5 / marshal Epic 145 | Stories minted when Wave 5 starts |
+| MARSHL-CAP-319 | Marshal shall dispatch independent Stories of one station together under a fleet-wide cap. | ready 2026-12-29 | Wave 5 / marshal Epic 146 | Stories minted when Wave 5 starts |
+| MARSHL-CAP-320 | Marshal shall review protected and high-risk work before merge and let low-risk work use a light review or none. | ready 2026-12-29 | Wave 5 / marshal Epic 147 | Stories minted when Wave 5 starts |
+| SCRIBE-CAP-53 | Scribe shall let parallel worktrees use its database, memory records and recall without conflict. | ready 2026-12-29 | Wave 5 / scribe Epic 73 | Stories minted when Wave 5 starts |
+| STEWRD-CAP-224 | Steward shall run deferrable CI work after the merge and keep the done mark on the landing path. | ready 2026-12-29 | Wave 5 / steward Epic 247 | Stories minted when Wave 5 starts; waits on Epic 245 |
+| STEWRD-CAP-221 | Steward shall keep planning records apart per entry and prove that parallel work lands without manual conflict repair. | ready 2026-12-29 | Wave 6 / steward Epic 244 | Stories minted when Wave 6 starts |
+
+## The full plan by waves
+
+### Wave 0 — planning rewrite (landed, PR #77)
+
+Dreams, capability lines, epics and Stories match the eight 2026-12-30 decisions. Wave 1 Stories were minted and refined. Doctor 96.1 was already done.
+
+### Wave 1 — landed and done
+
+| Story | Title | Depends on | Acceptance | Status |
+| --- | --- | --- | --- | --- |
+| doctor **96.2** | a story declares several flags and no new exemption | 96.1 | One Story may declare several flag keys; new Stories cannot take a retired exemption. | done |
+| doctor **96.3** | flag registry checks derive from the registry | 96.1 | Checks derived from the flag registry replace the hand-kept clock and boolean tables. | done |
+| steward **241.1** | each path-filtered workflow reports one summary check | none (HITL) | Each of the six path-filtered workflows reports one summary check on every pull request. | done |
+| scribe **72.1** | the instructions describe the CI merge gate | none | AGENTS.md, the invariants card and the preflight how-to pages describe the CI merge gate and the local preflight switch. | done |
+| steward **246.1** | duplicate and finished gates go | none (HITL) | Each duplicate or finished steward gate is removed, and no remaining caller still invokes it. | done |
+| steward **243.1** | the capability id map and ledger stop being one shared rewrite | none | Finishing a Story needs no id-map edit, and two capability mints touch different ledger files. | done |
+| mason **54.1** | finished CFE history checks go | none | mason_cfe_surface_check and the CFE rebuild guard no longer run; mason's seam tests still fail on a planted fork. | done |
+| herald **77.1** | a status change commits no generated page | none | A Story status change touches no roadmap file, and the built site shows the new status. | done |
+
+### Wave 2 — landed and done
+
+| Story | Title | Depends on | Acceptance | Status |
+| --- | --- | --- | --- | --- |
+| doctor **96.4** | each gate reads one on-or-off switch from main | 96.2 and 96.3 | A gate registry maps each gate to one binary on/off switch, and one reader returns that switch from main. | done |
+
+### Wave 3 — landed Stories done; 241.5 moved to Wave 4 as 248.1
+
+| Story | Title | Depends on | Acceptance | Status |
+| --- | --- | --- | --- | --- |
+| steward **241.2** | prove-rows runs in CI behind its flag | 241.1 and 96.4 | CI proves each fixed deferred-work row a pull request resolves, behind one binary gate switch. | done |
+| steward **241.3** | CI enforcement replaces the preflight receipt step | 241.2 and 96.4 | The Detectors job fails on a red detector sweep and no longer waits for a preflight receipt. | done |
+| steward **241.4** | the pre-push hook honors the local preflight switch | 241.3 and 96.4 | The pre-push hook runs local preflight as PYFORGE_PREFLIGHT sets it. | done |
+| scribe **72.2** | team memory matches the CI merge gate | 72.1 | Team memory corrects the skip-denial and auto-merge records and records the 2026-12-29 and 2026-12-30 decisions. | done |
+| scribe **72.3** | the instructions name the gate switches | 72.1 and 96.4 | AGENTS.md and the invariants card say that each gate sits behind a binary on/off switch and that workflow triggers decide when work runs. | done |
+| steward **246.2** | remaining checks judge only what they need | 246.1 | Each remaining steward check judges only the change it is meant to judge. | done |
+| steward **243.2** | oracle, pixi pages and CI config stop being one shared rewrite | 243.1 | A pixi task edit changes only pixi.toml, and two unrelated CI job edits touch different registry files. | done |
+| herald **77.2** | dossier facts and live tests follow the derived pages | 77.1 | Retiring a capability needs no dossier edit, and herald's live-tree tests read the derived pages. | done |
+| steward **241.5** → **248.1** | preflight reuses each lane by its inputs | profile, then keep-or-drop | Each preflight lane reuses its green result while its inputs are unchanged. | Wave 4, backlog |
+
+Epic 241 closes on Stories 241.1 to 241.4. Epic 242 waits on Epic 241 only for the CI merge gate.
+
+### Pause — performance tests, then the 248.1 profile
+
+After this PR lands, the operator pauses. Wave 4 does not start in that pause.
+
+The profile must replay Story 248.1 on real run pairs, including reuse of green lanes from red runs. Then the operator rules keep or drop. Do not build or amend 248.1 before that ruling.
+
+### Wave 4 — starts after the pause and the profile
+
+| Step | Work | Depends on | Acceptance |
+| --- | --- | --- | --- |
+| 1 | steward **248.1** / Epic **248** | pause, performance tests, preflight profile | Operator rules keep or drop. If kept, lane reuse lands and 248.1 is built. If dropped, Epic 248 is dropped with it. Then `--ship STEWRD-CAP-218` if every covering Story is done, or after 248.1 no longer covers it. |
+| 2 | steward Epic **245** / STEWRD-CAP-222 | Epic 241 CI merge gate | Every gate sits behind an on-or-off switch. Stories are minted when this step starts. Turning one gate's switch off on main skips that gate; a branch that edits a gate switch does not change the gates that judge it; an agent cannot change a protected gate's switch. |
+
+From Wave 4, ready Stories may share one landing PR. Build stays one Story per worktree.
+
+### Wave 5 — big saves
+
+Stories are minted when this wave starts. The big wall-clock saves pay here: Marshal Epic 146 fixes the `tickets.py` store lock; Steward Epic 242 gives parallel preflight resources. Until Wave 5 lands, this machine still runs one full local `pr-preflight` at a time, at `--jobs 2`. Raising `--jobs` to 4 does not cut wall time: measured ~406–410 s, and `--jobs 4` times out on the `tickets.py` exclusive lock.
+
+| Epic | Capability | Depends on | Acceptance |
+| --- | --- | --- | --- |
+| steward **242** | STEWRD-CAP-219 | Epic 241 CI merge gate | Four concurrent full preflights at --jobs 4 all pass; two platform-ci-local runs proceed at the same time. |
+| doctor **94** | DOCTOR-CAP-122 | doctor Epic 96 gate-flag reader | No spec-surface stamp or chain-currency sweep runs in detectors-ci. |
+| doctor **95** | DOCTOR-CAP-123 | doctor Epic 94 | Two branches that mint ids without contacting origin receive different ids. |
+| doctor **97** | DOCTOR-CAP-125 | doctor Epic 96 permanent flag class | The flag inventory lists a flag for every live capability. Doctor shall bring every live capability behind a declared flag. |
+| marshal **145** | MARSHL-CAP-318 | Epic 241 CI merge gate | Replaying the historical conflicts through the sync command leaves only genuine code conflicts. |
+| marshal **146** | MARSHL-CAP-319 | Epic 241 CI merge gate | Two independent Stories on one station dispatch together. |
+| marshal **147** | MARSHL-CAP-320 | marshal Epic 146 | A low-risk Story in lightweight or off mode merges without a before-merge review; a protected surface is reviewed before merge. |
+| scribe **73** | SCRIBE-CAP-53 | scribe Epic 72 | Two concurrent scribe live suites pass; scribe capture writes only the new record. |
+| steward **247** | STEWRD-CAP-224 | Epic 245 gate switches | The done mark stays on the existing landing path; a failed post-merge item opens exactly one issue. |
+
+### Wave 6 — effort closeout
+
+| Epic | Capability | Depends on | Acceptance |
+| --- | --- | --- | --- |
+| steward **244** | STEWRD-CAP-221 | Epics 242, 243, 246, 247; doctor 95 and 97; marshal 147; herald 77; scribe 73; mason 54 | At least 90% of the conflicted paths of the 35 replayed merges merge cleanly; four branches, two on one station, each mint a capability and a Story, build and merge with no manual conflict resolution and at most one full preflight each; detectors-ci passes on main after every finalize. |
+
+## How to resume after the pause
+
+1. Confirm PR #99 has merged and `origin/main` contains the closeout.
+2. Read this Dream's 2026-12-31 entries: the operating card, the Wave 4 assignment, the pause checkpoint, and this board. Also read PR #99, `AGENTS.md`, `.agents/memory/MEMORY.md`, the steward initiative, Story 248.1, and `docs/foundry/capability-id-map.yaml`.
+3. Wait for the operator's performance-test results. Do not start Wave 4 before that.
+4. Run the 248.1 preflight profile on real run pairs, including reuse of green lanes from red runs.
+5. Ask the operator to rule keep or drop on 248.1. Record the ruling on the steward Dream and the Epic 248 memlog, quoting the operator's words.
+6. If kept, build 248.1 in its own worktree, review in a different session, land, mark `done`, then `--ship STEWRD-CAP-218`.
+7. If dropped, drop Epic 248 through `bmad-agent-po`, take 248.1 off STEWRD-CAP-218 if the ruling says so, then `--ship STEWRD-CAP-218`.
+8. Mint Epic 245 Stories through `bmad-agent-po` and run Wave 4 step 2.
+9. Then Wave 5, then Wave 6. Update this board in every later effort PR.
+
+Do not mark 248.1 `done` in this closeout. Do not ship STEWRD-CAP-218 in this closeout.
+
+## Board checkpoint after closeout lands
+
+- **Done:** Wave 0 planning PR #77. Doctor 96.1. Wave 1–3 landed Stories. PR #99 marks the leftover `built` Stories `done` and ships STEWRD-CAP-220, STEWRD-CAP-223, HERALD-CAP-69, MASON-CAP-39, and DOCTOR-CAP-124. SCRIBE-CAP-52 already shipped with Story 72.3.
+- **Running:** none. The pause is the operator's performance tests.
+- **Next:** operator performance tests. Then the 248.1 profile. Then Wave 4 starting with Story 248.1.
+- **Blocked:** Wave 4 waits on the pause and the profile. STEWRD-CAP-218 stays `(ready)` while 248.1 is backlog. Waves 5–6 wait on earlier waves. Epic 245 Stories are not minted yet. Wave 5 Stories are not minted yet.
+- **Open PRs:** none for this effort after PR #99 merges.
+
+Owner `spec-pyforge-steward`. No new CAP.

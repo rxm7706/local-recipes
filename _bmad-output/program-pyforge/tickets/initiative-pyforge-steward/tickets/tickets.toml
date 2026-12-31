@@ -1799,7 +1799,7 @@ after = []
 id = 245
 slug = "epic-every-gate-sits-behind-a-timing-flag"
 title = "Every gate sits behind an on-or-off switch (STEWRD-CAP-222)"
-description = "The operator turns any gate on or off with one switch read from main."
+description = "Wave 4 step 2, after Story 248.1. The operator turns any gate on or off with one switch read from main."
 covers = ["STEWRD-CAP-222"]
 after = [{ epic = 241, needs = "the CI merge gate and the summary checks" }]
 
@@ -1847,6 +1847,6 @@ after = [{ epic = 242, needs = "parallel preflights" }, { epic = 243, needs = "t
 id = 248
 slug = "epic-preflight-reuses-each-lane-by-its-inputs"
 title = "Preflight reuses each lane by its inputs (STEWRD-CAP-218)"
-description = "A later ruling decides whether lane reuse lands, after the preflight profile replay."
+description = "Wave 4 starts with Story 248.1 after the preflight profile. A keep-or-drop ruling decides whether lane reuse lands."
 covers = ["STEWRD-CAP-218"]
 after = []

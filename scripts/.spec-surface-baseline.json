@@ -512,7 +512,7 @@
    "docs/how-to/one-chain-station-ops.md": "976234836eead4cbaf2074a7b08497ef2adbe5f4",
    "docs/how-to/pause-ci.md": "e34dc351bf7ec7a55944d0d8b9256389beddfef5",
    "docs/how-to/pixi-tasks.md": "fae4da84f065725890ca983f17c2f88c07cea672",
-   "docs/how-to/plan-and-build-a-pyforge-product.md": "145f5a42fa136f1b827e5112a15402c8e328e54f",
+   "docs/how-to/plan-and-build-a-pyforge-product.md": "c60afc8caadb9a1a995192da45b8c12d646c626c",
    "docs/how-to/presentation-deck.md": "b4c96da373f68f4fe2995893c20d0e34b56583fc",
    "docs/how-to/purge-preserved-refs.md": "08859f55c21e4f1c99524070a14212d0c265fc71",
    "docs/how-to/reach-a-station-mcp-endpoint.md": "866fadf84e4029d50c7f60dca573024fdebb81f5",
@@ -874,7 +874,7 @@
    "tests/scripts/test_record_loss_check.py": "dcbe1b795dd28fe101ebeed44018ed1e756281da",
    "tests/scripts/test_story_covers_check.py": "fb094a3e895a1c61199000b8195a601aedfbdde3"
   },
-  "memlog": "bd32e69a48cdfbd6066e5f73d839cade649a96ad"
+  "memlog": "74f43baa93ff091d329bb39642eb4d6d4ef6be2d"
  },
  "guild/coverage-gate-independence": {
   "files": {

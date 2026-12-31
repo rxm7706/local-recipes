@@ -9,7 +9,7 @@ after: []
 risk: high
 refined: true
 surface: [".github/workflows/cfe-regression-net.yml", ".github/workflows/pages.yml", ".github/workflows/pyforge-pip-install.yml", ".github/workflows/pyforge-station-tests.yml", ".github/workflows/marshal-local-recipes-seed-oracle.yml", ".github/workflows/platform-ci.yml", ".github/workflows/detectors.yml", "docs/governance/rulesets/required-checks.json", "src/shared/packages/pyforge-steward/**", "docs/governance/ci-surfaces.yaml", "docs/reference/github-workflows.md", "scripts/pixi_version_registry.py", "tests/scripts/**", "pixi.toml", "docs/how-to/pixi-tasks.md", "src/platform/config/flags.json", "src/platform/config/flag-overlays.json", "scripts/protected_refs_ruleset_check.py", "scripts/_protected_refs_ruleset_lib.py", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/test-architecture.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md", "scripts/preflight_receipt_check.py", "scripts/detectors.py", "docs/governance/machine-readiness.yaml", "src/shared/packages/pyforge-doctor/**", "scripts/pre_push_preflight.sh", ".pre-commit-config.yaml", "docs/governance/preflight-budgets.toml"]
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 
 # CI holds the merge gate, and local preflight is the agent's choice (STEWRD-CAP-218)
@@ -37,7 +37,7 @@ A pull request whose CI checks are green merges without a local full preflight.
 
 ## Done when
 
-- Stories 241.1 to 241.4 are done, and STEWRD-CAP-218 holds.
+- Stories 241.1 to 241.4 are done. Epic 241 closes. STEWRD-CAP-218 stays `(ready)` until Story 248.1 is done or dropped.
 - The operator has applied the ruleset change, and the live rules on main list each summary check.
 - A pull request with no receipt and green CI is mergeable, and one with a planted detector failure is blocked.
 
@@ -63,3 +63,4 @@ A pull request whose CI checks are green merges without a local full preflight.
 - Decision: 2026-12-29 — the operator approved the wording of each Story, and each Story reads refined: true.
 - Decision: 2026-12-31 — operator ruling: defer Story 241.5 and move it out of Epic 241. Epic 241 closes on Stories 241.1 to 241.4. Do not build or amend 241.5 now.
 - Decision: 2026-12-31 — Epic 241 tickets.toml description drops the lane-reuse clause so it matches the epic Outcome.
+- Decision: 2026-12-31 — Epic 241 Done when closes on Stories 241.1 to 241.4. STEWRD-CAP-218 stays ready until Story 248.1 is done or dropped. `--ship` refuses while 248.1 covers that capability.

@@ -15,7 +15,7 @@ updated: 2026-12-30
 
 ## Description
 
-Minted 2026-12-29 from the station Dream's entry of that date, "Every gate sits behind a flag, and work that can wait runs after the merge". Amended 2026-12-30: each gate has a binary on/off switch, and GitHub workflow triggers decide when work runs. CI jobs, detectors, preflight lanes, marshal gates, live tests and hooks have no shared switch.
+Minted 2026-12-29 from the station Dream's entry of that date, "Every gate sits behind a flag, and work that can wait runs after the merge". Amended 2026-12-30: each gate has a binary on/off switch, and GitHub workflow triggers decide when work runs. CI jobs, detectors, preflight lanes, marshal gates, live tests and hooks have no shared switch. This epic is Wave 4 step 2. It follows Story 248.1 after the pause, the preflight profile, and the keep-or-drop ruling.
 
 ## Outcome
 
@@ -46,6 +46,7 @@ The operator turns any gate on or off with one switch read from main.
 - Decision: 2026-12-29 — by the phase order of the steward Dream, this epic waits on doctor Epic 96. Its Stories carry the matching needs lines when they are cut.
 - Decision: 2026-12-29 — the operator lands the session-hook patch that protects the protected gate flags.
 - Decision: 2026-12-30 — each gate switch is binary on/off, read from origin/main. GitHub workflow triggers pull_request, push to main and schedule decide when work runs. The five-state timing flag goes.
+- Decision: 2026-12-31 — operator ruling: Story 248.1 is the first step of Wave 4, after the preflight profile. This epic is Wave 4 step 2 and follows 248.1.
 
 Planned scope, to be cut into Stories when the epic is refined:
 

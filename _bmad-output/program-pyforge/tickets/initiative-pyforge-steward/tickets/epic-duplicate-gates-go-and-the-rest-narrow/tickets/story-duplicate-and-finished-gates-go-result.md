@@ -1,7 +1,7 @@
 ---
 title: "duplicate and finished gates go"
 ticket: 1
-status: built
+status: done
 baseline_revision: "45041437860e5acceffdc44a23aaff646fd696f0"
 ---
 

@@ -73,10 +73,10 @@ Verify:
 
 - parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-preflight-reuses-each-lane-by-its-inputs/epic-preflight-reuses-each-lane-by-its-inputs.md
 - capability — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/capabilities-pyforge-steward/capabilities-pyforge-steward.md, STEWRD-CAP-218
-- dream — docs/dreams/pyforge-steward.md, 2026-12-30
+- dream — docs/dreams/pyforge-steward.md, 2026-12-31
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md, Currency reconciliation — 2026-12-30 (parallel-work amendments)
 
 ## Notes
 
 - Beyond the criteria: a meta-test holds each lane's declared inputs to the paths its tests read.
-- needs: doctor:96.4
+- Decision: 2026-12-31 — doctor Story 96.4 is done. This Story is the first step of Wave 4, after the preflight profile and the keep-or-drop ruling. Do not build or amend it before that ruling.

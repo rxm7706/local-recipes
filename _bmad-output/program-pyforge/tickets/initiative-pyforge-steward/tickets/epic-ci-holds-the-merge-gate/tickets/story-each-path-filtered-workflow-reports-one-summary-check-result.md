@@ -1,7 +1,7 @@
 ---
 title: "each path-filtered workflow reports one summary check"
 ticket: 1
-status: built
+status: done
 interactive: false
 review: none
 baseline_revision: "aefb32e756acb4d51bf758e451b6fe3a418d37d8"
