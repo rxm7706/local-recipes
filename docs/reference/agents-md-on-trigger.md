@@ -455,7 +455,9 @@ Before creating or pushing any PR touching `src/shared/packages/pyforge-<station
    allowlists it.
 2. **The merge bar — Detector & Merge Gate Audit**:
    The merge bar is green required CI checks. The local preflight switch is
-   `PYFORGE_PREFLIGHT=off|touched|full` (`touched` by default). A full run is
+   `PYFORGE_PREFLIGHT=off|touched|full` (`touched` by default). Each gate sits
+   behind a binary on/off switch read from `main`. GitHub workflow triggers
+   decide when work runs. A full run is
    `PYFORGE_PREFLIGHT=full` or `PYFORGE_PREFLIGHT_SCOPE=full pixi run -e pyforge-guild pr-preflight`
    (`pyforge steward preflight verify-deferred` runs the full one too). A green full run and its
    `pyforge/preflight-full` receipt are optional local evidence. `detectors-ci` alone misses the `test-ci`
