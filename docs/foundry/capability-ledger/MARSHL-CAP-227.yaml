@@ -1,0 +1,7 @@
+id: MARSHL-CAP-227
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: No run-state read from a home directory remains in the fleet
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

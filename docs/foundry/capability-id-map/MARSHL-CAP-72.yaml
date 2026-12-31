@@ -1,0 +1,10 @@
+handle: '`project-context.md` drift fix'
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-72
+- spec-pyforge-marshal:CAP-72
+- pyforge-marshal:CAP-72
+- spec-bmad-output-hygiene CAP-6
+ledger: pyforge-marshal:CAP-72
+provenance: spec-bmad-output-hygiene CAP-6
+id: MARSHL-CAP-72

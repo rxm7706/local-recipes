@@ -1,0 +1,10 @@
+handle: a follow-up review a landed story recommends is carried into the deferred-work
+  ledger, never dropped
+marker: (shipped 2026-10-26)
+cited_as:
+- spec-pyforge-marshal CAP-275
+- spec-pyforge-marshal:CAP-275
+- pyforge-marshal:CAP-275
+ledger: pyforge-marshal:CAP-275
+provenance: spec-pyforge-marshal CAP-275
+id: MARSHL-CAP-275

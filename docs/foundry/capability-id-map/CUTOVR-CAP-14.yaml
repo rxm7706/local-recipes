@@ -1,0 +1,10 @@
+handle: The dossier is the cutover's control plane.
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-python-foundry-cutover CAP-14
+- spec-python-foundry-cutover:CAP-14
+- python-foundry-cutover:CAP-14
+- fnd:CAP-14
+ledger: fnd:CAP-14
+provenance: ''
+id: CUTOVR-CAP-14

@@ -1,0 +1,10 @@
+handle: WHEN a repository has no lists, the product shall write a first file that
+  `check` accepts. (E08)
+marker: (ready 2026-12-27)
+cited_as:
+- spec-pyforge-machine-setup CAP-8
+- spec-pyforge-machine-setup:CAP-8
+- pyforge-machine-setup:CAP-8
+ledger: pyforge-machine-setup:CAP-8
+provenance: ''
+id: MCHSTP-CAP-8

@@ -1,0 +1,10 @@
+handle: a resolved row's fix survives the branch, and a test-only row touches only
+  tests
+marker: (shipped 2026-11-30; amended 2026-11-30, Epic 78)
+cited_as:
+- spec-pyforge-doctor CAP-102
+- spec-pyforge-doctor:CAP-102
+- pyforge-doctor:CAP-102
+ledger: pyforge-doctor:CAP-102
+provenance: ''
+id: DOCTOR-CAP-102

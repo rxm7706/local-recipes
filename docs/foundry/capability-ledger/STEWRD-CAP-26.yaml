@@ -1,0 +1,7 @@
+id: STEWRD-CAP-26
+spec: pyforge-steward
+station: pyforge-steward
+heading: Suite metapackage (2026-09-01)
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned

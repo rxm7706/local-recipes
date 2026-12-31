@@ -1,0 +1,7 @@
+id: DOCTOR-CAP-34
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: the intake guard
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

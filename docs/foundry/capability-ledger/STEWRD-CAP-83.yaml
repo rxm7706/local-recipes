@@ -1,0 +1,8 @@
+id: STEWRD-CAP-83
+spec: pyforge-steward
+station: pyforge-steward
+heading: A BYO-external-Redis deployment overlay exists, additive to the self-hosted
+  default
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: A-only
+expiry: steward:121.5

@@ -1,0 +1,9 @@
+handle: a landing never re-dispatches the story it just landed
+marker: (shipped 2026-09-18)
+cited_as:
+- spec-pyforge-marshal CAP-244
+- spec-pyforge-marshal:CAP-244
+- pyforge-marshal:CAP-244
+ledger: pyforge-marshal:CAP-244
+provenance: spec-pyforge-marshal CAP-244
+id: MARSHL-CAP-244

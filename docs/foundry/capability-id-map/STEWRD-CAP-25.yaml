@@ -1,0 +1,10 @@
+handle: Ambient drift, relayed to doctor
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-25
+- spec-pyforge-steward:CAP-25
+- pyforge-steward:CAP-25
+- spec-bmad-suite-channel-product CAP-5
+ledger: pyforge-steward:CAP-25
+provenance: spec-bmad-suite-channel-product CAP-5
+id: STEWRD-CAP-25

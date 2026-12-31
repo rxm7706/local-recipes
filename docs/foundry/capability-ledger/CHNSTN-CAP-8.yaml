@@ -1,0 +1,7 @@
+id: CHNSTN-CAP-8
+spec: one-chain-per-station
+station: governance
+heading: The marshal pilot
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
+mode: rebuild
+state: planned

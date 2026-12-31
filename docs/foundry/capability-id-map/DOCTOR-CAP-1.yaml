@@ -1,0 +1,10 @@
+handle: An operator or Marshal can run `doctor check --env --engines` for a fast,
+  tri-state pre-flight
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-doctor CAP-1
+- spec-pyforge-doctor:CAP-1
+- pyforge-doctor:CAP-1
+ledger: pyforge-doctor:CAP-1
+provenance: spec-pyforge-doctor CAP-1
+id: DOCTOR-CAP-1

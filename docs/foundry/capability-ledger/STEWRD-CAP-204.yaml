@@ -1,0 +1,10 @@
+id: STEWRD-CAP-204
+spec: pyforge-steward
+station: pyforge-steward
+heading: Every session and subagent brief shall follow one checked-in template that
+  pre-assigns ids, bars further sessions and gives each agent its own scratch folder
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned
+note: built 2026-12-19 by steward Story 168.3 (done), on operator rulings (ek) and
+  (er); modes.md rule 10

@@ -1,0 +1,11 @@
+handle: A BYO-external-Redis deployment overlay exists, additive to the self-hosted
+  default
+marker: (shipped 2026-09-11)
+cited_as:
+- spec-pyforge-steward CAP-83
+- spec-pyforge-steward:CAP-83
+- pyforge-steward:CAP-83
+- spec-platform-datastores-consumed-not-self-hosted CAP-3
+ledger: pyforge-steward:CAP-83
+provenance: spec-platform-datastores-consumed-not-self-hosted CAP-3
+id: STEWRD-CAP-83

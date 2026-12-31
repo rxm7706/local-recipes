@@ -1,0 +1,10 @@
+handle: The product shall give users a portal behind corporate sign-in and show operators
+  which packages run in each pod. (E06)
+marker: (ready 2026-12-28)
+cited_as:
+- spec-pyforge-governed-analytics CAP-6
+- spec-pyforge-governed-analytics:CAP-6
+- pyforge-governed-analytics:CAP-6
+ledger: pyforge-governed-analytics:CAP-6
+provenance: ''
+id: GOVANL-CAP-6

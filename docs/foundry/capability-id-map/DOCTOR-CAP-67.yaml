@@ -1,0 +1,10 @@
+handle: every active dependency below its conda-forge latest carries a named reason
+marker: '(retired 2026-11-10: closed one-time campaign)'
+cited_as:
+- spec-pyforge-doctor CAP-67
+- spec-pyforge-doctor:CAP-67
+- pyforge-doctor:CAP-67
+- spec-pixi-candidate-currency CAP-2
+ledger: pyforge-doctor:CAP-67
+provenance: spec-pixi-candidate-currency CAP-2
+id: DOCTOR-CAP-67

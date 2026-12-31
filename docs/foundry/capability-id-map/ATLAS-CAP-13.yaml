@@ -1,0 +1,9 @@
+handle: any manifest becomes one comparable inventory, behind one exit code
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-atlas CAP-13
+- spec-pyforge-atlas:CAP-13
+- pyforge-atlas:CAP-13
+ledger: pyforge-atlas:CAP-13
+provenance: spec-pyforge-atlas CAP-13
+id: ATLAS-CAP-13

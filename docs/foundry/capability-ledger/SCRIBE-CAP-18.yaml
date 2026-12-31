@@ -1,0 +1,7 @@
+id: SCRIBE-CAP-18
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: Session transcripts are a named, bounded compile source
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: rebuild
+state: planned

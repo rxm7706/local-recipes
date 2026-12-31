@@ -1680,6 +1680,21 @@
         "cleanup_by": "2027-02-26"
       }
     },
+    "pyforge.steward.derived_registries": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "steward",
+        "story": "243-1-the-capability-id-map-and-ledger-stop-being-one-shared",
+        "created": "2026-12-30",
+        "on_everywhere": "2026-12-30",
+        "cleanup_by": "permanent"
+      }
+    },
     "pyforge.doctor.permanent_flags": {
       "state": "ENABLED",
       "variants": {

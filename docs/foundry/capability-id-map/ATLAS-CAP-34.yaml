@@ -1,0 +1,10 @@
+handle: A package pulled from Artifactory with no public
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-atlas CAP-34
+- spec-pyforge-atlas:CAP-34
+- pyforge-atlas:CAP-34
+- spec-artifactory-download-intelligence CAP-3
+ledger: pyforge-atlas:CAP-34
+provenance: spec-artifactory-download-intelligence CAP-3
+id: ATLAS-CAP-34

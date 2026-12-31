@@ -1,0 +1,9 @@
+handle: Analytics behind the front door.
+marker: ''
+cited_as:
+- spec-pyforge-unifying-strategy CAP-7
+- spec-pyforge-unifying-strategy:CAP-7
+- pyforge-unifying-strategy:CAP-7
+ledger: pyforge-unifying-strategy:CAP-7
+provenance: ''
+id: UNIFY-CAP-7

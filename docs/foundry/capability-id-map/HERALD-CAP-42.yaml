@@ -1,0 +1,10 @@
+handle: custom shapes + real autofit (→ 15.2, downstream).
+marker: (shipped 2026-08-22)
+cited_as:
+- spec-pyforge-herald CAP-42
+- spec-pyforge-herald:CAP-42
+- pyforge-herald:CAP-42
+- spec-pptx-deck-generation CAP-2
+ledger: pyforge-herald:CAP-42
+provenance: spec-pptx-deck-generation CAP-2
+id: HERALD-CAP-42

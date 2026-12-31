@@ -1,0 +1,10 @@
+handle: Tier-3 attended verification (→ Story 12.7)
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-steward CAP-65
+- spec-pyforge-steward:CAP-65
+- pyforge-steward:CAP-65
+- spec-local-ocp-hybrid-environment CAP-4
+ledger: pyforge-steward:CAP-65
+provenance: spec-local-ocp-hybrid-environment CAP-4
+id: STEWRD-CAP-65

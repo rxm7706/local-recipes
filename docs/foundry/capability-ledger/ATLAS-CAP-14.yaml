@@ -1,0 +1,7 @@
+id: ATLAS-CAP-14
+spec: pyforge-atlas
+station: pyforge-atlas
+heading: new signals ride in additively, with their failure modes fixture-pinned
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
+mode: rebuild
+state: planned

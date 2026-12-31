@@ -1,0 +1,10 @@
+handle: policy re-render as a checked step of the same refresh
+marker: (shipped 2026-10-25)
+cited_as:
+- spec-pyforge-marshal CAP-134
+- spec-pyforge-marshal:CAP-134
+- pyforge-marshal:CAP-134
+- spec-loop-home-fleet-refresh CAP-3
+ledger: pyforge-marshal:CAP-134
+provenance: spec-loop-home-fleet-refresh CAP-3
+id: MARSHL-CAP-134

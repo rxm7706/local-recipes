@@ -1,0 +1,10 @@
+handle: the reset marketplace is a contract on this station
+marker: (shipped 2026-10-29)
+cited_as:
+- spec-pyforge-steward CAP-169
+- spec-pyforge-steward:CAP-169
+- pyforge-steward:CAP-169
+ledger: pyforge-steward:CAP-169
+provenance: spec-pyforge-steward CAP-169 (shipped 2026-10-29); 2026-10-21; extends
+  CAP-117..CAP-123; seed Dream stays archived
+id: STEWRD-CAP-169

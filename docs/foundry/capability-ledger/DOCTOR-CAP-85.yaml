@@ -1,0 +1,7 @@
+id: DOCTOR-CAP-85
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: Doctor names the refs it judges by their full refname
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

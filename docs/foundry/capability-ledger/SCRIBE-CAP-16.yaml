@@ -1,0 +1,8 @@
+id: SCRIBE-CAP-16
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: A scoped recall for project slug `S` can retrieve the Herald fact ledger
+  at `presentations/S/facts.yaml`
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: rebuild
+state: planned

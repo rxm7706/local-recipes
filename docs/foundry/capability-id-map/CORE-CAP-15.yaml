@@ -1,0 +1,9 @@
+handle: the loop-home root resolves in one leaf function.
+marker: (shipped 2026-12-02)
+cited_as:
+- spec-pyforge-core CAP-15
+- spec-pyforge-core:CAP-15
+- pyforge-core:CAP-15
+ledger: pyforge-core:CAP-15
+provenance: ''
+id: CORE-CAP-15

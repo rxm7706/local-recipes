@@ -1,0 +1,8 @@
+id: DOCTOR-CAP-2
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: An operator can run `doctor monitor --fleet --watch <axis>[,<axis>...]` for
+  one normalized, source-tagged fleet-pulse view
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

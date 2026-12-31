@@ -1,0 +1,9 @@
+handle: a landing unions append-only memlogs instead of refusing
+marker: (shipped 2026-10-26)
+cited_as:
+- spec-pyforge-marshal CAP-283
+- spec-pyforge-marshal:CAP-283
+- pyforge-marshal:CAP-283
+ledger: pyforge-marshal:CAP-283
+provenance: spec-pyforge-marshal CAP-283
+id: MARSHL-CAP-283

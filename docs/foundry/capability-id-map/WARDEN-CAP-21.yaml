@@ -1,0 +1,10 @@
+handle: the verdict is honest and specific
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-warden CAP-21
+- spec-pyforge-warden:CAP-21
+- pyforge-warden:CAP-21
+- spec-golden-path-conda-blind-spot CAP-4
+ledger: pyforge-warden:CAP-21
+provenance: spec-golden-path-conda-blind-spot CAP-4
+id: WARDEN-CAP-21

@@ -1,0 +1,10 @@
+handle: The product shall ship a skill with which an agent checks, and refuse each
+  write that no person started. (E07)
+marker: (ready 2026-12-27)
+cited_as:
+- spec-pyforge-machine-setup CAP-7
+- spec-pyforge-machine-setup:CAP-7
+- pyforge-machine-setup:CAP-7
+ledger: pyforge-machine-setup:CAP-7
+provenance: ''
+id: MCHSTP-CAP-7

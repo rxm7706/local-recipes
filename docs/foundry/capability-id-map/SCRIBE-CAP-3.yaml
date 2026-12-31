@@ -1,0 +1,10 @@
+handle: A developer or agent can run `scribe recall`
+marker: '(shipped 2026-10-03; amended 2026-11-11, Story 31.2: recency ties and the
+  store''s identity rule)'
+cited_as:
+- spec-pyforge-scribe CAP-3
+- spec-pyforge-scribe:CAP-3
+- pyforge-scribe:CAP-3
+ledger: pyforge-scribe:CAP-3
+provenance: spec-pyforge-scribe CAP-3
+id: SCRIBE-CAP-3

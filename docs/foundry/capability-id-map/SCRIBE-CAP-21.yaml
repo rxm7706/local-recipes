@@ -1,0 +1,11 @@
+handle: Every wired recall door uses the CLI default bag, and the portal ends its
+  argv with `--` and the query
+marker: '(shipped 2026-09-13; amended 2026-11-11, Story 31.2: the portal argv)'
+cited_as:
+- spec-pyforge-scribe CAP-21
+- spec-pyforge-scribe:CAP-21
+- pyforge-scribe:CAP-21
+- spec-scribe-portal-recall-defaults CAP-1
+ledger: pyforge-scribe:CAP-21
+provenance: spec-scribe-portal-recall-defaults CAP-1
+id: SCRIBE-CAP-21

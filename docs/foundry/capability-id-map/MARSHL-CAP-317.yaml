@@ -1,0 +1,9 @@
+handle: Marshal shall refuse a dispatch whose status file does not join its Story
+marker: (ready 2026-12-29)
+cited_as:
+- spec-pyforge-marshal CAP-317
+- spec-pyforge-marshal:CAP-317
+- pyforge-marshal:CAP-317
+ledger: pyforge-marshal:CAP-317
+provenance: ''
+id: MARSHL-CAP-317

@@ -1,0 +1,7 @@
+id: MASON-CAP-2
+spec: pyforge-mason
+station: pyforge-mason
+heading: '`mason recipe`: the lifecycle, as a product face'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
+mode: rebuild
+state: planned

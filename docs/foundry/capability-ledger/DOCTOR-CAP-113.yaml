@@ -1,0 +1,11 @@
+id: DOCTOR-CAP-113
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: WHEN a source's last touch is a root commit, Doctor's docs-currency source
+  shall read the source as current
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned
+note: built 2026-12-20 by doctor Story 59.9 (built, not yet done); the code landed
+  with the post-reset-refs pull request before the Story was minted, so modes.md rule
+  10 applies

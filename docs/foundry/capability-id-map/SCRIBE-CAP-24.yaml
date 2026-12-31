@@ -1,0 +1,10 @@
+handle: Session agents use `--mode planning` for decisions
+marker: (shipped 2026-09-13)
+cited_as:
+- spec-pyforge-scribe CAP-24
+- spec-pyforge-scribe:CAP-24
+- pyforge-scribe:CAP-24
+- spec-scribe-recall-mode-wiring CAP-3
+ledger: pyforge-scribe:CAP-24
+provenance: spec-scribe-recall-mode-wiring CAP-3
+id: SCRIBE-CAP-24

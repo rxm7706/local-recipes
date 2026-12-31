@@ -1,0 +1,10 @@
+handle: DB-GPT joins the platform through its configured integration pattern
+marker: (shipped 2026-09-12)
+cited_as:
+- spec-pyforge-steward CAP-100
+- spec-pyforge-steward:CAP-100
+- pyforge-steward:CAP-100
+- spec-python-agent-platform CAP-3
+ledger: pyforge-steward:CAP-100
+provenance: spec-python-agent-platform CAP-3
+id: STEWRD-CAP-100

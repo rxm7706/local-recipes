@@ -1,0 +1,10 @@
+handle: structure from the graph
+marker: (shipped 2026-08-31)
+cited_as:
+- spec-pyforge-marshal CAP-177
+- spec-pyforge-marshal:CAP-177
+- pyforge-marshal:CAP-177
+- spec-marshal-token-economy CAP-4
+ledger: pyforge-marshal:CAP-177
+provenance: spec-marshal-token-economy CAP-4
+id: MARSHL-CAP-177

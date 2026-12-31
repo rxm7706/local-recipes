@@ -1,0 +1,10 @@
+handle: WHEN a person takes a pack from another repository, the product shall hold
+  it to this repository's versions. (E13)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-knowledge-packs CAP-13
+- spec-pyforge-knowledge-packs:CAP-13
+- pyforge-knowledge-packs:CAP-13
+ledger: pyforge-knowledge-packs:CAP-13
+provenance: ''
+id: KNWPCK-CAP-13

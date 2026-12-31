@@ -1,0 +1,10 @@
+handle: preserved work is an annotated tag, and nothing removes a working copy it
+  does not hold
+marker: (shipped 2026-11-11; co-governed by spec-pyforge-steward:CAP-165 and spec-pyforge-core)
+cited_as:
+- spec-pyforge-marshal CAP-287
+- spec-pyforge-marshal:CAP-287
+- pyforge-marshal:CAP-287
+ledger: pyforge-marshal:CAP-287
+provenance: spec-pyforge-marshal CAP-287
+id: MARSHL-CAP-287

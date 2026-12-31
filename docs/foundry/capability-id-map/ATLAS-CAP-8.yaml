@@ -1,0 +1,9 @@
+handle: the read surface is declared once and consumed everywhere
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-atlas CAP-8
+- spec-pyforge-atlas:CAP-8
+- pyforge-atlas:CAP-8
+ledger: pyforge-atlas:CAP-8
+provenance: spec-pyforge-atlas CAP-8
+id: ATLAS-CAP-8

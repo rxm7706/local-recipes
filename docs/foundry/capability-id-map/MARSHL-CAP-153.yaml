@@ -1,0 +1,10 @@
+handle: fan-out has its own `dispatch.max_parallel` key, independent of bmad-loop's
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-153
+- spec-pyforge-marshal:CAP-153
+- pyforge-marshal:CAP-153
+- spec-marshal-parallel-dispatch-fanout CAP-6
+ledger: pyforge-marshal:CAP-153
+provenance: spec-marshal-parallel-dispatch-fanout CAP-6
+id: MARSHL-CAP-153

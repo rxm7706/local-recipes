@@ -1,0 +1,7 @@
+id: MARSHL-CAP-140
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: Terminal overlay + stranded-work signal
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

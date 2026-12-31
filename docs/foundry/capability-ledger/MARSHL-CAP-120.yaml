@@ -1,0 +1,9 @@
+id: MARSHL-CAP-120
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: 'Every ''Satellite: Genesis Installer PRD/Architecture'' section header and
+  prose mention of genesis-installer as a separate thing is gone from the regenerated
+  PRD, architecture, Spec, and brief'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

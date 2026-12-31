@@ -1,0 +1,10 @@
+handle: The product shall register agent skills that a CLI fetches after a device-flow
+  sign-in. (E05)
+marker: (ready 2026-12-28)
+cited_as:
+- spec-pyforge-governed-analytics CAP-5
+- spec-pyforge-governed-analytics:CAP-5
+- pyforge-governed-analytics:CAP-5
+ledger: pyforge-governed-analytics:CAP-5
+provenance: ''
+id: GOVANL-CAP-5

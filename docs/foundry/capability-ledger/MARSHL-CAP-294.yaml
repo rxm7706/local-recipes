@@ -1,0 +1,7 @@
+id: MARSHL-CAP-294
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: the drift detector is proven by fixtures with known answers
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

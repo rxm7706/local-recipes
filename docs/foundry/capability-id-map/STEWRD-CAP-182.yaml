@@ -1,0 +1,10 @@
+handle: one module names this root's layout and repository, and a test holds the rest
+  of steward's source to it
+marker: (shipped 2026-11-11; Story 123.2; works with spec-pyforge-core:CAP-13)
+cited_as:
+- spec-pyforge-steward CAP-182
+- spec-pyforge-steward:CAP-182
+- pyforge-steward:CAP-182
+ledger: pyforge-steward:CAP-182
+provenance: spec-pyforge-steward CAP-182
+id: STEWRD-CAP-182

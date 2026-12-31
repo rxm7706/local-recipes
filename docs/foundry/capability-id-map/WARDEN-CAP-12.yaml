@@ -1,0 +1,9 @@
+handle: fix-PR actuator
+marker: (shipped 2026-09-11)
+cited_as:
+- spec-pyforge-warden CAP-12
+- spec-pyforge-warden:CAP-12
+- pyforge-warden:CAP-12
+ledger: pyforge-warden:CAP-12
+provenance: spec-pyforge-warden CAP-12
+id: WARDEN-CAP-12

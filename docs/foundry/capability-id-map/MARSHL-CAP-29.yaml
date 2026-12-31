@@ -1,0 +1,10 @@
+handle: repair through owning skills
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-29
+- spec-pyforge-marshal:CAP-29
+- pyforge-marshal:CAP-29
+- spec-artifact-chain-reconciliation CAP-5
+ledger: pyforge-marshal:CAP-29
+provenance: spec-artifact-chain-reconciliation CAP-5
+id: MARSHL-CAP-29

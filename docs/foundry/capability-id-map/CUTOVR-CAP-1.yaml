@@ -1,0 +1,10 @@
+handle: Open foundry (Phase 0).
+marker: (shipped 2026-09-13)
+cited_as:
+- spec-python-foundry-cutover CAP-1
+- spec-python-foundry-cutover:CAP-1
+- python-foundry-cutover:CAP-1
+- fnd:CAP-1
+ledger: fnd:CAP-1
+provenance: ''
+id: CUTOVR-CAP-1

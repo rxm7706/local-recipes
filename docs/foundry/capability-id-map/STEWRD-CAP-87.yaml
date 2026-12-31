@@ -1,0 +1,10 @@
+handle: telemetry
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-87
+- spec-pyforge-steward:CAP-87
+- pyforge-steward:CAP-87
+- spec-platform-fifteen-factors CAP-2
+ledger: pyforge-steward:CAP-87
+provenance: spec-platform-fifteen-factors CAP-2
+id: STEWRD-CAP-87

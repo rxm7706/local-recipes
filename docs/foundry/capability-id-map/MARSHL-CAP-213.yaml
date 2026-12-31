@@ -1,0 +1,10 @@
+handle: a non-loop completion advances the tracked ledger, path labelled
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-213
+- spec-pyforge-marshal:CAP-213
+- pyforge-marshal:CAP-213
+- spec-quick-dev-reconciliation CAP-2
+ledger: pyforge-marshal:CAP-213
+provenance: spec-quick-dev-reconciliation CAP-2
+id: MARSHL-CAP-213

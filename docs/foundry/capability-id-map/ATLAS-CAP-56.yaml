@@ -1,0 +1,10 @@
+handle: fixed-source audit track
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-atlas CAP-56
+- spec-pyforge-atlas:CAP-56
+- pyforge-atlas:CAP-56
+- spec-upstream-discovery CAP-4
+ledger: pyforge-atlas:CAP-56
+provenance: spec-upstream-discovery CAP-4
+id: ATLAS-CAP-56

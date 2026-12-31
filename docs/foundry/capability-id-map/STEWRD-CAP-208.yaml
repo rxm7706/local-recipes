@@ -1,0 +1,10 @@
+handle: Steward's local gates shall catch what CI catches, a commit hook fixing ruff's
+  fixable lint and the full preflight testing what CI tests.
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-pyforge-steward CAP-208
+- spec-pyforge-steward:CAP-208
+- pyforge-steward:CAP-208
+ledger: pyforge-steward:CAP-208
+provenance: ''
+id: STEWRD-CAP-208

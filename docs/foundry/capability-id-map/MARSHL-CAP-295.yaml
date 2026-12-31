@@ -1,0 +1,10 @@
+handle: every wrong detector answer is logged with the fixture that pins it
+marker: '(shipped 2026-10-25; restored 2026-10-25: the 2026-09-16 fold minted no CAP
+  from that Spec''s plain-list scope)'
+cited_as:
+- spec-pyforge-marshal CAP-295
+- spec-pyforge-marshal:CAP-295
+- pyforge-marshal:CAP-295
+ledger: pyforge-marshal:CAP-295
+provenance: spec-dream-to-code-model-self-verification Capability 3
+id: MARSHL-CAP-295

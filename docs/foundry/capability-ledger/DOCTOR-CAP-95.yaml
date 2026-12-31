@@ -1,0 +1,7 @@
+id: DOCTOR-CAP-95
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: every ledger row is true to its capability, its Spec and its expiry
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

@@ -1,0 +1,10 @@
+handle: Default `scribe recall` (and `answer()`) excludes `kind=code`
+marker: (shipped 2026-09-13)
+cited_as:
+- spec-pyforge-scribe CAP-14
+- spec-pyforge-scribe:CAP-14
+- pyforge-scribe:CAP-14
+- spec-scribe-knowledge-layers CAP-4
+ledger: pyforge-scribe:CAP-14
+provenance: spec-scribe-knowledge-layers CAP-4
+id: SCRIBE-CAP-14

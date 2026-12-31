@@ -1,0 +1,10 @@
+handle: Module wiring through the verb
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-23
+- spec-pyforge-steward:CAP-23
+- pyforge-steward:CAP-23
+- spec-bmad-suite-channel-product CAP-3
+ledger: pyforge-steward:CAP-23
+provenance: spec-bmad-suite-channel-product CAP-3
+id: STEWRD-CAP-23

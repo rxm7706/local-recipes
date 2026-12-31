@@ -1,0 +1,10 @@
+handle: a status comment that contradicts the ledger it cites
+marker: (shipped 2026-10-04)
+cited_as:
+- spec-pyforge-doctor CAP-75
+- spec-pyforge-doctor:CAP-75
+- pyforge-doctor:CAP-75
+- spec-status-body-consistency CAP-4
+ledger: pyforge-doctor:CAP-75
+provenance: spec-status-body-consistency CAP-4
+id: DOCTOR-CAP-75

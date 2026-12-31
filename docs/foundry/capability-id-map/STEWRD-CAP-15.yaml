@@ -1,0 +1,10 @@
+handle: Custom-module awareness
+marker: (shipped 2026-09-09; amended 2026-12-06, Story 100.12)
+cited_as:
+- spec-pyforge-steward CAP-15
+- spec-pyforge-steward:CAP-15
+- pyforge-steward:CAP-15
+- spec-bmad-method-core-upgrade CAP-7
+ledger: pyforge-steward:CAP-15
+provenance: spec-bmad-method-core-upgrade CAP-7
+id: STEWRD-CAP-15

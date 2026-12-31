@@ -1,0 +1,9 @@
+handle: a dispatch landing records which CI surfaces were paused when it merged
+marker: (shipped 2026-10-17; reads pyforge-steward:CAP-166)
+cited_as:
+- spec-pyforge-marshal CAP-292
+- spec-pyforge-marshal:CAP-292
+- pyforge-marshal:CAP-292
+ledger: pyforge-marshal:CAP-292
+provenance: spec-pyforge-marshal CAP-292
+id: MARSHL-CAP-292

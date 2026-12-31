@@ -1,0 +1,11 @@
+handle: Foundry kernel regenerate.
+marker: '(ready 2026-11-10; not met: the three packages'' CLI and MCP green on a python-foundry
+  checkout and one marshal dispatch against the foundry remote, DW-steward-121-2)'
+cited_as:
+- spec-python-foundry-cutover CAP-11
+- spec-python-foundry-cutover:CAP-11
+- python-foundry-cutover:CAP-11
+- fnd:CAP-11
+ledger: fnd:CAP-11
+provenance: ''
+id: CUTOVR-CAP-11

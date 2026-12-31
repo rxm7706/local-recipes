@@ -1,0 +1,9 @@
+handle: Station-Specific Customization.
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-herald CAP-10
+- spec-pyforge-herald:CAP-10
+- pyforge-herald:CAP-10
+ledger: pyforge-herald:CAP-10
+provenance: spec-pyforge-herald HER-10
+id: HERALD-CAP-10

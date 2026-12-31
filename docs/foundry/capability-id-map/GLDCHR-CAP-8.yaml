@@ -1,0 +1,9 @@
+handle: the seed is recorded, and distinguished from its installer.
+marker: ''
+cited_as:
+- spec-pyforge-charter CAP-8
+- spec-pyforge-charter:CAP-8
+- pyforge-charter:CAP-8
+ledger: pyforge-charter:CAP-8
+provenance: ''
+id: GLDCHR-CAP-8

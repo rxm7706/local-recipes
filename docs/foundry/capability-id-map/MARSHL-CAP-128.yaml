@@ -1,0 +1,10 @@
+handle: marshal's promotion, status and retire classifiers consume the same grammar
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-128
+- spec-pyforge-marshal:CAP-128
+- pyforge-marshal:CAP-128
+- spec-landing-evidence-grammar CAP-3
+ledger: pyforge-marshal:CAP-128
+provenance: spec-landing-evidence-grammar CAP-3
+id: MARSHL-CAP-128

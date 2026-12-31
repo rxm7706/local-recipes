@@ -1,0 +1,8 @@
+id: SCRIBE-CAP-12
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: Compile walks exclude archive trees, `implementation-artifacts/`, and `tests/`
+  directories
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: rebuild
+state: planned

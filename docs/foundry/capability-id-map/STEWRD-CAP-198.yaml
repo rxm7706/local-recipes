@@ -1,0 +1,19 @@
+handle: the Frames, the foundry seed and the capability ledger name what the v7 store
+  holds
+marker: '(shipped 2026-12-24; minted from the station Dream''s 2026-12-06 entry "Steward''s
+  part of the move to BMAD v7 is decomposed"; operator ruling (a) of 2026-12-06, ''Full
+  ticket tree'', whose text says the foundry seed and the nine Frames re-point; works
+  with CAP-6, CAP-53, CAP-123, CAP-195, fnr:CAP-5 and spec-foundry-capability-ledger;
+  amended 2026-12-07 for operator rulings (as), (az) and (be) of that day: ''Dream,
+  ticket and its memlog (Recommended)'', provisional ''After the merge, on your word
+  (Recommended)'' and ''Prefix every Spec''; amended 2026-12-10, on the independent
+  review of the planning change, for the map row of `daf:CAP-1`, which names no ledger
+  row; amended 2026-12-10 for operator ruling (bn) of that day: ''Add a row at the
+  move (Recommended)'', by which that row names one)'
+cited_as:
+- spec-pyforge-steward CAP-198
+- spec-pyforge-steward:CAP-198
+- pyforge-steward:CAP-198
+ledger: pyforge-steward:CAP-198
+provenance: spec-pyforge-steward CAP-198
+id: STEWRD-CAP-198

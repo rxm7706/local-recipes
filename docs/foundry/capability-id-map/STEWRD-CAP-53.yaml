@@ -1,0 +1,10 @@
+handle: Frames as first-class
+marker: (shipped 2026-09-13)
+cited_as:
+- spec-pyforge-steward CAP-53
+- spec-pyforge-steward:CAP-53
+- pyforge-steward:CAP-53
+- spec-intelligence-hub CAP-2
+ledger: pyforge-steward:CAP-53
+provenance: spec-intelligence-hub CAP-2
+id: STEWRD-CAP-53

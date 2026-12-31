@@ -1,0 +1,10 @@
+handle: The composed semantic stores the grounded dashboard pages
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-atlas CAP-49
+- spec-pyforge-atlas:CAP-49
+- pyforge-atlas:CAP-49
+- spec-atlas-query-dashboards CAP-6
+ledger: pyforge-atlas:CAP-49
+provenance: spec-atlas-query-dashboards CAP-6
+id: ATLAS-CAP-49

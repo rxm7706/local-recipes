@@ -1,0 +1,10 @@
+handle: a deferral carries identity from birth
+marker: (shipped 2026-10-03)
+cited_as:
+- spec-pyforge-doctor CAP-35
+- spec-pyforge-doctor:CAP-35
+- pyforge-doctor:CAP-35
+- spec-deferred-work-visibility CAP-1
+ledger: pyforge-doctor:CAP-35
+provenance: spec-deferred-work-visibility CAP-1
+id: DOCTOR-CAP-35

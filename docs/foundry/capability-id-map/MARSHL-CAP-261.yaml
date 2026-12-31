@@ -1,0 +1,9 @@
+handle: the dispatch landing pays its own surface tax
+marker: (shipped 2026-11-11)
+cited_as:
+- spec-pyforge-marshal CAP-261
+- spec-pyforge-marshal:CAP-261
+- pyforge-marshal:CAP-261
+ledger: pyforge-marshal:CAP-261
+provenance: spec-pyforge-marshal CAP-261
+id: MARSHL-CAP-261

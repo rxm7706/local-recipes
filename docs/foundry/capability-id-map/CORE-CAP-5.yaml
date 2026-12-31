@@ -1,0 +1,9 @@
+handle: one exception root.
+marker: (shipped 2026-08-13)
+cited_as:
+- spec-pyforge-core CAP-5
+- spec-pyforge-core:CAP-5
+- pyforge-core:CAP-5
+ledger: pyforge-core:CAP-5
+provenance: ''
+id: CORE-CAP-5

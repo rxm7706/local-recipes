@@ -1,0 +1,9 @@
+handle: every remote-tracking read names the full ref
+marker: (shipped 2026-10-01; amended 2026-09-27, Story 60.1 reviews 1 and 2)
+cited_as:
+- spec-pyforge-marshal CAP-270
+- spec-pyforge-marshal:CAP-270
+- pyforge-marshal:CAP-270
+ledger: pyforge-marshal:CAP-270
+provenance: spec-pyforge-marshal CAP-270
+id: MARSHL-CAP-270

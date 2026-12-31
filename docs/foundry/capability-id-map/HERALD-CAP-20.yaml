@@ -1,0 +1,11 @@
+handle: the trio derives from the standalone
+marker: '(shipped 2026-11-28; amended 2026-11-28: the Design-wrapped head retires,
+  Epic 67; first met 2026-09-20)'
+cited_as:
+- spec-pyforge-herald CAP-20
+- spec-pyforge-herald:CAP-20
+- pyforge-herald:CAP-20
+- spec-deck-family-lockstep CAP-1
+ledger: pyforge-herald:CAP-20
+provenance: spec-deck-family-lockstep CAP-1
+id: HERALD-CAP-20

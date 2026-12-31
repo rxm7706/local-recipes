@@ -1,0 +1,8 @@
+id: DOCTOR-CAP-93
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: Doctor holds the verdict for every conformance detector
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned
+launch: true

@@ -1,0 +1,7 @@
+id: DOCTOR-CAP-45
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: the detector recognizes a Tier-3 entry whose content already reached the
+  tracked ledger by another path
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: retire

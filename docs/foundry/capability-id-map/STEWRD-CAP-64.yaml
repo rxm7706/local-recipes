@@ -1,0 +1,10 @@
+handle: Redis hardened, ephemeral kept (→ Story 12.6)
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-steward CAP-64
+- spec-pyforge-steward:CAP-64
+- pyforge-steward:CAP-64
+- spec-local-ocp-hybrid-environment CAP-3
+ledger: pyforge-steward:CAP-64
+provenance: spec-local-ocp-hybrid-environment CAP-3
+id: STEWRD-CAP-64

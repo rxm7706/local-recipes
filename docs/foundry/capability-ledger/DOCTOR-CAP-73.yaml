@@ -1,0 +1,7 @@
+id: DOCTOR-CAP-73
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: '`open_questions: []` over a live memlog question'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

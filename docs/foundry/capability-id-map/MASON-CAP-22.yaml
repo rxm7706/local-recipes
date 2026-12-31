@@ -1,0 +1,10 @@
+handle: the lint + drift gate
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-mason CAP-22
+- spec-pyforge-mason:CAP-22
+- pyforge-mason:CAP-22
+- spec-machine-checked-recipe-knowledge CAP-2
+ledger: pyforge-mason:CAP-22
+provenance: spec-machine-checked-recipe-knowledge CAP-2
+id: MASON-CAP-22

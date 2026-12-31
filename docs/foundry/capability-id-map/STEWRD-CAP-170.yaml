@@ -1,0 +1,10 @@
+handle: three pilot skills run without the estate environment
+marker: (shipped 2026-10-30)
+cited_as:
+- spec-pyforge-steward CAP-170
+- spec-pyforge-steward:CAP-170
+- pyforge-steward:CAP-170
+ledger: pyforge-steward:CAP-170
+provenance: spec-pyforge-steward CAP-170 (shipped 2026-10-30); Story 109.2; fixes
+  Stories 109.7, 109.8
+id: STEWRD-CAP-170

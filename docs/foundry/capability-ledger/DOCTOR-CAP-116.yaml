@@ -1,0 +1,9 @@
+id: DOCTOR-CAP-116
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: WHEN a person asks, Doctor shall name each upstream release that no knowledge
+  pack has read
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: B-only
+note: never built; doctor Story 90.1 (minted 2026-12-25 on the operator's word 'Approve,
+  detail now', not done yet) carry it (rule 7)

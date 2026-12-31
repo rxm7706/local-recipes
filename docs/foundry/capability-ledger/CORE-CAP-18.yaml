@@ -1,0 +1,9 @@
+id: CORE-CAP-18
+spec: pyforge-core
+station: pyforge-marshal
+heading: the front door runs a roster station that is not installed here in its own
+  environment
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned
+note: built by marshal Story 71.2 (done 2026-12-27); modes.md rule 10

@@ -1,0 +1,11 @@
+id: MCHSTP-CAP-6
+spec: pyforge-machine-setup
+station: pyforge-steward
+heading: WHEN a person restores an archive, the product shall write its files closed
+  to others, and none over a file that changed here. (E06)
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: A-only
+expiry: flip
+note: not built yet; its code is to stand here in one movable folder until the root
+  of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md,
+  2026-12-25)

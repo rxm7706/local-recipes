@@ -1,0 +1,7 @@
+id: STEWRD-CAP-104
+spec: pyforge-steward
+station: pyforge-steward
+heading: '`workspace start` creates a scratch worktree on a new branch'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned

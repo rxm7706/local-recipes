@@ -1,0 +1,10 @@
+handle: a legacy entry mints a collision-free id in CAP-1's own per-station convention
+marker: '(retired 2026-11-10: closed one-time campaign)'
+cited_as:
+- spec-pyforge-doctor CAP-39
+- spec-pyforge-doctor:CAP-39
+- pyforge-doctor:CAP-39
+- spec-deferred-work-visibility CAP-5
+ledger: pyforge-doctor:CAP-39
+provenance: spec-deferred-work-visibility CAP-5
+id: DOCTOR-CAP-39

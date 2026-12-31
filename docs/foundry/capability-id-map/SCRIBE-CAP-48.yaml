@@ -1,0 +1,10 @@
+handle: 'Scribe shall answer recall from the knowledge packs and publish them to the
+  docs site: catalog, cards and snapshots.'
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-scribe CAP-48
+- spec-pyforge-scribe:CAP-48
+- pyforge-scribe:CAP-48
+ledger: pyforge-scribe:CAP-48
+provenance: ''
+id: SCRIBE-CAP-48

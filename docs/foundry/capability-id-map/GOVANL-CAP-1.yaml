@@ -1,0 +1,10 @@
+handle: The product shall build every image offline from a locked package set served
+  by the estate's remotes and local channel, listing each image's packages. (E01)
+marker: (ready 2026-12-28)
+cited_as:
+- spec-pyforge-governed-analytics CAP-1
+- spec-pyforge-governed-analytics:CAP-1
+- pyforge-governed-analytics:CAP-1
+ledger: pyforge-governed-analytics:CAP-1
+provenance: ''
+id: GOVANL-CAP-1

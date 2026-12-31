@@ -1,0 +1,10 @@
+handle: the Dream hygiene mode exists, distinct from chain completeness
+marker: '(shipped 2026-10-25; restored 2026-10-25: the 2026-09-16 fold minted no CAP
+  from that Spec''s plain-list scope)'
+cited_as:
+- spec-pyforge-marshal CAP-296
+- spec-pyforge-marshal:CAP-296
+- pyforge-marshal:CAP-296
+ledger: pyforge-marshal:CAP-296
+provenance: spec-dream-to-code-model-self-verification Capability 4
+id: MARSHL-CAP-296

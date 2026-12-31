@@ -1,0 +1,10 @@
+handle: completion is judged from git and process facts, never self-reports
+marker: (shipped 2026-10-26)
+cited_as:
+- spec-pyforge-marshal CAP-160
+- spec-pyforge-marshal:CAP-160
+- pyforge-marshal:CAP-160
+- spec-marshal-single-story-dispatch CAP-2
+ledger: pyforge-marshal:CAP-160
+provenance: spec-marshal-single-story-dispatch CAP-2
+id: MARSHL-CAP-160

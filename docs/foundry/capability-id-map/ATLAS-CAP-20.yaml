@@ -1,0 +1,9 @@
+handle: A developer runs one command that executes every
+marker: '(retired 2026-11-10: never built)'
+cited_as:
+- spec-pyforge-atlas CAP-20
+- spec-pyforge-atlas:CAP-20
+- pyforge-atlas:CAP-20
+ledger: pyforge-atlas:CAP-20
+provenance: spec-pyforge-atlas CAP-20
+id: ATLAS-CAP-20

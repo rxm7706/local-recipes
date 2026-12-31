@@ -1,0 +1,11 @@
+handle: every station's `model_tier_map` names Cursor-catalogued models with their
+  harness
+marker: (shipped 2026-09-18)
+cited_as:
+- spec-pyforge-marshal CAP-78
+- spec-pyforge-marshal:CAP-78
+- pyforge-marshal:CAP-78
+- spec-cursor-native-tier-map CAP-1
+ledger: pyforge-marshal:CAP-78
+provenance: spec-cursor-native-tier-map CAP-1
+id: MARSHL-CAP-78

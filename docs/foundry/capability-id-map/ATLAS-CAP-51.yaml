@@ -1,0 +1,10 @@
+handle: the governed from-scratch run
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-atlas CAP-51
+- spec-pyforge-atlas:CAP-51
+- pyforge-atlas:CAP-51
+- spec-conda-forge-packaging-inventory-operations CAP-1
+ledger: pyforge-atlas:CAP-51
+provenance: spec-conda-forge-packaging-inventory-operations CAP-1
+id: ATLAS-CAP-51

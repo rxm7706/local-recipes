@@ -1,0 +1,19 @@
+handle: an unattended dispatch runs only on a harness whose deny hook is live-verified
+marker: (shipped 2026-11-30; amended 2026-11-30 and 2026-12-02, Epic 136)
+cited_as:
+- spec-pyforge-marshal CAP-306
+- spec-pyforge-marshal:CAP-306
+- pyforge-marshal:CAP-306
+ledger: pyforge-marshal:CAP-306
+provenance: 'Dream entry 2026-11-29 (an unattended dispatch waits for a live-verified
+  hook); operator rulings D8, D9, D17 and D21 of 2026-11-29 and the corrections D28
+  of that day; works with CAP-165, CAP-246 and spec-pyforge-steward:CAP-165; Epic
+  135, Story 135.1; amended 2026-11-30 by the Dream entry of that date (Phase 3: one
+  loop-home root, two new dispatch profiles, and loop homes that live with tracked
+  files) and rulings D16, D30, D31, D33 and D34, then by the Fable planning review
+  of 5018d3cb6f and rulings D37 and D38, then by its re-review of ee376d331d and rulings
+  D46 and D47, then by the fifth look at 5719903647 and ruling D60 (Story 137.1, PR
+  #2466) and the sixth look at 8c4eb8103d and ruling D65, Epic 136, Stories 136.2
+  and 136.3, then by ruling D79 of 2026-12-02 (agy 1.5.22''s premises; the pre-launch
+  hook listing), Story 136.2'
+id: MARSHL-CAP-306

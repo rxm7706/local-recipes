@@ -1,0 +1,7 @@
+id: MARSHL-CAP-157
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: the marshal persona offers "watch a run" as a menu action
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

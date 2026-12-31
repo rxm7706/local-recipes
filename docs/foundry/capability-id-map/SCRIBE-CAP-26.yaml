@@ -1,0 +1,11 @@
+handle: The compiled store remembers when it was built
+marker: '(shipped 2026-11-11; amended 2026-11-25, Story 35.1, operator ruling of that
+  date: every shipped store keeps the compile time, in its existing schema)'
+cited_as:
+- spec-pyforge-scribe CAP-26
+- spec-pyforge-scribe:CAP-26
+- pyforge-scribe:CAP-26
+- spec-scribe-recall-stale-between-nightlies CAP-1
+ledger: pyforge-scribe:CAP-26
+provenance: spec-scribe-recall-stale-between-nightlies CAP-1
+id: SCRIBE-CAP-26

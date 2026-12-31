@@ -1,0 +1,9 @@
+handle: the class is caught structurally, not by investigation.
+marker: ''
+cited_as:
+- spec-coverage-gate-independence CAP-3
+- spec-coverage-gate-independence:CAP-3
+- coverage-gate-independence:CAP-3
+ledger: coverage-gate-independence:CAP-3
+provenance: ''
+id: GATCOV-CAP-3

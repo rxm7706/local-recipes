@@ -1,0 +1,9 @@
+id: SCRIBE-CAP-32
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: every session reads one derived picture of the BMAD estate
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: rebuild
+state: planned
+note: generated catalog (scribe catalog bmad-estate) + bmad-estate-check detector;
+  Stories 24.1-24.3, added 2026-09-29; B re-derives it from its own estate sources

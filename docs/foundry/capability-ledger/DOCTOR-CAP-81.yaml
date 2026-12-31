@@ -1,0 +1,7 @@
+id: DOCTOR-CAP-81
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: a frontmatter reader that stops at the fence, not at the first dashes
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

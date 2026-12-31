@@ -1,0 +1,10 @@
+handle: the kit's public surface is written down, and its suite reds what it lacks
+marker: (shipped 2026-11-12)
+cited_as:
+- spec-pyforge-testing-charter CAP-6
+- spec-pyforge-testing-charter:CAP-6
+- pyforge-testing-charter:CAP-6
+ledger: pyforge-testing-charter:CAP-6
+provenance: 'Dream entry 2026-11-10 (The shared floor says what it is: core and the
+  testing kit before the cutover); decision D1 of the 2026-11-10 design pass'
+id: TEST-CAP-6

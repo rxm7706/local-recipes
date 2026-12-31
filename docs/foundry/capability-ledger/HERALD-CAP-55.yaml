@@ -1,0 +1,7 @@
+id: HERALD-CAP-55
+spec: pyforge-herald
+station: pyforge-herald
+heading: a deck is readable in the browser from its HTML twin
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
+mode: rebuild
+state: planned

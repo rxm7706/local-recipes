@@ -1,0 +1,10 @@
+handle: decomposition gate
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-30
+- spec-pyforge-marshal:CAP-30
+- pyforge-marshal:CAP-30
+- spec-artifact-chain-reconciliation CAP-6
+ledger: pyforge-marshal:CAP-30
+provenance: spec-artifact-chain-reconciliation CAP-6
+id: MARSHL-CAP-30

@@ -1,0 +1,10 @@
+handle: Steward shall keep planning records apart per entry and prove that parallel
+  work lands without manual conflict repair.
+marker: (ready 2026-12-29)
+cited_as:
+- spec-pyforge-steward CAP-221
+- spec-pyforge-steward:CAP-221
+- pyforge-steward:CAP-221
+ledger: pyforge-steward:CAP-221
+provenance: ''
+id: STEWRD-CAP-221

@@ -1,0 +1,11 @@
+handle: the detector recognizes a Tier-3 entry whose content already reached the tracked
+  ledger by another path
+marker: '(retired 2026-11-10: closed one-time campaign)'
+cited_as:
+- spec-pyforge-doctor CAP-45
+- spec-pyforge-doctor:CAP-45
+- pyforge-doctor:CAP-45
+- spec-deferred-work-visibility CAP-11
+ledger: pyforge-doctor:CAP-45
+provenance: spec-deferred-work-visibility CAP-11
+id: DOCTOR-CAP-45

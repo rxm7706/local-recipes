@@ -1,0 +1,10 @@
+handle: The product shall run every Wave 1–2 service on one developer computer from
+  pixi alone, with the same core and only its settings changed. (E14)
+marker: (ready 2026-12-28)
+cited_as:
+- spec-pyforge-governed-analytics CAP-14
+- spec-pyforge-governed-analytics:CAP-14
+- pyforge-governed-analytics:CAP-14
+ledger: pyforge-governed-analytics:CAP-14
+provenance: ''
+id: GOVANL-CAP-14

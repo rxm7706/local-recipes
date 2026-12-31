@@ -1,0 +1,10 @@
+handle: module discovery
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-19
+- spec-pyforge-steward:CAP-19
+- pyforge-steward:CAP-19
+- spec-bmad-module-provisioning CAP-2
+ledger: pyforge-steward:CAP-19
+provenance: spec-bmad-module-provisioning CAP-2
+id: STEWRD-CAP-19

@@ -1,0 +1,10 @@
+handle: Steward's estate shall carry neither `bmad-build` nor `bmad-build-auto`, the
+  deprecated build skills that v7.3.0 still ships.
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-pyforge-steward CAP-211
+- spec-pyforge-steward:CAP-211
+- pyforge-steward:CAP-211
+ledger: pyforge-steward:CAP-211
+provenance: ''
+id: STEWRD-CAP-211

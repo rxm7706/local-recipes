@@ -1,0 +1,9 @@
+handle: FRs and NFRs derive from CAPs.
+marker: ''
+cited_as:
+- spec-one-chain-per-station CAP-5
+- spec-one-chain-per-station:CAP-5
+- one-chain-per-station:CAP-5
+ledger: one-chain-per-station:CAP-5
+provenance: ''
+id: CHNSTN-CAP-5

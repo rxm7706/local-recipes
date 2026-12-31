@@ -1,0 +1,10 @@
+handle: tier classification
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-atlas CAP-54
+- spec-pyforge-atlas:CAP-54
+- pyforge-atlas:CAP-54
+- spec-upstream-discovery CAP-2
+ledger: pyforge-atlas:CAP-54
+provenance: spec-upstream-discovery CAP-2
+id: ATLAS-CAP-54

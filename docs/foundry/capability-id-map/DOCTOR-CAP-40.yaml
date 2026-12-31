@@ -1,0 +1,10 @@
+handle: a `--fix` mode promotes every genuine legacy-anonymous entry safely
+marker: '(retired 2026-11-10: closed one-time campaign)'
+cited_as:
+- spec-pyforge-doctor CAP-40
+- spec-pyforge-doctor:CAP-40
+- pyforge-doctor:CAP-40
+- spec-deferred-work-visibility CAP-6
+ledger: pyforge-doctor:CAP-40
+provenance: spec-deferred-work-visibility CAP-6
+id: DOCTOR-CAP-40

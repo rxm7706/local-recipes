@@ -1,0 +1,7 @@
+id: CHNSTN-CAP-6
+spec: one-chain-per-station
+station: governance
+heading: Living station tiers, with zero new vocabulary
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
+mode: rebuild
+state: planned

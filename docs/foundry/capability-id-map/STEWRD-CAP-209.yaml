@@ -1,0 +1,10 @@
+handle: WHEN a target release retires a skill, Steward's BMAD upgrade shall remove
+  the skill's folder, its harness links and its lock row.
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-pyforge-steward CAP-209
+- spec-pyforge-steward:CAP-209
+- pyforge-steward:CAP-209
+ledger: pyforge-steward:CAP-209
+provenance: ''
+id: STEWRD-CAP-209

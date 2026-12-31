@@ -1,0 +1,8 @@
+id: MARSHL-CAP-286
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: a verification refusal goes back to the session that wrote the change for
+  one fix turn
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

@@ -1,0 +1,9 @@
+handle: a station's legacy-template history stays attributed after its template changes
+marker: (shipped 2026-09-18)
+cited_as:
+- spec-pyforge-doctor CAP-80
+- spec-pyforge-doctor:CAP-80
+- pyforge-doctor:CAP-80
+ledger: pyforge-doctor:CAP-80
+provenance: spec-pyforge-doctor CAP-80
+id: DOCTOR-CAP-80

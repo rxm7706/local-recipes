@@ -1,0 +1,7 @@
+id: SCRIBE-CAP-4
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: Scribe ships as an installable package whose public contract is written down
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: rebuild
+state: planned

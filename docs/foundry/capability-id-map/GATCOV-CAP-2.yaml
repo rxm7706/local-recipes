@@ -1,0 +1,9 @@
+handle: a threshold change is a governance act.
+marker: ''
+cited_as:
+- spec-coverage-gate-independence CAP-2
+- spec-coverage-gate-independence:CAP-2
+- coverage-gate-independence:CAP-2
+ledger: coverage-gate-independence:CAP-2
+provenance: ''
+id: GATCOV-CAP-2

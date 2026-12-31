@@ -1,0 +1,10 @@
+handle: the image ships the repo at a fixed short path
+marker: (shipped 2026-09-11)
+cited_as:
+- spec-pyforge-steward CAP-128
+- spec-pyforge-steward:CAP-128
+- pyforge-steward:CAP-128
+- spec-unified-container CAP-2
+ledger: pyforge-steward:CAP-128
+provenance: spec-unified-container CAP-2
+id: STEWRD-CAP-128

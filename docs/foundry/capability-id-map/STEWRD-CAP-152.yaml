@@ -1,0 +1,9 @@
+handle: no station code assumes the `local-recipes` environment at runtime
+marker: (shipped 2026-10-14)
+cited_as:
+- spec-pyforge-steward CAP-152
+- spec-pyforge-steward:CAP-152
+- pyforge-steward:CAP-152
+ledger: pyforge-steward:CAP-152
+provenance: spec-pyforge-steward CAP-152
+id: STEWRD-CAP-152

@@ -1,0 +1,10 @@
+handle: a quick-dev'd story's spec gets the loop-landed durability guarantee
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-214
+- spec-pyforge-marshal:CAP-214
+- pyforge-marshal:CAP-214
+- spec-quick-dev-reconciliation CAP-3
+ledger: pyforge-marshal:CAP-214
+provenance: spec-quick-dev-reconciliation CAP-3
+id: MARSHL-CAP-214

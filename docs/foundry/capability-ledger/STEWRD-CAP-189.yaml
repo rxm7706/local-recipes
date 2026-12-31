@@ -1,0 +1,9 @@
+id: STEWRD-CAP-189
+spec: pyforge-steward
+station: pyforge-steward
+heading: the environments that can share a solve do, and none of them drifts
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned
+note: built 2026-12-03 by Story 159.5 (done), so modes.md rule 10 replaces rule 7
+  in the landing change

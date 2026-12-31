@@ -1,0 +1,10 @@
+handle: startup refusals
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-88
+- spec-pyforge-steward:CAP-88
+- pyforge-steward:CAP-88
+- spec-platform-fifteen-factors CAP-3
+ledger: pyforge-steward:CAP-88
+provenance: spec-platform-fifteen-factors CAP-3
+id: STEWRD-CAP-88

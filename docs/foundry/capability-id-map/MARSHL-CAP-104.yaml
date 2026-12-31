@@ -1,0 +1,10 @@
+handle: chain-completeness audit mode
+marker: (shipped 2026-08-23; amended 2026-12-10, Epic 139)
+cited_as:
+- spec-pyforge-marshal CAP-104
+- spec-pyforge-marshal:CAP-104
+- pyforge-marshal:CAP-104
+- spec-fleet-chain-completeness CAP-3
+ledger: pyforge-marshal:CAP-104
+provenance: spec-fleet-chain-completeness CAP-3
+id: MARSHL-CAP-104

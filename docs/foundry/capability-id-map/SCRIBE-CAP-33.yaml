@@ -1,0 +1,13 @@
+handle: '`scribe index refresh` recomputes a derived artifact only when its sources
+  changed'
+marker: '(shipped 2026-11-11; minted 2026-11-10 at the cutover-readiness mint: Story
+  6.2 shipped it on 2026-08-30 under spec-pyforge-unifying-strategy:CAP-18 with no
+  scribe capability, and Story 33.1 made its exit-2 branch run in `-e pyforge-scribe`;
+  Dream § Realization log, the 2026-11-10 entry)'
+cited_as:
+- spec-pyforge-scribe CAP-33
+- spec-pyforge-scribe:CAP-33
+- pyforge-scribe:CAP-33
+ledger: pyforge-scribe:CAP-33
+provenance: ''
+id: SCRIBE-CAP-33

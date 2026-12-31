@@ -1,0 +1,10 @@
+handle: a session that halts blocked with its verdict uncommitted is a blocked outcome,
+  not an operator stop
+marker: (shipped 2026-09-19)
+cited_as:
+- spec-pyforge-marshal CAP-258
+- spec-pyforge-marshal:CAP-258
+- pyforge-marshal:CAP-258
+ledger: pyforge-marshal:CAP-258
+provenance: spec-pyforge-marshal CAP-258
+id: MARSHL-CAP-258

@@ -1,0 +1,10 @@
+handle: The CLI framework contradiction is decided, not carried forward
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-118
+- spec-pyforge-marshal:CAP-118
+- pyforge-marshal:CAP-118
+- spec-genesis-installer-name-retirement CAP-4
+ledger: pyforge-marshal:CAP-118
+provenance: spec-genesis-installer-name-retirement CAP-4
+id: MARSHL-CAP-118

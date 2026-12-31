@@ -1,0 +1,10 @@
+handle: explicit status-vocabulary translation
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-steward CAP-61
+- spec-pyforge-steward:CAP-61
+- pyforge-steward:CAP-61
+- spec-jira-github-projects-sync CAP-5
+ledger: pyforge-steward:CAP-61
+provenance: spec-jira-github-projects-sync CAP-5
+id: STEWRD-CAP-61

@@ -1,0 +1,10 @@
+handle: Async work never blocks Django
+marker: (shipped 2026-09-12)
+cited_as:
+- spec-pyforge-steward CAP-101
+- spec-pyforge-steward:CAP-101
+- pyforge-steward:CAP-101
+- spec-python-agent-platform CAP-4
+ledger: pyforge-steward:CAP-101
+provenance: spec-python-agent-platform CAP-4
+id: STEWRD-CAP-101

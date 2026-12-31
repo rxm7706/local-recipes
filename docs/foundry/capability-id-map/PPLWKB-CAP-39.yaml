@@ -1,0 +1,10 @@
+handle: WHEN a person who has never seen the product opens its public site, the site
+  shall lead them to a finished sample run. (E33)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-pipeline-workbench CAP-39
+- spec-pyforge-pipeline-workbench:CAP-39
+- pyforge-pipeline-workbench:CAP-39
+ledger: pyforge-pipeline-workbench:CAP-39
+provenance: ''
+id: PPLWKB-CAP-39

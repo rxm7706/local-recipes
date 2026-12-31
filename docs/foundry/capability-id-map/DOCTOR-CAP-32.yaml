@@ -1,0 +1,10 @@
+handle: fleet-wide staleness signal
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-doctor CAP-32
+- spec-pyforge-doctor:CAP-32
+- pyforge-doctor:CAP-32
+- spec-deferred-work-resolution-sweep CAP-7
+ledger: pyforge-doctor:CAP-32
+provenance: spec-deferred-work-resolution-sweep CAP-7
+id: DOCTOR-CAP-32

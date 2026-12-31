@@ -1,0 +1,7 @@
+id: MARSHL-CAP-218
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: repo-wide surface checker
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

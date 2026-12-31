@@ -1,0 +1,11 @@
+handle: the deck family is counted, not typed
+marker: '(shipped 2026-11-28; amended 2026-11-28: the family is counted, and the four
+  chain decks and six-quarter-roadmap retire to the archive, Epic 67; first met 2026-09-18)'
+cited_as:
+- spec-pyforge-herald CAP-23
+- spec-pyforge-herald:CAP-23
+- pyforge-herald:CAP-23
+- spec-deck-family-lockstep CAP-4
+ledger: pyforge-herald:CAP-23
+provenance: spec-deck-family-lockstep CAP-4
+id: HERALD-CAP-23

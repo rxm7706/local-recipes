@@ -1,0 +1,8 @@
+id: DOCTOR-CAP-3
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: An operator triaging a target can run `doctor diagnose --target <target>
+  --prescribe` for a partitioned, ranked prescription
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

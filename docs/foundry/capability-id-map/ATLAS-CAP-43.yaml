@@ -1,0 +1,10 @@
+handle: Complete inventory export, zero deferred (Epic 23 closure)
+marker: '(ready 2026-09-09; not met: the one recorded run (Story 24.2), DW-atlas-46-1-8)'
+cited_as:
+- spec-pyforge-atlas CAP-43
+- spec-pyforge-atlas:CAP-43
+- pyforge-atlas:CAP-43
+- spec-atlas-kedro-catalog-expansion CAP-8
+ledger: pyforge-atlas:CAP-43
+provenance: spec-atlas-kedro-catalog-expansion CAP-8
+id: ATLAS-CAP-43

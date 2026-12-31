@@ -1,0 +1,10 @@
+handle: mirror-friendly data paths
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-51
+- spec-pyforge-steward:CAP-51
+- pyforge-steward:CAP-51
+- spec-enterprise-airgap CAP-3
+ledger: pyforge-steward:CAP-51
+provenance: spec-enterprise-airgap CAP-3
+id: STEWRD-CAP-51

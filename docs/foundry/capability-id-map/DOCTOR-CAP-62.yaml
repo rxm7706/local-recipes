@@ -1,0 +1,10 @@
+handle: this class of docs drift gets a repeatable detector
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-doctor CAP-62
+- spec-pyforge-doctor:CAP-62
+- pyforge-doctor:CAP-62
+- spec-general-docs-consistency CAP-3
+ledger: pyforge-doctor:CAP-62
+provenance: spec-general-docs-consistency CAP-3
+id: DOCTOR-CAP-62

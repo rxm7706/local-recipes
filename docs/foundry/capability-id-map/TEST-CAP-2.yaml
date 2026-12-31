@@ -1,0 +1,10 @@
+handle: One automation path, run for real per station
+marker: (shipped 2026-08-23; amended 2026-12-06, marshal Epic 139; amended 2026-12-07,
+  marshal Epic 139)
+cited_as:
+- spec-pyforge-testing-charter CAP-2
+- spec-pyforge-testing-charter:CAP-2
+- pyforge-testing-charter:CAP-2
+ledger: pyforge-testing-charter:CAP-2
+provenance: ''
+id: TEST-CAP-2

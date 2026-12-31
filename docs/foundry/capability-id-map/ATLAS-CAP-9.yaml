@@ -1,0 +1,9 @@
+handle: agents trigger and read the pipeline natively
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-atlas CAP-9
+- spec-pyforge-atlas:CAP-9
+- pyforge-atlas:CAP-9
+ledger: pyforge-atlas:CAP-9
+provenance: spec-pyforge-atlas CAP-9
+id: ATLAS-CAP-9

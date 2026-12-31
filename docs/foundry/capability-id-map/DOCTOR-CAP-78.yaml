@@ -1,0 +1,10 @@
+handle: a PR is judged at its merge-base, and a merge subject is attributed to the
+  station it names
+marker: (shipped 2026-10-04)
+cited_as:
+- spec-pyforge-doctor CAP-78
+- spec-pyforge-doctor:CAP-78
+- pyforge-doctor:CAP-78
+ledger: pyforge-doctor:CAP-78
+provenance: spec-pyforge-doctor CAP-78
+id: DOCTOR-CAP-78

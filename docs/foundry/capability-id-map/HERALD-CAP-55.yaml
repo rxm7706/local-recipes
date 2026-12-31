@@ -1,0 +1,10 @@
+handle: a deck is readable in the browser from its HTML twin
+marker: '(shipped 2026-11-28; amended 2026-11-28: the fonts are one bundled set, Epic
+  67; first met 2026-10-15)'
+cited_as:
+- spec-pyforge-herald CAP-55
+- spec-pyforge-herald:CAP-55
+- pyforge-herald:CAP-55
+ledger: pyforge-herald:CAP-55
+provenance: spec-pyforge-herald CAP-55
+id: HERALD-CAP-55

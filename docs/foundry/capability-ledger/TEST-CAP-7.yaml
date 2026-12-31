@@ -1,0 +1,7 @@
+id: TEST-CAP-7
+spec: pyforge-testing-charter
+station: pyforge-marshal
+heading: the kit's own suite runs without the host
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

@@ -1,0 +1,15 @@
+handle: '`facts.yaml`: every value a poster shows is re-derived, never remembered'
+marker: '(shipped 2026-11-28; amended 2026-11-28: structural facts added, date rows
+  out of the verdict, Epic 67; first met 2026-09-17; amended 2026-12-06 for the move
+  to BMAD v7: the tracked ledgers a fact is derived from are the ticket tree''s, a
+  clause met when Story 74.3 lands; that clause amended 2026-12-07 on the operator''s
+  answers of that day: a fact names a capability by its prefixed id, and a done figure
+  holds no story at `built` or `dropped`)'
+cited_as:
+- spec-pyforge-herald CAP-15
+- spec-pyforge-herald:CAP-15
+- pyforge-herald:CAP-15
+- spec-deck-family-currency CAP-2
+ledger: pyforge-herald:CAP-15
+provenance: spec-deck-family-currency CAP-2
+id: HERALD-CAP-15

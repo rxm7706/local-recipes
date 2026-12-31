@@ -1,0 +1,10 @@
+handle: Capability ledger and rebuild harness.
+marker: (ready 2026-11-10)
+cited_as:
+- spec-python-foundry-cutover CAP-9
+- spec-python-foundry-cutover:CAP-9
+- python-foundry-cutover:CAP-9
+- fnd:CAP-9
+ledger: fnd:CAP-9
+provenance: ''
+id: CUTOVR-CAP-9

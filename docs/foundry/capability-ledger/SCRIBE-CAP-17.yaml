@@ -1,0 +1,7 @@
+id: SCRIBE-CAP-17
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: '`scribe capture --transcripts` surfaces what sessions said but memory missed'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: rebuild
+state: planned

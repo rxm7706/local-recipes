@@ -1,0 +1,10 @@
+handle: no stamp without reconcile
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-doctor CAP-24
+- spec-pyforge-doctor:CAP-24
+- pyforge-doctor:CAP-24
+- spec-chain-currency-sweep CAP-5
+ledger: pyforge-doctor:CAP-24
+provenance: spec-chain-currency-sweep CAP-5
+id: DOCTOR-CAP-24

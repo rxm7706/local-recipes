@@ -1,0 +1,9 @@
+handle: Webhook endpoint.
+marker: (shipped 2026-10-11)
+cited_as:
+- spec-pyforge-herald CAP-38
+- spec-pyforge-herald:CAP-38
+- pyforge-herald:CAP-38
+ledger: pyforge-herald:CAP-38
+provenance: spec-herald-moments-2-4-live-backend LB-2
+id: HERALD-CAP-38

@@ -1,0 +1,9 @@
+handle: the shared test kit's branch guards diff against the remote
+marker: (shipped 2026-09-27)
+cited_as:
+- spec-pyforge-marshal CAP-272
+- spec-pyforge-marshal:CAP-272
+- pyforge-marshal:CAP-272
+ledger: pyforge-marshal:CAP-272
+provenance: spec-pyforge-marshal CAP-272
+id: MARSHL-CAP-272

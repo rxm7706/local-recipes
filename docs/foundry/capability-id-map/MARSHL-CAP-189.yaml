@@ -1,0 +1,10 @@
+handle: '`policy_surface` auto-derives a safe per-station default surface'
+marker: (shipped 2026-08-31)
+cited_as:
+- spec-pyforge-marshal CAP-189
+- spec-pyforge-marshal:CAP-189
+- pyforge-marshal:CAP-189
+- spec-marshal-token-economy CAP-16
+ledger: pyforge-marshal:CAP-189
+provenance: spec-marshal-token-economy CAP-16
+id: MARSHL-CAP-189

@@ -1,0 +1,10 @@
+handle: Steward shall run deferrable CI work after the merge and keep the done mark
+  on the landing path.
+marker: (ready 2026-12-29)
+cited_as:
+- spec-pyforge-steward CAP-224
+- spec-pyforge-steward:CAP-224
+- pyforge-steward:CAP-224
+ledger: pyforge-steward:CAP-224
+provenance: ''
+id: STEWRD-CAP-224

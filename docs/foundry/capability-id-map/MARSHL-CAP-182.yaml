@@ -1,0 +1,10 @@
+handle: measured baseline
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-182
+- spec-pyforge-marshal:CAP-182
+- pyforge-marshal:CAP-182
+- spec-marshal-token-economy CAP-9
+ledger: pyforge-marshal:CAP-182
+provenance: spec-marshal-token-economy CAP-9
+id: MARSHL-CAP-182

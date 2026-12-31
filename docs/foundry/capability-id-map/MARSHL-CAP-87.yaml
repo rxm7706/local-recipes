@@ -1,0 +1,10 @@
+handle: fail-safe tier resolution
+marker: (shipped 2026-09-12)
+cited_as:
+- spec-pyforge-marshal CAP-87
+- spec-pyforge-marshal:CAP-87
+- pyforge-marshal:CAP-87
+- spec-dispatch-tier-routing-fails-safe CAP-1
+ledger: pyforge-marshal:CAP-87
+provenance: spec-dispatch-tier-routing-fails-safe CAP-1
+id: MARSHL-CAP-87

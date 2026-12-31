@@ -1,0 +1,10 @@
+handle: Memlog sharding.
+marker: '(retired 2026-12-27: the v6 Spec memlog shard set left with the move; v7
+  memlog.py has init, append and set only)'
+cited_as:
+- spec-one-chain-per-station CAP-4
+- spec-one-chain-per-station:CAP-4
+- one-chain-per-station:CAP-4
+ledger: one-chain-per-station:CAP-4
+provenance: ''
+id: CHNSTN-CAP-4
