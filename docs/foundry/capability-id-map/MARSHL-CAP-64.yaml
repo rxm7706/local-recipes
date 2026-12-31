@@ -1,0 +1,10 @@
+handle: Marshal gains the missing liveness primitive
+marker: (shipped 2026-08-23)
+cited_as:
+- spec-pyforge-marshal CAP-64
+- spec-pyforge-marshal:CAP-64
+- pyforge-marshal:CAP-64
+- spec-bmad-loop-liveness-footgun CAP-1
+ledger: pyforge-marshal:CAP-64
+provenance: spec-bmad-loop-liveness-footgun CAP-1
+id: MARSHL-CAP-64

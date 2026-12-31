@@ -1,0 +1,10 @@
+handle: Route intake using `docs/intake/README.md`
+marker: '(retired 2026-11-10: closed one-time campaign)'
+cited_as:
+- spec-pyforge-doctor CAP-51
+- spec-pyforge-doctor:CAP-51
+- pyforge-doctor:CAP-51
+- spec-docs-shelf-alignment CAP-4
+ledger: pyforge-doctor:CAP-51
+provenance: spec-docs-shelf-alignment CAP-4
+id: DOCTOR-CAP-51

@@ -1,0 +1,10 @@
+handle: Quartet consumes Atlas exports (thin orchestration)
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-atlas CAP-39
+- spec-pyforge-atlas:CAP-39
+- pyforge-atlas:CAP-39
+- spec-atlas-kedro-catalog-expansion CAP-4
+ledger: pyforge-atlas:CAP-39
+provenance: spec-atlas-kedro-catalog-expansion CAP-4
+id: ATLAS-CAP-39

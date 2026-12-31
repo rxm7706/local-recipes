@@ -1,0 +1,9 @@
+handle: '`django-pyforge`, the shared chrome.'
+marker: ''
+cited_as:
+- spec-pyforge-unifying-strategy CAP-1
+- spec-pyforge-unifying-strategy:CAP-1
+- pyforge-unifying-strategy:CAP-1
+ledger: pyforge-unifying-strategy:CAP-1
+provenance: ''
+id: UNIFY-CAP-1

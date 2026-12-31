@@ -1,0 +1,10 @@
+handle: every station's structured epics doc is swept for forward-epic `
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-53
+- spec-pyforge-marshal:CAP-53
+- pyforge-marshal:CAP-53
+- spec-bmad-loop-forward-dependency-blindness CAP-1
+ledger: pyforge-marshal:CAP-53
+provenance: spec-bmad-loop-forward-dependency-blindness CAP-1
+id: MARSHL-CAP-53

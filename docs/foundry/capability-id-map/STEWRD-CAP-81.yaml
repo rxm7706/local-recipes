@@ -1,0 +1,10 @@
+handle: PostgreSQL and Redis are consumed backing services, never mandatorily self-hosted
+marker: (shipped 2026-09-11)
+cited_as:
+- spec-pyforge-steward CAP-81
+- spec-pyforge-steward:CAP-81
+- pyforge-steward:CAP-81
+- spec-platform-datastores-consumed-not-self-hosted CAP-1
+ledger: pyforge-steward:CAP-81
+provenance: spec-platform-datastores-consumed-not-self-hosted CAP-1
+id: STEWRD-CAP-81

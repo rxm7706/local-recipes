@@ -1,0 +1,7 @@
+id: HERALD-CAP-58
+spec: pyforge-herald
+station: pyforge-herald
+heading: the docs site and the herald pages share one menu
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
+mode: rebuild
+state: planned

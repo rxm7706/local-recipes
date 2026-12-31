@@ -1,0 +1,10 @@
+handle: Archive `local-recipes` (Phase 6).
+marker: (retired 2026-09-25)
+cited_as:
+- spec-python-foundry-cutover CAP-7
+- spec-python-foundry-cutover:CAP-7
+- python-foundry-cutover:CAP-7
+- fnd:CAP-7
+ledger: fnd:CAP-7
+provenance: ''
+id: CUTOVR-CAP-7

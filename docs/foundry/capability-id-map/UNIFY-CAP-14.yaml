@@ -1,0 +1,9 @@
+handle: Scribe's graph outlives one file.
+marker: ''
+cited_as:
+- spec-pyforge-unifying-strategy CAP-14
+- spec-pyforge-unifying-strategy:CAP-14
+- pyforge-unifying-strategy:CAP-14
+ledger: pyforge-unifying-strategy:CAP-14
+provenance: ''
+id: UNIFY-CAP-14

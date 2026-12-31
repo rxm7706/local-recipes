@@ -1,0 +1,9 @@
+id: STEWRD-CAP-220
+spec: pyforge-steward
+station: pyforge-steward
+heading: Steward shall derive or split each shared registry that unrelated branches
+  rewrite
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: B-only
+note: never built; steward Stories 243.1 and 243.2 (minted 2026-12-30 on the operator's
+  eight decisions, not done yet) carry it (rule 7)

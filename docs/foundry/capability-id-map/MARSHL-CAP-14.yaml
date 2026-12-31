@@ -1,0 +1,9 @@
+handle: seed init a Dream-first repo
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-14
+- spec-pyforge-marshal:CAP-14
+- pyforge-marshal:CAP-14
+ledger: pyforge-marshal:CAP-14
+provenance: spec-pyforge-marshal CAP-14
+id: MARSHL-CAP-14

@@ -1,0 +1,10 @@
+handle: fleet-wide sane defaults
+marker: (shipped 2026-09-12)
+cited_as:
+- spec-pyforge-marshal CAP-88
+- spec-pyforge-marshal:CAP-88
+- pyforge-marshal:CAP-88
+- spec-dispatch-tier-routing-fails-safe CAP-2
+ledger: pyforge-marshal:CAP-88
+provenance: spec-dispatch-tier-routing-fails-safe CAP-2
+id: MARSHL-CAP-88

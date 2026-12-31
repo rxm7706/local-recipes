@@ -1,0 +1,9 @@
+handle: '`steward budget`: a declared ceiling and an honest spend signal'
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-steward CAP-4
+- spec-pyforge-steward:CAP-4
+- pyforge-steward:CAP-4
+ledger: pyforge-steward:CAP-4
+provenance: spec-pyforge-steward CAP-4
+id: STEWRD-CAP-4

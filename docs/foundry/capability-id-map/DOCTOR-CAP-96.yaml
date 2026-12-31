@@ -1,0 +1,9 @@
+handle: '`doctor flags kill-switch` is Doctor''s one actuator'
+marker: (shipped 2026-11-12)
+cited_as:
+- spec-pyforge-doctor CAP-96
+- spec-pyforge-doctor:CAP-96
+- pyforge-doctor:CAP-96
+ledger: pyforge-doctor:CAP-96
+provenance: ''
+id: DOCTOR-CAP-96

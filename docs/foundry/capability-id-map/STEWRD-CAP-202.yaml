@@ -1,0 +1,10 @@
+handle: Steward shall generate every harness's MCP configuration from one manifest,
+  a parity test holding each tracked copy to a fresh render.
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-pyforge-steward CAP-202
+- spec-pyforge-steward:CAP-202
+- pyforge-steward:CAP-202
+ledger: pyforge-steward:CAP-202
+provenance: ''
+id: STEWRD-CAP-202

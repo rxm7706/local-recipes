@@ -1,0 +1,10 @@
+handle: Verify blast radius (`pre-existing-gate`)
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-139
+- spec-pyforge-marshal:CAP-139
+- pyforge-marshal:CAP-139
+- spec-marshal-drain-self-resolution CAP-5
+ledger: pyforge-marshal:CAP-139
+provenance: spec-marshal-drain-self-resolution CAP-5
+id: MARSHL-CAP-139

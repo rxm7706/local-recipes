@@ -1,0 +1,9 @@
+id: STEWRD-CAP-184
+spec: pyforge-steward
+station: pyforge-steward
+heading: one declaration names every exit-code domain, and each verdict module reads
+  it
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned
+defaulted: '2026-11-25'

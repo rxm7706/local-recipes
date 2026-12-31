@@ -1,0 +1,10 @@
+handle: WHERE a machine has no internet, the installer shall bring the service up
+  from one signed archive. (E06)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-pipeline-workbench CAP-23
+- spec-pyforge-pipeline-workbench:CAP-23
+- pyforge-pipeline-workbench:CAP-23
+ledger: pyforge-pipeline-workbench:CAP-23
+provenance: ''
+id: PPLWKB-CAP-23

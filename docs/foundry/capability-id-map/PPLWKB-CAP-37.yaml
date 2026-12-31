@@ -1,0 +1,10 @@
+handle: WHERE an administrator has listed another party's package, the service shall
+  load its part at one extension point. (E32)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-pipeline-workbench CAP-37
+- spec-pyforge-pipeline-workbench:CAP-37
+- pyforge-pipeline-workbench:CAP-37
+ledger: pyforge-pipeline-workbench:CAP-37
+provenance: ''
+id: PPLWKB-CAP-37

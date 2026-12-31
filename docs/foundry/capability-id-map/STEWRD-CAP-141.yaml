@@ -1,0 +1,10 @@
+handle: as-of glass (standup and shipped)
+marker: (shipped 2026-09-15)
+cited_as:
+- spec-pyforge-steward CAP-141
+- spec-pyforge-steward:CAP-141
+- pyforge-steward:CAP-141
+- spec-work-passports-dated-extracts CAP-3
+ledger: pyforge-steward:CAP-141
+provenance: spec-work-passports-dated-extracts CAP-3
+id: STEWRD-CAP-141

@@ -1,0 +1,8 @@
+id: STEWRD-CAP-180
+spec: pyforge-steward
+station: pyforge-steward
+heading: '`steward restore --drill` and `steward revoke --sub` drive the host''s own
+  commands and own the exit code'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: A-only
+expiry: steward:121.5

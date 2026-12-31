@@ -1,0 +1,7 @@
+id: DOCTOR-CAP-59
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: '`spec_surface_check.py --write-baseline`''s read-modify-write race is closed'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

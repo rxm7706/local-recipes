@@ -1,0 +1,10 @@
+handle: Langflow joins as a pluggable Django application
+marker: (shipped 2026-09-12)
+cited_as:
+- spec-pyforge-steward CAP-99
+- spec-pyforge-steward:CAP-99
+- pyforge-steward:CAP-99
+- spec-python-agent-platform CAP-2
+ledger: pyforge-steward:CAP-99
+provenance: spec-python-agent-platform CAP-2
+id: STEWRD-CAP-99

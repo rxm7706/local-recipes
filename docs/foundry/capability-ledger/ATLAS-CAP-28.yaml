@@ -1,0 +1,6 @@
+id: ATLAS-CAP-28
+spec: pyforge-atlas
+station: pyforge-atlas
+heading: '`dbt-duckdb` transforms Bronze into schema-declared Silver and Gold'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
+mode: retire

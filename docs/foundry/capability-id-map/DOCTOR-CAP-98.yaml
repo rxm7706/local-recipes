@@ -1,0 +1,9 @@
+handle: the platform's policy suite is judged by Doctor, not by the platform
+marker: (shipped 2026-11-12)
+cited_as:
+- spec-pyforge-doctor CAP-98
+- spec-pyforge-doctor:CAP-98
+- pyforge-doctor:CAP-98
+ledger: pyforge-doctor:CAP-98
+provenance: ''
+id: DOCTOR-CAP-98

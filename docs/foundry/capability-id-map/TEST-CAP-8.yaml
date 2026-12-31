@@ -1,0 +1,14 @@
+handle: the kit builds a ticket tree a test can read
+marker: '(shipped 2026-12-24; amended 2026-12-12 on the stop of doctor''s Story 83.1,
+  a decision of the lead session under operator ruling 2026-12-11 (cd): ''Pre-approve,
+  keep final gate (Recommended)'': the builder writes every part of a store a reader
+  reads)'
+cited_as:
+- spec-pyforge-testing-charter CAP-8
+- spec-pyforge-testing-charter:CAP-8
+- pyforge-testing-charter:CAP-8
+ledger: pyforge-testing-charter:CAP-8
+provenance: Dream entry 2026-12-06 (Marshal runs on the ticket tree); operator rulings
+  (a) and (e) of 2026-12-06 (docs/dreams/pyforge-steward.md); works with spec-pyforge-core:CAP-17;
+  marshal Epic 139, Stories 139.3 and 139.23
+id: TEST-CAP-8

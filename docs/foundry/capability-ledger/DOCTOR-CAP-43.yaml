@@ -1,0 +1,7 @@
+id: DOCTOR-CAP-43
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: hygiene findings are reported, never auto-applied
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

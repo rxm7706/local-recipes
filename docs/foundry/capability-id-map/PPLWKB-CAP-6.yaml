@@ -1,0 +1,10 @@
+handle: The run engine shall execute each run in a container of its own, under limits,
+  without any service credential. (E01, INV-1, INV-4, INV-5, INV-17)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-pipeline-workbench CAP-6
+- spec-pyforge-pipeline-workbench:CAP-6
+- pyforge-pipeline-workbench:CAP-6
+ledger: pyforge-pipeline-workbench:CAP-6
+provenance: ''
+id: PPLWKB-CAP-6

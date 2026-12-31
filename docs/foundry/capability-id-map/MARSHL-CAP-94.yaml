@@ -1,0 +1,11 @@
+handle: hands-off CI refresh
+marker: '(retired 2026-08-25: the Guildhall console''s data.js was deleted and its
+  generator retired in e07834580d, steward Story 30.2)'
+cited_as:
+- spec-pyforge-marshal CAP-94
+- spec-pyforge-marshal:CAP-94
+- pyforge-marshal:CAP-94
+- spec-factory-console CAP-2
+ledger: pyforge-marshal:CAP-94
+provenance: spec-factory-console CAP-2
+id: MARSHL-CAP-94

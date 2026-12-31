@@ -1,0 +1,7 @@
+id: STEWRD-CAP-118
+spec: pyforge-steward
+station: pyforge-steward
+heading: publish path plus steward trust review
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned

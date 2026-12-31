@@ -1,0 +1,7 @@
+id: CORE-CAP-2
+spec: pyforge-core
+station: pyforge-marshal
+heading: atomic write has one implementation and twenty fewer copies
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

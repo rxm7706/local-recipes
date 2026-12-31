@@ -1,0 +1,10 @@
+handle: surface-manifest convention
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-216
+- spec-pyforge-marshal:CAP-216
+- pyforge-marshal:CAP-216
+- spec-regenerable-factory CAP-1
+ledger: pyforge-marshal:CAP-216
+provenance: spec-regenerable-factory CAP-1
+id: MARSHL-CAP-216

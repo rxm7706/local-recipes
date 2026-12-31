@@ -1,0 +1,10 @@
+handle: Twelve recipes lose conda-recipe-manager's leaked sentinel key, and CFE's
+  validation refuses the next one
+marker: (ready 2026-09-28)
+cited_as:
+- spec-pyforge-mason CAP-32
+- spec-pyforge-mason:CAP-32
+- pyforge-mason:CAP-32
+ledger: pyforge-mason:CAP-32
+provenance: Epic 22, minted 2026-09-28
+id: MASON-CAP-32

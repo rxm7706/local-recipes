@@ -1,0 +1,9 @@
+id: SCRIBE-CAP-46
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: 'Scribe shall keep each upstream knowledge base as a knowledge pack every
+  harness loads: a card, dated snapshots and its own questions'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: B-only
+note: never built; scribe Stories 50.1 and 50.2 (minted 2026-12-25 on the operator's
+  word 'Approve, detail now', not done yet) carry it (rule 7)

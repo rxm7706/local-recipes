@@ -1,0 +1,10 @@
+handle: every capability names its source modules and the tests that prove it, and
+  every test names a capability
+marker: (shipped 2026-11-12; Story 123.1; works with CAP-179)
+cited_as:
+- spec-pyforge-steward CAP-181
+- spec-pyforge-steward:CAP-181
+- pyforge-steward:CAP-181
+ledger: pyforge-steward:CAP-181
+provenance: spec-pyforge-steward CAP-181
+id: STEWRD-CAP-181

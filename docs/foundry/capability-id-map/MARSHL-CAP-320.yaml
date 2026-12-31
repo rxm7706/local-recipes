@@ -1,0 +1,10 @@
+handle: Marshal shall review protected and high-risk work before merge and let low-risk
+  work use a light review or none
+marker: (ready 2026-12-29)
+cited_as:
+- spec-pyforge-marshal CAP-320
+- spec-pyforge-marshal:CAP-320
+- pyforge-marshal:CAP-320
+ledger: pyforge-marshal:CAP-320
+provenance: ''
+id: MARSHL-CAP-320

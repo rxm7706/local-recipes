@@ -1,0 +1,10 @@
+handle: the BMAD↔Lexicon cross-walk
+marker: (shipped 2026-09-15)
+cited_as:
+- spec-pyforge-steward CAP-133
+- spec-pyforge-steward:CAP-133
+- pyforge-steward:CAP-133
+- spec-vocabulary-one-name-one-job CAP-3
+ledger: pyforge-steward:CAP-133
+provenance: spec-vocabulary-one-name-one-job CAP-3
+id: STEWRD-CAP-133

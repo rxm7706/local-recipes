@@ -1,0 +1,10 @@
+id: DOCTOR-CAP-123
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: Doctor shall keep planning records apart and mint collision-resistant ids
+  without contacting origin
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: pending
+pending_on: parallel-work Q1
+note: never built; doctor Epic 95 carries it with no Story yet, so rule 7 names no
+  mode

@@ -1,0 +1,12 @@
+handle: the Basilisk population runs
+marker: '(shipped 2026-10-19; amended 2026-10-18 by operator ruling: the advisory
+  endpoints need a bearer token; amended 2026-11-01 by the EGM fleet audit: the population
+  is ≈ the distinct conda names, as the companion reads, and the intent names no code
+  method; operator act open, DW-atlas-36-1-1)'
+cited_as:
+- spec-pyforge-atlas CAP-66
+- spec-pyforge-atlas:CAP-66
+- pyforge-atlas:CAP-66
+ledger: pyforge-atlas:CAP-66
+provenance: spec-pyforge-atlas CAP-66
+id: ATLAS-CAP-66

@@ -1,0 +1,9 @@
+handle: per-axis verdict
+marker: (shipped 2026-09-11)
+cited_as:
+- spec-pyforge-warden CAP-4
+- spec-pyforge-warden:CAP-4
+- pyforge-warden:CAP-4
+ledger: pyforge-warden:CAP-4
+provenance: spec-pyforge-warden CAP-4
+id: WARDEN-CAP-4

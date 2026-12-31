@@ -1,0 +1,6 @@
+id: DOCTOR-CAP-53
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: '`docs/dashboard/kedro-viz/` stays the Kedro-Viz upload root'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: retire

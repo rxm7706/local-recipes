@@ -1,0 +1,10 @@
+handle: 6.12 retired-ID roster
+marker: (shipped 2026-09-06)
+cited_as:
+- spec-pyforge-marshal CAP-40
+- spec-pyforge-marshal:CAP-40
+- pyforge-marshal:CAP-40
+- spec-bmad-611-era-alignment CAP-8
+ledger: pyforge-marshal:CAP-40
+provenance: spec-bmad-611-era-alignment CAP-8
+id: MARSHL-CAP-40

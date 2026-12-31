@@ -1,0 +1,7 @@
+id: MARSHL-CAP-79
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: a Cursor-catalogued model is never written onto a `claude` adapter
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

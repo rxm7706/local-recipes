@@ -1,0 +1,9 @@
+handle: A start tool does the work it names, from one closed table.
+marker: ''
+cited_as:
+- spec-pyforge-unifying-strategy CAP-20
+- spec-pyforge-unifying-strategy:CAP-20
+- pyforge-unifying-strategy:CAP-20
+ledger: pyforge-unifying-strategy:CAP-20
+provenance: ''
+id: UNIFY-CAP-20

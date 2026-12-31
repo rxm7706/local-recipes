@@ -1,0 +1,10 @@
+id: SCRIBE-CAP-53
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: Scribe shall let parallel worktrees use its database, memory records and
+  recall without conflict
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: pending
+pending_on: parallel-work Q1
+note: never built; scribe Epic 73 carries it with no Story yet, so rule 7 names no
+  mode

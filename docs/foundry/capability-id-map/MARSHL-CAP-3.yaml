@@ -1,0 +1,9 @@
+handle: gates you can run
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-3
+- spec-pyforge-marshal:CAP-3
+- pyforge-marshal:CAP-3
+ledger: pyforge-marshal:CAP-3
+provenance: spec-pyforge-marshal CAP-3
+id: MARSHL-CAP-3

@@ -1,0 +1,10 @@
+handle: bootstrap verbs
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-48
+- spec-pyforge-steward:CAP-48
+- pyforge-steward:CAP-48
+- spec-developer-machine-bootstrap CAP-1
+ledger: pyforge-steward:CAP-48
+provenance: spec-developer-machine-bootstrap CAP-1
+id: STEWRD-CAP-48

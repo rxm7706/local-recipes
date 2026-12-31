@@ -1,0 +1,8 @@
+id: STEWRD-CAP-166
+spec: pyforge-steward
+station: pyforge-steward
+heading: every CI surface the operator can pause is declared once, switched by one
+  convention, visible in one place and judged
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned

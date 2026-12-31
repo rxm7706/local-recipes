@@ -1,0 +1,9 @@
+handle: landing evidence carries the station in every shape
+marker: (shipped 2026-09-18)
+cited_as:
+- spec-pyforge-marshal CAP-247
+- spec-pyforge-marshal:CAP-247
+- pyforge-marshal:CAP-247
+ledger: pyforge-marshal:CAP-247
+provenance: spec-pyforge-marshal CAP-247
+id: MARSHL-CAP-247

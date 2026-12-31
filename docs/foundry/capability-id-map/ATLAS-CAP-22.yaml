@@ -1,0 +1,10 @@
+handle: every Package names a Trusted Committer and a documented path for outside
+  contributions
+marker: '(retired 2026-11-10: never built)'
+cited_as:
+- spec-pyforge-atlas CAP-22
+- spec-pyforge-atlas:CAP-22
+- pyforge-atlas:CAP-22
+ledger: pyforge-atlas:CAP-22
+provenance: spec-pyforge-atlas CAP-22
+id: ATLAS-CAP-22

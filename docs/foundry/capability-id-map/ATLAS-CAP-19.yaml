@@ -1,0 +1,9 @@
+handle: The Workspace produces one authoritative Workspace Lock covering
+marker: '(retired 2026-11-10: never built)'
+cited_as:
+- spec-pyforge-atlas CAP-19
+- spec-pyforge-atlas:CAP-19
+- pyforge-atlas:CAP-19
+ledger: pyforge-atlas:CAP-19
+provenance: spec-pyforge-atlas CAP-19
+id: ATLAS-CAP-19

@@ -1,0 +1,8 @@
+id: DOCTOR-CAP-54
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: a new Doctor source flags a leftover-shelf file that is neither mapped, routed
+  nor archived
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

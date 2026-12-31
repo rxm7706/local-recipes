@@ -1,0 +1,10 @@
+handle: wire compression at the harness seam
+marker: (shipped 2026-09-12)
+cited_as:
+- spec-pyforge-marshal CAP-175
+- spec-pyforge-marshal:CAP-175
+- pyforge-marshal:CAP-175
+- spec-marshal-token-economy CAP-2
+ledger: pyforge-marshal:CAP-175
+provenance: spec-marshal-token-economy CAP-2
+id: MARSHL-CAP-175

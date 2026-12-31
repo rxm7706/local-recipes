@@ -1,0 +1,8 @@
+id: MASON-CAP-37
+spec: pyforge-mason
+station: pyforge-mason
+heading: 'Mason ships three sockets: the build-engine hook, the air-gap distribution
+  contract and the boot re-index'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
+mode: rebuild
+state: planned

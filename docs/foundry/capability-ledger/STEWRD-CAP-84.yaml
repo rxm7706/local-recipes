@@ -1,0 +1,7 @@
+id: STEWRD-CAP-84
+spec: pyforge-steward
+station: pyforge-steward
+heading: The backup/PITR handoff is explicit when the BYO-PostgreSQL overlay is active
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: A-only
+expiry: steward:121.5

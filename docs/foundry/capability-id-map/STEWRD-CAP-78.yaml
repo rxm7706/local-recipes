@@ -1,0 +1,10 @@
+handle: Optional OCP smoke job
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-78
+- spec-pyforge-steward:CAP-78
+- pyforge-steward:CAP-78
+- spec-ocp-as-a-portability-profile CAP-1
+ledger: pyforge-steward:CAP-78
+provenance: spec-ocp-as-a-portability-profile CAP-1
+id: STEWRD-CAP-78

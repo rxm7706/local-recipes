@@ -1,0 +1,10 @@
+handle: 'one substrate serves every harness: bootstrap, pinned bundle, capture ritual'
+marker: (shipped 2026-10-08)
+cited_as:
+- spec-pyforge-marshal CAP-192
+- spec-pyforge-marshal:CAP-192
+- pyforge-marshal:CAP-192
+- spec-marshal-token-economy CAP-19
+ledger: pyforge-marshal:CAP-192
+provenance: spec-marshal-token-economy CAP-19
+id: MARSHL-CAP-192

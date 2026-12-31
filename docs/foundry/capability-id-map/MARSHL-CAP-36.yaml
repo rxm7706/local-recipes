@@ -1,0 +1,10 @@
+handle: Policy-surface parity
+marker: (shipped 2026-08-22)
+cited_as:
+- spec-pyforge-marshal CAP-36
+- spec-pyforge-marshal:CAP-36
+- pyforge-marshal:CAP-36
+- spec-bmad-611-era-alignment CAP-4
+ledger: pyforge-marshal:CAP-36
+provenance: spec-bmad-611-era-alignment CAP-4
+id: MARSHL-CAP-36

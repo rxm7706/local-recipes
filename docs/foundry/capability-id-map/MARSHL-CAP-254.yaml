@@ -1,0 +1,9 @@
+handle: '`marshal watch` follows the engine that is actually driving the station'
+marker: (shipped 2026-09-19)
+cited_as:
+- spec-pyforge-marshal CAP-254
+- spec-pyforge-marshal:CAP-254
+- pyforge-marshal:CAP-254
+ledger: pyforge-marshal:CAP-254
+provenance: spec-pyforge-marshal CAP-254
+id: MARSHL-CAP-254

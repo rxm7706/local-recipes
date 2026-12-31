@@ -1,0 +1,9 @@
+handle: every built artifact carries a versioned SBOM and a build-provenance attestation
+marker: '(retired 2026-11-10: never built)'
+cited_as:
+- spec-pyforge-atlas CAP-23
+- spec-pyforge-atlas:CAP-23
+- pyforge-atlas:CAP-23
+ledger: pyforge-atlas:CAP-23
+provenance: spec-pyforge-atlas CAP-23
+id: ATLAS-CAP-23

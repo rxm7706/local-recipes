@@ -1,0 +1,10 @@
+handle: Claude-skill source slot (SKU B)
+marker: (shipped 2026-09-15)
+cited_as:
+- spec-pyforge-steward CAP-121
+- spec-pyforge-steward:CAP-121
+- pyforge-steward:CAP-121
+- spec-self-hosted-bmad-marketplace CAP-5
+ledger: pyforge-steward:CAP-121
+provenance: spec-self-hosted-bmad-marketplace CAP-5
+id: STEWRD-CAP-121

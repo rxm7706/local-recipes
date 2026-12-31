@@ -1,0 +1,10 @@
+handle: WHEN a person restores an archive, the product shall write its files closed
+  to others, and none over a file that changed here. (E06)
+marker: (ready 2026-12-27)
+cited_as:
+- spec-pyforge-machine-setup CAP-6
+- spec-pyforge-machine-setup:CAP-6
+- pyforge-machine-setup:CAP-6
+ledger: pyforge-machine-setup:CAP-6
+provenance: ''
+id: MCHSTP-CAP-6

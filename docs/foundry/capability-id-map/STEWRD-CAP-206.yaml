@@ -1,0 +1,10 @@
+handle: Steward shall keep the session guard, cross-tool scripts and hooks under neutral
+  paths outside `.claude/`, every harness configuration pointing there.
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-pyforge-steward CAP-206
+- spec-pyforge-steward:CAP-206
+- pyforge-steward:CAP-206
+ledger: pyforge-steward:CAP-206
+provenance: ''
+id: STEWRD-CAP-206

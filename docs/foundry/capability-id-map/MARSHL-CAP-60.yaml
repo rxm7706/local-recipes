@@ -1,0 +1,11 @@
+handle: every run visible
+marker: (shipped 2026-09-16; amended 2026-12-06, Epic 139; amended 2026-12-07, Epic
+  139)
+cited_as:
+- spec-pyforge-marshal CAP-60
+- spec-pyforge-marshal:CAP-60
+- pyforge-marshal:CAP-60
+- spec-bmad-loop-governance CAP-4
+ledger: pyforge-marshal:CAP-60
+provenance: spec-bmad-loop-governance CAP-4
+id: MARSHL-CAP-60

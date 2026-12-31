@@ -1,0 +1,8 @@
+id: DOCTOR-CAP-4
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: An operator or agent can request `--json` on every verb (`check`, `monitor`,
+  `diagnose`) and get one schema-validated `DoctorReport`
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

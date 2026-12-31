@@ -1,0 +1,10 @@
+handle: Adoption register governs wiring
+marker: (shipped 2026-09-13)
+cited_as:
+- spec-pyforge-steward CAP-30
+- spec-pyforge-steward:CAP-30
+- pyforge-steward:CAP-30
+- spec-bmad-suite-lifecycle CAP-1
+ledger: pyforge-steward:CAP-30
+provenance: spec-bmad-suite-lifecycle CAP-1
+id: STEWRD-CAP-30

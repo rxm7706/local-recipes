@@ -1,0 +1,13 @@
+handle: the environments that can share a solve do, and none of them drifts
+marker: (shipped 2026-12-03; Epic 159, Story 159.5; amended 2026-12-03, ruling 22
+  and the deep trial of that day; minted from the station Dream's 2026-12-03 entry
+  "Nothing runs in `local-recipes`, and the estate's environments solve as one"; operator
+  rulings 2, 4, 5 and 10 of 2026-12-03; works with CAP-151, CAP-167, fnd:CAP-12 and
+  fnd:CAP-13)
+cited_as:
+- spec-pyforge-steward CAP-189
+- spec-pyforge-steward:CAP-189
+- pyforge-steward:CAP-189
+ledger: pyforge-steward:CAP-189
+provenance: spec-pyforge-steward CAP-189
+id: STEWRD-CAP-189

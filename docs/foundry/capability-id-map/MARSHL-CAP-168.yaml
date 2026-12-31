@@ -1,0 +1,10 @@
+handle: station-scoped and sequence-scoped dispatch
+marker: (shipped 2026-08-30)
+cited_as:
+- spec-pyforge-marshal CAP-168
+- spec-pyforge-marshal:CAP-168
+- pyforge-marshal:CAP-168
+- spec-marshal-single-story-dispatch CAP-10
+ledger: pyforge-marshal:CAP-168
+provenance: spec-marshal-single-story-dispatch CAP-10
+id: MARSHL-CAP-168

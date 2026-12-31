@@ -1,0 +1,10 @@
+handle: Steward shall hold BMAD-METHOD's five modules at v7.3.0, with `bmad-distill`
+  listed and the team's build settings under `bmad-agent-dev`.
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-pyforge-steward CAP-210
+- spec-pyforge-steward:CAP-210
+- pyforge-steward:CAP-210
+ledger: pyforge-steward:CAP-210
+provenance: ''
+id: STEWRD-CAP-210

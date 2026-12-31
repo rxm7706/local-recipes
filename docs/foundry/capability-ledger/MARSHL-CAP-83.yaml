@@ -1,0 +1,7 @@
+id: MARSHL-CAP-83
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: an unresolvable slug fails loud
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

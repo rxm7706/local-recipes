@@ -1,0 +1,8 @@
+id: UNIFY-CAP-13
+spec: pyforge-unifying-strategy
+station: pyforge-steward
+heading: Behaviour flips without a redeploy
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned
+note: flag tree — cutover_root

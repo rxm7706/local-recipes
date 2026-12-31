@@ -1,0 +1,10 @@
+handle: The product shall report provenance per workload using only namespace permissions.
+  (E13)
+marker: (ready 2026-12-28)
+cited_as:
+- spec-pyforge-governed-analytics CAP-13
+- spec-pyforge-governed-analytics:CAP-13
+- pyforge-governed-analytics:CAP-13
+ledger: pyforge-governed-analytics:CAP-13
+provenance: ''
+id: GOVANL-CAP-13

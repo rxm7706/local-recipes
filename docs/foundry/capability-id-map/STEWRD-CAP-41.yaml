@@ -1,0 +1,10 @@
+handle: Metapackage recipe
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-41
+- spec-pyforge-steward:CAP-41
+- pyforge-steward:CAP-41
+- spec-bmad-suite-metapackage CAP-2
+ledger: pyforge-steward:CAP-41
+provenance: spec-bmad-suite-metapackage CAP-2
+id: STEWRD-CAP-41

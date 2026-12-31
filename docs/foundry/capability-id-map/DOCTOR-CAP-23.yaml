@@ -1,0 +1,10 @@
+handle: the grounding triple
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-doctor CAP-23
+- spec-pyforge-doctor:CAP-23
+- pyforge-doctor:CAP-23
+- spec-chain-currency-sweep CAP-4
+ledger: pyforge-doctor:CAP-23
+provenance: spec-chain-currency-sweep CAP-4
+id: DOCTOR-CAP-23

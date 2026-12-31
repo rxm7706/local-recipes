@@ -1,0 +1,10 @@
+handle: The product shall serve its local conda channel from S3 and environment bundles
+  from an in-cluster OCI registry. (E03)
+marker: (ready 2026-12-28)
+cited_as:
+- spec-pyforge-governed-analytics CAP-3
+- spec-pyforge-governed-analytics:CAP-3
+- pyforge-governed-analytics:CAP-3
+ledger: pyforge-governed-analytics:CAP-3
+provenance: ''
+id: GOVANL-CAP-3

@@ -1,0 +1,10 @@
+handle: Terminal overlay + stranded-work signal
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-140
+- spec-pyforge-marshal:CAP-140
+- pyforge-marshal:CAP-140
+- spec-marshal-drain-self-resolution CAP-6
+ledger: pyforge-marshal:CAP-140
+provenance: spec-marshal-drain-self-resolution CAP-6
+id: MARSHL-CAP-140

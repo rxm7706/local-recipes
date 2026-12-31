@@ -1,0 +1,12 @@
+handle: nothing the estate runs invokes the `local-recipes` environment
+marker: (shipped 2026-12-03; minted from the station Dream's 2026-12-03 entry "Nothing
+  runs in `local-recipes`, and the estate's environments solve as one"; operator rulings
+  1, 6 and 9 of 2026-12-03; extends CAP-152; works with CAP-5 and CAP-165; Epic 159,
+  Stories 159.1, 159.4 and 159.6; amended 2026-12-03, rulings 17 and 18)
+cited_as:
+- spec-pyforge-steward CAP-187
+- spec-pyforge-steward:CAP-187
+- pyforge-steward:CAP-187
+ledger: pyforge-steward:CAP-187
+provenance: spec-pyforge-steward CAP-187
+id: STEWRD-CAP-187

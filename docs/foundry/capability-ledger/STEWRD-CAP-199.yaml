@@ -1,0 +1,6 @@
+id: STEWRD-CAP-199
+spec: pyforge-steward
+station: pyforge-steward
+heading: the cutover has an order, and the way back is run before it is needed
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: retire

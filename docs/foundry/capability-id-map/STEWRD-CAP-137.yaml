@@ -1,0 +1,10 @@
+handle: remaining declared shapes
+marker: (shipped 2026-09-15)
+cited_as:
+- spec-pyforge-steward CAP-137
+- spec-pyforge-steward:CAP-137
+- pyforge-steward:CAP-137
+- spec-vocabulary-one-name-one-job CAP-7
+ledger: pyforge-steward:CAP-137
+provenance: spec-vocabulary-one-name-one-job CAP-7
+id: STEWRD-CAP-137

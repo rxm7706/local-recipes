@@ -1,0 +1,10 @@
+handle: Re-preflight when the refuse predicate can change
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-135
+- spec-pyforge-marshal:CAP-135
+- pyforge-marshal:CAP-135
+- spec-marshal-drain-self-resolution CAP-1
+ledger: pyforge-marshal:CAP-135
+provenance: spec-marshal-drain-self-resolution CAP-1
+id: MARSHL-CAP-135

@@ -1,0 +1,9 @@
+handle: typed failure routing
+marker: (shipped 2026-09-11)
+cited_as:
+- spec-pyforge-warden CAP-8
+- spec-pyforge-warden:CAP-8
+- pyforge-warden:CAP-8
+ledger: pyforge-warden:CAP-8
+provenance: spec-pyforge-warden CAP-8
+id: WARDEN-CAP-8

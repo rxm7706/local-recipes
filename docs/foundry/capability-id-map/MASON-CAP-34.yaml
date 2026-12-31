@@ -1,0 +1,9 @@
+handle: The CFE host-gate tests give the same verdict in any developer shell
+marker: (shipped 2026-10-22)
+cited_as:
+- spec-pyforge-mason CAP-34
+- spec-pyforge-mason:CAP-34
+- pyforge-mason:CAP-34
+ledger: pyforge-mason:CAP-34
+provenance: Epics 24 and 26, minted 2026-09-29
+id: MASON-CAP-34

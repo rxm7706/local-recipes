@@ -1,0 +1,10 @@
+handle: Steward shall install the BMAD module set through the ids `claude-code`, `devin`
+  and `universal`, the module set still naming each served harness.
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-pyforge-steward CAP-213
+- spec-pyforge-steward:CAP-213
+- pyforge-steward:CAP-213
+ledger: pyforge-steward:CAP-213
+provenance: ''
+id: STEWRD-CAP-213

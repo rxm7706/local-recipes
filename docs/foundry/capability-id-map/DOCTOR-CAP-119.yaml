@@ -1,0 +1,10 @@
+handle: Doctor shall name each Story cover that its own initiative declares and its
+  epic does not cover.
+marker: (shipped 2026-12-28)
+cited_as:
+- spec-pyforge-doctor CAP-119
+- spec-pyforge-doctor:CAP-119
+- pyforge-doctor:CAP-119
+ledger: pyforge-doctor:CAP-119
+provenance: ''
+id: DOCTOR-CAP-119

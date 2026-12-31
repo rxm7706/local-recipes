@@ -1,0 +1,10 @@
+handle: The service shall record each act as an audit event that no role changes or
+  deletes before its retention ends. (E22, INV-16)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-pipeline-workbench CAP-4
+- spec-pyforge-pipeline-workbench:CAP-4
+- pyforge-pipeline-workbench:CAP-4
+ledger: pyforge-pipeline-workbench:CAP-4
+provenance: ''
+id: PPLWKB-CAP-4

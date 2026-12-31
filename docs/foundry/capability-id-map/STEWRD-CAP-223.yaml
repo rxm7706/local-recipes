@@ -1,0 +1,10 @@
+handle: Steward shall remove duplicate and finished gates and narrow the gates that
+  remain.
+marker: (ready 2026-12-29)
+cited_as:
+- spec-pyforge-steward CAP-223
+- spec-pyforge-steward:CAP-223
+- pyforge-steward:CAP-223
+ledger: pyforge-steward:CAP-223
+provenance: ''
+id: STEWRD-CAP-223

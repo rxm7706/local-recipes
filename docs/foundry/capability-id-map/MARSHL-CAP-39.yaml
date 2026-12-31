@@ -1,0 +1,10 @@
+handle: Living factory docs re-grounded, with a named owner
+marker: (shipped 2026-09-06; amended 2026-12-06, Epic 139)
+cited_as:
+- spec-pyforge-marshal CAP-39
+- spec-pyforge-marshal:CAP-39
+- pyforge-marshal:CAP-39
+- spec-bmad-611-era-alignment CAP-7
+ledger: pyforge-marshal:CAP-39
+provenance: spec-bmad-611-era-alignment CAP-7
+id: MARSHL-CAP-39

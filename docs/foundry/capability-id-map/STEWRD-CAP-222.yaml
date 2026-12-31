@@ -1,0 +1,10 @@
+handle: Steward shall put every gate behind one on-or-off switch read from the tip
+  of main.
+marker: (ready 2026-12-29)
+cited_as:
+- spec-pyforge-steward CAP-222
+- spec-pyforge-steward:CAP-222
+- pyforge-steward:CAP-222
+ledger: pyforge-steward:CAP-222
+provenance: ''
+id: STEWRD-CAP-222

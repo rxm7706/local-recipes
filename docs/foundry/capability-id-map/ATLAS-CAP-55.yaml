@@ -1,0 +1,10 @@
+handle: operator surface
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-atlas CAP-55
+- spec-pyforge-atlas:CAP-55
+- pyforge-atlas:CAP-55
+- spec-upstream-discovery CAP-3
+ledger: pyforge-atlas:CAP-55
+provenance: spec-upstream-discovery CAP-3
+id: ATLAS-CAP-55

@@ -1,0 +1,10 @@
+handle: Steward shall derive or split each shared registry that unrelated branches
+  rewrite.
+marker: (ready 2026-12-29)
+cited_as:
+- spec-pyforge-steward CAP-220
+- spec-pyforge-steward:CAP-220
+- pyforge-steward:CAP-220
+ledger: pyforge-steward:CAP-220
+provenance: ''
+id: STEWRD-CAP-220

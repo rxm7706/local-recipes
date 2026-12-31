@@ -1,0 +1,10 @@
+handle: Session agents have a durable instruction to use `scribe recall` for decisions
+marker: (shipped 2026-09-13)
+cited_as:
+- spec-pyforge-scribe CAP-15
+- spec-pyforge-scribe:CAP-15
+- pyforge-scribe:CAP-15
+- spec-scribe-knowledge-layers CAP-5
+ledger: pyforge-scribe:CAP-15
+provenance: spec-scribe-knowledge-layers CAP-5
+id: SCRIBE-CAP-15

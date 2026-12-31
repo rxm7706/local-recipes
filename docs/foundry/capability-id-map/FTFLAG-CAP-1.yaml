@@ -1,0 +1,9 @@
+handle: the rule and its block.
+marker: ''
+cited_as:
+- spec-feature-flag-governance CAP-1
+- spec-feature-flag-governance:CAP-1
+- feature-flag-governance:CAP-1
+ledger: feature-flag-governance:CAP-1
+provenance: ''
+id: FTFLAG-CAP-1

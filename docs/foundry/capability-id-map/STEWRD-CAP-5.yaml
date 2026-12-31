@@ -1,0 +1,10 @@
+handle: '`pyforge-guild`: one minimal environment is the default for every agent and
+  harness'
+marker: (shipped 2026-09-16; size bound restated 2026-09-28)
+cited_as:
+- spec-pyforge-steward CAP-5
+- spec-pyforge-steward:CAP-5
+- pyforge-steward:CAP-5
+ledger: pyforge-steward:CAP-5
+provenance: spec-pyforge-steward CAP-5
+id: STEWRD-CAP-5

@@ -1,0 +1,9 @@
+handle: Schema change is governed, not incidental.
+marker: ''
+cited_as:
+- spec-pyforge-unifying-strategy CAP-9
+- spec-pyforge-unifying-strategy:CAP-9
+- pyforge-unifying-strategy:CAP-9
+ledger: pyforge-unifying-strategy:CAP-9
+provenance: ''
+id: UNIFY-CAP-9

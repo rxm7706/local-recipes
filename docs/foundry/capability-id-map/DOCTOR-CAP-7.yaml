@@ -1,0 +1,9 @@
+handle: '`monitor --fleet` can watch `adoption` as a normalized Finding'
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-doctor CAP-7
+- spec-pyforge-doctor:CAP-7
+- pyforge-doctor:CAP-7
+ledger: pyforge-doctor:CAP-7
+provenance: spec-pyforge-doctor CAP-7
+id: DOCTOR-CAP-7

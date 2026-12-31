@@ -1,0 +1,10 @@
+handle: an inert `max_parallel` request is named, never silently floored
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-123
+- spec-pyforge-marshal:CAP-123
+- pyforge-marshal:CAP-123
+- spec-horizontal-run-concurrency CAP-1
+ledger: pyforge-marshal:CAP-123
+provenance: spec-horizontal-run-concurrency CAP-1
+id: MARSHL-CAP-123

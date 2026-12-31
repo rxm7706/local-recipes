@@ -1,0 +1,9 @@
+handle: Coverage gate enforced, not just measured
+marker: (shipped 2026-08-23)
+cited_as:
+- spec-pyforge-testing-charter CAP-4
+- spec-pyforge-testing-charter:CAP-4
+- pyforge-testing-charter:CAP-4
+ledger: pyforge-testing-charter:CAP-4
+provenance: ''
+id: TEST-CAP-4

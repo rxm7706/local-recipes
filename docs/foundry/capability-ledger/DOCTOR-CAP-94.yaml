@@ -1,0 +1,7 @@
+id: DOCTOR-CAP-94
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: a change under a rebuilding capability's frozen paths is named
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

@@ -1,0 +1,10 @@
+handle: The session hook shall read every `mcp__*` call and deny outside-model tools,
+  edits to its own guard, a `;`-chained finalize and grandchild sessions.
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-pyforge-steward CAP-205
+- spec-pyforge-steward:CAP-205
+- pyforge-steward:CAP-205
+ledger: pyforge-steward:CAP-205
+provenance: ''
+id: STEWRD-CAP-205

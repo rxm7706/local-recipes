@@ -1,0 +1,9 @@
+id: STEWRD-CAP-223
+spec: pyforge-steward
+station: pyforge-steward
+heading: Steward shall remove duplicate and finished gates and narrow the gates that
+  remain
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: B-only
+note: never built; steward Stories 246.1 and 246.2 (minted 2026-12-30 on the operator's
+  eight decisions, not done yet) carry it (rule 7)

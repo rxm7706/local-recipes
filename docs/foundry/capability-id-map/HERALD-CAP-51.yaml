@@ -1,0 +1,10 @@
+handle: the deck pipeline runs from the Guild env
+marker: '(shipped 2026-11-28; amended 2026-11-28: the live Design proof clause leaves,
+  Epic 67; first met 2026-09-20)'
+cited_as:
+- spec-pyforge-herald CAP-51
+- spec-pyforge-herald:CAP-51
+- pyforge-herald:CAP-51
+ledger: pyforge-herald:CAP-51
+provenance: spec-pyforge-herald CAP-51
+id: HERALD-CAP-51

@@ -1,0 +1,9 @@
+handle: '`steward deploy dashboard`: one reconciled command publishes Pages'
+marker: (retired 2026-10-15; superseded by CAP-168)
+cited_as:
+- spec-pyforge-steward CAP-2
+- spec-pyforge-steward:CAP-2
+- pyforge-steward:CAP-2
+ledger: pyforge-steward:CAP-2
+provenance: spec-pyforge-steward CAP-2
+id: STEWRD-CAP-2

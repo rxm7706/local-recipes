@@ -1,0 +1,7 @@
+id: DOCTOR-CAP-28
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: tiered verification, mechanical first
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

@@ -1,0 +1,9 @@
+handle: Stations can tell each other things.
+marker: ''
+cited_as:
+- spec-pyforge-unifying-strategy CAP-8
+- spec-pyforge-unifying-strategy:CAP-8
+- pyforge-unifying-strategy:CAP-8
+ledger: pyforge-unifying-strategy:CAP-8
+provenance: ''
+id: UNIFY-CAP-8

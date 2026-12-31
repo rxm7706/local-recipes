@@ -1,0 +1,10 @@
+handle: the subprocess seam is reconciled, and the reconciliation is honest about
+  Marshal.
+marker: (shipped 2026-08-13)
+cited_as:
+- spec-pyforge-core CAP-6
+- spec-pyforge-core:CAP-6
+- pyforge-core:CAP-6
+ledger: pyforge-core:CAP-6
+provenance: ''
+id: CORE-CAP-6

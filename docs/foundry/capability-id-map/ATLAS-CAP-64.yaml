@@ -1,0 +1,12 @@
+handle: a plain run fills every dataset a public source serves
+marker: '(shipped 2026-11-01; supersedes DW-B5-2''s Dagster-resource injection for
+  public sources; amended 2026-11-01 by the EGM fleet audit and Stories 34.14 and
+  34.15: a plain run is `__default__`, the pass set and its floors are per row in
+  `live-sources.md`, and the network-blocked run is over a filled root)'
+cited_as:
+- spec-pyforge-atlas CAP-64
+- spec-pyforge-atlas:CAP-64
+- pyforge-atlas:CAP-64
+ledger: pyforge-atlas:CAP-64
+provenance: spec-pyforge-atlas CAP-64
+id: ATLAS-CAP-64

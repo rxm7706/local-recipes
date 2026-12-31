@@ -1,0 +1,8 @@
+id: SCRIBE-CAP-19
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: Compile each `docs/how-to/*.md` except `README.md` as one `kind=doc` node,
+  and the library catalog as a heading extract
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: rebuild
+state: planned

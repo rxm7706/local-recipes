@@ -1,0 +1,10 @@
+handle: '`workspace status` reports dirty, ahead and merged per worktree'
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-106
+- spec-pyforge-steward:CAP-106
+- pyforge-steward:CAP-106
+- spec-scratch-worktree-lifecycle CAP-3
+ledger: pyforge-steward:CAP-106
+provenance: spec-scratch-worktree-lifecycle CAP-3
+id: STEWRD-CAP-106

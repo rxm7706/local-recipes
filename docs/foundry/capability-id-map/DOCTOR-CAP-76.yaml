@@ -1,0 +1,10 @@
+handle: the status-body finding renders where the operator already looks
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-doctor CAP-76
+- spec-pyforge-doctor:CAP-76
+- pyforge-doctor:CAP-76
+- spec-status-body-consistency CAP-5
+ledger: pyforge-doctor:CAP-76
+provenance: spec-status-body-consistency CAP-5
+id: DOCTOR-CAP-76

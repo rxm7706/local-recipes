@@ -1,0 +1,10 @@
+handle: WHEN a person asks for pages, the product shall write a catalog, a page for
+  each card and a page for each snapshot. (E08)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-knowledge-packs CAP-8
+- spec-pyforge-knowledge-packs:CAP-8
+- pyforge-knowledge-packs:CAP-8
+ledger: pyforge-knowledge-packs:CAP-8
+provenance: ''
+id: KNWPCK-CAP-8

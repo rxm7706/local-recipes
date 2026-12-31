@@ -1,0 +1,10 @@
+handle: practice vocabulary is teaching-only
+marker: (shipped 2026-09-15; amended 2026-11-28 (Story 152.1))
+cited_as:
+- spec-pyforge-steward CAP-135
+- spec-pyforge-steward:CAP-135
+- pyforge-steward:CAP-135
+- spec-vocabulary-one-name-one-job CAP-5
+ledger: pyforge-steward:CAP-135
+provenance: spec-vocabulary-one-name-one-job CAP-5
+id: STEWRD-CAP-135

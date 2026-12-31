@@ -1,0 +1,9 @@
+id: SCRIBE-CAP-51
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: Scribe shall keep living how-to and reference pages current with BMAD 7.3
+  result files
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: B-only
+note: never built; scribe Story 71.1 (minted 2026-12-29 on the operator's word 'mint',
+  not done yet) carries it (rule 7)

@@ -1,0 +1,11 @@
+id: DOCTOR-CAP-108
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: 'Doctor''s chain-completeness source shall not report a capability line that
+  its initiative''s Notes name on a Parked: or Dropped: line'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned
+note: built 2026-12-19 by doctor Story 84.7 (done); its id-map row was appended by
+  the fold script's --append-row (steward Story 167.1, operator ruling (ej)); modes.md
+  rule 10

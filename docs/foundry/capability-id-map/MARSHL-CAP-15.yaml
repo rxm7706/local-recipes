@@ -1,0 +1,9 @@
+handle: seed update without touching team work
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-15
+- spec-pyforge-marshal:CAP-15
+- pyforge-marshal:CAP-15
+ledger: pyforge-marshal:CAP-15
+provenance: spec-pyforge-marshal CAP-15
+id: MARSHL-CAP-15

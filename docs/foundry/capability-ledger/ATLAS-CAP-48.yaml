@@ -1,0 +1,7 @@
+id: ATLAS-CAP-48
+spec: pyforge-atlas
+station: pyforge-atlas
+heading: The query plane the views read serves BOTH
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
+mode: rebuild
+state: planned

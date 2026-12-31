@@ -1,0 +1,11 @@
+handle: resolution ships in `data.js`; the JS never re-derives
+marker: '(retired 2026-08-25: the Guildhall console''s data.js was deleted and its
+  generator retired in e07834580d, steward Story 30.2)'
+cited_as:
+- spec-pyforge-marshal CAP-82
+- spec-pyforge-marshal:CAP-82
+- pyforge-marshal:CAP-82
+- spec-dashboard-project-path-derivation CAP-3
+ledger: pyforge-marshal:CAP-82
+provenance: spec-dashboard-project-path-derivation CAP-3
+id: MARSHL-CAP-82

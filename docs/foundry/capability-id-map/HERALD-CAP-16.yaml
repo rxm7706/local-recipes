@@ -1,0 +1,10 @@
+handle: each PyForge poster rebuilt to the standard, at full depth
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-herald CAP-16
+- spec-pyforge-herald:CAP-16
+- pyforge-herald:CAP-16
+- spec-deck-family-currency CAP-3
+ledger: pyforge-herald:CAP-16
+provenance: spec-deck-family-currency CAP-3
+id: HERALD-CAP-16

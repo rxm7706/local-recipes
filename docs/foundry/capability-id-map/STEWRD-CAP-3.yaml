@@ -1,0 +1,9 @@
+handle: '`steward provision`: materialize, list and verify any named pixi environment'
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-steward CAP-3
+- spec-pyforge-steward:CAP-3
+- pyforge-steward:CAP-3
+ledger: pyforge-steward:CAP-3
+provenance: spec-pyforge-steward CAP-3
+id: STEWRD-CAP-3

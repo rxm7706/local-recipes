@@ -1,0 +1,10 @@
+handle: '`llms_full_check`''s dependency walk also covers every station manifest'
+marker: (shipped 2026-09-12)
+cited_as:
+- spec-pyforge-marshal CAP-131
+- spec-pyforge-marshal:CAP-131
+- pyforge-marshal:CAP-131
+- spec-library-catalog-manifest-sync CAP-2
+ledger: pyforge-marshal:CAP-131
+provenance: spec-library-catalog-manifest-sync CAP-2
+id: MARSHL-CAP-131

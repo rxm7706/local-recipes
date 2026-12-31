@@ -1,0 +1,10 @@
+handle: each wave journals its id, members, cap and refused candidates
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-150
+- spec-pyforge-marshal:CAP-150
+- pyforge-marshal:CAP-150
+- spec-marshal-parallel-dispatch-fanout CAP-3
+ledger: pyforge-marshal:CAP-150
+provenance: spec-marshal-parallel-dispatch-fanout CAP-3
+id: MARSHL-CAP-150

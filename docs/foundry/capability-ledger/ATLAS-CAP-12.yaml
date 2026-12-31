@@ -1,0 +1,7 @@
+id: ATLAS-CAP-12
+spec: pyforge-atlas
+station: pyforge-atlas
+heading: every run is traceable to the API call
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
+mode: rebuild
+state: planned

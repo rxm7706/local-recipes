@@ -1,0 +1,9 @@
+id: DOCTOR-CAP-124
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: Doctor shall let the flag rule hold permanent flags, several keys per Story
+  and one on-or-off switch per gate
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: B-only
+note: never built; doctor Stories 96.1 to 96.4 (minted 2026-12-29 on the operator's
+  12 decisions, not done yet) carry it (rule 7)

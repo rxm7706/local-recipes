@@ -1,0 +1,10 @@
+handle: host proxies; sidecar down is loud
+marker: (shipped 2026-08-27)
+cited_as:
+- spec-pyforge-steward CAP-69
+- spec-pyforge-steward:CAP-69
+- pyforge-steward:CAP-69
+- spec-mcp-era-isolation CAP-3
+ledger: pyforge-steward:CAP-69
+provenance: spec-mcp-era-isolation CAP-3
+id: STEWRD-CAP-69

@@ -1,0 +1,7 @@
+id: MARSHL-CAP-128
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: marshal's promotion, status and retire classifiers consume the same grammar
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

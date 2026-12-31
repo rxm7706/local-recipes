@@ -1,0 +1,10 @@
+handle: both sidecar-dead shapes are distinguishable from the fleet report alone
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-114
+- spec-pyforge-marshal:CAP-114
+- pyforge-marshal:CAP-114
+- spec-fleet-status-supervisor-fallback CAP-2
+ledger: pyforge-marshal:CAP-114
+provenance: spec-fleet-status-supervisor-fallback CAP-2
+id: MARSHL-CAP-114

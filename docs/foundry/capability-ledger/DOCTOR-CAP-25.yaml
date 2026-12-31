@@ -1,0 +1,7 @@
+id: DOCTOR-CAP-25
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: Worked-Example accumulation
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

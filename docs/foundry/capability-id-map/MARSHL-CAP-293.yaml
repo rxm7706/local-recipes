@@ -1,0 +1,10 @@
+handle: the Dream-chain detector is proven by fixtures with known answers
+marker: '(shipped 2026-10-25; restored 2026-10-25: the 2026-09-16 fold minted no CAP
+  from that Spec''s plain-list scope)'
+cited_as:
+- spec-pyforge-marshal CAP-293
+- spec-pyforge-marshal:CAP-293
+- pyforge-marshal:CAP-293
+ledger: pyforge-marshal:CAP-293
+provenance: spec-dream-to-code-model-self-verification Capability 1
+id: MARSHL-CAP-293

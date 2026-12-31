@@ -1,0 +1,10 @@
+handle: '`mason recipe`: the lifecycle, as a product face'
+marker: '(shipped 2026-09-11; amended 2026-11-25, Story 42.1, operator ruling of that
+  date: a failed wrapped tool exits 1)'
+cited_as:
+- spec-pyforge-mason CAP-2
+- spec-pyforge-mason:CAP-2
+- pyforge-mason:CAP-2
+ledger: pyforge-mason:CAP-2
+provenance: spec-pyforge-mason CAP-2
+id: MASON-CAP-2

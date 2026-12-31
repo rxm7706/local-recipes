@@ -1,0 +1,10 @@
+handle: Fresh-clone class-path
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-steward CAP-29
+- spec-pyforge-steward:CAP-29
+- pyforge-steward:CAP-29
+- spec-bmad-suite-install-class-wiring CAP-3
+ledger: pyforge-steward:CAP-29
+provenance: spec-bmad-suite-install-class-wiring CAP-3
+id: STEWRD-CAP-29

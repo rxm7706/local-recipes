@@ -1,0 +1,10 @@
+id: STEWRD-CAP-219
+spec: pyforge-steward
+station: pyforge-steward
+heading: Steward shall let several preflights and worktrees run at once on one machine
+  without sharing their resources
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: pending
+pending_on: parallel-work Q1
+note: never built; steward Epic 242 carries it with no Story yet, so rule 7 names
+  no mode

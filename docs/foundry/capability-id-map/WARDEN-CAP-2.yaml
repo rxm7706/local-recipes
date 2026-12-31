@@ -1,0 +1,9 @@
+handle: source-manifest extraction
+marker: (shipped 2026-09-11)
+cited_as:
+- spec-pyforge-warden CAP-2
+- spec-pyforge-warden:CAP-2
+- pyforge-warden:CAP-2
+ledger: pyforge-warden:CAP-2
+provenance: spec-pyforge-warden CAP-2
+id: WARDEN-CAP-2

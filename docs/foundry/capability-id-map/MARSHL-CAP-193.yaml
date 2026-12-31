@@ -1,0 +1,10 @@
+handle: repo-default context layers apply silently and the wire resolves `auto`
+marker: (shipped 2026-10-08)
+cited_as:
+- spec-pyforge-marshal CAP-193
+- spec-pyforge-marshal:CAP-193
+- pyforge-marshal:CAP-193
+- spec-marshal-token-economy CAP-20
+ledger: pyforge-marshal:CAP-193
+provenance: spec-marshal-token-economy CAP-20
+id: MARSHL-CAP-193

@@ -1,0 +1,7 @@
+id: STEWRD-CAP-110
+spec: pyforge-steward
+station: pyforge-steward
+heading: row-level isolation is declared, not implemented, by the adopter
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: A-only
+expiry: steward:121.5

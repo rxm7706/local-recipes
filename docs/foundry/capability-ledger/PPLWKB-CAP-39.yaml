@@ -1,0 +1,10 @@
+id: PPLWKB-CAP-39
+spec: pyforge-pipeline-workbench
+station: pyforge-steward
+heading: WHEN a person who has never seen the product opens its public site, the site
+  shall lead them to a finished sample run. (E33)
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: A-only
+expiry: flip
+note: not built yet; its code is to stand here in one movable folder until the root
+  of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)

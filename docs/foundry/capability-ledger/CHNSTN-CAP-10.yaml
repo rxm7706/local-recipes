@@ -1,0 +1,7 @@
+id: CHNSTN-CAP-10
+spec: one-chain-per-station
+station: governance
+heading: Portable lock, mop, and exemption (the rerun)
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
+mode: rebuild
+state: planned

@@ -1,0 +1,9 @@
+id: MARSHL-CAP-265
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: the hand ledger sync repairs unrelated feed drift itself and names every
+  key it repaired
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned
+launch: true

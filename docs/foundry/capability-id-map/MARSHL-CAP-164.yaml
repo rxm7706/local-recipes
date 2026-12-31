@@ -1,0 +1,10 @@
+handle: the dispatched run survives its operator, detached and resumable
+marker: (shipped 2026-10-15)
+cited_as:
+- spec-pyforge-marshal CAP-164
+- spec-pyforge-marshal:CAP-164
+- pyforge-marshal:CAP-164
+- spec-marshal-single-story-dispatch CAP-6
+ledger: pyforge-marshal:CAP-164
+provenance: spec-marshal-single-story-dispatch CAP-6
+id: MARSHL-CAP-164

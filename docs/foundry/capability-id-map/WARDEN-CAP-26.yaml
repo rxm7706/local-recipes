@@ -1,0 +1,10 @@
+handle: Warden scans the enterprise fleet, one verdict per repo
+marker: '(shipped 2026-11-01; amended 2026-11-05 by the EGM audit, WAR-D-F4, WAR-D-F6;
+  amended 2026-11-10: the portal half split to CAP-29)'
+cited_as:
+- spec-pyforge-warden CAP-26
+- spec-pyforge-warden:CAP-26
+- pyforge-warden:CAP-26
+ledger: pyforge-warden:CAP-26
+provenance: spec-pyforge-warden CAP-26
+id: WARDEN-CAP-26

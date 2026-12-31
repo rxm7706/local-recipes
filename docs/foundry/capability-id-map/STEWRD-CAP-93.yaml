@@ -1,0 +1,10 @@
+handle: pixitainer-docker re-eval
+marker: (shipped 2026-08-25)
+cited_as:
+- spec-pyforge-steward CAP-93
+- spec-pyforge-steward:CAP-93
+- pyforge-steward:CAP-93
+- spec-platform-image-one-pixi-env CAP-3
+ledger: pyforge-steward:CAP-93
+provenance: spec-platform-image-one-pixi-env CAP-3
+id: STEWRD-CAP-93

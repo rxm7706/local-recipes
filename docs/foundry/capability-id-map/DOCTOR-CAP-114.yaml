@@ -1,0 +1,9 @@
+handle: Doctor shall run the specification linter from its own package.
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-pyforge-doctor CAP-114
+- spec-pyforge-doctor:CAP-114
+- pyforge-doctor:CAP-114
+ledger: pyforge-doctor:CAP-114
+provenance: ''
+id: DOCTOR-CAP-114

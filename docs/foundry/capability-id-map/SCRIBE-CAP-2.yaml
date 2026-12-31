@@ -1,0 +1,14 @@
+handle: '`scribe graph compile --nightly` reads named tool surfaces'
+marker: '(shipped 2026-10-03; amended 2026-11-11, Story 31.2: the surfaces as the
+  code reads them, Story 8.1''s trigger and supersession''s one writer; amended 2026-12-06
+  for the move to BMAD v7: the planning surfaces are read from the ticket tree, a
+  clause met when Story 44.1 lands; amended 2026-12-07 on the operator''s rulings
+  (ah), (ai) and (bf) of that day: the ticket tree holds nine initiatives, the guild''s
+  among them)'
+cited_as:
+- spec-pyforge-scribe CAP-2
+- spec-pyforge-scribe:CAP-2
+- pyforge-scribe:CAP-2
+ledger: pyforge-scribe:CAP-2
+provenance: spec-pyforge-scribe CAP-2
+id: SCRIBE-CAP-2

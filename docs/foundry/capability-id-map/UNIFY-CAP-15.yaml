@@ -1,0 +1,9 @@
+handle: Every station teaches an agent its own work.
+marker: ''
+cited_as:
+- spec-pyforge-unifying-strategy CAP-15
+- spec-pyforge-unifying-strategy:CAP-15
+- pyforge-unifying-strategy:CAP-15
+ledger: pyforge-unifying-strategy:CAP-15
+provenance: ''
+id: UNIFY-CAP-15

@@ -1,0 +1,11 @@
+handle: Session transcripts are a named, bounded compile source
+marker: (shipped 2026-10-03; re-authored 2026-11-11, Story 31.2, from the archived
+  memlog)
+cited_as:
+- spec-pyforge-scribe CAP-18
+- spec-pyforge-scribe:CAP-18
+- pyforge-scribe:CAP-18
+- spec-scribe-mines-raw-session-transcripts CAP-2
+ledger: pyforge-scribe:CAP-18
+provenance: spec-scribe-mines-raw-session-transcripts CAP-2
+id: SCRIBE-CAP-18

@@ -1,0 +1,11 @@
+id: MASON-CAP-29
+spec: pyforge-mason
+station: pyforge-mason
+heading: Mason has its own skills, and `conda-forge-expert` is one of them
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
+mode: A-only
+expiry: flip
+note: 'operator ruling 2026-09-28: A-only until pyforge.cutover_root flips to foundry
+  (the operator''s hand flip once the Launch slice is proven, 2026-11-10 second addendum
+  ruling 1); B rebuilds Mason''s skills under skills/stations/ -- rebuild on B, never
+  a move'
