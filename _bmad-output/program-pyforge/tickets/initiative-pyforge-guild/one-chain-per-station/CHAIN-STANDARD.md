@@ -328,7 +328,7 @@ A planning artifact never waits on code to conform.
    enforcement (steward Story 241.3): a finding or a detector that could not
    run fails the Detectors job. Dedicated blocking steps still re-run the
    sources earlier rulings named. A green full `pr-preflight` and its
-   `pyforge/preflight-full` receipt are optional local evidence (pilot lesson 17).
+   receipt, the GitHub commit status `preflight-full`, are optional local evidence (pilot lesson 17).
 9. An entry in the steward initiative's `.memlog.md`, which holds
    `spec-foundry-regenerate-not-fold`'s memlog since the move, naming the
    folded Spec (CHNSTN-CAP-7), before the *next* station begins.
