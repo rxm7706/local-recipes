@@ -1,0 +1,10 @@
+handle: WHEN the session of a run that keeps no data ends, the run engine shall remove
+  its working data and keep a receipt. (E31, INV-29)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-pipeline-workbench CAP-31
+- spec-pyforge-pipeline-workbench:CAP-31
+- pyforge-pipeline-workbench:CAP-31
+ledger: pyforge-pipeline-workbench:CAP-31
+provenance: ''
+id: PPLWKB-CAP-31

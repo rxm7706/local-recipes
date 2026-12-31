@@ -1,0 +1,10 @@
+handle: 'The product shall say what a computer lacks for one repository: programs,
+  settings, private files, sign-ins and a person''s steps. (E02)'
+marker: (ready 2026-12-27)
+cited_as:
+- spec-pyforge-machine-setup CAP-2
+- spec-pyforge-machine-setup:CAP-2
+- pyforge-machine-setup:CAP-2
+ledger: pyforge-machine-setup:CAP-2
+provenance: ''
+id: MCHSTP-CAP-2

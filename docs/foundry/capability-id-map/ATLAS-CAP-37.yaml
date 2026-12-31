@@ -1,0 +1,10 @@
+handle: Public index catalog completeness (Phase C, Tier 0–2)
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-atlas CAP-37
+- spec-pyforge-atlas:CAP-37
+- pyforge-atlas:CAP-37
+- spec-atlas-kedro-catalog-expansion CAP-2
+ledger: pyforge-atlas:CAP-37
+provenance: spec-atlas-kedro-catalog-expansion CAP-2
+id: ATLAS-CAP-37

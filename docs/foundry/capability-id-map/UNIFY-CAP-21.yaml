@@ -1,0 +1,9 @@
+handle: A broker link is authenticated, not only encrypted.
+marker: ''
+cited_as:
+- spec-pyforge-unifying-strategy CAP-21
+- spec-pyforge-unifying-strategy:CAP-21
+- pyforge-unifying-strategy:CAP-21
+ledger: pyforge-unifying-strategy:CAP-21
+provenance: ''
+id: UNIFY-CAP-21

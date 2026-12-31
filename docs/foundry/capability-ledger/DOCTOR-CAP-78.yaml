@@ -1,0 +1,8 @@
+id: DOCTOR-CAP-78
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: a PR is judged at its merge-base, and a merge subject is attributed to the
+  station it names
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

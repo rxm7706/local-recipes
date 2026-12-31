@@ -1,0 +1,8 @@
+id: SCRIBE-CAP-21
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: Every wired recall door uses the CLI default bag, and the portal ends its
+  argv with `--` and the query
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: rebuild
+state: planned

@@ -1,0 +1,9 @@
+handle: doctor judges whether herald's outputs are current
+marker: (shipped 2026-11-28)
+cited_as:
+- spec-pyforge-doctor CAP-101
+- spec-pyforge-doctor:CAP-101
+- pyforge-doctor:CAP-101
+ledger: pyforge-doctor:CAP-101
+provenance: ''
+id: DOCTOR-CAP-101

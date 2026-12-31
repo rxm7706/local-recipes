@@ -1,0 +1,11 @@
+handle: the docs site deploys to a second host from the same artifact
+marker: '(shipped 2026-10-15; amended by CAP-60: `configure-pages` is authoritative
+  on every host and the flag retired, herald 42.3; `dashboard.yml` is `pages.yml`
+  since steward Story 102.1)'
+cited_as:
+- spec-pyforge-herald CAP-56
+- spec-pyforge-herald:CAP-56
+- pyforge-herald:CAP-56
+ledger: pyforge-herald:CAP-56
+provenance: spec-pyforge-herald CAP-56
+id: HERALD-CAP-56

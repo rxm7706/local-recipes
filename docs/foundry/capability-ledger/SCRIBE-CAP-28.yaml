@@ -1,0 +1,7 @@
+id: SCRIBE-CAP-28
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: '`scribe capture` and `scribe recall` run from the session default environment'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: rebuild
+state: planned

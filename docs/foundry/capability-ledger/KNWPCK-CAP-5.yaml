@@ -1,0 +1,11 @@
+id: KNWPCK-CAP-5
+spec: pyforge-knowledge-packs
+station: pyforge-scribe
+heading: IF a repository has moved past a pack's recorded version, THEN the product
+  shall fail its check and name the next step. (E05)
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: A-only
+expiry: flip
+note: not built yet; its code is to stand here in one movable folder until the root
+  of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md,
+  2026-12-25)

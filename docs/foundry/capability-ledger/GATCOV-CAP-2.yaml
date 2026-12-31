@@ -1,0 +1,7 @@
+id: GATCOV-CAP-2
+spec: coverage-gate-independence
+station: governance
+heading: a threshold change is a governance act
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
+mode: rebuild
+state: planned

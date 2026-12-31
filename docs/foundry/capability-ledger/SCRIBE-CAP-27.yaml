@@ -1,0 +1,7 @@
+id: SCRIBE-CAP-27
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: The session contract reaches every harness from one file
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: rebuild
+state: planned

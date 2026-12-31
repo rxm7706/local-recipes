@@ -1,0 +1,10 @@
+handle: '`steward keys` learns the GitHub Enterprise host: a read identity for the
+  fleet scan, a PR-draft identity only for an approved proposal'
+marker: (shipped 2026-09-29; extends FR-5, FR-7)
+cited_as:
+- spec-pyforge-steward CAP-164
+- spec-pyforge-steward:CAP-164
+- pyforge-steward:CAP-164
+ledger: pyforge-steward:CAP-164
+provenance: spec-pyforge-steward CAP-164
+id: STEWRD-CAP-164

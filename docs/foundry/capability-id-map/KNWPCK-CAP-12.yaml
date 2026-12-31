@@ -1,0 +1,10 @@
+handle: The product shall state for each harness the evidence that a pack was seen
+  or measured there. (E12)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-knowledge-packs CAP-12
+- spec-pyforge-knowledge-packs:CAP-12
+- pyforge-knowledge-packs:CAP-12
+ledger: pyforge-knowledge-packs:CAP-12
+provenance: ''
+id: KNWPCK-CAP-12

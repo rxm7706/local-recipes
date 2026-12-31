@@ -1,0 +1,7 @@
+id: ATLAS-CAP-38
+spec: pyforge-atlas
+station: pyforge-atlas
+heading: Identity join in `upstream_discovery` (Phase D)
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
+mode: rebuild
+state: planned

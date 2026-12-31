@@ -1,0 +1,10 @@
+handle: '`bmad-loop-worktree` provisioner'
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-202
+- spec-pyforge-marshal:CAP-202
+- pyforge-marshal:CAP-202
+- spec-multi-loop-isolation CAP-2
+ledger: pyforge-marshal:CAP-202
+provenance: spec-multi-loop-isolation CAP-2
+id: MARSHL-CAP-202

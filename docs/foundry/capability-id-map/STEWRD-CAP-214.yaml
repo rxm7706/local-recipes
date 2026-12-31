@@ -1,0 +1,10 @@
+handle: Steward shall lock every bmad package from conda-forge, no environment naming
+  one that conda-forge lacks.
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-pyforge-steward CAP-214
+- spec-pyforge-steward:CAP-214
+- pyforge-steward:CAP-214
+ledger: pyforge-steward:CAP-214
+provenance: ''
+id: STEWRD-CAP-214

@@ -1,0 +1,9 @@
+handle: Failure is contained.
+marker: ''
+cited_as:
+- spec-pyforge-unifying-strategy CAP-10
+- spec-pyforge-unifying-strategy:CAP-10
+- pyforge-unifying-strategy:CAP-10
+ledger: pyforge-unifying-strategy:CAP-10
+provenance: ''
+id: UNIFY-CAP-10

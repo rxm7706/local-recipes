@@ -1,0 +1,10 @@
+handle: one frozen env
+marker: (shipped 2026-08-25)
+cited_as:
+- spec-pyforge-steward CAP-91
+- spec-pyforge-steward:CAP-91
+- pyforge-steward:CAP-91
+- spec-platform-image-one-pixi-env CAP-1
+ledger: pyforge-steward:CAP-91
+provenance: spec-platform-image-one-pixi-env CAP-1
+id: STEWRD-CAP-91

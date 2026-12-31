@@ -1,0 +1,7 @@
+id: STEWRD-CAP-1
+spec: pyforge-steward
+station: pyforge-steward
+heading: '`steward keys`: one CLI for the credential lifecycle, host-gated'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned

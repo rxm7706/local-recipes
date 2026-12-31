@@ -1,0 +1,7 @@
+id: MARSHL-CAP-167
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: '`branch_merged` is never true on ancestry alone'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

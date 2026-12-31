@@ -1,0 +1,10 @@
+handle: the existing 470 do not red every landing pass on day one
+marker: '(retired 2026-11-10: closed one-time campaign)'
+cited_as:
+- spec-pyforge-doctor CAP-37
+- spec-pyforge-doctor:CAP-37
+- pyforge-doctor:CAP-37
+- spec-deferred-work-visibility CAP-3
+ledger: pyforge-doctor:CAP-37
+provenance: spec-deferred-work-visibility CAP-3
+id: DOCTOR-CAP-37

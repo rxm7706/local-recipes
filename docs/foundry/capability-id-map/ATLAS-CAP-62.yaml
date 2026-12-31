@@ -1,0 +1,11 @@
+handle: the DAG export reaches Pages as a workflow artifact
+marker: '(shipped 2026-10-17; amends CAP-41; works with CAP-16; reads `pyforge-steward:CAP-166`;
+  amended 2026-10-17 by Story 32.1: the stub comes from `tools/bootstrap.py`, a failed
+  build fails `viz-build`, and the flag step runs in `-e pyforge-atlas`)'
+cited_as:
+- spec-pyforge-atlas CAP-62
+- spec-pyforge-atlas:CAP-62
+- pyforge-atlas:CAP-62
+ledger: pyforge-atlas:CAP-62
+provenance: spec-pyforge-atlas CAP-62
+id: ATLAS-CAP-62

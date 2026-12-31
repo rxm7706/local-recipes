@@ -1,0 +1,10 @@
+handle: the audit trail records what was seen, not merely that something happened
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-112
+- spec-pyforge-steward:CAP-112
+- pyforge-steward:CAP-112
+- spec-secure-live-dashboards CAP-4
+ledger: pyforge-steward:CAP-112
+provenance: spec-secure-live-dashboards CAP-4
+id: STEWRD-CAP-112

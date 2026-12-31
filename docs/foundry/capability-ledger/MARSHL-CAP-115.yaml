@@ -1,0 +1,7 @@
+id: MARSHL-CAP-115
+spec: pyforge-marshal
+station: pyforge-marshal
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned
+heading: One combined epics.md (Epic 1-12), no separate epics-genesis-installer.md

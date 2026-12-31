@@ -1,0 +1,10 @@
+handle: offline-safe read side
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-50
+- spec-pyforge-steward:CAP-50
+- pyforge-steward:CAP-50
+- spec-enterprise-airgap CAP-2
+ledger: pyforge-steward:CAP-50
+provenance: spec-enterprise-airgap CAP-2
+id: STEWRD-CAP-50

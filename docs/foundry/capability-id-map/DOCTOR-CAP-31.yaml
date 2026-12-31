@@ -1,0 +1,10 @@
+handle: cross-entry, cross-project correlation
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-doctor CAP-31
+- spec-pyforge-doctor:CAP-31
+- pyforge-doctor:CAP-31
+- spec-deferred-work-resolution-sweep CAP-6
+ledger: pyforge-doctor:CAP-31
+provenance: spec-deferred-work-resolution-sweep CAP-6
+id: DOCTOR-CAP-31

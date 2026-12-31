@@ -1,0 +1,10 @@
+handle: Package the Nebari / Nebi lineage where missing
+marker: (shipped 2026-09-13)
+cited_as:
+- spec-pyforge-steward CAP-56
+- spec-pyforge-steward:CAP-56
+- pyforge-steward:CAP-56
+- spec-intelligence-hub CAP-5
+ledger: pyforge-steward:CAP-56
+provenance: spec-intelligence-hub CAP-5
+id: STEWRD-CAP-56

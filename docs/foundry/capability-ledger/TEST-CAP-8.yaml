@@ -1,0 +1,8 @@
+id: TEST-CAP-8
+spec: pyforge-testing-charter
+station: pyforge-marshal
+heading: the kit builds a ticket tree a test can read
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: B-only
+note: built 2026-12-12 by Stories 139.3 and 139.23 (done on the execution branch),
+  so modes.md rule 10 replaces rule 7 in the landing change

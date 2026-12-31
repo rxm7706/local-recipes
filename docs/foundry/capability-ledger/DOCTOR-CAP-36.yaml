@@ -1,0 +1,7 @@
+id: DOCTOR-CAP-36
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: the detector sees what it claims to check
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

@@ -1,0 +1,10 @@
+handle: IF a repository has moved past a pack's recorded version, THEN the product
+  shall fail its check and name the next step. (E05)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-knowledge-packs CAP-5
+- spec-pyforge-knowledge-packs:CAP-5
+- pyforge-knowledge-packs:CAP-5
+ledger: pyforge-knowledge-packs:CAP-5
+provenance: ''
+id: KNWPCK-CAP-5

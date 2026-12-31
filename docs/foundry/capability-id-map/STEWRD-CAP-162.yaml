@@ -1,0 +1,10 @@
+handle: '`steward session check` reads `marshal seed check`''s envelope, whatever
+  its exit code'
+marker: (shipped 2026-10-13; extends CAP-5; amended 2026-10-01, Story 81.1)
+cited_as:
+- spec-pyforge-steward CAP-162
+- spec-pyforge-steward:CAP-162
+- pyforge-steward:CAP-162
+ledger: pyforge-steward:CAP-162
+provenance: spec-pyforge-steward CAP-162
+id: STEWRD-CAP-162

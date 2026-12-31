@@ -1,0 +1,11 @@
+handle: atlas installs as its front alone, with its pipeline engine as an extra beside
+  it
+marker: (shipped 2026-12-27)
+cited_as:
+- spec-pyforge-atlas CAP-74
+- spec-pyforge-atlas:CAP-74
+- pyforge-atlas:CAP-74
+ledger: pyforge-atlas:CAP-74
+provenance: the station Dream `docs/dreams/pyforge-atlas.md`, entry 2026-12-27, Atlas
+  installs as its front alone
+id: ATLAS-CAP-74

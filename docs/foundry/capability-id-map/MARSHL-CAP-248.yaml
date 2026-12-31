@@ -1,0 +1,9 @@
+handle: the promoter reads a spec through its banner
+marker: (shipped 2026-09-18)
+cited_as:
+- spec-pyforge-marshal CAP-248
+- spec-pyforge-marshal:CAP-248
+- pyforge-marshal:CAP-248
+ledger: pyforge-marshal:CAP-248
+provenance: spec-pyforge-marshal CAP-248
+id: MARSHL-CAP-248

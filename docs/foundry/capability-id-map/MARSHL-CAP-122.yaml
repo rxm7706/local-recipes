@@ -1,0 +1,10 @@
+handle: Already-landed story identity survives the rewrite
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-122
+- spec-pyforge-marshal:CAP-122
+- pyforge-marshal:CAP-122
+- spec-genesis-installer-name-retirement CAP-8
+ledger: pyforge-marshal:CAP-122
+provenance: spec-genesis-installer-name-retirement CAP-8
+id: MARSHL-CAP-122

@@ -1,0 +1,10 @@
+handle: Manticore studio for Herald
+marker: (shipped 2026-09-13)
+cited_as:
+- spec-pyforge-steward CAP-34
+- spec-pyforge-steward:CAP-34
+- pyforge-steward:CAP-34
+- spec-bmad-suite-lifecycle CAP-5
+ledger: pyforge-steward:CAP-34
+provenance: spec-bmad-suite-lifecycle CAP-5
+id: STEWRD-CAP-34

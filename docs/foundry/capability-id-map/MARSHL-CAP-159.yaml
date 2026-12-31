@@ -1,0 +1,11 @@
+handle: dispatch verb
+marker: (shipped 2026-10-15; amended 2026-12-06, Epic 139; amended 2026-12-07, Epic
+  139)
+cited_as:
+- spec-pyforge-marshal CAP-159
+- spec-pyforge-marshal:CAP-159
+- pyforge-marshal:CAP-159
+- spec-marshal-single-story-dispatch CAP-1
+ledger: pyforge-marshal:CAP-159
+provenance: spec-marshal-single-story-dispatch CAP-1
+id: MARSHL-CAP-159

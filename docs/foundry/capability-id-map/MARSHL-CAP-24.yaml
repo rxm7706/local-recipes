@@ -1,0 +1,10 @@
+handle: coverage is measured, not assumed
+marker: (shipped 2026-08-23)
+cited_as:
+- spec-pyforge-marshal CAP-24
+- spec-pyforge-marshal:CAP-24
+- pyforge-marshal:CAP-24
+- spec-agent-tool-surface CAP-4
+ledger: pyforge-marshal:CAP-24
+provenance: spec-agent-tool-surface CAP-4
+id: MARSHL-CAP-24

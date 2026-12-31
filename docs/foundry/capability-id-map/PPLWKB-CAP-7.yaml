@@ -1,0 +1,10 @@
+handle: IF a run's commit, package lock, parameters or pinned input is not fixed,
+  THEN the run engine shall refuse it. (E01, INV-2)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-pipeline-workbench CAP-7
+- spec-pyforge-pipeline-workbench:CAP-7
+- pyforge-pipeline-workbench:CAP-7
+ledger: pyforge-pipeline-workbench:CAP-7
+provenance: ''
+id: PPLWKB-CAP-7

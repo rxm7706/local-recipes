@@ -1,0 +1,11 @@
+id: MCHSTP-CAP-2
+spec: pyforge-machine-setup
+station: pyforge-steward
+heading: 'The product shall say what a computer lacks for one repository: programs,
+  settings, private files, sign-ins and a person''s steps. (E02)'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: A-only
+expiry: flip
+note: not built yet; its code is to stand here in one movable folder until the root
+  of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md,
+  2026-12-25)

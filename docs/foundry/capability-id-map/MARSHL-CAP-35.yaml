@@ -1,0 +1,10 @@
+handle: Memlog-format migration
+marker: (shipped 2026-08-22)
+cited_as:
+- spec-pyforge-marshal CAP-35
+- spec-pyforge-marshal:CAP-35
+- pyforge-marshal:CAP-35
+- spec-bmad-611-era-alignment CAP-3
+ledger: pyforge-marshal:CAP-35
+provenance: spec-bmad-611-era-alignment CAP-3
+id: MARSHL-CAP-35

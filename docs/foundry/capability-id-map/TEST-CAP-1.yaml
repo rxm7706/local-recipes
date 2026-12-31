@@ -1,0 +1,9 @@
+handle: Correct fleet-wide TEA signal
+marker: (shipped 2026-08-02)
+cited_as:
+- spec-pyforge-testing-charter CAP-1
+- spec-pyforge-testing-charter:CAP-1
+- pyforge-testing-charter:CAP-1
+ledger: pyforge-testing-charter:CAP-1
+provenance: ''
+id: TEST-CAP-1

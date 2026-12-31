@@ -1,0 +1,10 @@
+handle: progress-phrase-under-terminal-status
+marker: (shipped 2026-10-04)
+cited_as:
+- spec-pyforge-doctor CAP-72
+- spec-pyforge-doctor:CAP-72
+- pyforge-doctor:CAP-72
+- spec-status-body-consistency CAP-1
+ledger: pyforge-doctor:CAP-72
+provenance: spec-status-body-consistency CAP-1
+id: DOCTOR-CAP-72

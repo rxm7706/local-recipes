@@ -1,0 +1,10 @@
+handle: estate Frame index
+marker: (shipped 2026-09-15)
+cited_as:
+- spec-pyforge-steward CAP-123
+- spec-pyforge-steward:CAP-123
+- pyforge-steward:CAP-123
+- spec-self-hosted-bmad-marketplace CAP-7
+ledger: pyforge-steward:CAP-123
+provenance: spec-self-hosted-bmad-marketplace CAP-7
+id: STEWRD-CAP-123

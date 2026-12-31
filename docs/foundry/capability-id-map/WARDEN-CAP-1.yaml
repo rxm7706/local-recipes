@@ -1,0 +1,9 @@
+handle: one command, one exit
+marker: (shipped 2026-09-11)
+cited_as:
+- spec-pyforge-warden CAP-1
+- spec-pyforge-warden:CAP-1
+- pyforge-warden:CAP-1
+ledger: pyforge-warden:CAP-1
+provenance: spec-pyforge-warden CAP-1
+id: WARDEN-CAP-1

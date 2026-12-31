@@ -1,0 +1,10 @@
+handle: explicit non-CRC claim
+marker: (shipped 2026-08-26)
+cited_as:
+- spec-pyforge-steward CAP-72
+- spec-pyforge-steward:CAP-72
+- pyforge-steward:CAP-72
+- spec-mcp-factory-stdio-translator CAP-2
+ledger: pyforge-steward:CAP-72
+provenance: spec-mcp-factory-stdio-translator CAP-2
+id: STEWRD-CAP-72

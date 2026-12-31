@@ -1,0 +1,10 @@
+handle: '`spec_surface_check.py --write-baseline`''s read-modify-write race is closed'
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-doctor CAP-59
+- spec-pyforge-doctor:CAP-59
+- pyforge-doctor:CAP-59
+- spec-fleet-hygiene-verification-exemplar-program CAP-5
+ledger: pyforge-doctor:CAP-59
+provenance: spec-fleet-hygiene-verification-exemplar-program CAP-5 (shipped 2026-09-17)
+id: DOCTOR-CAP-59

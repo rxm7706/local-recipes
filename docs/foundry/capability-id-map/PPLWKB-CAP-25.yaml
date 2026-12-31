@@ -1,0 +1,10 @@
+handle: WHEN an agent acts for a named person, the agent door shall give it that person's
+  rights and no more. (E10)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-pipeline-workbench CAP-25
+- spec-pyforge-pipeline-workbench:CAP-25
+- pyforge-pipeline-workbench:CAP-25
+ledger: pyforge-pipeline-workbench:CAP-25
+provenance: ''
+id: PPLWKB-CAP-25

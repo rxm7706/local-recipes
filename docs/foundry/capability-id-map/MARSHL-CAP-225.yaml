@@ -1,0 +1,10 @@
+handle: A published external run is attributable to a verified subject
+marker: (shipped 2026-09-12)
+cited_as:
+- spec-pyforge-marshal CAP-225
+- spec-pyforge-marshal:CAP-225
+- pyforge-marshal:CAP-225
+- spec-run-state-one-publisher CAP-2
+ledger: pyforge-marshal:CAP-225
+provenance: spec-run-state-one-publisher CAP-2
+id: MARSHL-CAP-225

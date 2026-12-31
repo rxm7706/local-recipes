@@ -1,0 +1,7 @@
+id: DOCTOR-CAP-87
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: capability-ledger's post-PIN check reads only live Specs
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

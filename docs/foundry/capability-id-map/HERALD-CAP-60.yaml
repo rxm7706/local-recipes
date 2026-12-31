@@ -1,0 +1,17 @@
+handle: the Pages site shows the fleet and the guild, and builds for any host without
+  a flag
+marker: '(shipped 2026-11-01; extends CAP-52 and CAP-59; amends CAP-56; works with
+  spec-pyforge-steward:CAP-168, spec-pyforge-atlas:CAP-62; restated 2026-11-01, EGM
+  audit HER-M-Z1 / HER-M-C3 / HER-D-R5 (the flag-absence clause, scoped) and HER-M-Z4
+  / HER-M-C4 / HER-M-D6 (the guild page, the Lane 1 link, the input envelope, the
+  flag state); amended 2026-12-06 for the move to BMAD v7: the fleet board places
+  the statuses the ticket tree holds, a clause met when Story 74.2 lands; that clause
+  amended 2026-12-07 on the operator''s answers of that day: the built count is a
+  count of its own, and the board shows a row for each entry of its input)'
+cited_as:
+- spec-pyforge-herald CAP-60
+- spec-pyforge-herald:CAP-60
+- pyforge-herald:CAP-60
+ledger: pyforge-herald:CAP-60
+provenance: spec-pyforge-herald CAP-60
+id: HERALD-CAP-60

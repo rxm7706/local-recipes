@@ -1,0 +1,10 @@
+id: MARSHL-CAP-319
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: Marshal shall dispatch independent Stories of one station together under
+  a fleet-wide cap
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: pending
+pending_on: parallel-work Q1
+note: never built; marshal Epic 146 carries it with no Story yet, so rule 7 names
+  no mode

@@ -1,0 +1,10 @@
+handle: orphan detection with review-gated cleanup
+marker: '(retired 2026-12-27: marshal planning chain-regenerate left with Story 139.22)'
+cited_as:
+- spec-pyforge-marshal CAP-105
+- spec-pyforge-marshal:CAP-105
+- pyforge-marshal:CAP-105
+- spec-fleet-chain-completeness CAP-4
+ledger: pyforge-marshal:CAP-105
+provenance: spec-fleet-chain-completeness CAP-4
+id: MARSHL-CAP-105

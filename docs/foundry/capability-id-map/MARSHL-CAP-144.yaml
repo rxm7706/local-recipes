@@ -1,0 +1,10 @@
+handle: '`factory loop` refuses a second launch on a live slug'
+marker: (shipped 2026-09-11)
+cited_as:
+- spec-pyforge-marshal CAP-144
+- spec-pyforge-marshal:CAP-144
+- pyforge-marshal:CAP-144
+- spec-marshal-launch-environment-integrity CAP-1
+ledger: pyforge-marshal:CAP-144
+provenance: spec-marshal-launch-environment-integrity CAP-1
+id: MARSHL-CAP-144

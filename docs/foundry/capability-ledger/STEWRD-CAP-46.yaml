@@ -1,0 +1,7 @@
+id: STEWRD-CAP-46
+spec: pyforge-steward
+station: pyforge-steward
+heading: consumers cite `on` rows only
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned

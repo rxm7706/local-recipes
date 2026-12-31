@@ -1,0 +1,11 @@
+handle: Kedro-Viz publish stays in sync (optional follow-on, Story 21.10)
+marker: '(shipped 2026-09-09; amended 2026-10-14 by CAP-62: the producer hands the
+  export to Pages as a workflow artifact, never as a commit)'
+cited_as:
+- spec-pyforge-atlas CAP-41
+- spec-pyforge-atlas:CAP-41
+- pyforge-atlas:CAP-41
+- spec-atlas-kedro-catalog-expansion CAP-6
+ledger: pyforge-atlas:CAP-41
+provenance: spec-atlas-kedro-catalog-expansion CAP-6
+id: ATLAS-CAP-41

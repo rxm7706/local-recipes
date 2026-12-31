@@ -1,0 +1,10 @@
+handle: local pixi site loop
+marker: '(retired 2026-10-15: carried by CAP-61, Story 43.7)'
+cited_as:
+- spec-pyforge-herald CAP-45
+- spec-pyforge-herald:CAP-45
+- pyforge-herald:CAP-45
+- spec-pyforge-pages CAP-3
+ledger: pyforge-herald:CAP-45
+provenance: spec-pyforge-pages CAP-3
+id: HERALD-CAP-45

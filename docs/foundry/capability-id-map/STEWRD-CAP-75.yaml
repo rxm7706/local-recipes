@@ -1,0 +1,10 @@
+handle: the deployed proof
+marker: (shipped 2026-09-12)
+cited_as:
+- spec-pyforge-steward CAP-75
+- spec-pyforge-steward:CAP-75
+- pyforge-steward:CAP-75
+- spec-mcp-host-real-station-tools CAP-3
+ledger: pyforge-steward:CAP-75
+provenance: spec-mcp-host-real-station-tools CAP-3
+id: STEWRD-CAP-75

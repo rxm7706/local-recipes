@@ -1,0 +1,9 @@
+handle: all IO is catalog-declared, all credentials are host-scoped
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-atlas CAP-2
+- spec-pyforge-atlas:CAP-2
+- pyforge-atlas:CAP-2
+ledger: pyforge-atlas:CAP-2
+provenance: spec-pyforge-atlas CAP-2
+id: ATLAS-CAP-2

@@ -729,6 +729,10 @@ def check(root: Path, ledger: Path = DEFAULT_LEDGER, *, flags_path: Path | str |
     """
     path = ledger if ledger.is_absolute() else root / ledger
     data = _load(path)
+    from .capability_registries import assemble_ledger_rows, flag_on
+
+    if flag_on():
+        data = {**data, "capabilities": assemble_ledger_rows(root, list(data.get("capabilities") or []))}
     out = _Out()
     _judge_header(data, out)
     rows = _items(data, "capabilities", out)

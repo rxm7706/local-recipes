@@ -1,0 +1,11 @@
+handle: the slice map, derived not guessed
+marker: '(retired 2026-09-12: the rebuild campaign closed in Story 15.1 and both compiled
+  mirrors were deleted)'
+cited_as:
+- spec-pyforge-mason CAP-14
+- spec-pyforge-mason:CAP-14
+- pyforge-mason:CAP-14
+- spec-conda-forge-expert-rebuild CAP-1
+ledger: pyforge-mason:CAP-14
+provenance: spec-conda-forge-expert-rebuild CAP-1
+id: MASON-CAP-14

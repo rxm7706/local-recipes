@@ -1,0 +1,10 @@
+id: PPLWKB-CAP-40
+spec: pyforge-pipeline-workbench
+station: pyforge-steward
+heading: WHILE an owner's block stands on a commit, the service shall refuse every
+  new run of it, a replay and a timer's run included. (E05)
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: A-only
+expiry: flip
+note: not built yet; its code is to stand here in one movable folder until the root
+  of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)

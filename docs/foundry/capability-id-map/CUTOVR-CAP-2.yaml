@@ -1,0 +1,10 @@
+handle: Realize the estate (Phase 1).
+marker: (ready 2026-11-10)
+cited_as:
+- spec-python-foundry-cutover CAP-2
+- spec-python-foundry-cutover:CAP-2
+- python-foundry-cutover:CAP-2
+- fnd:CAP-2
+ledger: fnd:CAP-2
+provenance: ''
+id: CUTOVR-CAP-2

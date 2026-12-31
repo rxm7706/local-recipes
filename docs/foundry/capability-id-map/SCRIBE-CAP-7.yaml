@@ -1,0 +1,10 @@
+handle: The estate-owned nightly trigger compiles with the graphify extra enabled
+marker: (shipped 2026-09-13)
+cited_as:
+- spec-pyforge-scribe CAP-7
+- spec-pyforge-scribe:CAP-7
+- pyforge-scribe:CAP-7
+- spec-scribe-graphify-nightly-currency CAP-2
+ledger: pyforge-scribe:CAP-7
+provenance: spec-scribe-graphify-nightly-currency CAP-2
+id: SCRIBE-CAP-7

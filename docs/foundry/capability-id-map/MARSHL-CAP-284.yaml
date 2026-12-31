@@ -1,0 +1,9 @@
+handle: a dispatch landing waits for its PR's checks and refuses on a red one
+marker: (shipped 2026-10-15)
+cited_as:
+- spec-pyforge-marshal CAP-284
+- spec-pyforge-marshal:CAP-284
+- pyforge-marshal:CAP-284
+ledger: pyforge-marshal:CAP-284
+provenance: spec-pyforge-marshal CAP-284
+id: MARSHL-CAP-284

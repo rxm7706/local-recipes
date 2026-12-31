@@ -1,0 +1,7 @@
+id: ATLAS-CAP-69
+spec: pyforge-atlas
+station: pyforge-atlas
+heading: the Vizro boards read the datasets the pipelines write
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
+mode: rebuild
+state: planned

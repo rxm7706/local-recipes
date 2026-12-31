@@ -1,0 +1,14 @@
+handle: v7 setup's answers, the cleaned `_bmad/` and every override are the estate's
+  on purpose
+marker: '(shipped 2026-12-24; minted from the station Dream''s 2026-12-06 entry "Steward''s
+  part of the move to BMAD v7 is decomposed"; operator ruling (i) of 2026-12-06: ''Install
+  founder too''; works with CAP-11, CAP-16, CAP-191 and spec-pyforge-marshal; amended
+  2026-12-07 for operator rulings (w) and (ad) of that day: ''Story''s agent, in its
+  worktree (Recommended)'' and ''Confirm both names (Recommended)'')'
+cited_as:
+- spec-pyforge-steward CAP-192
+- spec-pyforge-steward:CAP-192
+- pyforge-steward:CAP-192
+ledger: pyforge-steward:CAP-192
+provenance: spec-pyforge-steward CAP-192
+id: STEWRD-CAP-192

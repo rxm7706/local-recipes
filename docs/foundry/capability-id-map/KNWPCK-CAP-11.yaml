@@ -1,0 +1,10 @@
+handle: WHEN a person asks, the product shall name each upstream release that no pack
+  has read. (E11)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-knowledge-packs CAP-11
+- spec-pyforge-knowledge-packs:CAP-11
+- pyforge-knowledge-packs:CAP-11
+ledger: pyforge-knowledge-packs:CAP-11
+provenance: ''
+id: KNWPCK-CAP-11

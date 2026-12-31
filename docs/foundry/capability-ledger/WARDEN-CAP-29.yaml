@@ -1,0 +1,8 @@
+id: WARDEN-CAP-29
+spec: pyforge-warden
+station: pyforge-warden
+heading: 'the fleet runs from the portal: inventory, per-repo scans and operator-approved
+  proposals'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md
+mode: A-only
+expiry: steward:121.5

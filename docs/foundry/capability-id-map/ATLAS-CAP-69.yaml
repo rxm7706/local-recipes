@@ -1,0 +1,11 @@
+handle: the Vizro boards read the datasets the pipelines write
+marker: '(shipped 2026-10-24; operator ruling 2026-10-19; extends CAP-8 and CAP-63;
+  amended 2026-11-01 by the EGM fleet audit: the boards are listed by page id, the
+  six new-node boards are realized, and the data-root precedence is stated)'
+cited_as:
+- spec-pyforge-atlas CAP-69
+- spec-pyforge-atlas:CAP-69
+- pyforge-atlas:CAP-69
+ledger: pyforge-atlas:CAP-69
+provenance: spec-pyforge-atlas CAP-69
+id: ATLAS-CAP-69

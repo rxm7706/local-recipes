@@ -1,0 +1,10 @@
+handle: '`workspace start` creates a scratch worktree on a new branch'
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-104
+- spec-pyforge-steward:CAP-104
+- pyforge-steward:CAP-104
+- spec-scratch-worktree-lifecycle CAP-1
+ledger: pyforge-steward:CAP-104
+provenance: spec-scratch-worktree-lifecycle CAP-1
+id: STEWRD-CAP-104

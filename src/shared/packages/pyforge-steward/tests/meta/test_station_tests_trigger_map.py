@@ -2328,6 +2328,17 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
         ),
         # Story 121.7 (CAPBLT-CAP-1): cutover_ledger_check.check and live_caps over this checkout.
         "src/shared/packages/pyforge-steward/tests/meta/test_capability_ledger_live.py": _H["LEDGER_AND_ROSTER"],
+        # Story 243.1 (STEWRD-CAP-220): derived_map_rows, live_caps and live_specs over this checkout.
+        "src/shared/packages/pyforge-steward/tests/meta/test_derived_registries_live.py": (
+            (
+                "docs/foundry/capability-id-map.yaml",
+                "docs/foundry/capability-id-map/**",
+                "docs/foundry/capability-ledger/**",
+                *_PLAN,
+            ),
+            "Story 243.1: derived_map_rows, live_caps and live_specs read the initiative tickets, the assembled id "
+            "map and each capability's own map and ledger file from the root",
+        ),
         # Story 120.5 (REGEN-CAP-1) as restated by Story 165.7 (STEWRD-CAP-198): the case
         # list and the launch slice sit in the steward initiative, and each node id they name is resolved against a
         # station's tests.

@@ -1,0 +1,7 @@
+id: MARSHL-CAP-23
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: CLI ⇄ tool parity is gated, not reviewed
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

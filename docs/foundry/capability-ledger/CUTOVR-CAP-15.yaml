@@ -1,0 +1,9 @@
+id: CUTOVR-CAP-15
+spec: python-foundry-cutover
+station: pyforge-steward
+heading: The instruction surface names the estate first
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: A-only
+expiry: flip
+note: A's AGENTS.md; B's instruction surface is B's under the writer lock (python-foundry
+  PR 19); scribe Story 21.1

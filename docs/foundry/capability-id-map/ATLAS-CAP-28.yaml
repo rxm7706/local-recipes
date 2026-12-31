@@ -1,0 +1,9 @@
+handle: '`dbt-duckdb` transforms Bronze into schema-declared Silver and Gold'
+marker: '(retired 2026-11-10: never built)'
+cited_as:
+- spec-pyforge-atlas CAP-28
+- spec-pyforge-atlas:CAP-28
+- pyforge-atlas:CAP-28
+ledger: pyforge-atlas:CAP-28
+provenance: spec-pyforge-atlas CAP-28
+id: ATLAS-CAP-28

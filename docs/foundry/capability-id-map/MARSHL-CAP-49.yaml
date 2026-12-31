@@ -1,0 +1,10 @@
+handle: Team-memory reachability
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-49
+- spec-pyforge-marshal:CAP-49
+- pyforge-marshal:CAP-49
+- spec-bmad-cursor-interactive-routing CAP-4
+ledger: pyforge-marshal:CAP-49
+provenance: spec-bmad-cursor-interactive-routing CAP-4
+id: MARSHL-CAP-49

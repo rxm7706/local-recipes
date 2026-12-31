@@ -1,0 +1,10 @@
+handle: marshal-brief layout fix
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-74
+- spec-pyforge-marshal:CAP-74
+- pyforge-marshal:CAP-74
+- spec-bmad-output-hygiene CAP-9
+ledger: pyforge-marshal:CAP-74
+provenance: spec-bmad-output-hygiene CAP-9
+id: MARSHL-CAP-74

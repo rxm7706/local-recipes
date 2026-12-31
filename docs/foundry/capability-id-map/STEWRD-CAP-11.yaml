@@ -1,0 +1,10 @@
+handle: Custom-surface reconciliation
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-11
+- spec-pyforge-steward:CAP-11
+- pyforge-steward:CAP-11
+- spec-bmad-method-core-upgrade CAP-3
+ledger: pyforge-steward:CAP-11
+provenance: spec-bmad-method-core-upgrade CAP-3
+id: STEWRD-CAP-11

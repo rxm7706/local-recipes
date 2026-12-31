@@ -1,0 +1,9 @@
+handle: the leaf exists and is provably a leaf.
+marker: (shipped 2026-08-12)
+cited_as:
+- spec-pyforge-core CAP-1
+- spec-pyforge-core:CAP-1
+- pyforge-core:CAP-1
+ledger: pyforge-core:CAP-1
+provenance: ''
+id: CORE-CAP-1

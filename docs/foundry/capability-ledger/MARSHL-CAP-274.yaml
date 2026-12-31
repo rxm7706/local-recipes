@@ -1,0 +1,8 @@
+id: MARSHL-CAP-274
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: a drain can be asked, before it launches anything, whether each queued story
+  would dispatch
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

@@ -1,0 +1,17 @@
+handle: dossier figures are counted from the tree at build
+marker: '(shipped 2026-11-11; amended 2026-11-26: the `stories_open` key, Epic 55;
+  amended 2026-11-10: Story 51.1, which restates intent and success so that no dossier
+  figure is typed; earlier amended 2026-10-15 by Stories 43.5 and 43.7, when the measurer
+  became `docs-site/scripts/verify_claims.py`, run by the build with `--emit`; amended
+  2026-12-06 for the move to BMAD v7: the story figures are counted from the ticket
+  tree''s plan statuses, a clause met when Story 74.2 lands; that clause amended 2026-12-07
+  on the operator''s answers of that day: a story at `built` is counted in a figure
+  of its own, and the fleet figure is summed over nine initiatives)'
+cited_as:
+- spec-pyforge-herald CAP-46
+- spec-pyforge-herald:CAP-46
+- pyforge-herald:CAP-46
+- spec-pyforge-pages CAP-4
+ledger: pyforge-herald:CAP-46
+provenance: spec-pyforge-pages CAP-4
+id: HERALD-CAP-46

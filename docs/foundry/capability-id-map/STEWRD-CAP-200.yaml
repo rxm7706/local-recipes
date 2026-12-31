@@ -1,0 +1,16 @@
+handle: converted history is rewritten until it passes v7's rules
+marker: '(shipped 2026-12-24; minted from the station Dream''s 2026-12-07 entry "Steward''s
+  part of the operator''s answers (s) to (bf) is distilled"; operator rulings (am),
+  (an) and (au) of 2026-12-07: ''Judge everything by v7 rules'', ''Rewrite until clean''
+  and ''After the merge; gates flip when clean (Recommended)'', the route confirmed
+  by (bf): ''Confirm all seven (Recommended)''; works with CAP-194, CAP-195, CAP-199,
+  spec-pyforge-doctor and every station''s Spec; amended 2026-12-10, on the independent
+  review of the planning change, for the rule on `baseline_revision`, the rule that
+  a rewrite mints no id, and the two archive folders)'
+cited_as:
+- spec-pyforge-steward CAP-200
+- spec-pyforge-steward:CAP-200
+- pyforge-steward:CAP-200
+ledger: pyforge-steward:CAP-200
+provenance: spec-pyforge-steward CAP-200
+id: STEWRD-CAP-200

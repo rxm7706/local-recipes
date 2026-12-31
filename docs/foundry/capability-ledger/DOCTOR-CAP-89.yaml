@@ -1,0 +1,8 @@
+id: DOCTOR-CAP-89
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: a CI surface that drifted, stuck or outlived its review date is a Doctor
+  finding where the operator already looks
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

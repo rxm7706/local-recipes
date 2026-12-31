@@ -1,0 +1,9 @@
+handle: the landing heal sees every merge conflict
+marker: (shipped 2026-09-27; amended 2026-09-27, Story 58.1 review 1)
+cited_as:
+- spec-pyforge-marshal CAP-268
+- spec-pyforge-marshal:CAP-268
+- pyforge-marshal:CAP-268
+ledger: pyforge-marshal:CAP-268
+provenance: spec-pyforge-marshal CAP-268
+id: MARSHL-CAP-268

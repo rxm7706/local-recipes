@@ -1,0 +1,11 @@
+handle: the dossier states the present
+marker: (shipped 2026-11-26; minted from the station Dream's 2026-11-26 entry "the
+  dossier states the present" and the operator ruling of that day; extends CAP-43
+  and CAP-46; Epic 55)
+cited_as:
+- spec-pyforge-herald CAP-64
+- spec-pyforge-herald:CAP-64
+- pyforge-herald:CAP-64
+ledger: pyforge-herald:CAP-64
+provenance: spec-pyforge-herald CAP-64
+id: HERALD-CAP-64

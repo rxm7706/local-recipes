@@ -1,0 +1,10 @@
+handle: Deliberate, reviewable apply
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-10
+- spec-pyforge-steward:CAP-10
+- pyforge-steward:CAP-10
+- spec-bmad-method-core-upgrade CAP-2
+ledger: pyforge-steward:CAP-10
+provenance: spec-bmad-method-core-upgrade CAP-2
+id: STEWRD-CAP-10

@@ -1,0 +1,7 @@
+id: STEWRD-CAP-168
+spec: pyforge-steward
+station: pyforge-steward
+heading: the Pages deploy workflow is steward's duct
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned

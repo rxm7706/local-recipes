@@ -1,0 +1,11 @@
+handle: retirement earned by recorded parity, not asserted
+marker: '(shipped 2026-09-09; not met: the credentialed parity run, DW-B4-1; not met:
+  the human sign-off and the legacy retirement, DW-B4-2; not met: the recapture of
+  the 15 shape-only seeds from a real legacy run, DW-B4-3)'
+cited_as:
+- spec-pyforge-atlas CAP-7
+- spec-pyforge-atlas:CAP-7
+- pyforge-atlas:CAP-7
+ledger: pyforge-atlas:CAP-7
+provenance: spec-pyforge-atlas CAP-7
+id: ATLAS-CAP-7

@@ -1,0 +1,11 @@
+handle: every marked surface of a deck refreshes together
+marker: '(shipped 2026-11-28; amended 2026-11-28: the refresh is judged on input hashes,
+  Epic 67; first met 2026-09-20)'
+cited_as:
+- spec-pyforge-herald CAP-21
+- spec-pyforge-herald:CAP-21
+- pyforge-herald:CAP-21
+- spec-deck-family-lockstep CAP-2
+ledger: pyforge-herald:CAP-21
+provenance: spec-deck-family-lockstep CAP-2
+id: HERALD-CAP-21

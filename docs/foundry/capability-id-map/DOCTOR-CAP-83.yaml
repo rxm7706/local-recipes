@@ -1,0 +1,9 @@
+handle: '`docs/MAP.md` is enforced within its own scope'
+marker: (shipped 2026-10-04)
+cited_as:
+- spec-pyforge-doctor CAP-83
+- spec-pyforge-doctor:CAP-83
+- pyforge-doctor:CAP-83
+ledger: pyforge-doctor:CAP-83
+provenance: ''
+id: DOCTOR-CAP-83

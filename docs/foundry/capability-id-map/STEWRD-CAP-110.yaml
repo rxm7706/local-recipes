@@ -1,0 +1,10 @@
+handle: row-level isolation is declared, not implemented, by the adopter
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-110
+- spec-pyforge-steward:CAP-110
+- pyforge-steward:CAP-110
+- spec-secure-live-dashboards CAP-2
+ledger: pyforge-steward:CAP-110
+provenance: spec-secure-live-dashboards CAP-2
+id: STEWRD-CAP-110

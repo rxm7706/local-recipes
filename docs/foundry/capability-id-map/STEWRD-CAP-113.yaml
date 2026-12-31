@@ -1,0 +1,10 @@
+handle: export is gated server-side, and may be encrypted
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-113
+- spec-pyforge-steward:CAP-113
+- pyforge-steward:CAP-113
+- spec-secure-live-dashboards CAP-5
+ledger: pyforge-steward:CAP-113
+provenance: spec-secure-live-dashboards CAP-5
+id: STEWRD-CAP-113

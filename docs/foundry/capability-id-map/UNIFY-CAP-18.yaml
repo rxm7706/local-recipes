@@ -1,0 +1,9 @@
+handle: One hook-spec and plugin-registration shape.
+marker: ''
+cited_as:
+- spec-pyforge-unifying-strategy CAP-18
+- spec-pyforge-unifying-strategy:CAP-18
+- pyforge-unifying-strategy:CAP-18
+ledger: pyforge-unifying-strategy:CAP-18
+provenance: ''
+id: UNIFY-CAP-18

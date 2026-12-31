@@ -1,0 +1,10 @@
+id: STEWRD-CAP-192
+spec: pyforge-steward
+station: pyforge-steward
+heading: v7 setup's answers, the cleaned `_bmad/` and every override are the estate's
+  on purpose
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned
+note: built 2026-12-12 by Story 164.2 (done on the execution branch), so modes.md
+  rule 10 replaces rule 7 in the landing change

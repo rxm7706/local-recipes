@@ -1,0 +1,10 @@
+handle: lint and types gate the ten `pyforge-*` packages, locally and on the runners
+  alike
+marker: (shipped 2026-11-12; amended 2026-11-29, Epic 153)
+cited_as:
+- spec-pyforge-steward CAP-153
+- spec-pyforge-steward:CAP-153
+- pyforge-steward:CAP-153
+ledger: pyforge-steward:CAP-153
+provenance: spec-pyforge-steward CAP-153
+id: STEWRD-CAP-153

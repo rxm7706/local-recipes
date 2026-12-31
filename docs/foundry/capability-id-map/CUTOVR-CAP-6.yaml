@@ -1,0 +1,10 @@
+handle: Mason talks to conda-forge (Phase 5).
+marker: (ready 2026-09-13)
+cited_as:
+- spec-python-foundry-cutover CAP-6
+- spec-python-foundry-cutover:CAP-6
+- python-foundry-cutover:CAP-6
+- fnd:CAP-6
+ledger: fnd:CAP-6
+provenance: ''
+id: CUTOVR-CAP-6

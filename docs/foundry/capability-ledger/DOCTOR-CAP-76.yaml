@@ -1,0 +1,7 @@
+id: DOCTOR-CAP-76
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: the status-body finding renders where the operator already looks
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

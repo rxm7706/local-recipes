@@ -1,0 +1,10 @@
+handle: Tracked ledger.
+marker: (shipped 2026-11-10, Stories 55.1, 121.1, 121.3, 121.6 and 121.7)
+cited_as:
+- spec-foundry-capability-ledger CAP-1
+- spec-foundry-capability-ledger:CAP-1
+- foundry-capability-ledger:CAP-1
+- fcl:CAP-1
+ledger: fcl:CAP-1
+provenance: ''
+id: CAPBLT-CAP-1

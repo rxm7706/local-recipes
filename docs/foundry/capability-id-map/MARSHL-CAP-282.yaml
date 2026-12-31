@@ -1,0 +1,9 @@
+handle: every dispatch session opens on the shared codegraph index
+marker: (shipped 2026-10-26)
+cited_as:
+- spec-pyforge-marshal CAP-282
+- spec-pyforge-marshal:CAP-282
+- pyforge-marshal:CAP-282
+ledger: pyforge-marshal:CAP-282
+provenance: spec-pyforge-marshal CAP-282
+id: MARSHL-CAP-282

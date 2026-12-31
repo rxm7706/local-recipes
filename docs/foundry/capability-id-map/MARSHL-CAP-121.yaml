@@ -1,0 +1,12 @@
+handle: Dashboard build-campaign section shows exactly one pyforge-marshal row (total
+  stories = Epics 1-12 combined), no second genesis-installer row, and generate.py/index.html/IMPL_CAMPAIGN_LEDGER
+  no longer reference genesis-installer
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-121
+- spec-pyforge-marshal:CAP-121
+- pyforge-marshal:CAP-121
+- spec-genesis-installer-name-retirement CAP-7
+ledger: pyforge-marshal:CAP-121
+provenance: spec-genesis-installer-name-retirement CAP-7
+id: MARSHL-CAP-121

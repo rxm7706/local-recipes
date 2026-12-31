@@ -1,0 +1,7 @@
+id: CHNSTN-CAP-3
+spec: one-chain-per-station
+station: governance
+heading: 'The station fold procedure: a rebase, one PR per station'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
+mode: rebuild
+state: planned

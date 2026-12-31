@@ -1,0 +1,10 @@
+handle: WHEN the trials end, the thin path shall give a pass or fail for each row
+  of the containment trial and reference run. (E22, E01)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-pipeline-workbench CAP-1
+- spec-pyforge-pipeline-workbench:CAP-1
+- pyforge-pipeline-workbench:CAP-1
+ledger: pyforge-pipeline-workbench:CAP-1
+provenance: ''
+id: PPLWKB-CAP-1

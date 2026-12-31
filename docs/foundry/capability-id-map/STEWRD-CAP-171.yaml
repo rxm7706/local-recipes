@@ -1,0 +1,10 @@
+handle: a marketplace tree renders a Pages index from listings
+marker: (shipped 2026-10-30)
+cited_as:
+- spec-pyforge-steward CAP-171
+- spec-pyforge-steward:CAP-171
+- pyforge-steward:CAP-171
+ledger: pyforge-steward:CAP-171
+provenance: spec-pyforge-steward CAP-171 (shipped 2026-10-30); Story 109.3; fixes
+  Stories 109.6, 109.7, 109.8; amended 2026-11-22
+id: STEWRD-CAP-171

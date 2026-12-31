@@ -1,0 +1,7 @@
+id: ATLAS-CAP-41
+spec: pyforge-atlas
+station: pyforge-atlas
+heading: Kedro-Viz publish stays in sync (optional follow-on, Story 21.10)
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
+mode: rebuild
+state: planned

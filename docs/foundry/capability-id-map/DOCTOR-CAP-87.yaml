@@ -1,0 +1,9 @@
+handle: capability-ledger's post-PIN check reads only live Specs
+marker: (shipped 2026-09-30)
+cited_as:
+- spec-pyforge-doctor CAP-87
+- spec-pyforge-doctor:CAP-87
+- pyforge-doctor:CAP-87
+ledger: pyforge-doctor:CAP-87
+provenance: ''
+id: DOCTOR-CAP-87

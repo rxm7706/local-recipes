@@ -1,0 +1,10 @@
+handle: A capability minted after the fold shall keep an id that resolves, the fold
+  script appending its id-map row from its initiative's capability line.
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-pyforge-steward CAP-201
+- spec-pyforge-steward:CAP-201
+- pyforge-steward:CAP-201
+ledger: pyforge-steward:CAP-201
+provenance: ''
+id: STEWRD-CAP-201

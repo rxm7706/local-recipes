@@ -1,0 +1,9 @@
+handle: An automated, non-hollow gate mechanically proves the WASI
+marker: '(retired 2026-11-10: never built)'
+cited_as:
+- spec-pyforge-atlas CAP-30
+- spec-pyforge-atlas:CAP-30
+- pyforge-atlas:CAP-30
+ledger: pyforge-atlas:CAP-30
+provenance: spec-pyforge-atlas CAP-30
+id: ATLAS-CAP-30

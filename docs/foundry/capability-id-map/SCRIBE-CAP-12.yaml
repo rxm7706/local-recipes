@@ -1,0 +1,13 @@
+handle: Compile walks exclude archive trees, `implementation-artifacts/`, and `tests/`
+  directories
+marker: '(shipped 2026-09-13; amended 2026-12-06 for the move to BMAD v7: the walks
+  also exclude the v6 archive the conversion leaves, a clause met when Story 44.1
+  lands)'
+cited_as:
+- spec-pyforge-scribe CAP-12
+- spec-pyforge-scribe:CAP-12
+- pyforge-scribe:CAP-12
+- spec-scribe-knowledge-layers CAP-2
+ledger: pyforge-scribe:CAP-12
+provenance: spec-scribe-knowledge-layers CAP-2
+id: SCRIBE-CAP-12

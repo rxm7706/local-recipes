@@ -1,0 +1,13 @@
+handle: one generator renders the whole Pages site
+marker: '(shipped 2026-10-16; supersedes CAP-44''s and CAP-52''s two-generator shape;
+  extends CAP-35, CAP-53, CAP-55, CAP-58; works with spec-pyforge-doctor:CAP-90; intent
+  and success restated 2026-11-01 to the shipped end state, EGM audit HER-M-Z2 / HER-M-D2
+  / HER-M-C2 / HER-D-R3 / HER-D-C5 / HER-M-C6; not met: /changes/ and /status/runs/
+  publish ''input absent'', DW-steward-43-6-1)'
+cited_as:
+- spec-pyforge-herald CAP-61
+- spec-pyforge-herald:CAP-61
+- pyforge-herald:CAP-61
+ledger: pyforge-herald:CAP-61
+provenance: spec-pyforge-herald CAP-61
+id: HERALD-CAP-61

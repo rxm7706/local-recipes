@@ -1,0 +1,9 @@
+handle: Doctor holds the verdict for every conformance detector
+marker: (shipped 2026-10-26)
+cited_as:
+- spec-pyforge-doctor CAP-93
+- spec-pyforge-doctor:CAP-93
+- pyforge-doctor:CAP-93
+ledger: pyforge-doctor:CAP-93
+provenance: ''
+id: DOCTOR-CAP-93

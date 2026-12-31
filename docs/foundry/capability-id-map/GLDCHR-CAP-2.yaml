@@ -1,0 +1,9 @@
+handle: claims are backed.
+marker: ''
+cited_as:
+- spec-pyforge-charter CAP-2
+- spec-pyforge-charter:CAP-2
+- pyforge-charter:CAP-2
+ledger: pyforge-charter:CAP-2
+provenance: ''
+id: GLDCHR-CAP-2

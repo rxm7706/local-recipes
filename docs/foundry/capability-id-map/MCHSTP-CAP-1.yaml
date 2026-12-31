@@ -1,0 +1,10 @@
+handle: WHEN a person has only pixi and a checkout, one line shall start the product
+  and refuse a wrong list by row. (E01)
+marker: (ready 2026-12-27)
+cited_as:
+- spec-pyforge-machine-setup CAP-1
+- spec-pyforge-machine-setup:CAP-1
+- pyforge-machine-setup:CAP-1
+ledger: pyforge-machine-setup:CAP-1
+provenance: ''
+id: MCHSTP-CAP-1

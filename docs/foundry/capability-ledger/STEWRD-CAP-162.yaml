@@ -1,0 +1,8 @@
+id: STEWRD-CAP-162
+spec: pyforge-steward
+station: pyforge-steward
+heading: '`steward session check` reads `marshal seed check`''s envelope, whatever
+  its exit code'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned

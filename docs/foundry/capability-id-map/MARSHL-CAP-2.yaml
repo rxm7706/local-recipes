@@ -1,0 +1,9 @@
+handle: supervised unattended runs
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-2
+- spec-pyforge-marshal:CAP-2
+- pyforge-marshal:CAP-2
+ledger: pyforge-marshal:CAP-2
+provenance: spec-pyforge-marshal CAP-2
+id: MARSHL-CAP-2

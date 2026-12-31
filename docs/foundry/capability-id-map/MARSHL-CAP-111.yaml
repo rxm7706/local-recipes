@@ -1,0 +1,10 @@
+handle: The declared Python floor equals the tested floor
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-111
+- spec-pyforge-marshal:CAP-111
+- pyforge-marshal:CAP-111
+- spec-fleet-consistency-standard CAP-5
+ledger: pyforge-marshal:CAP-111
+provenance: spec-fleet-consistency-standard CAP-5
+id: MARSHL-CAP-111

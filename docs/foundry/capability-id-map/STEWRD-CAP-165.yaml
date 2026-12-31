@@ -1,0 +1,13 @@
+handle: the protected refs are declared once, the live rulesets are proven to match,
+  and no session deletes what would orphan commits
+marker: (ready 2026-10-04; extends CAP-5, CAP-156, CAP-157; co-governs spec-pyforge-marshal:CAP-287;
+  amended 2026-11-29, Epics 155 and 156; amended 2026-11-30, Epics 157 and 158, and
+  on that day's planning review, rulings D38, D40 and D42, its re-review, ruling D47,
+  its fourth look, rulings D57 and D59, and its fifth look, rulings D60, D61 and D62)
+cited_as:
+- spec-pyforge-steward CAP-165
+- spec-pyforge-steward:CAP-165
+- pyforge-steward:CAP-165
+ledger: pyforge-steward:CAP-165
+provenance: spec-pyforge-steward CAP-165
+id: STEWRD-CAP-165

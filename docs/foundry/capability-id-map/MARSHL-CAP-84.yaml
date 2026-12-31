@@ -1,0 +1,10 @@
+handle: wall-clock fallback derivation
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-84
+- spec-pyforge-marshal:CAP-84
+- pyforge-marshal:CAP-84
+- spec-dashboard-velocity-captures-hand-driven-work CAP-1
+ledger: pyforge-marshal:CAP-84
+provenance: spec-dashboard-velocity-captures-hand-driven-work CAP-1
+id: MARSHL-CAP-84

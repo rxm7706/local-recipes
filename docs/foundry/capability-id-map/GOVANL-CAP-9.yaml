@@ -1,0 +1,10 @@
+handle: The product shall run Airflow DAGs that the enterprise scheduler starts, with
+  lineage written to S3. (E09)
+marker: (ready 2026-12-28)
+cited_as:
+- spec-pyforge-governed-analytics CAP-9
+- spec-pyforge-governed-analytics:CAP-9
+- pyforge-governed-analytics:CAP-9
+ledger: pyforge-governed-analytics:CAP-9
+provenance: ''
+id: GOVANL-CAP-9

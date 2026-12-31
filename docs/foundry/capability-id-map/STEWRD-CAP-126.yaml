@@ -1,0 +1,10 @@
+handle: the host shows mybmad on the same OIDC session
+marker: '(shipped 2026-09-13; not met: no environment holds the mybmad launcher, DW-steward-173-2-2)'
+cited_as:
+- spec-pyforge-steward CAP-126
+- spec-pyforge-steward:CAP-126
+- pyforge-steward:CAP-126
+- spec-suite-scaffold-and-mybmad-sidecar CAP-3
+ledger: pyforge-steward:CAP-126
+provenance: spec-suite-scaffold-and-mybmad-sidecar CAP-3
+id: STEWRD-CAP-126

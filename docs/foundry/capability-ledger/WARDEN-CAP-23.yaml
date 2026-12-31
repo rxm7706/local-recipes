@@ -1,0 +1,7 @@
+id: WARDEN-CAP-23
+spec: pyforge-warden
+station: pyforge-warden
+heading: the TEA advisory reviews the diff from the remote-tracking ref
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md
+mode: rebuild
+state: planned

@@ -1,0 +1,7 @@
+id: WARDEN-CAP-20
+spec: pyforge-warden
+station: pyforge-warden
+heading: the offline OSV database is provisioned in CI
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md
+mode: A-only
+expiry: steward:121.5

@@ -1,0 +1,10 @@
+handle: An AQL adapter queries an Artifactory instance's own
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-atlas CAP-32
+- spec-pyforge-atlas:CAP-32
+- pyforge-atlas:CAP-32
+- spec-artifactory-download-intelligence CAP-1
+ledger: pyforge-atlas:CAP-32
+provenance: spec-artifactory-download-intelligence CAP-1
+id: ATLAS-CAP-32

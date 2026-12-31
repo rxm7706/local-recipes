@@ -1,0 +1,10 @@
+id: SCRIBE-CAP-40
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: Scribe's promotion shall file each private rule in its topic hub from any
+  worktree and report each unpromoted rule's age
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: rebuild
+state: planned
+note: built 2026-12-19 by scribe Story 46.2 (done), on operator rulings (ek) and (em);
+  modes.md rule 10

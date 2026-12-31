@@ -1,0 +1,8 @@
+id: SCRIBE-CAP-5
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: Session instructions and the graphify extra state that Marshal codegraph
+  owns symbol navigation
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: rebuild
+state: planned

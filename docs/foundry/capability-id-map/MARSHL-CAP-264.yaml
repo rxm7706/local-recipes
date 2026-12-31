@@ -1,0 +1,9 @@
+handle: the dispatch supervisor entrypoint reaches the coverage floor
+marker: (shipped 2026-09-20)
+cited_as:
+- spec-pyforge-marshal CAP-264
+- spec-pyforge-marshal:CAP-264
+- pyforge-marshal:CAP-264
+ledger: pyforge-marshal:CAP-264
+provenance: spec-pyforge-marshal CAP-264
+id: MARSHL-CAP-264

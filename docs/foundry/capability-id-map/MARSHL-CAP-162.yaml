@@ -1,0 +1,10 @@
+handle: dispatch lands through existing landing machinery, never a second path
+marker: (shipped 2026-10-26)
+cited_as:
+- spec-pyforge-marshal CAP-162
+- spec-pyforge-marshal:CAP-162
+- pyforge-marshal:CAP-162
+- spec-marshal-single-story-dispatch CAP-4
+ledger: pyforge-marshal:CAP-162
+provenance: spec-marshal-single-story-dispatch CAP-4
+id: MARSHL-CAP-162

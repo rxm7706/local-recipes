@@ -1,0 +1,9 @@
+handle: one resolver answers where the planning store is.
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-pyforge-core CAP-16
+- spec-pyforge-core:CAP-16
+- pyforge-core:CAP-16
+ledger: pyforge-core:CAP-16
+provenance: ''
+id: CORE-CAP-16

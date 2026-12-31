@@ -1,0 +1,7 @@
+id: MARSHL-CAP-152
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: fan-out reuses the shared dependency-graph helper, never a second topo-sort
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

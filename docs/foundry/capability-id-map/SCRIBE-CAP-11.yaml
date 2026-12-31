@@ -1,0 +1,11 @@
+handle: After a full rebuild, a node is stale only when its source file's latest git
+  commit is authored after this compile started
+marker: (shipped 2026-11-11)
+cited_as:
+- spec-pyforge-scribe CAP-11
+- spec-pyforge-scribe:CAP-11
+- pyforge-scribe:CAP-11
+- spec-scribe-knowledge-layers CAP-1
+ledger: pyforge-scribe:CAP-11
+provenance: spec-scribe-knowledge-layers CAP-1
+id: SCRIBE-CAP-11
