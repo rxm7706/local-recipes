@@ -1,0 +1,10 @@
+handle: '`EXEMPLAR-STANDARD.md`''s conformance table is refreshed and re-verified'
+marker: '(retired 2026-11-10: closed one-time campaign)'
+cited_as:
+- spec-pyforge-doctor CAP-56
+- spec-pyforge-doctor:CAP-56
+- pyforge-doctor:CAP-56
+- spec-fleet-hygiene-verification-exemplar-program CAP-2
+ledger: pyforge-doctor:CAP-56
+provenance: spec-fleet-hygiene-verification-exemplar-program CAP-2
+id: DOCTOR-CAP-56

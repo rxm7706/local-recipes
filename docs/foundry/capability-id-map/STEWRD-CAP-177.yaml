@@ -1,0 +1,11 @@
+handle: nebi-pack, then the data-science pack, install from the same config as ArgoCD
+  Applications on the cluster CAP-176 brings up
+marker: (ready 2026-10-31; amended 2026-11-01 (Story 113.7, then Stories 118.7 and
+  118.8); extends CAP-176; works with CAP-178)
+cited_as:
+- spec-pyforge-steward CAP-177
+- spec-pyforge-steward:CAP-177
+- pyforge-steward:CAP-177
+ledger: pyforge-steward:CAP-177
+provenance: spec-pyforge-steward CAP-177
+id: STEWRD-CAP-177

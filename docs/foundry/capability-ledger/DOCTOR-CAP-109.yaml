@@ -1,0 +1,11 @@
+id: DOCTOR-CAP-109
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: WHEN a paragraph under a dated fold heading is verbatim in its archive, Doctor's
+  status-body-consistency source shall skip it
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned
+note: built 2026-12-19 by doctor Story 21.18 (done); its id-map row was appended by
+  the fold script's --append-row (steward Story 167.1, operator ruling (ej)); modes.md
+  rule 10

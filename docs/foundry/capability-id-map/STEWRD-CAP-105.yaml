@@ -1,0 +1,10 @@
+handle: '`workspace ls` enumerates the tool''s open worktrees, no git subprocess'
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-105
+- spec-pyforge-steward:CAP-105
+- pyforge-steward:CAP-105
+- spec-scratch-worktree-lifecycle CAP-2
+ledger: pyforge-steward:CAP-105
+provenance: spec-scratch-worktree-lifecycle CAP-2
+id: STEWRD-CAP-105

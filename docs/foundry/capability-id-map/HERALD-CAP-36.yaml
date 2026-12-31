@@ -1,0 +1,11 @@
+handle: One command, idempotent, reported.
+marker: '(shipped 2026-11-28; amended 2026-11-28: the refresh run''s one command,
+  with no Design legs, idempotent on input hashes, Epic 67; first met 2026-10-08)'
+cited_as:
+- spec-pyforge-herald CAP-36
+- spec-pyforge-herald:CAP-36
+- pyforge-herald:CAP-36
+- spec-design-sync-loop CAP-8
+ledger: pyforge-herald:CAP-36
+provenance: spec-design-sync-loop CAP-8
+id: HERALD-CAP-36

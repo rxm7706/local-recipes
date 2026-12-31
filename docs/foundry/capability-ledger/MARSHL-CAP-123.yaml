@@ -1,0 +1,7 @@
+id: MARSHL-CAP-123
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: an inert `max_parallel` request is named, never silently floored
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

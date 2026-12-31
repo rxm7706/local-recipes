@@ -1,0 +1,7 @@
+id: STEWRD-CAP-17
+spec: pyforge-steward
+station: pyforge-steward
+heading: Deliberate shim retirement (`--no-shims`)
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned

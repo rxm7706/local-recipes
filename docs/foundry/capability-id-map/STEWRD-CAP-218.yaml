@@ -1,0 +1,10 @@
+handle: Steward shall hold a pull request's merge gate in CI, with local preflight
+  left to the agent.
+marker: (ready 2026-12-29)
+cited_as:
+- spec-pyforge-steward CAP-218
+- spec-pyforge-steward:CAP-218
+- pyforge-steward:CAP-218
+ledger: pyforge-steward:CAP-218
+provenance: ''
+id: STEWRD-CAP-218

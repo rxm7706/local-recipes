@@ -1,0 +1,10 @@
+handle: the surface survives a clone
+marker: (shipped 2026-10-25)
+cited_as:
+- spec-pyforge-marshal CAP-22
+- spec-pyforge-marshal:CAP-22
+- pyforge-marshal:CAP-22
+- spec-agent-tool-surface CAP-2
+ledger: pyforge-marshal:CAP-22
+provenance: spec-agent-tool-surface CAP-2
+id: MARSHL-CAP-22

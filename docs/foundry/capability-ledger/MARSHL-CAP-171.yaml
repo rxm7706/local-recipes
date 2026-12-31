@@ -1,0 +1,7 @@
+id: MARSHL-CAP-171
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: harness_run_id recovers via filesystem discovery
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

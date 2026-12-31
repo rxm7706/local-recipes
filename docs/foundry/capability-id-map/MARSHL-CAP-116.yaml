@@ -1,0 +1,10 @@
+handle: One contiguous FR space produced by the chain rewrite (not hand-renumbered)
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-116
+- spec-pyforge-marshal:CAP-116
+- pyforge-marshal:CAP-116
+- spec-genesis-installer-name-retirement CAP-2
+ledger: pyforge-marshal:CAP-116
+provenance: spec-genesis-installer-name-retirement CAP-2
+id: MARSHL-CAP-116

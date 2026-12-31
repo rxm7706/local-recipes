@@ -1,0 +1,9 @@
+id: MARSHL-CAP-117
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: Installer-only namespaces (NFR-O1, SC-01..10, OQ-1..9, K-01..03) folded into
+  or reconciled against Marshal's own equivalent sequences (NFR-1..14, however Marshal's
+  PRD labels success criteria, Q-1..17)
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

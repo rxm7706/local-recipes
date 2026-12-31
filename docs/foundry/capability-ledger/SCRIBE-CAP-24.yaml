@@ -1,0 +1,7 @@
+id: SCRIBE-CAP-24
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: Session agents use `--mode planning` for decisions
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: rebuild
+state: planned

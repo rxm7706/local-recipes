@@ -1,0 +1,7 @@
+id: SCRIBE-CAP-22
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: Marshal planning-graph retrieve names its recall mode, `planning` by default
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: rebuild
+state: planned

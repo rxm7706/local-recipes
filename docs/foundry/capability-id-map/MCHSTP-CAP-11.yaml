@@ -1,0 +1,10 @@
+handle: WHEN a person asks, the product shall show all their computers on one private
+  page. (E11)
+marker: (ready 2026-12-27)
+cited_as:
+- spec-pyforge-machine-setup CAP-11
+- spec-pyforge-machine-setup:CAP-11
+- pyforge-machine-setup:CAP-11
+ledger: pyforge-machine-setup:CAP-11
+provenance: ''
+id: MCHSTP-CAP-11

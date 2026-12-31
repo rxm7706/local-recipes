@@ -1,0 +1,13 @@
+handle: a recipe build finds the conda-forge pinning in the environment that runs
+  it
+marker: (shipped 2026-12-03; Epic 159, Story 159.2; minted from the station Dream's
+  2026-12-03 entry "Nothing runs in `local-recipes`, and the estate's environments
+  solve as one"; operator ruling 13 of 2026-12-03, 'Add to Mason'; works with CAP-152
+  and spec-pyforge-mason)
+cited_as:
+- spec-pyforge-steward CAP-190
+- spec-pyforge-steward:CAP-190
+- pyforge-steward:CAP-190
+ledger: pyforge-steward:CAP-190
+provenance: spec-pyforge-steward CAP-190
+id: STEWRD-CAP-190

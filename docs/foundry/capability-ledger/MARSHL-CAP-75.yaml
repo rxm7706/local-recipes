@@ -1,0 +1,7 @@
+id: MARSHL-CAP-75
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: one `verify_scope` primitive checks the whole scope triangle
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

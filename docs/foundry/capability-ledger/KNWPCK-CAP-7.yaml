@@ -1,0 +1,11 @@
+id: KNWPCK-CAP-7
+spec: pyforge-knowledge-packs
+station: pyforge-scribe
+heading: The product shall ship a skill that teaches an agent to lay, check and refresh
+  packs. (E07)
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: A-only
+expiry: flip
+note: not built yet; its code is to stand here in one movable folder until the root
+  of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md,
+  2026-12-25)

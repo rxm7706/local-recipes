@@ -1,0 +1,9 @@
+handle: releases are proclaimed from the ledger.
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-herald CAP-2
+- spec-pyforge-herald:CAP-2
+- pyforge-herald:CAP-2
+ledger: pyforge-herald:CAP-2
+provenance: spec-pyforge-herald HER-2
+id: HERALD-CAP-2

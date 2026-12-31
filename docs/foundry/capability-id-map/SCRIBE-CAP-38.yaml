@@ -1,0 +1,15 @@
+handle: No live team-memory rule teaches a retired planning artifact
+marker: '(ready 2026-12-06; minted 2026-12-06; Dream § Realization log, the 2026-12-06
+  entry *scribe''s part of the move to BMAD v7*; the operator''s rulings (a) and (g)
+  of that day; Stories 44.8 and 44.9; amended 2026-12-07 on the operator''s rulings
+  (ae), (ao), (ax) and (bd) of that day: Tier 3''s path is not retired, the removed
+  script and the two retired 6.x files are, and a live rule names a skill by its real
+  path; not met: each live team-memory rule that names a retired planning artifact,
+  DW-scribe-44-9-2)'
+cited_as:
+- spec-pyforge-scribe CAP-38
+- spec-pyforge-scribe:CAP-38
+- pyforge-scribe:CAP-38
+ledger: pyforge-scribe:CAP-38
+provenance: ''
+id: SCRIBE-CAP-38

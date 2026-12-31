@@ -1,0 +1,10 @@
+handle: one governed surface
+marker: (shipped 2026-10-25)
+cited_as:
+- spec-pyforge-marshal CAP-21
+- spec-pyforge-marshal:CAP-21
+- pyforge-marshal:CAP-21
+- spec-agent-tool-surface CAP-1
+ledger: pyforge-marshal:CAP-21
+provenance: spec-agent-tool-surface CAP-1
+id: MARSHL-CAP-21

@@ -1,0 +1,10 @@
+handle: isolated mcp-host env
+marker: (shipped 2026-08-27)
+cited_as:
+- spec-pyforge-steward CAP-68
+- spec-pyforge-steward:CAP-68
+- pyforge-steward:CAP-68
+- spec-mcp-era-isolation CAP-2
+ledger: pyforge-steward:CAP-68
+provenance: spec-mcp-era-isolation CAP-2
+id: STEWRD-CAP-68

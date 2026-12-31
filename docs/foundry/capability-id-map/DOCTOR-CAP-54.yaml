@@ -1,0 +1,11 @@
+handle: a new Doctor source flags a leftover-shelf file that is neither mapped, routed
+  nor archived
+marker: (shipped 2026-09-19)
+cited_as:
+- spec-pyforge-doctor CAP-54
+- spec-pyforge-doctor:CAP-54
+- pyforge-doctor:CAP-54
+- spec-docs-shelf-alignment CAP-7
+ledger: pyforge-doctor:CAP-54
+provenance: spec-docs-shelf-alignment CAP-7
+id: DOCTOR-CAP-54

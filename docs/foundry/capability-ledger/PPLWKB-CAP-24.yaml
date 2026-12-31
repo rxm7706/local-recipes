@@ -1,0 +1,10 @@
+id: PPLWKB-CAP-24
+spec: pyforge-pipeline-workbench
+station: pyforge-steward
+heading: WHERE a project asks for approval, the service shall hold each run until
+  a person approves it. (E09, INV-10)
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: A-only
+expiry: flip
+note: not built yet; its code is to stand here in one movable folder until the root
+  of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)

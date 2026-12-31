@@ -1,0 +1,9 @@
+handle: landing with a durable paper trail
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-4
+- spec-pyforge-marshal:CAP-4
+- pyforge-marshal:CAP-4
+ledger: pyforge-marshal:CAP-4
+provenance: spec-pyforge-marshal CAP-4
+id: MARSHL-CAP-4

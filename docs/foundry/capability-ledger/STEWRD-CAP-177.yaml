@@ -1,0 +1,8 @@
+id: STEWRD-CAP-177
+spec: pyforge-steward
+station: pyforge-steward
+heading: nebi-pack, then the data-science pack, install from the same config as ArgoCD
+  Applications on the cluster CAP-176 brings up
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: A-only
+expiry: steward:121.5

@@ -1,0 +1,8 @@
+id: ATLAS-CAP-70
+spec: pyforge-atlas
+station: pyforge-atlas
+heading: kedro-skills guidance is adopted only after an audit against the architecture
+  invariants
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
+mode: rebuild
+state: planned

@@ -1,0 +1,7 @@
+id: STEWRD-CAP-96
+spec: pyforge-steward
+station: pyforge-steward
+heading: Local-dev object storage is pixi-provisioned
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: A-only
+expiry: steward:121.5

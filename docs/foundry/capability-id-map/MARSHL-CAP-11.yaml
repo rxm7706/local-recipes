@@ -1,0 +1,9 @@
+handle: managed-region upgrades
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-11
+- spec-pyforge-marshal:CAP-11
+- pyforge-marshal:CAP-11
+ledger: pyforge-marshal:CAP-11
+provenance: spec-pyforge-marshal CAP-11
+id: MARSHL-CAP-11

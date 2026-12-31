@@ -1,0 +1,10 @@
+handle: IF an upgrade fails, THEN the installer shall leave the earlier version running
+  with its data. (E21)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-pipeline-workbench CAP-17
+- spec-pyforge-pipeline-workbench:CAP-17
+- pyforge-pipeline-workbench:CAP-17
+ledger: pyforge-pipeline-workbench:CAP-17
+provenance: ''
+id: PPLWKB-CAP-17

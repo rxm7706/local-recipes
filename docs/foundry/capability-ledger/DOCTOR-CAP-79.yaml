@@ -1,0 +1,7 @@
+id: DOCTOR-CAP-79
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: '`ledger-direction` reads the station''s rekey map'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

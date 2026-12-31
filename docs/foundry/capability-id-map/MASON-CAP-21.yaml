@@ -1,0 +1,10 @@
+handle: the generated catalog
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-mason CAP-21
+- spec-pyforge-mason:CAP-21
+- pyforge-mason:CAP-21
+- spec-machine-checked-recipe-knowledge CAP-1
+ledger: pyforge-mason:CAP-21
+provenance: spec-machine-checked-recipe-knowledge CAP-1
+id: MASON-CAP-21

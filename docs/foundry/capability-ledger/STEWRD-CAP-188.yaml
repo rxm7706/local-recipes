@@ -1,0 +1,9 @@
+id: STEWRD-CAP-188
+spec: pyforge-steward
+station: pyforge-steward
+heading: the recipe factory runs in one slim environment, `cfe`
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: A-only
+expiry: mason:39.2
+note: runs through conda-forge-expert (modes.md rule 6); expiry anchored on mason
+  Story 39.2 (blocked)

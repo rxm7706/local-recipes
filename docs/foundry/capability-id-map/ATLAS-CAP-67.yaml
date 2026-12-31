@@ -1,0 +1,10 @@
+handle: the OT identity sources fill on opt-in
+marker: '(shipped 2026-10-21; amended 2026-11-01 by the EGM fleet audit: the `identity_source`
+  values and the rows a public run gives are named)'
+cited_as:
+- spec-pyforge-atlas CAP-67
+- spec-pyforge-atlas:CAP-67
+- pyforge-atlas:CAP-67
+ledger: pyforge-atlas:CAP-67
+provenance: spec-pyforge-atlas CAP-67
+id: ATLAS-CAP-67

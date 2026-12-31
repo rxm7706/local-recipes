@@ -1,0 +1,11 @@
+handle: The product shall prove every user journey by automated acceptance scenarios,
+  admit every manifest under restricted-v2 and refuse any overlay that breaks its
+  contract. (E02)
+marker: (ready 2026-12-28)
+cited_as:
+- spec-pyforge-governed-analytics CAP-2
+- spec-pyforge-governed-analytics:CAP-2
+- pyforge-governed-analytics:CAP-2
+ledger: pyforge-governed-analytics:CAP-2
+provenance: ''
+id: GOVANL-CAP-2

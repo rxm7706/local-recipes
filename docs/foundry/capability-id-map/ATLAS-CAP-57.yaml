@@ -1,0 +1,10 @@
+handle: downstream handoff
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-atlas CAP-57
+- spec-pyforge-atlas:CAP-57
+- pyforge-atlas:CAP-57
+- spec-upstream-discovery CAP-5
+ledger: pyforge-atlas:CAP-57
+provenance: spec-upstream-discovery CAP-5
+id: ATLAS-CAP-57

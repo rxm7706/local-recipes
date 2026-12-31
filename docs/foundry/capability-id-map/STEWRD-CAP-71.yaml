@@ -1,0 +1,10 @@
+handle: stdio wrap of a FastMCP 3 child
+marker: (shipped 2026-08-26)
+cited_as:
+- spec-pyforge-steward CAP-71
+- spec-pyforge-steward:CAP-71
+- pyforge-steward:CAP-71
+- spec-mcp-factory-stdio-translator CAP-1
+ledger: pyforge-steward:CAP-71
+provenance: spec-mcp-factory-stdio-translator CAP-1
+id: STEWRD-CAP-71

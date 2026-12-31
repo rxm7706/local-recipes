@@ -1,0 +1,11 @@
+handle: Give the general-facing docs layer a discoverable Tutorials/Getting-Started
+  path and How-to Guides path
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-doctor CAP-64
+- spec-pyforge-doctor:CAP-64
+- pyforge-doctor:CAP-64
+- spec-general-docs-consistency CAP-5
+ledger: pyforge-doctor:CAP-64
+provenance: spec-general-docs-consistency CAP-5
+id: DOCTOR-CAP-64

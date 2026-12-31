@@ -1,0 +1,10 @@
+handle: Observability
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-200
+- spec-pyforge-marshal:CAP-200
+- pyforge-marshal:CAP-200
+- spec-marshal-verify-fail-terminalization CAP-3
+ledger: pyforge-marshal:CAP-200
+provenance: spec-marshal-verify-fail-terminalization CAP-3
+id: MARSHL-CAP-200

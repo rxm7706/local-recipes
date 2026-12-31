@@ -1,0 +1,10 @@
+handle: environment-scoped lockfile extraction
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-warden CAP-18
+- spec-pyforge-warden:CAP-18
+- pyforge-warden:CAP-18
+- spec-golden-path-conda-blind-spot CAP-1
+ledger: pyforge-warden:CAP-18
+provenance: spec-golden-path-conda-blind-spot CAP-1
+id: WARDEN-CAP-18

@@ -1,0 +1,10 @@
+handle: a loop-home refresh sends its proven fast-forward past the pre-push preflight,
+  journaled
+marker: (shipped 2026-10-26; amended 2026-09-27, Story 57.1 review 2)
+cited_as:
+- spec-pyforge-marshal CAP-267
+- spec-pyforge-marshal:CAP-267
+- pyforge-marshal:CAP-267
+ledger: pyforge-marshal:CAP-267
+provenance: spec-pyforge-marshal CAP-267
+id: MARSHL-CAP-267

@@ -1,0 +1,9 @@
+handle: A developer starts, stops, and inspects the full
+marker: '(retired 2026-11-10: never built)'
+cited_as:
+- spec-pyforge-atlas CAP-26
+- spec-pyforge-atlas:CAP-26
+- pyforge-atlas:CAP-26
+ledger: pyforge-atlas:CAP-26
+provenance: spec-pyforge-atlas CAP-26
+id: ATLAS-CAP-26

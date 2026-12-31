@@ -1,0 +1,9 @@
+handle: Doctor shall narrow its docs checks and run fleet-wide checks after the merge.
+marker: (ready 2026-12-29)
+cited_as:
+- spec-pyforge-doctor CAP-122
+- spec-pyforge-doctor:CAP-122
+- pyforge-doctor:CAP-122
+ledger: pyforge-doctor:CAP-122
+provenance: ''
+id: DOCTOR-CAP-122

@@ -1,0 +1,11 @@
+handle: a seam-side detector recognizes the baseline-drift signature from bmad-loop
+  feeds
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-50
+- spec-pyforge-marshal:CAP-50
+- pyforge-marshal:CAP-50
+- spec-bmad-loop-baseline-drift CAP-1
+ledger: pyforge-marshal:CAP-50
+provenance: spec-bmad-loop-baseline-drift CAP-1
+id: MARSHL-CAP-50

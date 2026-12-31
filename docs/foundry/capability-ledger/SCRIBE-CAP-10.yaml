@@ -1,0 +1,7 @@
+id: SCRIBE-CAP-10
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: Compile each in-flight story spec as one `kind=doc` node
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: rebuild
+state: planned

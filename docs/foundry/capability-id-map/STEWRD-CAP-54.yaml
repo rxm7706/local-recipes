@@ -1,0 +1,10 @@
+handle: A declared validation strategy per run
+marker: (shipped 2026-09-13)
+cited_as:
+- spec-pyforge-steward CAP-54
+- spec-pyforge-steward:CAP-54
+- pyforge-steward:CAP-54
+- spec-intelligence-hub CAP-3
+ledger: pyforge-steward:CAP-54
+provenance: spec-intelligence-hub CAP-3
+id: STEWRD-CAP-54

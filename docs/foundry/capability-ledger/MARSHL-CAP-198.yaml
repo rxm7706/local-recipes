@@ -1,0 +1,7 @@
+id: MARSHL-CAP-198
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: Verify-refusal terminalization (supervisor)
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

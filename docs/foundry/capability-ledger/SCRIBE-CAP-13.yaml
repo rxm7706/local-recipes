@@ -1,0 +1,7 @@
+id: SCRIBE-CAP-13
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: Named contract surfaces join the compile as `kind=doc`
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: rebuild
+state: planned

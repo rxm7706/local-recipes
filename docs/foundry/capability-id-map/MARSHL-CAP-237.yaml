@@ -1,0 +1,10 @@
+handle: every standing finding is dispositioned, never carried
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-237
+- spec-pyforge-marshal:CAP-237
+- pyforge-marshal:CAP-237
+- spec-surface-drift-reconciliation CAP-3
+ledger: pyforge-marshal:CAP-237
+provenance: spec-surface-drift-reconciliation CAP-3
+id: MARSHL-CAP-237

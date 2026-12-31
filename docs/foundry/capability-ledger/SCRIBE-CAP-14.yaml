@@ -1,0 +1,7 @@
+id: SCRIBE-CAP-14
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: Default `scribe recall` (and `answer()`) excludes `kind=code`
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: rebuild
+state: planned

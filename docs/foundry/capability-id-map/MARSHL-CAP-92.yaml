@@ -1,0 +1,10 @@
+handle: branch retirement, patch-id verified against main
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-92
+- spec-pyforge-marshal:CAP-92
+- pyforge-marshal:CAP-92
+- spec-durable-runs CAP-6
+ledger: pyforge-marshal:CAP-92
+provenance: spec-durable-runs CAP-6
+id: MARSHL-CAP-92

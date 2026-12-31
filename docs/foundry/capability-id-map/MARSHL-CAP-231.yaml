@@ -1,0 +1,10 @@
+id: MARSHL-CAP-231
+handle: the check is real, never approximated
+marker: (shipped 2026-08-23)
+ledger: pyforge-marshal:CAP-231
+cited_as:
+- spec-pyforge-marshal CAP-231
+- spec-pyforge-marshal:CAP-231
+- pyforge-marshal:CAP-231
+- spec-sprint-status-auto-promote CAP-3
+provenance: spec-sprint-status-auto-promote CAP-3

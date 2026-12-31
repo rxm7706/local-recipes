@@ -1,0 +1,10 @@
+handle: incremental derived context
+marker: (shipped 2026-09-10; amended 2026-12-06, Epic 139)
+cited_as:
+- spec-pyforge-marshal CAP-178
+- spec-pyforge-marshal:CAP-178
+- pyforge-marshal:CAP-178
+- spec-marshal-token-economy CAP-5
+ledger: pyforge-marshal:CAP-178
+provenance: spec-marshal-token-economy CAP-5
+id: MARSHL-CAP-178

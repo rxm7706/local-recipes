@@ -1,0 +1,10 @@
+handle: outbound slice gate
+marker: (shipped 2026-09-15)
+cited_as:
+- spec-pyforge-steward CAP-142
+- spec-pyforge-steward:CAP-142
+- pyforge-steward:CAP-142
+- spec-work-passports-dated-extracts CAP-4
+ledger: pyforge-steward:CAP-142
+provenance: spec-work-passports-dated-extracts CAP-4
+id: STEWRD-CAP-142

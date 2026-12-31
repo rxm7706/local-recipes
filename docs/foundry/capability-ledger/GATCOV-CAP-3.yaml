@@ -1,0 +1,7 @@
+id: GATCOV-CAP-3
+spec: coverage-gate-independence
+station: governance
+heading: the class is caught structurally, not by investigation
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
+mode: rebuild
+state: planned

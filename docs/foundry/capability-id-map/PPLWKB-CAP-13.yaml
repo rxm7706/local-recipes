@@ -1,0 +1,10 @@
+handle: WHILE a run goes on, the console shall show each node's state on the graph
+  beside the log. (E02)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-pipeline-workbench CAP-13
+- spec-pyforge-pipeline-workbench:CAP-13
+- pyforge-pipeline-workbench:CAP-13
+ledger: pyforge-pipeline-workbench:CAP-13
+provenance: ''
+id: PPLWKB-CAP-13

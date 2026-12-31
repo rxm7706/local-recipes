@@ -1,0 +1,10 @@
+handle: WHEN a paragraph under a dated fold heading is verbatim in its archive, Doctor's
+  status-body-consistency source shall skip it.
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-pyforge-doctor CAP-109
+- spec-pyforge-doctor:CAP-109
+- pyforge-doctor:CAP-109
+ledger: pyforge-doctor:CAP-109
+provenance: ''
+id: DOCTOR-CAP-109

@@ -1,0 +1,10 @@
+id: PPLWKB-CAP-3
+spec: pyforge-pipeline-workbench
+station: pyforge-steward
+heading: IF a caller holds no grant on a project, THEN the service shall refuse every
+  act by every way in. (E22, INV-7, INV-8)
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: A-only
+expiry: flip
+note: not built yet; its code is to stand here in one movable folder until the root
+  of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)

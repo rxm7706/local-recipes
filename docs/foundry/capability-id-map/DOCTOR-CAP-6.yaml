@@ -1,0 +1,10 @@
+handle: An operator can see the fleet's health condition as a tracked, at-a-glance
+  surface
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-doctor CAP-6
+- spec-pyforge-doctor:CAP-6
+- pyforge-doctor:CAP-6
+ledger: pyforge-doctor:CAP-6
+provenance: spec-pyforge-doctor CAP-6
+id: DOCTOR-CAP-6

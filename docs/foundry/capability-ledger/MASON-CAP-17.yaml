@@ -1,0 +1,6 @@
+id: MASON-CAP-17
+spec: pyforge-mason
+station: pyforge-mason
+heading: 'campaign state: the sequence survives sessions'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
+mode: retire

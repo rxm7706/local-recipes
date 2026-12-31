@@ -1,0 +1,10 @@
+handle: WHEN a requirement line is about to be written, the Product Owner shall run
+  Doctor's specification linter on the initiative ticket first.
+marker: (shipped 2026-12-28)
+cited_as:
+- spec-pyforge-doctor CAP-120
+- spec-pyforge-doctor:CAP-120
+- pyforge-doctor:CAP-120
+ledger: pyforge-doctor:CAP-120
+provenance: ''
+id: DOCTOR-CAP-120

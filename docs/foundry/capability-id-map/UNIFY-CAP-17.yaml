@@ -1,0 +1,9 @@
+handle: Run state is a service, not a local filesystem read.
+marker: ''
+cited_as:
+- spec-pyforge-unifying-strategy CAP-17
+- spec-pyforge-unifying-strategy:CAP-17
+- pyforge-unifying-strategy:CAP-17
+ledger: pyforge-unifying-strategy:CAP-17
+provenance: ''
+id: UNIFY-CAP-17

@@ -1,0 +1,7 @@
+id: MARSHL-CAP-212
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: a backlog story landed outside bmad-loop is recognized from git
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

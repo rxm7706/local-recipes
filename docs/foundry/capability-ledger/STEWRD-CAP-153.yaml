@@ -1,0 +1,8 @@
+id: STEWRD-CAP-153
+spec: pyforge-steward
+station: pyforge-steward
+heading: lint and types gate the ten `pyforge-*` packages, locally and on the runners
+  alike
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned

@@ -1,0 +1,7 @@
+id: MASON-CAP-5
+spec: pyforge-mason
+station: pyforge-mason
+heading: the CLI shell and output contract
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
+mode: rebuild
+state: planned

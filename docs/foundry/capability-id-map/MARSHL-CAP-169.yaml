@@ -1,0 +1,10 @@
+handle: after harness exit, at most one follow-up review, then land
+marker: (shipped 2026-10-26; amended 2026-12-06, Epic 139)
+cited_as:
+- spec-pyforge-marshal CAP-169
+- spec-pyforge-marshal:CAP-169
+- pyforge-marshal:CAP-169
+- spec-marshal-single-story-dispatch CAP-11
+ledger: pyforge-marshal:CAP-169
+provenance: spec-marshal-single-story-dispatch CAP-11
+id: MARSHL-CAP-169

@@ -1,0 +1,10 @@
+id: PPLWKB-CAP-15
+spec: pyforge-pipeline-workbench
+station: pyforge-steward
+heading: WHERE a project owner has saved a secret, the run engine shall give it to
+  that project's runs alone, masked in every log. (E20, INV-12)
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: A-only
+expiry: flip
+note: not built yet; its code is to stand here in one movable folder until the root
+  of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)

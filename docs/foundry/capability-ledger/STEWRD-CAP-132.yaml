@@ -1,0 +1,7 @@
+id: STEWRD-CAP-132
+spec: pyforge-steward
+station: pyforge-steward
+heading: the Spec ladder is declared
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned

@@ -1,0 +1,15 @@
+handle: dispatch asks the challenger whether a story spec is ready before the dev
+  session starts
+marker: (shipped 2026-11-05)
+cited_as:
+- spec-pyforge-marshal CAP-300
+- spec-pyforge-marshal:CAP-300
+- pyforge-marshal:CAP-300
+ledger: pyforge-marshal:CAP-300
+provenance: 'Dream entry 2026-11-01; operator answer 2026-11-01 (4) report only in
+  v1; EGM audit finding MAR-M-Z4 (re-derived 2026-11-01, Story 113.8); EGM audit findings
+  MAR-M-D3, MAR-M-C4 (re-derived 2026-11-01, Story 113.11); EGM audit findings MAR-M-C1,
+  MAR-M-D4 (re-derived 2026-11-01, Story 113.7); EGM audit finding MAR-M-D6 and the
+  operator''s ruling of 2026-11-01 on the stage ceilings (re-derived 2026-11-01, Story
+  113.14: the bounded wait)'
+id: MARSHL-CAP-300

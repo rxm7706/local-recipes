@@ -1,0 +1,10 @@
+handle: every authoritative source agrees on what Doctor is and what Herald owns
+marker: '(retired 2026-11-10: closed one-time campaign)'
+cited_as:
+- spec-pyforge-doctor CAP-60
+- spec-pyforge-doctor:CAP-60
+- pyforge-doctor:CAP-60
+- spec-general-docs-consistency CAP-1
+ledger: pyforge-doctor:CAP-60
+provenance: spec-general-docs-consistency CAP-1
+id: DOCTOR-CAP-60

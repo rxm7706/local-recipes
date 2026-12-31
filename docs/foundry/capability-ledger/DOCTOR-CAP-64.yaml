@@ -1,0 +1,8 @@
+id: DOCTOR-CAP-64
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: Give the general-facing docs layer a discoverable Tutorials/Getting-Started
+  path and How-to Guides path
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

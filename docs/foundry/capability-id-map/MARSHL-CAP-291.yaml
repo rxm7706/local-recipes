@@ -1,0 +1,11 @@
+handle: a recall miss or failure injects nothing
+marker: (shipped 2026-10-26; the empty miss is Story 47.4's, recorded per run with
+  Story 93.1)
+cited_as:
+- spec-pyforge-marshal CAP-291
+- spec-pyforge-marshal:CAP-291
+- pyforge-marshal:CAP-291
+- spec-marshal-recall-in-the-loop CAP-4
+ledger: pyforge-marshal:CAP-291
+provenance: spec-marshal-recall-in-the-loop CAP-4
+id: MARSHL-CAP-291

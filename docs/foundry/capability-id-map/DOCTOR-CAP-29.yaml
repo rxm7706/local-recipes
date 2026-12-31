@@ -1,0 +1,11 @@
+handle: evidence-grounded verdict recording, four verdicts
+marker: (shipped 2026-10-03; amended 2026-11-29, Epic 77; amended 2026-11-30, Epic
+  78)
+cited_as:
+- spec-pyforge-doctor CAP-29
+- spec-pyforge-doctor:CAP-29
+- pyforge-doctor:CAP-29
+- spec-deferred-work-resolution-sweep CAP-4
+ledger: pyforge-doctor:CAP-29
+provenance: spec-deferred-work-resolution-sweep CAP-4
+id: DOCTOR-CAP-29

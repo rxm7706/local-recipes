@@ -1,0 +1,10 @@
+handle: One environment, factory-sourced, 3.14-bound
+marker: (shipped 2026-09-12)
+cited_as:
+- spec-pyforge-steward CAP-102
+- spec-pyforge-steward:CAP-102
+- pyforge-steward:CAP-102
+- spec-python-agent-platform CAP-5
+ledger: pyforge-steward:CAP-102
+provenance: spec-python-agent-platform CAP-5
+id: STEWRD-CAP-102

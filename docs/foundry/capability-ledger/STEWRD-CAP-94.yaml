@@ -1,0 +1,7 @@
+id: STEWRD-CAP-94
+spec: pyforge-steward
+station: pyforge-steward
+heading: object storage is consumed through an S3 client, never a server pyforge deploys
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: A-only
+expiry: steward:121.5

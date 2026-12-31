@@ -1,0 +1,10 @@
+handle: live collectors for boards we already own
+marker: (shipped 2026-09-15)
+cited_as:
+- spec-pyforge-steward CAP-144
+- spec-pyforge-steward:CAP-144
+- pyforge-steward:CAP-144
+- spec-work-passports-dated-extracts CAP-6
+ledger: pyforge-steward:CAP-144
+provenance: spec-work-passports-dated-extracts CAP-6
+id: STEWRD-CAP-144

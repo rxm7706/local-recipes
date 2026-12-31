@@ -1,0 +1,9 @@
+handle: Design-Code-Bridge Framework.
+marker: '(retired 2026-11-28: standalone Claude Design closes 2026-12-14)'
+cited_as:
+- spec-pyforge-herald CAP-4
+- spec-pyforge-herald:CAP-4
+- pyforge-herald:CAP-4
+ledger: pyforge-herald:CAP-4
+provenance: spec-pyforge-herald HER-4
+id: HERALD-CAP-4

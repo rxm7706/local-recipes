@@ -1,0 +1,10 @@
+handle: ambient, non-gating surface
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-doctor CAP-15
+- spec-pyforge-doctor:CAP-15
+- pyforge-doctor:CAP-15
+- spec-bmad-method-version-drift CAP-3
+ledger: pyforge-doctor:CAP-15
+provenance: spec-bmad-method-version-drift CAP-3
+id: DOCTOR-CAP-15

@@ -1,0 +1,7 @@
+id: ATLAS-CAP-39
+spec: pyforge-atlas
+station: pyforge-atlas
+heading: Quartet consumes Atlas exports (thin orchestration)
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
+mode: rebuild
+state: planned

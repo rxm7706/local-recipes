@@ -1,0 +1,10 @@
+handle: The host renders from the accelerator shape
+marker: (shipped 2026-09-12)
+cited_as:
+- spec-pyforge-steward CAP-98
+- spec-pyforge-steward:CAP-98
+- pyforge-steward:CAP-98
+- spec-python-agent-platform CAP-1
+ledger: pyforge-steward:CAP-98
+provenance: spec-python-agent-platform CAP-1
+id: STEWRD-CAP-98

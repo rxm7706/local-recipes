@@ -1,0 +1,7 @@
+id: GLDCHR-CAP-3
+spec: pyforge-charter
+station: governance
+heading: constants have exactly one home, and every reader reads it
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
+mode: rebuild
+state: planned

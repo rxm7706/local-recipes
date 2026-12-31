@@ -1,0 +1,11 @@
+id: DOCTOR-CAP-104
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: every Doctor source reads the planning store through one adapter, and a retired
+  planning path in Doctor's code is named
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: B-only
+note: built 2026-12-17 by Stories 83.1, 83.12, 83.15 and 83.17 (done on the execution
+  branch), so modes.md rule 10 replaces rule 7 in the landing change; the retired-path
+  guard's baseline keeps the two smoke-feed rows marshal Story 139.24 retires (operator
+  ruling (cu))

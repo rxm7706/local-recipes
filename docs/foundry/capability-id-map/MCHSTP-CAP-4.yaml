@@ -1,0 +1,10 @@
+handle: The product shall make bash the default shell and let people and programs
+  find the same four programs first on each system. (E04)
+marker: (ready 2026-12-27)
+cited_as:
+- spec-pyforge-machine-setup CAP-4
+- spec-pyforge-machine-setup:CAP-4
+- pyforge-machine-setup:CAP-4
+ledger: pyforge-machine-setup:CAP-4
+provenance: ''
+id: MCHSTP-CAP-4

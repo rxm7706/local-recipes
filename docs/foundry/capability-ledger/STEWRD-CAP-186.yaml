@@ -1,0 +1,8 @@
+id: STEWRD-CAP-186
+spec: pyforge-steward
+station: pyforge-steward
+heading: a fixed row's test is proved to fail without its fix
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned
+defaulted: '2026-11-30'

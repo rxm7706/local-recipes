@@ -1,0 +1,10 @@
+handle: WHEN the operator asks, Scribe shall ask a pack's questions with and without
+  the pack and record the difference.
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-scribe CAP-50
+- spec-pyforge-scribe:CAP-50
+- pyforge-scribe:CAP-50
+ledger: pyforge-scribe:CAP-50
+provenance: ''
+id: SCRIBE-CAP-50

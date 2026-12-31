@@ -1,0 +1,10 @@
+handle: Case-list join.
+marker: (shipped 2026-09-13, Story 55.3)
+cited_as:
+- spec-foundry-capability-ledger CAP-3
+- spec-foundry-capability-ledger:CAP-3
+- foundry-capability-ledger:CAP-3
+- fcl:CAP-3
+ledger: fcl:CAP-3
+provenance: ''
+id: CAPBLT-CAP-3

@@ -1,0 +1,10 @@
+handle: bmad-loop 0.11.1 parity, durable
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-43
+- spec-pyforge-marshal:CAP-43
+- pyforge-marshal:CAP-43
+- spec-bmad-611-era-alignment CAP-11
+ledger: pyforge-marshal:CAP-43
+provenance: spec-bmad-611-era-alignment CAP-11
+id: MARSHL-CAP-43

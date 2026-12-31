@@ -1,0 +1,10 @@
+handle: landing policy surface
+marker: (shipped 2026-11-11)
+cited_as:
+- spec-pyforge-marshal CAP-208
+- spec-pyforge-marshal:CAP-208
+- pyforge-marshal:CAP-208
+- spec-pr-lifecycle CAP-1
+ledger: pyforge-marshal:CAP-208
+provenance: spec-pr-lifecycle CAP-1
+id: MARSHL-CAP-208

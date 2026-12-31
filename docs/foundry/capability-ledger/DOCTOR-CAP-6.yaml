@@ -1,0 +1,8 @@
+id: DOCTOR-CAP-6
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: An operator can see the fleet's health condition as a tracked, at-a-glance
+  surface
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

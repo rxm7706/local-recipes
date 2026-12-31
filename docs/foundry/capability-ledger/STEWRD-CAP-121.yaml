@@ -1,0 +1,7 @@
+id: STEWRD-CAP-121
+spec: pyforge-steward
+station: pyforge-steward
+heading: Claude-skill source slot (SKU B)
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned

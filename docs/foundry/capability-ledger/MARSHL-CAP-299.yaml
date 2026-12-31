@@ -1,0 +1,8 @@
+id: MARSHL-CAP-299
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: the `[challenge]` policy block is the one configuration of the challenger,
+  and absent means off
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

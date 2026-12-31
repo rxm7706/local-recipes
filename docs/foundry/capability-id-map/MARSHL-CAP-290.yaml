@@ -1,0 +1,11 @@
+handle: the recall injection is its own [context] layer
+marker: (shipped 2026-10-26; the gate is Story 47.3's, reaching live sessions with
+  Story 93.1)
+cited_as:
+- spec-pyforge-marshal CAP-290
+- spec-pyforge-marshal:CAP-290
+- pyforge-marshal:CAP-290
+- spec-marshal-recall-in-the-loop CAP-3
+ledger: pyforge-marshal:CAP-290
+provenance: spec-marshal-recall-in-the-loop CAP-3
+id: MARSHL-CAP-290

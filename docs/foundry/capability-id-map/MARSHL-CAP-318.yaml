@@ -1,0 +1,10 @@
+handle: Marshal shall land parallel branches without manual conflict repair and leave
+  main green after the done mark
+marker: (ready 2026-12-29)
+cited_as:
+- spec-pyforge-marshal CAP-318
+- spec-pyforge-marshal:CAP-318
+- pyforge-marshal:CAP-318
+ledger: pyforge-marshal:CAP-318
+provenance: ''
+id: MARSHL-CAP-318

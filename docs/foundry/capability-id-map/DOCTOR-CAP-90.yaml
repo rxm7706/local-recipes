@@ -1,0 +1,9 @@
+handle: one registry orders the whole Pages site
+marker: (shipped 2026-10-15)
+cited_as:
+- spec-pyforge-doctor CAP-90
+- spec-pyforge-doctor:CAP-90
+- pyforge-doctor:CAP-90
+ledger: pyforge-doctor:CAP-90
+provenance: ''
+id: DOCTOR-CAP-90

@@ -1,0 +1,9 @@
+handle: '`mason environment`: dependency binding'
+marker: (shipped 2026-09-11)
+cited_as:
+- spec-pyforge-mason CAP-4
+- spec-pyforge-mason:CAP-4
+- pyforge-mason:CAP-4
+ledger: pyforge-mason:CAP-4
+provenance: spec-pyforge-mason CAP-4
+id: MASON-CAP-4

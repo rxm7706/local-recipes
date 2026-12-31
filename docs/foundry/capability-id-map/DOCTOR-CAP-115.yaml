@@ -1,0 +1,10 @@
+handle: Doctor shall read a Story's status from its result file wherever it reads
+  one from a plan.
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-pyforge-doctor CAP-115
+- spec-pyforge-doctor:CAP-115
+- pyforge-doctor:CAP-115
+ledger: pyforge-doctor:CAP-115
+provenance: ''
+id: DOCTOR-CAP-115

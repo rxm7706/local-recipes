@@ -1,0 +1,10 @@
+handle: WHEN a person leaves a group at the identity provider, the service shall withdraw
+  the matching access with no act in the product. (E05)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-pipeline-workbench CAP-19
+- spec-pyforge-pipeline-workbench:CAP-19
+- pyforge-pipeline-workbench:CAP-19
+ledger: pyforge-pipeline-workbench:CAP-19
+provenance: ''
+id: PPLWKB-CAP-19

@@ -1,0 +1,8 @@
+id: MASON-CAP-32
+spec: pyforge-mason
+station: pyforge-mason
+heading: Twelve recipes lose conda-recipe-manager's leaked sentinel key, and CFE's
+  validation refuses the next one
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
+mode: A-only
+expiry: mason:39.2

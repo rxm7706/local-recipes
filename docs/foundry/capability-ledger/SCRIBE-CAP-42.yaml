@@ -1,0 +1,10 @@
+id: SCRIBE-CAP-42
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: Scribe shall render the team-memory index into each harness's always-on instruction
+  surface, a parity test holding every copy to its source
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: rebuild
+state: planned
+note: built 2026-12-19 by scribe Story 46.4 (done), on operator rulings (ek) to (eu);
+  modes.md rule 10

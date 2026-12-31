@@ -1,0 +1,10 @@
+handle: WHEN a repository runs the product's first command, the product shall write
+  a config and, for a named tool, a draft pack. (E01)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-knowledge-packs CAP-1
+- spec-pyforge-knowledge-packs:CAP-1
+- pyforge-knowledge-packs:CAP-1
+ledger: pyforge-knowledge-packs:CAP-1
+provenance: ''
+id: KNWPCK-CAP-1

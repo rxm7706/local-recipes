@@ -1,0 +1,19 @@
+handle: every session reads one derived picture of the BMAD estate
+marker: '(shipped 2026-11-01; minted 2026-09-29; Dream § 2026-09-29 *Every session
+  knows the BMAD estate it stands on*; amended 2026-11-01 by the EGM fleet audit and
+  Story 25.2: drift is a per-section digest, the check and the write are byte-stable,
+  the detector is named, no hand-typed count; amended 2026-11-05 by the EGM audit,
+  SCR-M-F1, SCR-M-F4: the skill glob is git-listed and not ignored, and the governance-currency
+  clause is dropped; amended 2026-11-11, Story 31.2: its three flags and A''s tree;
+  amended 2026-12-06 for the move to BMAD v7: the installed estate is read from the
+  skills lock and the module records, a clause met when Story 44.3 lands; amended
+  2026-12-07 on the operator''s rulings (y), (z) and (bd) of that day: the skills
+  are read from the one real tree, and a skill outside the lock is shown as what the
+  tree makes it)'
+cited_as:
+- spec-pyforge-scribe CAP-32
+- spec-pyforge-scribe:CAP-32
+- pyforge-scribe:CAP-32
+ledger: pyforge-scribe:CAP-32
+provenance: spec-pyforge-scribe CAP-32
+id: SCRIBE-CAP-32

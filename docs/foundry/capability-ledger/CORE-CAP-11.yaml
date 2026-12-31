@@ -1,0 +1,7 @@
+id: CORE-CAP-11
+spec: pyforge-core
+station: pyforge-marshal
+heading: the front door names the environment a roster station runs in
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

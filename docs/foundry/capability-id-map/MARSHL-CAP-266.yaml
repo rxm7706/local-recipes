@@ -1,0 +1,10 @@
+handle: a landing refusal whose story has since landed is reported as superseded,
+  never as work owed
+marker: (shipped 2026-09-27; amended 2026-09-27, Story 56.1 review 1)
+cited_as:
+- spec-pyforge-marshal CAP-266
+- spec-pyforge-marshal:CAP-266
+- pyforge-marshal:CAP-266
+ledger: pyforge-marshal:CAP-266
+provenance: spec-pyforge-marshal CAP-266
+id: MARSHL-CAP-266

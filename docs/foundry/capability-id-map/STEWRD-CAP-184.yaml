@@ -1,0 +1,12 @@
+handle: one declaration names every exit-code domain, and each verdict module reads
+  it
+marker: '(shipped 2026-11-25; amended 2026-11-26: five more domains, Epic 142; operator
+  ruling 2026-11-25, "Unify for real"; works with spec-pyforge-core:CAP-3 and CAP-137)'
+cited_as:
+- spec-pyforge-steward CAP-184
+- spec-pyforge-steward:CAP-184
+- pyforge-steward:CAP-184
+- spec-vocabulary-one-name-one-job CAP-2
+ledger: pyforge-steward:CAP-184
+provenance: spec-vocabulary-one-name-one-job CAP-2, its exit-code half
+id: STEWRD-CAP-184

@@ -1,0 +1,10 @@
+handle: fleet-wide staleness detection
+marker: (shipped 2026-10-25)
+cited_as:
+- spec-pyforge-marshal CAP-132
+- spec-pyforge-marshal:CAP-132
+- pyforge-marshal:CAP-132
+- spec-loop-home-fleet-refresh CAP-1
+ledger: pyforge-marshal:CAP-132
+provenance: spec-loop-home-fleet-refresh CAP-1
+id: MARSHL-CAP-132

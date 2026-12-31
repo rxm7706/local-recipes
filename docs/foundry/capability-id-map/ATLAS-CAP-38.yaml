@@ -1,0 +1,10 @@
+handle: Identity join in `upstream_discovery` (Phase D)
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-atlas CAP-38
+- spec-pyforge-atlas:CAP-38
+- pyforge-atlas:CAP-38
+- spec-atlas-kedro-catalog-expansion CAP-3
+ledger: pyforge-atlas:CAP-38
+provenance: spec-atlas-kedro-catalog-expansion CAP-3
+id: ATLAS-CAP-38

@@ -1,0 +1,10 @@
+handle: LLM provider abstraction and tiering
+marker: '(retired 2026-11-10: never built)'
+cited_as:
+- spec-pyforge-mason CAP-10
+- spec-pyforge-mason:CAP-10
+- pyforge-mason:CAP-10
+- spec-presenton-pixi-image CAP-3
+ledger: pyforge-mason:CAP-10
+provenance: spec-presenton-pixi-image CAP-3
+id: MASON-CAP-10

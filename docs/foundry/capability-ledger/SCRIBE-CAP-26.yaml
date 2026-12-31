@@ -1,0 +1,7 @@
+id: SCRIBE-CAP-26
+spec: pyforge-scribe
+station: pyforge-scribe
+heading: The compiled store remembers when it was built
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+mode: rebuild
+state: planned

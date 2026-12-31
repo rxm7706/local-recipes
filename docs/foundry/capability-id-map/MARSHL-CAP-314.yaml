@@ -1,0 +1,10 @@
+handle: Marshal shall read a build's status, blocked reason and review verdict from
+  the keys and headings a v7.3.0 result file carries
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-pyforge-marshal CAP-314
+- spec-pyforge-marshal:CAP-314
+- pyforge-marshal:CAP-314
+ledger: pyforge-marshal:CAP-314
+provenance: ''
+id: MARSHL-CAP-314

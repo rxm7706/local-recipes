@@ -1,0 +1,9 @@
+handle: 'The station fold procedure: a rebase, one PR per station.'
+marker: ''
+cited_as:
+- spec-one-chain-per-station CAP-3
+- spec-one-chain-per-station:CAP-3
+- one-chain-per-station:CAP-3
+ledger: one-chain-per-station:CAP-3
+provenance: ''
+id: CHNSTN-CAP-3

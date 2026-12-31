@@ -1,0 +1,10 @@
+handle: add, switch, and archive sources
+marker: (shipped 2026-09-15)
+cited_as:
+- spec-pyforge-steward CAP-45
+- spec-pyforge-steward:CAP-45
+- pyforge-steward:CAP-45
+- spec-build-league-scorecard CAP-2
+ledger: pyforge-steward:CAP-45
+provenance: spec-build-league-scorecard CAP-2
+id: STEWRD-CAP-45

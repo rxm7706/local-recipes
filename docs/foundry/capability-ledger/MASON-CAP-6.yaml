@@ -1,0 +1,7 @@
+id: MASON-CAP-6
+spec: pyforge-mason
+station: pyforge-mason
+heading: distribution
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
+mode: rebuild
+state: planned

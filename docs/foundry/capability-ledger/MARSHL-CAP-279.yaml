@@ -1,0 +1,8 @@
+id: MARSHL-CAP-279
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: '`marshal seed check` judges the paths the manifest means, never its unrendered
+  placeholders'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

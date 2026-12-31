@@ -1,0 +1,11 @@
+handle: 'Mason ships three sockets: the build-engine hook, the air-gap distribution
+  contract and the boot re-index'
+marker: (shipped 2026-08-25)
+cited_as:
+- spec-pyforge-mason CAP-37
+- spec-pyforge-mason:CAP-37
+- pyforge-mason:CAP-37
+ledger: pyforge-mason:CAP-37
+provenance: Dream 2026-11-10, the cutover readiness audit; Stories 9.2, 10.1 and steward
+  Story 25.4
+id: MASON-CAP-37

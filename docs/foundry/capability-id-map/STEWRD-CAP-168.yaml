@@ -1,0 +1,12 @@
+handle: the Pages deploy workflow is steward's duct
+marker: (shipped 2026-10-15; extends CAP-2, CAP-166; works with CAP-159; reads `spec-pyforge-herald:CAP-52`,
+  `spec-pyforge-herald:CAP-56`)
+cited_as:
+- spec-pyforge-steward CAP-168
+- spec-pyforge-steward:CAP-168
+- pyforge-steward:CAP-168
+ledger: pyforge-steward:CAP-168
+provenance: spec-pyforge-steward CAP-168 (shipped 2026-10-15; extends CAP-2, CAP-166;
+  works with CAP-159; reads `spec-pyforge-herald:CAP-52`, `spec-pyforge-herald:CAP-56`);
+  amended 2026-11-22
+id: STEWRD-CAP-168

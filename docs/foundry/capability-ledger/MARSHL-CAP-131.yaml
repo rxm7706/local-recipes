@@ -1,0 +1,7 @@
+id: MARSHL-CAP-131
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: '`llms_full_check`''s dependency walk also covers every station manifest'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

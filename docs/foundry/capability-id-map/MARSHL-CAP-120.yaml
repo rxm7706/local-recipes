@@ -1,0 +1,12 @@
+handle: 'Every ''Satellite: Genesis Installer PRD/Architecture'' section header and
+  prose mention of genesis-installer as a separate thing is gone from the regenerated
+  PRD, architecture, Spec, and brief'
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-120
+- spec-pyforge-marshal:CAP-120
+- pyforge-marshal:CAP-120
+- spec-genesis-installer-name-retirement CAP-6
+ledger: pyforge-marshal:CAP-120
+provenance: spec-genesis-installer-name-retirement CAP-6
+id: MARSHL-CAP-120

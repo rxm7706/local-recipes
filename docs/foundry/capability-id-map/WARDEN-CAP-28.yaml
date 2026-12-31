@@ -1,0 +1,9 @@
+handle: the public contract is one companion, and a test holds the code to it
+marker: (shipped 2026-11-11)
+cited_as:
+- spec-pyforge-warden CAP-28
+- spec-pyforge-warden:CAP-28
+- pyforge-warden:CAP-28
+ledger: pyforge-warden:CAP-28
+provenance: spec-pyforge-warden CAP-28
+id: WARDEN-CAP-28

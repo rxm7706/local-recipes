@@ -1,0 +1,11 @@
+handle: Two fixes needed together to actually run `--fix` for real against all 8 live
+  projects
+marker: '(retired 2026-11-10: closed one-time campaign)'
+cited_as:
+- spec-pyforge-doctor CAP-46
+- spec-pyforge-doctor:CAP-46
+- pyforge-doctor:CAP-46
+- spec-deferred-work-visibility CAP-12
+ledger: pyforge-doctor:CAP-46
+provenance: spec-deferred-work-visibility CAP-12
+id: DOCTOR-CAP-46

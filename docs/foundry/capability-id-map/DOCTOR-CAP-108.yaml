@@ -1,0 +1,10 @@
+handle: 'Doctor''s chain-completeness source shall not report a capability line that
+  its initiative''s Notes name on a Parked: or Dropped: line.'
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-pyforge-doctor CAP-108
+- spec-pyforge-doctor:CAP-108
+- pyforge-doctor:CAP-108
+ledger: pyforge-doctor:CAP-108
+provenance: ''
+id: DOCTOR-CAP-108

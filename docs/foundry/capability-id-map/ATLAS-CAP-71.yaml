@@ -1,0 +1,10 @@
+handle: the vscode-kedro adopt-or-defer decision is recorded
+marker: '(shipped 2026-08-09; restored 2026-10-25: the 2026-09-17 fold minted no CAP
+  from that Spec''s plain-list capabilities)'
+cited_as:
+- spec-pyforge-atlas CAP-71
+- spec-pyforge-atlas:CAP-71
+- pyforge-atlas:CAP-71
+ledger: pyforge-atlas:CAP-71
+provenance: spec-kedro-org-tooling-adoption Capability 3
+id: ATLAS-CAP-71

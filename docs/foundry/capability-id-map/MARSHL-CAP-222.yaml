@@ -1,0 +1,10 @@
+handle: '`deferred-work-check` captures every follow-up at every tier'
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-222
+- spec-pyforge-marshal:CAP-222
+- pyforge-marshal:CAP-222
+- spec-risk-tiered-review-depth CAP-3
+ledger: pyforge-marshal:CAP-222
+provenance: spec-risk-tiered-review-depth CAP-3
+id: MARSHL-CAP-222

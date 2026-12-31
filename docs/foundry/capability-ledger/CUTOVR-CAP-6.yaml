@@ -1,0 +1,8 @@
+id: CUTOVR-CAP-6
+spec: python-foundry-cutover
+station: pyforge-steward
+heading: Mason talks to conda-forge (Phase 5)
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: A-only
+expiry: steward:44.9
+note: outward conda-forge; 44.9 stays blocked

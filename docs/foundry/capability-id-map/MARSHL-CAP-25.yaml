@@ -1,0 +1,10 @@
+handle: mechanical-debt-zero
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-25
+- spec-pyforge-marshal:CAP-25
+- pyforge-marshal:CAP-25
+- spec-artifact-chain-reconciliation CAP-1
+ledger: pyforge-marshal:CAP-25
+provenance: spec-artifact-chain-reconciliation CAP-1
+id: MARSHL-CAP-25

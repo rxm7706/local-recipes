@@ -1,0 +1,7 @@
+id: STEWRD-CAP-128
+spec: pyforge-steward
+station: pyforge-steward
+heading: the image ships the repo at a fixed short path
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: A-only
+expiry: steward:121.5

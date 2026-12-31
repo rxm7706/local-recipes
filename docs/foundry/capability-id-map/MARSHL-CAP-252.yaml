@@ -1,0 +1,9 @@
+handle: a blocked or hollow outcome never lands
+marker: (shipped 2026-09-19; widened 2026-09-19 after the 51.3 hollow landing)
+cited_as:
+- spec-pyforge-marshal CAP-252
+- spec-pyforge-marshal:CAP-252
+- pyforge-marshal:CAP-252
+ledger: pyforge-marshal:CAP-252
+provenance: spec-pyforge-marshal CAP-252
+id: MARSHL-CAP-252

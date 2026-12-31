@@ -1,0 +1,9 @@
+handle: a frontmatter reader that stops at the fence, not at the first dashes
+marker: (shipped 2026-10-12)
+cited_as:
+- spec-pyforge-doctor CAP-81
+- spec-pyforge-doctor:CAP-81
+- pyforge-doctor:CAP-81
+ledger: pyforge-doctor:CAP-81
+provenance: spec-pyforge-doctor CAP-81
+id: DOCTOR-CAP-81

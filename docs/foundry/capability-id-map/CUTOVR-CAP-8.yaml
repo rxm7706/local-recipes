@@ -1,0 +1,10 @@
+handle: The root-of-record flag is the writer lock.
+marker: (ready 2026-11-10)
+cited_as:
+- spec-python-foundry-cutover CAP-8
+- spec-python-foundry-cutover:CAP-8
+- python-foundry-cutover:CAP-8
+- fnd:CAP-8
+ledger: fnd:CAP-8
+provenance: ''
+id: CUTOVR-CAP-8

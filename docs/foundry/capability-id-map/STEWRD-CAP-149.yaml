@@ -1,0 +1,10 @@
+handle: three front doors, one engine
+marker: (shipped 2026-09-19; folded 2026-09-19, Story 65.1)
+cited_as:
+- spec-pyforge-steward CAP-149
+- spec-pyforge-steward:CAP-149
+- pyforge-steward:CAP-149
+- spec-sprint-ledger-query-module CAP-5
+ledger: pyforge-steward:CAP-149
+provenance: spec-sprint-ledger-query-module CAP-5
+id: STEWRD-CAP-149

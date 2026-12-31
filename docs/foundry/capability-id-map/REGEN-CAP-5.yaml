@@ -1,0 +1,10 @@
+handle: Dual-root A/B.
+marker: (shipped 2026-11-10, Stories 54.5 and 120.2)
+cited_as:
+- spec-foundry-regenerate-not-fold CAP-5
+- spec-foundry-regenerate-not-fold:CAP-5
+- foundry-regenerate-not-fold:CAP-5
+- fnr:CAP-5
+ledger: fnr:CAP-5
+provenance: ''
+id: REGEN-CAP-5

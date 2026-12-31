@@ -1,0 +1,10 @@
+handle: one story in flight per station, cross-station dispatches run concurrently
+marker: (shipped 2026-10-26)
+cited_as:
+- spec-pyforge-marshal CAP-163
+- spec-pyforge-marshal:CAP-163
+- pyforge-marshal:CAP-163
+- spec-marshal-single-story-dispatch CAP-5
+ledger: pyforge-marshal:CAP-163
+provenance: spec-marshal-single-story-dispatch CAP-5
+id: MARSHL-CAP-163

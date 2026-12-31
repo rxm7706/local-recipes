@@ -1,0 +1,10 @@
+handle: one resolver, one override table
+marker: (shipped 2026-08-15)
+cited_as:
+- spec-pyforge-marshal CAP-80
+- spec-pyforge-marshal:CAP-80
+- pyforge-marshal:CAP-80
+- spec-dashboard-project-path-derivation CAP-1
+ledger: pyforge-marshal:CAP-80
+provenance: spec-dashboard-project-path-derivation CAP-1
+id: MARSHL-CAP-80

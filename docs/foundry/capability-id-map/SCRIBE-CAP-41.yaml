@@ -1,0 +1,10 @@
+handle: A scribe check shall fail a team-memory record that cites a missing path or
+  a retired name, or names no enforcement tier.
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-pyforge-scribe CAP-41
+- spec-pyforge-scribe:CAP-41
+- pyforge-scribe:CAP-41
+ledger: pyforge-scribe:CAP-41
+provenance: ''
+id: SCRIBE-CAP-41

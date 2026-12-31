@@ -1,0 +1,7 @@
+id: MARSHL-CAP-73
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: '`PROJECTS.md` Dream-pointer fix'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

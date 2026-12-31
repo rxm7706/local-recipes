@@ -1,0 +1,9 @@
+handle: One client, carrying identity.
+marker: ''
+cited_as:
+- spec-pyforge-unifying-strategy CAP-6
+- spec-pyforge-unifying-strategy:CAP-6
+- pyforge-unifying-strategy:CAP-6
+ledger: pyforge-unifying-strategy:CAP-6
+provenance: ''
+id: UNIFY-CAP-6

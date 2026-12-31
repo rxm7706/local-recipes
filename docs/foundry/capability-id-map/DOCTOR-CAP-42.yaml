@@ -1,0 +1,10 @@
+handle: a fleet-wide hygiene sweep, generalizing the warden-only precedent
+marker: (shipped 2026-10-27)
+cited_as:
+- spec-pyforge-doctor CAP-42
+- spec-pyforge-doctor:CAP-42
+- pyforge-doctor:CAP-42
+- spec-deferred-work-visibility CAP-8
+ledger: pyforge-doctor:CAP-42
+provenance: spec-deferred-work-visibility CAP-8
+id: DOCTOR-CAP-42

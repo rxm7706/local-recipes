@@ -1,0 +1,8 @@
+id: MARSHL-CAP-149
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: '`station_in_flight_conflict` refuses on dependency, intersecting surfaces
+  or same key'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

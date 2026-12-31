@@ -1,0 +1,9 @@
+handle: Each Domain owns Data Products layered Raw →
+marker: '(retired 2026-11-10: never built)'
+cited_as:
+- spec-pyforge-atlas CAP-24
+- spec-pyforge-atlas:CAP-24
+- pyforge-atlas:CAP-24
+ledger: pyforge-atlas:CAP-24
+provenance: spec-pyforge-atlas CAP-24
+id: ATLAS-CAP-24

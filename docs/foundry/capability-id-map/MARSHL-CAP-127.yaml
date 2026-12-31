@@ -1,0 +1,10 @@
+handle: doctor's `story-status` routes consume the shared grammar
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-127
+- spec-pyforge-marshal:CAP-127
+- pyforge-marshal:CAP-127
+- spec-landing-evidence-grammar CAP-2
+ledger: pyforge-marshal:CAP-127
+provenance: spec-landing-evidence-grammar CAP-2
+id: MARSHL-CAP-127

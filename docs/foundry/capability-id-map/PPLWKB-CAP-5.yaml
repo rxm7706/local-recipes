@@ -1,0 +1,10 @@
+handle: WHEN a person starts a pipeline at a commit, the run engine shall carry the
+  run to a true end state. (E01, INV-6, INV-9)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-pipeline-workbench CAP-5
+- spec-pyforge-pipeline-workbench:CAP-5
+- pyforge-pipeline-workbench:CAP-5
+ledger: pyforge-pipeline-workbench:CAP-5
+provenance: ''
+id: PPLWKB-CAP-5

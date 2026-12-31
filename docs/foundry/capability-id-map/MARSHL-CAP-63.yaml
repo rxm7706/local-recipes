@@ -1,0 +1,10 @@
+handle: an intent-gap halt with no preserve artifact is a finding
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-63
+- spec-pyforge-marshal:CAP-63
+- pyforge-marshal:CAP-63
+- spec-bmad-loop-intent-gap-work-preservation CAP-3
+ledger: pyforge-marshal:CAP-63
+provenance: spec-bmad-loop-intent-gap-work-preservation CAP-3
+id: MARSHL-CAP-63

@@ -1,0 +1,10 @@
+handle: installed-vs-upstream-latest drift
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-doctor CAP-14
+- spec-pyforge-doctor:CAP-14
+- pyforge-doctor:CAP-14
+- spec-bmad-method-version-drift CAP-2
+ledger: pyforge-doctor:CAP-14
+provenance: spec-bmad-method-version-drift CAP-2
+id: DOCTOR-CAP-14

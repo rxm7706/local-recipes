@@ -1,0 +1,11 @@
+handle: '`infographic-standard.md` is the one standard every poster is checked against'
+marker: '(shipped 2026-11-28; amended 2026-11-28: content floors replace the byte
+  floor, and the README ledger is one current row, Epic 67; first met 2026-09-17)'
+cited_as:
+- spec-pyforge-herald CAP-14
+- spec-pyforge-herald:CAP-14
+- pyforge-herald:CAP-14
+- spec-deck-family-currency CAP-1
+ledger: pyforge-herald:CAP-14
+provenance: spec-deck-family-currency CAP-1
+id: HERALD-CAP-14

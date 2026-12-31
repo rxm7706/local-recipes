@@ -1,0 +1,13 @@
+handle: Named contract surfaces join the compile as `kind=doc`
+marker: '(shipped 2026-09-13; amended 2026-12-06 for the move to BMAD v7: the initiative
+  ticket is the Spec surface, a clause met when Story 44.1 lands; amended 2026-12-07
+  on the operator''s rulings (ah) and (ai) of that day: the guild''s initiative ticket
+  is a Spec surface too)'
+cited_as:
+- spec-pyforge-scribe CAP-13
+- spec-pyforge-scribe:CAP-13
+- pyforge-scribe:CAP-13
+- spec-scribe-knowledge-layers CAP-3
+ledger: pyforge-scribe:CAP-13
+provenance: spec-scribe-knowledge-layers CAP-3
+id: SCRIBE-CAP-13

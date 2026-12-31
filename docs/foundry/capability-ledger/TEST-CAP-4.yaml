@@ -1,0 +1,7 @@
+id: TEST-CAP-4
+spec: pyforge-testing-charter
+station: pyforge-marshal
+heading: Coverage gate enforced, not just measured
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned
