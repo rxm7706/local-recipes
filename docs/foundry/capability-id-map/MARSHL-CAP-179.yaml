@@ -1,0 +1,10 @@
+handle: planning-graph retrieval
+marker: (shipped 2026-09-10; amended 2026-12-06, Epic 139)
+cited_as:
+- spec-pyforge-marshal CAP-179
+- spec-pyforge-marshal:CAP-179
+- pyforge-marshal:CAP-179
+- spec-marshal-token-economy CAP-6
+ledger: pyforge-marshal:CAP-179
+provenance: spec-marshal-token-economy CAP-6
+id: MARSHL-CAP-179

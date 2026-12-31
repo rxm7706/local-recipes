@@ -1,0 +1,10 @@
+handle: every requirement arrow resolves to a defined capability, and a counted run
+  is named
+marker: (shipped 2026-11-01)
+cited_as:
+- spec-pyforge-doctor CAP-92
+- spec-pyforge-doctor:CAP-92
+- pyforge-doctor:CAP-92
+ledger: pyforge-doctor:CAP-92
+provenance: ''
+id: DOCTOR-CAP-92

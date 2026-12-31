@@ -1,0 +1,10 @@
+handle: Air-gapped browser rendering
+marker: '(retired 2026-11-10: never built)'
+cited_as:
+- spec-pyforge-mason CAP-8
+- spec-pyforge-mason:CAP-8
+- pyforge-mason:CAP-8
+- spec-presenton-pixi-image CAP-1
+ledger: pyforge-mason:CAP-8
+provenance: spec-presenton-pixi-image CAP-1
+id: MASON-CAP-8

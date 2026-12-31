@@ -1,0 +1,9 @@
+handle: The chain standard is one page, and every fold conforms to it.
+marker: ''
+cited_as:
+- spec-one-chain-per-station CAP-9
+- spec-one-chain-per-station:CAP-9
+- one-chain-per-station:CAP-9
+ledger: one-chain-per-station:CAP-9
+provenance: ''
+id: CHNSTN-CAP-9

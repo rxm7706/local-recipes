@@ -1,0 +1,10 @@
+handle: An operator can see a composite health grade (A–F) per dependency, synthesized
+  from Doctor's own findings
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-doctor CAP-5
+- spec-pyforge-doctor:CAP-5
+- pyforge-doctor:CAP-5
+ledger: pyforge-doctor:CAP-5
+provenance: spec-pyforge-doctor CAP-5
+id: DOCTOR-CAP-5

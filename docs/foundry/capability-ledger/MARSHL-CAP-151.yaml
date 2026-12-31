@@ -1,0 +1,7 @@
+id: MARSHL-CAP-151
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: '`dispatch.max_parallel` is explicit per station and defaults to serial'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

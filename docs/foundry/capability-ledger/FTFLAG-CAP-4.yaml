@@ -1,0 +1,7 @@
+id: FTFLAG-CAP-4
+spec: feature-flag-governance
+station: governance
+heading: both states are tested through one fixture
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
+mode: rebuild
+state: planned

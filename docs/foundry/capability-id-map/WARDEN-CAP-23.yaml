@@ -1,0 +1,9 @@
+handle: the TEA advisory reviews the diff from the remote-tracking ref
+marker: (shipped 2026-11-01)
+cited_as:
+- spec-pyforge-warden CAP-23
+- spec-pyforge-warden:CAP-23
+- pyforge-warden:CAP-23
+ledger: pyforge-warden:CAP-23
+provenance: spec-pyforge-warden CAP-23
+id: WARDEN-CAP-23

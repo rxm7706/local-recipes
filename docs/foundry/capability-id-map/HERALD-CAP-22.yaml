@@ -1,0 +1,11 @@
+handle: the Standard export set is current in every format
+marker: '(shipped 2026-11-28; amended 2026-11-28: exports judged on input hashes,
+  Epic 67; first met 2026-09-20)'
+cited_as:
+- spec-pyforge-herald CAP-22
+- spec-pyforge-herald:CAP-22
+- pyforge-herald:CAP-22
+- spec-deck-family-lockstep CAP-3
+ledger: pyforge-herald:CAP-22
+provenance: spec-deck-family-lockstep CAP-3
+id: HERALD-CAP-22

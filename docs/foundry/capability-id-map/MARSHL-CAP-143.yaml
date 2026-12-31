@@ -1,0 +1,10 @@
+handle: '`marshal land` applies the templated merge subject on GitHub'
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-143
+- spec-pyforge-marshal:CAP-143
+- pyforge-marshal:CAP-143
+- spec-marshal-land-merge-subject CAP-1
+ledger: pyforge-marshal:CAP-143
+provenance: spec-marshal-land-merge-subject CAP-1
+id: MARSHL-CAP-143

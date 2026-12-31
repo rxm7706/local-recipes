@@ -1,0 +1,10 @@
+handle: '`dispatch.max_parallel` is explicit per station and defaults to serial'
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-151
+- spec-pyforge-marshal:CAP-151
+- pyforge-marshal:CAP-151
+- spec-marshal-parallel-dispatch-fanout CAP-4
+ledger: pyforge-marshal:CAP-151
+provenance: spec-marshal-parallel-dispatch-fanout CAP-4
+id: MARSHL-CAP-151

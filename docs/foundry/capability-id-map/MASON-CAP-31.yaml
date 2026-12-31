@@ -1,0 +1,10 @@
+handle: 'Mason packages the intake toolchain: `git-pkgs`, `forge`, `gitgres`, `opengrep`
+  and `pptxgenjs-plus-jsx`'
+marker: '(retired 2026-11-10: closed one-time campaign)'
+cited_as:
+- spec-pyforge-mason CAP-31
+- spec-pyforge-mason:CAP-31
+- pyforge-mason:CAP-31
+ledger: pyforge-mason:CAP-31
+provenance: Epic 21, minted 2026-09-28
+id: MASON-CAP-31

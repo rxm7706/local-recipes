@@ -1,0 +1,7 @@
+id: MARSHL-CAP-254
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: '`marshal watch` follows the engine that is actually driving the station'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

@@ -1,0 +1,10 @@
+handle: index freshness is an admission signal
+marker: (shipped 2026-09-01)
+cited_as:
+- spec-pyforge-marshal CAP-183
+- spec-pyforge-marshal:CAP-183
+- pyforge-marshal:CAP-183
+- spec-marshal-token-economy CAP-10
+ledger: pyforge-marshal:CAP-183
+provenance: spec-marshal-token-economy CAP-10
+id: MARSHL-CAP-183

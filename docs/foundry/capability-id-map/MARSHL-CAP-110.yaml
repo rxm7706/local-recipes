@@ -1,0 +1,10 @@
+handle: Artifact naming is machine-classifiable
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-110
+- spec-pyforge-marshal:CAP-110
+- pyforge-marshal:CAP-110
+- spec-fleet-consistency-standard CAP-4
+ledger: pyforge-marshal:CAP-110
+provenance: spec-fleet-consistency-standard CAP-4
+id: MARSHL-CAP-110

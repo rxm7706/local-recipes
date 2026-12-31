@@ -1,0 +1,7 @@
+id: DOCTOR-CAP-65
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: '`README.md`, `CLAUDE.md` and `AGENTS.md` point cleanly into the reorganized
+  general-docs structure'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: retire

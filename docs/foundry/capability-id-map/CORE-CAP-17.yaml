@@ -1,0 +1,10 @@
+handle: one reader runs the ticket tree's own script.
+marker: '(ready 2026-12-06; not met: no reader of the ticket tree beside pyforge.core.ticket_tree,
+  DW-marshal-139-27)'
+cited_as:
+- spec-pyforge-core CAP-17
+- spec-pyforge-core:CAP-17
+- pyforge-core:CAP-17
+ledger: pyforge-core:CAP-17
+provenance: ''
+id: CORE-CAP-17

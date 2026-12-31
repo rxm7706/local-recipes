@@ -1,0 +1,7 @@
+id: STEWRD-CAP-147
+spec: pyforge-steward
+station: pyforge-steward
+heading: pluggable, hookable, feature-flagged
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned

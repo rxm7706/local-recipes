@@ -1,0 +1,9 @@
+id: DOCTOR-CAP-107
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: the coverage trace and the specification linter each fail a pull request
+  once its own count is zero
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: B-only
+note: never built; doctor Stories 84.3 and 84.4 (draft, released 2026-12-18 by ruling
+  (da)) carry it (rule 7)

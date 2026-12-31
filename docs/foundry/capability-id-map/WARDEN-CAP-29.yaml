@@ -1,0 +1,10 @@
+handle: 'the fleet runs from the portal: inventory, per-repo scans and operator-approved
+  proposals'
+marker: '(shipped 2026-11-01; minted 2026-11-10: the portal half of CAP-26)'
+cited_as:
+- spec-pyforge-warden CAP-29
+- spec-pyforge-warden:CAP-29
+- pyforge-warden:CAP-29
+ledger: pyforge-warden:CAP-29
+provenance: spec-pyforge-warden CAP-29
+id: WARDEN-CAP-29

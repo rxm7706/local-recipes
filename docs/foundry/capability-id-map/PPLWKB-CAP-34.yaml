@@ -1,0 +1,10 @@
+handle: WHERE an analyst's reporting tool holds a reader role, the store shall answer
+  it with a typed view of each published dataset. (E13)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-pipeline-workbench CAP-34
+- spec-pyforge-pipeline-workbench:CAP-34
+- pyforge-pipeline-workbench:CAP-34
+ledger: pyforge-pipeline-workbench:CAP-34
+provenance: ''
+id: PPLWKB-CAP-34

@@ -1,0 +1,12 @@
+handle: Installer-only namespaces (NFR-O1, SC-01..10, OQ-1..9, K-01..03) folded into
+  or reconciled against Marshal's own equivalent sequences (NFR-1..14, however Marshal's
+  PRD labels success criteria, Q-1..17)
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-117
+- spec-pyforge-marshal:CAP-117
+- pyforge-marshal:CAP-117
+- spec-genesis-installer-name-retirement CAP-3
+ledger: pyforge-marshal:CAP-117
+provenance: spec-genesis-installer-name-retirement CAP-3
+id: MARSHL-CAP-117

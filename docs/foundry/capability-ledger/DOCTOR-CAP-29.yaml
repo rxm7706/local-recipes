@@ -1,0 +1,7 @@
+id: DOCTOR-CAP-29
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: evidence-grounded verdict recording, four verdicts
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

@@ -1,0 +1,10 @@
+handle: Generator / refresh command
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-42
+- spec-pyforge-steward:CAP-42
+- pyforge-steward:CAP-42
+- spec-bmad-suite-metapackage CAP-3
+ledger: pyforge-steward:CAP-42
+provenance: spec-bmad-suite-metapackage CAP-3
+id: STEWRD-CAP-42

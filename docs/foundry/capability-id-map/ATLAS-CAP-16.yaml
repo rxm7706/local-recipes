@@ -1,0 +1,9 @@
+handle: the read surface runs with no backend at all
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-atlas CAP-16
+- spec-pyforge-atlas:CAP-16
+- pyforge-atlas:CAP-16
+ledger: pyforge-atlas:CAP-16
+provenance: spec-pyforge-atlas CAP-16
+id: ATLAS-CAP-16

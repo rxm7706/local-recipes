@@ -1,0 +1,10 @@
+handle: '`marshal watch`''s report is reachable as a named MCP tool'
+marker: (shipped 2026-09-15)
+cited_as:
+- spec-pyforge-marshal CAP-156
+- spec-pyforge-marshal:CAP-156
+- pyforge-marshal:CAP-156
+- spec-marshal-run-watch CAP-3
+ledger: pyforge-marshal:CAP-156
+provenance: spec-marshal-run-watch CAP-3
+id: MARSHL-CAP-156

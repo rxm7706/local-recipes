@@ -1,0 +1,10 @@
+handle: Transient auto-redispatch (fleet drain, compose with hotfix)
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-199
+- spec-pyforge-marshal:CAP-199
+- pyforge-marshal:CAP-199
+- spec-marshal-verify-fail-terminalization CAP-2
+ledger: pyforge-marshal:CAP-199
+provenance: spec-marshal-verify-fail-terminalization CAP-2
+id: MARSHL-CAP-199

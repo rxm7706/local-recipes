@@ -1,0 +1,6 @@
+id: ATLAS-CAP-23
+spec: pyforge-atlas
+station: pyforge-atlas
+heading: every built artifact carries a versioned SBOM and a build-provenance attestation
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
+mode: retire

@@ -1,0 +1,10 @@
+handle: declared context pipeline
+marker: (shipped 2026-10-26)
+cited_as:
+- spec-pyforge-marshal CAP-174
+- spec-pyforge-marshal:CAP-174
+- pyforge-marshal:CAP-174
+- spec-marshal-token-economy CAP-1
+ledger: pyforge-marshal:CAP-174
+provenance: spec-marshal-token-economy CAP-1
+id: MARSHL-CAP-174

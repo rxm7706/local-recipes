@@ -1,0 +1,10 @@
+handle: Kedro self-containment (Phases A–B)
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-atlas CAP-36
+- spec-pyforge-atlas:CAP-36
+- pyforge-atlas:CAP-36
+- spec-atlas-kedro-catalog-expansion CAP-1
+ledger: pyforge-atlas:CAP-36
+provenance: spec-atlas-kedro-catalog-expansion CAP-1
+id: ATLAS-CAP-36

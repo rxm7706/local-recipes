@@ -1,0 +1,10 @@
+handle: The backup/PITR handoff is explicit when the BYO-PostgreSQL overlay is active
+marker: (shipped 2026-09-11)
+cited_as:
+- spec-pyforge-steward CAP-84
+- spec-pyforge-steward:CAP-84
+- pyforge-steward:CAP-84
+- spec-platform-datastores-consumed-not-self-hosted CAP-4
+ledger: pyforge-steward:CAP-84
+provenance: spec-platform-datastores-consumed-not-self-hosted CAP-4
+id: STEWRD-CAP-84

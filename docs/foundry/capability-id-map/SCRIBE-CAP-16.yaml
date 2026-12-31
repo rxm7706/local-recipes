@@ -1,0 +1,12 @@
+handle: A scoped recall for project slug `S` can retrieve the Herald fact ledger at
+  `presentations/S/facts.yaml`
+marker: '(shipped 2026-09-13; amended 2026-12-06 for the move to BMAD v7: a scope''s
+  planning tree is its station''s initiative, a clause met when Story 44.2 lands)'
+cited_as:
+- spec-pyforge-scribe CAP-16
+- spec-pyforge-scribe:CAP-16
+- pyforge-scribe:CAP-16
+- spec-scribe-marshal-fact-visibility CAP-1
+ledger: pyforge-scribe:CAP-16
+provenance: spec-scribe-marshal-fact-visibility CAP-1
+id: SCRIBE-CAP-16

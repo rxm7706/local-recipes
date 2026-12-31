@@ -1,0 +1,10 @@
+handle: the escalation text names the preserve ref or patch path
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-62
+- spec-pyforge-marshal:CAP-62
+- pyforge-marshal:CAP-62
+- spec-bmad-loop-intent-gap-work-preservation CAP-2
+ledger: pyforge-marshal:CAP-62
+provenance: spec-bmad-loop-intent-gap-work-preservation CAP-2
+id: MARSHL-CAP-62

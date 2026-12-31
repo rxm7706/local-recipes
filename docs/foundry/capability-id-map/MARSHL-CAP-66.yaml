@@ -1,0 +1,10 @@
+handle: An UNSUPERVISED row has a cheap double-check
+marker: (shipped 2026-08-23)
+cited_as:
+- spec-pyforge-marshal CAP-66
+- spec-pyforge-marshal:CAP-66
+- pyforge-marshal:CAP-66
+- spec-bmad-loop-liveness-footgun CAP-3
+ledger: pyforge-marshal:CAP-66
+provenance: spec-bmad-loop-liveness-footgun CAP-3
+id: MARSHL-CAP-66

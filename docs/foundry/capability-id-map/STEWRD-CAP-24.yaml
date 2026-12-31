@@ -1,0 +1,10 @@
+handle: Dual-path contract
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-24
+- spec-pyforge-steward:CAP-24
+- pyforge-steward:CAP-24
+- spec-bmad-suite-channel-product CAP-4
+ledger: pyforge-steward:CAP-24
+provenance: spec-bmad-suite-channel-product CAP-4
+id: STEWRD-CAP-24

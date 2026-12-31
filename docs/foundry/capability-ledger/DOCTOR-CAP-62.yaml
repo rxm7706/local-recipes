@@ -1,0 +1,7 @@
+id: DOCTOR-CAP-62
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: this class of docs drift gets a repeatable detector
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

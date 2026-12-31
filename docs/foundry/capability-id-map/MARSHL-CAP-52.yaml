@@ -1,0 +1,10 @@
+handle: the drafted upstream issue is filed once both gates clear
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-52
+- spec-pyforge-marshal:CAP-52
+- pyforge-marshal:CAP-52
+- spec-bmad-loop-baseline-drift CAP-3
+ledger: pyforge-marshal:CAP-52
+provenance: spec-bmad-loop-baseline-drift CAP-3
+id: MARSHL-CAP-52

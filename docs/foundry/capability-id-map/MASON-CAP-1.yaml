@@ -1,0 +1,9 @@
+handle: the CFE seam
+marker: (shipped 2026-09-11)
+cited_as:
+- spec-pyforge-mason CAP-1
+- spec-pyforge-mason:CAP-1
+- pyforge-mason:CAP-1
+ledger: pyforge-mason:CAP-1
+provenance: spec-pyforge-mason CAP-1
+id: MASON-CAP-1

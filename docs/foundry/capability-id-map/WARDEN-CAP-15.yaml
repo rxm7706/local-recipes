@@ -1,0 +1,10 @@
+handle: CycloneDX out + the corpus in
+marker: (shipped 2026-08-22)
+cited_as:
+- spec-pyforge-warden CAP-15
+- spec-pyforge-warden:CAP-15
+- pyforge-warden:CAP-15
+- spec-package-inventory-eligibility CAP-3
+ledger: pyforge-warden:CAP-15
+provenance: spec-package-inventory-eligibility CAP-3
+id: WARDEN-CAP-15

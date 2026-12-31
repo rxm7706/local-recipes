@@ -1,0 +1,9 @@
+handle: one report envelope, extended rather than rivalled.
+marker: (shipped 2026-08-13)
+cited_as:
+- spec-pyforge-core CAP-4
+- spec-pyforge-core:CAP-4
+- pyforge-core:CAP-4
+ledger: pyforge-core:CAP-4
+provenance: ''
+id: CORE-CAP-4

@@ -1,0 +1,10 @@
+handle: the one code capability; decomposed as a single doctor story
+marker: '(retired 2026-12-06: the ledgers it watched belong to closed campaigns)'
+cited_as:
+- spec-pyforge-doctor CAP-69
+- spec-pyforge-doctor:CAP-69
+- pyforge-doctor:CAP-69
+- spec-pixi-candidate-currency CAP-4
+ledger: pyforge-doctor:CAP-69
+provenance: spec-pixi-candidate-currency CAP-4
+id: DOCTOR-CAP-69

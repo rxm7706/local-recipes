@@ -1,0 +1,10 @@
+id: STEWRD-CAP-187
+spec: pyforge-steward
+station: pyforge-steward
+heading: nothing the estate runs invokes the `local-recipes` environment
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned
+note: built 2026-12-03 by Stories 159.1, 159.4 and 159.6 (all done), so modes.md rule
+  10 replaces rule 7 in the landing change; rule 6 does not apply, the guard's subject
+  is the whole estate

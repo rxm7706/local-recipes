@@ -1,0 +1,7 @@
+id: DOCTOR-CAP-80
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: a station's legacy-template history stays attributed after its template changes
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

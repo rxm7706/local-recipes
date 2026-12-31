@@ -17,13 +17,26 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import tomllib
 from pathlib import Path
 
 import pytest
 import yaml
+from pyforge.testing_kit.flags import flagd_tree
 
 from pyforge.steward.cutover_ledger_check import check as cutover_check
+
+_FLAG_OFF_DIR = Path(tempfile.mkdtemp(prefix="derived-registries-off-"))
+flagd_tree(_FLAG_OFF_DIR, {"pyforge.steward.derived_registries": "off"})
+
+
+@pytest.fixture(autouse=True)
+def _legacy_shared_registries(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Story 243.1: this module still holds the flag-OFF fallback, one shared id map."""
+    monkeypatch.setattr("pyforge.steward.capability_registries.flag_on", lambda: False)
+    monkeypatch.setenv("PYFORGE_FLAGS_PATH", str(_FLAG_OFF_DIR / "flags.json"))
+
 
 # The cases copy upstream's scripts and run this repository's scripts: they read outside the package.
 pytestmark = pytest.mark.live_tree
@@ -328,11 +341,14 @@ def build(root: Path) -> Path:
 
 
 def run(script: Path, root: Path, *args: str) -> subprocess.CompletedProcess[str]:
+    env = os.environ.copy()
+    env["PYFORGE_FLAGS_PATH"] = str(_FLAG_OFF_DIR / "flags.json")
     return subprocess.run(
         [sys.executable, str(root / "scripts" / script.name), "--root", str(root), *args],
         capture_output=True,
         text=True,
         check=False,
+        env=env,
     )
 
 

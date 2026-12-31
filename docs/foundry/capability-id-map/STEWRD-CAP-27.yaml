@@ -1,0 +1,10 @@
+handle: Class-keyed playbook
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-steward CAP-27
+- spec-pyforge-steward:CAP-27
+- pyforge-steward:CAP-27
+- spec-bmad-suite-install-class-wiring CAP-1
+ledger: pyforge-steward:CAP-27
+provenance: spec-bmad-suite-install-class-wiring CAP-1
+id: STEWRD-CAP-27

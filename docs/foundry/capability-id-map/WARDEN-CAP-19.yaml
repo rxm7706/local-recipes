@@ -1,0 +1,10 @@
+handle: the promotion scans the shipped closure
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-warden CAP-19
+- spec-pyforge-warden:CAP-19
+- pyforge-warden:CAP-19
+- spec-golden-path-conda-blind-spot CAP-2
+ledger: pyforge-warden:CAP-19
+provenance: spec-golden-path-conda-blind-spot CAP-2
+id: WARDEN-CAP-19

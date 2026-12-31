@@ -1,0 +1,7 @@
+id: ATLAS-CAP-64
+spec: pyforge-atlas
+station: pyforge-atlas
+heading: a plain run fills every dataset a public source serves
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
+mode: rebuild
+state: planned

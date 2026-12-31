@@ -1,0 +1,7 @@
+id: ATLAS-CAP-58
+spec: pyforge-atlas
+station: pyforge-atlas
+heading: a minimal live Wagtail/La Suite instance satisfies `LaSuiteClient`'s
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
+mode: A-only
+expiry: steward:121.5

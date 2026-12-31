@@ -1,0 +1,10 @@
+handle: repo-wide surface checker
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-218
+- spec-pyforge-marshal:CAP-218
+- pyforge-marshal:CAP-218
+- spec-regenerable-factory CAP-3
+ledger: pyforge-marshal:CAP-218
+provenance: spec-regenerable-factory CAP-3
+id: MARSHL-CAP-218

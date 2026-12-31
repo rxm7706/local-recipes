@@ -1,0 +1,7 @@
+id: MARSHL-CAP-238
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: neither fix can silently regress to the blanket behavior
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

@@ -1,0 +1,9 @@
+id: DOCTOR-CAP-122
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: Doctor shall narrow its docs checks and run fleet-wide checks after the merge
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: pending
+pending_on: parallel-work Q1
+note: never built; doctor Epic 94 carries it with no Story yet, so rule 7 names no
+  mode

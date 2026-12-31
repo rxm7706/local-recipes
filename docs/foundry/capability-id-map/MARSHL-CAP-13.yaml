@@ -1,0 +1,9 @@
+handle: seed check in CI
+marker: (shipped 2026-11-11)
+cited_as:
+- spec-pyforge-marshal CAP-13
+- spec-pyforge-marshal:CAP-13
+- pyforge-marshal:CAP-13
+ledger: pyforge-marshal:CAP-13
+provenance: spec-pyforge-marshal CAP-13
+id: MARSHL-CAP-13

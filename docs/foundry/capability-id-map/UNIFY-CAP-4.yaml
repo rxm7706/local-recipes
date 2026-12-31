@@ -1,0 +1,9 @@
+handle: Every station has a service face.
+marker: ''
+cited_as:
+- spec-pyforge-unifying-strategy CAP-4
+- spec-pyforge-unifying-strategy:CAP-4
+- pyforge-unifying-strategy:CAP-4
+ledger: pyforge-unifying-strategy:CAP-4
+provenance: ''
+id: UNIFY-CAP-4

@@ -1,0 +1,11 @@
+handle: The operator's bearer reaches the publisher by reference, and marshal is a
+  station the host will mint for
+marker: (shipped 2026-09-12)
+cited_as:
+- spec-pyforge-marshal CAP-228
+- spec-pyforge-marshal:CAP-228
+- pyforge-marshal:CAP-228
+- spec-run-state-one-publisher CAP-5
+ledger: pyforge-marshal:CAP-228
+provenance: spec-run-state-one-publisher CAP-5
+id: MARSHL-CAP-228

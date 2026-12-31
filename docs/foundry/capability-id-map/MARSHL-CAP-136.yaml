@@ -1,0 +1,10 @@
+handle: Missing-spec escalates; never idle-with-backlog
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-136
+- spec-pyforge-marshal:CAP-136
+- pyforge-marshal:CAP-136
+- spec-marshal-drain-self-resolution CAP-2
+ledger: pyforge-marshal:CAP-136
+provenance: spec-marshal-drain-self-resolution CAP-2
+id: MARSHL-CAP-136

@@ -1,0 +1,10 @@
+handle: Inbound links to the five files now under `archive/_bmad-output/` resolve
+marker: '(retired 2026-11-10: closed one-time campaign)'
+cited_as:
+- spec-pyforge-doctor CAP-52
+- spec-pyforge-doctor:CAP-52
+- pyforge-doctor:CAP-52
+- spec-docs-shelf-alignment CAP-5
+ledger: pyforge-doctor:CAP-52
+provenance: spec-docs-shelf-alignment CAP-5
+id: DOCTOR-CAP-52

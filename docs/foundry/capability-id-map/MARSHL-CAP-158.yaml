@@ -1,0 +1,10 @@
+handle: the watch report is viewable in the `django-marshal` portal
+marker: (shipped 2026-09-15)
+cited_as:
+- spec-pyforge-marshal CAP-158
+- spec-pyforge-marshal:CAP-158
+- pyforge-marshal:CAP-158
+- spec-marshal-run-watch CAP-5
+ledger: pyforge-marshal:CAP-158
+provenance: spec-marshal-run-watch CAP-5
+id: MARSHL-CAP-158

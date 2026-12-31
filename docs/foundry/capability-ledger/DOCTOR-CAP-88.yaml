@@ -1,0 +1,7 @@
+id: DOCTOR-CAP-88
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: '`spec-surface` names a Spec surface glob that matches nothing'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

@@ -1,0 +1,10 @@
+handle: The product shall give data scientists notebooks on pinned environments in
+  an isolated namespace, and apps they share by group. (E08)
+marker: (ready 2026-12-28)
+cited_as:
+- spec-pyforge-governed-analytics CAP-8
+- spec-pyforge-governed-analytics:CAP-8
+- pyforge-governed-analytics:CAP-8
+ledger: pyforge-governed-analytics:CAP-8
+provenance: ''
+id: GOVANL-CAP-8

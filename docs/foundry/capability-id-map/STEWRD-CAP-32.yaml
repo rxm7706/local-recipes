@@ -1,0 +1,10 @@
+handle: Station routing
+marker: (shipped 2026-09-13)
+cited_as:
+- spec-pyforge-steward CAP-32
+- spec-pyforge-steward:CAP-32
+- pyforge-steward:CAP-32
+- spec-bmad-suite-lifecycle CAP-3
+ledger: pyforge-steward:CAP-32
+provenance: spec-bmad-suite-lifecycle CAP-3
+id: STEWRD-CAP-32

@@ -1,0 +1,10 @@
+handle: CLI ⇄ tool parity is gated, not reviewed
+marker: (shipped 2026-11-11)
+cited_as:
+- spec-pyforge-marshal CAP-23
+- spec-pyforge-marshal:CAP-23
+- pyforge-marshal:CAP-23
+- spec-agent-tool-surface CAP-3
+ledger: pyforge-marshal:CAP-23
+provenance: spec-agent-tool-surface CAP-3
+id: MARSHL-CAP-23

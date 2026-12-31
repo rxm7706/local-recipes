@@ -1,0 +1,10 @@
+handle: WHILE an owner's block stands on a commit, the service shall refuse every
+  new run of it, a replay and a timer's run included. (E05)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-pipeline-workbench CAP-40
+- spec-pyforge-pipeline-workbench:CAP-40
+- pyforge-pipeline-workbench:CAP-40
+ledger: pyforge-pipeline-workbench:CAP-40
+provenance: ''
+id: PPLWKB-CAP-40

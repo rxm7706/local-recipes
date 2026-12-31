@@ -1,0 +1,6 @@
+id: DOCTOR-CAP-67
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: every active dependency below its conda-forge latest carries a named reason
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: retire

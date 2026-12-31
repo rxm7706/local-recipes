@@ -1,0 +1,10 @@
+handle: The nightly compile includes each Herald deck fact ledger
+marker: (shipped 2026-09-13)
+cited_as:
+- spec-pyforge-scribe CAP-8
+- spec-pyforge-scribe:CAP-8
+- pyforge-scribe:CAP-8
+- spec-scribe-graphify-nightly-currency CAP-3
+ledger: pyforge-scribe:CAP-8
+provenance: spec-scribe-graphify-nightly-currency CAP-3
+id: SCRIBE-CAP-8

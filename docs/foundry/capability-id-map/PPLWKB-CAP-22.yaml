@@ -1,0 +1,10 @@
+handle: WHEN a reviewer exports a run, the service shall write one signed file that
+  another machine can check. (E08, INV-27)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-pipeline-workbench CAP-22
+- spec-pyforge-pipeline-workbench:CAP-22
+- pyforge-pipeline-workbench:CAP-22
+ledger: pyforge-pipeline-workbench:CAP-22
+provenance: ''
+id: PPLWKB-CAP-22

@@ -1,0 +1,9 @@
+id: STEWRD-CAP-218
+spec: pyforge-steward
+station: pyforge-steward
+heading: Steward shall hold a pull request's merge gate in CI, with local preflight
+  left to the agent
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: B-only
+note: never built; steward Stories 241.1 to 241.5 (minted 2026-12-29 on the operator's
+  approval of the parallel-work plan, not done yet) carry it (rule 7)

@@ -1,0 +1,10 @@
+handle: fail loud, fail alone on broken links
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-steward CAP-60
+- spec-pyforge-steward:CAP-60
+- pyforge-steward:CAP-60
+- spec-jira-github-projects-sync CAP-4
+ledger: pyforge-steward:CAP-60
+provenance: spec-jira-github-projects-sync CAP-4
+id: STEWRD-CAP-60

@@ -1,0 +1,7 @@
+id: CHNSTN-CAP-5
+spec: one-chain-per-station
+station: governance
+heading: FRs and NFRs derive from CAPs
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
+mode: rebuild
+state: planned

@@ -1,0 +1,7 @@
+id: DOCTOR-CAP-38
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: a pre-CAP-1 anonymous entry is correctly parsed, whatever legacy shape it
+  used
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: retire

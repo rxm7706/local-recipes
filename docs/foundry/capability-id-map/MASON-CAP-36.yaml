@@ -1,0 +1,10 @@
+handle: '`mason recipe build` builds a factory-island recipe natively from either
+  root'
+marker: (shipped 2026-11-11)
+cited_as:
+- spec-pyforge-mason CAP-36
+- spec-pyforge-mason:CAP-36
+- pyforge-mason:CAP-36
+ledger: pyforge-mason:CAP-36
+provenance: Dream 2026-11-10, the cutover readiness audit; steward Story 44.7
+id: MASON-CAP-36

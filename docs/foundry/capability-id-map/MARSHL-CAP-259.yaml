@@ -1,0 +1,9 @@
+handle: a dispatch-only checkout still has fleet rows
+marker: (shipped 2026-10-26)
+cited_as:
+- spec-pyforge-marshal CAP-259
+- spec-pyforge-marshal:CAP-259
+- pyforge-marshal:CAP-259
+ledger: pyforge-marshal:CAP-259
+provenance: spec-pyforge-marshal CAP-259
+id: MARSHL-CAP-259

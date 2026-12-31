@@ -1,0 +1,9 @@
+handle: A Prescription from `diagnose --prescribe` can name a specific next-safe
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-doctor CAP-8
+- spec-pyforge-doctor:CAP-8
+- pyforge-doctor:CAP-8
+ledger: pyforge-doctor:CAP-8
+provenance: spec-pyforge-doctor CAP-8
+id: DOCTOR-CAP-8

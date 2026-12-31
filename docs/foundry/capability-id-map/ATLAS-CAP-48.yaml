@@ -1,0 +1,10 @@
+handle: The query plane the views read serves BOTH
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-atlas CAP-48
+- spec-pyforge-atlas:CAP-48
+- pyforge-atlas:CAP-48
+- spec-atlas-query-dashboards CAP-5
+ledger: pyforge-atlas:CAP-48
+provenance: spec-atlas-query-dashboards CAP-5
+id: ATLAS-CAP-48

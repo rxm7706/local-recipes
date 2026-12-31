@@ -1,0 +1,10 @@
+handle: '`PROJECTS.md` Dream-pointer fix'
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-73
+- spec-pyforge-marshal:CAP-73
+- pyforge-marshal:CAP-73
+- spec-bmad-output-hygiene CAP-7
+ledger: pyforge-marshal:CAP-73
+provenance: spec-bmad-output-hygiene CAP-7
+id: MARSHL-CAP-73

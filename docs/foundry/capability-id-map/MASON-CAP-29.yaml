@@ -1,0 +1,9 @@
+handle: Mason has its own skills, and `conda-forge-expert` is one of them
+marker: (shipped 2026-11-01)
+cited_as:
+- spec-pyforge-mason CAP-29
+- spec-pyforge-mason:CAP-29
+- pyforge-mason:CAP-29
+ledger: pyforge-mason:CAP-29
+provenance: Epic 19, minted 2026-09-28
+id: MASON-CAP-29

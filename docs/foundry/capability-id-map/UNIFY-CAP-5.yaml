@@ -1,0 +1,9 @@
+handle: One command grammar.
+marker: ''
+cited_as:
+- spec-pyforge-unifying-strategy CAP-5
+- spec-pyforge-unifying-strategy:CAP-5
+- pyforge-unifying-strategy:CAP-5
+ledger: pyforge-unifying-strategy:CAP-5
+provenance: ''
+id: UNIFY-CAP-5

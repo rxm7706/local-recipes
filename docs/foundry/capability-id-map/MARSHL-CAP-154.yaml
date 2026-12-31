@@ -1,0 +1,10 @@
+handle: '`marshal watch` reports what changed and a recommended delay'
+marker: (shipped 2026-10-26)
+cited_as:
+- spec-pyforge-marshal CAP-154
+- spec-pyforge-marshal:CAP-154
+- pyforge-marshal:CAP-154
+- spec-marshal-run-watch CAP-1
+ledger: pyforge-marshal:CAP-154
+provenance: spec-marshal-run-watch CAP-1
+id: MARSHL-CAP-154

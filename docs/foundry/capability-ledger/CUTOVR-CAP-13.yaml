@@ -1,0 +1,9 @@
+id: CUTOVR-CAP-13
+spec: python-foundry-cutover
+station: pyforge-steward
+heading: The SBOM is checkable
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: A-only
+expiry: flip
+note: laptop gate + gap list on A; Stories 67.2-67.4; Mason gap stories minted from
+  67.3

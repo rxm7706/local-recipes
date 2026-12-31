@@ -1,0 +1,8 @@
+id: CHNSTN-CAP-9
+spec: one-chain-per-station
+station: governance
+heading: The chain standard is one page, and every fold conforms to it
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
+mode: rebuild
+state: planned
+launch: true

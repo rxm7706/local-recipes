@@ -1,0 +1,10 @@
+handle: both gates emit one extensible report keyed by gate id
+marker: (shipped 2026-09-10)
+cited_as:
+- spec-pyforge-herald CAP-28
+- spec-pyforge-herald:CAP-28
+- pyforge-herald:CAP-28
+- spec-deck-visual-qa CAP-3
+ledger: pyforge-herald:CAP-28
+provenance: spec-deck-visual-qa CAP-3
+id: HERALD-CAP-28

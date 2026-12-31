@@ -1,0 +1,10 @@
+handle: Scribe shall promote each live reusable rule held only in private memory into
+  its topic hub, naming the rule's enforcement tier.
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-pyforge-scribe CAP-39
+- spec-pyforge-scribe:CAP-39
+- pyforge-scribe:CAP-39
+ledger: pyforge-scribe:CAP-39
+provenance: ''
+id: SCRIBE-CAP-39

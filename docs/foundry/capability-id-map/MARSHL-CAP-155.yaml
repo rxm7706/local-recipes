@@ -1,0 +1,10 @@
+handle: '`marshal watch` never conflates loop truth with a stale dispatch'
+marker: (shipped 2026-09-15)
+cited_as:
+- spec-pyforge-marshal CAP-155
+- spec-pyforge-marshal:CAP-155
+- pyforge-marshal:CAP-155
+- spec-marshal-run-watch CAP-2
+ledger: pyforge-marshal:CAP-155
+provenance: spec-marshal-run-watch CAP-2
+id: MARSHL-CAP-155

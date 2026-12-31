@@ -1,0 +1,12 @@
+handle: Rebuild marshal in foundry.
+marker: '(ready 2026-11-10; not met: green on B against today''s marshal contract,
+  as B holds a prototype at the PR #1344 pin that passed its slice 2026-09-14 and
+  is not re-pinned until the truth sweep, DW-steward-121-2)'
+cited_as:
+- spec-foundry-regenerate-not-fold CAP-4
+- spec-foundry-regenerate-not-fold:CAP-4
+- foundry-regenerate-not-fold:CAP-4
+- fnr:CAP-4
+ledger: fnr:CAP-4
+provenance: ''
+id: REGEN-CAP-4

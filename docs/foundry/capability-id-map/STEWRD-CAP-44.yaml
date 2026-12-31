@@ -1,0 +1,10 @@
+handle: published measure catalog
+marker: (shipped 2026-09-15)
+cited_as:
+- spec-pyforge-steward CAP-44
+- spec-pyforge-steward:CAP-44
+- pyforge-steward:CAP-44
+- spec-build-league-scorecard CAP-1
+ledger: pyforge-steward:CAP-44
+provenance: spec-build-league-scorecard CAP-1
+id: STEWRD-CAP-44

@@ -1,0 +1,10 @@
+handle: WHERE a project has a dashboard, the service shall open it for a signed-in
+  person with a grant and for nobody else. (E25)
+marker: (ready 2026-12-25)
+cited_as:
+- spec-pyforge-pipeline-workbench CAP-29
+- spec-pyforge-pipeline-workbench:CAP-29
+- pyforge-pipeline-workbench:CAP-29
+ledger: pyforge-pipeline-workbench:CAP-29
+provenance: ''
+id: PPLWKB-CAP-29

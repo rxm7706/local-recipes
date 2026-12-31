@@ -1,0 +1,9 @@
+handle: the Guild environment answers `pyforge mason`
+marker: (shipped 2026-10-09; extends CAP-5; amended 2026-09-28)
+cited_as:
+- spec-pyforge-steward CAP-161
+- spec-pyforge-steward:CAP-161
+- pyforge-steward:CAP-161
+ledger: pyforge-steward:CAP-161
+provenance: spec-pyforge-steward CAP-161
+id: STEWRD-CAP-161

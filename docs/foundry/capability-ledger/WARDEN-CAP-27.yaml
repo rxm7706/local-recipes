@@ -1,0 +1,8 @@
+id: WARDEN-CAP-27
+spec: pyforge-warden
+station: pyforge-warden
+heading: 'the PR-gate hook book: scanners are plugins, and only warden publishes the
+  verdict'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md
+mode: rebuild
+state: planned

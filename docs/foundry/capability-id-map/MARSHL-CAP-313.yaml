@@ -1,0 +1,9 @@
+handle: Marshal shall dispatch a Story's build to `bmad-agent-dev` in auto mode
+marker: (shipped 2026-12-24)
+cited_as:
+- spec-pyforge-marshal CAP-313
+- spec-pyforge-marshal:CAP-313
+- pyforge-marshal:CAP-313
+ledger: pyforge-marshal:CAP-313
+provenance: ''
+id: MARSHL-CAP-313

@@ -1,0 +1,7 @@
+id: MASON-CAP-35
+spec: pyforge-mason
+station: pyforge-mason
+heading: 'The feedstock refresh campaign is Mason''s: every feedstock `rxm7706` can
+  modify has a local recipe at its published version'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
+mode: retire

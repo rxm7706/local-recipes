@@ -1,0 +1,7 @@
+id: DOCTOR-CAP-26
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: due-for-verification selection
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

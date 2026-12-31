@@ -1,0 +1,9 @@
+handle: tunable policy
+marker: (shipped 2026-09-11)
+cited_as:
+- spec-pyforge-warden CAP-5
+- spec-pyforge-warden:CAP-5
+- pyforge-warden:CAP-5
+ledger: pyforge-warden:CAP-5
+provenance: spec-pyforge-warden CAP-5
+id: WARDEN-CAP-5

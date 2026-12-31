@@ -1,0 +1,10 @@
+handle: re-baseline + resume package
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-31
+- spec-pyforge-marshal:CAP-31
+- pyforge-marshal:CAP-31
+- spec-artifact-chain-reconciliation CAP-7
+ledger: pyforge-marshal:CAP-31
+provenance: spec-artifact-chain-reconciliation CAP-7
+id: MARSHL-CAP-31

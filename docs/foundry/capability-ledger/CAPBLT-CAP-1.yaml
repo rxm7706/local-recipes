@@ -1,0 +1,7 @@
+id: CAPBLT-CAP-1
+spec: foundry-capability-ledger
+station: pyforge-steward
+heading: Tracked ledger
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned

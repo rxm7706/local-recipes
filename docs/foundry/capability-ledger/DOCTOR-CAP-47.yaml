@@ -1,0 +1,7 @@
+id: DOCTOR-CAP-47
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: '`deferred_work_promote.py` also promotes already-identified Tier-3 entries
+  that have no tracked twin'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: retire

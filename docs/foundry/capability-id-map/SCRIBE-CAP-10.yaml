@@ -1,0 +1,11 @@
+handle: Compile each in-flight story spec as one `kind=doc` node
+marker: '(shipped 2026-09-13; amended 2026-12-06 for the move to BMAD v7: in flight
+  is read from the story''s plan, a clause met when Story 44.1 lands)'
+cited_as:
+- spec-pyforge-scribe CAP-10
+- spec-pyforge-scribe:CAP-10
+- pyforge-scribe:CAP-10
+- spec-scribe-in-flight-story-specs CAP-1
+ledger: pyforge-scribe:CAP-10
+provenance: spec-scribe-in-flight-story-specs CAP-1
+id: SCRIBE-CAP-10

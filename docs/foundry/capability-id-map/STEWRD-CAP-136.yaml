@@ -1,0 +1,10 @@
+handle: mint-time story identity and new `DW-` ids
+marker: (shipped 2026-09-15)
+cited_as:
+- spec-pyforge-steward CAP-136
+- spec-pyforge-steward:CAP-136
+- pyforge-steward:CAP-136
+- spec-vocabulary-one-name-one-job CAP-6
+ledger: pyforge-steward:CAP-136
+provenance: spec-vocabulary-one-name-one-job CAP-6
+id: STEWRD-CAP-136

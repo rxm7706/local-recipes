@@ -1,0 +1,9 @@
+id: STEWRD-CAP-43
+spec: pyforge-steward
+station: pyforge-steward
+heading: Channel publish + pixi feature (optional follow-on)
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: retire
+note: retired 2026-12-24 by the operator's ruling that the bmad-suite metapackage
+  leaves the lock; steward Story 173.2 removed the feature and the environment bmad-suite-full
+  (modes.md rule 1)

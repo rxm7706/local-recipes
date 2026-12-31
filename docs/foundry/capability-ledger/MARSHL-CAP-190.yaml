@@ -1,0 +1,7 @@
+id: MARSHL-CAP-190
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: scope-violation enforcement is per-station hard, warn or off, default warn
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

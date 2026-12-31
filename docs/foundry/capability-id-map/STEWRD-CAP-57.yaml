@@ -1,0 +1,10 @@
+handle: bidirectional propagation of status, assignee, and identity link
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-steward CAP-57
+- spec-pyforge-steward:CAP-57
+- pyforge-steward:CAP-57
+- spec-jira-github-projects-sync CAP-1
+ledger: pyforge-steward:CAP-57
+provenance: spec-jira-github-projects-sync CAP-1
+id: STEWRD-CAP-57

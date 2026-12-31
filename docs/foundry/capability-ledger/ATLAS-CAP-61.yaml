@@ -1,0 +1,7 @@
+id: ATLAS-CAP-61
+spec: pyforge-atlas
+station: pyforge-atlas
+heading: Atlas keeps each scanned repo's dependency history
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
+mode: rebuild
+state: planned

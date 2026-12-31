@@ -1,0 +1,10 @@
+handle: the runbook is the procedure of record
+marker: (shipped 2026-09-17)
+cited_as:
+- spec-pyforge-doctor CAP-21
+- spec-pyforge-doctor:CAP-21
+- pyforge-doctor:CAP-21
+- spec-chain-currency-sweep CAP-2
+ledger: pyforge-doctor:CAP-21
+provenance: spec-chain-currency-sweep CAP-2
+id: DOCTOR-CAP-21

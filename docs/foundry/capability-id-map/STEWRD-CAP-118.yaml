@@ -1,0 +1,10 @@
+handle: publish path plus steward trust review
+marker: (shipped 2026-09-15)
+cited_as:
+- spec-pyforge-steward CAP-118
+- spec-pyforge-steward:CAP-118
+- pyforge-steward:CAP-118
+- spec-self-hosted-bmad-marketplace CAP-2
+ledger: pyforge-steward:CAP-118
+provenance: spec-self-hosted-bmad-marketplace CAP-2
+id: STEWRD-CAP-118

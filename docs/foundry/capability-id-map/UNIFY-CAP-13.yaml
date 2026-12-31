@@ -1,0 +1,9 @@
+handle: Behaviour flips without a redeploy.
+marker: ''
+cited_as:
+- spec-pyforge-unifying-strategy CAP-13
+- spec-pyforge-unifying-strategy:CAP-13
+- pyforge-unifying-strategy:CAP-13
+ledger: pyforge-unifying-strategy:CAP-13
+provenance: ''
+id: UNIFY-CAP-13

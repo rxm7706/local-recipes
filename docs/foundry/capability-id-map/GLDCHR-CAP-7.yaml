@@ -1,0 +1,9 @@
+handle: constitutive claims are enforced, not asserted.
+marker: ''
+cited_as:
+- spec-pyforge-charter CAP-7
+- spec-pyforge-charter:CAP-7
+- pyforge-charter:CAP-7
+ledger: pyforge-charter:CAP-7
+provenance: ''
+id: GLDCHR-CAP-7

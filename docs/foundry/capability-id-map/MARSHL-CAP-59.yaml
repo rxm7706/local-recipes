@@ -1,0 +1,10 @@
+handle: model tiering as policy
+marker: (shipped 2026-09-16)
+cited_as:
+- spec-pyforge-marshal CAP-59
+- spec-pyforge-marshal:CAP-59
+- pyforge-marshal:CAP-59
+- spec-bmad-loop-governance CAP-3
+ledger: pyforge-marshal:CAP-59
+provenance: spec-bmad-loop-governance CAP-3
+id: MARSHL-CAP-59

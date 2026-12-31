@@ -1,0 +1,12 @@
+handle: 'one Pages deployment: the dossier at root, Kedro-Viz at `/kedro-viz/`'
+marker: (shipped 2026-10-15; root and path clauses superseded by CAP-52, its two-generator
+  shape by CAP-61 on 2026-10-15; `dashboard.yml` is `pages.yml` since steward Story
+  102.1, still the one `deploy-pages` caller)
+cited_as:
+- spec-pyforge-herald CAP-44
+- spec-pyforge-herald:CAP-44
+- pyforge-herald:CAP-44
+- spec-pyforge-pages CAP-2
+ledger: pyforge-herald:CAP-44
+provenance: spec-pyforge-pages CAP-2
+id: HERALD-CAP-44

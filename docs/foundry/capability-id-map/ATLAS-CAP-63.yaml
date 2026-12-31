@@ -1,0 +1,18 @@
+handle: Vizro boards publish as static exports under `/dashboard/vizro/`
+marker: '(shipped 2026-10-24; amended 2026-10-15: runs in `-e pyforge-atlas`, and
+  the vendored `plotly.min.js` is the one exact-file vendored entry, in `docs-site/scripts/pages.mts`
+  since herald Story 43.7; amended 2026-10-19 by operator ruling: the producer builds
+  the public data first, weekly and on push; extends CAP-8, CAP-40, CAP-42, CAP-50
+  and CAP-62; binds `sld:AD-10` of the steward spine)'
+cited_as:
+- spec-pyforge-atlas CAP-63
+- spec-pyforge-atlas:CAP-63
+- pyforge-atlas:CAP-63
+ledger: pyforge-atlas:CAP-63
+provenance: 'spec-pyforge-atlas CAP-63 (shipped 2026-10-24; amended 2026-10-15: runs
+  in `-e pyforge-atlas`, and the vendored `plotly.min.js` is the one exact-file vendored
+  entry, in `docs-site/scripts/pages.mts` since herald Story 43.7; amended 2026-10-19
+  by operator ruling: the producer builds the public data first, weekly and on push;
+  extends CAP-8, CAP-40, CAP-42, CAP-50 and CAP-62; binds `sld:AD-10` of the steward
+  spine); amended 2026-11-22'
+id: ATLAS-CAP-63

@@ -1,0 +1,9 @@
+handle: a deck exports as a native, editable .pptx through pptxgenjs-plus
+marker: (shipped 2026-10-08)
+cited_as:
+- spec-pyforge-herald CAP-57
+- spec-pyforge-herald:CAP-57
+- pyforge-herald:CAP-57
+ledger: pyforge-herald:CAP-57
+provenance: spec-pyforge-herald CAP-57
+id: HERALD-CAP-57

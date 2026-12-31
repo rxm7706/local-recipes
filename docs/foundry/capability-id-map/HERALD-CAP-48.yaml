@@ -1,0 +1,9 @@
+handle: the windowed Design read never loops on a stalled window
+marker: '(retired 2026-11-28: standalone Claude Design closes 2026-12-14)'
+cited_as:
+- spec-pyforge-herald CAP-48
+- spec-pyforge-herald:CAP-48
+- pyforge-herald:CAP-48
+ledger: pyforge-herald:CAP-48
+provenance: spec-pyforge-herald CAP-48
+id: HERALD-CAP-48

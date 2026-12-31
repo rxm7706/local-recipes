@@ -1,0 +1,9 @@
+handle: the second `sync-all` run is proven unchanged on a real deck
+marker: '(retired 2026-11-28: standalone Claude Design closes 2026-12-14)'
+cited_as:
+- spec-pyforge-herald CAP-50
+- spec-pyforge-herald:CAP-50
+- pyforge-herald:CAP-50
+ledger: pyforge-herald:CAP-50
+provenance: spec-pyforge-herald CAP-50
+id: HERALD-CAP-50

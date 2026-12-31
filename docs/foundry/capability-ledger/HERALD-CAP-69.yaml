@@ -1,0 +1,9 @@
+id: HERALD-CAP-69
+spec: pyforge-herald
+station: pyforge-herald
+heading: Herald shall render the roadmap, dossier statuses and deck facts at build
+  time, so no branch commits them
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
+mode: B-only
+note: never built; herald Stories 77.1 and 77.2 (minted 2026-12-30 on the operator's
+  eight decisions, not done yet) carry it (rule 7)

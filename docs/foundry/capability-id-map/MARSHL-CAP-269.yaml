@@ -1,0 +1,9 @@
+handle: the ledger union heal merges the base, so the merge it retries is clean
+marker: (shipped 2026-10-10; amended 2026-09-27, Story 59.1 reviews 1 and 2)
+cited_as:
+- spec-pyforge-marshal CAP-269
+- spec-pyforge-marshal:CAP-269
+- pyforge-marshal:CAP-269
+ledger: pyforge-marshal:CAP-269
+provenance: spec-pyforge-marshal CAP-269
+id: MARSHL-CAP-269

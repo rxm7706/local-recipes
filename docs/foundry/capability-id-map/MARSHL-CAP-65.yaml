@@ -1,0 +1,10 @@
+handle: The operator answer is one command
+marker: (shipped 2026-08-23)
+cited_as:
+- spec-pyforge-marshal CAP-65
+- spec-pyforge-marshal:CAP-65
+- pyforge-marshal:CAP-65
+- spec-bmad-loop-liveness-footgun CAP-2
+ledger: pyforge-marshal:CAP-65
+provenance: spec-bmad-loop-liveness-footgun CAP-2
+id: MARSHL-CAP-65

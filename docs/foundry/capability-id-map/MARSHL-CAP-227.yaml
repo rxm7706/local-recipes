@@ -1,0 +1,10 @@
+handle: No run-state read from a home directory remains in the fleet
+marker: (shipped 2026-11-11)
+cited_as:
+- spec-pyforge-marshal CAP-227
+- spec-pyforge-marshal:CAP-227
+- pyforge-marshal:CAP-227
+- spec-run-state-one-publisher CAP-4
+ledger: pyforge-marshal:CAP-227
+provenance: spec-run-state-one-publisher CAP-4
+id: MARSHL-CAP-227

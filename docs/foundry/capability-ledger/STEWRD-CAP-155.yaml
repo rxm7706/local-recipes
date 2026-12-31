@@ -1,0 +1,8 @@
+id: STEWRD-CAP-155
+spec: pyforge-steward
+station: pyforge-steward
+heading: '`workspace clean` archives the work, never the environments, and one undecidable
+  record never stops the sweep'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned

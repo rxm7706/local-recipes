@@ -1,0 +1,9 @@
+handle: the dispatched Claude session is launched with the instruction-file mode pinned
+marker: (shipped 2026-09-20)
+cited_as:
+- spec-pyforge-marshal CAP-262
+- spec-pyforge-marshal:CAP-262
+- pyforge-marshal:CAP-262
+ledger: pyforge-marshal:CAP-262
+provenance: spec-pyforge-marshal CAP-262
+id: MARSHL-CAP-262

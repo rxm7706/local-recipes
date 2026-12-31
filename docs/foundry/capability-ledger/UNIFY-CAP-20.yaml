@@ -1,0 +1,8 @@
+id: UNIFY-CAP-20
+spec: pyforge-unifying-strategy
+station: pyforge-steward
+heading: A start tool does the work it names, from one closed table
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: A-only
+expiry: steward:121.5
+note: host/portals later; laptop stack first; not Launch

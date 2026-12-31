@@ -1,0 +1,10 @@
+handle: doctor gains the branch-name fallback and a loose fourth route
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-129
+- spec-pyforge-marshal:CAP-129
+- pyforge-marshal:CAP-129
+- spec-landing-evidence-grammar CAP-4
+ledger: pyforge-marshal:CAP-129
+provenance: spec-landing-evidence-grammar CAP-4
+id: MARSHL-CAP-129

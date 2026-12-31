@@ -1,0 +1,10 @@
+handle: dual-era atlas face on the host path
+marker: (shipped 2026-08-27)
+cited_as:
+- spec-pyforge-steward CAP-67
+- spec-pyforge-steward:CAP-67
+- pyforge-steward:CAP-67
+- spec-mcp-era-isolation CAP-1
+ledger: pyforge-steward:CAP-67
+provenance: spec-mcp-era-isolation CAP-1
+id: STEWRD-CAP-67

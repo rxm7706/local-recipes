@@ -1,0 +1,10 @@
+handle: BMAD-estate cutover readiness
+marker: (shipped 2026-09-13)
+cited_as:
+- spec-pyforge-steward CAP-38
+- spec-pyforge-steward:CAP-38
+- pyforge-steward:CAP-38
+- spec-bmad-suite-lifecycle CAP-9
+ledger: pyforge-steward:CAP-38
+provenance: spec-bmad-suite-lifecycle CAP-9
+id: STEWRD-CAP-38

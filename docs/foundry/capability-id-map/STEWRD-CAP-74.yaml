@@ -1,0 +1,10 @@
+handle: a station without a real app keeps its identity stub
+marker: (shipped 2026-09-12)
+cited_as:
+- spec-pyforge-steward CAP-74
+- spec-pyforge-steward:CAP-74
+- pyforge-steward:CAP-74
+- spec-mcp-host-real-station-tools CAP-2
+ledger: pyforge-steward:CAP-74
+provenance: spec-mcp-host-real-station-tools CAP-2
+id: STEWRD-CAP-74

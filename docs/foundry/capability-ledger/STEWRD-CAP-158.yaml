@@ -1,0 +1,7 @@
+id: STEWRD-CAP-158
+spec: pyforge-steward
+station: pyforge-steward
+heading: steward reads `origin/main` and its own branches by their full refs
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned

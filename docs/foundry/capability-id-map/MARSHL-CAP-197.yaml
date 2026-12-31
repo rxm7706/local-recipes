@@ -1,0 +1,10 @@
+handle: the multi-harness matrix tells the truth per currency
+marker: (shipped 2026-10-08)
+cited_as:
+- spec-pyforge-marshal CAP-197
+- spec-pyforge-marshal:CAP-197
+- pyforge-marshal:CAP-197
+- spec-marshal-token-economy CAP-24
+ledger: pyforge-marshal:CAP-197
+provenance: spec-marshal-token-economy CAP-24
+id: MARSHL-CAP-197

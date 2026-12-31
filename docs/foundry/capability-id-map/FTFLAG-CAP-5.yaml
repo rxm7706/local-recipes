@@ -1,0 +1,9 @@
+handle: the tree can say what the rule needs.
+marker: ''
+cited_as:
+- spec-feature-flag-governance CAP-5
+- spec-feature-flag-governance:CAP-5
+- feature-flag-governance:CAP-5
+ledger: feature-flag-governance:CAP-5
+provenance: ''
+id: FTFLAG-CAP-5

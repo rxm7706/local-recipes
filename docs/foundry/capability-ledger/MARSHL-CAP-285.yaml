@@ -1,0 +1,8 @@
+id: MARSHL-CAP-285
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: an operator-run refresh reads every harness's live model list and reports
+  drift
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

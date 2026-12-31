@@ -1,0 +1,7 @@
+id: DOCTOR-CAP-7
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: '`monitor --fleet` can watch `adoption` as a normalized Finding'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

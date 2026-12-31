@@ -1,0 +1,10 @@
+handle: eval-quality pilot runs
+marker: (shipped 2026-09-13)
+cited_as:
+- spec-pyforge-steward CAP-36
+- spec-pyforge-steward:CAP-36
+- pyforge-steward:CAP-36
+- spec-bmad-suite-lifecycle CAP-7
+ledger: pyforge-steward:CAP-36
+provenance: spec-bmad-suite-lifecycle CAP-7
+id: STEWRD-CAP-36

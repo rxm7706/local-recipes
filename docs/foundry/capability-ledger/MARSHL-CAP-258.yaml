@@ -1,0 +1,8 @@
+id: MARSHL-CAP-258
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: a session that halts blocked with its verdict uncommitted is a blocked outcome,
+  not an operator stop
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

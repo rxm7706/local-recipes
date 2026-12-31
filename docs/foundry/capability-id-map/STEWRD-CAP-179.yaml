@@ -1,0 +1,10 @@
+handle: the public contract is one companion, and a meta-test fails when the code
+  has more
+marker: (shipped 2026-11-12; Story 122.2; works with spec-pyforge-unifying-strategy:CAP-20)
+cited_as:
+- spec-pyforge-steward CAP-179
+- spec-pyforge-steward:CAP-179
+- pyforge-steward:CAP-179
+ledger: pyforge-steward:CAP-179
+provenance: spec-pyforge-steward CAP-179
+id: STEWRD-CAP-179

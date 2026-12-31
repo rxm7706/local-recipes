@@ -1,0 +1,11 @@
+handle: every Doctor source reads the planning store through one adapter, and a retired
+  planning path in Doctor's code is named
+marker: '(ready 2026-12-06; not met: the retired-path guard''s baseline holds no row,
+  DW-doctor-83-12-2)'
+cited_as:
+- spec-pyforge-doctor CAP-104
+- spec-pyforge-doctor:CAP-104
+- pyforge-doctor:CAP-104
+ledger: pyforge-doctor:CAP-104
+provenance: ''
+id: DOCTOR-CAP-104

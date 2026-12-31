@@ -1,0 +1,10 @@
+handle: PowerPoints push back, and every push proves itself.
+marker: '(retired 2026-11-28: standalone Claude Design closes 2026-12-14)'
+cited_as:
+- spec-pyforge-herald CAP-34
+- spec-pyforge-herald:CAP-34
+- pyforge-herald:CAP-34
+- spec-design-sync-loop CAP-6
+ledger: pyforge-herald:CAP-34
+provenance: spec-design-sync-loop CAP-6
+id: HERALD-CAP-34

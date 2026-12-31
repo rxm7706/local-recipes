@@ -1,0 +1,10 @@
+id: STEWRD-CAP-203
+spec: pyforge-steward
+station: pyforge-steward
+heading: 'Steward shall compare each machine''s harness settings with the repo''s
+  policy and install its baseline: git hooks, folder trust, attribution off'
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned
+note: built and reviewed 2026-12-20 by steward Story 168.2 (done), after an independent
+  review whose findings landed in the same pull request; modes.md rule 10

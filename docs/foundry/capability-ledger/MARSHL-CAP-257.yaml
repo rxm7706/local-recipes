@@ -1,0 +1,8 @@
+id: MARSHL-CAP-257
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: the watch's marshal-status probe is executable and proven against the real
+  interpreter
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

@@ -1,0 +1,8 @@
+id: DOCTOR-CAP-86
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: a done story's recommended follow-up review is carried, and Doctor checks
+  it on every PR
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

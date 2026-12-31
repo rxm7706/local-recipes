@@ -1,0 +1,7 @@
+id: MARSHL-CAP-214
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: a quick-dev'd story's spec gets the loop-landed durability guarantee
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

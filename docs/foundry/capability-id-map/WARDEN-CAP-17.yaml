@@ -1,0 +1,10 @@
+handle: results + derived progress
+marker: (shipped 2026-08-22)
+cited_as:
+- spec-pyforge-warden CAP-17
+- spec-pyforge-warden:CAP-17
+- pyforge-warden:CAP-17
+- spec-compliance-factory-web-face CAP-2
+ledger: pyforge-warden:CAP-17
+provenance: spec-compliance-factory-web-face CAP-2
+id: WARDEN-CAP-17

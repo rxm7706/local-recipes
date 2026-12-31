@@ -1,0 +1,10 @@
+handle: WHEN a person says yes to a preview, the product shall put the listed programs
+  and settings in place and change nothing else. (E03)
+marker: (ready 2026-12-27)
+cited_as:
+- spec-pyforge-machine-setup CAP-3
+- spec-pyforge-machine-setup:CAP-3
+- pyforge-machine-setup:CAP-3
+ledger: pyforge-machine-setup:CAP-3
+provenance: ''
+id: MCHSTP-CAP-3

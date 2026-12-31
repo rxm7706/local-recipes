@@ -1,0 +1,9 @@
+handle: marshal's shell-outs name the Guild env
+marker: (shipped 2026-10-26)
+cited_as:
+- spec-pyforge-marshal CAP-263
+- spec-pyforge-marshal:CAP-263
+- pyforge-marshal:CAP-263
+ledger: pyforge-marshal:CAP-263
+provenance: spec-pyforge-marshal CAP-263
+id: MARSHL-CAP-263

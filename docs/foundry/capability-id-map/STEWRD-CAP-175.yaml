@@ -1,0 +1,11 @@
+handle: the preflight and a PR's CI answer within a measured budget, and a station
+  suite runs once, as its package-local and live-tree halves
+marker: (ready 2026-10-27; corrected 2026-12-04, Story 117.48; extends CAP-159, CAP-166;
+  works with CAP-174, spec-pyforge-core:CAP-8, spec-coverage-gate-independence)
+cited_as:
+- spec-pyforge-steward CAP-175
+- spec-pyforge-steward:CAP-175
+- pyforge-steward:CAP-175
+ledger: pyforge-steward:CAP-175
+provenance: spec-pyforge-steward CAP-175
+id: STEWRD-CAP-175

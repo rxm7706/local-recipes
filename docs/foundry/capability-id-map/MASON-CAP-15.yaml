@@ -1,0 +1,11 @@
+handle: 'first slice: recipe generation, built + parallel-validated in one epic'
+marker: '(retired 2026-09-12: the rebuild campaign closed in Story 15.1 and both compiled
+  mirrors were deleted)'
+cited_as:
+- spec-pyforge-mason CAP-15
+- spec-pyforge-mason:CAP-15
+- pyforge-mason:CAP-15
+- spec-conda-forge-expert-rebuild CAP-2
+ledger: pyforge-mason:CAP-15
+provenance: spec-conda-forge-expert-rebuild CAP-2
+id: MASON-CAP-15

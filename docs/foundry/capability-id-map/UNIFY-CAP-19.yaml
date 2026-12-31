@@ -1,0 +1,9 @@
+handle: One HTAP query plane; stations are clients.
+marker: ''
+cited_as:
+- spec-pyforge-unifying-strategy CAP-19
+- spec-pyforge-unifying-strategy:CAP-19
+- pyforge-unifying-strategy:CAP-19
+ledger: pyforge-unifying-strategy:CAP-19
+provenance: ''
+id: UNIFY-CAP-19

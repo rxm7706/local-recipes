@@ -1,0 +1,7 @@
+id: DOCTOR-CAP-77
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: the map of what no agent can verify without a live proof
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned

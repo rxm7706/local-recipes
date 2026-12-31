@@ -1,0 +1,10 @@
+handle: the catalog stays a maintained, current artifact
+marker: '(retired 2026-11-10: closed one-time campaign)'
+cited_as:
+- spec-pyforge-doctor CAP-55
+- spec-pyforge-doctor:CAP-55
+- pyforge-doctor:CAP-55
+- spec-fleet-hygiene-verification-exemplar-program CAP-1
+ledger: pyforge-doctor:CAP-55
+provenance: spec-fleet-hygiene-verification-exemplar-program CAP-1
+id: DOCTOR-CAP-55

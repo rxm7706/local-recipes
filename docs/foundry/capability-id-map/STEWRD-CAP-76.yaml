@@ -1,0 +1,10 @@
+handle: repo sets + coordinated start
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-76
+- spec-pyforge-steward:CAP-76
+- pyforge-steward:CAP-76
+- spec-multi-repo-workspaces CAP-1
+ledger: pyforge-steward:CAP-76
+provenance: spec-multi-repo-workspaces CAP-1
+id: STEWRD-CAP-76

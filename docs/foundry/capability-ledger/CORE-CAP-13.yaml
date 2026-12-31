@@ -1,0 +1,7 @@
+id: CORE-CAP-13
+spec: pyforge-core
+station: pyforge-marshal
+heading: one function answers the root of record and the forge slug
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: rebuild
+state: planned

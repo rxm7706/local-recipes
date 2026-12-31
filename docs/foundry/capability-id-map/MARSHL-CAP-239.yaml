@@ -1,0 +1,10 @@
+handle: bmad-loop names the governed paths it changed in the memlog
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-239
+- spec-pyforge-marshal:CAP-239
+- pyforge-marshal:CAP-239
+- spec-surface-drift-reconciliation CAP-7
+ledger: pyforge-marshal:CAP-239
+provenance: spec-surface-drift-reconciliation CAP-7
+id: MARSHL-CAP-239

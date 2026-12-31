@@ -1,0 +1,10 @@
+handle: the Design side is used as a design surface
+marker: '(retired 2026-11-28: standalone Claude Design closes 2026-12-14)'
+cited_as:
+- spec-pyforge-herald CAP-24
+- spec-pyforge-herald:CAP-24
+- pyforge-herald:CAP-24
+- spec-deck-family-lockstep CAP-5
+ledger: pyforge-herald:CAP-24
+provenance: spec-deck-family-lockstep CAP-5
+id: HERALD-CAP-24

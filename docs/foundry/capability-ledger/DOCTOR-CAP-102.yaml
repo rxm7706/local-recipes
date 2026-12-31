@@ -1,0 +1,9 @@
+id: DOCTOR-CAP-102
+spec: pyforge-doctor
+station: pyforge-doctor
+heading: a resolved row's fix survives the branch, and a test-only row touches only
+  tests
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
+mode: rebuild
+state: planned
+defaulted: '2026-11-30'

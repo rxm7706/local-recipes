@@ -1,0 +1,10 @@
+handle: partial state is named, never silent
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-steward CAP-20
+- spec-pyforge-steward:CAP-20
+- pyforge-steward:CAP-20
+- spec-bmad-module-provisioning CAP-3
+ledger: pyforge-steward:CAP-20
+provenance: spec-bmad-module-provisioning CAP-3
+id: STEWRD-CAP-20

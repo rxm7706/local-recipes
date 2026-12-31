@@ -1,0 +1,10 @@
+handle: hand-picking a story for quick-dev keeps tracked state coherent
+marker: (shipped 2026-09-09)
+cited_as:
+- spec-pyforge-marshal CAP-215
+- spec-pyforge-marshal:CAP-215
+- pyforge-marshal:CAP-215
+- spec-quick-dev-reconciliation CAP-4
+ledger: pyforge-marshal:CAP-215
+provenance: spec-quick-dev-reconciliation CAP-4
+id: MARSHL-CAP-215

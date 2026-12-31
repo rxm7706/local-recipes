@@ -1,0 +1,7 @@
+id: CAPBLT-CAP-3
+spec: foundry-capability-ledger
+station: pyforge-steward
+heading: Case-list join
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+mode: rebuild
+state: planned

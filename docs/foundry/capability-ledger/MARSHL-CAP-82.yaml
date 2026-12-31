@@ -1,0 +1,6 @@
+id: MARSHL-CAP-82
+spec: pyforge-marshal
+station: pyforge-marshal
+heading: resolution ships in `data.js`; the JS never re-derives
+path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+mode: retire
