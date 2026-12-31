@@ -1,7 +1,7 @@
 ---
 title: "oracle, pixi pages and CI config stop being one shared rewrite"
 ticket: "2"
-status: built
+status: done
 interactive: false
 review: none
 baseline_revision: "92b2ad0c35f0f098bf91ca657116754a725a4b79"

@@ -1,6 +1,6 @@
 handle: Herald shall render the roadmap, dossier statuses and deck facts at build
   time, so no branch commits them.
-marker: (ready 2026-12-29)
+marker: (shipped 2026-12-31)
 cited_as:
 - spec-pyforge-herald CAP-69
 - spec-pyforge-herald:CAP-69

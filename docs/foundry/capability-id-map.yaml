@@ -2335,7 +2335,7 @@ capabilities:
     ledger: "pyforge-steward:CAP-220"
     cited_as: ["spec-pyforge-steward CAP-220", "spec-pyforge-steward:CAP-220", "pyforge-steward:CAP-220"]
     handle: "Steward shall derive or split each shared registry that unrelated branches rewrite."
-    marker: "(ready 2026-12-29)"
+    marker: "(shipped 2026-12-31)"
     provenance: ""
   - id: "STEWRD-CAP-221"
     spec: "pyforge-steward"
@@ -2362,7 +2362,7 @@ capabilities:
     ledger: "pyforge-steward:CAP-223"
     cited_as: ["spec-pyforge-steward CAP-223", "spec-pyforge-steward:CAP-223", "pyforge-steward:CAP-223"]
     handle: "Steward shall remove duplicate and finished gates and narrow the gates that remain."
-    marker: "(ready 2026-12-29)"
+    marker: "(shipped 2026-12-31)"
     provenance: ""
   - id: "STEWRD-CAP-224"
     spec: "pyforge-steward"
@@ -5215,7 +5215,7 @@ capabilities:
     ledger: "pyforge-doctor:CAP-124"
     cited_as: ["spec-pyforge-doctor CAP-124", "spec-pyforge-doctor:CAP-124", "pyforge-doctor:CAP-124"]
     handle: "Doctor shall let the flag rule hold permanent flags, several keys per Story and one on-or-off switch per gate."
-    marker: "(ready 2026-12-29)"
+    marker: "(shipped 2026-12-31)"
     provenance: ""
   - id: "DOCTOR-CAP-125"
     spec: "pyforge-doctor"
@@ -5845,7 +5845,7 @@ capabilities:
     ledger: "pyforge-herald:CAP-69"
     cited_as: ["spec-pyforge-herald CAP-69", "spec-pyforge-herald:CAP-69", "pyforge-herald:CAP-69"]
     handle: "Herald shall render the roadmap, dossier statuses and deck facts at build time, so no branch commits them."
-    marker: "(ready 2026-12-29)"
+    marker: "(shipped 2026-12-31)"
     provenance: ""
   - id: "MARSHL-CAP-1"
     spec: "pyforge-marshal"
@@ -9310,7 +9310,7 @@ capabilities:
     ledger: "pyforge-mason:CAP-39"
     cited_as: ["spec-pyforge-mason CAP-39", "spec-pyforge-mason:CAP-39", "pyforge-mason:CAP-39"]
     handle: "Mason shall drop the finished checks of its commit history against the conda-forge-expert surface and keep its seam tests."
-    marker: "(ready 2026-12-29)"
+    marker: "(shipped 2026-12-31)"
     provenance: ""
   - id: "SCRIBE-CAP-1"
     spec: "pyforge-scribe"

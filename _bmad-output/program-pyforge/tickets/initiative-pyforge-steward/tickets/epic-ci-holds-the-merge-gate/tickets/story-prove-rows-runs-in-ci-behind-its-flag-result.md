@@ -1,7 +1,7 @@
 ---
 title: "prove-rows runs in CI behind its flag"
 ticket: 2
-status: built
+status: done
 interactive: false
 review: none
 baseline_revision: "b28a22d7b6ba69901f49d53224cd9feb19de6813"
