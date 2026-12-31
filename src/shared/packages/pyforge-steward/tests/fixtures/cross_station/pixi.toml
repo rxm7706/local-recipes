@@ -1428,7 +1428,7 @@ description = "steward Story 164.2 (STEWRD-CAP-192): every override in _bmad/cus
 cmd = "python scripts/bmad_override_check.py"
 
 [feature.guild-tasks.tasks.skill-lock-check]
-description = "steward Story 164.1 (STEWRD-CAP-191): the installed BMAD skills are what the committed skills-lock.json says. Holds the lock and .agents/skills/, .claude/skills/ and .devin/skills/ to the module set (docs/governance/bmad-module-set.toml) and the estate's list (docs/governance/estate-skills.toml): the seven harness ids and the three install ids the Skills CLI is given; every ref a release tag or a full commit; each lock entry's source, ref, commit and path equal to its row; each locked skill a real, tracked folder under .agents/skills/ whose hash is the lock's, with a tracked relative link in .claude/skills/ and .devin/skills/; no name a locked retired.toml lists; every entry locked or on the estate's list; the scripts setup lays for a module under _bmad/<row name>/scripts/ equal to the digest the upgrade duty recorded in its row (Story 173.1). Runs no installer and needs no network. Exit 0 pass, 1 findings, 2 cannot judge. Not a detector."
+description = "steward Story 164.1 (STEWRD-CAP-191): the installed BMAD skills are what the committed skills-lock.json says. Holds the lock and .agents/skills/ plus the harness skill links to the module set (docs/governance/bmad-module-set.toml) and the estate's list (docs/governance/estate-skills.toml): the seven harness ids and the three install ids the Skills CLI is given; every ref a release tag or a full commit; each lock entry's source, ref, commit and path equal to its row; each locked skill a real, tracked folder under .agents/skills/ whose hash is the lock's, with a tracked relative link in each harness skills folder; no name a locked retired.toml lists; every entry locked or on the estate's list; the scripts setup lays for a module under _bmad/<row name>/scripts/ equal to the digest the upgrade duty recorded in its row (Story 173.1). Runs no installer and needs no network. Exit 0 pass, 1 findings, 2 cannot judge. Not a detector."
 cmd = "python scripts/skill_lock_check.py"
 
 [feature.guild-tasks.tasks.realization-register-check]
@@ -1811,7 +1811,7 @@ description = "Detector: no work exists only on this disk — local branches car
 cmd = "python scripts/unpushed_work_check.py"
 
 [feature.guild-tasks.tasks.mason-cfe-surface-check]
-description = "Detector (FR-45/AD-15): Mason (src/shared/packages/pyforge-mason/**) never modifies the conda-forge-expert surface (.claude/skills/conda-forge-expert/**, .agents/scripts/conda-forge-expert/**, .agents/mcp/conda_forge_server.py). Scans every commit touching the mason path (derived range, no hardcoded baseline) and flags any non-sanctioned one that also touches CFE — exactly one exception is allowed: a commit whose subject starts `retro:` AND whose diff includes the CFE CHANGELOG.md (subject alone never launders a CFE touch); a second such commit is itself a finding (`exception-reused`). scope=repo — reads tracked commit history only. Exits non-zero on any finding. Pass -- --json for machine output. Contract: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/ (Story 5.2)."
+description = "Detector (FR-45/AD-15): Mason (src/shared/packages/pyforge-mason/**) never modifies the conda-forge-expert surface (.agents/skills/conda-forge-expert/**, .agents/scripts/conda-forge-expert/**, .agents/mcp/conda_forge_server.py). Scans every commit touching the mason path (derived range, no hardcoded baseline) and flags any non-sanctioned one that also touches CFE — exactly one exception is allowed: a commit whose subject starts `retro:` AND whose diff includes the CFE CHANGELOG.md (subject alone never launders a CFE touch); a second such commit is itself a finding (`exception-reused`). scope=repo — reads tracked commit history only. Exits non-zero on any finding. Pass -- --json for machine output. Contract: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/ (Story 5.2)."
 cmd = "python scripts/mason_cfe_surface_check.py"
 
 [feature.guild-tasks.tasks.cfe-rebuild-guard-check]
@@ -1939,7 +1939,7 @@ description = "Story 45.2: re-scores a previously sealed run record from an eval
 cmd = "python evals/review-catches-planted-defect/driver.py replay"
 
 [feature.guild-tasks.tasks.sprint-ledger-sync]
-description = "Promote each project's Tier-3 story-status map to its TRACKED twin at planning-artifacts/sprint-status-ledger.yaml. implementation-artifacts/ is gitignored wholesale, so sprint-status.yaml is invisible to CI. Written in the feed's own shape so fleet_scan.parse_sprint_status reads both. Idempotent; run it when a story lands, then commit."
+description = "Promote each project's Tier-3 story-status map to its TRACKED twin ledger. implementation-artifacts/ is gitignored wholesale, so the Tier-3 status file is invisible to CI. Written in the feed's own shape so fleet_scan.parse_sprint_status reads both. Idempotent; run it when a story lands, then commit."
 cmd = "python scripts/promote_sprint_status.py"
 
 [feature.guild-tasks.tasks.retired-console-check]
@@ -2889,7 +2889,7 @@ mcp = ">=2.4.1"                   # steward 21.2: official SDK for atlas MCP hos
 # Story 12-1 (kedro-skills-audit-then-adopt): dev/tooling-only CLI, never a
 # pyproject.toml runtime dep. SelfExplainML conda (not conda-forge). Same floor
 # as [feature.local-recipes.dependencies]. See
-# archive/_bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-kedro-org-tooling-adoption/kedro-skills-audit-report.md.
+# the archived kedro-skills audit report.
 kedro-skills = ">=0.3.0"          # Distribute AI coding skills to Kedro projects.
 # AUD-ATLAS-010: semantic/models.py imports boring_semantic_layer at module
 # level. TEST/env supply only — not a pyforge-atlas package run-dep. Conda
@@ -2999,7 +2999,7 @@ cmd = "kedro skills list"
 cwd = "src/shared/packages/pyforge-atlas"
 
 [feature.pyforge-atlas.tasks.kedro-skills-install]
-description = "Story 12-1: install the catalog skill into the atlas project, under the id kedro-skills 0.3.0 gives it, `kedro-catalog-config` (0.1.1 called it `catalog-config`; atlas Story 59.2). --ide claude restricts the IDE-specific renderer to Claude Code (.claude/skills/); the canonical .agents/skills/ copy, .installed.json state, and the AGENTS.md block are written unconditionally regardless of --ide. Refuses on drift, exit 0, writing nothing (both managed SKILL.md copies carry an appended Atlas-overrides correction; measured against 0.3.0 on 2026-12-24). Never pass --force: it replaces the audited 0.1.1 text with 0.3.0's and drops the correction, and 0.3.0's text lands only after an audit (ATLAS-CAP-70). See kedro-skills-audit-report.md for the audited guidance."
+description = "Story 12-1: install the catalog skill into the atlas project, under the id kedro-skills 0.3.0 gives it, `kedro-catalog-config` (0.1.1 called it `catalog-config`; atlas Story 59.2). --ide claude restricts the IDE-specific renderer to Claude Code (the harness skills folder); the canonical .agents/skills/ copy, .installed.json state, and the AGENTS.md block are written unconditionally regardless of --ide. Refuses on drift, exit 0, writing nothing (both managed SKILL.md copies carry an appended Atlas-overrides correction; measured against 0.3.0 on 2026-12-24). Never pass --force: it replaces the audited 0.1.1 text with 0.3.0's and drops the correction, and 0.3.0's text lands only after an audit (ATLAS-CAP-70). See kedro-skills-audit-report.md for the audited guidance."
 cmd = "kedro skills install kedro-catalog-config --ide claude"
 cwd = "src/shared/packages/pyforge-atlas"
 
