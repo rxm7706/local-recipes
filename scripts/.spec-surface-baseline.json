@@ -491,9 +491,9 @@
    "docs/how-to/air-gapped-mirror-setup.md": "f664966cdb0158a9a07688a899ad7f2834e4dbd6",
    "docs/how-to/antigravity-developer-startup.md": "e62961fc79079fbcab13ac4d3cf671028a8b454e",
    "docs/how-to/bootstrap-a-machine-with-steward.md": "05817b8d5e4a2093177a64979f9c966676caf44d",
-   "docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md": "7ac8b6fc8350561f69b0cfbc577902e5c230e43f",
+   "docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md": "f5d0298051cba9624711c96a26890089b96e3fd6",
    "docs/how-to/configure-your-coding-agent.md": "a321d4c2001dc445c1f3bb8fff427ea2b2ad3d11",
-   "docs/how-to/cut-over-to-bmad-v7.md": "5f2f02b166f3b58d2aa92200f0bd4522b783952b",
+   "docs/how-to/cut-over-to-bmad-v7.md": "253e2e67ac883195a58c8dac4fdfa20edd64f0a0",
    "docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md": "e75c9f0309d94d947391f2ee0fe78f5c8e62c8ab",
    "docs/how-to/detect-concurrent-agent-activity.md": "5bd01d2d644cd607d707ea192e2d787c7fbbbdd8",
    "docs/how-to/diagnose-with-doctor.md": "cc5e9a543be1d29d1dfd4b1055cba3525620f695",
@@ -502,7 +502,7 @@
    "docs/how-to/feedstock-failure-remediation.md": "255b5cf12586d1454ff522d1ab1cbb125b967fc4",
    "docs/how-to/feedstock-platform-expansion.md": "8e9e6cfb139bda5a1651152833548783f8cbc419",
    "docs/how-to/github-actions-recipe-ci.md": "b67f58e3d3b1a9732f31118c78550452978c647b",
-   "docs/how-to/host-nebari.md": "53cbf7978ce01a8a63f4f8a0a11978f80ce52c0f",
+   "docs/how-to/host-nebari.md": "52570fc051cbe61656aecd5b571b5b6b34549c16",
    "docs/how-to/launch-a-cost-saving-interactive-session.md": "54bc82a3878f151902c2e382d73719842631ab40",
    "docs/how-to/manage-worktrees-with-bmad.md": "07e9e4420cb4fe9aa553d2400abdfd9b79e568b2",
    "docs/how-to/manticore-studio.md": "1971fbaacfc6673c1bc9c61214f2b9abe76059b6",
@@ -523,14 +523,14 @@
    "docs/how-to/refresh-the-estate.md": "985088e0fdd8e3f44790f8ffe6c9612a39e56596",
    "docs/how-to/restore-operations.md": "6e4e57245f812b65b29897f1c4108d54d8ce8c61",
    "docs/how-to/rotate-platform-secrets.md": "232efdbb2c3d4b7473bb4e71afb7675a6188764b",
-   "docs/how-to/run-a-deferral-burn-down.md": "2d3e76304a5ea33aceb931b8f1d311c8e8f7c844",
-   "docs/how-to/run-and-read-pr-preflight.md": "6bdc6fab16efe49c62e2ca93a16788a7df3e90d7",
+   "docs/how-to/run-a-deferral-burn-down.md": "e284863726c89f9c82c8bb385a76dcc4aaff2692",
+   "docs/how-to/run-and-read-pr-preflight.md": "322806d3fb90834e86058cf86b9b536cc91de179",
    "docs/how-to/run-and-understand-detectors.md": "9d8cbd21e013092379fc0a32e6ced627bac699b4",
    "docs/how-to/run-atlas-pipelines-and-read-datasets.md": "483e284060f874ca38bc8cd7ebb5d9df72af26c7",
    "docs/how-to/run-herald-live-backend-locally.md": "70f3e0b35a9255662ade1ecca5a6294380163eb8",
    "docs/how-to/scan-for-compliance-with-warden.md": "dd88dc1916a9b4362283d3b017628d3dd82c2523",
    "docs/how-to/schedule-the-scribe-nightly-compile.md": "ac566b3c28107bc6b4de93305abc43066e5e6ff7",
-   "docs/how-to/set-up-macos-windows-or-linux.md": "8643dcaf83fc7b1921e51b99d05ee860b60a5722",
+   "docs/how-to/set-up-macos-windows-or-linux.md": "a5d60a7e7e3ce6900da0a9e55e8515f22735982f",
    "docs/how-to/station-cli-operations.md": "3c14d978de9b686828a07689bb143237c156006b",
    "docs/how-to/track-upstream-todos.md": "5b68847f04bb8aeb291ae61ae9fe84747bbfe398",
    "docs/how-to/troubleshoot-bmad-agent-loops.md": "5c5e462fc3739e8034ee59d50a7ae4ac8e352372",
@@ -874,7 +874,7 @@
    "tests/scripts/test_record_loss_check.py": "dcbe1b795dd28fe101ebeed44018ed1e756281da",
    "tests/scripts/test_story_covers_check.py": "fb094a3e895a1c61199000b8195a601aedfbdde3"
   },
-  "memlog": "2f434ac10401e7c43d80acb939420767f91dfa92"
+  "memlog": "5d5544d6eb9a1d094e953231b5898f3260f764e2"
  },
  "guild/coverage-gate-independence": {
   "files": {
@@ -2316,7 +2316,7 @@
    "src/shared/packages/pyforge-core/tests/unit/test_errors.py": "cb0d234990797d401f15f4b59a247a96537648a9",
    "src/shared/packages/pyforge-core/tests/unit/test_exit_domains.py": "c2049a8dab4cf375e46d7a8b8ecbe8d192372dff",
    "src/shared/packages/pyforge-core/tests/unit/test_exit_domains_match_the_guild_roster.py": "60d85d610169d0773fc67aa286266aa7c62ea89c",
-   "src/shared/packages/pyforge-core/tests/unit/test_flags.py": "816f65b6f5cdc1f69b789c1deddb5a50d6278c11",
+   "src/shared/packages/pyforge-core/tests/unit/test_flags.py": "a952a680b85a9a6c8d72daac3265061227636464",
    "src/shared/packages/pyforge-core/tests/unit/test_flags_reader.py": "51a07ea8b508833d4500660316fea811b54c7197",
    "src/shared/packages/pyforge-core/tests/unit/test_hooks.py": "5ac71315e295d61831cd8b3794e2535cfcf11971",
    "src/shared/packages/pyforge-core/tests/unit/test_landing_evidence.py": "9b72f5bf4a7636f0395589312bb6d4688696765c",
@@ -2791,6 +2791,7 @@
    "src/shared/packages/pyforge-steward/src/pyforge/steward/pages.py": "fbc28fa211106dab0f879513c66bfe6d93cc8c43",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/pages_duty.py": "d1bf5129285325076eee6339a379a33e26b9fecd",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/passport.py": "87e3aca9fc606627f22e61c5d8ed8700a45ca3cc",
+   "src/shared/packages/pyforge-steward/src/pyforge/steward/pre_push_gate.py": "63b600efcb114bd566ee386ae96f5c645855edab",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py": "b9411f17046bde977bbaa07267b3cb93667854e0",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_budget.py": "c3cc8e6ab23bde759d82907b66ad90c78548e36f",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py": "907bd6cdaf2a6e74698ed5cd6b551c69fe4d5002",
@@ -2868,7 +2869,7 @@
    "src/shared/packages/pyforge-warden/src/pyforge/warden/vuln.py": "893fd0a7bc339ddb5960fb2e3faed0660ba9a074",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py": "d5e364d8d5dc66c2607fe6be6ddca93364ba26c0"
   },
-  "memlog": "17c7b03ff77f9c2a4fc88324fc4d3ecdde990982"
+  "memlog": "5eff664921f69e7ce8fdc62bba17244f3b59d525"
  },
  "marshal/pyforge-marshal": {
   "files": {
@@ -2964,7 +2965,7 @@
    "src/shared/packages/pyforge-core/tests/unit/test_errors.py": "cb0d234990797d401f15f4b59a247a96537648a9",
    "src/shared/packages/pyforge-core/tests/unit/test_exit_domains.py": "c2049a8dab4cf375e46d7a8b8ecbe8d192372dff",
    "src/shared/packages/pyforge-core/tests/unit/test_exit_domains_match_the_guild_roster.py": "60d85d610169d0773fc67aa286266aa7c62ea89c",
-   "src/shared/packages/pyforge-core/tests/unit/test_flags.py": "816f65b6f5cdc1f69b789c1deddb5a50d6278c11",
+   "src/shared/packages/pyforge-core/tests/unit/test_flags.py": "a952a680b85a9a6c8d72daac3265061227636464",
    "src/shared/packages/pyforge-core/tests/unit/test_flags_reader.py": "51a07ea8b508833d4500660316fea811b54c7197",
    "src/shared/packages/pyforge-core/tests/unit/test_hooks.py": "5ac71315e295d61831cd8b3794e2535cfcf11971",
    "src/shared/packages/pyforge-core/tests/unit/test_landing_evidence.py": "9b72f5bf4a7636f0395589312bb6d4688696765c",
@@ -3566,7 +3567,7 @@
    "src/shared/packages/pyforge-marshal/tests/unit/ticket_dispatch_fixture.py": "c5e6ef561695a926c4f50935bfd5c95b9365796c",
    "tests/scripts/test_tea_playwright_check.py": "f9ade4441b625b74b2a8bb53145646184b42ac6f"
   },
-  "memlog": "2d8a5e3ade6defb4654f39e9c8d95a5e26ec6ed0"
+  "memlog": "6e3331c9fe44157b4b201ae5bbc6844f02b1d5c7"
  },
  "marshal/pyforge-testing-charter": {
   "files": {
@@ -6142,7 +6143,7 @@
    "archive/docs/intake/sentinel/tokens/tokens.light.json": "742207bf2a214268be3a6340e11b7a6cc2b8e9cb",
    "archive/docs/intake/sentinel/tokens/tokens.pptx.json": "9caa4c08bcb23dcbc41a7fd0fc1774b83dbbd4c6",
    "docs/reference/agent-instruction-notes.md": "3b5e24fb51e322bddc9419bc75c0eb8c80ee8df5",
-   "docs/reference/agents-md-on-trigger.md": "317c2cce8a338733f4631b7d31c539cf01536035",
+   "docs/reference/agents-md-on-trigger.md": "08bcd2c117a819ede6d7496bf3464ee8fc9ab4f2",
    "scripts/bmad_estate_check.py": "8ed9b52aaa15dddf879eb2f8868cc49459eee778",
    "scripts/claude_instruction_mode_check.py": "3d64d49b07987e11de02da08ad5e79103be64978",
    "scripts/harness_projection.py": "c26e28f7d8af434731e1b9ba89d74b6c535928cd",
@@ -6231,7 +6232,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "259657df6ad6db5a1f629a397ed858f90aac4b9d",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "a31ddc86b6c4bf56334477253948f9984402c3c3"
   },
-  "memlog": "42b4ca8807d2fa7b77045e6a1c7f6faecae8fcad"
+  "memlog": "9a489de4a0b73ab7ab563462e0531e0cf52f71bd"
  },
  "steward/foundry-capability-ledger": {
   "files": {},
@@ -6264,7 +6265,7 @@
    ".github/workflows/lint-types.yml": "6f0d21b430ebd2e0d477be29be627903ad2fc00e",
    ".github/workflows/pages.yml": "f162e8b8c1bd076f7034cb4d52c043a418240e2d",
    ".github/workflows/pyforge-pip-install.yml": "373fa5355d9e10b852d58ebe2984040f74d03e3e",
-   ".pre-commit-config.yaml": "195a92eb99a4438030fff3c7c219a725aaf82411",
+   ".pre-commit-config.yaml": "04031c116b5b483502fb784f3e971d1b9a3e89c8",
    ".steward/keys-inventory.yaml": "bf804e787eef3694f18c70b2c617c22d15e640fd",
    ".steward/repo-sets.example.yaml": "b9e117fef74982791ef0276ddf2e0c84c0f5b14e",
    ".steward/sync-config.example.yaml": "0b53f4ee4a631ed12e479931c2bd53a53d6582b7",
@@ -6368,7 +6369,7 @@
    "scripts/platform_ci_test_requirements_check.py": "88270b0950cdbf35f3c7706d95826423f6c5e70b",
    "scripts/platform_image_pip_layer.py": "10b16d060483c3f6ca4ef20e321a2ca832d0c0a7",
    "scripts/platform_object_storage.py": "4b44d5fb99b6a5672c98586fd2df701d2ddfe7a1",
-   "scripts/pre_push_preflight.sh": "7dc85e1c8d34c20769b612810d47ae934ef32489",
+   "scripts/pre_push_preflight.sh": "cbe6649ebac41fde7bfb7a6db9b87036927b8f57",
    "scripts/precommit_config_check.py": "e28e508d9f4cbbb1c436e7c361f513fc0ce73fc4",
    "scripts/precommit_ruff_fix.py": "28d034dac7a33a9d0f522e0b03e6273d8143f7aa",
    "scripts/preflight_receipt_check.py": "9bd71450548ce8fc30ddd30af0a3292ec81e7dbe",
@@ -6525,6 +6526,7 @@
    "src/shared/packages/pyforge-steward/src/pyforge/steward/pages.py": "fbc28fa211106dab0f879513c66bfe6d93cc8c43",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/pages_duty.py": "d1bf5129285325076eee6339a379a33e26b9fecd",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/passport.py": "87e3aca9fc606627f22e61c5d8ed8700a45ca3cc",
+   "src/shared/packages/pyforge-steward/src/pyforge/steward/pre_push_gate.py": "63b600efcb114bd566ee386ae96f5c645855edab",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py": "b9411f17046bde977bbaa07267b3cb93667854e0",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_budget.py": "c3cc8e6ab23bde759d82907b66ad90c78548e36f",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py": "907bd6cdaf2a6e74698ed5cd6b551c69fe4d5002",
@@ -6732,6 +6734,9 @@
    "src/shared/packages/pyforge-steward/tests/unit/test_platform_ci_local_concurrency.py": "f6d9aac8cf30455693c49a70396ba9dcbe07dcec",
    "src/shared/packages/pyforge-steward/tests/unit/test_platform_ci_local_env_sync.py": "e4231ff27d75218a32856c8ac35516f97e52fae0",
    "src/shared/packages/pyforge-steward/tests/unit/test_platform_ci_local_killed_holder.py": "3ce3ee1ba5e271e93d6d218f98b5392f72a2701a",
+   "src/shared/packages/pyforge-steward/tests/unit/test_pre_push_flag.py": "650f2b08f0338080d082f891d36349bd664b6140",
+   "src/shared/packages/pyforge-steward/tests/unit/test_pre_push_gate.py": "dcdca87c91d8907f98678ab63c1e7e5ef780307c",
+   "src/shared/packages/pyforge-steward/tests/unit/test_pre_push_lane_switch.py": "01eb271dacc0b36a40cc613b6e91188d2b771a26",
    "src/shared/packages/pyforge-steward/tests/unit/test_precommit_ruff_fix.py": "1c0b3d625023bd8a0f1633eceed484d6892419a7",
    "src/shared/packages/pyforge-steward/tests/unit/test_preflight.py": "ddc7fdde2f7ce822fe2bf380fd81bf7e7d67b4d5",
    "src/shared/packages/pyforge-steward/tests/unit/test_preflight_alone_tail.py": "684e83e1597c97e46f04913faa67b9548af85756",
@@ -6829,7 +6834,7 @@
    "tests/scripts/test_solve_group_edge_check.py": "4d0702e28addb6aa0b16447395313439bc677408",
    "tests/scripts/test_upstream_todos_check.py": "6ac3e2113d4588742fc8ea3b494956fb2b0ce39b"
   },
-  "memlog": "858c3708016139f0358398fe201a4ae7f9396072"
+  "memlog": "6d18d0b08da23afd38e574ebebbd220b7bb56065"
  },
  "steward/pyforge-unifying-strategy": {
   "files": {
@@ -6960,7 +6965,7 @@
    "src/platform/config/estate_dsn.py": "6cdaffbd5751072f1527d4713eb6f8f41acfaf56",
    "src/platform/config/fastapi_app.py": "c14ce7c4769aabb1bbe3088c7522e8b836a24f05",
    "src/platform/config/flag-overlays.json": "817c5f830131a2f1a220901e89486ea0d7cb585c",
-   "src/platform/config/flags.json": "5b98d91689f1e8b4bef727dc8e6ea6cb83cb2a48",
+   "src/platform/config/flags.json": "32bdfba67841e7cc073f62a2bfcd489f4a1f35fc",
    "src/platform/config/legacy_compliance.py": "a5b7ab7d326db8c561ab045bad73ffae485af7b0",
    "src/platform/config/local_dev/__init__.py": "74afb56d9e30d68ebfb957be72ad7f86bfe94921",
    "src/platform/config/local_dev/keys.py": "07357d2e4716b558f3fcf829a837c7b47f77d8c7",
@@ -7294,7 +7299,7 @@
    "src/platform/tests/test_observability_contract.py": "c07d564e98effc905a6d59c4889dc99263085adb",
    "src/platform/tests/test_oidc_identity.py": "fb3c7cc461270441acb767e6135f418e84f0b726",
    "src/platform/tests/test_one_duckdb_writer.py": "a568e50035338660989b3d751540d8d214231fe7",
-   "src/platform/tests/test_openfeature_file_flags.py": "e79e57b0a8edfa45637d91c569d837158192e015",
+   "src/platform/tests/test_openfeature_file_flags.py": "3b7fb1b5d7986ce872364bd54413de2af233839b",
    "src/platform/tests/test_pixi_environment_first_use.py": "9cf69532ca3dc3faeaec8ae49e05e11b0658b746",
    "src/platform/tests/test_postgres_backup.py": "709603ae00c655363c736a86de3be1d523d22b98",
    "src/platform/tests/test_redis_cache_eviction_broker_survival.py": "9a89190868e524ff6fb8565bac105885e56d50b5",
@@ -8066,7 +8071,7 @@
    "src/shared/packages/pyforge-core/tests/unit/test_errors.py": "cb0d234990797d401f15f4b59a247a96537648a9",
    "src/shared/packages/pyforge-core/tests/unit/test_exit_domains.py": "c2049a8dab4cf375e46d7a8b8ecbe8d192372dff",
    "src/shared/packages/pyforge-core/tests/unit/test_exit_domains_match_the_guild_roster.py": "60d85d610169d0773fc67aa286266aa7c62ea89c",
-   "src/shared/packages/pyforge-core/tests/unit/test_flags.py": "816f65b6f5cdc1f69b789c1deddb5a50d6278c11",
+   "src/shared/packages/pyforge-core/tests/unit/test_flags.py": "a952a680b85a9a6c8d72daac3265061227636464",
    "src/shared/packages/pyforge-core/tests/unit/test_flags_reader.py": "51a07ea8b508833d4500660316fea811b54c7197",
    "src/shared/packages/pyforge-core/tests/unit/test_hooks.py": "5ac71315e295d61831cd8b3794e2535cfcf11971",
    "src/shared/packages/pyforge-core/tests/unit/test_landing_evidence.py": "9b72f5bf4a7636f0395589312bb6d4688696765c",
@@ -8161,7 +8166,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "259657df6ad6db5a1f629a397ed858f90aac4b9d",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "a31ddc86b6c4bf56334477253948f9984402c3c3"
   },
-  "memlog": "3e2eab9a872fe364c6a1266c207d2618ea21de7d"
+  "memlog": "232bb1ce8b466f5a4bf269e2572fb43bee7fe8c3"
  },
  "steward/python-foundry-cutover": {
   "files": {},

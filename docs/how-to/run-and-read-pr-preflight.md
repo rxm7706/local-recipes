@@ -3,6 +3,7 @@ sources:
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_verify.py
   - scripts/pre_push_preflight.sh
+  - src/shared/packages/pyforge-steward/src/pyforge/steward/pre_push_gate.py
   - scripts/preflight_receipt_check.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_receipt.py
@@ -137,7 +138,7 @@ A green `touched` run is not merge evidence. Its deferred lanes have not run any
 
 ### 4. Let the hook run it on push
 
-The hook runs `pixi run --frozen -e pyforge-guild pr-preflight` on every push and refuses a red one. Every push runs the `full` scope, the local gate `AGENTS.md` names before any push. A `PYFORGE_PREFLIGHT_SCOPE` you set yourself is kept; one below `full` (`touched`) is journaled in `.steward/preflight-skips.log` like a skip, and the hook prints a line saying so (steward Story 165.11). It skips, and journals the skip, for a branch delete, a `dispatch/*` branch, and a push proved to carry only `preserve/` or `archive/` tags.
+The hook runs `pixi run --frozen -e pyforge-guild pr-preflight` on every push and refuses a red one. Behind `pyforge.steward.gate.pre_push` (steward Story 241.4), `PYFORGE_PREFLIGHT=off|touched|full` chooses the local run: unset runs the `touched` scope, `full` runs the full scope, and `off` lets the push through. `PYFORGE_PREFLIGHT_SKIP=1` is an alias of `off`. Any other value refuses the push and names the three values. Each opt-out is journaled in `.steward/preflight-skips.log`. With the gate off, the hook runs as before: the `full` scope unless `PYFORGE_PREFLIGHT_SCOPE` is set. It skips, and journals the skip, for a branch delete, a `dispatch/*` branch, and a push proved to carry only `preserve/` or `archive/` tags.
 
 The hook neither sets nor drops `PYFORGE_PREFLIGHT_BASE`. A push runs against `main` unless the environment you push from names a base, which `pr-preflight` reads as step 2 says.
 
@@ -146,10 +147,11 @@ Until the BMAD v7 move merged into `main` on 2026-12-18 (`abee5b826d`), the hook
 ### 5. Skip it only on purpose
 
 ```bash
+PYFORGE_PREFLIGHT=off PYFORGE_PREFLIGHT_SKIP_REASON="<why>" git push
 PYFORGE_PREFLIGHT_SKIP=1 PYFORGE_PREFLIGHT_SKIP_REASON="<why>" git push
 ```
 
-This is the one opt-out. It writes the time, the pushed refs and commits, and your reason to `.steward/preflight-skips.log`, then lets the push through. Give a reason; without one the journal reads "no reason given".
+`PYFORGE_PREFLIGHT=off` is the opt-out; `PYFORGE_PREFLIGHT_SKIP=1` stays as its alias. Either writes the time, the pushed refs and commits, and your reason to `.steward/preflight-skips.log`, then lets the push through. Give a reason; without one the journal reads "no reason given".
 
 ### 6. Catch up on what was deferred
 
@@ -175,7 +177,7 @@ Run this before a landing when any push since the last full run used the `touche
 | File | Content |
 | --- | --- |
 | `.steward/preflight-runs.jsonl` | One JSON line per lane and run: wall time, exit code, the workers an xdist lane ran on, the tree the run judged, `env_inputs` (each variable of the environment digest by name and a hash of its value, never the value; a name holding `TOKEN`, `SECRET`, `KEY`, `PASSWORD`, `PASSWD`, `CREDENTIAL`, `PRIVATE` or `AUTH` is just `set`; the digest in `tree` holds such a value only keyed with the salt in `.steward/preflight-digest.salt`, made on first use, mode `0600`, never tracked), and the deferred lanes of a `touched` run. A run that reused a green verdict writes one `reuse` line that names the run it reused. |
-| `.steward/preflight-skips.log` | One line per skipped push, and per push whose own `PYFORGE_PREFLIGHT_SCOPE` was kept below `full`: time, refs, commits, reason. |
+| `.steward/preflight-skips.log` | One line per skipped push, including `PYFORGE_PREFLIGHT=off` and its `PYFORGE_PREFLIGHT_SKIP=1` alias: time, refs, commits, reason. |
 
 Both are gitignored and local to the checkout.
 

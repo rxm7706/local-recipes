@@ -2009,6 +2009,21 @@
         "on_everywhere": "2026-12-31",
         "cleanup_by": "permanent"
       }
+    },
+    "pyforge.steward.gate.pre_push": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "steward",
+        "story": "241-4-the-pre-push-hook-honors-the-local-preflight-switch",
+        "created": "2026-12-31",
+        "on_everywhere": "2026-12-31",
+        "cleanup_by": "permanent"
+      }
     }
   }
 }

@@ -217,7 +217,14 @@ def _hook_repo(tmp_path: Path) -> tuple[Path, dict, str]:
 def _run_hook(repo: Path, env: dict, *, stdin: str = "", extra: dict | None = None):
     import subprocess
 
-    return subprocess.run(["bash", "hook.sh"], cwd=repo, input=stdin, capture_output=True, text=True, env={**env, **(extra or {})})
+    return subprocess.run(
+        ["bash", str(SCRIPTS / "pre_push_preflight.sh")],
+        cwd=repo,
+        input=stdin,
+        capture_output=True,
+        text=True,
+        env={**env, **(extra or {})},
+    )
 
 
 def _journal(repo: Path) -> list[list[str]]:
@@ -454,7 +461,7 @@ def test_pre_push_hook_passes_the_preflight_scope_through(tmp_path: Path, scope:
         '#!/usr/bin/env bash\necho "PREFLIGHT-RAN scope=${PYFORGE_PREFLIGHT_SCOPE-unset}" >&2\nexit 0\n',
         encoding="utf-8",
     )
-    proc = _run_hook(repo, env, extra={"PYFORGE_PREFLIGHT_SCOPE": scope})
+    proc = _run_hook(repo, env, extra={"PYFORGE_PREFLIGHT": scope})
     assert proc.returncode == 0, proc.stderr
     assert f"PREFLIGHT-RAN scope={scope}" in proc.stderr
 

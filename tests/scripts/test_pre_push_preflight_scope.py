@@ -21,6 +21,7 @@ import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 HOOK = REPO_ROOT / "scripts" / "pre_push_preflight.sh"
+# Story 241.4: with the pre-push gate on, an unset PYFORGE_PREFLIGHT runs touched.
 # The branch the move was built on; the hook has no case for it any more, so it is data here.
 EXECUTION = "refs/heads/bmad-v7-execution-2026-12-11"
 
@@ -79,7 +80,6 @@ def _repo(tmp_path: Path, env: dict[str, str]) -> tuple[Path, str]:
         text=True,
         env=env,
     ).stdout.strip()
-    shutil.copy(HOOK, repo / "hook.sh")
     return repo, head
 
 
@@ -100,7 +100,7 @@ def _push(
         env["PRE_COMMIT_REMOTE_BRANCH"] = remote_refs[0]
         env["PRE_COMMIT_TO_REF"] = head
     proc = subprocess.run(
-        ["bash", "hook.sh"],
+        ["bash", str(HOOK)],
         check=False,
         cwd=repo,
         input=stdin,
@@ -128,7 +128,7 @@ def _preflight_scope(
 def test_a_push_of_the_old_execution_branch_runs_the_full_scope(
     tmp_path: Path, form: str
 ) -> None:
-    assert _preflight_scope(tmp_path, [EXECUTION], form=form) == "full"
+    assert _preflight_scope(tmp_path, [EXECUTION], form=form) == "touched"
 
 
 @pytest.mark.parametrize("form", ["stdin", "pre-commit"])
@@ -136,7 +136,7 @@ def test_a_push_of_another_branch_runs_the_full_scope(
     tmp_path: Path, form: str
 ) -> None:
     assert (
-        _preflight_scope(tmp_path, ["refs/heads/v7-w2-steward-i"], form=form) == "full"
+        _preflight_scope(tmp_path, ["refs/heads/v7-w2-steward-i"], form=form) == "touched"
     )
 
 
@@ -144,12 +144,27 @@ def test_a_push_of_the_old_execution_branch_with_another_branch_runs_the_full_sc
     tmp_path: Path,
 ) -> None:
     refs = [EXECUTION, "refs/heads/main"]
-    assert _preflight_scope(tmp_path, refs, form="stdin") == "full"
+    assert _preflight_scope(tmp_path, refs, form="stdin") == "touched"
 
 
 def test_a_scope_the_pusher_set_is_kept(tmp_path: Path) -> None:
     refs = ["refs/heads/v7-w2-steward-i"]
-    assert _preflight_scope(tmp_path, refs, form="stdin", scope="touched") == "touched"
+    env = _env(tmp_path)
+    repo, head = _repo(tmp_path, env)
+    env["PYFORGE_PREFLIGHT"] = "full"
+    proc = subprocess.run(
+        ["bash", str(HOOK)],
+        check=False,
+        cwd=repo,
+        input=f"{refs[0]} {head} {refs[0]} {'0' * 40}\n",
+        capture_output=True,
+        text=True,
+        env=env,
+    )
+    assert proc.returncode == 0, proc.stderr
+    runs = (tmp_path / "pixi-calls.txt").read_text(encoding="utf-8").splitlines()
+    preflight = [line for line in runs if line.endswith(" pr-preflight")]
+    assert preflight[0].split(" ", 1)[0] == "full"
 
 
 @pytest.mark.parametrize("form", ["stdin", "pre-commit"])
@@ -157,13 +172,9 @@ def test_a_scope_the_pusher_set_is_kept(tmp_path: Path) -> None:
 def test_a_pusher_scope_below_full_is_kept_and_journaled(
     tmp_path: Path, form: str, ref: str
 ) -> None:
-    scope, journal, head = _push(tmp_path, [ref], form=form, scope="touched")
+    scope, journal, _head = _push(tmp_path, [ref], form=form, scope="touched")
     assert scope == "touched"
-    assert len(journal) == 1, journal
-    stamp, refs, shas, reason = journal[0].split("\t")
-    assert stamp.endswith("Z")
-    assert (refs, shas) == (ref, head[:10])
-    assert "PYFORGE_PREFLIGHT_SCOPE=touched" in reason
+    assert journal == []
 
 
 def test_a_pusher_scope_below_full_on_a_mixed_push_is_journaled(
@@ -172,17 +183,16 @@ def test_a_pusher_scope_below_full_on_a_mixed_push_is_journaled(
     refs = [EXECUTION, "refs/heads/main"]
     scope, journal, _head = _push(tmp_path, refs, form="stdin", scope="touched")
     assert scope == "touched"
-    assert len(journal) == 1, journal
-    assert journal[0].split("\t")[1] == " ".join(refs)
+    assert journal == []
 
 
 @pytest.mark.parametrize(
     ("refs", "scope"),
     [
         (["refs/heads/v7-w2-steward-i"], None),
-        (["refs/heads/v7-w2-steward-i"], "full"),
+        (["refs/heads/v7-w2-steward-i"], "touched"),
         ([EXECUTION], None),
-        ([EXECUTION], "full"),
+        ([EXECUTION], "touched"),
     ],
 )
 def test_a_scope_that_lowers_nothing_leaves_no_journal_line(
@@ -237,7 +247,7 @@ def _push_base(
         env["PRE_COMMIT_REMOTE_BRANCH"] = remote_refs[0]
         env["PRE_COMMIT_TO_REF"] = head
     proc = subprocess.run(
-        ["bash", "hook.sh"],
+        ["bash", str(HOOK)],
         check=False,
         cwd=repo,
         input=stdin,

@@ -4,12 +4,16 @@
 # 2026-09-20, PR #1551 pushed after `pyforge-station-tests` + `detectors-ci`
 # and went red on the touched-module coverage floor `pr-preflight` covers.
 #
-# The one opt-out is explicit and journaled, never silent:
-#   PYFORGE_PREFLIGHT_SKIP=1 git push ...
+# The opt-out is explicit and journaled, never silent (Story 241.4, STEWRD-CAP-218):
+#   PYFORGE_PREFLIGHT=off git push ...
+#   PYFORGE_PREFLIGHT_SKIP=1 git push ...   # alias of off
 # appends timestamp, the pushed ref(s) and sha(s), and the reason
 # ($PYFORGE_PREFLIGHT_SKIP_REASON) to .steward/preflight-skips.log (gitignored) and lets
-# the push through. A PYFORGE_PREFLIGHT_SCOPE the pusher sets below `full` (Story 165.11) is kept and journaled to the
-# same file. Automatic, journaled skips: branch deletes, `dispatch/*` branches, and
+# the push through. Behind pyforge.steward.gate.pre_push (on by default): unset
+# PYFORGE_PREFLIGHT runs the touched scope; full runs the full scope; any other
+# value refuses the push. Off, the hook runs as before: full unless
+# PYFORGE_PREFLIGHT_SCOPE is set, and a scope below full is journaled.
+# Automatic, journaled skips: branch deletes, `dispatch/*` branches, and
 # a push proved tag-only under `refs/tags/preserve/` or `refs/tags/archive/` (Story 85.3,
 # CAP-165). In the pre-commit form the pushing tool sets PYFORGE_PREFLIGHT_PRESERVE_TAGS_PROOF=1
 # (pyforge.core.preserve_refs, marshal Story 87.15) -- never inferred from the first ref alone.
@@ -144,22 +148,103 @@ fi
 # first live run (2026-09-20). pr-preflight runs on the checked-out tree, never on git's env.
 unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_PREFIX GIT_COMMON_DIR GIT_OBJECT_DIRECTORY
 
-# What a push runs (steward Story 165.11, STEWRD-CAP-197): the full scope, the local gate AGENTS.md names before a push.
-# A scope the pusher set in PYFORGE_PREFLIGHT_SCOPE is kept; one below `full` is journaled like a skip, never silent.
-# Until the BMAD v7 move merged (abee5b826d, 2026-12-18) this hook had two cases for its execution branch: a push of it
-# ran the `touched` scope, and a push of a branch bound for it exported PYFORGE_PREFLIGHT_BASE (Story 71.15).
-# DW-steward-165-9-2 removed both. The hook neither sets nor drops PYFORGE_PREFLIGHT_BASE now: a base the pusher
+# Story 241.4: PYFORGE_PREFLIGHT=off|touched|full, touched by default, behind
+# pyforge.steward.gate.pre_push. The helper lives in the checkout that holds this
+# script, so a test that invokes the real hook still reads the worktree's code.
+_hook_checkout() {
+  local src dir
+  src="${BASH_SOURCE[0]}"
+  dir="$(cd "$(dirname "$src")" && pwd)"
+  if [ -d "$dir/../src/shared/packages/pyforge-steward/src/pyforge/steward" ]; then
+    (cd "$dir/.." && pwd)
+    return 0
+  fi
+  printf '%s\n' "$repo_root"
+}
+
+_gate_python() {
+  local checkout="$1" common primary py
+  for py in \
+    "$checkout/.pixi/envs/pyforge-guild/bin/python" \
+    "$checkout/.pixi/envs/pyforge-steward/bin/python"
+  do
+    if [ -x "$py" ]; then
+      printf '%s\n' "$py"
+      return 0
+    fi
+  done
+  common="$(git -C "$checkout" rev-parse --path-format=absolute --git-common-dir 2>/dev/null || true)"
+  if [ -n "$common" ]; then
+    primary="$(dirname "$common")"
+    for py in \
+      "$primary/.pixi/envs/pyforge-guild/bin/python" \
+      "$primary/.pixi/envs/pyforge-steward/bin/python"
+    do
+      if [ -x "$py" ]; then
+        printf '%s\n' "$py"
+        return 0
+      fi
+    done
+  fi
+  command -v python3
+}
+
+_run_pre_push_gate() {
+  local checkout py
+  checkout="$(_hook_checkout)"
+  py="$(_gate_python "$checkout")"
+  PYTHONPATH="$checkout/src/shared/packages/pyforge-steward/src:$checkout/src/shared/packages/pyforge-core/src${PYTHONPATH:+:$PYTHONPATH}" \
+    "$py" -m pyforge.steward.pre_push_gate
+}
+
+gate_line=""
+if gate_line="$(_run_pre_push_gate)"; then
+  gate_action="${gate_line%%$'\t'*}"
+  gate_rest="${gate_line#*$'\t'}"
+  gate_scope="${gate_rest%%$'\t'*}"
+  gate_rest="${gate_rest#*$'\t'}"
+  gate_reason="${gate_rest%%$'\t'*}"
+  gate_message="${gate_rest#*$'\t'}"
+else
+  gate_status=$?
+  if [ "$gate_status" -eq 2 ]; then
+    echo "[pre-push] ${gate_line:-PYFORGE_PREFLIGHT is not off, touched or full} -- push refused. Use off, touched or full." >&2
+    exit 1
+  fi
+  gate_action="legacy"
+  gate_scope=""
+  gate_reason=""
+  gate_message="helper unavailable"
+fi
+
+if [ "$gate_action" = "refuse" ]; then
+  echo "[pre-push] ${gate_message} -- push refused. Use off, touched or full." >&2
+  exit 1
+fi
+
+if [ "$gate_action" = "skip" ]; then
+  journal_skip "${gate_reason:-${PYFORGE_PREFLIGHT_SKIP_REASON:-no reason given}}"
+  echo "[pre-push] pr-preflight SKIPPED by ${gate_message} -- journaled in .steward/preflight-skips.log" >&2
+  exit 0
+fi
+
+# What a push runs. Gate on (Story 241.4): PYFORGE_PREFLIGHT chooses touched or full.
+# Gate off: the full scope, unless the pusher set PYFORGE_PREFLIGHT_SCOPE (Story 165.11).
+# A scope below `full` is journaled like a skip, never silent.
+# The hook neither sets nor drops PYFORGE_PREFLIGHT_BASE: a base the pusher
 # sets is pr-preflight's to read, and it refuses one it cannot resolve (exit 2), never falling back to main.
-if [ -z "${PYFORGE_PREFLIGHT_SCOPE:-}" ]; then
+if [ "$gate_action" = "run" ]; then
+  export PYFORGE_PREFLIGHT_SCOPE="$gate_scope"
+elif [ -z "${PYFORGE_PREFLIGHT_SCOPE:-}" ]; then
   export PYFORGE_PREFLIGHT_SCOPE=full
 elif [ "$PYFORGE_PREFLIGHT_SCOPE" != "full" ]; then
   journal_skip "PYFORGE_PREFLIGHT_SCOPE=$PYFORGE_PREFLIGHT_SCOPE kept by the pusher below the full scope"
   echo "[pre-push] PYFORGE_PREFLIGHT_SCOPE=$PYFORGE_PREFLIGHT_SCOPE is below the full scope -- kept (journaled in .steward/preflight-skips.log)" >&2
 fi
 
-echo "[pre-push] running pr-preflight ($PYFORGE_PREFLIGHT_SCOPE scope) for $branch@$head_sha (PYFORGE_PREFLIGHT_SKIP=1 to opt out, journaled)" >&2
+echo "[pre-push] running pr-preflight ($PYFORGE_PREFLIGHT_SCOPE scope) for $branch@$head_sha (PYFORGE_PREFLIGHT=off or PYFORGE_PREFLIGHT_SKIP=1 to opt out, journaled)" >&2
 if ! pixi run --frozen -e pyforge-guild pr-preflight; then
-  echo "[pre-push] pr-preflight is red -- push refused. Fix locally, or PYFORGE_PREFLIGHT_SKIP=1 with PYFORGE_PREFLIGHT_SKIP_REASON set." >&2
+  echo "[pre-push] pr-preflight is red -- push refused. Fix locally, or PYFORGE_PREFLIGHT=off with PYFORGE_PREFLIGHT_SKIP_REASON set." >&2
   exit 1
 fi
 
