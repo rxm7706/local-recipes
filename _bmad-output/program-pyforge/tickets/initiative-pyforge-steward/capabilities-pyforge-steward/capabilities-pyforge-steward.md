@@ -951,7 +951,7 @@ Today a pull request cannot merge without a full-preflight receipt on its exact 
 
 ## STEWRD-CAP-219
 
-Each preflight sizes itself to every core, and parallel worktrees share ports, containers and Tier-3 storage. (station Dream entries of 2026-12-29, Phase 2 of the parallel-work effort). A machine-wide worker budget shared by every running preflight, with the detector runner sized from each run's share (D1, D3). Each platform-ci-local run gets its own ports, work directory and container names (D7). Each worktree gets its own Tier-3 folder, and selected outputs are published to the shared store explicitly (D9). CI concurrency is limited per pull request (D18). Flag: pyforge.steward.parallel_preflight. Success: Four concurrent full preflights at --jobs 4 all pass. Two platform-ci-local runs proceed at the same time. A Tier-3 write in one worktree does not affect another worktree's checks.
+Each preflight sizes itself to every core, and parallel worktrees share ports, containers and Tier-3 storage. (station Dream entries of 2026-12-29, Phase 2 of the parallel-work effort). A machine-wide worker budget shared by every running preflight, with the detector runner sized from each run's share (D1, D3). Each platform-ci-local run gets its own ports, work directory and container names (D7). Each worktree gets its own Tier-3 folder, and selected outputs are published to the shared store explicitly (D9). CI concurrency is limited per pull request (D18). Flag: pyforge.steward.parallel_preflight. Epic 242 waits on Epic 241 only for the CI merge gate. Success: Four concurrent full preflights at --jobs 4 all pass. Two platform-ci-local runs proceed at the same time. A Tier-3 write in one worktree does not affect another worktree's checks.
 
 ## STEWRD-CAP-220
 
