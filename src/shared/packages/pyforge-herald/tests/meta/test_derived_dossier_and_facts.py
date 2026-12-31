@@ -335,6 +335,19 @@ def test_the_pages_workflow_runs_deck_refresh_on_schedule() -> None:
     assert "deck sync-all" in text or "deck-sync-all" in text
 
 
+def test_pages_setup_pixi_environments_are_space_separated() -> None:
+    """setup-pixi splits environments on spaces; a comma makes the installer look for 'site,'."""
+    workflow = yaml.safe_load(PAGES.read_text(encoding="utf-8"))
+    steps = workflow["jobs"]["build"]["steps"]
+    setup = next(step for step in steps if str(step.get("uses", "")).startswith("prefix-dev/setup-pixi@"))
+    raw = str(setup["with"]["environments"])
+    assert "," not in raw, raw
+    names = raw.split()
+    assert "site" in names
+    assert "pyforge-guild" in names
+    assert "pyforge-herald" in names
+
+
 def test_the_deck_test_drops_retired_cap() -> None:
     """HERALD-CAP-69 retired: the deck test no longer holds the retired-cap rule."""
     source = DECK_HISTORY.read_text(encoding="utf-8")

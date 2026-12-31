@@ -1274,7 +1274,7 @@ jobs:
       - uses: prefix-dev/setup-pixi@v0.11.3
         with:
           pixi-version: v0.87.0
-          environments: pyforge-herald site
+          environments: pyforge-herald site pyforge-atlas pyforge-doctor pyforge-marshal pyforge-mason pyforge-scribe pyforge-steward pyforge-warden
           cache: true
           cache-write: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
       # Steward Story 117.21: no setup-uv. test_skf_validators_pass runs `uv run`, and uv is a dependency of herald's

@@ -438,13 +438,21 @@ def help_command(station: str, entry: str) -> list[str]:
     return ["pixi", "run", "--frozen", "-e", f"pyforge-{station}", entry, "--help"]
 
 
+def pixi_project(root: Path) -> Path:
+    """The checkout whose ``.pixi`` pixi must run in. Environments are non-relocatable:
+    a docs-site test build links ``.pixi`` into a copy, and pixi refuses that moved path."""
+    pixi_dir = root / ".pixi"
+    if pixi_dir.exists():
+        return pixi_dir.resolve().parent
+    return root
+
+
 def station_help(root: Path, station: str, entry: str) -> str | None:
     """The station's --help stdout, or None when it did not run cleanly. A subprocess,
     never an import: this script imports no station package."""
     env = dict(os.environ, NO_COLOR="1", TERM="dumb", COLUMNS="200")
     try:
-        pixi_cwd = ROOT if (root / ".pixi").is_symlink() else root
-        proc = subprocess.run(help_command(station, entry), cwd=pixi_cwd, capture_output=True,
+        proc = subprocess.run(help_command(station, entry), cwd=pixi_project(root), capture_output=True,
                               text=True, check=False, env=env, timeout=HELP_TIMEOUT_S)
     except (OSError, subprocess.TimeoutExpired):
         return None

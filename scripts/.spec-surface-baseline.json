@@ -968,7 +968,7 @@
    "docs-site/src/lib/site-url.mjs": "944ab623f027e7abed387be21e12f7bb0ba4ff56",
    "docs-site/src/lib/status.ts": "1067c67762d969540145feb1fd0b6da437a76081",
    "docs-site/src/loaders/dossier-loader.ts": "74370aba80d5f07851bd31327673ae94b1fc532f",
-   "docs-site/src/loaders/herald-pages-loader.ts": "be51afcdee22fafec21729f32d11c9660293f2c8",
+   "docs-site/src/loaders/herald-pages-loader.ts": "d86bd2649b33e0834fba7b2b2294026637866db1",
    "docs-site/src/loaders/roadmap-loader.ts": "4b5f8d7aa1a933a7af623264391c421fabd24703",
    "docs-site/src/loaders/shelf-docs-loader.ts": "87d2e5932029dfb386192962f7e63572b13dff79",
    "docs-site/src/pages/[facts].json.ts": "c4354cea601412b47d6be7607f11b953893cd46f",
@@ -1892,7 +1892,7 @@
    "presentations/pyforge-warden/vite.config.js": "9555726e7036b6116ae26d3197fb36df3c37def0",
    "scripts/deck_currency.py": "0f1869e4b0d226adba55b533230e2f4b4143d250",
    "scripts/deck_export.py": "81ba586540ecc4df86a99755c1a65ea76881116a",
-   "scripts/deck_facts.py": "cd08f7796650b2e835e116243df7a5ed8b11f09d",
+   "scripts/deck_facts.py": "1c23ba017be9d46537e7d1bf2abdf1be8c34e478",
    "scripts/deck_trio.py": "b967c12454fbdd6f374b7ea984ef1934afd5be04",
    "scripts/docs_roadmap.py": "bc44527cab67eb093f409ede49a812c60339390e",
    "src/shared/packages/pyforge-herald/.gitignore": "4c9f2f038d1f42f7b52051b78522f27be8fb5f79",
@@ -1964,7 +1964,7 @@
    "src/shared/packages/pyforge-herald/tests/meta/test_deck_store_import_boundary.py": "52f6c6fc6aad4b933537e5a166cc2d75179b8dc8",
    "src/shared/packages/pyforge-herald/tests/meta/test_deck_sync_all_pixi_task.py": "3350705c7ad302cf7541c96896eba0474101a599",
    "src/shared/packages/pyforge-herald/tests/meta/test_deck_working_set.py": "c363e81e4c8325c4d9ff869cc4f8c4627e59c554",
-   "src/shared/packages/pyforge-herald/tests/meta/test_derived_dossier_and_facts.py": "cf5e9275c3fd0df2a2c694763e33c450e6047a1f",
+   "src/shared/packages/pyforge-herald/tests/meta/test_derived_dossier_and_facts.py": "26738cc75a0a3ef1255267c898373ed9ce3dbd09",
    "src/shared/packages/pyforge-herald/tests/meta/test_docs_site.py": "6676501e4c0d7d4057453984a3f698ef5ba4f1d1",
    "src/shared/packages/pyforge-herald/tests/meta/test_docs_site_imports_tracked.py": "7ec6bc25fdda0b7bbe1e22e6fd4eb680848fb759",
    "src/shared/packages/pyforge-herald/tests/meta/test_docs_site_validators.py": "c67489dc8419453340b026cfc27593d5db6bcda1",
@@ -2096,7 +2096,7 @@
    "src/shared/packages/pyforge-herald/web/vite.config.js": "bcd53f517a2d51fe2992404dd852b2599b15d84f",
    "tests/scripts/test_deck_currency.py": "3bb4d33d1f30973e949880bd38cdf7eb7663e0ff"
   },
-  "memlog": "194fc854a548eb1bd890e608bbb9ee3d998cb8f6"
+  "memlog": "2b9aa3df62fa5fac085eb2d89dca399c8859411d"
  },
  "marshal/pyforge-core": {
   "files": {
@@ -6256,7 +6256,7 @@
    ".agents/skills/conda-forge-expert/scripts/bmad_suite_metapackage.py": "e563386e260387ca84d61aeb378e39a8d1bee1e9",
    ".dockerignore": "1b972f86191e4f95ac448625e0bb61359faa1ca0",
    ".github/workflows/lint-types.yml": "6f0d21b430ebd2e0d477be29be627903ad2fc00e",
-   ".github/workflows/pages.yml": "61db9886f3361cabb5a1eaaac74d0c3446402d4c",
+   ".github/workflows/pages.yml": "f162e8b8c1bd076f7034cb4d52c043a418240e2d",
    ".github/workflows/pyforge-pip-install.yml": "373fa5355d9e10b852d58ebe2984040f74d03e3e",
    ".pre-commit-config.yaml": "195a92eb99a4438030fff3c7c219a725aaf82411",
    ".steward/keys-inventory.yaml": "bf804e787eef3694f18c70b2c617c22d15e640fd",
@@ -6798,7 +6798,7 @@
    "tests/scripts/test_solve_group_edge_check.py": "4d0702e28addb6aa0b16447395313439bc677408",
    "tests/scripts/test_upstream_todos_check.py": "6ac3e2113d4588742fc8ea3b494956fb2b0ce39b"
   },
-  "memlog": "55f114676a711a3fb7d8013089e8e9e77b6b58e1"
+  "memlog": "20997246c7c5f48bfdc2cae735ddd221f72f5c3c"
  },
  "steward/pyforge-unifying-strategy": {
   "files": {

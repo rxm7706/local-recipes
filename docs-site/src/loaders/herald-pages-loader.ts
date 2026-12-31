@@ -68,6 +68,19 @@ function deckFactsScript(): string {
   }
 }
 
+/** The checkout pixi owns: a test build links ``.pixi`` into a copy, and pixi refuses that moved path. */
+function pixiOwnerRoot(repoRoot: string): string {
+  const pixiDir = path.join(repoRoot, '.pixi');
+  try {
+    if (fs.lstatSync(pixiDir).isSymbolicLink()) {
+      return path.dirname(fs.realpathSync(pixiDir));
+    }
+  } catch {
+    // Fixture trees have no ``.pixi``; derive from the root the caller named.
+  }
+  return repoRoot;
+}
+
 /** Story 77.2: the derived ledger, written on demand when the gate is on; else the tracked file. */
 export function derivedFactsPath(repoRoot: string, slug: string): string {
   const tracked = path.join(repoRoot, 'presentations', slug, 'facts.yaml');
@@ -79,7 +92,7 @@ export function derivedFactsPath(repoRoot: string, slug: string): string {
     fs.mkdirSync(path.dirname(derived), { recursive: true });
     const python = process.env.HERALD_PYTHON || 'python';
     try {
-      execFileSync(python, [deckFactsScript(), slug, '--emit', derived, '--root', repoRoot], {
+      execFileSync(python, [deckFactsScript(), slug, '--emit', derived, '--root', pixiOwnerRoot(repoRoot)], {
         encoding: 'utf8',
         stdio: ['ignore', 'pipe', 'pipe'],
       });
