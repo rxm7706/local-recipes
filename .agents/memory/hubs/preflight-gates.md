@@ -4,7 +4,6 @@ Read when: running, reading or changing the local pr-preflight before a push.
 
 ## Entries
 
-- [before-pushing-a-non-recipe-branch-replicate-every-ci-lane-t](../feedback/before-pushing-a-non-recipe-branch-replicate-every-ci-lane-t.md) — Before pushing, run the full-scope pr-preflight and hand-run the lanes it does not cover; read exit codes
 - [coverage-gates-run-per-station-in-that-station-s-own-pixi-en](../feedback/coverage-gates-run-per-station-in-that-station-s-own-pixi-en.md) — Run coverage gates per station in that station's own pixi environment; one env measures nothing for another
 - [pre-run-slow-to-find-lanes-before-a-full-preflight](../feedback/pre-run-slow-to-find-lanes-before-a-full-preflight.md) — Pre-run the touched station's halves and setup steps before a full preflight, or pass -- --keep-going
 - [judge-preflight-load-by-summed-cpu-seconds](../feedback/judge-preflight-load-by-summed-cpu-seconds.md) — Judge preflight speed by the lanes' summed cpu_seconds in .steward/preflight-runs.jsonl, not wall time
@@ -24,5 +23,7 @@ Read when: running, reading or changing the local pr-preflight before a push.
 - [sessions-that-share-a-machine-agree-on-an-order-for-their-fu](../feedback/sessions-that-share-a-machine-agree-on-an-order-for-their-fu.md) — Sessions on one machine take turns with full gates, and none merges to main while another's gate runs
 - [prove-row-per-hunk-asks-a-test-to-fail-for-every-hunk-of-the](../feedback/prove-row-per-hunk-asks-a-test-to-fail-for-every-hunk-of-the.md) — Split a row's fix into three commits: new helpers first, then the fix, then the clean-up
 - [the-gate-runs-record-loss-check-without-strict-so-a-reworded](../feedback/the-gate-runs-record-loss-check-without-strict-so-a-reworded.md) — Run record-loss-check --strict on a rename or bulk-rewrite branch
-- [after-pyforge-preflight-scope-full-pr-preflight-exits-0-on-a](../feedback/after-pyforge-preflight-scope-full-pr-preflight-exits-0-on-a.md) — Push a head a full preflight passed with a plain git push; the hook reuses that green run, and a skip push is denied
 - [story-241-4-the-pre-push-hook-honors-pyforge-preflight-off-t](../feedback/story-241-4-the-pre-push-hook-honors-pyforge-preflight-off-t.md) — The pre-push hook honors PYFORGE_PREFLIGHT, touched by default, and journals each opt-out
+- [no-session-hook-denies-a-skipped-local-preflight-the-pre-pus](../feedback/no-session-hook-denies-a-skipped-local-preflight-the-pre-pus.md) — No session hook denies a skipped local preflight
+- [ci-holds-the-merge-gate-a-full-local-pr-preflight-before-a-p](../feedback/ci-holds-the-merge-gate-a-full-local-pr-preflight-before-a-p.md) — CI holds the merge gate; a full local preflight before a push is optional
+- [a-skip-of-local-preflight-is-not-denied-by-the-session-hook](../feedback/a-skip-of-local-preflight-is-not-denied-by-the-session-hook.md) — A skip of local preflight is not denied by the session hook
