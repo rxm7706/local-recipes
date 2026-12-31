@@ -337,6 +337,7 @@ jobs:
             _bmad-output/program-pyforge
             _bmad/scripts/resolve_customization.py
             _bmad/skf
+            archive/docs/dreams
             docs
             docs-site
             presentations

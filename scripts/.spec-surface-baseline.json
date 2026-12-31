@@ -6605,7 +6605,7 @@
    "src/shared/packages/pyforge-steward/tests/meta/test_skf_steward_skill.py": "0639edd9d761cf036cfa0027976efb0f181d962e",
    "src/shared/packages/pyforge-steward/tests/meta/test_skill_path_filters.py": "d17e1ea6ddba51bcb06ed01d3974fa98dec9aa3c",
    "src/shared/packages/pyforge-steward/tests/meta/test_station_persona.py": "525f6f5aecbc0b6a2f2e3bb5d50c22b911babf22",
-   "src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py": "a78a94f20d5a2ecd4c9878b9baa533a89cc134eb",
+   "src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py": "9845f7e64055fd01a340601e851ab11ff705085d",
    "src/shared/packages/pyforge-steward/tests/meta/test_stations_index_boundaries.py": "e8a07719b7390dc55507eadc5b93c9da4745dbd0",
    "src/shared/packages/pyforge-steward/tests/meta/test_steward_persona.py": "cd959d83ed52aa0e87d4753d7db1d2f6cf8b9edd",
    "src/shared/packages/pyforge-steward/tests/meta/test_steward_single_flag_tree.py": "5d8d08af8b2208cfa79006a39233a49a91a090f6",
@@ -6793,7 +6793,7 @@
    "tests/scripts/test_solve_group_edge_check.py": "4d0702e28addb6aa0b16447395313439bc677408",
    "tests/scripts/test_upstream_todos_check.py": "6ac3e2113d4588742fc8ea3b494956fb2b0ce39b"
   },
-  "memlog": "ded9e71f9717e3ec6623030bc6265d5719b044c4"
+  "memlog": "a97a5a7e343068c47faf13c8127eaef8d1e31f7e"
  },
  "steward/pyforge-unifying-strategy": {
   "files": {
