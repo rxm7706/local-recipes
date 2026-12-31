@@ -1744,10 +1744,15 @@ _H: dict[str, tuple[tuple[str, ...], str]] = {
             "pixi.lock",
             ".agents/skills/conda-forge-expert/SKILL.md",
             "src/shared/packages/pyforge-*/pyproject.toml",
+            "recipes/**",
+            ".agents/mcp/conda_forge_server.py",
+            "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py",
         ),
         "herald Story 77.2 (HERALD-CAP-69): deck_facts.py --emit --root derives a deck's ledger from the root it is "
         "handed -- presentations/, the Dreams (live and archive/docs/dreams), the roster, the capability id map, the "
-        "ticket tree, pixi.lock, the CFE skill version and each station package's pyproject",
+        "ticket tree, pixi.lock, the CFE skill version, each station package's pyproject, tracked recipes/ "
+        "(git ls-files -- recipes), and the groundtruth inputs .agents/mcp/conda_forge_server.py and "
+        "pyforge.doctor.sources.factory",
     ),
     "ROADMAP_STATUSES_ROOT": (
         (

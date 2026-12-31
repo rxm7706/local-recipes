@@ -327,6 +327,7 @@ jobs:
           )
           herald_live_paths=(
             src/shared/packages/pyforge-herald
+            .agents/mcp/conda_forge_server.py
             .agents/skills
             .claude/skills
             .devin/skills
@@ -341,11 +342,13 @@ jobs:
             docs
             docs-site
             presentations
+            recipes
             scripts/deck_currency.py
             scripts/deck_facts.py
             scripts/docs_roadmap.py
             src/platform
             src/shared/packages/django-herald
+            src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py
             'src/shared/packages/pyforge-*/pyproject.toml'
             src/shared/packages/pyforge-steward/src
             src/shared/packages/pyforge-steward/tests/meta/test_adoption_register.py
