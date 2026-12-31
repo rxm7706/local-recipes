@@ -1847,6 +1847,6 @@ after = [{ epic = 242, needs = "parallel preflights" }, { epic = 243, needs = "t
 id = 248
 slug = "epic-preflight-reuses-each-lane-by-its-inputs"
 title = "Preflight reuses each lane by its inputs (STEWRD-CAP-218)"
-description = "A later ruling decides whether lane reuse lands, after the preflight profile replay."
+description = "Wave 4 starts with Story 248.1 after the preflight profile. A keep-or-drop ruling decides whether lane reuse lands."
 covers = ["STEWRD-CAP-218"]
 after = []

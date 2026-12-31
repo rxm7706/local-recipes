@@ -970,3 +970,4 @@ pyforge-steward, converted from its v6 planning folder.
 - Decision: 2026-12-29 — STEWRD-CAP-222, STEWRD-CAP-223, STEWRD-CAP-224 minted with Epic 245, 246, 247 for the 12 decisions on gate flags, post-merge work and deferred reviews. The memlog holds the decisions.
 - Decision: 2026-12-31 — operator ruling: defer Story 241.5 out of Epic 241. Epic 241 closes on 241.1 to 241.4. Epic 242 waits on Epic 241 only for the CI merge gate. The memlog holds the decision.
 - Decision: 2026-12-31 — operator ruling: Story 248.1 is the first step of Wave 4, after the preflight profile. The board that relies on waves names that Story. The memlog holds the decision.
+- Decision: 2026-12-31 — STEWRD-CAP-218 companion names Story 248.1 as the first step of Wave 4 after the preflight profile. The capability line stays. The memlog holds the decision.
