@@ -28,3 +28,4 @@ Read when: briefing, starting or coordinating another session or subagent, or ac
 - [operator-ruling-2026-12-31-in-session-proposed-line-from-wav](../project/operator-ruling-2026-12-31-in-session-proposed-line-from-wav.md) — Wave 4+: combine ready Stories into one PR; build stays one Story per worktree
 - [operator-2026-12-31-some-of-that-in-the-pr-descriptions-some](../project/operator-2026-12-31-some-of-that-in-the-pr-descriptions-some.md) — Parallel-work orchestrator card: waves, one preflight, jobs 2, PR layout, Wave 4 combine
 - [operator-2026-12-31-yes-full-orchestrator-card-written-next](../project/operator-2026-12-31-yes-full-orchestrator-card-written-next.md) — Harness-neutral orchestrator card; marshal adoption is a later Story
+- [operator-2026-12-31-orchestrator-operating-card-is-a-good-ch](../project/operator-2026-12-31-orchestrator-operating-card-is-a-good-ch.md) — The recorded name is orchestrator operating card
