@@ -1130,11 +1130,10 @@ pyarrow = ">=26.0.1"
 scripts = ["scripts/load-env.sh"]  # the factory reads .env as `local-recipes` did (CAP-188)
 
 [feature.cfe-tasks.activation.env]
-# steward Story 159.3 (STEWRD-CAP-188): THE one spelling of the conda-smithy the recipe lint runs,
-# through `pixi exec` (it cannot join the estate solve-group: `sbom-conda-smithy-co-solve`). It lives with the
-# tasks that run the linter, so every environment that has them exports it: `cfe` and the foundry unions, which
-# compose no default feature (the review of Epic 159). A meta-test fails on a second spelling in code or config.
-CFE_CONDA_SMITHY_SPEC = "conda-smithy==2026.12.22"
+# steward Story 159.3 (STEWRD-CAP-188): THE one spelling of the conda-smithy the recipe lint runs
+# lives in the root pixi.toml, through `pixi exec` (it cannot join the estate solve-group:
+# `sbom-conda-smithy-co-solve`). This fixture does not spell that CalVer pin. A meta-test fails
+# on a second spelling in code or config.
 
 [environments]
 # default-env: pyforge-guild
