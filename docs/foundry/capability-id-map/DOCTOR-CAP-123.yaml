@@ -1,6 +1,6 @@
 handle: Doctor shall keep planning records apart and mint collision-resistant ids
   without contacting origin.
-marker: (ready 2026-12-29)
+marker: '(ready 2026-12-29; not met: two concurrent allocations can still receive the same next id, two branches that defer work still rewrite one deferred-work ledger, and ticket-trace and spec-lint still judge tickets a branch did not change, DW-doctor-95-1-1)'
 cited_as:
 - spec-pyforge-doctor CAP-123
 - spec-pyforge-doctor:CAP-123

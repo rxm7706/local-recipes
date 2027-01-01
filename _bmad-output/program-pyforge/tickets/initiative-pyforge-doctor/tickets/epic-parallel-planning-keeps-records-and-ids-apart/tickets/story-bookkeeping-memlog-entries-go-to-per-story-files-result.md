@@ -1,7 +1,7 @@
 ---
 title: "bookkeeping memlog entries go to per-Story files"
 ticket: "1"
-status: built
+status: done
 interactive: false
 review: none
 baseline_revision: "3b215e49888ecb7612d44718a1552ac8d56aa0c4"
