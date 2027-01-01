@@ -1,7 +1,7 @@
 ---
 title: "deck facts are derived once per test run"
 ticket: 3
-status: built
+status: done
 interactive: false
 review: independent
 baseline_revision: "41606228baa8dffefc8773033be488d781fd9ebc"
@@ -73,6 +73,6 @@ Five lows, N1 to N5, are deferred under review budget (bx). No deferred-work id 
 - N4: the test's copy of the derivation rules has no fallbacks, so some states would fail it while `scripts/deck_facts.py` is right: `test_derived_dossier_and_facts.py:224`, `:231`, `:245`.
 - N5: where `pyforge.doctor` imports, the live test does not judge `groundtruth_*` rows: `test_derived_dossier_and_facts.py:363`.
 
-Status stays `built`.
+Done mark, 2027-01-01: `tickets.py mark` set this Story `done`, and N1 to N5 are now `DW-herald-77-3-1` through `DW-herald-77-3-5` in the herald `deferred-work-ledger.md`.
 
 - Verdict: PASS
