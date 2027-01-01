@@ -14,7 +14,7 @@ sources:
   - .github/workflows/detectors.yml
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/one_chain.py
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md
-verified: 2026-12-31
+verified: 2027-01-01
 ---
 
 # How to run and understand Detectors
@@ -147,7 +147,7 @@ A registry gap occurs if a script looks like a detector (`scripts/*_check.py`, `
 - **Fix:** Declare its scope at module level — `DETECTOR = {"scope": "repo"}` or `{"scope": "runtime"}` (`DETECTOR = None` opts a residual mutation-only script out) — and map the script to a pixi task in `pixi.toml` (e.g. `[feature.guild-tasks.tasks.my-detector-check]`) whose `cmd` runs it by its repo-relative path, such as `python scripts/my_detector_check.py`. A task that only mentions the file name, or runs a test file of the same name, does not count.
 
 ### Spec Surface Drift (`spec-surface-check`)
-This occurs when a governed file is added or modified, but the memlog of the Spec's initiative (`_bmad-output/program-pyforge/tickets/initiative-pyforge-<station>/.memlog.md`) did not record the event with a `Surface reconcile` line naming the Spec.
+This occurs when a governed file is added or modified, but neither the memlog of the Spec's initiative (`_bmad-output/program-pyforge/tickets/initiative-pyforge-<station>/.memlog.md`) nor a per-Story `story-<slug>-bookkeeping.md` file under that initiative recorded the event with a `Surface reconcile` line naming the Spec.
 - **Fix:** See [How to reconcile spec surface drift](reconcile-spec-surface.md).
 
 ### Chain Sprawl (`chain-sprawl-check`)
@@ -159,7 +159,8 @@ An archived Dream under `archive/docs/dreams/` has a paragraph that is not in it
 - **Fix:** paste the satellite's whole body, verbatim, into a dated section of the station Dream, with its headings demoted one level, then `git mv` the file to `archive/docs/dreams/`. Heading depth does not matter to the check. A leftover `Consolidated into` banner counts as a missing paragraph, because the chain standard (`_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md`) section 7 item 4 says a moved Dream carries none. Never add a path to the baseline to clear a finding. See CHAIN-STANDARD section 11.
 
 ### Open questions on a memlog (`status-body-consistency-check`)
-The warning `status-body-open-questions` names each `(question)` or `(open)` entry of an initiative's `.memlog.md`
+The warning `status-body-open-questions` names each `(question)` or `(open)` entry of an initiative's memlog
+(the shared `.memlog.md` merged with that initiative's per-Story `story-<slug>-bookkeeping.md` files)
 that no later `(decision)` entry closes, while its ticket's `open_questions` lists fewer. A decision closes a question
 only when it quotes the question's opening words, in order (its first six words, lengthened while another open
 question opens with the same ones; case and the punctuation on each word's ends are ignored). A question that numbers

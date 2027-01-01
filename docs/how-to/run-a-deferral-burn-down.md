@@ -9,7 +9,7 @@ sources:
   - .github/workflows/detectors.yml
   - docs/governance/machine-readiness.yaml
   - AGENTS.md
-verified: 2026-12-31
+verified: 2027-01-01
 ---
 
 # How to run a deferral burn-down

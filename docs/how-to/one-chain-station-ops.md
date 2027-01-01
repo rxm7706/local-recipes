@@ -8,7 +8,7 @@ sources:
   - scripts/mint_story_template.yaml
   - scripts/bmad_v7_fold.py
   - docs/governance/guild-roster.json
-verified: 2026-12-31
+verified: 2027-01-01
 ---
 
 # Keep one chain on a PyForge station
@@ -82,7 +82,7 @@ One agent, one worktree, one Story (or one fold). Parallel means two worktrees, 
 
 Set `BMAD_ACTIVE_PROJECT=pyforge-<s>` on the invocation, never switch the active project from a parallel agent, and write the station's records under its initiative folder only. The active project is per-working-tree global state; a switch retargets every other writer.
 
-Serialize writes to shared memlogs, `docs/governance/fr-baseline.json`, and `docs/foundry/capability-ledger.yaml`. Merge with `gh pr merge --merge`, one PR at a time. Wait for GitHub's mergeability bit if a sibling just landed.
+Serialize writes to shared memlogs, `docs/governance/fr-baseline.json`, and `docs/foundry/capability-ledger.yaml`. WHILE `pyforge.doctor.parallel_planning` is on, a bookkeeping `(event)` line (`Surface reconcile` or `Story N.M landed`) appends through `scripts/memlog.py` to `story-<slug>-bookkeeping.md` beside that Story, so two branches that only append bookkeeping can merge without rewriting one memlog. Pass `--story` with the Story slug. WHILE the flag is off, those lines still append to the shared memlog. Decision lines stay on the shared memlog. Merge with `gh pr merge --merge`, one PR at a time. Wait for GitHub's mergeability bit if a sibling just landed.
 
 ### 6. Pin the guild environment
 
