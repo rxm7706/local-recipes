@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: c3f28df69a6b95cf
+source_fingerprint: 6af818885f7bc8ca
 story_count: 1163
-test_file_count: 243
+test_file_count: 244
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -22,10 +22,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
 - **Stories parsed:** 1163
 - **Epics parsed:** 248
-- **Test files inventoried:** 243 under `src/shared/packages/pyforge-steward/tests/`
+- **Test files inventoried:** 244 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `c3f28df69a6b95cf`
+- **Source fingerprint:** `6af818885f7bc8ca`
 
 ## Risk Assessment
 
@@ -418,6 +418,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/unit/test_keys_revoke.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_keys_rotate.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_lane_cache_flag.py` | unit | none observed |
+| `src/shared/packages/pyforge-steward/tests/unit/test_lane_cache_producers_flag.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_lint_types_mypy_cache.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_lint_types_not_yet_clean.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_locked_utility_skills.py` | unit | none observed |
