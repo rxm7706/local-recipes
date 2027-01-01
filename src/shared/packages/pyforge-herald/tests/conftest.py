@@ -174,12 +174,16 @@ def herald_build_cache_root(tmp_path_factory: pytest.TempPathFactory) -> Iterato
     process the tests start -- ``ts()``, the other module calls and the Astro builds -- reads one compile cache for the
     run; ``HERALD_NODE_COMPILE_CACHE=0`` removes the variable, set here or inherited. Node 24 treats
     ``NODE_DISABLE_COMPILE_CACHE=1`` as a hard off, so enabling the cache clears that switch too; otherwise the
-    directory is created and nothing is written."""
+    directory is created and nothing is written.
+
+    Story 77.3: it names the directory the run's deck facts are kept in too, inside the cache, so each deck's facts are
+    derived once for every worker and go with the run (``pages_astro.derived_facts_file``)."""
     basetemp = tmp_path_factory.getbasetemp()
     root = build_cache_root(basetemp, xdist_worker=os.environ.get("PYTEST_XDIST_WORKER"))
     root.mkdir(parents=True, exist_ok=True)
     with pytest.MonkeyPatch.context() as patch:
         patch.setenv("HERALD_BUILD_CACHE_ROOT", str(root))
+        patch.setenv("HERALD_DECK_FACTS_ROOT", str(root / "deck-facts"))
         if os.environ.get(NODE_COMPILE_CACHE_SWITCH) == "0":
             patch.delenv("NODE_COMPILE_CACHE", raising=False)
         else:

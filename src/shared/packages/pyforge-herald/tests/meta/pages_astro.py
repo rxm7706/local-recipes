@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import atexit
 import difflib
+import fcntl
 import functools
 import hashlib
 import json
@@ -22,7 +23,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
@@ -225,17 +226,65 @@ def apply_derived_statuses(
     return result
 
 
+#: Story 77.3: the directory the run keeps its deck facts in, which ``tests/conftest.py`` names (one for every xdist
+#: worker); without it each process keeps its own, beside its copy of ``docs-site/``.
+DECK_FACTS_ROOT_ENV = "HERALD_DECK_FACTS_ROOT"
+
+
 def derived_facts_file(
     root: Path,
     slug: str,
     *,
     gate_on: bool,
     python: str | None = None,
-    refresh: bool = True,
 ) -> object:
-    """``derivedFactsPath`` for ``slug`` under ``root`` (Story 77.2)."""
+    """``derivedFactsPath`` for ``slug`` under ``root`` (Story 77.2); a thrown error comes back as :func:`ts` gives it.
+
+    Story 77.3: with the gate on, the live repository's ledger is the run's own (:func:`_run_deck_facts`), derived once
+    for every test and build. A fixture tree's is derived on each call, from that tree."""
+    if gate_on and root == REPO_ROOT:
+        return _run_deck_facts(slug)
+    return _loader_facts_file(root, slug, gate_on=gate_on, python=python)
+
+
+def _run_deck_facts(slug: str) -> object:
+    """The run's ledger for ``slug`` of the live repository (Story 77.3, HERALD-CAP-69). The first asker derives it with
+    the loader, in this process's copy, under a file lock; every later asker in any worker reads that file. A failed
+    derivation is returned and not kept."""
+    tree = build_site_dir().parent
+    store = Path(os.environ.get(DECK_FACTS_ROOT_ENV) or tree.parent / "deck-facts")
+    store.mkdir(parents=True, exist_ok=True)
+    kept = store / f"{slug}.yaml"
+    with (store / f"{slug}.lock").open("wb") as lock:
+        fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+        if not kept.is_file():
+            derived = _loader_facts_file(tree, slug, gate_on=True)
+            if not isinstance(derived, str):
+                return derived
+            part = store / f"{slug}.part"
+            shutil.copyfile(derived, part)
+            os.replace(part, kept)
+    return str(kept)
+
+
+def seed_deck_facts(env: Mapping[str, str]) -> None:
+    """Before Astro builds under ``env``, place the run's ledgers where the loader looks for them in this process's copy,
+    so no build derives a live deck (Story 77.3). A build over a fixture tree reads them too, for ``/facts.json``, and
+    derives the fixture's own decks. With ``pyforge.herald.gate.roadmap`` off the loader reads the hand-kept files, so
+    nothing is derived or placed."""
+    if env.get("PYFORGE_GATE_ROADMAP", "").strip().lower() not in ("", "1", "true", "yes"):  # flags.ts gateRoadmap
+        return
+    for tracked in sorted((REPO_ROOT / "presentations").glob("*/facts.yaml")):
+        slug = tracked.parent.name
+        ledger = _run_deck_facts(slug)
+        assert isinstance(ledger, str), ledger
+        write(build_site_dir() / "build" / "facts" / slug / "facts.yaml", Path(ledger).read_bytes())
+
+
+def _loader_facts_file(root: Path, slug: str, *, gate_on: bool, python: str | None = None) -> object:
+    """Run the herald-pages loader's ``derivedFactsPath`` for ``slug`` under ``root``, past any ledger left there."""
     derived = root / "docs-site" / "build" / "facts" / slug / "facts.yaml"
-    if gate_on and refresh and derived.is_file():
+    if gate_on and derived.is_file():
         derived.unlink()
     extra = {
         "HERALD_PAGES_REPO_ROOT": str(root),
@@ -548,6 +597,7 @@ def astro_build(
         env["PAGES_BUILD_INPUTS_DIR"] = str(inputs)
 
     def build() -> subprocess.CompletedProcess[str]:
+        seed_deck_facts(env)
         return subprocess.run(
             [NODE or "node", str(build_astro_bin()), "build", "--outDir", str(out)],
             cwd=build_site_dir(),

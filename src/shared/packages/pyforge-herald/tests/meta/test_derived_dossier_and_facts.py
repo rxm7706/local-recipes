@@ -269,12 +269,13 @@ def test_retiring_a_capability_needs_no_dossier_edit(tmp_path: Path) -> None:
 
 @needs_node
 def test_a_pages_build_derives_facts_from_live_sources(tmp_path: Path) -> None:
-    """HERALD-CAP-69 facts: the Pages build derives deck facts; loaders read the derived ledger."""
-    derived = _facts_emit(REPO_ROOT)
-    again = _facts_emit(REPO_ROOT)
+    """HERALD-CAP-69 facts: the Pages build derives deck facts; loaders read the derived ledger. Story 77.3: the live
+    ledger is the run's one derivation, so it is judged against the capability id map, never against a second one."""
+    live_path = derived_facts_file(REPO_ROOT, "pyforge-herald", gate_on=True)
+    assert isinstance(live_path, str), live_path
+    assert Path(live_path) != REPO_ROOT / "presentations/pyforge-herald/facts.yaml"
+    derived = yaml.safe_load(Path(live_path).read_text(encoding="utf-8"))
     derived_rows = {row["id"]: str(row["value"]) for row in derived["facts"]}
-    again_rows = {row["id"]: str(row["value"]) for row in again["facts"]}
-    assert derived_rows == again_rows
     assert "caps_retired" in derived_rows
     id_map = yaml.safe_load((REPO_ROOT / "docs/foundry/capability-id-map.yaml").read_text(encoding="utf-8"))
     retired = {
@@ -283,8 +284,6 @@ def test_a_pages_build_derives_facts_from_live_sources(tmp_path: Path) -> None:
         if str(row.get("marker", "")).startswith("(retired ") and str(row["id"]).startswith("HERALD-CAP-")
     }
     assert derived_rows["caps_retired"] == str(len(retired))
-    tracked = yaml.safe_load((REPO_ROOT / "presentations/pyforge-herald/facts.yaml").read_text(encoding="utf-8"))
-    tracked_rows = {row["id"]: str(row["value"]) for row in tracked["facts"]}
     root = _tree(tmp_path)
     stale = root / "presentations/pyforge-herald/facts.yaml"
     path = derived_facts_file(root, "pyforge-herald", gate_on=True)
@@ -293,13 +292,6 @@ def test_a_pages_build_derives_facts_from_live_sources(tmp_path: Path) -> None:
     loaded_rows = {row["id"]: str(row["value"]) for row in loaded["facts"]}
     fixture_emit = {row["id"]: str(row["value"]) for row in _facts_emit(root)["facts"]}
     assert loaded_rows == fixture_emit
-    live_path = derived_facts_file(REPO_ROOT, "pyforge-herald", gate_on=True)
-    assert isinstance(live_path, str)
-    live_loaded = yaml.safe_load(Path(live_path).read_text(encoding="utf-8"))
-    live_rows = {row["id"]: str(row["value"]) for row in live_loaded["facts"]}
-    assert live_rows == derived_rows
-    if tracked_rows != derived_rows:
-        assert live_rows != tracked_rows
     stale.write_text("deck: pyforge-herald\nfacts:\n  - id: caps_retired\n    value: '0'\n", encoding="utf-8")
 
 
