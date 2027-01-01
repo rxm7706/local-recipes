@@ -366,8 +366,10 @@ A role is `read` (the leaf reads it) or `set` (the leaf sets it in its own envir
 | `GIT_INDEX_FILE` | `set` | `pyforge.core.preserve_refs` | A private index while the snapshot commit is built, so the working tree's index is untouched. |
 | `GIT_AUTHOR_NAME` | `set` | `pyforge.core.preserve_refs` | The snapshot commit's author, `pyforge-preserve`. |
 | `GIT_AUTHOR_EMAIL` | `set` | `pyforge.core.preserve_refs` | The snapshot commit's author email. |
+| `GIT_AUTHOR_DATE` | `set` | `pyforge.core.preserve_refs` | The snapshot commit's author date, fixed at `946684800 +0000`. |
 | `GIT_COMMITTER_NAME` | `set` | `pyforge.core.preserve_refs` | The snapshot commit's committer, as the author. |
 | `GIT_COMMITTER_EMAIL` | `set` | `pyforge.core.preserve_refs` | The snapshot commit's committer email, as the author's. |
+| `GIT_COMMITTER_DATE` | `set` | `pyforge.core.preserve_refs` | The snapshot commit's committer date, as the author's. |
 | `PYTHONUNBUFFERED` | `set` | `pyforge.core.process` | `1` in a detached child's environment, so its output reaches its log as written. |
 | `PYTHONSAFEPATH` | `set` | `pyforge.core.process` | `1` in a detached child's environment, so the interpreter's installed packages run, never a module in the working directory. |
 | `PYTHONPATH` | `read` | `pyforge.core.process` | Inherited by a detached child with its empty entries dropped, since a trailing empty entry is the child's working directory. |

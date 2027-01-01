@@ -87,6 +87,9 @@ _STORY_KEY_RE = re.compile(r"^(?P<epic>\d+)\.(?P<seq>\d+)(?P<suffix>[a-z])?$")
 
 _PROCESS = PosixProcess()
 
+# 2000-01-01T00:00:00+00:00 — one identity when the same dirty tree is snapshotted twice.
+_SNAPSHOT_COMMIT_DATE = "946684800 +0000"
+
 
 class PreserveRefError(ValueError):
     """Base for preserve-ref grammar failures."""
@@ -374,8 +377,10 @@ def snapshot_worktree_commit(repo: Path) -> str | None:
         {
             "GIT_AUTHOR_NAME": "pyforge-preserve",
             "GIT_AUTHOR_EMAIL": "pyforge-preserve@localhost",
+            "GIT_AUTHOR_DATE": _SNAPSHOT_COMMIT_DATE,
             "GIT_COMMITTER_NAME": "pyforge-preserve",
             "GIT_COMMITTER_EMAIL": "pyforge-preserve@localhost",
+            "GIT_COMMITTER_DATE": _SNAPSHOT_COMMIT_DATE,
         }
     ):
         commit = _git_out(

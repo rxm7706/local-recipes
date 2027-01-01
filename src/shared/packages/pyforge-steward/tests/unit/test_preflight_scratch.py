@@ -9,6 +9,7 @@ import signal
 import subprocess
 import sys
 import textwrap
+import threading
 from pathlib import Path
 from unittest import mock
 
@@ -280,29 +281,40 @@ def test_gitignore_covers_legacy_steward_preflight_tree() -> None:
 
 @pytest.mark.skipif(not hasattr(signal, "SIGINT"), reason="SIGINT required")
 def test_sigint_keeps_scratch_root(tmp_path: Path, capsys) -> None:
+    """Bug 117.61: the interrupt timer starts only after the run installed its SIGINT handler."""
     repo = tmp_path / "repo"
     repo.mkdir()
     _write(repo / "pixi.toml", _mini_pixi("a", "b"))
     scratch_parent = tmp_path / "scratch"
-    release = __import__("threading").Event()
+    release = threading.Event()
+    timer_lock = threading.Lock()
     roots: list[Path] = []
+    timers: list[threading.Timer] = []
+
+    def interrupt() -> None:
+        release.set()
+        os.kill(os.getpid(), signal.SIGINT)
+
+    def start_timer_after_handler_is_ready() -> None:
+        with timer_lock:
+            if timers:
+                return
+            handler = signal.getsignal(signal.SIGINT)
+            assert callable(handler) and handler.__qualname__.endswith("_on_sigint"), (
+                "the interrupt timer starts after the run installed its SIGINT handler"
+            )
+            timer = threading.Timer(0.3, interrupt)
+            timers.append(timer)
+            timer.start()
 
     def run_ctx(ctx: preflight.LaneRunContext) -> int:
         roots.append(Path(ctx.env["TMPDIR"]).resolve().parent)
+        # Lanes start only after run_preflight installs _on_sigint.
+        start_timer_after_handler_is_ready()
         if ctx.lane.task == "a":
             release.wait(timeout=2)
         return 0
 
-    def interrupt() -> None:
-        release.set()
-        import os
-
-        os.kill(os.getpid(), signal.SIGINT)
-
-    import threading
-
-    timer = threading.Timer(0.3, interrupt)
-    timer.start()
     try:
         code = preflight.run_preflight(
             repo,
@@ -312,7 +324,8 @@ def test_sigint_keeps_scratch_root(tmp_path: Path, capsys) -> None:
             scratch_parent=scratch_parent,
         )
     finally:
-        timer.cancel()
+        for timer in timers:
+            timer.cancel()
     assert code == preflight.EXIT_INTERRUPT
     assert roots and roots[0].is_dir()
     assert "lane logs and scratch kept at" in capsys.readouterr().err

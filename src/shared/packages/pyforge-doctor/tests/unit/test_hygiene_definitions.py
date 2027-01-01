@@ -128,6 +128,14 @@ def test_is_orphan_file_false_for_a_conventional_directory():
     assert hd.is_orphan_file("specs/spec-9-1-foo.md", has_inbound_references=False) is False
 
 
+def test_is_orphan_file_false_for_oracle_map_and_contract_even_unreferenced():
+    """Negative (doctor bug 98.1): a file under ``oracle-map/`` or
+    ``contract/`` is conventional even when nothing references it, so the
+    orphan check skips those files before its inbound-reference grep."""
+    assert hd.is_orphan_file("oracle-map/CAP-1.yaml", has_inbound_references=False) is False
+    assert hd.is_orphan_file("contract/CAP-1.md", has_inbound_references=False) is False
+
+
 def test_is_orphan_file_false_for_tea_test_design_artifacts():
     """Negative (Story 31.1, 2026-09-07): TEA's `bmad-testarch-test-design`
     output -- the fixed filenames, the `test-design/` handoff subdirectory,
