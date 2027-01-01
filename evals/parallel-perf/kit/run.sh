@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # run.sh TAG touched|full JOBS|default CLONE... : one preflight per clone, all at once, each in its own unit with an equal
-# share of the free memory. Exits 3 when the machine is busy and 5 when a run died; the experiment then has no result.
+# share of the free memory. Exits 3 when the machine is busy, 4 when it cannot
+# measure at all and 5 when a run died; the experiment then has no result.
 set -euo pipefail; [ $# -ge 4 ] || { echo 'usage: run.sh TAG touched|full JOBS|default CLONE...' >&2; exit 2; }
 . "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 tag=$1 scope=$2 jobs=$3; shift 3; quiet_or_stop; mkdir -p "$RUNS"
@@ -28,6 +29,9 @@ done
 for w in "$@"; do
   # An empty answer is a user manager too busy to reply, not a unit that ended.
   until [ -s "$RUNS/$tag-$w.mempeak" ] || [[ "$(systemctl --user show -P ActiveState "parallel-perf-$tag-$w")" =~ ^(inactive|failed)$ ]]; do sleep 2; done
+  if [ -s "$RUNS/$tag-$w.rc" ] && [ ! -s "$RUNS/$tag-$w.mempeak" ]; then
+    echo "$tag-$w finished, but this kernel gives no memory.peak for its unit (Linux 5.19 or newer does); stopping" >&2; exit 4
+  fi
   [ -s "$RUNS/$tag-$w.mempeak" ] || dead+=" $tag-$w"
 done
 [ -z "$dead" ] || { echo "ended without a result:$dead; see the .log files in $RUNS" >&2; exit 5; }

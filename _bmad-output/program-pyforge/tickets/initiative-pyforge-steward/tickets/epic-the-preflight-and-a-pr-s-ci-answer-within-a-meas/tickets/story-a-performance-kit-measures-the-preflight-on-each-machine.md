@@ -80,4 +80,4 @@ Verify: `python3 evals/parallel-perf/kit/compare.py` on the tracked Framework 16
 ## Notes
 
 - Decision: 2026-12-31 — operator: "Folder, then PR", chosen for "I build it in a local folder now and open a PR for it after this report".
-- Decision: 2026-12-31 — no new capability. STEWRD-CAP-175 already states the wall times the preflight must meet, and this kit measures them on a named machine.
+- Decision: 2026-12-31 — the lead session, not the operator: no new capability, no macOS version in this Story, and a permanent flag, because the kit has no rollout that ends. STEWRD-CAP-175 already states the wall times the preflight must meet, and this kit measures them on a named machine.

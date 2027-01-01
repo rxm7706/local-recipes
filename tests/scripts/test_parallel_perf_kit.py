@@ -68,7 +68,10 @@ if unit not in os.environ.get("FAKE_NO_JOURNAL", "").split():
         journal.write(json.dumps(row) + "\\n")
 write("rc", "0")
 write("end", str(time.time() + 5))
-write("mempeak", os.environ.get("FAKE_PEAK", "1000000"))
+if "FAKE_NO_PEAK" in os.environ:
+    pathlib.Path(base + ".mempeak").write_text("")
+else:
+    write("mempeak", os.environ.get("FAKE_PEAK", "1000000"))
 """,
 }
 
@@ -76,6 +79,11 @@ write("mempeak", os.environ.get("FAKE_PEAK", "1000000"))
 def _free_bytes() -> int:
     lines = Path("/proc/meminfo").read_text().splitlines()
     return int(next(line for line in lines if line.startswith("MemAvailable")).split()[1]) * 1024
+
+
+def _summary(kit: Kit) -> str:
+    (out,) = (kit.perf / "results" / "laptop").iterdir()
+    return (out / "summary.md").read_text()
 
 
 class Kit:
@@ -273,6 +281,13 @@ def test_case_5_a_dead_run_gives_no_result(kit: Kit, how: str) -> None:
     assert list(kit.raw().glob("*.journal.json")) == []
 
 
+def test_case_5_a_kernel_without_peak_memory_stops_the_measurement(kit: Kit) -> None:
+    """Every run would look dead, so the first one ends it, not the sixteenth."""
+    done = kit.run("all.sh", "laptop", FAKE_NO_PEAK="1")
+    assert done.returncode == 4, (done.stdout[-2000:], done.stderr[-2000:])
+    assert "memory.peak" in done.stderr and len(kit.calls("systemd-run")) == 1
+
+
 def test_case_5_an_interrupted_run_stops_its_units(kit: Kit) -> None:
     kit.set_up()
     command = ["bash", str(kit.kit / "run.sh"), "t", "touched", "default", "a", "b"]
@@ -304,7 +319,7 @@ def test_case_5_a_touched_run_drops_the_line_a_full_run_added(kit: Kit) -> None:
     assert manifest.read_text() == before
 
 
-@pytest.mark.parametrize(("share", "count"), [(0.001, 4), (0.25, 2), (2, 0)])
+@pytest.mark.parametrize(("share", "count"), [(0.001, 4), (0.29, 2), (2, 0)])
 def test_case_6_only_the_runs_that_fit_in_memory_count(kit: Kit, tmp_path: Path, share: float, count: int) -> None:
     peak = tmp_path / "peak"
     peak.write_text(f"{int(_free_bytes() * share)}\n")
@@ -324,8 +339,15 @@ def test_case_6_one_run_that_fits_is_not_repeated(kit: Kit) -> None:
     done = kit.run("all.sh", "laptop", FAKE_PEAK=str(int(_free_bytes() * 0.5)))
     assert done.returncode == 0, done.stderr[-2000:]
     for tag in ("touched-four", "full-parallel-jobs2"):
-        assert f"{tag}: fewer than two runs fit in memory; skipped" in done.stdout
         assert not list(kit.raw("laptop").glob(f"{tag}*"))
+        assert f"{tag}: skipped" in _summary(kit)
+
+
+def test_case_6_a_dead_solo_run_is_why_four_were_skipped(kit: Kit) -> None:
+    done = kit.run("all.sh", "laptop", FAKE_DEAD="touched-94-r1-a")
+    assert done.returncode == 0, done.stderr[-2000:]
+    (line,) = [line for line in _summary(kit).splitlines() if line.startswith("touched-four: skipped")]
+    assert "a run alone died" in line
 
 
 def test_case_7_macos_stops_with_the_message(kit: Kit) -> None:
@@ -342,7 +364,7 @@ def test_case_8_the_whole_measurement_mixes_nothing(kit: Kit) -> None:
         kit.raw(label).mkdir(parents=True)
         (kit.raw(label) / "stale-a.journal.json").write_text("{}")
 
-    done = kit.run("all.sh", "laptop", FAKE_PEAK=str(int(_free_bytes() * 0.25)), FAKE_DEAD="touched-90-r2-c")
+    done = kit.run("all.sh", "laptop", FAKE_PEAK=str(int(_free_bytes() * 0.29)), FAKE_DEAD="touched-90-r2-c")
     assert done.returncode == 0, (done.stdout[-2000:], done.stderr[-2000:])
     (out,) = (kit.perf / "results" / "laptop").iterdir()
     runs = json.loads((out / "runs.json").read_text())["runs"]

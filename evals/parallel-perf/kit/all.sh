@@ -12,7 +12,8 @@ go() { local rc=0; sleep 12; "$KIT/run.sh" "$@" || rc=$?; [ "$rc" = 0 ] || [ "$r
 # at_once COUNT TAG SUFFIX SCOPE JOBS : the first COUNT clones side by side. Fewer than four get their own tag, so that
 # compare.py never sets them beside four; one alone was measured already.
 at_once() {
-  local n=$1 tag=$2 clones=(a b c d); [ "$n" -ge 2 ] || { echo "$tag: fewer than two runs fit in memory; skipped"; return 0; }
+  local n=$1 tag=$2 clones=(a b c d)
+  [ "$n" -ge 2 ] || { echo "$tag: skipped, because fewer than two runs fit in memory or a run alone died" | tee -a "$RUNS/skipped"; return 0; }
   [ "$n" = 4 ] || { tag="$tag-only$n"; echo "$tag: $n of 4 runs fit in memory"; }; go "$tag$3" "$4" "$5" "${clones[@]:0:n}"
 }
 "$KIT/setup.sh"

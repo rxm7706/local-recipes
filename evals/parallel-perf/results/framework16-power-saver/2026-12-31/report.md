@@ -32,7 +32,7 @@ Since 2026-12-29, local full preflights overlapped in pairs for 9% of their time
 | 6 | Conda downloads fail less in CI: cached environments, retry of the download alone | CI | 3 of 31 PR rounds; `main` Platform CI red 166 min (M). Check DW-atlas-2-5 on the cache budget first | 0.5-1 E | 0.5-1 E | 6 failed jobs in two days (M) | Nothing | S to M | New |
 | 7 | A push to `main` skips jobs the PR already ran on the same tree | CI | 27 of 28 merges had the same tree; 1,551 of 4,422 job-minutes (M) | 0 | 0-1.5 S | None | Keep Detectors and the cache writes on the push. Skip only on an equal tree | M | Extends steward 247 |
 | 8 | Each platform lane gets its own ports and folder | Shared resource | 550 and 529 s against 156 s alone (M) | 0 | 0-2 per affected run M | None | Nothing | M | steward 242 |
-| 9 | Quick lanes start first | Preflight | They wait 66 to 147 s alone, 204 to 410 s with four (M). `preflight.py:1845-1848` | 0.1-0.3 E | 0.2-1 E | None | Nothing | S | New |
+| 9 | Quick lanes start first | Preflight | Half of them start only after 51 to 152 s alone, and after 204 to 532 s with four (M). `preflight.py:1845-1848` | 0.1-0.3 E | 0.2-1 E | None | Nothing | S | New |
 | 10 | A red run reruns only the lanes that were not green, on an unchanged tree | Preflight | 10 such reruns in 116 runs (M) | 0.1-0.5 E | 0.3-1 E | None | Nothing, if the tree is identical | M | Amends steward 248.1 |
 | 11 | Changes to core's own tests stop firing every station | CI | `pyforge-station-tests.yml:218-232`; 12 of 34 landings edit `test_flags.py`, 11 without core source (M) | 0 | 0.3-0.5 S | None | A station test that depends on core's tests; none found | S | New |
 | 12 | Re-measure shard durations | CI | Doctor's live shards 170 and 36 s (M) | 0.8 S | about 0 after rows 4 and 5 | None | Nothing | S | steward 247 |
@@ -42,7 +42,7 @@ Since 2026-12-29, local full preflights overlapped in pairs for 9% of their time
 
 Rows 6 to 14 are all small and their ranges overlap, so their order is not settled by the data.
 
-- **Top 3 together:** 0-9 min alone, 4-20 min with four (E).
+- **Top 3 together:** 0-8 min alone, 4-20 min with four (E).
 - **Top 5 together:** about 1-11 min alone, 5-24 min with four (E).
 - **Shortest last commit to merge with today's checks:** 5-7 min alone with the push hook off, 7-12 min with `touched`. With four: 11-12 min off, 15-18 min with `touched` (M and S).
 
@@ -51,7 +51,7 @@ Rows 6 to 14 are all small and their ranges overlap, so their order is not settl
 - **A. Story 248.1: amend it to row 10, or drop it.** As written it saves 0.4% of CPU. With every lane's inputs declared, at most 17 to 19%.
 - **B. Order.** First rows 15, 4 and the small fixes in row 2, as one change. Then the three Stories of row 1, doctor 94's before doctor 95's. Then row 5 and the lock-free store read. Steward 245 after those: what waits behind it saves at most 2.5 min. Drop the CI limit per pull request from steward 242: in simulation it saves at most 20 s with four PRs and costs up to 210 s with one.
 - **C. Local checks.** Push with `touched` at its default `--jobs`. A full run is optional; use `--jobs 4` when it runs alone.
-- **D. Stories at once.** Four Stories can build at once. Run one preflight at a time for now: four together finish no sooner on average (476 s against 406 to 492 s) and 3 of 8 went falsely red. Allow four after row 2 and a clean repeat. Make the limit a setting per machine.
+- **D. Stories at once.** Four Stories can build at once. Run one preflight at a time for now: four together finish on average after 476 s (M). One at a time averages 406 s shortest first and 492 s in random order, added up from the runs alone (S). The last of four ends sooner together, at 623 s against about 780 s, but 3 of 8 went falsely red (M). Pairs had no false red in 4 runs, and the second pair ends at 763 s. Allow four after row 2 and a clean repeat. Make the limit a setting per machine.
 
 ## Not measured
 

@@ -74,6 +74,9 @@ def main():
     dead = [f.stem for f in sorted(runs.glob("*.sha")) if not f.with_name(f.stem + ".journal.json").exists()]
     if dead:
         text += ["", f"No result, the run died: {', '.join(dead)}"]
+    skipped = runs / "skipped"
+    if skipped.exists():
+        text += ["", *dict.fromkeys(skipped.read_text().splitlines())]
     (out / "summary.md").write_text("\n".join(text) + "\n"); print("\n".join(text))
 
 

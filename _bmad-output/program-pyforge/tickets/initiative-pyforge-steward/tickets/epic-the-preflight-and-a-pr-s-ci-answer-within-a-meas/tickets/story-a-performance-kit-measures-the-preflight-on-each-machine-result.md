@@ -20,10 +20,11 @@ The entry covers `STEWRD-CAP-175`. Runs below are of 2026-12-31 on branch `paral
 | STEWRD-CAP-175 refuse | `kit/compare.py:21` to `:24` | `tests/scripts/test_parallel_perf_kit.py::test_case_1_compare_refuses_when_machine_and_commits_both_differ`, `::test_case_1_compare_shows_one_difference_at_a_time` | exit 0; refused for another CPU and for another power mode, with nothing on stdout; one difference alone prints the table |
 | STEWRD-CAP-175 private | `kit/collect.py:36` to `:44`, `:65` to `:71`; `kit/machine.py:1` | `::test_case_2_results_hold_no_home_path_user_or_host_name`, `::test_case_2_tracked_files_hold_no_home_path` | exit 0; the raw journal holds all three, the three result files hold none |
 | STEWRD-CAP-175 frozen | `kit/inputs.toml` | `::test_case_3_every_frozen_commit_is_a_full_hash` | exit 0; nine commits of 40 characters |
-| STEWRD-CAP-175 quiet | `kit/lib.sh:12`; called at `kit/run.sh:6`, `kit/setup.sh:3`, `kit/to-main.sh:3`, `kit/all.sh:5` | `::test_case_4_a_busy_machine_starts_nothing` | exit 0; the scripts exit 3 for each of five busy processes and start nothing |
-| STEWRD-CAP-175 dead run | `kit/run.sh:31`, `:33`; `kit/collect.py:12` to `:18`, `:51` | `::test_case_5_a_dead_run_gives_no_result`, `::test_case_5_an_interrupted_run_stops_its_units` | exit 0; `run.sh` exits 5 and no journal row is kept, neither the older one nor that of the run beside the dead one |
-| STEWRD-CAP-175 fit | `kit/lib.sh:20`; `kit/all.sh:14` to `:17` | `::test_case_6_only_the_runs_that_fit_in_memory_count`, `::test_case_6_one_run_that_fits_is_not_repeated`, `::test_case_8_the_whole_measurement_mixes_nothing` | exit 0; two runs under `touched-four-only2` and `full-parallel-jobs2-only2`; with room for one, both parallel runs are skipped and the output says so |
-| STEWRD-CAP-175 platform | `kit/lib.sh:3` | `::test_case_7_macos_stops_with_the_message` | exit 0; the scripts exit 4 with the message and create nothing |
+| STEWRD-CAP-175 quiet | `kit/lib.sh:12`; called at `kit/run.sh:7`, `kit/setup.sh:3`, `kit/to-main.sh:3`, `kit/all.sh:5` | `::test_case_4_a_busy_machine_starts_nothing` | exit 0; the scripts exit 3 for each of five busy processes and start nothing |
+| STEWRD-CAP-175 dead run | `kit/run.sh:35`, `:37`; `kit/collect.py:12` to `:18`, `:51` | `::test_case_5_a_dead_run_gives_no_result`, `::test_case_5_an_interrupted_run_stops_its_units` | exit 0; `run.sh` exits 5 and no journal row is kept, neither the older one nor that of the run beside the dead one |
+| STEWRD-CAP-175 fit | `kit/lib.sh:20`; `kit/all.sh:14` to `:18` | `::test_case_6_only_the_runs_that_fit_in_memory_count`, `::test_case_6_one_run_that_fits_is_not_repeated`, `::test_case_8_the_whole_measurement_mixes_nothing` | exit 0; two runs under `touched-four-only2` and `full-parallel-jobs2-only2`; with room for one, both parallel runs are skipped and the output says so |
+| STEWRD-CAP-175 one fits | `kit/all.sh:16`; `kit/collect.py:77` to `:79` | `::test_case_6_one_run_that_fits_is_not_repeated`, `::test_case_6_a_dead_solo_run_is_why_four_were_skipped` | exit 0; no parallel run starts, and the summary says why |
+| STEWRD-CAP-175 platform | `kit/lib.sh:3`; `kit/run.sh:32` to `:34` | `::test_case_7_macos_stops_with_the_message`, `::test_case_5_a_kernel_without_peak_memory_stops_the_measurement` | exit 0; the scripts exit 4 with the message and create nothing; a kernel without `memory.peak` stops the measurement after one run |
 | STEWRD-CAP-175 separate | `kit/all.sh:7`, `:9`; `kit/collect.py:57`; `kit/lib.sh:9`, one raw folder for each label | `::test_case_8_the_whole_measurement_mixes_nothing` | exit 0; a second run exits 2 and leaves `runs.json` byte for byte, and raw files of an older attempt and of another label are not counted |
 | STEWRD-CAP-175 flag states | `scripts/parallel_perf_switch.py:19`, asked at `kit/lib.sh:6`; `src/platform/config/flags.json:2028` | `tests/scripts/test_parallel_perf_kit.py::test_case_9_the_flag_stops_the_kit_when_off`, `::test_case_9_a_copy_outside_a_checkout_runs`, `::test_case_9_the_flag_is_registered_and_on` | exit 0, on and off; off exits 6 before a clone; no flag file, or a copy outside a checkout, runs |
 | STEWRD-CAP-175 record | `kit/collect.py:43`, `:65` to `:71` | attended: `kit/setup.sh`, then `kit/run.sh touched-89-r1 touched default d` on the Framework 16 in `power-saver` mode, then `kit/collect.py all` | exit 0 for each; one row for PR 89: 161 s wall, 1,272 CPU-s, 6.6 GB peak, 14 lanes, none red |
@@ -44,4 +45,10 @@ Ruling: an experiment in which one run died has no result at all. Cost if wrong:
 
 ## Review
 
-Build session; independent review is a later session.
+Independent review on 2026-12-31, in a session that did not build this: PASS on `7f6bb4769`, with no blocking finding. Its six points to fix, and the attribution of three choices in the Story's Notes, are in the commit after that one:
+
+- The report's start times for quick lanes, its top 3 sum and its text on decision D are recomputed from `runs.json`.
+- The README says to edit `kit/inputs.toml`, because the scripts read no other file.
+- A kernel without `memory.peak` ends the measurement after the first run.
+- The summary names a parallel step that was skipped.
+- Two tests keep a margin when the free memory changes while they run.

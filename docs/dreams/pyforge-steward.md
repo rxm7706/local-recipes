@@ -14102,6 +14102,6 @@ The operator ran a performance test of the preflight on one laptop, the Framewor
 
 The kit freezes the commits it measures. It runs the `touched` and the full preflight alone and with up to four at once, and it writes times, CPU seconds, memory and lane results without private data. Two machines at the same commits show what the hardware gives. One machine at two commits shows what a fix gives. A comparison in which both differ is refused.
 
-The first results are the Framework 16's of 2026-12-31. Their report proposes changes; a proposal is not a ruling. A macOS version of the run scripts is later work, because they need systemd and cgroups.
+The first results are the Framework 16's of 2026-12-31. Their report proposes changes; a proposal is not a ruling. The run scripts need systemd and cgroups, so they do not run on macOS; this Story adds no macOS version.
 
 Owner `spec-pyforge-steward`. No new CAP: STEWRD-CAP-175 holds the wall times the kit measures. Epic 117, Story 117.59.
