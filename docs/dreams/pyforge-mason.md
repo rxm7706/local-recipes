@@ -2167,3 +2167,16 @@ Not this entry's: a submission to conda-forge, a request to upstream for a licen
 `bmad-install-all` installs.
 
 Owner `spec-pyforge-mason` (MASON-CAP-18; Epic 56, Story 56.2).
+
+## 2027-01-01 — The BMAD packages reach the operator's channel from every platform
+
+The operator said on 2027-01-01: "we want to push all the rebuild bmad related local recipes to selfexmplainml first - if we have
+the ability to push more than just linux builds we want to do that".
+
+What was read that day: SelfExplainML holds `bmad-method` 6.12.0 and `bmad-loop` 0.12.0, sent by hand from Linux. The BMAD workflow
+builds and tests the packages on five platforms, and keeps none of them.
+
+So: a dispatch of that workflow can name a channel. When the five platforms pass, each package file goes there once, and a file
+the channel holds already stays.
+
+Owner `spec-pyforge-mason` (MASON-CAP-18; Epic 56, Story 56.3).

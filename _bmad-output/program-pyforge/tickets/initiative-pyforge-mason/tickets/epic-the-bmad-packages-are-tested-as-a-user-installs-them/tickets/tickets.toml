@@ -19,3 +19,14 @@ covers = ["MASON-CAP-18"]
 after = [1]
 hitl = false
 risk = "low"
+
+[[entry]]
+id = 3
+type = "story"
+title = "the BMAD workflow publishes to a channel"
+description = "A dispatch of the BMAD workflow can name an anaconda.org channel, and the packages of the five platforms go there once all five passed."
+verify = "a dispatch with upload_channel SelfExplainML puts the packages in the channel, and each resolves from it on the five platforms"
+covers = ["MASON-CAP-18"]
+after = [2]
+hitl = false
+risk = "medium"

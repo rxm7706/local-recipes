@@ -2,21 +2,31 @@ name: BMAD recipes
 
 # Builds and tests the BMAD recipes on Linux, macOS (x86 and ARM each) and Windows, then runs the install commands that the
 # bmad-method package documents and compares the result with upstream's own npx and uv route
-# (recipes/bmad-suite/documented_install.py).
+# (recipes/bmad-suite/documented_install.py). Dispatched with upload_channel, it then puts the packages of the five
+# platforms in that anaconda.org channel.
 
 on:
   pull_request:
     paths:
       - 'recipes/bmad-*/**'
+      - 'recipes/bmalph/**'
       - '.github/workflows/bmad-recipes.yml'
   workflow_dispatch:
+    inputs:
+      upload_channel:
+        description: >-
+          anaconda.org channel to upload the built packages to (e.g. SelfExplainML). Leave EMPTY to upload nothing.
+          Requires the ANACONDA_API_TOKEN repo secret.
+        required: false
+        type: string
+        default: ''
 
 # Read-only token (steward Story 133.2): no job here writes to the repository.
 permissions:
   contents: read
 
 concurrency:
-  group: bmad-recipes-${{ github.ref }}
+  group: bmad-recipes-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -73,10 +83,16 @@ jobs:
           failed=""
           for recipe in bmad-loop bmad-method bmad-eval-quality bmad-method-sample-data \
             bmad-method-test-architecture-enterprise bmad-module-skill-forge bmad-manticore \
-            bmad-animotion bmad-blender-cinematographer bmad-holodeck-simulator; do
+            bmad-animotion bmad-blender-cinematographer bmad-holodeck-simulator \
+            bmad-method-skills bmad-labs-skills bmad-autopilot bmalph bmad-suite; do
+            # Its program is a shell script.
+            if [ "$recipe" = bmad-autopilot ] && [ "$RUNNER_OS" = Windows ]; then continue; fi
+            # The suite names its channels in its own conda_build_config.yaml, and rattler-build refuses both.
+            channels="-c conda-forge"
+            if [ "$recipe" = bmad-suite ]; then channels=""; fi
             echo "::group::$recipe"
             pixi exec --spec rattler-build rattler-build build \
-              --recipe "recipes/$recipe/recipe.yaml" --output-dir "$RUNNER_TEMP/channel" -c conda-forge || failed="$failed $recipe"
+              --recipe "recipes/$recipe/recipe.yaml" --output-dir "$RUNNER_TEMP/channel" $channels || failed="$failed $recipe"
             echo "::endgroup::"
           done
           if [ -n "$failed" ]; then echo "::error::failed:$failed"; exit 1; fi
@@ -88,3 +104,54 @@ jobs:
             'import os, pathlib; print(pathlib.Path(os.environ["RUNNER_TEMP"], "channel").resolve().as_uri())')"
           pixi exec --spec "python=3.13" python recipes/bmad-suite/documented_install.py \
             "$RUNNER_TEMP/projects" --channel "$channel"
+
+      - name: Keep the packages for the upload
+        if: inputs.upload_channel != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: packages-${{ matrix.platform }}
+          path: ${{ runner.temp }}/channel/*/*.conda
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    # ci-surfaces: bmad-recipes.publish
+    # Only a dispatch that names a channel uploads, and only when the five platforms passed.
+    if: ${{ inputs.upload_channel != '' && (github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_BMAD_RECIPES != 'true')) }}
+    needs: install
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.87.0
+          run-install: false
+
+      - uses: actions/download-artifact@v8
+        with:
+          path: packages
+
+      - name: Upload to anaconda.org
+        env:
+          ANACONDA_API_KEY: ${{ secrets.ANACONDA_API_TOKEN }}
+          CHANNEL: ${{ inputs.upload_channel }}
+        run: |
+          set -euo pipefail
+          if [ -z "$ANACONDA_API_KEY" ]; then
+            echo "::error::upload_channel was given but the ANACONDA_API_TOKEN repo secret is not set."
+            exit 1
+          fi
+          # One noarch package serves several platforms, and each of them built it under the same name. The first one is
+          # taken, linux-64's where there is one.
+          mkdir upload
+          for platform in linux-64 linux-aarch64 osx-64 osx-arm64 win-64; do
+            for package in packages/packages-"$platform"/*/*.conda; do
+              target="upload/$(basename "$(dirname "$package")")"
+              mkdir -p "$target"
+              [ -e "$target/$(basename "$package")" ] || cp "$package" "$target/"
+            done
+          done
+          find upload -name '*.conda' | sort
+          # A file the channel holds already stays as it is.
+          pixi exec --spec rattler-build rattler-build upload anaconda --url https://api.anaconda.org \
+            --owner "$CHANNEL" --skip-existing upload/*/*.conda

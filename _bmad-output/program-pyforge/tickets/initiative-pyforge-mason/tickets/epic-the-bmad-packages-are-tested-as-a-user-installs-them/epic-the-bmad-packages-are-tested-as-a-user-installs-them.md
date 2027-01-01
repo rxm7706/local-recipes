@@ -32,6 +32,7 @@ A user on Linux, Windows or macOS who types the commands of the `bmad-method` pa
 | --- | --- | --- |
 | 56.1 | the recipes' own tests, and the workflow that runs the documented commands | MASON-CAP-18 |
 | 56.2 | a package for each of four optional modules and for the sample inputs | MASON-CAP-18 |
+| 56.3 | the workflow uploads the packages of the five platforms to a channel its dispatch names | MASON-CAP-18 |
 
 ## Done when
 
