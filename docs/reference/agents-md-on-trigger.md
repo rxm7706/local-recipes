@@ -2,7 +2,7 @@
 sources:
   - AGENTS.md
   - .github/workflows/detectors.yml
-verified: 2026-12-31
+verified: 2027-01-01
 ---
 
 # AGENTS.md, read on trigger

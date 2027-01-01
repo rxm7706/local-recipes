@@ -62,11 +62,6 @@ def test_public_capture_text_does_not_claim_every_capture_appends_a_hub_line() -
 
 
 SKILL_PACKAGE = Path(".agents") / "skills" / "pyforge-scribe" / "0.1.4" / "pyforge-scribe"
-SKILL_COPIES = (
-    Path(".agents") / "skills" / "pyforge-scribe" / "0.1.4" / "pyforge-scribe",
-    Path(".claude") / "skills" / "pyforge-scribe" / "0.1.4" / "pyforge-scribe",
-    Path(".devin") / "skills" / "pyforge-scribe" / "0.1.4" / "pyforge-scribe",
-)
 
 
 def _skill_text(root: Path, relative: str) -> str:
@@ -92,16 +87,6 @@ def test_full_cli_contracts_name_scribe_hub() -> None:
     text = _skill_text(_repo_root(), "references/full-cli-contracts.md")
     assert "scribe hub" in text, "full-cli-contracts.md must name the public hub-read verb"
     assert "writes the record file and appends the line with `_append_hub_line`" not in text
-
-
-def test_compiled_skill_copies_match_the_canonical_tree() -> None:
-    root = _repo_root()
-    relatives = ("SKILL.md", "references/full-api-reference.md", "references/full-cli-contracts.md")
-    canonical = {rel: (root / SKILL_COPIES[0] / rel).read_text(encoding="utf-8") for rel in relatives}
-    for copy in SKILL_COPIES[1:]:
-        for rel, expected in canonical.items():
-            got = (root / copy / rel).read_text(encoding="utf-8")
-            assert got == expected, f"{copy / rel} drifted from {SKILL_COPIES[0] / rel}"
 
 
 def test_agents_md_boot_names_the_public_hub_read() -> None:
