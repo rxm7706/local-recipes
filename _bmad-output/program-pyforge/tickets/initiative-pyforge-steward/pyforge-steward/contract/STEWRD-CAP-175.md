@@ -1,5 +1,6 @@
 # Contract — STEWRD-CAP-175
 
+| `pyforge.steward.parallel_perf_kit` | on (permanent) | `scripts/parallel_perf_switch.py` (the performance kit in `evals/parallel-perf/` stops before it clones or runs anything when off) | STEWRD-CAP-175 |
 | `pyforge.steward.preflight_critical_path` | on (kill switch) | `preflight.py` (lanes admitted longest-first by cores) | STEWRD-CAP-175 |
 | `PIXI_PROJECT_ROOT` | `preflight.py`, `preflight_budget.py` | The repository root of `python -m pyforge.steward.preflight` and of its `--budget` report (default `.`). | STEWRD-CAP-159, STEWRD-CAP-175 |
 | `PYTHONDONTWRITEBYTECODE` | `preflight.py`, `prove_row.py` | Removed from every lane's environment: a lane writes bytecode beside its sources (`__pycache__/`, gitignored) whatever its caller set, so its workers do not compile every module again on every run. `steward preflight prove-row` sets it to `1` for the test node's run, so a revert and its restore in the same second never share a stale `.pyc` (Story 156.1). | STEWRD-CAP-175, STEWRD-CAP-186 |

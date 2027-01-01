@@ -128,5 +128,6 @@ scripts/cap_citation_check.py        # steward Story 165.13: the repo detector t
 scripts/removed_gate_callers.py      # steward Story 246.1: names leftover callers of a removed duplicate or finished gate; no Spec surface claims this repo-root script
 .agents/memory/**        # team memory's neutral home (scribe Story 46.5), moved from .claude/memory/ under .claude/**; the same allowlisting, at the new path
 .agents/hooks/**         # the session guard's neutral home (steward Story 168.5), moved from .claude/hooks/ under .claude/**
+evals/parallel-perf/results/**  # measurements, one folder per machine and day (steward Story 117.59): data, not code, so a result from another machine needs no stamp; steward's surface claims the kit that writes them
 scripts/harness_live_probe.py  # steward Story 168.6's live-run probe; governed here until the Story's closeout adds it to steward's surface
 scripts/gate_flags.toml  # doctor Story 96.4 (DOCTOR-CAP-124): the gate registry mapping each gate to one binary switch; no owning Spec surface claims this scripts/ file, same class as scripts/flag_gate_check.py

@@ -216,6 +216,7 @@ staging) whose value differs from it; production differs from no default here. A
 | `pyforge.steward.gate.pre_push` | on (permanent) | `pre_push_gate.py` (the pre-push hook honors `PYFORGE_PREFLIGHT`; off runs as before) | STEWRD-CAP-218 |
 | `pyforge.steward.pages_duty` | off; dev on | `pages.py`, `pages_duty.py` (`steward pages`, and `pages.yml`'s no-op skip, mount and release asset) | STEWRD-CAP-168 |
 | `pyforge.steward.preflight_ci_arbitrates` | off; dev on | `preflight.py` (the touched scope when `PYFORGE_PREFLIGHT_SCOPE` is unset) | STEWRD-CAP-159 |
+| `pyforge.steward.parallel_perf_kit` | on (permanent) | `scripts/parallel_perf_switch.py` (the performance kit in `evals/parallel-perf/` stops before it clones or runs anything when off) | STEWRD-CAP-175 |
 | `pyforge.steward.preflight_critical_path` | on (kill switch) | `preflight.py` (lanes admitted longest-first by cores) | STEWRD-CAP-175 |
 | `pyforge.steward.setup_hooks` | on (kill switch) | `cli.py` (`steward setup`) | STEWRD-CAP-154 |
 | `pyforge.steward.machine_baseline` | off; dev and staging on | `machine_baseline.py` (`baseline_enabled`), read by `session.py` (`steward session check`) and `bootstrap.py` (`steward setup`) | STEWRD-CAP-203 |

@@ -1323,6 +1323,7 @@ _FLAG_GATE_KEYS = (
     "pyforge.steward.gate.prove_rows",
     "pyforge.steward.gate.detectors_sweep",
     "pyforge.steward.gate.pre_push",
+    "pyforge.steward.parallel_perf_kit",
     "pyforge.scribe.gate.instruction_parity",
     "pyforge.scribe.gate.team_memory",
 )

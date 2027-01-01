@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: 4ebb4b9fe05ae7e4
-story_count: 1160
+source_fingerprint: 56888d437f15825d
+story_count: 1161
 test_file_count: 241
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 1160
+- **Stories parsed:** 1161
 - **Epics parsed:** 248
 - **Test files inventoried:** 241 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `4ebb4b9fe05ae7e4`
+- **Source fingerprint:** `56888d437f15825d`
 
 ## Risk Assessment
 
@@ -183,6 +183,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 155: The gates bind every machine and every PR (spec-pyforge-steward STEWRD-CAP-154, STEWRD-CAP-159, STEWRD-CAP-165 and STEWRD-CAP-183, amended)
 - Epic 156: The Cursor pilot runs under the same gates (spec-pyforge-steward STEWRD-CAP-186; STEWRD-CAP-159, STEWRD-CAP-165 and STEWRD-CAP-183 amended)
 - Epic 157: The pilot's four steward gate gaps close (spec-pyforge-steward STEWRD-CAP-159, STEWRD-CAP-165 and STEWRD-CAP-186, amended)
+- Epic 117: The preflight and a PR's CI answer within a measured budget, and a station suite runs once (spec-pyforge-steward STEWRD-CAP-175 / FR-49)
 - Epic 148: The estate's Python and pixi are declared once and used everywhere (spec-pyforge-steward STEWRD-CAP-153)
 - Epic 149: The platform runs one pixi, one Python and one nodejs (spec-pyforge-steward STEWRD-CAP-153)
 - Epic 159: Nothing the estate runs needs the recipe factory's environment, and the estate's environments solve as one (spec-pyforge-steward STEWRD-CAP-187, STEWRD-CAP-188, STEWRD-CAP-189 and STEWRD-CAP-190)
@@ -281,7 +282,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 122: The steward Spec says what the code does (spec-pyforge-steward STEWRD-CAP-179, STEWRD-CAP-180; the markers and text of existing capabilities)
 - Epic 125: The preflight answers on the laptop it is documented for (spec-pyforge-steward STEWRD-CAP-175)
 - Epic 134: The review's open rows close (spec-pyforge-steward STEWRD-CAP-5, STEWRD-CAP-165, STEWRD-CAP-175; spec-pyforge-unifying-strategy UNIFY-CAP-15)
-- Epic 117: The preflight and a PR's CI answer within a measured budget, and a station suite runs once (spec-pyforge-steward STEWRD-CAP-175 / FR-49)
 - Epic 220: Release Match passes its gates (pyforge-machine-setup Match; MCHSTP-CAP-1, MCHSTP-CAP-2, MCHSTP-CAP-3, MCHSTP-CAP-4, MCHSTP-CAP-5, MCHSTP-CAP-6, MCHSTP-CAP-7)
 - Epic 227: Prove every journey and every manifest (pyforge-governed-analytics E02; GOVANL-CAP-2)
 - Epic 240: Every station installs as its front alone (UNIFY-CAP-22)
@@ -1035,6 +1035,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 117.56 | The hook's receipt, push and tool tests run the hook in-process | none observed |
 | 117.57 | The preflight's tests fix the core count they run on | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_concurrency.py`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_docs_site_mutex.py`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_lane_identity.py` |
 | 117.58 | The pre-push hook reuses a green verdict whenever the tree and environments m... | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_stranded_lane.py`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_verdict_reuse.py` |
+| 117.59 | a performance kit measures the preflight on each machine | none observed |
 | 118.1 | steward deploy nic brings up and tears down an NKP cluster on local kind | none observed |
 | 118.2 | nebi-pack and the data-science pack reach Healthy on kind and a notebook spawns | none observed |
 | 118.3 | 118.3: The gitops branch of the monorepo is the GitOps source and a Hetzner c... | none observed |

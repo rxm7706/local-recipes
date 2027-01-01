@@ -1,0 +1,6248 @@
+{
+ "round": "2026-12-31",
+ "label": "framework16-power-saver",
+ "host": {
+  "full-parallel-jobs2": {
+   "unit_cores": 12.3,
+   "busy_share": 0.798,
+   "full_share": 0.66,
+   "least_free_gb": 33.8
+  },
+  "full-jobs2": {
+   "unit_cores": 5.5,
+   "busy_share": 0.356,
+   "full_share": 0.01,
+   "least_free_gb": 42.4
+  },
+  "full-jobs4": {
+   "unit_cores": 9.2,
+   "busy_share": 0.588,
+   "full_share": 0.07,
+   "least_free_gb": 45.5
+  },
+  "touched-pair-94-84": {
+   "unit_cores": 10.1,
+   "busy_share": 0.655,
+   "full_share": 0.5,
+   "least_free_gb": 45.9
+  },
+  "touched-pair-90-89": {
+   "unit_cores": 10.3,
+   "busy_share": 0.666,
+   "full_share": 0.43,
+   "least_free_gb": 40.5
+  },
+  "touched-four-r1": {
+   "unit_cores": 13.0,
+   "busy_share": 0.829,
+   "full_share": 0.77,
+   "least_free_gb": 29.1
+  },
+  "touched-four-r2": {
+   "unit_cores": 13.5,
+   "busy_share": 0.853,
+   "full_share": 0.75,
+   "least_free_gb": 28.4
+  },
+  "touched-four-with-fixes": {
+   "unit_cores": 14.0,
+   "busy_share": 0.909,
+   "full_share": 0.84,
+   "least_free_gb": 32.2
+  },
+  "touched-84-r1": {
+   "unit_cores": 6.5,
+   "busy_share": 0.42,
+   "full_share": 0.14,
+   "least_free_gb": 43.8
+  },
+  "touched-89-r2": {
+   "unit_cores": 7.9,
+   "busy_share": 0.51,
+   "full_share": 0.12,
+   "least_free_gb": 43.4
+  },
+  "touched-89-r1": {
+   "unit_cores": 9.6,
+   "busy_share": 0.618,
+   "full_share": 0.19,
+   "least_free_gb": 42.6
+  },
+  "touched-90-r1": {
+   "unit_cores": 9.0,
+   "busy_share": 0.575,
+   "full_share": 0.18,
+   "least_free_gb": 41.6
+  },
+  "touched-94-r1": {
+   "unit_cores": 10.4,
+   "busy_share": 0.663,
+   "full_share": 0.45,
+   "least_free_gb": 42.1
+  },
+  "touched-94-jobs2": {
+   "unit_cores": 6.5,
+   "busy_share": 0.416,
+   "full_share": 0.09,
+   "least_free_gb": 44.5
+  },
+  "touched-94-jobs4": {
+   "unit_cores": 10.4,
+   "busy_share": 0.66,
+   "full_share": 0.44,
+   "least_free_gb": 41.9
+  }
+ },
+ "runs": [
+  {
+   "tag": "full-parallel-jobs2",
+   "clone": "a",
+   "head": "2683cc62ae0cd6ade961c1765427d8aae4fe89ee",
+   "base": "2683cc62ae0cd6ade961c1765427d8aae4fe89ee",
+   "scope": "full",
+   "jobs": 2,
+   "exit": 1,
+   "wall_s": 2116,
+   "cpu_s": 6846,
+   "peak_gb": 8.7,
+   "red": [
+    "detectors-ci@pyforge-guild",
+    "test-ci-meta@pyforge-guild",
+    "test-ci@cfe",
+    "pyforge-scribe-live-test@pyforge-scribe"
+   ],
+   "lanes": [
+    {
+     "lane": "ruff@pyforge-guild",
+     "status": "ok",
+     "start_s": 1936,
+     "wall_s": 4.4,
+     "cpu_s": 1.7,
+     "workers": null
+    },
+    {
+     "lane": "ruff-format@pyforge-guild",
+     "status": "ok",
+     "start_s": 1956,
+     "wall_s": 8.8,
+     "cpu_s": 1.5,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-guild",
+     "status": "ok",
+     "start_s": 1927,
+     "wall_s": 9.6,
+     "cpu_s": 4.3,
+     "workers": null
+    },
+    {
+     "lane": "target-version-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 1965,
+     "wall_s": 18.7,
+     "cpu_s": 0.8,
+     "workers": null
+    },
+    {
+     "lane": "precommit-config-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 1967,
+     "wall_s": 24.1,
+     "cpu_s": 0.6,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-foundry-full",
+     "status": "ok",
+     "start_s": 1897,
+     "wall_s": 15.0,
+     "cpu_s": 8.9,
+     "workers": null
+    },
+    {
+     "lane": "steward-share-tree-test@pyforge-guild",
+     "status": "ok",
+     "start_s": 2009,
+     "wall_s": 18.1,
+     "cpu_s": 1.1,
+     "workers": null
+    },
+    {
+     "lane": "scribe-plane-and-portal-test@pyforge-foundry-full",
+     "status": "ok",
+     "start_s": 1941,
+     "wall_s": 14.8,
+     "cpu_s": 5.4,
+     "workers": null
+    },
+    {
+     "lane": "detectors-ci@pyforge-guild",
+     "status": "red",
+     "start_s": 1165,
+     "wall_s": 106.7,
+     "cpu_s": 55.7,
+     "workers": null
+    },
+    {
+     "lane": "test-ci-meta@pyforge-guild",
+     "status": "red",
+     "start_s": 1513,
+     "wall_s": 91.4,
+     "cpu_s": 181.2,
+     "workers": 4
+    },
+    {
+     "lane": "test-ci@cfe",
+     "status": "red",
+     "start_s": 1411,
+     "wall_s": 102.8,
+     "cpu_s": 244.0,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-doctor-scripts-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 939,
+     "wall_s": 226.4,
+     "cpu_s": 364.0,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-doctor-aggregate-scripts-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 1877,
+     "wall_s": 19.8,
+     "cpu_s": 9.3,
+     "workers": null
+    },
+    {
+     "lane": "scripts-lib-test@pyforge-guild",
+     "status": "ok",
+     "start_s": 1272,
+     "wall_s": 187.9,
+     "cpu_s": 356.0,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-deps-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 1912,
+     "wall_s": 14.5,
+     "cpu_s": 13.5,
+     "workers": null
+    },
+    {
+     "lane": "docs-site-install@site",
+     "status": "ok",
+     "start_s": 60,
+     "wall_s": 0.6,
+     "cpu_s": 0.6,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-core-package-test@pyforge-core",
+     "status": "ok",
+     "start_s": 1866,
+     "wall_s": 25.3,
+     "cpu_s": 12.4,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-core-live-test@pyforge-core",
+     "status": "ok",
+     "start_s": 1679,
+     "wall_s": 179.1,
+     "cpu_s": 112.9,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-testing-kit-package-test@pyforge-testing-kit",
+     "status": "ok",
+     "start_s": 1955,
+     "wall_s": 12.1,
+     "cpu_s": 4.6,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-testing-kit-live-test@pyforge-testing-kit",
+     "status": "ok",
+     "start_s": 1983,
+     "wall_s": 25.3,
+     "cpu_s": 4.1,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-atlas-test@pyforge-atlas",
+     "status": "ok",
+     "start_s": 841,
+     "wall_s": 182.7,
+     "cpu_s": 257.0,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-atlas-live-test@pyforge-atlas",
+     "status": "ok",
+     "start_s": 1318,
+     "wall_s": 93.1,
+     "cpu_s": 157.7,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-doctor-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 1680,
+     "wall_s": 102.2,
+     "cpu_s": 203.1,
+     "workers": 8
+    },
+    {
+     "lane": "pyforge-doctor-live-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 1460,
+     "wall_s": 254.6,
+     "cpu_s": 604.5,
+     "workers": 4
+    },
+    {
+     "lane": "pyforge-herald-test@pyforge-herald",
+     "status": "ok",
+     "start_s": 1783,
+     "wall_s": 27.6,
+     "cpu_s": 69.3,
+     "workers": 8
+    },
+    {
+     "lane": "pyforge-herald-live-test@pyforge-herald",
+     "status": "ok",
+     "start_s": 322,
+     "wall_s": 518.5,
+     "cpu_s": 1022.1,
+     "workers": 4
+    },
+    {
+     "lane": "pyforge-marshal-test@pyforge-marshal",
+     "status": "ok",
+     "start_s": 60,
+     "wall_s": 213.3,
+     "cpu_s": 408.6,
+     "workers": 4
+    },
+    {
+     "lane": "pyforge-marshal-live-test@pyforge-marshal",
+     "status": "ok",
+     "start_s": 1024,
+     "wall_s": 293.8,
+     "cpu_s": 489.3,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-mason-test@pyforge-mason",
+     "status": "ok",
+     "start_s": 1810,
+     "wall_s": 23.9,
+     "cpu_s": 12.1,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-mason-live-test@pyforge-mason",
+     "status": "ok",
+     "start_s": 1858,
+     "wall_s": 19.2,
+     "cpu_s": 12.4,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-scribe-test@pyforge-scribe",
+     "status": "ok",
+     "start_s": 1892,
+     "wall_s": 27.8,
+     "cpu_s": 17.8,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-scribe-live-test@pyforge-scribe",
+     "status": "red",
+     "start_s": 1919,
+     "wall_s": 35.8,
+     "cpu_s": 24.4,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-steward-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 61,
+     "wall_s": 261.9,
+     "cpu_s": 385.7,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-steward-live-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 616,
+     "wall_s": 322.6,
+     "cpu_s": 983.4,
+     "workers": 6
+    },
+    {
+     "lane": "pyforge-warden-test@pyforge-warden",
+     "status": "ok",
+     "start_s": 1605,
+     "wall_s": 74.2,
+     "cpu_s": 232.8,
+     "workers": 7
+    },
+    {
+     "lane": "pyforge-warden-live-test@pyforge-warden",
+     "status": "ok",
+     "start_s": 1834,
+     "wall_s": 32.2,
+     "cpu_s": 94.0,
+     "workers": 15
+    },
+    {
+     "lane": "pyforge-atlas-coverage-gate@pyforge-atlas",
+     "status": "ok",
+     "start_s": 2021,
+     "wall_s": 11.3,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-doctor-coverage-gate@pyforge-doctor",
+     "status": "ok",
+     "start_s": 2099,
+     "wall_s": 9.8,
+     "cpu_s": 0.5,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-herald-coverage-gate@pyforge-herald",
+     "status": "ok",
+     "start_s": 2027,
+     "wall_s": 7.3,
+     "cpu_s": 0.6,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-marshal-coverage-gate@pyforge-marshal",
+     "status": "ok",
+     "start_s": 2033,
+     "wall_s": 6.6,
+     "cpu_s": 0.5,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-mason-coverage-gate@pyforge-mason",
+     "status": "ok",
+     "start_s": 2034,
+     "wall_s": 8.9,
+     "cpu_s": 0.5,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-steward-coverage-gate@pyforge-steward",
+     "status": "ok",
+     "start_s": 1991,
+     "wall_s": 29.9,
+     "cpu_s": 0.5,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-warden-coverage-gate@pyforge-warden",
+     "status": "ok",
+     "start_s": 2039,
+     "wall_s": 19.5,
+     "cpu_s": 0.4,
+     "workers": null
+    },
+    {
+     "lane": "platform-ci-local-test@pyforge-guild",
+     "status": "ok",
+     "start_s": 273,
+     "wall_s": 342.7,
+     "cpu_s": 484.3,
+     "workers": null
+    },
+    {
+     "lane": "preflight-prove-rows@pyforge-guild",
+     "status": "ok",
+     "start_s": 2043,
+     "wall_s": 22.4,
+     "cpu_s": 1.3,
+     "workers": null
+    }
+   ],
+   "pr": null
+  },
+  {
+   "tag": "full-parallel-jobs2",
+   "clone": "b",
+   "head": "2683cc62ae0cd6ade961c1765427d8aae4fe89ee",
+   "base": "2683cc62ae0cd6ade961c1765427d8aae4fe89ee",
+   "scope": "full",
+   "jobs": 2,
+   "exit": 1,
+   "wall_s": 2412,
+   "cpu_s": 6801,
+   "peak_gb": 8.1,
+   "red": [
+    "detectors-ci@pyforge-guild",
+    "test-ci-meta@pyforge-guild",
+    "test-ci@cfe",
+    "pyforge-scribe-live-test@pyforge-scribe",
+    "pyforge-steward-live-test@pyforge-steward"
+   ],
+   "lanes": [
+    {
+     "lane": "ruff@pyforge-guild",
+     "status": "ok",
+     "start_s": 2196,
+     "wall_s": 14.3,
+     "cpu_s": 1.6,
+     "workers": null
+    },
+    {
+     "lane": "ruff-format@pyforge-guild",
+     "status": "ok",
+     "start_s": 2220,
+     "wall_s": 32.1,
+     "cpu_s": 1.7,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-guild",
+     "status": "ok",
+     "start_s": 2184,
+     "wall_s": 16.2,
+     "cpu_s": 3.4,
+     "workers": null
+    },
+    {
+     "lane": "target-version-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 2252,
+     "wall_s": 23.4,
+     "cpu_s": 1.1,
+     "workers": null
+    },
+    {
+     "lane": "precommit-config-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 2356,
+     "wall_s": 16.6,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-foundry-full",
+     "status": "ok",
+     "start_s": 2103,
+     "wall_s": 24.4,
+     "cpu_s": 6.2,
+     "workers": null
+    },
+    {
+     "lane": "steward-share-tree-test@pyforge-guild",
+     "status": "ok",
+     "start_s": 2273,
+     "wall_s": 28.8,
+     "cpu_s": 1.2,
+     "workers": null
+    },
+    {
+     "lane": "scribe-plane-and-portal-test@pyforge-foundry-full",
+     "status": "ok",
+     "start_s": 2200,
+     "wall_s": 20.4,
+     "cpu_s": 4.2,
+     "workers": null
+    },
+    {
+     "lane": "detectors-ci@pyforge-guild",
+     "status": "red",
+     "start_s": 831,
+     "wall_s": 110.3,
+     "cpu_s": 57.8,
+     "workers": null
+    },
+    {
+     "lane": "test-ci-meta@pyforge-guild",
+     "status": "red",
+     "start_s": 1744,
+     "wall_s": 104.7,
+     "cpu_s": 166.9,
+     "workers": 3
+    },
+    {
+     "lane": "test-ci@cfe",
+     "status": "red",
+     "start_s": 1535,
+     "wall_s": 209.1,
+     "cpu_s": 288.7,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-doctor-scripts-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 1118,
+     "wall_s": 216.4,
+     "cpu_s": 354.4,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-doctor-aggregate-scripts-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 2174,
+     "wall_s": 9.6,
+     "cpu_s": 5.2,
+     "workers": null
+    },
+    {
+     "lane": "scripts-lib-test@pyforge-guild",
+     "status": "ok",
+     "start_s": 1237,
+     "wall_s": 195.6,
+     "cpu_s": 370.4,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-deps-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 2169,
+     "wall_s": 7.1,
+     "cpu_s": 7.1,
+     "workers": null
+    },
+    {
+     "lane": "docs-site-install@site",
+     "status": "ok",
+     "start_s": 342,
+     "wall_s": 0.8,
+     "cpu_s": 0.5,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-core-package-test@pyforge-core",
+     "status": "ok",
+     "start_s": 2101,
+     "wall_s": 20.0,
+     "cpu_s": 8.7,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-core-live-test@pyforge-core",
+     "status": "ok",
+     "start_s": 1987,
+     "wall_s": 94.6,
+     "cpu_s": 71.9,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-testing-kit-package-test@pyforge-testing-kit",
+     "status": "ok",
+     "start_s": 2210,
+     "wall_s": 28.1,
+     "cpu_s": 4.8,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-testing-kit-live-test@pyforge-testing-kit",
+     "status": "ok",
+     "start_s": 2238,
+     "wall_s": 35.0,
+     "cpu_s": 4.3,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-atlas-test@pyforge-atlas",
+     "status": "ok",
+     "start_s": 612,
+     "wall_s": 219.5,
+     "cpu_s": 250.3,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-atlas-live-test@pyforge-atlas",
+     "status": "ok",
+     "start_s": 1432,
+     "wall_s": 102.5,
+     "cpu_s": 176.8,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-doctor-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 1939,
+     "wall_s": 48.7,
+     "cpu_s": 153.8,
+     "workers": 5
+    },
+    {
+     "lane": "pyforge-doctor-live-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 1848,
+     "wall_s": 216.8,
+     "cpu_s": 638.8,
+     "workers": 9
+    },
+    {
+     "lane": "pyforge-herald-test@pyforge-herald",
+     "status": "ok",
+     "start_s": 2040,
+     "wall_s": 32.8,
+     "cpu_s": 52.1,
+     "workers": 8
+    },
+    {
+     "lane": "pyforge-herald-live-test@pyforge-herald",
+     "status": "ok",
+     "start_s": 342,
+     "wall_s": 459.9,
+     "cpu_s": 1103.4,
+     "workers": 5
+    },
+    {
+     "lane": "pyforge-marshal-test@pyforge-marshal",
+     "status": "ok",
+     "start_s": 78,
+     "wall_s": 263.6,
+     "cpu_s": 453.3,
+     "workers": 4
+    },
+    {
+     "lane": "pyforge-marshal-live-test@pyforge-marshal",
+     "status": "ok",
+     "start_s": 802,
+     "wall_s": 316.0,
+     "cpu_s": 495.6,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-mason-test@pyforge-mason",
+     "status": "ok",
+     "start_s": 2073,
+     "wall_s": 27.7,
+     "cpu_s": 7.1,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-mason-live-test@pyforge-mason",
+     "status": "ok",
+     "start_s": 2121,
+     "wall_s": 47.7,
+     "cpu_s": 7.1,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-scribe-test@pyforge-scribe",
+     "status": "ok",
+     "start_s": 2127,
+     "wall_s": 46.8,
+     "cpu_s": 11.2,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-scribe-live-test@pyforge-scribe",
+     "status": "red",
+     "start_s": 2176,
+     "wall_s": 19.9,
+     "cpu_s": 16.0,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-steward-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 942,
+     "wall_s": 294.8,
+     "cpu_s": 385.1,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-steward-live-test@pyforge-steward",
+     "status": "red",
+     "start_s": 78,
+     "wall_s": 533.9,
+     "cpu_s": 909.3,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-warden-test@pyforge-warden",
+     "status": "ok",
+     "start_s": 1823,
+     "wall_s": 115.3,
+     "cpu_s": 198.3,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-warden-live-test@pyforge-warden",
+     "status": "ok",
+     "start_s": 2082,
+     "wall_s": 21.0,
+     "cpu_s": 80.1,
+     "workers": 15
+    },
+    {
+     "lane": "pyforge-atlas-coverage-gate@pyforge-atlas",
+     "status": "ok",
+     "start_s": 2276,
+     "wall_s": 38.9,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-doctor-coverage-gate@pyforge-doctor",
+     "status": "ok",
+     "start_s": 2398,
+     "wall_s": 5.2,
+     "cpu_s": 0.6,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-herald-coverage-gate@pyforge-herald",
+     "status": "ok",
+     "start_s": 2302,
+     "wall_s": 33.1,
+     "cpu_s": 0.6,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-marshal-coverage-gate@pyforge-marshal",
+     "status": "ok",
+     "start_s": 2315,
+     "wall_s": 29.2,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-mason-coverage-gate@pyforge-mason",
+     "status": "ok",
+     "start_s": 2335,
+     "wall_s": 14.9,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-warden-coverage-gate@pyforge-warden",
+     "status": "ok",
+     "start_s": 2344,
+     "wall_s": 12.2,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "platform-ci-local-test@pyforge-guild",
+     "status": "ok",
+     "start_s": 1335,
+     "wall_s": 488.7,
+     "cpu_s": 496.8,
+     "workers": null
+    },
+    {
+     "lane": "preflight-prove-rows@pyforge-guild",
+     "status": "ok",
+     "start_s": 2350,
+     "wall_s": 21.3,
+     "cpu_s": 1.2,
+     "workers": null
+    }
+   ],
+   "pr": null
+  },
+  {
+   "tag": "full-parallel-jobs2",
+   "clone": "c",
+   "head": "2683cc62ae0cd6ade961c1765427d8aae4fe89ee",
+   "base": "2683cc62ae0cd6ade961c1765427d8aae4fe89ee",
+   "scope": "full",
+   "jobs": 2,
+   "exit": 1,
+   "wall_s": 2332,
+   "cpu_s": 7250,
+   "peak_gb": 9.4,
+   "red": [
+    "detectors-ci@pyforge-guild",
+    "test-ci-meta@pyforge-guild",
+    "test-ci@cfe",
+    "pyforge-scribe-live-test@pyforge-scribe",
+    "pyforge-steward-live-test@pyforge-steward"
+   ],
+   "lanes": [
+    {
+     "lane": "ruff@pyforge-guild",
+     "status": "ok",
+     "start_s": 2113,
+     "wall_s": 31.7,
+     "cpu_s": 1.4,
+     "workers": null
+    },
+    {
+     "lane": "ruff-format@pyforge-guild",
+     "status": "ok",
+     "start_s": 2130,
+     "wall_s": 42.1,
+     "cpu_s": 1.5,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-guild",
+     "status": "ok",
+     "start_s": 2072,
+     "wall_s": 16.9,
+     "cpu_s": 4.7,
+     "workers": null
+    },
+    {
+     "lane": "target-version-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 2172,
+     "wall_s": 4.5,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "precommit-config-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 2177,
+     "wall_s": 11.9,
+     "cpu_s": 0.6,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-foundry-full",
+     "status": "ok",
+     "start_s": 2002,
+     "wall_s": 31.5,
+     "cpu_s": 10.1,
+     "workers": null
+    },
+    {
+     "lane": "steward-share-tree-test@pyforge-guild",
+     "status": "ok",
+     "start_s": 2180,
+     "wall_s": 16.4,
+     "cpu_s": 0.9,
+     "workers": null
+    },
+    {
+     "lane": "scribe-plane-and-portal-test@pyforge-foundry-full",
+     "status": "ok",
+     "start_s": 2089,
+     "wall_s": 16.5,
+     "cpu_s": 5.6,
+     "workers": null
+    },
+    {
+     "lane": "detectors-ci@pyforge-guild",
+     "status": "red",
+     "start_s": 1054,
+     "wall_s": 107.5,
+     "cpu_s": 57.3,
+     "workers": null
+    },
+    {
+     "lane": "test-ci-meta@pyforge-guild",
+     "status": "red",
+     "start_s": 1720,
+     "wall_s": 91.4,
+     "cpu_s": 176.3,
+     "workers": 4
+    },
+    {
+     "lane": "test-ci@cfe",
+     "status": "red",
+     "start_s": 1567,
+     "wall_s": 152.7,
+     "cpu_s": 283.8,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-doctor-scripts-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 565,
+     "wall_s": 312.9,
+     "cpu_s": 372.3,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-doctor-aggregate-scripts-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 2061,
+     "wall_s": 11.1,
+     "cpu_s": 5.8,
+     "workers": null
+    },
+    {
+     "lane": "scripts-lib-test@pyforge-guild",
+     "status": "ok",
+     "start_s": 1324,
+     "wall_s": 244.9,
+     "cpu_s": 391.4,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-deps-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 2028,
+     "wall_s": 9.4,
+     "cpu_s": 9.4,
+     "workers": null
+    },
+    {
+     "lane": "docs-site-install@site",
+     "status": "ok",
+     "start_s": 80,
+     "wall_s": 0.4,
+     "cpu_s": 0.4,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-core-package-test@pyforge-core",
+     "status": "ok",
+     "start_s": 2034,
+     "wall_s": 27.9,
+     "cpu_s": 9.6,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-core-live-test@pyforge-core",
+     "status": "ok",
+     "start_s": 1900,
+     "wall_s": 102.2,
+     "cpu_s": 90.9,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-testing-kit-package-test@pyforge-testing-kit",
+     "status": "ok",
+     "start_s": 2105,
+     "wall_s": 25.0,
+     "cpu_s": 4.7,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-testing-kit-live-test@pyforge-testing-kit",
+     "status": "ok",
+     "start_s": 2145,
+     "wall_s": 31.8,
+     "cpu_s": 4.7,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-atlas-test@pyforge-atlas",
+     "status": "ok",
+     "start_s": 878,
+     "wall_s": 176.2,
+     "cpu_s": 272.0,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-atlas-live-test@pyforge-atlas",
+     "status": "ok",
+     "start_s": 1437,
+     "wall_s": 130.7,
+     "cpu_s": 187.5,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-doctor-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 1825,
+     "wall_s": 105.8,
+     "cpu_s": 177.2,
+     "workers": 4
+    },
+    {
+     "lane": "pyforge-doctor-live-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 1569,
+     "wall_s": 291.7,
+     "cpu_s": 616.5,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-herald-test@pyforge-herald",
+     "status": "ok",
+     "start_s": 1988,
+     "wall_s": 39.9,
+     "cpu_s": 95.9,
+     "workers": 15
+    },
+    {
+     "lane": "pyforge-herald-live-test@pyforge-herald",
+     "status": "ok",
+     "start_s": 80,
+     "wall_s": 485.0,
+     "cpu_s": 1278.0,
+     "workers": 7
+    },
+    {
+     "lane": "pyforge-marshal-test@pyforge-marshal",
+     "status": "ok",
+     "start_s": 802,
+     "wall_s": 239.0,
+     "cpu_s": 527.1,
+     "workers": 4
+    },
+    {
+     "lane": "pyforge-marshal-live-test@pyforge-marshal",
+     "status": "ok",
+     "start_s": 1041,
+     "wall_s": 283.1,
+     "cpu_s": 479.7,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-mason-test@pyforge-mason",
+     "status": "ok",
+     "start_s": 1931,
+     "wall_s": 27.5,
+     "cpu_s": 16.1,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-mason-live-test@pyforge-mason",
+     "status": "ok",
+     "start_s": 2037,
+     "wall_s": 23.8,
+     "cpu_s": 7.9,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-scribe-test@pyforge-scribe",
+     "status": "ok",
+     "start_s": 2062,
+     "wall_s": 22.7,
+     "cpu_s": 13.4,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-scribe-live-test@pyforge-scribe",
+     "status": "red",
+     "start_s": 2084,
+     "wall_s": 28.7,
+     "cpu_s": 15.6,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-steward-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 514,
+     "wall_s": 287.1,
+     "cpu_s": 403.8,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-steward-live-test@pyforge-steward",
+     "status": "red",
+     "start_s": 80,
+     "wall_s": 434.8,
+     "cpu_s": 968.0,
+     "workers": 5
+    },
+    {
+     "lane": "pyforge-warden-test@pyforge-warden",
+     "status": "ok",
+     "start_s": 1811,
+     "wall_s": 88.7,
+     "cpu_s": 232.1,
+     "workers": 6
+    },
+    {
+     "lane": "pyforge-warden-live-test@pyforge-warden",
+     "status": "ok",
+     "start_s": 1959,
+     "wall_s": 29.1,
+     "cpu_s": 34.6,
+     "workers": 4
+    },
+    {
+     "lane": "pyforge-atlas-coverage-gate@pyforge-atlas",
+     "status": "ok",
+     "start_s": 2189,
+     "wall_s": 14.2,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-doctor-coverage-gate@pyforge-doctor",
+     "status": "ok",
+     "start_s": 2294,
+     "wall_s": 28.4,
+     "cpu_s": 0.6,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-herald-coverage-gate@pyforge-herald",
+     "status": "ok",
+     "start_s": 2177,
+     "wall_s": 3.0,
+     "cpu_s": 0.4,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-marshal-coverage-gate@pyforge-marshal",
+     "status": "ok",
+     "start_s": 2196,
+     "wall_s": 15.6,
+     "cpu_s": 0.5,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-mason-coverage-gate@pyforge-mason",
+     "status": "ok",
+     "start_s": 2203,
+     "wall_s": 22.1,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-warden-coverage-gate@pyforge-warden",
+     "status": "ok",
+     "start_s": 2212,
+     "wall_s": 28.3,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "platform-ci-local-test@pyforge-guild",
+     "status": "ok",
+     "start_s": 1162,
+     "wall_s": 274.9,
+     "cpu_s": 487.5,
+     "workers": null
+    },
+    {
+     "lane": "preflight-prove-rows@pyforge-guild",
+     "status": "ok",
+     "start_s": 2225,
+     "wall_s": 33.8,
+     "cpu_s": 1.5,
+     "workers": null
+    }
+   ],
+   "pr": null
+  },
+  {
+   "tag": "full-parallel-jobs2",
+   "clone": "d",
+   "head": "2683cc62ae0cd6ade961c1765427d8aae4fe89ee",
+   "base": "2683cc62ae0cd6ade961c1765427d8aae4fe89ee",
+   "scope": "full",
+   "jobs": 2,
+   "exit": 1,
+   "wall_s": 2403,
+   "cpu_s": 7058,
+   "peak_gb": 12.0,
+   "red": [
+    "detectors-ci@pyforge-guild",
+    "test-ci-meta@pyforge-guild",
+    "test-ci@cfe",
+    "pyforge-scribe-live-test@pyforge-scribe"
+   ],
+   "lanes": [
+    {
+     "lane": "ruff@pyforge-guild",
+     "status": "ok",
+     "start_s": 2196,
+     "wall_s": 18.4,
+     "cpu_s": 1.8,
+     "workers": null
+    },
+    {
+     "lane": "ruff-format@pyforge-guild",
+     "status": "ok",
+     "start_s": 2114,
+     "wall_s": 39.6,
+     "cpu_s": 1.6,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-guild",
+     "status": "ok",
+     "start_s": 2154,
+     "wall_s": 23.0,
+     "cpu_s": 4.2,
+     "workers": null
+    },
+    {
+     "lane": "target-version-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 2194,
+     "wall_s": 11.2,
+     "cpu_s": 0.9,
+     "workers": null
+    },
+    {
+     "lane": "precommit-config-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 2178,
+     "wall_s": 15.9,
+     "cpu_s": 0.5,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-foundry-full",
+     "status": "ok",
+     "start_s": 2094,
+     "wall_s": 15.7,
+     "cpu_s": 7.2,
+     "workers": null
+    },
+    {
+     "lane": "steward-share-tree-test@pyforge-guild",
+     "status": "ok",
+     "start_s": 2233,
+     "wall_s": 34.0,
+     "cpu_s": 1.2,
+     "workers": null
+    },
+    {
+     "lane": "scribe-plane-and-portal-test@pyforge-foundry-full",
+     "status": "ok",
+     "start_s": 2156,
+     "wall_s": 22.1,
+     "cpu_s": 5.1,
+     "workers": null
+    },
+    {
+     "lane": "detectors-ci@pyforge-guild",
+     "status": "red",
+     "start_s": 635,
+     "wall_s": 131.5,
+     "cpu_s": 58.4,
+     "workers": null
+    },
+    {
+     "lane": "test-ci-meta@pyforge-guild",
+     "status": "red",
+     "start_s": 1516,
+     "wall_s": 132.9,
+     "cpu_s": 177.6,
+     "workers": 2
+    },
+    {
+     "lane": "test-ci@cfe",
+     "status": "red",
+     "start_s": 1331,
+     "wall_s": 185.3,
+     "cpu_s": 260.1,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-doctor-scripts-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 1077,
+     "wall_s": 233.3,
+     "cpu_s": 375.8,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-doctor-aggregate-scripts-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 2074,
+     "wall_s": 20.6,
+     "cpu_s": 7.2,
+     "workers": null
+    },
+    {
+     "lane": "scripts-lib-test@pyforge-guild",
+     "status": "ok",
+     "start_s": 1093,
+     "wall_s": 237.3,
+     "cpu_s": 413.8,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-deps-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 2042,
+     "wall_s": 7.6,
+     "cpu_s": 7.3,
+     "workers": null
+    },
+    {
+     "lane": "docs-site-install@site",
+     "status": "ok",
+     "start_s": 80,
+     "wall_s": 4.1,
+     "cpu_s": 6.6,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-core-package-test@pyforge-core",
+     "status": "ok",
+     "start_s": 2050,
+     "wall_s": 23.9,
+     "cpu_s": 9.1,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-core-live-test@pyforge-core",
+     "status": "ok",
+     "start_s": 1950,
+     "wall_s": 82.0,
+     "cpu_s": 79.6,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-testing-kit-package-test@pyforge-testing-kit",
+     "status": "ok",
+     "start_s": 2177,
+     "wall_s": 18.9,
+     "cpu_s": 4.3,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-testing-kit-live-test@pyforge-testing-kit",
+     "status": "ok",
+     "start_s": 2205,
+     "wall_s": 27.9,
+     "cpu_s": 4.8,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-atlas-test@pyforge-atlas",
+     "status": "ok",
+     "start_s": 612,
+     "wall_s": 237.4,
+     "cpu_s": 276.0,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-atlas-live-test@pyforge-atlas",
+     "status": "ok",
+     "start_s": 1311,
+     "wall_s": 92.4,
+     "cpu_s": 159.9,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-doctor-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 1860,
+     "wall_s": 90.3,
+     "cpu_s": 178.7,
+     "workers": 5
+    },
+    {
+     "lane": "pyforge-doctor-live-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 1403,
+     "wall_s": 310.9,
+     "cpu_s": 608.9,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-herald-test@pyforge-herald",
+     "status": "ok",
+     "start_s": 1978,
+     "wall_s": 29.6,
+     "cpu_s": 51.7,
+     "workers": 8
+    },
+    {
+     "lane": "pyforge-herald-live-test@pyforge-herald",
+     "status": "ok",
+     "start_s": 84,
+     "wall_s": 528.5,
+     "cpu_s": 1127.7,
+     "workers": 5
+    },
+    {
+     "lane": "pyforge-marshal-test@pyforge-marshal",
+     "status": "ok",
+     "start_s": 1807,
+     "wall_s": 171.5,
+     "cpu_s": 475.7,
+     "workers": 7
+    },
+    {
+     "lane": "pyforge-marshal-live-test@pyforge-marshal",
+     "status": "ok",
+     "start_s": 1674,
+     "wall_s": 186.3,
+     "cpu_s": 567.4,
+     "workers": 6
+    },
+    {
+     "lane": "pyforge-mason-test@pyforge-mason",
+     "status": "ok",
+     "start_s": 2008,
+     "wall_s": 34.2,
+     "cpu_s": 9.7,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-mason-live-test@pyforge-mason",
+     "status": "ok",
+     "start_s": 2063,
+     "wall_s": 28.2,
+     "cpu_s": 8.9,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-scribe-test@pyforge-scribe",
+     "status": "ok",
+     "start_s": 2091,
+     "wall_s": 23.4,
+     "cpu_s": 13.1,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-scribe-live-test@pyforge-scribe",
+     "status": "red",
+     "start_s": 2110,
+     "wall_s": 45.7,
+     "cpu_s": 16.0,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-steward-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 767,
+     "wall_s": 310.6,
+     "cpu_s": 408.2,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-steward-live-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 80,
+     "wall_s": 555.5,
+     "cpu_s": 937.5,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-warden-test@pyforge-warden",
+     "status": "ok",
+     "start_s": 1649,
+     "wall_s": 157.9,
+     "cpu_s": 195.5,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-warden-live-test@pyforge-warden",
+     "status": "ok",
+     "start_s": 2032,
+     "wall_s": 30.6,
+     "cpu_s": 80.3,
+     "workers": 15
+    },
+    {
+     "lane": "pyforge-atlas-coverage-gate@pyforge-atlas",
+     "status": "ok",
+     "start_s": 2243,
+     "wall_s": 30.6,
+     "cpu_s": 0.8,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-doctor-coverage-gate@pyforge-doctor",
+     "status": "ok",
+     "start_s": 2385,
+     "wall_s": 7.4,
+     "cpu_s": 0.5,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-herald-coverage-gate@pyforge-herald",
+     "status": "ok",
+     "start_s": 2267,
+     "wall_s": 25.7,
+     "cpu_s": 0.5,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-marshal-coverage-gate@pyforge-marshal",
+     "status": "ok",
+     "start_s": 2214,
+     "wall_s": 28.3,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-mason-coverage-gate@pyforge-mason",
+     "status": "ok",
+     "start_s": 2273,
+     "wall_s": 34.6,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-steward-coverage-gate@pyforge-steward",
+     "status": "ok",
+     "start_s": 2292,
+     "wall_s": 24.7,
+     "cpu_s": 0.6,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-warden-coverage-gate@pyforge-warden",
+     "status": "ok",
+     "start_s": 2308,
+     "wall_s": 30.3,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "platform-ci-local-test@pyforge-guild",
+     "status": "ok",
+     "start_s": 850,
+     "wall_s": 243.6,
+     "cpu_s": 509.6,
+     "workers": null
+    },
+    {
+     "lane": "preflight-prove-rows@pyforge-guild",
+     "status": "ok",
+     "start_s": 2317,
+     "wall_s": 28.0,
+     "cpu_s": 1.5,
+     "workers": null
+    }
+   ],
+   "pr": null
+  },
+  {
+   "tag": "full-jobs2",
+   "clone": "a",
+   "head": "2683cc62ae0cd6ade961c1765427d8aae4fe89ee",
+   "base": "2683cc62ae0cd6ade961c1765427d8aae4fe89ee",
+   "scope": "full",
+   "jobs": 2,
+   "exit": 1,
+   "wall_s": 940,
+   "cpu_s": 4771,
+   "peak_gb": 9.0,
+   "red": [
+    "detectors-ci@pyforge-guild",
+    "test-ci-meta@pyforge-guild",
+    "test-ci@cfe",
+    "pyforge-scribe-live-test@pyforge-scribe"
+   ],
+   "lanes": [
+    {
+     "lane": "ruff@pyforge-guild",
+     "status": "ok",
+     "start_s": 891,
+     "wall_s": 1.2,
+     "cpu_s": 1.3,
+     "workers": null
+    },
+    {
+     "lane": "ruff-format@pyforge-guild",
+     "status": "ok",
+     "start_s": 900,
+     "wall_s": 5.2,
+     "cpu_s": 1.7,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-guild",
+     "status": "ok",
+     "start_s": 887,
+     "wall_s": 3.2,
+     "cpu_s": 2.7,
+     "workers": null
+    },
+    {
+     "lane": "target-version-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 903,
+     "wall_s": 2.6,
+     "cpu_s": 0.9,
+     "workers": null
+    },
+    {
+     "lane": "precommit-config-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 905,
+     "wall_s": 0.8,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-foundry-full",
+     "status": "ok",
+     "start_s": 875,
+     "wall_s": 6.1,
+     "cpu_s": 5.3,
+     "workers": null
+    },
+    {
+     "lane": "steward-share-tree-test@pyforge-guild",
+     "status": "ok",
+     "start_s": 908,
+     "wall_s": 1.7,
+     "cpu_s": 0.9,
+     "workers": null
+    },
+    {
+     "lane": "scribe-plane-and-portal-test@pyforge-foundry-full",
+     "status": "ok",
+     "start_s": 892,
+     "wall_s": 4.3,
+     "cpu_s": 5.2,
+     "workers": null
+    },
+    {
+     "lane": "detectors-ci@pyforge-guild",
+     "status": "red",
+     "start_s": 493,
+     "wall_s": 83.1,
+     "cpu_s": 47.5,
+     "workers": null
+    },
+    {
+     "lane": "test-ci-meta@pyforge-guild",
+     "status": "red",
+     "start_s": 700,
+     "wall_s": 33.0,
+     "cpu_s": 97.8,
+     "workers": 4
+    },
+    {
+     "lane": "test-ci@cfe",
+     "status": "red",
+     "start_s": 635,
+     "wall_s": 64.9,
+     "cpu_s": 166.6,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-doctor-scripts-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 377,
+     "wall_s": 116.3,
+     "cpu_s": 233.9,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-doctor-aggregate-scripts-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 869,
+     "wall_s": 5.8,
+     "cpu_s": 5.2,
+     "workers": null
+    },
+    {
+     "lane": "scripts-lib-test@pyforge-guild",
+     "status": "ok",
+     "start_s": 572,
+     "wall_s": 121.4,
+     "cpu_s": 242.6,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-deps-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 881,
+     "wall_s": 6.7,
+     "cpu_s": 6.7,
+     "workers": null
+    },
+    {
+     "lane": "docs-site-install@site",
+     "status": "ok",
+     "start_s": 16,
+     "wall_s": 4.0,
+     "cpu_s": 6.5,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-core-package-test@pyforge-core",
+     "status": "ok",
+     "start_s": 864,
+     "wall_s": 9.3,
+     "cpu_s": 8.5,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-core-live-test@pyforge-core",
+     "status": "ok",
+     "start_s": 766,
+     "wall_s": 71.1,
+     "cpu_s": 70.7,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-testing-kit-package-test@pyforge-testing-kit",
+     "status": "ok",
+     "start_s": 896,
+     "wall_s": 4.3,
+     "cpu_s": 4.1,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-testing-kit-live-test@pyforge-testing-kit",
+     "status": "ok",
+     "start_s": 906,
+     "wall_s": 5.7,
+     "cpu_s": 4.8,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-atlas-test@pyforge-atlas",
+     "status": "ok",
+     "start_s": 316,
+     "wall_s": 101.9,
+     "cpu_s": 200.6,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-atlas-live-test@pyforge-atlas",
+     "status": "ok",
+     "start_s": 576,
+     "wall_s": 58.5,
+     "cpu_s": 117.9,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-doctor-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 816,
+     "wall_s": 22.2,
+     "cpu_s": 123.9,
+     "workers": 8
+    },
+    {
+     "lane": "pyforge-doctor-live-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 693,
+     "wall_s": 140.7,
+     "cpu_s": 555.5,
+     "workers": 4
+    },
+    {
+     "lane": "pyforge-herald-test@pyforge-herald",
+     "status": "ok",
+     "start_s": 837,
+     "wall_s": 18.9,
+     "cpu_s": 33.3,
+     "workers": 4
+    },
+    {
+     "lane": "pyforge-herald-live-test@pyforge-herald",
+     "status": "ok",
+     "start_s": 134,
+     "wall_s": 181.9,
+     "cpu_s": 681.4,
+     "workers": 4
+    },
+    {
+     "lane": "pyforge-marshal-test@pyforge-marshal",
+     "status": "ok",
+     "start_s": 16,
+     "wall_s": 106.1,
+     "cpu_s": 342.0,
+     "workers": 4
+    },
+    {
+     "lane": "pyforge-marshal-live-test@pyforge-marshal",
+     "status": "ok",
+     "start_s": 417,
+     "wall_s": 154.1,
+     "cpu_s": 290.0,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-mason-test@pyforge-mason",
+     "status": "ok",
+     "start_s": 838,
+     "wall_s": 17.0,
+     "cpu_s": 8.5,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-mason-live-test@pyforge-mason",
+     "status": "ok",
+     "start_s": 856,
+     "wall_s": 8.4,
+     "cpu_s": 8.2,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-scribe-test@pyforge-scribe",
+     "status": "ok",
+     "start_s": 874,
+     "wall_s": 13.3,
+     "cpu_s": 12.6,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-scribe-live-test@pyforge-scribe",
+     "status": "red",
+     "start_s": 887,
+     "wall_s": 15.8,
+     "cpu_s": 15.1,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-steward-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 20,
+     "wall_s": 113.6,
+     "cpu_s": 253.2,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-steward-live-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 246,
+     "wall_s": 130.6,
+     "cpu_s": 667.8,
+     "workers": 6
+    },
+    {
+     "lane": "pyforge-warden-test@pyforge-warden",
+     "status": "ok",
+     "start_s": 732,
+     "wall_s": 33.5,
+     "cpu_s": 189.2,
+     "workers": 7
+    },
+    {
+     "lane": "pyforge-warden-live-test@pyforge-warden",
+     "status": "ok",
+     "start_s": 855,
+     "wall_s": 13.4,
+     "cpu_s": 62.2,
+     "workers": 12
+    },
+    {
+     "lane": "pyforge-atlas-coverage-gate@pyforge-atlas",
+     "status": "ok",
+     "start_s": 909,
+     "wall_s": 0.8,
+     "cpu_s": 0.5,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-doctor-coverage-gate@pyforge-doctor",
+     "status": "ok",
+     "start_s": 931,
+     "wall_s": 0.8,
+     "cpu_s": 0.6,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-herald-coverage-gate@pyforge-herald",
+     "status": "ok",
+     "start_s": 910,
+     "wall_s": 0.7,
+     "cpu_s": 0.4,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-marshal-coverage-gate@pyforge-marshal",
+     "status": "ok",
+     "start_s": 911,
+     "wall_s": 0.8,
+     "cpu_s": 0.4,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-mason-coverage-gate@pyforge-mason",
+     "status": "ok",
+     "start_s": 911,
+     "wall_s": 0.8,
+     "cpu_s": 0.5,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-steward-coverage-gate@pyforge-steward",
+     "status": "ok",
+     "start_s": 906,
+     "wall_s": 1.4,
+     "cpu_s": 0.6,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-warden-coverage-gate@pyforge-warden",
+     "status": "ok",
+     "start_s": 912,
+     "wall_s": 0.7,
+     "cpu_s": 0.5,
+     "workers": null
+    },
+    {
+     "lane": "platform-ci-local-test@pyforge-guild",
+     "status": "ok",
+     "start_s": 122,
+     "wall_s": 123.9,
+     "cpu_s": 290.7,
+     "workers": null
+    },
+    {
+     "lane": "preflight-prove-rows@pyforge-guild",
+     "status": "ok",
+     "start_s": 912,
+     "wall_s": 1.5,
+     "cpu_s": 1.5,
+     "workers": null
+    }
+   ],
+   "pr": null
+  },
+  {
+   "tag": "full-jobs4",
+   "clone": "b",
+   "head": "2683cc62ae0cd6ade961c1765427d8aae4fe89ee",
+   "base": "2683cc62ae0cd6ade961c1765427d8aae4fe89ee",
+   "scope": "full",
+   "jobs": 4,
+   "exit": 1,
+   "wall_s": 665,
+   "cpu_s": 5651,
+   "peak_gb": 11.5,
+   "red": [
+    "detectors-ci@pyforge-guild",
+    "test-ci-meta@pyforge-guild",
+    "test-ci@cfe",
+    "pyforge-scribe-live-test@pyforge-scribe"
+   ],
+   "lanes": [
+    {
+     "lane": "ruff@pyforge-guild",
+     "status": "ok",
+     "start_s": 590,
+     "wall_s": 10.3,
+     "cpu_s": 1.4,
+     "workers": null
+    },
+    {
+     "lane": "ruff-format@pyforge-guild",
+     "status": "ok",
+     "start_s": 601,
+     "wall_s": 7.8,
+     "cpu_s": 1.8,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-guild",
+     "status": "ok",
+     "start_s": 590,
+     "wall_s": 5.2,
+     "cpu_s": 4.0,
+     "workers": null
+    },
+    {
+     "lane": "target-version-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 608,
+     "wall_s": 1.9,
+     "cpu_s": 0.8,
+     "workers": null
+    },
+    {
+     "lane": "precommit-config-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 618,
+     "wall_s": 6.4,
+     "cpu_s": 0.6,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-foundry-full",
+     "status": "ok",
+     "start_s": 566,
+     "wall_s": 11.0,
+     "cpu_s": 7.1,
+     "workers": null
+    },
+    {
+     "lane": "steward-share-tree-test@pyforge-guild",
+     "status": "ok",
+     "start_s": 608,
+     "wall_s": 3.4,
+     "cpu_s": 1.1,
+     "workers": null
+    },
+    {
+     "lane": "scribe-plane-and-portal-test@pyforge-foundry-full",
+     "status": "ok",
+     "start_s": 595,
+     "wall_s": 11.8,
+     "cpu_s": 5.0,
+     "workers": null
+    },
+    {
+     "lane": "detectors-ci@pyforge-guild",
+     "status": "red",
+     "start_s": 157,
+     "wall_s": 93.0,
+     "cpu_s": 54.0,
+     "workers": null
+    },
+    {
+     "lane": "test-ci-meta@pyforge-guild",
+     "status": "red",
+     "start_s": 420,
+     "wall_s": 57.7,
+     "cpu_s": 114.9,
+     "workers": 2
+    },
+    {
+     "lane": "test-ci@cfe",
+     "status": "red",
+     "start_s": 404,
+     "wall_s": 126.6,
+     "cpu_s": 219.1,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-doctor-scripts-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 250,
+     "wall_s": 127.7,
+     "cpu_s": 256.3,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-doctor-aggregate-scripts-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 584,
+     "wall_s": 6.3,
+     "cpu_s": 5.5,
+     "workers": null
+    },
+    {
+     "lane": "scripts-lib-test@pyforge-guild",
+     "status": "ok",
+     "start_s": 282,
+     "wall_s": 138.1,
+     "cpu_s": 271.5,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-deps-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 577,
+     "wall_s": 6.7,
+     "cpu_s": 6.7,
+     "workers": null
+    },
+    {
+     "lane": "docs-site-install@site",
+     "status": "ok",
+     "start_s": 18,
+     "wall_s": 4.8,
+     "cpu_s": 7.5,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-core-package-test@pyforge-core",
+     "status": "ok",
+     "start_s": 558,
+     "wall_s": 10.6,
+     "cpu_s": 9.5,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-core-live-test@pyforge-core",
+     "status": "ok",
+     "start_s": 507,
+     "wall_s": 76.8,
+     "cpu_s": 74.1,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-testing-kit-package-test@pyforge-testing-kit",
+     "status": "ok",
+     "start_s": 600,
+     "wall_s": 8.8,
+     "cpu_s": 4.6,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-testing-kit-live-test@pyforge-testing-kit",
+     "status": "ok",
+     "start_s": 607,
+     "wall_s": 7.1,
+     "cpu_s": 5.1,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-atlas-test@pyforge-atlas",
+     "status": "ok",
+     "start_s": 18,
+     "wall_s": 133.1,
+     "cpu_s": 243.9,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-atlas-live-test@pyforge-atlas",
+     "status": "ok",
+     "start_s": 378,
+     "wall_s": 74.8,
+     "cpu_s": 140.3,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-doctor-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 483,
+     "wall_s": 56.2,
+     "cpu_s": 142.8,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-doctor-live-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 477,
+     "wall_s": 178.1,
+     "cpu_s": 634.1,
+     "workers": 7
+    },
+    {
+     "lane": "pyforge-herald-test@pyforge-herald",
+     "status": "ok",
+     "start_s": 531,
+     "wall_s": 21.4,
+     "cpu_s": 36.2,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-herald-live-test@pyforge-herald",
+     "status": "ok",
+     "start_s": 23,
+     "wall_s": 207.5,
+     "cpu_s": 937.8,
+     "workers": 5
+    },
+    {
+     "lane": "pyforge-marshal-test@pyforge-marshal",
+     "status": "ok",
+     "start_s": 18,
+     "wall_s": 139.5,
+     "cpu_s": 445.6,
+     "workers": 4
+    },
+    {
+     "lane": "pyforge-marshal-live-test@pyforge-marshal",
+     "status": "ok",
+     "start_s": 151,
+     "wall_s": 202.0,
+     "cpu_s": 359.6,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-mason-test@pyforge-mason",
+     "status": "ok",
+     "start_s": 539,
+     "wall_s": 18.5,
+     "cpu_s": 11.4,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-mason-live-test@pyforge-mason",
+     "status": "ok",
+     "start_s": 568,
+     "wall_s": 8.7,
+     "cpu_s": 7.1,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-scribe-test@pyforge-scribe",
+     "status": "ok",
+     "start_s": 577,
+     "wall_s": 13.4,
+     "cpu_s": 12.8,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-scribe-live-test@pyforge-scribe",
+     "status": "red",
+     "start_s": 584,
+     "wall_s": 15.7,
+     "cpu_s": 14.8,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-steward-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 230,
+     "wall_s": 173.8,
+     "cpu_s": 283.0,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-steward-live-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 18,
+     "wall_s": 263.8,
+     "cpu_s": 779.0,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-warden-test@pyforge-warden",
+     "status": "ok",
+     "start_s": 453,
+     "wall_s": 54.0,
+     "cpu_s": 162.9,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-warden-live-test@pyforge-warden",
+     "status": "ok",
+     "start_s": 552,
+     "wall_s": 14.2,
+     "cpu_s": 45.7,
+     "workers": 7
+    },
+    {
+     "lane": "pyforge-atlas-coverage-gate@pyforge-atlas",
+     "status": "ok",
+     "start_s": 610,
+     "wall_s": 4.3,
+     "cpu_s": 0.5,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-doctor-coverage-gate@pyforge-doctor",
+     "status": "ok",
+     "start_s": 655,
+     "wall_s": 1.0,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-herald-coverage-gate@pyforge-herald",
+     "status": "ok",
+     "start_s": 612,
+     "wall_s": 3.3,
+     "cpu_s": 0.6,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-marshal-coverage-gate@pyforge-marshal",
+     "status": "ok",
+     "start_s": 614,
+     "wall_s": 3.9,
+     "cpu_s": 0.5,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-mason-coverage-gate@pyforge-mason",
+     "status": "ok",
+     "start_s": 615,
+     "wall_s": 3.5,
+     "cpu_s": 0.5,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-steward-coverage-gate@pyforge-steward",
+     "status": "ok",
+     "start_s": 615,
+     "wall_s": 3.1,
+     "cpu_s": 0.5,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-warden-coverage-gate@pyforge-warden",
+     "status": "ok",
+     "start_s": 618,
+     "wall_s": 0.7,
+     "cpu_s": 0.5,
+     "workers": null
+    },
+    {
+     "lane": "platform-ci-local-test@pyforge-guild",
+     "status": "ok",
+     "start_s": 353,
+     "wall_s": 129.9,
+     "cpu_s": 338.6,
+     "workers": null
+    },
+    {
+     "lane": "preflight-prove-rows@pyforge-guild",
+     "status": "ok",
+     "start_s": 618,
+     "wall_s": 3.7,
+     "cpu_s": 1.0,
+     "workers": null
+    }
+   ],
+   "pr": null
+  },
+  {
+   "tag": "touched-pair-94-84",
+   "clone": "a",
+   "head": "8791b0ccaaa8ad70634bad8ab525539ccc6a9aa9",
+   "base": "80a0d421d89cdf48d7d8f56d01f8860f61cbdf78",
+   "scope": "touched",
+   "jobs": 16,
+   "exit": 0,
+   "wall_s": 341,
+   "cpu_s": 2112,
+   "peak_gb": 6.4,
+   "red": [],
+   "lanes": [
+    {
+     "lane": "ruff@pyforge-guild",
+     "status": "ok",
+     "start_s": 208,
+     "wall_s": 3.5,
+     "cpu_s": 1.5,
+     "workers": null
+    },
+    {
+     "lane": "ruff-format@pyforge-guild",
+     "status": "ok",
+     "start_s": 208,
+     "wall_s": 2.4,
+     "cpu_s": 1.5,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-guild",
+     "status": "ok",
+     "start_s": 208,
+     "wall_s": 6.1,
+     "cpu_s": 3.7,
+     "workers": null
+    },
+    {
+     "lane": "target-version-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 208,
+     "wall_s": 1.9,
+     "cpu_s": 0.9,
+     "workers": null
+    },
+    {
+     "lane": "precommit-config-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 208,
+     "wall_s": 3.6,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-foundry-full",
+     "status": "ok",
+     "start_s": 208,
+     "wall_s": 8.3,
+     "cpu_s": 7.1,
+     "workers": null
+    },
+    {
+     "lane": "spec-surface-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 208,
+     "wall_s": 5.1,
+     "cpu_s": 4.3,
+     "workers": null
+    },
+    {
+     "lane": "flag-gate-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 195,
+     "wall_s": 13.1,
+     "cpu_s": 11.9,
+     "workers": null
+    },
+    {
+     "lane": "story-status-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 208,
+     "wall_s": 5.0,
+     "cpu_s": 2.2,
+     "workers": null
+    },
+    {
+     "lane": "ledger-regression-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 208,
+     "wall_s": 2.0,
+     "cpu_s": 2.2,
+     "workers": null
+    },
+    {
+     "lane": "chain-completeness-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 206,
+     "wall_s": 9.0,
+     "cpu_s": 8.9,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-doctor-scripts-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 8,
+     "wall_s": 186.4,
+     "cpu_s": 354.6,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-deps-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 208,
+     "wall_s": 9.2,
+     "cpu_s": 9.1,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-core-package-test@pyforge-core",
+     "status": "ok",
+     "start_s": 195,
+     "wall_s": 11.0,
+     "cpu_s": 9.9,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-core-live-test@pyforge-core",
+     "status": "ok",
+     "start_s": 195,
+     "wall_s": 65.0,
+     "cpu_s": 63.7,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-steward-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 8,
+     "wall_s": 218.5,
+     "cpu_s": 367.8,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-steward-live-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 8,
+     "wall_s": 200.2,
+     "cpu_s": 983.0,
+     "workers": 9
+    },
+    {
+     "lane": "pyforge-steward-coverage-gate@pyforge-steward",
+     "status": "ok",
+     "start_s": 227,
+     "wall_s": 1.0,
+     "cpu_s": 0.6,
+     "workers": null
+    },
+    {
+     "lane": "platform-ci-local-test@pyforge-guild",
+     "status": "ok",
+     "start_s": 8,
+     "wall_s": 319.4,
+     "cpu_s": 278.9,
+     "workers": null
+    }
+   ],
+   "pr": 94
+  },
+  {
+   "tag": "touched-pair-94-84",
+   "clone": "b",
+   "head": "04380fe8cdbcc21803cba98c111db38107baab6c",
+   "base": "9fff9d1bd62a7aa4eba54d4d6e3c4efaecc92bf9",
+   "scope": "touched",
+   "jobs": 16,
+   "exit": 0,
+   "wall_s": 253,
+   "cpu_s": 1226,
+   "peak_gb": 5.3,
+   "red": [],
+   "lanes": [
+    {
+     "lane": "ruff@pyforge-guild",
+     "status": "ok",
+     "start_s": 105,
+     "wall_s": 7.0,
+     "cpu_s": 1.7,
+     "workers": null
+    },
+    {
+     "lane": "ruff-format@pyforge-guild",
+     "status": "ok",
+     "start_s": 105,
+     "wall_s": 10.1,
+     "cpu_s": 1.8,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-guild",
+     "status": "ok",
+     "start_s": 105,
+     "wall_s": 18.8,
+     "cpu_s": 7.1,
+     "workers": null
+    },
+    {
+     "lane": "target-version-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 105,
+     "wall_s": 6.6,
+     "cpu_s": 0.9,
+     "workers": null
+    },
+    {
+     "lane": "precommit-config-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 112,
+     "wall_s": 9.1,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-foundry-full",
+     "status": "ok",
+     "start_s": 105,
+     "wall_s": 28.0,
+     "cpu_s": 11.9,
+     "workers": null
+    },
+    {
+     "lane": "spec-surface-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 105,
+     "wall_s": 15.1,
+     "cpu_s": 5.1,
+     "workers": null
+    },
+    {
+     "lane": "flag-gate-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 105,
+     "wall_s": 26.7,
+     "cpu_s": 14.8,
+     "workers": null
+    },
+    {
+     "lane": "story-status-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 105,
+     "wall_s": 9.9,
+     "cpu_s": 2.7,
+     "workers": null
+    },
+    {
+     "lane": "ledger-regression-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 105,
+     "wall_s": 14.4,
+     "cpu_s": 2.4,
+     "workers": null
+    },
+    {
+     "lane": "chain-completeness-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 105,
+     "wall_s": 24.9,
+     "cpu_s": 12.6,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-doctor-aggregate-scripts-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 105,
+     "wall_s": 24.1,
+     "cpu_s": 9.4,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-deps-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 105,
+     "wall_s": 20.4,
+     "cpu_s": 14.1,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-doctor-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 4,
+     "wall_s": 116.0,
+     "cpu_s": 168.7,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-doctor-live-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 4,
+     "wall_s": 120.4,
+     "cpu_s": 547.0,
+     "workers": 12
+    },
+    {
+     "lane": "pyforge-doctor-coverage-gate@pyforge-doctor",
+     "status": "ok",
+     "start_s": 240,
+     "wall_s": 2.9,
+     "cpu_s": 0.6,
+     "workers": null
+    },
+    {
+     "lane": "platform-ci-local-test@pyforge-guild",
+     "status": "ok",
+     "start_s": 4,
+     "wall_s": 216.4,
+     "cpu_s": 424.3,
+     "workers": null
+    }
+   ],
+   "pr": 84
+  },
+  {
+   "tag": "touched-pair-90-89",
+   "clone": "c",
+   "head": "a21cbdffe38a685814ccc2ef07b5dbf748b40d9a",
+   "base": "24897a87962b9f93302067719a7462928c56a082",
+   "scope": "touched",
+   "jobs": 16,
+   "exit": 0,
+   "wall_s": 422,
+   "cpu_s": 3140,
+   "peak_gb": 9.4,
+   "red": [],
+   "lanes": [
+    {
+     "lane": "ruff@pyforge-guild",
+     "status": "ok",
+     "start_s": 317,
+     "wall_s": 1.5,
+     "cpu_s": 1.4,
+     "workers": null
+    },
+    {
+     "lane": "ruff-format@pyforge-guild",
+     "status": "ok",
+     "start_s": 317,
+     "wall_s": 1.5,
+     "cpu_s": 2.0,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-guild",
+     "status": "ok",
+     "start_s": 260,
+     "wall_s": 6.0,
+     "cpu_s": 5.4,
+     "workers": null
+    },
+    {
+     "lane": "target-version-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 317,
+     "wall_s": 1.3,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "precommit-config-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 317,
+     "wall_s": 1.4,
+     "cpu_s": 0.6,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-foundry-full",
+     "status": "ok",
+     "start_s": 230,
+     "wall_s": 10.2,
+     "cpu_s": 8.4,
+     "workers": null
+    },
+    {
+     "lane": "spec-surface-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 266,
+     "wall_s": 3.7,
+     "cpu_s": 3.5,
+     "workers": null
+    },
+    {
+     "lane": "flag-gate-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 213,
+     "wall_s": 16.9,
+     "cpu_s": 13.2,
+     "workers": null
+    },
+    {
+     "lane": "story-status-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 270,
+     "wall_s": 2.5,
+     "cpu_s": 2.3,
+     "workers": null
+    },
+    {
+     "lane": "ledger-regression-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 317,
+     "wall_s": 2.2,
+     "cpu_s": 2.1,
+     "workers": null
+    },
+    {
+     "lane": "chain-completeness-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 249,
+     "wall_s": 11.2,
+     "cpu_s": 8.8,
+     "workers": null
+    },
+    {
+     "lane": "test-ci@cfe",
+     "status": "ok",
+     "start_s": 271,
+     "wall_s": 45.9,
+     "cpu_s": 224.6,
+     "workers": 6
+    },
+    {
+     "lane": "pyforge-doctor-scripts-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 213,
+     "wall_s": 72.3,
+     "cpu_s": 280.3,
+     "workers": 4
+    },
+    {
+     "lane": "pyforge-deps-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 241,
+     "wall_s": 8.7,
+     "cpu_s": 8.5,
+     "workers": null
+    },
+    {
+     "lane": "docs-site-install@site",
+     "status": "ok",
+     "start_s": 10,
+     "wall_s": 0.6,
+     "cpu_s": 0.5,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-herald-test@pyforge-herald",
+     "status": "ok",
+     "start_s": 388,
+     "wall_s": 15.2,
+     "cpu_s": 85.2,
+     "workers": 16
+    },
+    {
+     "lane": "pyforge-herald-live-test@pyforge-herald",
+     "status": "ok",
+     "start_s": 11,
+     "wall_s": 259.9,
+     "cpu_s": 1266.3,
+     "workers": 8
+    },
+    {
+     "lane": "pyforge-steward-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 213,
+     "wall_s": 130.5,
+     "cpu_s": 288.1,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-steward-live-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 10,
+     "wall_s": 203.3,
+     "cpu_s": 865.7,
+     "workers": 8
+    },
+    {
+     "lane": "pyforge-herald-coverage-gate@pyforge-herald",
+     "status": "ok",
+     "start_s": 406,
+     "wall_s": 5.5,
+     "cpu_s": 1.1,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-steward-coverage-gate@pyforge-steward",
+     "status": "ok",
+     "start_s": 344,
+     "wall_s": 4.1,
+     "cpu_s": 1.0,
+     "workers": null
+    },
+    {
+     "lane": "pages-build@site",
+     "status": "ok",
+     "start_s": 317,
+     "wall_s": 71.3,
+     "cpu_s": 67.5,
+     "workers": null
+    },
+    {
+     "lane": "pages-check@site",
+     "status": "ok",
+     "start_s": 403,
+     "wall_s": 2.9,
+     "cpu_s": 3.1,
+     "workers": null
+    }
+   ],
+   "pr": 90
+  },
+  {
+   "tag": "touched-pair-90-89",
+   "clone": "d",
+   "head": "c271067f7142af83739737609f932ffc8f8f4860",
+   "base": "e5dadee8a919bcb79152ac036bf3188a38b0179c",
+   "scope": "touched",
+   "jobs": 16,
+   "exit": 0,
+   "wall_s": 179,
+   "cpu_s": 1142,
+   "peak_gb": 6.8,
+   "red": [],
+   "lanes": [
+    {
+     "lane": "ruff@pyforge-guild",
+     "status": "ok",
+     "start_s": 151,
+     "wall_s": 4.3,
+     "cpu_s": 1.7,
+     "workers": null
+    },
+    {
+     "lane": "ruff-format@pyforge-guild",
+     "status": "ok",
+     "start_s": 142,
+     "wall_s": 4.1,
+     "cpu_s": 1.7,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-guild",
+     "status": "ok",
+     "start_s": 142,
+     "wall_s": 16.5,
+     "cpu_s": 6.7,
+     "workers": null
+    },
+    {
+     "lane": "target-version-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 149,
+     "wall_s": 4.5,
+     "cpu_s": 0.9,
+     "workers": null
+    },
+    {
+     "lane": "precommit-config-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 146,
+     "wall_s": 7.2,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-foundry-full",
+     "status": "ok",
+     "start_s": 142,
+     "wall_s": 21.5,
+     "cpu_s": 11.2,
+     "workers": null
+    },
+    {
+     "lane": "spec-surface-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 142,
+     "wall_s": 13.8,
+     "cpu_s": 5.5,
+     "workers": null
+    },
+    {
+     "lane": "flag-gate-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 142,
+     "wall_s": 23.8,
+     "cpu_s": 14.6,
+     "workers": null
+    },
+    {
+     "lane": "story-status-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 142,
+     "wall_s": 9.0,
+     "cpu_s": 2.5,
+     "workers": null
+    },
+    {
+     "lane": "ledger-regression-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 142,
+     "wall_s": 7.6,
+     "cpu_s": 2.5,
+     "workers": null
+    },
+    {
+     "lane": "chain-completeness-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 142,
+     "wall_s": 20.4,
+     "cpu_s": 12.4,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-marshal-test@pyforge-marshal",
+     "status": "ok",
+     "start_s": 2,
+     "wall_s": 166.6,
+     "cpu_s": 493.0,
+     "workers": 8
+    },
+    {
+     "lane": "pyforge-marshal-live-test@pyforge-marshal",
+     "status": "ok",
+     "start_s": 2,
+     "wall_s": 139.7,
+     "cpu_s": 587.5,
+     "workers": 8
+    },
+    {
+     "lane": "pyforge-marshal-coverage-gate@pyforge-marshal",
+     "status": "ok",
+     "start_s": 169,
+     "wall_s": 1.9,
+     "cpu_s": 0.9,
+     "workers": null
+    }
+   ],
+   "pr": 89
+  },
+  {
+   "tag": "touched-four-r1",
+   "clone": "a",
+   "head": "8791b0ccaaa8ad70634bad8ab525539ccc6a9aa9",
+   "base": "80a0d421d89cdf48d7d8f56d01f8860f61cbdf78",
+   "scope": "touched",
+   "jobs": 16,
+   "exit": 0,
+   "wall_s": 575,
+   "cpu_s": 2377,
+   "peak_gb": 5.7,
+   "red": [],
+   "lanes": [
+    {
+     "lane": "ruff@pyforge-guild",
+     "status": "ok",
+     "start_s": 428,
+     "wall_s": 4.1,
+     "cpu_s": 1.6,
+     "workers": null
+    },
+    {
+     "lane": "ruff-format@pyforge-guild",
+     "status": "ok",
+     "start_s": 428,
+     "wall_s": 7.0,
+     "cpu_s": 1.6,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-guild",
+     "status": "ok",
+     "start_s": 428,
+     "wall_s": 9.7,
+     "cpu_s": 4.3,
+     "workers": null
+    },
+    {
+     "lane": "target-version-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 428,
+     "wall_s": 6.2,
+     "cpu_s": 0.9,
+     "workers": null
+    },
+    {
+     "lane": "precommit-config-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 428,
+     "wall_s": 5.9,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-foundry-full",
+     "status": "ok",
+     "start_s": 428,
+     "wall_s": 16.4,
+     "cpu_s": 9.5,
+     "workers": null
+    },
+    {
+     "lane": "spec-surface-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 428,
+     "wall_s": 8.1,
+     "cpu_s": 5.5,
+     "workers": null
+    },
+    {
+     "lane": "flag-gate-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 409,
+     "wall_s": 18.6,
+     "cpu_s": 15.3,
+     "workers": null
+    },
+    {
+     "lane": "story-status-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 428,
+     "wall_s": 10.6,
+     "cpu_s": 2.7,
+     "workers": null
+    },
+    {
+     "lane": "ledger-regression-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 428,
+     "wall_s": 4.7,
+     "cpu_s": 2.5,
+     "workers": null
+    },
+    {
+     "lane": "chain-completeness-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 428,
+     "wall_s": 14.7,
+     "cpu_s": 12.1,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-doctor-scripts-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 14,
+     "wall_s": 395.7,
+     "cpu_s": 381.0,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-deps-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 428,
+     "wall_s": 17.0,
+     "cpu_s": 14.1,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-core-package-test@pyforge-core",
+     "status": "ok",
+     "start_s": 409,
+     "wall_s": 18.8,
+     "cpu_s": 12.3,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-core-live-test@pyforge-core",
+     "status": "ok",
+     "start_s": 409,
+     "wall_s": 108.3,
+     "cpu_s": 99.4,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-steward-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 14,
+     "wall_s": 439.6,
+     "cpu_s": 406.8,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-steward-live-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 14,
+     "wall_s": 414.6,
+     "cpu_s": 1040.7,
+     "workers": 9
+    },
+    {
+     "lane": "pyforge-steward-coverage-gate@pyforge-steward",
+     "status": "ok",
+     "start_s": 453,
+     "wall_s": 1.3,
+     "cpu_s": 0.8,
+     "workers": null
+    },
+    {
+     "lane": "platform-ci-local-test@pyforge-guild",
+     "status": "ok",
+     "start_s": 14,
+     "wall_s": 549.5,
+     "cpu_s": 365.2,
+     "workers": null
+    }
+   ],
+   "pr": 94
+  },
+  {
+   "tag": "touched-four-r1",
+   "clone": "b",
+   "head": "04380fe8cdbcc21803cba98c111db38107baab6c",
+   "base": "9fff9d1bd62a7aa4eba54d4d6e3c4efaecc92bf9",
+   "scope": "touched",
+   "jobs": 16,
+   "exit": 1,
+   "wall_s": 397,
+   "cpu_s": 1245,
+   "peak_gb": 5.6,
+   "red": [
+    "pyforge-doctor-live-test@pyforge-doctor"
+   ],
+   "lanes": [
+    {
+     "lane": "ruff@pyforge-guild",
+     "status": "ok",
+     "start_s": 212,
+     "wall_s": 12.9,
+     "cpu_s": 1.6,
+     "workers": null
+    },
+    {
+     "lane": "ruff-format@pyforge-guild",
+     "status": "ok",
+     "start_s": 212,
+     "wall_s": 12.2,
+     "cpu_s": 1.7,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-guild",
+     "status": "ok",
+     "start_s": 212,
+     "wall_s": 22.3,
+     "cpu_s": 4.8,
+     "workers": null
+    },
+    {
+     "lane": "target-version-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 212,
+     "wall_s": 5.8,
+     "cpu_s": 1.0,
+     "workers": null
+    },
+    {
+     "lane": "precommit-config-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 217,
+     "wall_s": 4.4,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-foundry-full",
+     "status": "ok",
+     "start_s": 212,
+     "wall_s": 37.1,
+     "cpu_s": 10.0,
+     "workers": null
+    },
+    {
+     "lane": "spec-surface-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 212,
+     "wall_s": 23.7,
+     "cpu_s": 5.2,
+     "workers": null
+    },
+    {
+     "lane": "flag-gate-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 212,
+     "wall_s": 48.5,
+     "cpu_s": 15.8,
+     "workers": null
+    },
+    {
+     "lane": "story-status-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 212,
+     "wall_s": 15.1,
+     "cpu_s": 3.0,
+     "workers": null
+    },
+    {
+     "lane": "ledger-regression-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 212,
+     "wall_s": 12.4,
+     "cpu_s": 2.5,
+     "workers": null
+    },
+    {
+     "lane": "chain-completeness-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 212,
+     "wall_s": 43.7,
+     "cpu_s": 12.9,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-doctor-aggregate-scripts-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 212,
+     "wall_s": 38.5,
+     "cpu_s": 9.5,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-deps-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 212,
+     "wall_s": 42.5,
+     "cpu_s": 14.8,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-doctor-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 13,
+     "wall_s": 224.6,
+     "cpu_s": 181.5,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-doctor-live-test@pyforge-doctor",
+     "status": "red",
+     "start_s": 13,
+     "wall_s": 198.7,
+     "cpu_s": 502.6,
+     "workers": 12
+    },
+    {
+     "lane": "platform-ci-local-test@pyforge-guild",
+     "status": "ok",
+     "start_s": 13,
+     "wall_s": 376.3,
+     "cpu_s": 477.4,
+     "workers": null
+    }
+   ],
+   "pr": 84
+  },
+  {
+   "tag": "touched-four-r1",
+   "clone": "c",
+   "head": "a21cbdffe38a685814ccc2ef07b5dbf748b40d9a",
+   "base": "24897a87962b9f93302067719a7462928c56a082",
+   "scope": "touched",
+   "jobs": 16,
+   "exit": 0,
+   "wall_s": 627,
+   "cpu_s": 3212,
+   "peak_gb": 8.3,
+   "red": [],
+   "lanes": [
+    {
+     "lane": "ruff@pyforge-guild",
+     "status": "ok",
+     "start_s": 440,
+     "wall_s": 3.1,
+     "cpu_s": 1.7,
+     "workers": null
+    },
+    {
+     "lane": "ruff-format@pyforge-guild",
+     "status": "ok",
+     "start_s": 443,
+     "wall_s": 3.3,
+     "cpu_s": 1.6,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-guild",
+     "status": "ok",
+     "start_s": 418,
+     "wall_s": 9.8,
+     "cpu_s": 5.2,
+     "workers": null
+    },
+    {
+     "lane": "target-version-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 444,
+     "wall_s": 1.6,
+     "cpu_s": 0.9,
+     "workers": null
+    },
+    {
+     "lane": "precommit-config-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 444,
+     "wall_s": 1.0,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-foundry-full",
+     "status": "ok",
+     "start_s": 417,
+     "wall_s": 17.6,
+     "cpu_s": 9.4,
+     "workers": null
+    },
+    {
+     "lane": "spec-surface-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 434,
+     "wall_s": 10.2,
+     "cpu_s": 5.5,
+     "workers": null
+    },
+    {
+     "lane": "flag-gate-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 418,
+     "wall_s": 22.1,
+     "cpu_s": 14.7,
+     "workers": null
+    },
+    {
+     "lane": "story-status-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 437,
+     "wall_s": 4.4,
+     "cpu_s": 2.8,
+     "workers": null
+    },
+    {
+     "lane": "ledger-regression-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 441,
+     "wall_s": 3.1,
+     "cpu_s": 2.5,
+     "workers": null
+    },
+    {
+     "lane": "chain-completeness-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 428,
+     "wall_s": 24.0,
+     "cpu_s": 12.7,
+     "workers": null
+    },
+    {
+     "lane": "test-ci@cfe",
+     "status": "ok",
+     "start_s": 417,
+     "wall_s": 127.1,
+     "cpu_s": 245.1,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-doctor-scripts-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 17,
+     "wall_s": 401.4,
+     "cpu_s": 369.0,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-deps-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 418,
+     "wall_s": 18.8,
+     "cpu_s": 13.9,
+     "workers": null
+    },
+    {
+     "lane": "docs-site-install@site",
+     "status": "ok",
+     "start_s": 16,
+     "wall_s": 0.7,
+     "cpu_s": 0.5,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-herald-test@pyforge-herald",
+     "status": "ok",
+     "start_s": 589,
+     "wall_s": 17.4,
+     "cpu_s": 82.8,
+     "workers": 16
+    },
+    {
+     "lane": "pyforge-herald-live-test@pyforge-herald",
+     "status": "ok",
+     "start_s": 17,
+     "wall_s": 500.1,
+     "cpu_s": 1138.5,
+     "workers": 5
+    },
+    {
+     "lane": "pyforge-steward-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 16,
+     "wall_s": 400.8,
+     "cpu_s": 398.9,
+     "workers": 4
+    },
+    {
+     "lane": "pyforge-steward-live-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 16,
+     "wall_s": 497.4,
+     "cpu_s": 831.3,
+     "workers": 4
+    },
+    {
+     "lane": "pyforge-herald-coverage-gate@pyforge-herald",
+     "status": "ok",
+     "start_s": 609,
+     "wall_s": 2.2,
+     "cpu_s": 1.1,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-steward-coverage-gate@pyforge-steward",
+     "status": "ok",
+     "start_s": 513,
+     "wall_s": 8.9,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "pages-build@site",
+     "status": "ok",
+     "start_s": 517,
+     "wall_s": 72.3,
+     "cpu_s": 69.1,
+     "workers": null
+    },
+    {
+     "lane": "pages-check@site",
+     "status": "ok",
+     "start_s": 606,
+     "wall_s": 2.8,
+     "cpu_s": 3.0,
+     "workers": null
+    }
+   ],
+   "pr": 90
+  },
+  {
+   "tag": "touched-four-r1",
+   "clone": "d",
+   "head": "c271067f7142af83739737609f932ffc8f8f4860",
+   "base": "e5dadee8a919bcb79152ac036bf3188a38b0179c",
+   "scope": "touched",
+   "jobs": 16,
+   "exit": 0,
+   "wall_s": 338,
+   "cpu_s": 1176,
+   "peak_gb": 6.5,
+   "red": [],
+   "lanes": [
+    {
+     "lane": "ruff@pyforge-guild",
+     "status": "ok",
+     "start_s": 299,
+     "wall_s": 4.4,
+     "cpu_s": 1.6,
+     "workers": null
+    },
+    {
+     "lane": "ruff-format@pyforge-guild",
+     "status": "ok",
+     "start_s": 298,
+     "wall_s": 5.4,
+     "cpu_s": 1.7,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-guild",
+     "status": "ok",
+     "start_s": 293,
+     "wall_s": 12.3,
+     "cpu_s": 4.5,
+     "workers": null
+    },
+    {
+     "lane": "target-version-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 293,
+     "wall_s": 2.5,
+     "cpu_s": 1.0,
+     "workers": null
+    },
+    {
+     "lane": "precommit-config-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 293,
+     "wall_s": 4.8,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-foundry-full",
+     "status": "ok",
+     "start_s": 293,
+     "wall_s": 19.0,
+     "cpu_s": 9.5,
+     "workers": null
+    },
+    {
+     "lane": "spec-surface-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 293,
+     "wall_s": 13.1,
+     "cpu_s": 5.7,
+     "workers": null
+    },
+    {
+     "lane": "flag-gate-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 293,
+     "wall_s": 26.5,
+     "cpu_s": 15.2,
+     "workers": null
+    },
+    {
+     "lane": "story-status-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 295,
+     "wall_s": 7.5,
+     "cpu_s": 2.7,
+     "workers": null
+    },
+    {
+     "lane": "ledger-regression-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 293,
+     "wall_s": 5.9,
+     "cpu_s": 2.5,
+     "workers": null
+    },
+    {
+     "lane": "chain-completeness-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 293,
+     "wall_s": 19.4,
+     "cpu_s": 12.3,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-marshal-test@pyforge-marshal",
+     "status": "ok",
+     "start_s": 8,
+     "wall_s": 315.3,
+     "cpu_s": 516.8,
+     "workers": 8
+    },
+    {
+     "lane": "pyforge-marshal-live-test@pyforge-marshal",
+     "status": "ok",
+     "start_s": 8,
+     "wall_s": 284.5,
+     "cpu_s": 600.9,
+     "workers": 8
+    },
+    {
+     "lane": "pyforge-marshal-coverage-gate@pyforge-marshal",
+     "status": "ok",
+     "start_s": 324,
+     "wall_s": 1.3,
+     "cpu_s": 0.9,
+     "workers": null
+    }
+   ],
+   "pr": 89
+  },
+  {
+   "tag": "touched-four-r2",
+   "clone": "a",
+   "head": "8791b0ccaaa8ad70634bad8ab525539ccc6a9aa9",
+   "base": "80a0d421d89cdf48d7d8f56d01f8860f61cbdf78",
+   "scope": "touched",
+   "jobs": 16,
+   "exit": 0,
+   "wall_s": 556,
+   "cpu_s": 2400,
+   "peak_gb": 6.2,
+   "red": [],
+   "lanes": [
+    {
+     "lane": "ruff@pyforge-guild",
+     "status": "ok",
+     "start_s": 421,
+     "wall_s": 6.1,
+     "cpu_s": 1.6,
+     "workers": null
+    },
+    {
+     "lane": "ruff-format@pyforge-guild",
+     "status": "ok",
+     "start_s": 421,
+     "wall_s": 3.0,
+     "cpu_s": 1.6,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-guild",
+     "status": "ok",
+     "start_s": 421,
+     "wall_s": 9.7,
+     "cpu_s": 4.1,
+     "workers": null
+    },
+    {
+     "lane": "target-version-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 421,
+     "wall_s": 2.1,
+     "cpu_s": 0.9,
+     "workers": null
+    },
+    {
+     "lane": "precommit-config-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 421,
+     "wall_s": 1.5,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-foundry-full",
+     "status": "ok",
+     "start_s": 409,
+     "wall_s": 14.3,
+     "cpu_s": 9.2,
+     "workers": null
+    },
+    {
+     "lane": "spec-surface-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 421,
+     "wall_s": 10.6,
+     "cpu_s": 5.3,
+     "workers": null
+    },
+    {
+     "lane": "flag-gate-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 392,
+     "wall_s": 16.6,
+     "cpu_s": 14.6,
+     "workers": null
+    },
+    {
+     "lane": "story-status-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 421,
+     "wall_s": 7.0,
+     "cpu_s": 2.6,
+     "workers": null
+    },
+    {
+     "lane": "ledger-regression-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 421,
+     "wall_s": 3.6,
+     "cpu_s": 2.4,
+     "workers": null
+    },
+    {
+     "lane": "chain-completeness-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 408,
+     "wall_s": 13.7,
+     "cpu_s": 12.1,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-doctor-scripts-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 16,
+     "wall_s": 376.5,
+     "cpu_s": 377.6,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-deps-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 421,
+     "wall_s": 15.8,
+     "cpu_s": 13.7,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-core-package-test@pyforge-core",
+     "status": "ok",
+     "start_s": 392,
+     "wall_s": 15.6,
+     "cpu_s": 11.7,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-core-live-test@pyforge-core",
+     "status": "ok",
+     "start_s": 392,
+     "wall_s": 115.4,
+     "cpu_s": 103.2,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-steward-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 16,
+     "wall_s": 421.6,
+     "cpu_s": 397.7,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-steward-live-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 16,
+     "wall_s": 404.8,
+     "cpu_s": 1022.6,
+     "workers": 9
+    },
+    {
+     "lane": "pyforge-steward-coverage-gate@pyforge-steward",
+     "status": "ok",
+     "start_s": 437,
+     "wall_s": 1.2,
+     "cpu_s": 0.8,
+     "workers": null
+    },
+    {
+     "lane": "platform-ci-local-test@pyforge-guild",
+     "status": "ok",
+     "start_s": 16,
+     "wall_s": 529.1,
+     "cpu_s": 417.3,
+     "workers": null
+    }
+   ],
+   "pr": 94
+  },
+  {
+   "tag": "touched-four-r2",
+   "clone": "b",
+   "head": "04380fe8cdbcc21803cba98c111db38107baab6c",
+   "base": "9fff9d1bd62a7aa4eba54d4d6e3c4efaecc92bf9",
+   "scope": "touched",
+   "jobs": 16,
+   "exit": 1,
+   "wall_s": 393,
+   "cpu_s": 1215,
+   "peak_gb": 6.1,
+   "red": [
+    "pyforge-doctor-live-test@pyforge-doctor"
+   ],
+   "lanes": [
+    {
+     "lane": "ruff@pyforge-guild",
+     "status": "ok",
+     "start_s": 204,
+     "wall_s": 12.3,
+     "cpu_s": 1.6,
+     "workers": null
+    },
+    {
+     "lane": "ruff-format@pyforge-guild",
+     "status": "ok",
+     "start_s": 204,
+     "wall_s": 13.1,
+     "cpu_s": 1.6,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-guild",
+     "status": "ok",
+     "start_s": 204,
+     "wall_s": 24.6,
+     "cpu_s": 4.5,
+     "workers": null
+    },
+    {
+     "lane": "target-version-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 204,
+     "wall_s": 9.4,
+     "cpu_s": 0.9,
+     "workers": null
+    },
+    {
+     "lane": "precommit-config-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 213,
+     "wall_s": 5.1,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-foundry-full",
+     "status": "ok",
+     "start_s": 204,
+     "wall_s": 34.3,
+     "cpu_s": 9.7,
+     "workers": null
+    },
+    {
+     "lane": "spec-surface-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 204,
+     "wall_s": 17.7,
+     "cpu_s": 5.2,
+     "workers": null
+    },
+    {
+     "lane": "flag-gate-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 204,
+     "wall_s": 47.0,
+     "cpu_s": 15.0,
+     "workers": null
+    },
+    {
+     "lane": "story-status-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 204,
+     "wall_s": 10.3,
+     "cpu_s": 2.8,
+     "workers": null
+    },
+    {
+     "lane": "ledger-regression-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 204,
+     "wall_s": 13.7,
+     "cpu_s": 2.5,
+     "workers": null
+    },
+    {
+     "lane": "chain-completeness-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 204,
+     "wall_s": 45.9,
+     "cpu_s": 12.7,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-doctor-aggregate-scripts-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 204,
+     "wall_s": 35.7,
+     "cpu_s": 9.5,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-deps-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 204,
+     "wall_s": 38.1,
+     "cpu_s": 14.2,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-doctor-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 15,
+     "wall_s": 222.4,
+     "cpu_s": 174.9,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-doctor-live-test@pyforge-doctor",
+     "status": "red",
+     "start_s": 15,
+     "wall_s": 188.4,
+     "cpu_s": 492.2,
+     "workers": 12
+    },
+    {
+     "lane": "platform-ci-local-test@pyforge-guild",
+     "status": "ok",
+     "start_s": 15,
+     "wall_s": 370.3,
+     "cpu_s": 466.6,
+     "workers": null
+    }
+   ],
+   "pr": 84
+  },
+  {
+   "tag": "touched-four-r2",
+   "clone": "c",
+   "head": "a21cbdffe38a685814ccc2ef07b5dbf748b40d9a",
+   "base": "24897a87962b9f93302067719a7462928c56a082",
+   "scope": "touched",
+   "jobs": 16,
+   "exit": 0,
+   "wall_s": 619,
+   "cpu_s": 3447,
+   "peak_gb": 9.7,
+   "red": [],
+   "lanes": [
+    {
+     "lane": "ruff@pyforge-guild",
+     "status": "ok",
+     "start_s": 534,
+     "wall_s": 1.1,
+     "cpu_s": 1.3,
+     "workers": null
+    },
+    {
+     "lane": "ruff-format@pyforge-guild",
+     "status": "ok",
+     "start_s": 537,
+     "wall_s": 1.2,
+     "cpu_s": 1.2,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-guild",
+     "status": "ok",
+     "start_s": 524,
+     "wall_s": 5.0,
+     "cpu_s": 4.5,
+     "workers": null
+    },
+    {
+     "lane": "target-version-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 538,
+     "wall_s": 0.7,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "precommit-config-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 539,
+     "wall_s": 0.8,
+     "cpu_s": 0.6,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-foundry-full",
+     "status": "ok",
+     "start_s": 433,
+     "wall_s": 13.2,
+     "cpu_s": 9.1,
+     "workers": null
+    },
+    {
+     "lane": "spec-surface-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 529,
+     "wall_s": 3.8,
+     "cpu_s": 3.7,
+     "workers": null
+    },
+    {
+     "lane": "flag-gate-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 410,
+     "wall_s": 23.1,
+     "cpu_s": 14.9,
+     "workers": null
+    },
+    {
+     "lane": "story-status-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 532,
+     "wall_s": 2.1,
+     "cpu_s": 2.0,
+     "workers": null
+    },
+    {
+     "lane": "ledger-regression-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 536,
+     "wall_s": 1.5,
+     "cpu_s": 2.1,
+     "workers": null
+    },
+    {
+     "lane": "chain-completeness-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 459,
+     "wall_s": 14.0,
+     "cpu_s": 11.8,
+     "workers": null
+    },
+    {
+     "lane": "test-ci@cfe",
+     "status": "ok",
+     "start_s": 465,
+     "wall_s": 58.9,
+     "cpu_s": 274.0,
+     "workers": 6
+    },
+    {
+     "lane": "pyforge-doctor-scripts-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 410,
+     "wall_s": 130.1,
+     "cpu_s": 320.9,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-deps-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 447,
+     "wall_s": 12.4,
+     "cpu_s": 11.6,
+     "workers": null
+    },
+    {
+     "lane": "docs-site-install@site",
+     "status": "ok",
+     "start_s": 16,
+     "wall_s": 0.6,
+     "cpu_s": 0.5,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-herald-test@pyforge-herald",
+     "status": "ok",
+     "start_s": 590,
+     "wall_s": 14.7,
+     "cpu_s": 82.7,
+     "workers": 16
+    },
+    {
+     "lane": "pyforge-herald-live-test@pyforge-herald",
+     "status": "ok",
+     "start_s": 16,
+     "wall_s": 448.2,
+     "cpu_s": 1379.9,
+     "workers": 8
+    },
+    {
+     "lane": "pyforge-steward-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 410,
+     "wall_s": 142.5,
+     "cpu_s": 352.9,
+     "workers": 4
+    },
+    {
+     "lane": "pyforge-steward-live-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 16,
+     "wall_s": 394.5,
+     "cpu_s": 901.8,
+     "workers": 8
+    },
+    {
+     "lane": "pyforge-herald-coverage-gate@pyforge-herald",
+     "status": "ok",
+     "start_s": 608,
+     "wall_s": 1.2,
+     "cpu_s": 1.1,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-steward-coverage-gate@pyforge-steward",
+     "status": "ok",
+     "start_s": 553,
+     "wall_s": 1.6,
+     "cpu_s": 1.0,
+     "workers": null
+    },
+    {
+     "lane": "pages-build@site",
+     "status": "ok",
+     "start_s": 524,
+     "wall_s": 66.7,
+     "cpu_s": 65.4,
+     "workers": null
+    },
+    {
+     "lane": "pages-check@site",
+     "status": "ok",
+     "start_s": 605,
+     "wall_s": 2.8,
+     "cpu_s": 3.0,
+     "workers": null
+    }
+   ],
+   "pr": 90
+  },
+  {
+   "tag": "touched-four-r2",
+   "clone": "d",
+   "head": "c271067f7142af83739737609f932ffc8f8f4860",
+   "base": "e5dadee8a919bcb79152ac036bf3188a38b0179c",
+   "scope": "touched",
+   "jobs": 16,
+   "exit": 1,
+   "wall_s": 301,
+   "cpu_s": 1112,
+   "peak_gb": 6.8,
+   "red": [
+    "pyforge-marshal-test@pyforge-marshal"
+   ],
+   "lanes": [
+    {
+     "lane": "ruff@pyforge-guild",
+     "status": "ok",
+     "start_s": 278,
+     "wall_s": 4.5,
+     "cpu_s": 1.5,
+     "workers": null
+    },
+    {
+     "lane": "ruff-format@pyforge-guild",
+     "status": "ok",
+     "start_s": 266,
+     "wall_s": 8.3,
+     "cpu_s": 1.6,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-guild",
+     "status": "ok",
+     "start_s": 266,
+     "wall_s": 14.5,
+     "cpu_s": 4.3,
+     "workers": null
+    },
+    {
+     "lane": "target-version-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 274,
+     "wall_s": 6.1,
+     "cpu_s": 0.9,
+     "workers": null
+    },
+    {
+     "lane": "precommit-config-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 271,
+     "wall_s": 7.3,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-foundry-full",
+     "status": "ok",
+     "start_s": 266,
+     "wall_s": 23.1,
+     "cpu_s": 8.9,
+     "workers": null
+    },
+    {
+     "lane": "spec-surface-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 266,
+     "wall_s": 14.2,
+     "cpu_s": 5.5,
+     "workers": null
+    },
+    {
+     "lane": "flag-gate-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 266,
+     "wall_s": 26.8,
+     "cpu_s": 14.3,
+     "workers": null
+    },
+    {
+     "lane": "story-status-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 266,
+     "wall_s": 12.5,
+     "cpu_s": 2.7,
+     "workers": null
+    },
+    {
+     "lane": "ledger-regression-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 266,
+     "wall_s": 4.7,
+     "cpu_s": 2.4,
+     "workers": null
+    },
+    {
+     "lane": "chain-completeness-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 266,
+     "wall_s": 22.6,
+     "cpu_s": 12.4,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-marshal-test@pyforge-marshal",
+     "status": "red",
+     "start_s": 6,
+     "wall_s": 259.6,
+     "cpu_s": 461.4,
+     "workers": 8
+    },
+    {
+     "lane": "pyforge-marshal-live-test@pyforge-marshal",
+     "status": "ok",
+     "start_s": 6,
+     "wall_s": 276.5,
+     "cpu_s": 595.9,
+     "workers": 8
+    }
+   ],
+   "pr": 89
+  },
+  {
+   "tag": "touched-four-with-fixes",
+   "clone": "a",
+   "head": "8791b0ccaaa8ad70634bad8ab525539ccc6a9aa9",
+   "base": "80a0d421d89cdf48d7d8f56d01f8860f61cbdf78",
+   "scope": "touched",
+   "jobs": 16,
+   "exit": 1,
+   "wall_s": 870,
+   "cpu_s": 3177,
+   "peak_gb": 6.1,
+   "red": [
+    "spec-surface-check@pyforge-guild",
+    "pyforge-core-live-test@pyforge-core",
+    "pyforge-doctor-live-test@pyforge-doctor"
+   ],
+   "lanes": [
+    {
+     "lane": "ruff@pyforge-guild",
+     "status": "ok",
+     "start_s": 677,
+     "wall_s": 4.8,
+     "cpu_s": 1.6,
+     "workers": null
+    },
+    {
+     "lane": "ruff-format@pyforge-guild",
+     "status": "ok",
+     "start_s": 685,
+     "wall_s": 4.4,
+     "cpu_s": 1.6,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-guild",
+     "status": "ok",
+     "start_s": 643,
+     "wall_s": 31.1,
+     "cpu_s": 9.1,
+     "workers": null
+    },
+    {
+     "lane": "target-version-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 686,
+     "wall_s": 3.0,
+     "cpu_s": 1.0,
+     "workers": null
+    },
+    {
+     "lane": "precommit-config-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 682,
+     "wall_s": 3.5,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-foundry-full",
+     "status": "ok",
+     "start_s": 643,
+     "wall_s": 46.0,
+     "cpu_s": 14.4,
+     "workers": null
+    },
+    {
+     "lane": "spec-surface-check@pyforge-guild",
+     "status": "red",
+     "start_s": 674,
+     "wall_s": 16.1,
+     "cpu_s": 5.3,
+     "workers": null
+    },
+    {
+     "lane": "flag-gate-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 643,
+     "wall_s": 44.5,
+     "cpu_s": 15.6,
+     "workers": null
+    },
+    {
+     "lane": "story-status-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 675,
+     "wall_s": 11.5,
+     "cpu_s": 2.9,
+     "workers": null
+    },
+    {
+     "lane": "ledger-regression-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 682,
+     "wall_s": 8.2,
+     "cpu_s": 2.5,
+     "workers": null
+    },
+    {
+     "lane": "chain-completeness-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 643,
+     "wall_s": 33.6,
+     "cpu_s": 14.0,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-doctor-scripts-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 11,
+     "wall_s": 313.0,
+     "cpu_s": 387.3,
+     "workers": 5
+    },
+    {
+     "lane": "pyforge-doctor-aggregate-scripts-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 643,
+     "wall_s": 31.6,
+     "cpu_s": 9.8,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-deps-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 643,
+     "wall_s": 38.5,
+     "cpu_s": 14.8,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-core-package-test@pyforge-core",
+     "status": "ok",
+     "start_s": 643,
+     "wall_s": 47.4,
+     "cpu_s": 12.8,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-core-live-test@pyforge-core",
+     "status": "red",
+     "start_s": 324,
+     "wall_s": 390.3,
+     "cpu_s": 114.2,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-doctor-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 627,
+     "wall_s": 138.6,
+     "cpu_s": 177.3,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-doctor-live-test@pyforge-doctor",
+     "status": "red",
+     "start_s": 324,
+     "wall_s": 374.7,
+     "cpu_s": 500.3,
+     "workers": 4
+    },
+    {
+     "lane": "pyforge-steward-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 11,
+     "wall_s": 616.0,
+     "cpu_s": 415.5,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-steward-live-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 11,
+     "wall_s": 631.9,
+     "cpu_s": 1031.9,
+     "workers": 7
+    },
+    {
+     "lane": "pyforge-steward-coverage-gate@pyforge-steward",
+     "status": "ok",
+     "start_s": 688,
+     "wall_s": 3.0,
+     "cpu_s": 0.8,
+     "workers": null
+    },
+    {
+     "lane": "platform-ci-local-test@pyforge-guild",
+     "status": "ok",
+     "start_s": 11,
+     "wall_s": 850.2,
+     "cpu_s": 443.8,
+     "workers": null
+    }
+   ],
+   "pr": 94
+  },
+  {
+   "tag": "touched-four-with-fixes",
+   "clone": "b",
+   "head": "04380fe8cdbcc21803cba98c111db38107baab6c",
+   "base": "9fff9d1bd62a7aa4eba54d4d6e3c4efaecc92bf9",
+   "scope": "touched",
+   "jobs": 16,
+   "exit": 1,
+   "wall_s": 774,
+   "cpu_s": 2628,
+   "peak_gb": 7.2,
+   "red": [
+    "spec-surface-check@pyforge-guild",
+    "pyforge-core-live-test@pyforge-core",
+    "pyforge-doctor-live-test@pyforge-doctor"
+   ],
+   "lanes": [
+    {
+     "lane": "ruff@pyforge-guild",
+     "status": "ok",
+     "start_s": 433,
+     "wall_s": 6.6,
+     "cpu_s": 1.6,
+     "workers": null
+    },
+    {
+     "lane": "ruff-format@pyforge-guild",
+     "status": "ok",
+     "start_s": 429,
+     "wall_s": 6.0,
+     "cpu_s": 1.7,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-guild",
+     "status": "ok",
+     "start_s": 409,
+     "wall_s": 36.8,
+     "cpu_s": 8.8,
+     "workers": null
+    },
+    {
+     "lane": "target-version-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 434,
+     "wall_s": 4.4,
+     "cpu_s": 0.9,
+     "workers": null
+    },
+    {
+     "lane": "precommit-config-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 434,
+     "wall_s": 3.5,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-foundry-full",
+     "status": "ok",
+     "start_s": 347,
+     "wall_s": 77.9,
+     "cpu_s": 14.7,
+     "workers": null
+    },
+    {
+     "lane": "spec-surface-check@pyforge-guild",
+     "status": "red",
+     "start_s": 417,
+     "wall_s": 27.1,
+     "cpu_s": 5.3,
+     "workers": null
+    },
+    {
+     "lane": "flag-gate-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 347,
+     "wall_s": 69.5,
+     "cpu_s": 15.5,
+     "workers": null
+    },
+    {
+     "lane": "story-status-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 421,
+     "wall_s": 8.8,
+     "cpu_s": 2.8,
+     "workers": null
+    },
+    {
+     "lane": "ledger-regression-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 425,
+     "wall_s": 8.0,
+     "cpu_s": 2.5,
+     "workers": null
+    },
+    {
+     "lane": "chain-completeness-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 347,
+     "wall_s": 73.1,
+     "cpu_s": 13.4,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-doctor-aggregate-scripts-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 347,
+     "wall_s": 62.0,
+     "cpu_s": 9.9,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-deps-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 348,
+     "wall_s": 51.3,
+     "cpu_s": 14.7,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-core-package-test@pyforge-core",
+     "status": "ok",
+     "start_s": 399,
+     "wall_s": 58.3,
+     "cpu_s": 12.8,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-core-live-test@pyforge-core",
+     "status": "red",
+     "start_s": 347,
+     "wall_s": 340.0,
+     "cpu_s": 114.0,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-doctor-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 8,
+     "wall_s": 426.0,
+     "cpu_s": 179.7,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-doctor-live-test@pyforge-doctor",
+     "status": "red",
+     "start_s": 8,
+     "wall_s": 375.9,
+     "cpu_s": 512.4,
+     "workers": 6
+    },
+    {
+     "lane": "pyforge-steward-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 8,
+     "wall_s": 721.2,
+     "cpu_s": 384.8,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-steward-live-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 8,
+     "wall_s": 661.6,
+     "cpu_s": 831.3,
+     "workers": 5
+    },
+    {
+     "lane": "pyforge-steward-coverage-gate@pyforge-steward",
+     "status": "ok",
+     "start_s": 729,
+     "wall_s": 1.1,
+     "cpu_s": 0.8,
+     "workers": null
+    },
+    {
+     "lane": "platform-ci-local-test@pyforge-guild",
+     "status": "ok",
+     "start_s": 8,
+     "wall_s": 639.7,
+     "cpu_s": 499.3,
+     "workers": null
+    }
+   ],
+   "pr": 84
+  },
+  {
+   "tag": "touched-four-with-fixes",
+   "clone": "c",
+   "head": "a21cbdffe38a685814ccc2ef07b5dbf748b40d9a",
+   "base": "24897a87962b9f93302067719a7462928c56a082",
+   "scope": "touched",
+   "jobs": 16,
+   "exit": 1,
+   "wall_s": 959,
+   "cpu_s": 4299,
+   "peak_gb": 9.2,
+   "red": [
+    "spec-surface-check@pyforge-guild",
+    "test-ci@cfe",
+    "pyforge-core-live-test@pyforge-core"
+   ],
+   "lanes": [
+    {
+     "lane": "ruff@pyforge-guild",
+     "status": "ok",
+     "start_s": 879,
+     "wall_s": 1.3,
+     "cpu_s": 1.4,
+     "workers": null
+    },
+    {
+     "lane": "ruff-format@pyforge-guild",
+     "status": "ok",
+     "start_s": 879,
+     "wall_s": 1.6,
+     "cpu_s": 1.4,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-guild",
+     "status": "ok",
+     "start_s": 876,
+     "wall_s": 6.1,
+     "cpu_s": 5.6,
+     "workers": null
+    },
+    {
+     "lane": "target-version-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 880,
+     "wall_s": 2.1,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "precommit-config-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 880,
+     "wall_s": 2.1,
+     "cpu_s": 0.5,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-foundry-full",
+     "status": "ok",
+     "start_s": 856,
+     "wall_s": 13.2,
+     "cpu_s": 10.1,
+     "workers": null
+    },
+    {
+     "lane": "spec-surface-check@pyforge-guild",
+     "status": "red",
+     "start_s": 876,
+     "wall_s": 3.5,
+     "cpu_s": 3.5,
+     "workers": null
+    },
+    {
+     "lane": "flag-gate-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 856,
+     "wall_s": 11.2,
+     "cpu_s": 10.9,
+     "workers": null
+    },
+    {
+     "lane": "story-status-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 876,
+     "wall_s": 2.2,
+     "cpu_s": 1.9,
+     "workers": null
+    },
+    {
+     "lane": "ledger-regression-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 879,
+     "wall_s": 1.7,
+     "cpu_s": 2.1,
+     "workers": null
+    },
+    {
+     "lane": "chain-completeness-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 856,
+     "wall_s": 9.9,
+     "cpu_s": 9.5,
+     "workers": null
+    },
+    {
+     "lane": "test-ci@cfe",
+     "status": "red",
+     "start_s": 723,
+     "wall_s": 132.7,
+     "cpu_s": 262.6,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-doctor-scripts-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 582,
+     "wall_s": 250.3,
+     "cpu_s": 355.8,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-doctor-aggregate-scripts-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 869,
+     "wall_s": 7.6,
+     "cpu_s": 6.8,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-deps-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 867,
+     "wall_s": 9.4,
+     "cpu_s": 9.4,
+     "workers": null
+    },
+    {
+     "lane": "docs-site-install@site",
+     "status": "ok",
+     "start_s": 12,
+     "wall_s": 0.9,
+     "cpu_s": 0.5,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-core-package-test@pyforge-core",
+     "status": "ok",
+     "start_s": 865,
+     "wall_s": 10.6,
+     "cpu_s": 9.9,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-core-live-test@pyforge-core",
+     "status": "red",
+     "start_s": 582,
+     "wall_s": 208.8,
+     "cpu_s": 111.5,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-doctor-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 833,
+     "wall_s": 67.2,
+     "cpu_s": 126.5,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-doctor-live-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 723,
+     "wall_s": 174.6,
+     "cpu_s": 464.6,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-herald-test@pyforge-herald",
+     "status": "ok",
+     "start_s": 910,
+     "wall_s": 16.4,
+     "cpu_s": 85.9,
+     "workers": 16
+    },
+    {
+     "lane": "pyforge-herald-live-test@pyforge-herald",
+     "status": "ok",
+     "start_s": 13,
+     "wall_s": 709.5,
+     "cpu_s": 1409.7,
+     "workers": 8
+    },
+    {
+     "lane": "pyforge-steward-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 582,
+     "wall_s": 247.7,
+     "cpu_s": 390.5,
+     "workers": 4
+    },
+    {
+     "lane": "pyforge-steward-live-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 13,
+     "wall_s": 569.9,
+     "cpu_s": 939.0,
+     "workers": 8
+    },
+    {
+     "lane": "pyforge-doctor-coverage-gate@pyforge-doctor",
+     "status": "ok",
+     "start_s": 949,
+     "wall_s": 1.5,
+     "cpu_s": 1.1,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-herald-coverage-gate@pyforge-herald",
+     "status": "ok",
+     "start_s": 930,
+     "wall_s": 1.4,
+     "cpu_s": 1.1,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-steward-coverage-gate@pyforge-steward",
+     "status": "ok",
+     "start_s": 878,
+     "wall_s": 1.1,
+     "cpu_s": 0.9,
+     "workers": null
+    },
+    {
+     "lane": "pages-build@site",
+     "status": "ok",
+     "start_s": 833,
+     "wall_s": 77.6,
+     "cpu_s": 72.8,
+     "workers": null
+    },
+    {
+     "lane": "pages-check@site",
+     "status": "ok",
+     "start_s": 927,
+     "wall_s": 2.8,
+     "cpu_s": 3.1,
+     "workers": null
+    }
+   ],
+   "pr": 90
+  },
+  {
+   "tag": "touched-four-with-fixes",
+   "clone": "d",
+   "head": "c271067f7142af83739737609f932ffc8f8f4860",
+   "base": "e5dadee8a919bcb79152ac036bf3188a38b0179c",
+   "scope": "touched",
+   "jobs": 16,
+   "exit": 1,
+   "wall_s": 840,
+   "cpu_s": 3130,
+   "peak_gb": 7.6,
+   "red": [
+    "spec-surface-check@pyforge-guild",
+    "pyforge-core-live-test@pyforge-core",
+    "pyforge-doctor-live-test@pyforge-doctor"
+   ],
+   "lanes": [
+    {
+     "lane": "ruff@pyforge-guild",
+     "status": "ok",
+     "start_s": 644,
+     "wall_s": 9.5,
+     "cpu_s": 2.5,
+     "workers": null
+    },
+    {
+     "lane": "ruff-format@pyforge-guild",
+     "status": "ok",
+     "start_s": 637,
+     "wall_s": 6.1,
+     "cpu_s": 1.7,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-guild",
+     "status": "ok",
+     "start_s": 621,
+     "wall_s": 32.6,
+     "cpu_s": 9.2,
+     "workers": null
+    },
+    {
+     "lane": "target-version-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 643,
+     "wall_s": 2.7,
+     "cpu_s": 1.0,
+     "workers": null
+    },
+    {
+     "lane": "precommit-config-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 643,
+     "wall_s": 2.8,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-foundry-full",
+     "status": "ok",
+     "start_s": 582,
+     "wall_s": 61.5,
+     "cpu_s": 14.4,
+     "workers": null
+    },
+    {
+     "lane": "spec-surface-check@pyforge-guild",
+     "status": "red",
+     "start_s": 602,
+     "wall_s": 18.8,
+     "cpu_s": 5.3,
+     "workers": null
+    },
+    {
+     "lane": "flag-gate-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 582,
+     "wall_s": 52.0,
+     "cpu_s": 15.5,
+     "workers": null
+    },
+    {
+     "lane": "story-status-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 628,
+     "wall_s": 8.3,
+     "cpu_s": 2.9,
+     "workers": null
+    },
+    {
+     "lane": "ledger-regression-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 634,
+     "wall_s": 11.2,
+     "cpu_s": 3.4,
+     "workers": null
+    },
+    {
+     "lane": "chain-completeness-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 582,
+     "wall_s": 46.2,
+     "cpu_s": 13.4,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-doctor-aggregate-scripts-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 602,
+     "wall_s": 42.1,
+     "cpu_s": 9.9,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-deps-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 602,
+     "wall_s": 45.4,
+     "cpu_s": 14.7,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-core-package-test@pyforge-core",
+     "status": "ok",
+     "start_s": 602,
+     "wall_s": 49.9,
+     "cpu_s": 12.9,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-core-live-test@pyforge-core",
+     "status": "red",
+     "start_s": 582,
+     "wall_s": 206.0,
+     "cpu_s": 110.9,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-doctor-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 548,
+     "wall_s": 178.3,
+     "cpu_s": 181.8,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-doctor-live-test@pyforge-doctor",
+     "status": "red",
+     "start_s": 7,
+     "wall_s": 573.9,
+     "cpu_s": 488.6,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-marshal-test@pyforge-marshal",
+     "status": "ok",
+     "start_s": 7,
+     "wall_s": 595.4,
+     "cpu_s": 481.2,
+     "workers": 4
+    },
+    {
+     "lane": "pyforge-marshal-live-test@pyforge-marshal",
+     "status": "ok",
+     "start_s": 7,
+     "wall_s": 575.4,
+     "cpu_s": 546.4,
+     "workers": 4
+    },
+    {
+     "lane": "pyforge-steward-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 7,
+     "wall_s": 742.7,
+     "cpu_s": 388.8,
+     "workers": 2
+    },
+    {
+     "lane": "pyforge-steward-live-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 7,
+     "wall_s": 789.4,
+     "cpu_s": 823.2,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-marshal-coverage-gate@pyforge-marshal",
+     "status": "ok",
+     "start_s": 645,
+     "wall_s": 6.1,
+     "cpu_s": 0.9,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-steward-coverage-gate@pyforge-steward",
+     "status": "ok",
+     "start_s": 796,
+     "wall_s": 4.0,
+     "cpu_s": 0.7,
+     "workers": null
+    }
+   ],
+   "pr": 89
+  },
+  {
+   "tag": "touched-84-r1",
+   "clone": "b",
+   "head": "04380fe8cdbcc21803cba98c111db38107baab6c",
+   "base": "9fff9d1bd62a7aa4eba54d4d6e3c4efaecc92bf9",
+   "scope": "touched",
+   "jobs": 16,
+   "exit": 0,
+   "wall_s": 153,
+   "cpu_s": 965,
+   "peak_gb": 6.0,
+   "red": [],
+   "lanes": [
+    {
+     "lane": "ruff@pyforge-guild",
+     "status": "ok",
+     "start_s": 63,
+     "wall_s": 4.2,
+     "cpu_s": 1.4,
+     "workers": null
+    },
+    {
+     "lane": "ruff-format@pyforge-guild",
+     "status": "ok",
+     "start_s": 63,
+     "wall_s": 2.8,
+     "cpu_s": 1.4,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-guild",
+     "status": "ok",
+     "start_s": 21,
+     "wall_s": 5.7,
+     "cpu_s": 4.0,
+     "workers": null
+    },
+    {
+     "lane": "target-version-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 66,
+     "wall_s": 2.0,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "precommit-config-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 67,
+     "wall_s": 0.7,
+     "cpu_s": 0.6,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-foundry-full",
+     "status": "ok",
+     "start_s": 8,
+     "wall_s": 12.6,
+     "cpu_s": 8.4,
+     "workers": null
+    },
+    {
+     "lane": "spec-surface-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 26,
+     "wall_s": 6.6,
+     "cpu_s": 4.8,
+     "workers": null
+    },
+    {
+     "lane": "flag-gate-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 33,
+     "wall_s": 11.1,
+     "cpu_s": 10.2,
+     "workers": null
+    },
+    {
+     "lane": "story-status-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 44,
+     "wall_s": 7.3,
+     "cpu_s": 2.1,
+     "workers": null
+    },
+    {
+     "lane": "ledger-regression-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 51,
+     "wall_s": 1.6,
+     "cpu_s": 2.2,
+     "workers": null
+    },
+    {
+     "lane": "chain-completeness-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 53,
+     "wall_s": 9.1,
+     "cpu_s": 9.0,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-doctor-aggregate-scripts-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 63,
+     "wall_s": 8.5,
+     "cpu_s": 6.3,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-deps-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 62,
+     "wall_s": 8.7,
+     "cpu_s": 8.6,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-doctor-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 8,
+     "wall_s": 55.1,
+     "cpu_s": 137.0,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-doctor-live-test@pyforge-doctor",
+     "status": "ok",
+     "start_s": 8,
+     "wall_s": 91.7,
+     "cpu_s": 469.8,
+     "workers": 11
+    },
+    {
+     "lane": "pyforge-doctor-coverage-gate@pyforge-doctor",
+     "status": "ok",
+     "start_s": 142,
+     "wall_s": 1.0,
+     "cpu_s": 0.9,
+     "workers": null
+    },
+    {
+     "lane": "platform-ci-local-test@pyforge-guild",
+     "status": "ok",
+     "start_s": 8,
+     "wall_s": 117.2,
+     "cpu_s": 297.6,
+     "workers": null
+    }
+   ],
+   "pr": 84
+  },
+  {
+   "tag": "touched-89-r2",
+   "clone": "d",
+   "head": "c271067f7142af83739737609f932ffc8f8f4860",
+   "base": "e5dadee8a919bcb79152ac036bf3188a38b0179c",
+   "scope": "touched",
+   "jobs": 16,
+   "exit": 0,
+   "wall_s": 111,
+   "cpu_s": 860,
+   "peak_gb": 6.4,
+   "red": [],
+   "lanes": [
+    {
+     "lane": "ruff@pyforge-guild",
+     "status": "ok",
+     "start_s": 66,
+     "wall_s": 1.7,
+     "cpu_s": 1.4,
+     "workers": null
+    },
+    {
+     "lane": "ruff-format@pyforge-guild",
+     "status": "ok",
+     "start_s": 66,
+     "wall_s": 4.9,
+     "cpu_s": 1.4,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-guild",
+     "status": "ok",
+     "start_s": 66,
+     "wall_s": 4.6,
+     "cpu_s": 3.1,
+     "workers": null
+    },
+    {
+     "lane": "target-version-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 66,
+     "wall_s": 3.4,
+     "cpu_s": 0.8,
+     "workers": null
+    },
+    {
+     "lane": "precommit-config-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 66,
+     "wall_s": 3.9,
+     "cpu_s": 0.6,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-foundry-full",
+     "status": "ok",
+     "start_s": 66,
+     "wall_s": 9.8,
+     "cpu_s": 6.0,
+     "workers": null
+    },
+    {
+     "lane": "spec-surface-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 66,
+     "wall_s": 8.4,
+     "cpu_s": 3.6,
+     "workers": null
+    },
+    {
+     "lane": "flag-gate-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 66,
+     "wall_s": 11.2,
+     "cpu_s": 9.4,
+     "workers": null
+    },
+    {
+     "lane": "story-status-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 66,
+     "wall_s": 4.4,
+     "cpu_s": 2.1,
+     "workers": null
+    },
+    {
+     "lane": "ledger-regression-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 66,
+     "wall_s": 2.7,
+     "cpu_s": 2.1,
+     "workers": null
+    },
+    {
+     "lane": "chain-completeness-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 66,
+     "wall_s": 8.4,
+     "cpu_s": 8.0,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-marshal-test@pyforge-marshal",
+     "status": "ok",
+     "start_s": 3,
+     "wall_s": 62.8,
+     "cpu_s": 460.4,
+     "workers": 12
+    },
+    {
+     "lane": "pyforge-marshal-live-test@pyforge-marshal",
+     "status": "ok",
+     "start_s": 3,
+     "wall_s": 97.6,
+     "cpu_s": 360.4,
+     "workers": 4
+    },
+    {
+     "lane": "pyforge-marshal-coverage-gate@pyforge-marshal",
+     "status": "ok",
+     "start_s": 100,
+     "wall_s": 1.3,
+     "cpu_s": 0.9,
+     "workers": null
+    }
+   ],
+   "pr": 89
+  },
+  {
+   "tag": "touched-89-r1",
+   "clone": "d",
+   "head": "c271067f7142af83739737609f932ffc8f8f4860",
+   "base": "e5dadee8a919bcb79152ac036bf3188a38b0179c",
+   "scope": "touched",
+   "jobs": 16,
+   "exit": 0,
+   "wall_s": 100,
+   "cpu_s": 938,
+   "peak_gb": 7.0,
+   "red": [],
+   "lanes": [
+    {
+     "lane": "ruff@pyforge-guild",
+     "status": "ok",
+     "start_s": 80,
+     "wall_s": 3.0,
+     "cpu_s": 1.3,
+     "workers": null
+    },
+    {
+     "lane": "ruff-format@pyforge-guild",
+     "status": "ok",
+     "start_s": 79,
+     "wall_s": 1.4,
+     "cpu_s": 1.3,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-guild",
+     "status": "ok",
+     "start_s": 79,
+     "wall_s": 3.7,
+     "cpu_s": 2.6,
+     "workers": null
+    },
+    {
+     "lane": "target-version-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 80,
+     "wall_s": 4.0,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "precommit-config-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 80,
+     "wall_s": 3.5,
+     "cpu_s": 0.5,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-foundry-full",
+     "status": "ok",
+     "start_s": 79,
+     "wall_s": 8.5,
+     "cpu_s": 5.2,
+     "workers": null
+    },
+    {
+     "lane": "spec-surface-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 79,
+     "wall_s": 4.0,
+     "cpu_s": 3.4,
+     "workers": null
+    },
+    {
+     "lane": "flag-gate-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 79,
+     "wall_s": 11.4,
+     "cpu_s": 9.0,
+     "workers": null
+    },
+    {
+     "lane": "story-status-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 79,
+     "wall_s": 2.6,
+     "cpu_s": 1.7,
+     "workers": null
+    },
+    {
+     "lane": "ledger-regression-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 80,
+     "wall_s": 4.6,
+     "cpu_s": 1.9,
+     "workers": null
+    },
+    {
+     "lane": "chain-completeness-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 79,
+     "wall_s": 9.3,
+     "cpu_s": 7.3,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-marshal-test@pyforge-marshal",
+     "status": "ok",
+     "start_s": 4,
+     "wall_s": 75.8,
+     "cpu_s": 438.3,
+     "workers": 9
+    },
+    {
+     "lane": "pyforge-marshal-live-test@pyforge-marshal",
+     "status": "ok",
+     "start_s": 4,
+     "wall_s": 75.1,
+     "cpu_s": 463.9,
+     "workers": 7
+    },
+    {
+     "lane": "pyforge-marshal-coverage-gate@pyforge-marshal",
+     "status": "ok",
+     "start_s": 80,
+     "wall_s": 3.0,
+     "cpu_s": 0.6,
+     "workers": null
+    }
+   ],
+   "pr": 89
+  },
+  {
+   "tag": "touched-90-r1",
+   "clone": "c",
+   "head": "a21cbdffe38a685814ccc2ef07b5dbf748b40d9a",
+   "base": "24897a87962b9f93302067719a7462928c56a082",
+   "scope": "touched",
+   "jobs": 16,
+   "exit": 0,
+   "wall_s": 315,
+   "cpu_s": 2771,
+   "peak_gb": 7.9,
+   "red": [],
+   "lanes": [
+    {
+     "lane": "ruff@pyforge-guild",
+     "status": "ok",
+     "start_s": 147,
+     "wall_s": 5.0,
+     "cpu_s": 1.7,
+     "workers": null
+    },
+    {
+     "lane": "ruff-format@pyforge-guild",
+     "status": "ok",
+     "start_s": 151,
+     "wall_s": 3.5,
+     "cpu_s": 1.6,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-guild",
+     "status": "ok",
+     "start_s": 130,
+     "wall_s": 7.3,
+     "cpu_s": 4.6,
+     "workers": null
+    },
+    {
+     "lane": "target-version-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 153,
+     "wall_s": 1.7,
+     "cpu_s": 0.9,
+     "workers": null
+    },
+    {
+     "lane": "precommit-config-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 152,
+     "wall_s": 1.3,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-foundry-full",
+     "status": "ok",
+     "start_s": 130,
+     "wall_s": 16.6,
+     "cpu_s": 8.3,
+     "workers": null
+    },
+    {
+     "lane": "spec-surface-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 142,
+     "wall_s": 7.5,
+     "cpu_s": 5.1,
+     "workers": null
+    },
+    {
+     "lane": "flag-gate-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 130,
+     "wall_s": 16.6,
+     "cpu_s": 13.2,
+     "workers": null
+    },
+    {
+     "lane": "story-status-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 147,
+     "wall_s": 6.1,
+     "cpu_s": 2.8,
+     "workers": null
+    },
+    {
+     "lane": "ledger-regression-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 150,
+     "wall_s": 3.5,
+     "cpu_s": 2.5,
+     "workers": null
+    },
+    {
+     "lane": "chain-completeness-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 138,
+     "wall_s": 12.8,
+     "cpu_s": 11.9,
+     "workers": null
+    },
+    {
+     "lane": "test-ci@cfe",
+     "status": "ok",
+     "start_s": 121,
+     "wall_s": 91.9,
+     "cpu_s": 226.3,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-doctor-scripts-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 8,
+     "wall_s": 112.8,
+     "cpu_s": 316.1,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-deps-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 130,
+     "wall_s": 11.9,
+     "cpu_s": 11.8,
+     "workers": null
+    },
+    {
+     "lane": "docs-site-install@site",
+     "status": "ok",
+     "start_s": 7,
+     "wall_s": 0.6,
+     "cpu_s": 0.6,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-herald-test@pyforge-herald",
+     "status": "ok",
+     "start_s": 286,
+     "wall_s": 14.7,
+     "cpu_s": 82.5,
+     "workers": 16
+    },
+    {
+     "lane": "pyforge-herald-live-test@pyforge-herald",
+     "status": "ok",
+     "start_s": 8,
+     "wall_s": 209.3,
+     "cpu_s": 959.3,
+     "workers": 5
+    },
+    {
+     "lane": "pyforge-steward-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 7,
+     "wall_s": 123.2,
+     "cpu_s": 336.6,
+     "workers": 4
+    },
+    {
+     "lane": "pyforge-steward-live-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 7,
+     "wall_s": 194.0,
+     "cpu_s": 712.7,
+     "workers": 4
+    },
+    {
+     "lane": "pyforge-herald-coverage-gate@pyforge-herald",
+     "status": "ok",
+     "start_s": 303,
+     "wall_s": 1.4,
+     "cpu_s": 1.0,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-steward-coverage-gate@pyforge-steward",
+     "status": "ok",
+     "start_s": 201,
+     "wall_s": 3.4,
+     "cpu_s": 1.0,
+     "workers": null
+    },
+    {
+     "lane": "pages-build@site",
+     "status": "ok",
+     "start_s": 217,
+     "wall_s": 68.5,
+     "cpu_s": 67.0,
+     "workers": null
+    },
+    {
+     "lane": "pages-check@site",
+     "status": "ok",
+     "start_s": 300,
+     "wall_s": 2.8,
+     "cpu_s": 3.0,
+     "workers": null
+    }
+   ],
+   "pr": 90
+  },
+  {
+   "tag": "touched-94-r1",
+   "clone": "a",
+   "head": "8791b0ccaaa8ad70634bad8ab525539ccc6a9aa9",
+   "base": "80a0d421d89cdf48d7d8f56d01f8860f61cbdf78",
+   "scope": "touched",
+   "jobs": 16,
+   "exit": 0,
+   "wall_s": 213,
+   "cpu_s": 2157,
+   "peak_gb": 8.7,
+   "red": [],
+   "lanes": [
+    {
+     "lane": "ruff@pyforge-guild",
+     "status": "ok",
+     "start_s": 152,
+     "wall_s": 2.6,
+     "cpu_s": 1.4,
+     "workers": null
+    },
+    {
+     "lane": "ruff-format@pyforge-guild",
+     "status": "ok",
+     "start_s": 152,
+     "wall_s": 2.4,
+     "cpu_s": 1.4,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-guild",
+     "status": "ok",
+     "start_s": 141,
+     "wall_s": 5.4,
+     "cpu_s": 4.4,
+     "workers": null
+    },
+    {
+     "lane": "target-version-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 152,
+     "wall_s": 3.9,
+     "cpu_s": 0.8,
+     "workers": null
+    },
+    {
+     "lane": "precommit-config-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 152,
+     "wall_s": 2.1,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-foundry-full",
+     "status": "ok",
+     "start_s": 141,
+     "wall_s": 8.4,
+     "cpu_s": 7.3,
+     "workers": null
+    },
+    {
+     "lane": "spec-surface-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 150,
+     "wall_s": 3.7,
+     "cpu_s": 3.6,
+     "workers": null
+    },
+    {
+     "lane": "flag-gate-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 147,
+     "wall_s": 10.6,
+     "cpu_s": 10.5,
+     "workers": null
+    },
+    {
+     "lane": "story-status-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 152,
+     "wall_s": 3.2,
+     "cpu_s": 2.3,
+     "workers": null
+    },
+    {
+     "lane": "ledger-regression-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 152,
+     "wall_s": 2.3,
+     "cpu_s": 2.3,
+     "workers": null
+    },
+    {
+     "lane": "chain-completeness-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 152,
+     "wall_s": 8.3,
+     "cpu_s": 8.2,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-doctor-scripts-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 5,
+     "wall_s": 135.8,
+     "cpu_s": 333.9,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-deps-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 152,
+     "wall_s": 8.2,
+     "cpu_s": 8.2,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-core-package-test@pyforge-core",
+     "status": "ok",
+     "start_s": 152,
+     "wall_s": 10.2,
+     "cpu_s": 9.2,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-core-live-test@pyforge-core",
+     "status": "ok",
+     "start_s": 141,
+     "wall_s": 60.8,
+     "cpu_s": 60.2,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-steward-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 5,
+     "wall_s": 161.6,
+     "cpu_s": 347.5,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-steward-live-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 5,
+     "wall_s": 147.1,
+     "cpu_s": 936.8,
+     "workers": 9
+    },
+    {
+     "lane": "pyforge-steward-coverage-gate@pyforge-steward",
+     "status": "ok",
+     "start_s": 167,
+     "wall_s": 1.6,
+     "cpu_s": 0.5,
+     "workers": null
+    },
+    {
+     "lane": "platform-ci-local-test@pyforge-guild",
+     "status": "ok",
+     "start_s": 5,
+     "wall_s": 156.3,
+     "cpu_s": 417.4,
+     "workers": null
+    }
+   ],
+   "pr": 94
+  },
+  {
+   "tag": "touched-94-jobs2",
+   "clone": "a",
+   "head": "8791b0ccaaa8ad70634bad8ab525539ccc6a9aa9",
+   "base": "80a0d421d89cdf48d7d8f56d01f8860f61cbdf78",
+   "scope": "touched",
+   "jobs": 2,
+   "exit": 0,
+   "wall_s": 290,
+   "cpu_s": 1833,
+   "peak_gb": 6.1,
+   "red": [],
+   "lanes": [
+    {
+     "lane": "ruff@pyforge-guild",
+     "status": "ok",
+     "start_s": 270,
+     "wall_s": 1.0,
+     "cpu_s": 1.3,
+     "workers": null
+    },
+    {
+     "lane": "ruff-format@pyforge-guild",
+     "status": "ok",
+     "start_s": 273,
+     "wall_s": 3.1,
+     "cpu_s": 1.5,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-guild",
+     "status": "ok",
+     "start_s": 239,
+     "wall_s": 3.6,
+     "cpu_s": 3.0,
+     "workers": null
+    },
+    {
+     "lane": "target-version-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 273,
+     "wall_s": 2.7,
+     "cpu_s": 1.0,
+     "workers": null
+    },
+    {
+     "lane": "precommit-config-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 276,
+     "wall_s": 1.8,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-foundry-full",
+     "status": "ok",
+     "start_s": 231,
+     "wall_s": 8.0,
+     "cpu_s": 5.0,
+     "workers": null
+    },
+    {
+     "lane": "spec-surface-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 254,
+     "wall_s": 3.3,
+     "cpu_s": 3.1,
+     "workers": null
+    },
+    {
+     "lane": "flag-gate-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 243,
+     "wall_s": 11.2,
+     "cpu_s": 8.5,
+     "workers": null
+    },
+    {
+     "lane": "story-status-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 268,
+     "wall_s": 2.5,
+     "cpu_s": 1.7,
+     "workers": null
+    },
+    {
+     "lane": "ledger-regression-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 271,
+     "wall_s": 1.7,
+     "cpu_s": 1.9,
+     "workers": null
+    },
+    {
+     "lane": "chain-completeness-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 260,
+     "wall_s": 7.3,
+     "cpu_s": 7.3,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-doctor-scripts-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 128,
+     "wall_s": 68.7,
+     "cpu_s": 316.1,
+     "workers": 5
+    },
+    {
+     "lane": "pyforge-deps-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 267,
+     "wall_s": 6.3,
+     "cpu_s": 6.3,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-core-package-test@pyforge-core",
+     "status": "ok",
+     "start_s": 257,
+     "wall_s": 9.2,
+     "cpu_s": 8.4,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-core-live-test@pyforge-core",
+     "status": "ok",
+     "start_s": 196,
+     "wall_s": 63.9,
+     "cpu_s": 62.4,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-steward-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 12,
+     "wall_s": 112.3,
+     "cpu_s": 245.6,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-steward-live-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 124,
+     "wall_s": 106.8,
+     "cpu_s": 872.5,
+     "workers": 11
+    },
+    {
+     "lane": "pyforge-steward-coverage-gate@pyforge-steward",
+     "status": "ok",
+     "start_s": 276,
+     "wall_s": 2.1,
+     "cpu_s": 0.9,
+     "workers": null
+    },
+    {
+     "lane": "platform-ci-local-test@pyforge-guild",
+     "status": "ok",
+     "start_s": 12,
+     "wall_s": 115.6,
+     "cpu_s": 285.7,
+     "workers": null
+    }
+   ],
+   "pr": 94
+  },
+  {
+   "tag": "touched-94-jobs4",
+   "clone": "a",
+   "head": "8791b0ccaaa8ad70634bad8ab525539ccc6a9aa9",
+   "base": "80a0d421d89cdf48d7d8f56d01f8860f61cbdf78",
+   "scope": "touched",
+   "jobs": 4,
+   "exit": 0,
+   "wall_s": 208,
+   "cpu_s": 2100,
+   "peak_gb": 7.9,
+   "red": [],
+   "lanes": [
+    {
+     "lane": "ruff@pyforge-guild",
+     "status": "ok",
+     "start_s": 174,
+     "wall_s": 4.0,
+     "cpu_s": 1.2,
+     "workers": null
+    },
+    {
+     "lane": "ruff-format@pyforge-guild",
+     "status": "ok",
+     "start_s": 174,
+     "wall_s": 1.2,
+     "cpu_s": 1.3,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-guild",
+     "status": "ok",
+     "start_s": 168,
+     "wall_s": 2.6,
+     "cpu_s": 2.3,
+     "workers": null
+    },
+    {
+     "lane": "target-version-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 174,
+     "wall_s": 0.9,
+     "cpu_s": 0.7,
+     "workers": null
+    },
+    {
+     "lane": "precommit-config-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 178,
+     "wall_s": 3.7,
+     "cpu_s": 0.6,
+     "workers": null
+    },
+    {
+     "lane": "mypy@pyforge-foundry-full",
+     "status": "ok",
+     "start_s": 160,
+     "wall_s": 4.9,
+     "cpu_s": 4.8,
+     "workers": null
+    },
+    {
+     "lane": "spec-surface-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 170,
+     "wall_s": 3.3,
+     "cpu_s": 3.2,
+     "workers": null
+    },
+    {
+     "lane": "flag-gate-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 149,
+     "wall_s": 9.6,
+     "cpu_s": 9.7,
+     "workers": null
+    },
+    {
+     "lane": "story-status-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 172,
+     "wall_s": 2.2,
+     "cpu_s": 1.7,
+     "workers": null
+    },
+    {
+     "lane": "ledger-regression-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 175,
+     "wall_s": 3.8,
+     "cpu_s": 1.9,
+     "workers": null
+    },
+    {
+     "lane": "chain-completeness-check@pyforge-guild",
+     "status": "ok",
+     "start_s": 165,
+     "wall_s": 8.9,
+     "cpu_s": 7.2,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-doctor-scripts-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 6,
+     "wall_s": 132.8,
+     "cpu_s": 327.2,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-deps-test@pyforge-ci",
+     "status": "ok",
+     "start_s": 165,
+     "wall_s": 6.5,
+     "cpu_s": 6.5,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-core-package-test@pyforge-core",
+     "status": "ok",
+     "start_s": 159,
+     "wall_s": 9.0,
+     "cpu_s": 8.4,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-core-live-test@pyforge-core",
+     "status": "ok",
+     "start_s": 139,
+     "wall_s": 59.1,
+     "cpu_s": 58.7,
+     "workers": null
+    },
+    {
+     "lane": "pyforge-steward-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 6,
+     "wall_s": 159.5,
+     "cpu_s": 338.1,
+     "workers": 3
+    },
+    {
+     "lane": "pyforge-steward-live-test@pyforge-steward",
+     "status": "ok",
+     "start_s": 6,
+     "wall_s": 143.4,
+     "cpu_s": 921.5,
+     "workers": 9
+    },
+    {
+     "lane": "pyforge-steward-coverage-gate@pyforge-steward",
+     "status": "ok",
+     "start_s": 175,
+     "wall_s": 3.6,
+     "cpu_s": 0.5,
+     "workers": null
+    },
+    {
+     "lane": "platform-ci-local-test@pyforge-guild",
+     "status": "ok",
+     "start_s": 6,
+     "wall_s": 153.9,
+     "cpu_s": 404.6,
+     "workers": null
+    }
+   ],
+   "pr": 94
+  }
+ ]
+}
