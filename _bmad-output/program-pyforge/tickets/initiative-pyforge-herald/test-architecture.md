@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: herald
-source_fingerprint: 55377f018fe194bf
+source_fingerprint: c89454ecbeb28b0f
 story_count: 222
-test_file_count: 111
+test_file_count: 112
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -22,10 +22,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
 - **Stories parsed:** 222
 - **Epics parsed:** 77
-- **Test files inventoried:** 111 under `src/shared/packages/pyforge-herald/tests/`
+- **Test files inventoried:** 112 under `src/shared/packages/pyforge-herald/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `55377f018fe194bf`
+- **Source fingerprint:** `c89454ecbeb28b0f`
 
 ## Risk Assessment
 
@@ -124,6 +124,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-herald/tests/meta/test_build_cache.py` | meta | 72.1 |
 | `src/shared/packages/pyforge-herald/tests/meta/test_build_temp_root.py` | meta | 73.1 |
 | `src/shared/packages/pyforge-herald/tests/meta/test_built_site_tests_install_first.py` | meta | 52.1 |
+| `src/shared/packages/pyforge-herald/tests/meta/test_deck_facts_once_per_run.py` | meta | none observed |
 | `src/shared/packages/pyforge-herald/tests/meta/test_deck_lockfiles_current.py` | meta | 52.1 |
 | `src/shared/packages/pyforge-herald/tests/meta/test_deck_qa_pixi_task.py` | meta | 52.1 |
 | `src/shared/packages/pyforge-herald/tests/meta/test_deck_registry_sections.py` | meta | 52.1 |

@@ -2209,3 +2209,53 @@ deployment.
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
   verified: 2026-12-19 — still-open — a shared file: the sentence is in the compiled skill under `.agents/**`, which is never edited in place, so the fix is the next rebuild (shared-file proposals, this lane); read 2026-12-19: .agents/skills/pyforge-herald/0.1.11/pyforge-herald/SKILL.md:116 still reads "exit `2` is that the check could not run" for `currency`, while references/full-verb-contracts.md:46-48 says a script that cannot be found or started is a `HeraldError`, exit `1`, and src/shared/packages/pyforge-herald/src/pyforge/herald/currency.py:38-40 passes through exits 0 and 2 only
+
+### DW-herald-77-3-1: The two source-text guards for HERALD-CAP-69 "once" can miss a break
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-renders-derived-pages-at-build-time/tickets/story-deck-facts-are-derived-once-per-test-run-result.md`
+  summary: The two source-text guards for HERALD-CAP-69 "once" can miss a break
+  evidence: 2027-01-01, N1 of the re-review of Story 77.3, lines read on this date. `test_every_site_build_takes_the_runs_facts` (`src/shared/packages/pyforge-herald/tests/meta/test_deck_facts_once_per_run.py:248`) asks only that the text `seed_deck_facts(env)` is in each function that starts Astro, so it passes if the call runs after Astro starts. `test_no_test_derives_the_live_tree_itself` (`src/shared/packages/pyforge-herald/tests/meta/test_deck_facts_once_per_run.py:260`) matches the live root by the text `str(REPO_ROOT)`, `str(_repo_root())` or `_facts_emit(REPO_ROOT`, so it misses the root passed through another name.
+  location: src/shared/packages/pyforge-herald/tests/meta/test_deck_facts_once_per_run.py:248
+  origin: herald Story 77.3, written by hand
+  severity: low
+  status: open
+
+### DW-herald-77-3-2: `test_a_pages_build_derives_facts_from_live_sources` ends with a write that no assertion follows
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-renders-derived-pages-at-build-time/tickets/story-deck-facts-are-derived-once-per-test-run-result.md`
+  summary: `test_a_pages_build_derives_facts_from_live_sources` ends with a write that no assertion follows
+  evidence: 2027-01-01, N2 of the re-review of Story 77.3, line read on this date. `src/shared/packages/pyforge-herald/tests/meta/test_derived_dossier_and_facts.py:375` writes a stale `facts.yaml` into the fixture tree as the last statement of the test, so nothing is read or asserted after it. The line is older than Story 77.3.
+  location: src/shared/packages/pyforge-herald/tests/meta/test_derived_dossier_and_facts.py:375
+  origin: herald Story 77.3, written by hand
+  severity: low
+  status: open
+
+### DW-herald-77-3-3: The live test reads `herald_verbs` from `TOP_LEVEL_COMMANDS`, while the row names `herald --help` as its source
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-renders-derived-pages-at-build-time/tickets/story-deck-facts-are-derived-once-per-test-run-result.md`
+  summary: The live test reads `herald_verbs` from `TOP_LEVEL_COMMANDS`, while the row names `herald --help` as its source
+  evidence: 2027-01-01, N3 of the re-review of Story 77.3, lines read on this date. `src/shared/packages/pyforge-herald/tests/meta/test_derived_dossier_and_facts.py:241` sets `herald_verbs` from `TOP_LEVEL_COMMANDS`; `scripts/deck_facts.py:801` records the `--help` command (`help_command`, `scripts/deck_facts.py:435`) as that row's source. If the two part, the test fails unless a stale ledger row equals the tuple.
+  location: src/shared/packages/pyforge-herald/tests/meta/test_derived_dossier_and_facts.py:241
+  origin: herald Story 77.3, written by hand
+  severity: low
+  status: open
+
+### DW-herald-77-3-4: The live test's copy of the derivation rules has no fallbacks, so some states would fail it while `scripts/deck_facts.py` is right
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-renders-derived-pages-at-build-time/tickets/story-deck-facts-are-derived-once-per-test-run-result.md`
+  summary: The live test's copy of the derivation rules has no fallbacks, so some states would fail it while `scripts/deck_facts.py` is right
+  evidence: 2027-01-01, N4 of the re-review of Story 77.3, lines read on this date. `src/shared/packages/pyforge-herald/tests/meta/test_derived_dossier_and_facts.py:224` reads herald's Dream only under `docs/dreams/`, while `scripts/deck_facts.py:775` follows it to `archive/docs/dreams/`. `src/shared/packages/pyforge-herald/tests/meta/test_derived_dossier_and_facts.py:231` takes `bmad_loop_version` from the `pyforge-guild` block of `pixi.lock` only, while `scripts/deck_facts.py:678` falls back to every environment where that one names none. `src/shared/packages/pyforge-herald/tests/meta/test_derived_dossier_and_facts.py:245` unpacks exactly one poster, while `scripts/deck_facts.py:615` takes none or several. The failure is loud.
+  location: src/shared/packages/pyforge-herald/tests/meta/test_derived_dossier_and_facts.py:224
+  origin: herald Story 77.3, written by hand
+  severity: low
+  status: open
+
+### DW-herald-77-3-5: Where `pyforge.doctor` imports, the live test does not judge `groundtruth_*` rows
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-renders-derived-pages-at-build-time/tickets/story-deck-facts-are-derived-once-per-test-run-result.md`
+  summary: Where `pyforge.doctor` imports, the live test does not judge `groundtruth_*` rows
+  evidence: 2027-01-01, N5 of the re-review of Story 77.3, line read on this date. `src/shared/packages/pyforge-herald/tests/meta/test_derived_dossier_and_facts.py:363` drops every `groundtruth_*` row of the derived ledger when `pyforge.doctor` is importable, so a stale one would pass there. The comment on that line says herald's own environment has no doctor, so such a row is judged there.
+  location: src/shared/packages/pyforge-herald/tests/meta/test_derived_dossier_and_facts.py:363
+  origin: herald Story 77.3, written by hand
+  severity: low
+  status: open
