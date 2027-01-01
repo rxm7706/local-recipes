@@ -2317,7 +2317,7 @@ capabilities:
     ledger: "pyforge-steward:CAP-218"
     cited_as: ["spec-pyforge-steward CAP-218", "spec-pyforge-steward:CAP-218", "pyforge-steward:CAP-218"]
     handle: "Steward shall hold a pull request's merge gate in CI, with local preflight left to the agent."
-    marker: "(ready 2026-12-29)"
+    marker: "(shipped 2027-01-01)"
     provenance: ""
   - id: "STEWRD-CAP-219"
     spec: "pyforge-steward"

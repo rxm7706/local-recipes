@@ -1,7 +1,7 @@
 ---
 title: "preflight reruns only the lanes that were not green"
 ticket: 1
-status: built
+status: done
 interactive: false
 review: none
 baseline_revision: "9d469d589e00bc9eed296dbe00c2eb03f58c2a50"
