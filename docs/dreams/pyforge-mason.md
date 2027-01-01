@@ -2113,3 +2113,32 @@ Not this entry's: the versions of the BMAD skills the estate installs (`docs/gov
 steward's, and any change to a feedstock.
 
 Owner `spec-pyforge-mason` (MASON-CAP-18, MASON-CAP-26; Epic 55).
+
+## 2027-01-01 — The BMAD packages are tested the way a user installs them, on Linux, Windows and macOS
+
+The operator wants conda-forge and pixi to be a full way to install BMAD, equal to upstream's own. They said on 2027-01-01:
+"for all these core bmad -- we want to add tests in the recipe - that makes sure it installs correctly and works for Win-64,
+OSX-ARM and Linux-64", "verify the skills install and work correctly - at the very least for claude and universal", and "test
+and verify all the commands / isntructions -- our goal is to provide pixi install / conda-forge hosted was for users -- on
+windows, linux, and mac [...] and trying to match the bmad-isntaller, bmad-plugins and npx way of installing".
+
+What was read that day:
+
+- `bmad-method`'s feedstock builds on Linux and Windows and on no Mac. `bmad-eval-quality`'s cross-builds its macOS ARM package
+  on an Intel Mac, where its tests cannot run.
+- On Windows two recipes start a `.bat` file without `call`. `cmd.exe` hands over to it and never comes back, so the checks
+  after the first line do not run.
+- No recipe installs a skill and then uses it. A package can build and pass while a user gets nothing that works.
+
+So:
+
+- **A recipe that installs skills tests that they work.** It installs them for Claude Code and for the shared `.agents` folder,
+  runs `bmad setup`, and starts each skill by the script its `SKILL.md` names. One test file runs unchanged on each platform.
+- **The documented commands are what the test runs.** A workflow reads them from the package's own description and runs them in
+  order on Linux, Windows and macOS ARM.
+- **The result equals upstream's.** The same workflow installs by upstream's README, with npx and uv, and fails when a skill
+  or the bmad-loop program differs.
+
+Not this entry's: a push to a feedstock, which is the operator's, and a loop run that starts a coding agent.
+
+Owner `spec-pyforge-mason` (MASON-CAP-18; Epic 56).

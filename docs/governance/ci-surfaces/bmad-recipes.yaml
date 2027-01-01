@@ -1,0 +1,21 @@
+workflow: .github/workflows/bmad-recipes.yml
+surfaces:
+- id: bmad-recipes
+  workflow: .github/workflows/bmad-recipes.yml
+  kind: workflow
+  cost: low
+  gate: false
+  switch: PAUSE_BMAD_RECIPES
+  switch_class: pause
+  state: live
+  owner: pyforge-mason
+- id: bmad-recipes.install
+  workflow: .github/workflows/bmad-recipes.yml
+  job: install
+  kind: ci-job
+  cost: low
+  gate: false
+  switch: PAUSE_BMAD_RECIPES
+  switch_class: pause
+  state: live
+  owner: pyforge-mason

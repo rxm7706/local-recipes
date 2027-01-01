@@ -391,3 +391,11 @@ title = "The conda-forge.yml guidance and the BMAD recipes match conda-forge (MA
 description = "The skill's conda-forge.yml pages and generator say what conda-forge asks for, and each BMAD recipe builds at conda-forge's version or the latest one."
 covers = ["MASON-CAP-18", "MASON-CAP-26"]
 after = []
+
+[[epic]]
+id = 56
+slug = "epic-the-bmad-packages-are-tested-as-a-user-installs-them"
+title = "The BMAD packages are tested as a user installs them (MASON-CAP-18)"
+description = "Each BMAD package's tests install its skills and start them, and a workflow runs the documented install commands on Linux, Windows and macOS ARM and compares the result with upstream's own route."
+covers = ["MASON-CAP-18"]
+after = []

@@ -1,0 +1,78 @@
+name: BMAD recipes
+
+# Builds and tests the BMAD recipes on Linux, Windows and macOS ARM, then runs the install commands that the
+# bmad-method package documents and compares the result with upstream's own npx and uv route
+# (recipes/bmad-suite/documented_install.py).
+
+on:
+  pull_request:
+    paths:
+      - 'recipes/bmad-*/**'
+      - '.github/workflows/bmad-recipes.yml'
+  workflow_dispatch:
+
+# Read-only token (steward Story 133.2): no job here writes to the repository.
+permissions:
+  contents: read
+
+concurrency:
+  group: bmad-recipes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  install:
+    # ci-surfaces: bmad-recipes.install
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_BMAD_RECIPES != 'true') }}
+    name: install (${{ matrix.platform }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux-64
+            os: ubuntu-latest
+          - platform: win-64
+            os: windows-latest
+          - platform: osx-arm64
+            os: macos-latest
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      # The planning store holds paths longer than Windows' 260-character limit.
+      - name: Allow long paths in git
+        if: runner.os == 'Windows'
+        run: git config --system core.longpaths true
+
+      - uses: actions/checkout@v7
+
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          pixi-version: v0.87.0
+          run-install: false
+
+      # What upstream asks its users to have: Node 22 or newer, uv and git. The runner has git.
+      - name: Install the tools of upstream's route
+        run: pixi global install "nodejs>=24" uv
+
+      # A package comes after the ones its tests use; the output folder is a channel of each later build.
+      - name: Build and test the recipes
+        run: |
+          set -euo pipefail
+          for recipe in bmad-loop bmad-method bmad-eval-quality bmad-manticore \
+            bmad-method-test-architecture-enterprise bmad-module-skill-forge; do
+            echo "::group::$recipe"
+            pixi exec --spec rattler-build rattler-build build \
+              --recipe "recipes/$recipe/recipe.yaml" --output-dir "$RUNNER_TEMP/channel" -c conda-forge
+            echo "::endgroup::"
+          done
+
+      - name: Run the documented commands and compare them with upstream's
+        run: |
+          set -euo pipefail
+          channel="$(pixi exec --spec "python=3.13" python -c \
+            'import os, pathlib; print(pathlib.Path(os.environ["RUNNER_TEMP"], "channel").resolve().as_uri())')"
+          pixi exec --spec "python=3.13" python recipes/bmad-suite/documented_install.py \
+            "$RUNNER_TEMP/projects" --channel "$channel"

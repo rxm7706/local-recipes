@@ -107,23 +107,44 @@ about:
     agents share. Without `-t` it installs for every agent that
     `bmad-method --list-tools` prints.
 
-    Commands for a new repository, inside a pixi project (`pixi init`):
+    **Installing in a new repository**
+
+        pixi init
+
+    **Installing the official BMad modules and programs**
 
         pixi add bmad-method bmad-loop bmad-eval-quality
-
-    Then the newest of everything, from the default branch of each module:
-
         pixi run bmad-install-all -t claude-code,universal --no-telemetry
 
-    Or released versions, the same files on every install:
+    This takes the newest of everything: the skills of each module and the
+    `bmad-loop` program, from their default branches on GitHub. Add `--pinned` for
+    released versions, the same files on every install. The ticket tree of BMad v7
+    needs the newest `bmad-loop`; release ${{ bmad_loop_version }} runs the plans of BMad v6.
 
-        pixi run bmad-install-all --pinned -t claude-code,universal --no-telemetry
+    **Installing an optional module**
 
-    Both download the skills from GitHub. With the `bmad-loop` package there, both
-    also choose its program to match: the newest code, or the packaged release.
-    The ticket tree of BMad v7 needs the newest; release ${{ bmad_loop_version }} runs the
-    plans of BMad v6. To update, run `pixi update` and the same command again.
-    Then ask your coding agent to run `bmad setup`.
+    Skill Forge, at the release of its package:
+
+        pixi add bmad-module-skill-forge
+        pixi run bmad-skill-forge-install -t claude-code,universal --no-telemetry
+
+    Manticore, or any module that has no package, at a release tag:
+
+        pixi run bmad-method install -m "bmad-code-org/bmad-manticore/skills#v4.0.0" -t claude-code,universal -y --no-telemetry
+
+    **Updating the official BMad modules and programs**
+
+        pixi update bmad-method bmad-loop bmad-eval-quality
+        pixi run bmad-install-all -t claude-code,universal --no-telemetry
+
+    **Updating an optional module**
+
+        pixi update bmad-module-skill-forge
+        pixi run bmad-skill-forge-install -t claude-code,universal --no-telemetry
+
+    For a module that has no package, run its install command with the newer tag.
+
+    After every install and update, ask your coding agent to run `bmad setup`.
   documentation: https://docs.bmad-method.org
   repository: https://github.com/bmad-code-org/bmad-installer
 

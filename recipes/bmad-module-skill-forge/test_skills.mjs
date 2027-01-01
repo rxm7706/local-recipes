@@ -3,6 +3,7 @@
 // recipe that installs skills, on unix and Windows. Run with
 //   node test_skills.mjs <install command and its own flags>
 // It reads the network: the skills come from GitHub, at release tags that do not move.
+// With SKILLS_PROJECT set and no command, it tests the skills that project already holds.
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
@@ -11,7 +12,7 @@ import { join } from 'node:path'
 
 // {prefix} in a flag stands for the environment's folder, which each shell spells its own way.
 const command = process.argv.slice(2).map((word) => word.replace('{prefix}', process.env.CONDA_PREFIX))
-const project = realpathSync(mkdtempSync(join(tmpdir(), 'skills-')))
+const project = realpathSync(process.env.SKILLS_PROJECT ?? mkdtempSync(join(tmpdir(), 'skills-')))
 const quote = (word) => (/^[\w@%+=:,./#-]+$/.test(word) ? word : `"${word}"`)
 // The conda commands are shell scripts on unix and .bat files on Windows; a shell finds either.
 function run(...words) {
@@ -24,15 +25,17 @@ function must(...words) {
   return result.stdout
 }
 
-must('git', 'init', '--quiet')
-const install = [...command, '-t', 'claude-code,universal', '--no-telemetry']
-let result
-for (let attempt = 1; attempt <= 3; attempt += 1) {
-  result = run(...install)
-  if (result.ok) break
-  console.log(`attempt ${attempt} failed`)
+if (command.length > 0) {
+  must('git', 'init', '--quiet')
+  const install = [...command, '-t', 'claude-code,universal', '--no-telemetry']
+  let result
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    result = run(...install)
+    if (result.ok) break
+    console.log(`attempt ${attempt} failed`)
+  }
+  assert.ok(result.ok, result.text)
 }
-assert.ok(result.ok, result.text)
 
 // Each skill is whole in both folders. .claude/skills holds links or copies, as the system allows.
 const names = Object.keys(JSON.parse(readFileSync(join(project, 'skills-lock.json'), 'utf8')).skills)
