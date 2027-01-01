@@ -6,7 +6,7 @@ sources:
   - scripts/skill_lock_check.py
   - scripts/bmad_setup.py
   - scripts/bmad_override_check.py
-verified: 2026-12-28
+verified: 2027-01-01
 ---
 
 # How to upgrade BMAD core
