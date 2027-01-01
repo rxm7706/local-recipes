@@ -34,7 +34,7 @@ from .suite import (
 # The fold (Story 164.4) wrote the heading with the prefixed id; Story 165.5 reads it as written.
 FRESH_CLONE_HEADING = "## Fresh-clone class-path (STEWRD-CAP-29)"
 #: A native command in a code span: each must be cited in install-matrix.md. The matrix names no package runner, so one
-#: written here is a failure of the proof (steward Story 173.3). The recipe build is the dashboards' native command.
+#: written here is a failure of the proof (steward Story 173.3).
 NATIVE_CMD = re.compile(
     r"`((?:npx |npm |node |bmad-method |uv tool install |corepack |pnpm |cd |pixi run -e cfe recipe-build )[^`]+)`"
 )
@@ -52,17 +52,19 @@ _DELETED_DASHBOARD_TASKS = (
     "dashboard-drift-check",
 )
 #: The Kedro-Viz producer (atlas Story 30.1): the pixi task that stages the export and the
-#: workflow that uploads it. The bmad-dashboard class is runnable when both are wired.
+#: workflow that uploads it. The dashboards class is runnable when both are wired.
 _KEDRO_VIZ_STAGE_TASK = "[feature.pyforge-atlas.tasks.viz-publish-stage]"
 _KEDRO_VIZ_WORKFLOW_REL = ".github/workflows/kedro-viz-publish.yml"
 _KEDRO_VIZ_ARTIFACT = "kedro-viz-export"
-_SIX = (
+#: The dashboards class: Kedro-Viz, the one dashboard the estate builds. The two BMAD dashboards left with their
+#: repository (Story 249.1).
+_DASHBOARDS = "kedro-viz"
+_CLASSES = (
     "bmad-method",
     "bmad-loop",
     "bmad-module-skill-forge",
     "bmad-labs-skills",
-    "bmad-dashboard",
-    "bmad-module-template",
+    _DASHBOARDS,
 )
 _EXPECTED_WIRED = {
     "bmad-method": "present",
@@ -73,7 +75,6 @@ _EXPECTED_WIRED = {
     # this repo) instead of only the playbook-text check -- "wired", not the
     # stale "documented".
     "bmad-labs-skills": "wired",
-    "bmad-module-template": "n/a",
 }
 
 
@@ -231,7 +232,6 @@ def _dashboard_runnable(repo: Path, playbook: str, pixi: str) -> ClassOutcome:
 
     The export itself (``docs/dashboard/kedro-viz/``) is a gitignored build product since atlas
     Story 30.1, so a fresh clone never has it and the proof never asks for it."""
-    probe = probe_wired(repo, next(p for p in SUITE_PACKAGES if p.name == "bmad-dashboard"))
     failures: list[str] = []
     if _KEDRO_VIZ_ARTIFACT not in playbook:
         failures.append(f"playbook does not name the {_KEDRO_VIZ_ARTIFACT} workflow artifact")
@@ -242,17 +242,12 @@ def _dashboard_runnable(repo: Path, playbook: str, pixi: str) -> ClassOutcome:
         if _pixi_task_table_present(pixi, task):
             failures.append(f"resurrected pixi task table {task}")
     ok = not failures
-    detail = probe.detail or ""
-    if failures:
-        detail = "; ".join(failures)
     return ClassOutcome(
-        name="bmad-dashboard",
+        name=_DASHBOARDS,
         expected="runnable",
-        # Never "runnable" on a failure: the probe's own value is "runnable" whenever its pixi
-        # task exists, which made the CI line read "expected 'runnable' got 'runnable'".
         actual="runnable" if ok else "not-runnable",
         ok=ok,
-        detail=detail,
+        detail="; ".join(failures) or f"{_KEDRO_VIZ_WORKFLOW_REL} uploads {_KEDRO_VIZ_ARTIFACT}",
     )
 
 
@@ -267,7 +262,7 @@ def _resolve_repo(repo: Path | None) -> Path:
 
 
 def prove(repo: Path | None = None) -> FreshCloneReport:
-    """Prove the six-class fresh-clone path against *repo* (default: this checkout)."""
+    """Prove the class-by-class fresh-clone path against *repo* (default: this checkout)."""
     root = _resolve_repo(repo)
     failures: list[str] = []
     playbook = playbook_path(root)
@@ -299,8 +294,8 @@ def prove(repo: Path | None = None) -> FreshCloneReport:
     pixi_text = (root / "pixi.toml").read_text(encoding="utf-8") if (root / "pixi.toml").is_file() else ""
     by_name = {p.name: p for p in SUITE_PACKAGES}
     outcomes: list[ClassOutcome] = []
-    for name in _SIX:
-        if name == "bmad-dashboard":
+    for name in _CLASSES:
+        if name == _DASHBOARDS:
             outcomes.append(_dashboard_runnable(root, playbook_text, pixi_text))
             continue
         pkg = by_name[name]

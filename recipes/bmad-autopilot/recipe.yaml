@@ -16,11 +16,6 @@ build:
   number: 0
   noarch: generic
   script: bash ${{ RECIPE_DIR }}/build.sh
-  # The tool is a bash orchestrator (upstream install.sh + scripts/*.sh);
-  # unix-only by nature — skip the win CI leg rather than produce an
-  # empty build.
-  skip:
-    - win
 
 requirements:
   run:
@@ -32,6 +27,7 @@ requirements:
     - jq
     - ripgrep
     - zip
+    # Unix only: a bash tool. conda-forge.yml lists no Windows platform.
     - if: unix
       then:
         - __unix

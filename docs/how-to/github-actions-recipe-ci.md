@@ -1,17 +1,18 @@
 ---
 sources:
+  - .github/workflows/bmad-recipes.yml
   - .github/workflows/test-all.yml
   - .github/workflows/test-linux.yml
   - .github/workflows/test-macos.yml
   - .github/workflows/test-windows.yml
   - .github/workflows/sync-pypi-mappings.yml
   - .github/workflows/platform-deploy.yml
-verified: 2026-12-27
+verified: 2027-01-01
 ---
 
 # GitHub Actions recipe CI
 
-Task-oriented guide for on-demand recipe CI workflows. These workflows run **on-demand only**: a push or a pull request does not start a recipe platform build.
+Task-oriented guide for on-demand recipe CI workflows. These workflows run **on-demand only**: a push or a pull request does not start a recipe platform build. The one exception is `bmad-recipes.yml`, which a pull request that touches `recipes/bmad-*/` starts: it builds the BMAD recipes on Linux and macOS (x86 and ARM each) and on Windows, runs the install commands the `bmad-method` package documents, and compares the result with upstream's npx and uv route.
 
 ## Repo workflow inventory
 

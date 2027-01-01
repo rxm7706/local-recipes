@@ -26,11 +26,6 @@ forge_data_folder = "{project-root}/_bmad-output/projects/pyforge-atlas/implemen
 ides = ["other"]
 snippet_skill_root_override = ".claude/skills/"
 
-[modules.utility-skills]
-provisioned_by = "steward"
-installer = "steward provision --module utility"
-skills = ["bmad-os-audit-file-refs", "bmad-os-changelog", "bmad-os-changelog-social", "bmad-os-diataxis", "bmad-os-editorial-review-translation", "bmad-os-findings-triage", "bmad-os-gh-triage", "bmad-os-review-pr", "bmad-os-root-cause-analysis", "bmad-os-skill-to-bundle"]
-
 [modules.tea]
 provisioned_by = "steward"
 installer = "steward provision --module tea"

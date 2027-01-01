@@ -30,7 +30,9 @@ from pyforge.steward.suite import (
 )
 
 # Steward Story 164.6: the move to BMAD v7 leaves six members active (operator rulings 2026-12-07 (aq) and (ar), and the
-# second 2026-12-06 Dream entry's ruling (b)); the seven that left keep their rows, as the manifest keeps its rows.
+# second 2026-12-06 Dream entry's ruling (b)); two of the seven that left
+# keep their rows, as the manifest keeps them. The other five went on 2027-01-01, their repository archived or gone
+# (steward Story 249.1).
 _ACTIVE_SIX = (
     "bmad-method",
     "bmad-loop",
@@ -39,20 +41,12 @@ _ACTIVE_SIX = (
     "bmad-eval-quality",
     "bmad-manticore",
 )
-_LEFT_AT_THE_MOVE = {
-    "bmad-builder",
-    "bmad-creative-intelligence-suite",
-    "bmad-utility-skills",
-    "bmad-labs-skills",
-    "bmad-module-template",
-    "bmad-dashboard",
-    "mybmad-dashboard",
-}
+_LEFT_AT_THE_MOVE = {"bmad-creative-intelligence-suite", "bmad-labs-skills"}
 
 
-def test_suite_roster_keeps_thirteen_rows_and_six_are_active():
-    assert len(SUITE_PACKAGES) == 13
-    assert len(BASELINE_2026_08_22) == 13
+def test_suite_roster_keeps_eight_rows_and_six_are_active():
+    assert len(SUITE_PACKAGES) == 8
+    assert len(BASELINE_2026_08_22) == 8
     assert {p.name for p in SUITE_PACKAGES} == set(BASELINE_2026_08_22)
     assert tuple(p.name for p in ACTIVE_SUITE_PACKAGES) == _ACTIVE_SIX
     assert {p.name for p in SUITE_PACKAGES if p.deprecated} == _LEFT_AT_THE_MOVE
@@ -82,9 +76,8 @@ def test_cli_pipeline_truth_json_lists_exactly_the_six_active_members(monkeypatc
 @pytest.mark.live_tree
 def test_suite_roster_follows_the_manifest():
     """The roster's rows and their `deprecated` flags equal the manifest's (`recipes/bmad-suite/suite-members.yaml`),
-    and the active rows come in the manifest's order. The manifest also lists four members retired before the
-    roster was written (`bmad-method-wds-expansion`, `bmad-autopilot`, `bmad-dashboard-extension`, `bmalph`), each
-    deprecated; the roster carries no row for them."""
+    and the active rows come in the manifest's order. The manifest also lists two members retired before the
+    roster was written (`bmad-autopilot`, `bmalph`), each deprecated; the roster carries no row for them."""
     from pyforge.steward.suite import repo_root
 
     members = yaml.safe_load(
@@ -109,7 +102,7 @@ def test_baseline_2026_08_22_reproduces_research_matrix_shape(tmp_path: Path):
     )
 
     assert report.baseline_id == BASELINE_ID_2026_08_22
-    assert len(report.packages) == 13
+    assert len(report.packages) == 8
 
     by_name = {p.name: p for p in report.packages}
 
@@ -123,10 +116,6 @@ def test_baseline_2026_08_22_reproduces_research_matrix_shape(tmp_path: Path):
         assert row.installed.value == expected["installed"], name
         assert row.wired.value == expected["wired"], name
 
-    # Shared-GitHub collision must not steal mybmad's recorded upstream.
-    assert by_name["mybmad-dashboard"].upstream_github.value == "0.1.0"
-    assert by_name["bmad-dashboard"].upstream_github.value == "1.2.2"
-
     # Channel relic that motivated CAP-21 / STEWRD-CAP-25.
     method = by_name["bmad-method"]
     assert "channel" in method.drifts
@@ -137,14 +126,14 @@ def test_baseline_2026_08_22_reproduces_research_matrix_shape(tmp_path: Path):
     assert "wired" in tea.drifts
 
     # npm-stale / GitHub-canonical.
-    assert "upstream_npm_github_divergence" in by_name["bmad-builder"].drifts
+    assert "upstream_npm_github_divergence" in by_name["bmad-creative-intelligence-suite"].drifts
 
     # npm-invisible package still reports GitHub (skipped npm, not failed).
     loop = by_name["bmad-loop"]
     assert loop.upstream_npm.value is None
     assert loop.upstream_npm.ok is True
 
-    # eval-quality (joined 2026-09-05 in WDS's seat): bare CLI on PATH after the
+    # eval-quality (joined 2026-09-05): bare CLI on PATH after the
     # same-day channel upload + pixi pin -> "runnable" settles the wired stage;
     # the 0.2.0.dev0 recipe is ahead of upstream's v0.1.0, not a recipe drift.
     eq = by_name["bmad-eval-quality"]
@@ -152,21 +141,27 @@ def test_baseline_2026_08_22_reproduces_research_matrix_shape(tmp_path: Path):
     assert "wired" not in eq.drifts
     assert "recipe" not in eq.drifts
     assert eq.drifts == ()
-    assert "bmad-method-wds-expansion" not in by_name
 
     # Unwired set from the Dream.
     for name in (
-        "bmad-builder",
         "bmad-creative-intelligence-suite",
-        "bmad-utility-skills",
         "bmad-manticore",
         "bmad-method-test-architecture-enterprise",
     ):
         assert by_name[name].wired.value == "unwired"
 
 
+def test_the_replay_looks_a_shared_repository_up_by_package() -> None:
+    """Two packages can come from one GitHub repository, so the recorded upstream is the named package's own."""
+    baseline = {"bmad-method": {"upstream_github": "1.2.2"}, "twin": {"upstream_github": "0.1.0"}}
+    hooks = hooks_from_baseline(baseline)
+    assert hooks.github("bmad-code-org/BMAD-METHOD", "twin") == "0.1.0"
+    assert hooks.github("bmad-code-org/BMAD-METHOD", "bmad-method") == "1.2.2"
+    assert hooks.github("bmad-code-org/BMAD-METHOD") == "1.2.2"
+
+
 def test_fail_open_probe_never_aborts_whole_report(tmp_path: Path):
-    """One probe raising / returning None must not stop the other 12 packages."""
+    """One probe raising / returning None must not stop the other packages."""
     (tmp_path / "scripts").mkdir()
     (tmp_path / "scripts" / "bmad-loop-worktree").write_text("#!/bin/sh\n", encoding="utf-8")
 
@@ -187,7 +182,7 @@ def test_fail_open_probe_never_aborts_whole_report(tmp_path: Path):
         wired=lambda _r, pkg: StageProbe(value="unwired", ok=True),
     )
     report = build_pipeline_truth_report(tmp_path, hooks=hooks)
-    assert len(report.packages) == 13
+    assert len(report.packages) == 8
     method = next(p for p in report.packages if p.name == "bmad-method")
     assert method.upstream_npm.ok is False
     # Sibling package still present with a successful npm probe.
@@ -197,19 +192,17 @@ def test_fail_open_probe_never_aborts_whole_report(tmp_path: Path):
 
 
 def test_cli_pipeline_truth_baseline_json(capsys):
-    """`--baseline` replays the dated 2026-08-22 record over the roster of that date, all 13 rows."""
+    """`--baseline` replays the dated 2026-08-22 record over the roster, all eight rows."""
     rc = main(["suite", "pipeline-truth", "--baseline", "--json"])
     assert rc == EXIT_OK
     payload = json.loads(capsys.readouterr().out)
-    assert payload["package_count"] == 13
+    assert payload["package_count"] == 8
     assert payload["baseline_id"] == BASELINE_ID_2026_08_22
     names = [p["name"] for p in payload["packages"]]
     assert names == [p.name for p in SUITE_PACKAGES]
     method = next(p for p in payload["packages"] if p["name"] == "bmad-method")
     assert method["channel"]["value"] == "6.3.0"
     assert "channel" in method["drifts"]
-    mybmad = next(p for p in payload["packages"] if p["name"] == "mybmad-dashboard")
-    assert mybmad["upstream_github"]["value"] == "0.1.0"
 
 
 def test_suite_duty_lists_verb_when_bare():

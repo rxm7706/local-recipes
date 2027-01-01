@@ -1,0 +1,7 @@
+# A noarch package with no platform in its requirements: one build installs on every platform.
+conda_build_tool: rattler-build
+conda_install_tool: pixi
+bot:
+  automerge: true
+  check_solvable: true
+  inspection: hint

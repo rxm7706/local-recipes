@@ -26,13 +26,10 @@ can satisfy. The versions and the present Wired value of each member are in `ado
 | **bmad-eval-quality** | bare CLI — no wiring target | conda-forge, in `pyforge-guild` and `pyforge-steward` | another machine: `npm install -g eval-quality`, never in an environment of this repository (matrix) | `pyforge steward provision --env pyforge-steward`; the twin-run pilot (Story 45.2) uses the command and wires nothing | `eval-quality` on PATH → `runnable`; else `missing` |
 | **bmad-manticore** | studio module, outside this repository | no package in the lock | the two commands and the two setup steps of `docs/how-to/manticore-studio.md`, into `$PYFORGE_STUDIO_ROOT` (default `~/pyforge-studio`, AD-3). Copy the studio's `_bmad/` and `_bmad-output/` out before an upgrade: the README's route to 3.0 removes both (matrix) | none: `pyforge steward suite pipeline-truth` reads the studio | the studio root holds `_bmad/` and an `mc-*` skill → `wired` |
 | **bmad-labs-skills** | the row `labs`, three skills by consent | no package in the lock | the Skills CLI's `add bmad-labs/skills/skills#<ref> -s <name>` (matrix) | `pyforge steward provision --plugin labs --skill <name>`, for exactly three names — `mcp-builder`, `slides-generator`, `release-please` | all three in `.agents/skills/` → `wired` |
-| **bmad-utility-skills** | the row `utility` | no package in the lock | the Skills CLI, run by `pyforge steward provision --module utility` (matrix) | `pyforge steward provision --module utility` | the install record holds `utility` → `wired` |
-| **bmad-dashboard** / **mybmad-dashboard** | build / self-host app | none since steward Story 173.2; the recipes build them | `pixi run -e cfe recipe-build recipes/bmad-dashboard` and `pixi run -e cfe recipe-build recipes/mybmad-dashboard` (matrix): each writes a conda package under `build_artifacts/`, and no environment installs it. mybmad's wielded path was estate Postgres `?schema=mybmad` + `COMPONENT_OIDC_*` (launcher `pg_ctl` + Better Auth is DEV FALLBACK ONLY) | Kedro-Viz via atlas's `viz-publish-stage` and the `kedro-viz-export` workflow artifact (atlas Story 30.1); the operator console is Lane 1 `/console/`. mybmad is a consume sidecar shown from django-pyforge chrome after the same OIDC session — **not** `/console/`, **not** `--module` | its pixi task declared → `runnable`; neither has one now → `missing` |
-| **bmad-module-template** | GitHub template scaffold | none | GitHub **template repo** — "Use this template"; not an installable package (matrix) | authoring tool only; **never** `steward provision --module` into `.claude/skills/` | scaffold → `n/a` |
 
-`bmad-builder` and `bmad-creative-intelligence-suite` have no row here: Toolsmith and Creative, inside BMAD-METHOD, took
-their places at the move to BMAD v7 (`pyforge steward provision --module toolsmith`,
-`pyforge steward provision --module creative`).
+`bmad-creative-intelligence-suite` has no row here: Creative, inside BMAD-METHOD, took its place at the move to BMAD v7
+(`pyforge steward provision --module creative`). Seven packages whose repository is archived or gone left the suite on
+2027-01-01 (steward Story 249.1); `install-matrix.md` names them.
 
 ## How then (operator path)
 
@@ -44,7 +41,7 @@ their places at the move to BMAD v7 (`pyforge steward provision --module toolsmi
 3. Move BMAD by its refs with `pyforge steward upgrade bmad-core --target <ref> --apply`, one reviewed change
    (STEWRD-CAP-196). Without `--apply` the command prints the pre-flight report and moves nothing: read that first.
 4. Confirm `wired-or-not` per the class predicate: `pyforge steward suite pipeline-truth` reports it for the six active
-   members, over the network. For the seven that left the suite, `adoption-register.md` § 4 holds a Wired cell, which a test
+   members, over the network. For the two that left the active set and stay on the list, `adoption-register.md` § 4 holds a Wired cell, which a test
    compares with the same probe; for a cell that begins with `was` the test asks only that the probe no longer finds the member.
 
 ## Fresh-clone class-path (STEWRD-CAP-29) — recorded proof
@@ -76,12 +73,7 @@ check / drift-check) are deleted — do not resurrect them.
    three: `mcp-builder`, `slides-generator`, `release-please`.
 5. **dashboards** — runnable class path is the Kedro-Viz producer: the
    `viz-publish-stage` pixi task and the `kedro-viz-export` upload in
-   `kedro-viz-publish.yml`. The two suite dashboards build from their recipes:
-   `pixi run -e cfe recipe-build recipes/bmad-dashboard` and
-   `pixi run -e cfe recipe-build recipes/mybmad-dashboard` (matrix). Not
-   Guildhall `generate.py`.
-6. **bmad-module-template** — GitHub **Use this template**. Scaffold N/A
-   in this monorepo; do not provision the template into the tree.
-7. **bmad-manticore** — entirely outside this repo: the commands of `docs/how-to/manticore-studio.md`, into the studio
+   `kedro-viz-publish.yml`. Not Guildhall `generate.py`.
+6. **bmad-manticore** — entirely outside this repo: the commands of `docs/how-to/manticore-studio.md`, into the studio
    root `$PYFORGE_STUDIO_ROOT` (default `~/pyforge-studio`, AD-3). Copy the studio's `_bmad/` and `_bmad-output/` out
    before an upgrade (matrix).

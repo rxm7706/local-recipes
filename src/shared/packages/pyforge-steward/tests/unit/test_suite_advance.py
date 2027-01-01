@@ -82,7 +82,7 @@ def test_detect_autotick_mode_tag_vs_head(tmp_path: Path):
     assert detect_autotick_mode(head) == "head"
 
 
-def test_baseline_method_is_advance_stale_utility_skills_is_not(tmp_path: Path):
+def test_baseline_method_is_advance_stale_eval_quality_is_not(tmp_path: Path):
     repo = _marker_repo(tmp_path)
     report = build_pipeline_truth_report(
         repo,
@@ -92,8 +92,8 @@ def test_baseline_method_is_advance_stale_utility_skills_is_not(tmp_path: Path):
     by_name = {p.name: p for p in report.packages}
     assert is_advance_stale(by_name["bmad-method"]) is True
     assert "channel" in by_name["bmad-method"].drifts
-    assert is_advance_stale(by_name["bmad-utility-skills"]) is False
-    assert by_name["bmad-utility-skills"].drifts == ("wired",)
+    assert is_advance_stale(by_name["bmad-eval-quality"]) is False
+    assert by_name["bmad-eval-quality"].drifts == ()
 
 
 def test_advance_dry_run_chain_tag_mode_never_merges(tmp_path: Path):
@@ -181,14 +181,14 @@ def test_advance_head_mode_for_commit_pinned_recipe(tmp_path: Path):
 
 def test_advance_refuses_not_stale_and_unknown(tmp_path: Path):
     repo = _marker_repo(tmp_path)
-    (repo / "recipes" / "bmad-utility-skills").mkdir(parents=True)
-    (repo / "recipes" / "bmad-utility-skills" / "recipe.yaml").write_text(
+    (repo / "recipes" / "bmad-eval-quality").mkdir(parents=True)
+    (repo / "recipes" / "bmad-eval-quality" / "recipe.yaml").write_text(
         "context:\n  version: '2.0.0'\n  commit: abc\nabout:\n  cfe-source-kind: github-commit\n",
         encoding="utf-8",
     )
     not_stale = run_advance(
         repo,
-        "bmad-utility-skills",
+        "bmad-eval-quality",
         dry_run=True,
         baseline=True,
         hooks=_success_hooks(),
@@ -289,8 +289,8 @@ def test_format_advance_report_json_roundtrip(tmp_path: Path):
     assert '"package": "bmad-method"' in text
 
 
-def test_suite_roster_still_thirteen():
-    assert len(SUITE_PACKAGES) == 13
+def test_suite_roster_holds_eight_rows():
+    assert len(SUITE_PACKAGES) == 8
 
 
 # ---------------------------------------------------------------------------

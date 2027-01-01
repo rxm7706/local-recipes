@@ -6,7 +6,7 @@ sources:
   - src/platform/compose/mcp-host/Containerfile
   - tests/packaging/test_containerfile_base_layer_convention.py
   - scripts/pixi_version_registry.py
-verified: 2026-12-27
+verified: 2027-01-01
 ---
 
 # Container base-layer convention

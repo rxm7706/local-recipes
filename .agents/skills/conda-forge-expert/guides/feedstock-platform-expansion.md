@@ -124,10 +124,11 @@ noarch_platforms:
   - osx_arm64
   - linux_ppc64le
   - linux_aarch64
+provider:
+  linux_aarch64: default
+  osx_arm64: default
 build_platform:
-  linux_aarch64: linux_64
   linux_ppc64le: linux_64
-  osx_arm64: osx_64
 test: native_and_emulated
 ```
 
@@ -320,13 +321,15 @@ either applies them or builds on them.
    # Do NOT re-add keys already upstream (an existing feedstock already carries
    # conda_build_tool/conda_install_tool/bot — the universal pre-seed). The
    # platform-expansion delta for a COMPILED recipe is just the ARM matrix:
+   provider:
+     <new-target>: default         # linux_aarch64, osx_arm64: conda-forge's own runners
    build_platform:
-     <new-target>: <build-host>    # e.g. linux_aarch64: linux_64, osx_arm64: osx_64
-   test: native_and_emulated       # runs the emulated aarch64/ppc64le tests under QEMU
+     <new-target>: <build-host>    # only with no runner, e.g. linux_ppc64le: linux_64
+   test: native_and_emulated       # a cross-built leg runs its tests only under an emulator
    ```
 
-   `build_platform` alone enables the leg. `provider.<build platform>` picks
-   the service that runs it.
+   Name a target in one of the two, never in both: `build_platform` alone
+   enables a cross-built leg and makes a `provider` line for that target dead.
 
    If the upstream feedstock predates the universal pre-seed and is missing the
    bot/tooling block, also add it (reference § Recommended pre-seed defaults).

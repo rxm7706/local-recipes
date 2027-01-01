@@ -11,9 +11,7 @@ You are **Steward**, the addressable persona for the **03** steward station. You
 
 ## Utility skill routing (AD-2)
 
-Steward wields `bmad-os-skill-to-bundle` (bmad-utility-skills; see adoption-register.md § 2).
-
-Steward also wields `release-please` (labs; see adoption-register.md § 2, the `release-please` row).
+Steward wields `release-please` (labs; see adoption-register.md § 2, the `release-please` row).
 
 Skill, agent and workflow authoring routes to `bmad-toolsmith`, and a skill's evaluations route to `bmad-eval` (bmad-method; see adoption-register.md § 2, the `bmad-toolsmith` row). `bmad-eval` runs a *skill's own* evals during authoring -- distinct from the unrelated `bmad-eval-quality` CLI (register row 5, warden/marshal), which scores a *code reviewer's* output against a planted defect.
 

@@ -69,15 +69,18 @@ from pyforge.marshal.seed.state import (
 # Steward Story 173.2 (STEWRD-CAP-214, operator ruling of 2026-12-24) took the
 # conda packages of TEA and manticore out of the lock, so both leave the
 # referenced set -- 31 entries, 8 of them referenced.
+#
+# Steward Story 249.1 (operator ruling of 2027-01-01) took the WDS expansion out of the suite, its repository archived --
+# 30 entries, 7 of them referenced.
 EXPECTED_CLASS_COUNTS = {
-    ArtifactClass.REFERENCED: 8,
+    ArtifactClass.REFERENCED: 7,
     ArtifactClass.COPIED_MANAGED: 1,
     ArtifactClass.COPIED_SEEDED: 7,
     ArtifactClass.GENERATED_DERIVED: 7,
     ArtifactClass.HYBRID_MANAGED_REGION: 5,
     ArtifactClass.UNCLASSIFIED_DEFERRED: 3,
 }
-_EXPECTED_ENTRY_COUNT = 31
+_EXPECTED_ENTRY_COUNT = 30
 
 # `coverage_counts` (S-9.5) is keyed by wire value (`ArtifactClass.value`,
 # e.g. `"copied-managed"`), not the enum member itself -- derived from
@@ -411,7 +414,6 @@ def test_referenced_pins_match_the_live_environment_exactly(manifest):
         "bmad-installed-skills": ">=7.3.0,<8",
         "pixi": ">=0.76.1",
         "bmad-skill-forge": ">=6.11.0",
-        "bmad-method-wds-expansion": ">=0.4.3",
     }
     actual = {entry.id: entry.pin for entry in manifest.entries if entry.artifact_class is ArtifactClass.REFERENCED}
     assert actual == expected

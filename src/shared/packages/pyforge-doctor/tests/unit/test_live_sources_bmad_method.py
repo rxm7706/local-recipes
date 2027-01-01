@@ -28,10 +28,8 @@ pytestmark = pytest.mark.live_tree
 #: owner/repo each real recipe must map to.
 _LIVE_GITHUB_MAPPED = {
     "bmad-loop": "bmad-code-org/bmad-loop",
-    "bmad-builder": "bmad-code-org/bmad-builder",
     "bmad-creative-intelligence-suite": "bmad-code-org/bmad-module-creative-intelligence-suite",
     "bmad-method-test-architecture-enterprise": "bmad-code-org/bmad-method-test-architecture-enterprise",
-    "bmad-method-wds-expansion": "bmad-code-org/bmad-method-wds-expansion",
     "bmad-eval-quality": "bmad-code-org/bmad-eval-quality",
 }
 

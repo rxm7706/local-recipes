@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: 98d9f38d72e9674e
-story_count: 1163
+source_fingerprint: a0e7856f5c1ac121
+story_count: 1164
 test_file_count: 241
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 1163
-- **Epics parsed:** 248
+- **Stories parsed:** 1164
+- **Epics parsed:** 249
 - **Test files inventoried:** 241 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `98d9f38d72e9674e`
+- **Source fingerprint:** `a0e7856f5c1ac121`
 
 ## Risk Assessment
 
@@ -269,6 +269,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 247: Deferrable work runs after the merge (STEWRD-CAP-224)
 - Epic 244: Planning records split, and parallel work is proven (STEWRD-CAP-221)
 - Epic 248: Preflight reruns only the lanes that were not green (STEWRD-CAP-218)
+- Epic 249: A BMAD package whose repository is archived or gone leaves the suite and the estate (STEWRD-CAP-40, STEWRD-CAP-191)
 
 ### Low-risk epics
 
@@ -406,6 +407,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/unit/test_frame_preflight.py` | unit | 165.7 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_fresh_clone_class_path.py` | unit | 122.3, 165.5 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_glass.py` | unit | none observed |
+| `src/shared/packages/pyforge-steward/tests/unit/test_gone_upstreams_stay_out.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_guards.py` | unit | 133.1 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_keys_audit_cli.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_keys_audit_drift.py` | unit | none observed |
@@ -419,7 +421,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/unit/test_keys_rotate.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_lint_types_mypy_cache.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_lint_types_not_yet_clean.py` | unit | none observed |
-| `src/shared/packages/pyforge-steward/tests/unit/test_locked_utility_skills.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_loop_home_root_follows_the_resolver.py` | unit | 100.14 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_machine.py` | unit | 135.1, 135.2, 155.2, 158.6, 159.1 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_machine_baseline.py` | unit | 168.2 |
@@ -1699,6 +1700,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 246.2 | remaining checks judge only what they need | `src/shared/packages/pyforge-steward/tests/meta/test_story_246_2_narrowed_checks_meta.py`, `src/shared/packages/pyforge-steward/tests/unit/test_story_246_2_remaining_checks.py` |
 | 246.4 | the cross-station fixture spells the conda-smithy pin once | none observed |
 | 248.1 | preflight reruns only the lanes that were not green | none observed |
+| 249.1 | the estate installs skills from a repository that is gone | none observed |
 
 ## Quality Gates
 

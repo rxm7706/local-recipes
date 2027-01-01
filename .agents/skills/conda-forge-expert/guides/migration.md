@@ -581,7 +581,7 @@ diff <(conda-render recipes/my-package-legacy) \
    ```yaml
    conda_build_tool: rattler-build
    conda_install_tool: pixi
-   # + bot policy; + the ARM block (build_platform/test) for compiled recipes
+   # + bot policy; + the ARM block (provider/test) for compiled recipes
    ```
 5. **Bump `build.number`** to supersede the feedstock's current artifact (discipline #2).
 6. **Rerender**: `conda-smithy rerender --feedstock_directory <fork> -c auto` — regenerates the v1 CI (`pixi.toml` + rattler-build `.ci_support`, incl. any new ARM legs). Done against current pinning, no separate `@conda-forge-admin rerender` is needed.

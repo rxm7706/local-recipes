@@ -16,6 +16,9 @@ Usage:
     python gen_yml_reference.py --target conda-forge    # one target only
     python gen_yml_reference.py --target recipe         # one target only
     python gen_yml_reference.py --schema-file recipe=path.json   # air-gapped
+    python gen_yml_reference.py --target conda-forge \
+        --schema-file conda-forge=a.json --schema-file bot=b.json \
+        --schema-file linter-messages=c.json                     # air-gapped
     python gen_yml_reference.py --dry-run               # stdout, no write
 """
 from __future__ import annotations
@@ -47,6 +50,7 @@ SCHEMAS = {
         "title": "conda-forge.yml — Full Schema Reference",
         "curated": "conda-forge-yml-reference.md",
         "intent": "Per-feedstock + per-recipe smithy config. Consumed by `conda smithy rerender` and `conda-smithy lint`.",
+        "messages_url": "https://raw.githubusercontent.com/conda-forge/conda-smithy/main/conda_smithy/data/linter-messages.json",
     },
     "recipe": {
         "url": "https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json",
@@ -61,6 +65,11 @@ SCHEMAS = {
     },
 }
 
+# The sources the conda-forge.yml page reads beside its schema: the schema its `bot` key points at, and
+# conda-smithy's lint messages. Each takes a local file through `--schema-file`, as a target does.
+LINT_MESSAGES = "linter-messages"
+COMPANIONS = ("bot", LINT_MESSAGES)
+
 
 def fetch_schema(url: str, *, timeout: int = 30) -> dict:
     req = urllib.request.Request(url, headers={"User-Agent": "cfe-gen-yml-reference/1.0"})
@@ -68,10 +77,40 @@ def fetch_schema(url: str, *, timeout: int = 30) -> dict:
         return json.load(resp)
 
 
-def load_schema(target: str, schema_file: Path | None) -> dict:
-    if schema_file is not None:
-        return json.loads(schema_file.read_text())
-    return fetch_schema(SCHEMAS[target]["url"])
+def load_source(name: str, url: str, files: dict[str, Path]) -> dict:
+    """The JSON of one source: the local file given for ``name``, else ``url``. A failure names the source."""
+    path = files.get(name)
+    print(f"[{name}] loading ({'file: ' + str(path) if path else 'live fetch'})...", file=sys.stderr)
+    try:
+        return json.loads(path.read_text()) if path else fetch_schema(url)
+    except Exception as e:
+        print(f"[{name}] failed to load {path or url}: {e}", file=sys.stderr)
+        sys.exit(2)
+
+
+def external_refs(schema: dict) -> dict[str, str]:
+    """The top-level keys whose whole body is a ``$ref`` to another file, with its address."""
+    refs = {name: body.get("$ref", "") for name, body in schema.get("properties", {}).items()}
+    return {name: ref for name, ref in refs.items() if ref.startswith(("http://", "https://"))}
+
+
+def inline_external_refs(schema: dict, loaded: dict[str, dict]) -> dict:
+    """``schema`` with each key of ``loaded`` replaced by the schema its ``$ref`` points at.
+
+    The definitions of the loaded schema join the root's, because its own ``#/$defs/`` references then
+    resolve there. Two definitions of one name cannot both be kept, so that is refused.
+    """
+    out = {**schema, "properties": dict(schema["properties"]), "$defs": dict(collect_defs(schema))}
+    for name, external in loaded.items():
+        defs = collect_defs(external)
+        clash = sorted(set(defs) & set(out["$defs"]))
+        if clash:
+            raise ValueError(f"the schema of `{name}` defines {', '.join(clash)}, which the page already has")
+        out["$defs"].update(defs)
+        body = {k: v for k, v in external.items() if k not in ("$defs", "definitions", "$schema", "title")}
+        kept = {k: v for k, v in schema["properties"][name].items() if k != "$ref"}
+        out["properties"][name] = {**body, **kept}
+    return out
 
 
 def resolve_ref(ref: str, root: dict) -> dict:
@@ -235,7 +274,37 @@ def render_key_section(name: str, body: dict, root: dict) -> list[str]:
     return lines
 
 
-def render_doc(target: str, schema: dict) -> str:
+def describe_lint(message: dict) -> str:
+    """The first paragraph of a lint message's documentation, or its text where that is only a link."""
+    text = (message.get("documentation") or "").strip().split("\n\n")[0]
+    if re.sub(r"<?https?://\S+|\bSee\b|[\s.]", "", text) == "":
+        text = (message.get("message") or "").replace("${dollar}", "$")
+    text = clean_desc(re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text))
+    return text if len(text) <= 220 else text[:217] + "..."
+
+
+def render_lint_messages(catalog: dict) -> list[str]:
+    messages = sorted(catalog["messages"], key=lambda m: m["identifier"])
+    lines = [
+        "## Lint messages",
+        "",
+        f"The {len(messages)} messages `conda-smithy lint` can report. `linter.skip` takes the name, never the code,",
+        "and only where the fourth column says yes.",
+        "",
+        "| Name | Code | Kind | `linter.skip` | What it says |",
+        "|---|---|---|---|---|",
+    ]
+    for m in messages:
+        retired = f" (retired in {m['deprecated_in']})" if m.get("deprecated_in") else ""
+        skip = "yes" if m["skippable"] else "no"
+        lines.append(f"| `{m['name']}` | {m['identifier']} | {m['kind']}{retired} | {skip} | {describe_lint(m)} |")
+    return [*lines, "", "---", ""]
+
+
+def render_doc(
+    target: str, schema: dict, *, messages: dict | None = None, sources: dict[str, str] | None = None
+) -> str:
+    """The page of ``target``; ``sources`` names each file read beside the schema, with its address."""
     meta = SCHEMAS[target]
     lines: list[str] = []
     lines.append(f"# {meta['title']}")
@@ -245,6 +314,8 @@ def render_doc(target: str, schema: dict) -> str:
     lines.append("> `pixi run -e cfe gen-yml-reference` after the upstream schema changes.")
     lines.append(">")
     lines.append(f"> **Schema source**: <{meta['url']}>")
+    for name, url in (sources or {}).items():
+        lines.append(f"> and, for `{name}`, <{url}>")
     lines.append(">")
     lines.append(f"> **Curated companion** (opinionated subset + rationale + canonical shapes):")
     lines.append(f"> [`{meta['curated']}`]({meta['curated']})")
@@ -274,8 +345,14 @@ def render_doc(target: str, schema: dict) -> str:
     lines.append("")
     for name, body in top:
         lines.extend(render_key_section(name, body, schema))
+        if name == "linter" and messages:
+            lines.append("The names `skip` takes, and what each one means: [Lint messages](#lint-messages).")
+            lines.append("")
         lines.append("---")
         lines.append("")
+
+    if messages:
+        lines.extend(render_lint_messages(messages))
 
     defs = collect_defs(schema)
     if defs:
@@ -313,8 +390,9 @@ def parse_schema_file_args(raw: list[str]) -> dict[str, Path]:
         if "=" not in item:
             raise SystemExit(f"--schema-file expects target=path, got: {item}")
         target, path = item.split("=", 1)
-        if target not in SCHEMAS:
-            raise SystemExit(f"unknown target {target!r}; valid: {sorted(SCHEMAS)}")
+        valid = [*sorted(SCHEMAS), *COMPANIONS]
+        if target not in valid:
+            raise SystemExit(f"unknown target {target!r}; valid: {valid}")
         out[target] = Path(path)
     return out
 
@@ -324,7 +402,8 @@ def main():
     p.add_argument("--target", choices=sorted(SCHEMAS) + ["all"], default="all",
                    help="Which schema to generate (default: all)")
     p.add_argument("--schema-file", action="append", default=[], metavar="TARGET=PATH",
-                   help="Use a local schema file instead of fetching (air-gapped). Repeatable.")
+                   help="Use a local file instead of fetching (air-gapped). TARGET is a target, or "
+                        f"{' or '.join(COMPANIONS)} for what the conda-forge page reads beside its schema. Repeatable.")
     p.add_argument("--out-dir", type=Path, default=REFERENCE_DIR,
                    help=f"Output dir (default: {REFERENCE_DIR})")
     p.add_argument("--dry-run", action="store_true",
@@ -335,15 +414,18 @@ def main():
     targets = sorted(SCHEMAS) if args.target == "all" else [args.target]
 
     for target in targets:
-        src = schema_files.get(target)
-        print(f"[{target}] loading schema ({'file: ' + str(src) if src else 'live fetch'})...", file=sys.stderr)
-        try:
-            schema = load_schema(target, src)
-        except Exception as e:
-            print(f"[{target}] failed to load schema: {e}", file=sys.stderr)
-            sys.exit(2)
+        schema = load_source(target, SCHEMAS[target]["url"], schema_files)
+        sources = external_refs(schema)
+        if sources:
+            schema = inline_external_refs(
+                schema, {name: load_source(name, url, schema_files) for name, url in sources.items()}
+            )
+        messages = None
+        if messages_url := SCHEMAS[target].get("messages_url"):
+            messages = load_source(LINT_MESSAGES, messages_url, schema_files)
+            sources = {**sources, LINT_MESSAGES: messages_url}
         print(f"[{target}] rendering...", file=sys.stderr)
-        doc = render_doc(target, schema)
+        doc = render_doc(target, schema, messages=messages, sources=sources)
         if args.dry_run:
             print(doc)
             continue

@@ -145,27 +145,8 @@ ref = "v0.13.2"
 commit = "4a5c45390ff46c0fc28d316004ffe0ed7c8eea60"
 skills = ["bmad-loop-resolve", "bmad-loop-setup", "bmad-loop-sweep"]
 
-# The utility skills, kept by ruling 2026-12-06 (h), 'Keep, tracked', at the commit `recipes/bmad-utility-skills`
-# (2.0.0) pins. Ten come from upstream; `bmad-os-docs-audit` is the estate's own (doctor Story 30.1) and is on the
-# estate's list. The installer takes it as a custom source, `bmad-code-org/bmad-utility-skills/skills#<commit>`.
-[[source]]
-name = "utility"
-repo = "bmad-code-org/bmad-utility-skills"
-path = "skills"
-ref = "904e694573afcb76d554277f5137e94d578e5136"
-commit = "904e694573afcb76d554277f5137e94d578e5136"
-skills = [
-  "bmad-os-audit-file-refs",
-  "bmad-os-changelog",
-  "bmad-os-changelog-social",
-  "bmad-os-diataxis",
-  "bmad-os-editorial-review-translation",
-  "bmad-os-findings-triage",
-  "bmad-os-gh-triage",
-  "bmad-os-review-pr",
-  "bmad-os-root-cause-analysis",
-  "bmad-os-skill-to-bundle",
-]
+# The utility skills left on 2027-01-01: upstream deleted their repository (steward Story 249.1). `bmad-os-docs-audit` is
+# the estate's own (doctor Story 30.1) and is on the estate's list.
 
 # The three labs skills, kept by ruling 2026-12-06 (h) and amended 2026-12-27 when `multi-repo-git-ops` left, at the
 # commit `recipes/bmad-labs-skills` pins (upstream's `main` no longer holds `slides-generator`). The repository holds

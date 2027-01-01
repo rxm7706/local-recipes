@@ -30,7 +30,7 @@ package, `src/commands/install-plan.js`, and its `modules.yaml`, read 2026-12-24
 folder, and `bmad-method --list-tools` prints the ids that `<agents>` takes.
 
 The first table holds the six active members of `recipes/bmad-suite/suite-members.yaml`, the six that
-`pyforge steward suite pipeline-truth` reports; the second, the seven that left the suite's active set.
+`pyforge steward suite pipeline-truth` reports; the second, the two that left the active set and stay on the list.
 
 | Package | Where the estate gets it | Native method | Hazards |
 |---|---|---|---|
@@ -41,21 +41,20 @@ The first table holds the six active members of `recipes/bmad-suite/suite-member
 | bmad-eval-quality | conda-forge, in `pyforge-guild` and `pyforge-steward`, for linux, macOS and Windows | this tree: the locked package, `pixi install -e pyforge-guild`. Another machine: `npm install -g eval-quality`, the global form, which puts the command on that machine's `PATH` (`bin` in the package's `package.json`) | never the npm form in an environment of this repository: npm's global folder there is the environment itself (`npm prefix -g`, run 2026-12-24), and a local `npm install` writes a `package.json` into the repository and puts no command on `PATH`; a bare CLI: nothing wires into `_bmad`; needs Node 22.20.0 or newer (its README) |
 | bmad-manticore | no conda package in the lock and no row: its skills live in Herald's studio, outside this repository | the studio is another project: `bmad-method install --directory <studio root> --modules core-tools#<ref> --yes --tools claude-code`, then, in the studio root, the Skills CLI's `add https://github.com/bmad-code-org/bmad-manticore -s '*' -a claude-code -y` (`docs/how-to/manticore-studio.md`) | **an upgrade can cost the studio its `_bmad/` and `_bmad-output/`**: the README's upgrade to 3.0 removes both and reinstalls (recorded 2026-09-06; read again 2026-12-24 at 3.1.0.dev0, commit `c9bcf759`), so copy both out first; the skills come from the `main` branch at no pinned ref; not on npm (read 2026-08-22); its version numbers are not its tags (`adoption-register.md` row 9); the render needs `ffmpeg`, which `pixi.toml` does not declare |
 
-**Left the suite's active set at the move to BMAD v7 (2026-12-11, steward Story 164.6):** the manifest marks these
-seven `deprecated: true`. `bmad-dashboard` and `bmad-module-template` leave by the second 2026-12-06 Dream entry's
-ruling (b); `mybmad-dashboard`, `bmad-builder` and `bmad-creative-intelligence-suite` by operator ruling 2026-12-07
-(aq), with Toolsmith and Creative now inside BMAD-METHOD; the utility and labs packages by operator ruling 2026-12-07
-(ar). None is in the lock (steward Story 173.2). Their recipes stay.
+**Left the suite's active set at the move to BMAD v7 (2026-12-11, steward Story 164.6):** the manifest marks these two
+`deprecated: true`. `bmad-creative-intelligence-suite` left by operator ruling 2026-12-07 (aq), with Creative now inside
+BMAD-METHOD, and the labs package by ruling 2026-12-07 (ar). Neither is in the lock (steward Story 173.2). Their recipes
+stay.
+
+**Left the suite altogether (2027-01-01, steward Story 249.1):** seven packages whose repository is archived
+(`bmad-builder`, `bmad-method-wds-expansion`) or answers 404 (`bmad-utility-skills`, `bmad-module-template`,
+`bmad-dashboard`, `mybmad-dashboard`, `bmad-dashboard-extension`). Operator ruling of that day: "we should stop using the
+repositories that have been archived or gone". Nothing here installs them.
 
 | Package | Where the estate gets it | Native method | Hazards |
 |---|---|---|---|
-| bmad-builder | nowhere: Toolsmith took its place, the row `toolsmith` | `pyforge steward provision --module toolsmith` | npm stale (1.1.0, read 2026-08-22) |
 | creative-intelligence-suite | nowhere: Creative took its place, the row `creative` | `pyforge steward provision --module creative` | npm stale (0.1.9, read 2026-08-22) |
-| bmad-utility-skills | the row `utility`, pinned to a commit | `pyforge steward provision --module utility` | not on npm, and its repository has no tags (read 2026-08-22) |
 | bmad-labs-skills | the row `labs`, pinned to a commit: four of the skills of `bmad-labs/skills`, by the operator's consent | `pyforge steward provision --plugin labs --skill <name>`, the Skills CLI's `add bmad-labs/skills/skills#<ref> -s <name>` | not on npm: `bmad-skills` there is UNRELATED (bacoco, read 2026-08-22) |
-| bmad-module-template | nowhere | GitHub **template repo** — "Use this template"; not an installable package | not on npm; dormant since 2026-04 (both read 2026-08-22) |
-| bmad-dashboard | nowhere; its recipe builds the package | `pixi run -e cfe recipe-build recipes/bmad-dashboard`, from the repository root: rattler-build writes the conda package under `build_artifacts/`, and no environment installs it | npm `bmad-dashboard` is UNRELATED (caionormando, read 2026-08-22); the build fetches its source and its tools over the network; the recipe's `build.sh` is rattler-build's and stops when it is run alone (`SRC_DIR: unbound variable`) |
-| mybmad-dashboard | nowhere; its recipe builds the package | `pixi run -e cfe recipe-build recipes/mybmad-dashboard`, from the repository root: rattler-build writes the conda package under `build_artifacts/`, and no environment installs it | as for `bmad-dashboard`, the build uses the network and `build.sh` stops when it is run alone; the app runs on PostgreSQL; not on npm (`my-bmad`: 404, read 2026-08-22); `DW-steward-173-2-2` lists what the estate keeps for it |
 
 **Class → gate spot-check (one per class).** `pyforge steward upgrade prove-landed --no-init` runs these and reports each
 as advisory. None starts a package runner, which downloads a package it does not find and runs it (steward Story 173.1).
@@ -72,7 +71,8 @@ there (steward Story 173.3):
   `node .pixi/envs/pyforge-guild/lib/node_modules/bmad-method/node_modules/skills/bin/cli.mjs add --help`.
 - uv-from-git → `uv tool install --help`: the native command of the bmad-loop row resolves over the network, and
   `uv tool install` has no `--dry-run`.
-- build-from-source → dashboards excluded from the gate (build cost), listed check-by-doc.
+- build-from-source → dashboards excluded from the gate (build cost), listed check-by-doc. The suite has had no member of
+  this class since 2027-01-01.
 
 **Name-collision denylist (never install these expecting the suite; read 2026-08-22):** `bmad-dashboard`
 (caionormando), `bmad-skills` (bacoco), `bmad-method-ui` (lorenzogm).

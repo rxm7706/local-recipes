@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: mason
-source_fingerprint: 9392294f4eff8e05
-story_count: 157
-test_file_count: 49
+source_fingerprint: 5b1b6b5a514053df
+story_count: 162
+test_file_count: 51
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-mason`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 157
-- **Epics parsed:** 54
-- **Test files inventoried:** 49 under `src/shared/packages/pyforge-mason/tests/`
+- **Stories parsed:** 162
+- **Epics parsed:** 56
+- **Test files inventoried:** 51 under `src/shared/packages/pyforge-mason/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `9392294f4eff8e05`
+- **Source fingerprint:** `5b1b6b5a514053df`
 
 ## Risk Assessment
 
@@ -86,11 +86,13 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 52: Mason's converted history passes v7's rules (spec-pyforge-steward:STEWRD-CAP-200)
 - Epic 53: The conda-forge-expert skill loads a short body (MASON-CAP-38)
 - Epic 54: Mason drops its finished CFE history checks (MASON-CAP-39)
+- Epic 55: The conda-forge.yml guidance and the BMAD recipes match conda-forge (MASON-CAP-18, MASON-CAP-26)
 
 ### Low-risk epics
 
 - Epic 37: The mason Spec, PRD and package say what is built (spec-pyforge-mason MASON-CAP-2, spec-pyforge-mason:MASON-CAP-8..MASON-CAP-35, MASON-CAP-37)
 - Epic 46: Mason's self-diagnosis is not called doctor (spec-pyforge-mason MASON-CAP-5, MASON-CAP-29)
+- Epic 56: The BMAD packages are tested as a user installs them (MASON-CAP-18)
 
 ## Test Inventory
 
@@ -109,6 +111,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-mason/tests/meta/test_engine_version_range_sync.py` | meta | 38.2 |
 | `src/shared/packages/pyforge-mason/tests/meta/test_exit_code_ownership.py` | meta | 38.2 |
 | `src/shared/packages/pyforge-mason/tests/meta/test_exit_codes_match_the_exit_declaration.py` | meta | 43.1 |
+| `src/shared/packages/pyforge-mason/tests/meta/test_finished_cfe_history_checks_go.py` | meta | none observed |
 | `src/shared/packages/pyforge-mason/tests/meta/test_live_tree_split.py` | meta | 38.2 |
 | `src/shared/packages/pyforge-mason/tests/meta/test_mason_skills.py` | meta | 38.2 |
 | `src/shared/packages/pyforge-mason/tests/meta/test_namespace_is_implicit.py` | meta | 38.2 |
@@ -125,6 +128,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-mason/tests/unit/test_build_hooks.py` | unit | 38.2, 45.1 |
 | `src/shared/packages/pyforge-mason/tests/unit/test_cfe.py` | unit | 38.2, 47.1 |
 | `src/shared/packages/pyforge-mason/tests/unit/test_cfe_rebuild_guard_merges.py` | unit | 38.2 |
+| `src/shared/packages/pyforge-mason/tests/unit/test_cfe_seam_flag.py` | unit | none observed |
 | `src/shared/packages/pyforge-mason/tests/unit/test_cli.py` | unit | 38.2, 41.1, 46.1, 46.2 |
 | `src/shared/packages/pyforge-mason/tests/unit/test_doctor.py` | unit | 38.2 |
 | `src/shared/packages/pyforge-mason/tests/unit/test_engines.py` | unit | 38.2 |
@@ -306,7 +310,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 52.1 | mason's requirement lines pass spec lint, each changed through bmad-agent-po | none observed |
 | 52.2 | mason's plans and entries pass the ticket trace | none observed |
 | 53.1 | the skill's body is short, and no rule is lost | `src/shared/packages/pyforge-mason/tests/meta/test_no_recipe_knowledge.py` |
-| 54.1 | finished CFE history checks go | `src/shared/packages/pyforge-mason/tests/meta/test_finished_cfe_history_checks_go.py`, `src/shared/packages/pyforge-mason/tests/unit/test_cfe_seam_flag.py` |
+| 54.1 | finished CFE history checks go | none observed |
+| 55.1 | the full conda-forge.yml reference names no key of the bot block | none observed |
+| 55.2 | a generated conda-forge.yml cross-builds ARM where conda-forge has runners | none observed |
+| 55.3 | the BMAD recipes match conda-forge | none observed |
+| 56.1 | the documented install commands work on three platforms | none observed |
+| 56.2 | recipes for the studio modules and sample data | none observed |
 
 ## Quality Gates
 

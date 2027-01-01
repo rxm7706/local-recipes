@@ -11,14 +11,14 @@
 > from steward's adoption register (AD-2), and a version the sources disagree on is shown
 > as a disagreement, never resolved here.
 >
-> Generated: 2026-12-27. Regenerate: `pixi run -e pyforge-guild scribe catalog bmad-estate --write`.
+> Generated: 2027-01-01. Regenerate: `pixi run -e pyforge-guild scribe catalog bmad-estate --write`.
 > Drift detector: `pixi run -e pyforge-guild bmad-estate-check` (structured: a section reds when
 > its derived facts move, prose is exempt).
 
-<!-- bmad-estate-digest: installed=79802f1a593a -->
-<!-- bmad-estate-digest: skills=107acf65a17e -->
+<!-- bmad-estate-digest: installed=96406e1d95ab -->
+<!-- bmad-estate-digest: skills=fb509a7fcb48 -->
 <!-- bmad-estate-digest: phases=1d21fa04d974 -->
-<!-- bmad-estate-digest: suite=eb5642e1864b -->
+<!-- bmad-estate-digest: suite=aca2e975c721 -->
 <!-- bmad-estate-digest: pins=93c97b4b8e3a -->
 <!-- bmad-estate-digest: harness=4fb25d48b90d -->
 <!-- bmad-estate-digest: cadence=29ef1a5cd229 -->
@@ -45,7 +45,6 @@ bmad-method 7.3.0 reads a record).
 | Locked source, with no module record | Ref | Skills |
 |---|---|---|
 | `bmad-code-org/bmad-loop` | `v0.13.2` | 3 |
-| `bmad-code-org/bmad-utility-skills` | `904e694573afcb76d554277f5137e94d578e5136` | 10 |
 | `bmad-labs/skills` | `81fe19ede7ad5c40191267fe455248eed0a06f97` | 3 |
 
 In the lock, not in the tree: none.
@@ -55,7 +54,7 @@ In the lock, not in the tree: none.
 Source: every git-listed, not-ignored `.agents/skills/*/SKILL.md` (frontmatter `description`), the one
 real tree; each skill's own `bmod.toml` names its module; `skills-lock.json` gives a
 locked skill its ref and content hash.
-111 skills, each listed once.
+101 skills, each listed once.
 
 A skill `skills-lock.json` does not hold has no ref: the estate's own are
 tracked in no lock.
@@ -153,21 +152,6 @@ tracked in no lock.
 | `bmad-loop-setup` | `v0.13.2` | `7f3ef193242e` | Sets up BMAD Loop Skills module in a project. Use when the user requests to 'install bmad-loop module', 'configure BMAD Loop Skills', or 'setup BMAD Loop Skills'. |
 | `bmad-loop-sweep` | `v0.13.2` | `bbc58e0eb586` | Triage the deferred-work ledger for the bmad-loop orchestrator: verify every selected open entry against the actual codebase and return a machine-readable partition (bundles, already-resolved, blocked, skip, human decisi |
 
-### Locked, with no module record: `bmad-code-org/bmad-utility-skills` (10)
-
-| Skill | Ref | Hash | Description |
-|---|---|---|---|
-| `bmad-os-audit-file-refs` | `904e694573afcb76d554277f5137e94d578e5136` | `26af64880317` | Audit BMAD source files for file-reference convention violations using parallel Haiku subagents. Use when users requests an "audit file references" for a skill, workflow or task. |
-| `bmad-os-changelog` | `904e694573afcb76d554277f5137e94d578e5136` | `e768b1507a47` | Analyzes changes since last release and drafts them directly into the project's CHANGELOG.md. Use when users requests 'update the changelog' or 'prepare changelog release notes' |
-| `bmad-os-changelog-social` | `904e694573afcb76d554277f5137e94d578e5136` | `1e4818e9d4ef` | Generate social media announcements for Discord, Twitter/X, Facebook, and LinkedIn from the latest changelog entry. Use when user asks to 'create release announcement' or 'create social posts' or share changelog updates. |
-| `bmad-os-diataxis` | `904e694573afcb76d554277f5137e94d578e5136` | `dd2a02bcb0a0` | Create, update, fix, or refine documentation using Diataxis framework and BMad Method style guide. Use when user asks to 'create a doc', 'update docs', 'fix docs style', 'refine docs', or 'improve docs writing'. |
-| `bmad-os-editorial-review-translation` | `904e694573afcb76d554277f5137e94d578e5136` | `a17d98c08a3a` | Review translated documentation for content fidelity — detect injected, off-topic, or unauthorized content by comparing against the English source. Use when reviewing translation PRs or translated docs. |
-| `bmad-os-findings-triage` | `904e694573afcb76d554277f5137e94d578e5136` | `c43cff64df0a` | Orchestrate HITL triage of review findings using parallel agents. Use when the user says 'triage these findings' or 'run findings triage' or has a batch of review findings to process. |
-| `bmad-os-gh-triage` | `904e694573afcb76d554277f5137e94d578e5136` | `69991a0ed3e4` | Analyze all github issues. Use when the user says 'triage the github issues' or 'analyze open github issues'. |
-| `bmad-os-review-pr` | `904e694573afcb76d554277f5137e94d578e5136` | `d2d927f415c7` | Dual-layer PR review tool (Raven's Verdict). Runs adversarial cynical review and edge case hunter in parallel, merges and deduplicates findings into professional engineering output. Use when user asks to 'review a PR' an |
-| `bmad-os-root-cause-analysis` | `904e694573afcb76d554277f5137e94d578e5136` | `ee3d41d36351` | Perform root cause analysis on a bug fix. Use when the user says 'run RCA on [commit/PR]', 'root cause analysis', or 'analyze what caused this bug'. Accepts a commit SHA, PR number, issue, or description of a fix. |
-| `bmad-os-skill-to-bundle` | `904e694573afcb76d554277f5137e94d578e5136` | `a8a89f2c0c67` | Convert a BMad skill into a downloadable web bundle (Gemini Gem + ChatGPT Custom GPT) with a persona, install instructions, and knowledge files. Use when a user wants to publish a skill to consumer LLM platforms (Gemini, |
-
 ### Locked, with no module record: `bmad-labs/skills` (3)
 
 | Skill | Ref | Hash | Description |
@@ -189,7 +173,7 @@ tracked in no lock.
 | `bmad-agent-scribe` | Scribe station persona. Acts only through pyforge scribe grammar and POST /stations/scribe/mcp. Use when the operator addresses the scribe station as a persona. |
 | `bmad-agent-steward` | Steward station persona. Acts only through pyforge steward grammar and POST /stations/steward/mcp. Use when the operator addresses the steward station as a persona. |
 | `bmad-agent-warden` | Warden station persona. Acts only through pyforge warden grammar and POST /stations/warden/mcp. Does not publish a second PR-gate verdict. Use when the operator addresses the warden station as a persona. |
-| `bmad-os-docs-audit` | Orchestrates a repository-wide documentation audit. Discovers unmapped Markdown files, identifies persona gaps, and delegates writing tasks to bmad-os-diataxis. Use when user asks to 'audit docs', 'find missing documenta |
+| `bmad-os-docs-audit` | Orchestrates a repository-wide documentation audit. Discovers unmapped Markdown files, identifies persona gaps, and delegates writing tasks to subagents that follow docs/_STYLE_GUIDE.md. Use when user asks to 'audit docs |
 | `bmad-sprint-ledger-query` | Pluggable, extensible, hookable, feature-flagged Sprint Ledger Query & Telemetry Reporting engine across all eight PyForge stations. |
 | `browser-testing-with-devtools` | Use Chrome DevTools MCP to verify browser-based code through live inspection rather than static analysis. |
 | `ci-cd-and-automation` | Automate CI/CD pipelines to enforce quality standards. Shift-left philosophy — catch problems early, not in production. |
@@ -294,29 +278,28 @@ never re-decided) and each member's `recipes/<member>/recipe.yaml`. 6 active mem
 |---|---|---|---|---|---|---|---|
 | `bmad-method` | 7.3.0 | installer-tree | wield (substrate) | all stations | `pyforge steward provision --module <row>` installs a row's missing skills at the row's ref; `pyforge steward upgrade bmad-core --target <ref> --apply` moves the BMAD-METHOD rows to `<ref>` on a review branch, and without `--apply` it prints the pre-flight report and moves nothing | `bmad-method install` is for another project (`install-matrix.md` gives its form): it lays whole modules, so here `method` would bring back the two deprecated build skills this tree leaves out; a module code without `#<ref>`, and `bmad-install-all`, install branch heads: neither is run against this tree (STEWRD-CAP-196); `bmad-method install` refuses `--custom-source` (exit 2, run 2026-12-24) | 7.3.0 |
 | `bmad-loop` | 0.13.2 | runner-home | wield | marshal (wrap, never absorb) | skills: `pyforge steward provision --module bmad-loop`; a loop home: `marshal init <slug>` | not on npm (read 2026-09-06), so its native path is `uv` from git (`install-matrix.md`); the loop homes are parked (`LOOP_HOMES_PARKED`, marshal Story 139.7), and `marshal factory loop` with them (`MRS-LOOP-019`) | 0.13.2 |
-| `bmad-method-test-architecture-enterprise` | 4.10.3 | module-set row `tea` | **wield — full adoption** | marshal (workflows, review lens), warden (advisory) | `pyforge steward provision --module tea`; `pyforge steward upgrade bmad-core --source tea --target <ref> --apply` moves the row | no environment holds its command-line tools (`tea-test-review` and the rest), so marshal's lens runs the skill `bmad-tea-test-review`, and warden's advisory runs it through the runner the operator names; `scripts/bmad_tea_playwright.py` stays in use beside it, since the equivalence report of 2026-09-07 passed for none of the eight stations (MARSHL-CAP-45) | 4.10.3 |
-| `bmad-module-skill-forge` | 14.2.0 | module-set row `skf` (`own-installer` is the class the probe reads) | wield | all stations (domain skills) | `pyforge steward provision --module skf` | **never run the `uninstall` of its npm installer**: at 2.1.0, on the 6.x layout, its manifest listed each file under the skills folder, so it would remove every skill folder and not only its own (found 2026-09-06; `docs/reference/agents-md-on-trigger.md`). The code of 14.2.0's `uninstall` (`tools/cli/commands/uninstall.js` in the conda package, read 2026-12-24, not run) removes a version 12 install and its `skf-*` folders, and removes nothing in a project that holds the `bmod-skf` record, as this one does. `marketplace.json` omitted `skf-campaign` (read 2026-09-06 at 2.1.0; the 14.2.0 package carries no such file). Setup copies its scripts to `_bmad/skf/scripts/`, which the row's `scripts_digest` holds; no environment installs its conda package | 14.2.0 |
+| `bmad-method-test-architecture-enterprise` | 4.10.3 | module-set row `tea` | **wield — full adoption** | marshal (workflows, review lens), warden (advisory) | `pyforge steward provision --module tea`; `pyforge steward upgrade bmad-core --source tea --target <ref> --apply` moves the row | no environment holds its command-line tools (`tea-test-review` and the rest), so marshal's lens runs the skill `bmad-tea-test-review`, and warden's advisory runs it through the runner the operator names; `scripts/bmad_tea_playwright.py` stays in use beside it, since the equivalence report of 2026-09-07 passed for none of the eight stations (MARSHL-CAP-45) | 5.0.0 |
+| `bmad-module-skill-forge` | 14.2.0 | module-set row `skf` (`own-installer` is the class the probe reads) | wield | all stations (domain skills) | `pyforge steward provision --module skf` | **never run the `uninstall` of its npm installer**: at 2.1.0, on the 6.x layout, its manifest listed each file under the skills folder, so it would remove every skill folder and not only its own (found 2026-09-06; `docs/reference/agents-md-on-trigger.md`). The code of 14.2.0's `uninstall` (`tools/cli/commands/uninstall.js` in the conda package, read 2026-12-24, not run) removes a version 12 install and its `skf-*` folders, and removes nothing in a project that holds the `bmod-skf` record, as this one does. `marketplace.json` omitted `skf-campaign` (read 2026-09-06 at 2.1.0; the 14.2.0 package carries no such file). Setup copies its scripts to `_bmad/skf/scripts/`, which the row's `scripts_digest` holds; no environment installs its conda package | 14.6.6 |
 | `bmad-eval-quality` | 10.3.0 | cli | wield (pilot) | warden, marshal (reviewer measurement) | `pyforge steward provision --env pyforge-steward` (`pyforge-guild` holds it too); tasks `eval-quality-smoke` / `-review-twin-run` / `-review-replay` in `pyforge-guild` | `eval-quality-review-twin-run` starts `claude -p` sessions | 10.3.0 |
 | `bmad-manticore` | — | studio module (its skills come by the Skills CLI, into a root outside this repository) | **wield — Herald studio** | herald | for the studio, which is another project: `bmad-method install --directory <studio root> --modules core-tools#<ref> --yes --tools <ids>`, where `<ref>` is the `ref` of the module set's row `core-tools` (without it the module comes from its default branch), then the Skills CLI's `add` run in the studio root, then `bmad setup`; the full commands are in `docs/how-to/manticore-studio.md` (this cell cites, never restates), and the studio root is `$PYFORGE_STUDIO_ROOT`, by default `~/pyforge-studio` | **an upgrade can cost the studio its `_bmad/` and `_bmad-output/`**: the upgrade to 3.0 is a reinstall, and the README tells the reader to remove both folders first (recorded 2026-09-06; read again 2026-12-24 in the README of 3.1.0.dev0, commit `c9bcf759`), so copy both out of the studio before a move to another Manticore. The skills come from the `main` branch of its repository at no pinned ref, so a later run can install another Manticore (review finding, 46.6). A studio set up by the route of `docs/how-to/manticore-studio.md` records each skill's commit in its `skills-lock.json`; a studio set up by the 6.x installer records the branch only (`_bmad/_config/manifest.yaml`, `version: main`), and nothing checks the version. Its version numbers are not its tags: the newest tag was 1.0.1 beside 3.1.0.dev0 (read 2026-09-06), and v4.0.0 came on 2026-10-17. It needs `uv`, `node` and `git`, and the render needs `ffmpeg`, which `pixi.toml` does not declare. The operating agent approved the four gates of the first render (2026-09-07), so a production render needs a person at the cutplan gate and the final gate. Its conda package left the lock (steward Story 173.2), so no environment installs it | 4.0.0 |
 
-Deprecated catalog rows (kept for drift completeness, never a metapackage run-dep): `bmad-builder`, `bmad-creative-intelligence-suite`, `bmad-utility-skills`, `bmad-labs-skills`, `bmad-module-template`, `bmad-dashboard`, `mybmad-dashboard`, `bmad-method-wds-expansion`, `bmad-autopilot`, `bmad-dashboard-extension`, `bmalph`.
+Deprecated catalog rows (kept for drift completeness, never a metapackage run-dep): `bmad-creative-intelligence-suite`, `bmad-labs-skills`, `bmad-autopilot`, `bmalph`.
 
 ### Sources disagree
 
 The register version, the `pixi.toml` floor, the local recipe and the ref `skills-lock.json` pins for the member's repository (a release tag read as its version).
 
-None: every active member's register version, `pixi.toml` floor, local recipe and lock ref agree.
+| Member | Source | Source | Source | Source |
+|---|---|---|---|---|
+| `bmad-method-test-architecture-enterprise` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md` → 4.10.3 | `recipes/bmad-method-test-architecture-enterprise/recipe.yaml` → 5.0.0 | `skills-lock.json` → 4.10.3 | — |
+| `bmad-module-skill-forge` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md` → 14.2.0 | `recipes/bmad-module-skill-forge/recipe.yaml` → 14.6.6 | `skills-lock.json` → 14.2.0 | — |
+
+Rendered as read; the reconcile is steward's (a deferred-work row), never this generator's.
 
 ### Skill routing (register § 2 — one wielding station per adopted skill)
 
 | Skill(s) | Source member | Wielding station | Story |
 |---|---|---|---|
-| `bmad-os-changelog`, `bmad-os-changelog-social` | utility-skills | herald | herald 18.2 |
-| `bmad-os-root-cause-analysis` | utility-skills | doctor | doctor 20.4 |
-| `bmad-os-review-pr`, `bmad-os-findings-triage` | utility-skills | warden (advisory lens) | warden 11.1 |
-| `bmad-os-diataxis`, `bmad-os-audit-file-refs`, `bmad-os-editorial-review-translation` | utility-skills | scribe | scribe 7.1 |
-| `bmad-os-gh-triage` | utility-skills | marshal | marshal 31.6 |
-| `bmad-os-skill-to-bundle` | utility-skills | steward | 46.2 |
 | `bmad-tea`, `bmad-tea-*` (8 workflows), `bmod-tea` | TEA | marshal (workflows, review lens); warden (advisory) | marshal 31.1–31.3, warden 11.2, 164.1, 173.2 |
 | `bmad-toolsmith`, `bmad-eval` | bmad-method (the module-set row `toolsmith`) | steward | 46.4, 164.1, 173.3 |
 | `mc-*` (15) | manticore | herald (studio only) | herald 18.1 |

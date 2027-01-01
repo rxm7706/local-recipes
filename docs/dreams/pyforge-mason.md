@@ -2079,3 +2079,91 @@ So:
 - **The operator's 2026-12-29 answer still holds:** remove only MASON-REQ-45 from MASON-CAP-7, and keep mason's seam tests.
 
 Owner `spec-pyforge-mason` (MASON-CAP-39; Epic 54).
+
+## 2027-01-01 — The conda-forge.yml guidance says what conda-forge's reviewers ask for, and the BMAD recipes match conda-forge
+
+The Test Architect feedstock went to 5.0.0 that day, and its `conda-forge.yml` was worked out with the operator. Three
+things came out of it. The operator said: "we need to add this to CFE / our repo in local-recipes -- so that our skill and
+LLMs know best practices", then "keep both, extend the generator for bot and linter", and "use this PR to also update all
+bmad related local-recipes to either match conda-forge or be the latest version available -- where needed you should also
+fix the local-recipes conda-forge.yml for bmad recipes".
+
+What was read on 2027-01-01:
+
+- The skill has two `conda-forge.yml` pages: a curated one for judgement and a generated one that says it mirrors every
+  key. The generated page names no key of the `bot` block, because the schema points at a second file there. Its `linter`
+  section does not show the names `linter.skip` takes; they sit in a definition far below.
+- The file the skill writes for a compiled recipe cross-builds `linux_aarch64` and `osx_arm64`. A conda-forge core member
+  refused that on the staged-recipes pull request of `skillsctl` (number 36449, 2026-12-30): "We don't want to
+  cross-compile, but use the native runners", with `provider` set to `default` for both.
+- Two BMAD recipes were behind conda-forge: `bmad-method-test-architecture-enterprise` (4.10.3, conda-forge 5.0.0) and
+  `bmad-module-skill-forge` (14.2.0, conda-forge 14.6.4). Most of the others had a `conda-forge.yml` with no build tool in
+  it. The repositories five of them build from answer 404.
+
+So:
+
+- **The generated page is complete.** It lists the keys of the `bot` block and the lint messages `linter.skip` takes, each
+  read from its upstream file, never typed by hand. Both pages stay.
+- **A generated `conda-forge.yml` asks for native ARM runners.** Cross-building stays the way for a platform conda-forge has
+  no runner for, `linux_ppc64le` among them.
+- **Each BMAD recipe matches conda-forge where a feedstock exists, and the latest upstream version where none does.** A
+  recipe whose source is gone says so and is not moved.
+
+Not this entry's: the versions of the BMAD skills the estate installs (`docs/governance/bmad-module-set.toml`), which are
+steward's, and any change to a feedstock.
+
+Owner `spec-pyforge-mason` (MASON-CAP-18, MASON-CAP-26; Epic 55).
+
+## 2027-01-01 — The BMAD packages are tested the way a user installs them, on Linux, Windows and macOS
+
+The operator wants conda-forge and pixi to be a full way to install BMAD, equal to upstream's own. They said on 2027-01-01:
+"for all these core bmad -- we want to add tests in the recipe - that makes sure it installs correctly and works for Win-64,
+OSX-ARM and Linux-64", "verify the skills install and work correctly - at the very least for claude and universal", and "test
+and verify all the commands / isntructions -- our goal is to provide pixi install / conda-forge hosted was for users -- on
+windows, linux, and mac [...] and trying to match the bmad-isntaller, bmad-plugins and npx way of installing".
+
+What was read that day:
+
+- `bmad-method`'s feedstock builds on Linux and Windows and on no Mac. `bmad-eval-quality`'s cross-builds its macOS ARM package
+  on an Intel Mac, where its tests cannot run.
+- On Windows two recipes start a `.bat` file without `call`. `cmd.exe` hands over to it and never comes back, so the checks
+  after the first line do not run.
+- No recipe installs a skill and then uses it. A package can build and pass while a user gets nothing that works.
+
+So:
+
+- **A recipe that installs skills tests that they work.** It installs them for Claude Code and for the shared `.agents` folder,
+  runs `bmad setup`, and starts each skill by the script its `SKILL.md` names. One test file runs unchanged on each platform.
+- **The documented commands are what the test runs.** A workflow reads them from the package's own description and runs them in
+  order on Linux, Windows and macOS ARM.
+- **The result equals upstream's.** The same workflow installs by upstream's README, with npx and uv, and fails when a skill
+  or the bmad-loop program differs.
+
+Not this entry's: a push to a feedstock, which is the operator's, and a loop run that starts a coding agent.
+
+Owner `spec-pyforge-mason` (MASON-CAP-18; Epic 56).
+
+## 2027-01-01 — BMad's studio modules and its sample inputs have packages
+
+The operator named four optional BMad modules and said on 2027-01-01: "we need recipes for all of them -- we currently only
+have recipes for manticore". Of `bmad-method-sample-data` they asked "how would we use it, what can we do for packaging".
+
+What was read that day:
+
+- `bmad-manticore` is MIT, at release 4.0.0. `bmad-animotion` is Apache-2.0, with no release.
+- `bmad-blender-cinematographer` and `bmad-holodeck-simulator` publish no license and no release. Nobody may hand out their files.
+- `bmad-method-sample-data` is MIT: 259 files of test inputs for BMad v7, two whole ticket trees among them. The `bmad-loop`
+  program plans the clean one.
+
+So:
+
+- **Each module has a package with one command that installs its skills**, through the installer of `bmad-method`, for the
+  coding agents the user names.
+- **A module with no license keeps its files upstream.** Its package holds our command, which fetches the skill at a fixed commit.
+- **The sample inputs have a package with a command that copies a sample into a project.** The workflow takes its ticket tree
+  from there, in place of one made by hand.
+
+Not this entry's: a submission to conda-forge, a request to upstream for a license, and the official set that
+`bmad-install-all` installs.
+
+Owner `spec-pyforge-mason` (MASON-CAP-18; Epic 56, Story 56.2).

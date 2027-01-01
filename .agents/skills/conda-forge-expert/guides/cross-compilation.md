@@ -464,11 +464,17 @@ build:
 
 ### Enable Cross-Compilation in conda-forge.yml
 
+Cross-build only a platform conda-forge has no runner for. It has runners for `linux_aarch64` and
+`osx_arm64`, and its reviewers ask for those (the skillsctl submission, 2026-12-30: "We don't want to
+cross-compile, but use the native runners").
+
 ```yaml
-# Build arm64 from x86_64
+# ARM on conda-forge's own runners
+provider:
+  linux_aarch64: default
+  osx_arm64: default
+# ppc64le has no runner: cross-build it
 build_platform:
-  osx_arm64: osx_64
-  linux_aarch64: linux_64
   linux_ppc64le: linux_64
 ```
 

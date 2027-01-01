@@ -402,7 +402,7 @@ class TestRecipeGenerator:
         self, load_module, tmp_path,
     ):
         """maturin/PyO3 compiled recipe → universal pre-seed + the full ARM
-        platform block (build_platform + test), inspection: hint
+        platform block on native runners (provider + test), inspection: hint
         (the bot must not rewrite hand-tuned host pins), run_deps_from_wheel."""
         mod = load_module("recipe-generator.py")
         info = mod.PackageInfo(
@@ -412,11 +412,9 @@ class TestRecipeGenerator:
         cfy = (recipe_path.parent / "conda-forge.yml").read_text()
         assert "inspection: hint\n" in cfy
         assert "run_deps_from_wheel: true" in cfy
-        assert "build_platform:" in cfy
-        assert "linux_aarch64: linux_64" in cfy
-        assert "osx_arm64: osx_64" in cfy
-        # conda-smithy keys `provider` by the BUILD platform, so an ARM entry is dead.
-        assert "provider:" not in cfy
+        assert "provider:\n  linux_aarch64: default\n  osx_arm64: default\n" in cfy
+        # A `build_platform` entry would cross-build the leg and make its `provider` line dead.
+        assert "build_platform:" not in cfy
         assert "test: native_and_emulated" in cfy
         assert "workflow_settings" not in cfy
         assert "error_overlinking" not in cfy

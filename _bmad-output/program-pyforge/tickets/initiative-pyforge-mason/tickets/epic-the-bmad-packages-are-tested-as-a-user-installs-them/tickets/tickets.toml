@@ -1,0 +1,21 @@
+[[entry]]
+id = 1
+type = "story"
+title = "the documented install commands work on three platforms"
+description = "Each BMAD recipe tests that what it installs works, and a workflow runs the documented commands on Linux, Windows and macOS ARM and compares the result with upstream's npx and uv route."
+verify = "the workflow is green on the three platforms; with a skill file changed in one of the two projects the comparison fails"
+covers = ["MASON-CAP-18"]
+after = []
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 2
+type = "story"
+title = "recipes for the studio modules and sample data"
+description = "Each of four optional BMad modules has a package with a command that installs its skills, and BMad's sample inputs have a package that the workflow uses for its ticket tree."
+verify = "the workflow builds and tests the ten recipes on the five platforms, and the bmad-loop program plans the sample initiative"
+covers = ["MASON-CAP-18"]
+after = [1]
+hitl = false
+risk = "low"

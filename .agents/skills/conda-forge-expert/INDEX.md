@@ -22,6 +22,8 @@ history, read `CHANGELOG.md` (latest entry has a TL;DR at the top).
 | Update a recipe to a new upstream version | MCP `update_recipe` (PyPI) · MCP `update_recipe_from_github` |
 | Submit to conda-forge | MCP `submit_pr` (always `dry_run=True` first) |
 | Look up the recipe-yaml schema | reference `reference/recipe-yaml-reference.md` |
+| Write or review a `conda-forge.yml` | reference `reference/conda-forge-yml-reference.md` (what to set for each recipe type, and why) |
+| Look up a `conda-forge.yml` key, a `bot` key or a `linter.skip` name | reference `reference/conda-forge-yml-reference-full.md` (generated, every key) |
 | Look up meta.yaml syntax | reference `reference/meta-yaml-reference.md` |
 | Look up Jinja functions | reference `reference/jinja-functions.md` |
 | Look up version-pinning rules | reference `reference/pinning-reference.md` |

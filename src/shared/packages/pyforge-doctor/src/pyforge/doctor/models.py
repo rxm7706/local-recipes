@@ -188,8 +188,8 @@ class Source(StrEnum):
     # already-resolved upstream latest) -- still this one Source, still
     # WARN-only, riding the same surfaces. Story 19.1 (Epic 19) extends the
     # suite pass once more: the watched set UNIONS steward's tracked
-    # ``recipes/bmad-suite/suite-members.yaml`` with pixi ``bmad-*`` pins
-    # (``mybmad-dashboard`` included), and upstream resolution follows each
+    # ``recipes/bmad-suite/suite-members.yaml`` with pixi ``bmad-*`` pins,
+    # and upstream resolution follows each
     # member's ``cfe-upstream-registry`` via ``_resolve_upstream_latest`` --
     # still this one Source, still warn-only, riding the same surfaces.
     BMAD_METHOD_VERSION_DRIFT = "bmad-method-version-drift"

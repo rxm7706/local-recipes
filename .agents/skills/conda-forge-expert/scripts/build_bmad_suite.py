@@ -4,7 +4,7 @@ Build every **active** bmad-suite member into the local ``build_artifacts/``
 channel (cheap → heavy), then ``recipes/bmad-suite``.
 
 Members have no inter-package run dependencies; build order is fail-fast
-(light skill payloads first, npm/dashboard compiles last) so an early failure
+(light skill payloads first, npm compiles last) so an early failure
 costs less time and the local channel accumulates artifacts for metapackage
 test solvability (``native-build.sh`` auto-injects ``build_artifacts/<plat>/``).
 
@@ -34,7 +34,6 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import platform
 import re
 import subprocess
 import sys
@@ -55,12 +54,8 @@ except ImportError:  # pragma: no cover
 
 # Build-weight tiers — no inter-member deps; within-tier order matches manifest.
 _TIER_LIGHT: tuple[str, ...] = (
-    "bmad-builder",
     "bmad-creative-intelligence-suite",
-    "bmad-method-wds-expansion",
-    "bmad-utility-skills",
     "bmad-labs-skills",
-    "bmad-module-template",
     "bmad-manticore",
 )
 _TIER_CORE: tuple[str, ...] = (
@@ -70,8 +65,6 @@ _TIER_CORE: tuple[str, ...] = (
 _TIER_HEAVY: tuple[str, ...] = (
     "bmad-method-test-architecture-enterprise",
     "bmad-module-skill-forge",
-    "bmad-dashboard",
-    "mybmad-dashboard",
 )
 
 _METAPACKAGE = "bmad-suite"
@@ -122,13 +115,6 @@ def _tier_rank(name: str) -> tuple[int, int]:
 
 def _build_order(active: list[str]) -> list[str]:
     return sorted(active, key=_tier_rank)
-
-
-def _host_is_windows() -> bool:
-    return platform.system().lower() == "windows" or sys.platform in {
-        "win32",
-        "cygwin",
-    }
 
 
 def _load_recipe(repo_root: Path, name: str) -> dict[str, Any]:
@@ -307,13 +293,6 @@ def main(argv: list[str] | None = None) -> int:
     manifest = repo_root / Path(*_MANIFEST)
     active = _load_active_members(manifest)
     ordered = _build_order(active)
-
-    if _host_is_windows():
-        ordered = [n for n in ordered if n != "mybmad-dashboard"]
-        print(
-            "note: skipping mybmad-dashboard on Windows (recipe skip: win)",
-            flush=True,
-        )
 
     plan: list[str] = list(ordered)
     if not args.members_only:

@@ -138,7 +138,8 @@ class TestSeededCondaForgeYml:
         seeded = self._seed(load_module, tmp_path, text)
         assert seeded["bot"]["inspection"] == inspection
         assert ("run_deps_from_wheel" in seeded["bot"]) is wheel
-        assert ("build_platform" in seeded) is arm
+        assert ("provider" in seeded) is arm
+        assert "build_platform" not in seeded
         assert "noarch_platforms" not in seeded
 
     @pytest.mark.parametrize(
