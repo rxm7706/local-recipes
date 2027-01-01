@@ -14,7 +14,7 @@ skills = sorted(entry.name for entry in SOURCE.iterdir() if entry.is_dir())
 
 def run(command: str, cwd: str) -> str:
     # A shell finds the command as a script on unix and as a .bat on Windows.
-    done = subprocess.run(command, shell=True, cwd=cwd, capture_output=True, text=True)
+    done = subprocess.run(command, shell=True, cwd=cwd, capture_output=True, text=True, check=False)
     assert done.returncode == 0, (command, done.stdout, done.stderr)
     return done.stdout
 
@@ -32,7 +32,10 @@ assert manifest["plugins"]
 with tempfile.TemporaryDirectory() as project:
     assert "usage" in run("bmad-manticore-install --help", project).lower()
     # With no folder named it lays them for Claude Code.
-    for folder, command in ((".claude", "bmad-manticore-install"), (".agents", "bmad-manticore-install .agents/skills")):
+    for folder, command in (
+        (".claude", "bmad-manticore-install"),
+        (".agents", "bmad-manticore-install .agents/skills"),
+    ):
         for _ in range(2):
             assert f"Installed {len(skills)} skill(s)" in run(command, project)
             for name in skills:

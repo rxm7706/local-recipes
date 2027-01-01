@@ -41,12 +41,17 @@ jobs:
       run:
         shell: bash
     steps:
-      # The planning store holds paths longer than Windows' 260-character limit.
-      - name: Allow long paths in git
+      # The repository holds paths Windows cannot write: some past its 260-character limit, and some with a colon. Only
+      # recipes/ is written here, and git is told not to refuse the other names it reads.
+      - name: Let git read the repository on Windows
         if: runner.os == 'Windows'
-        run: git config --system core.longpaths true
+        run: |
+          git config --system core.longpaths true
+          git config --system core.protectNTFS false
 
       - uses: actions/checkout@v7
+        with:
+          sparse-checkout: recipes
 
       - uses: prefix-dev/setup-pixi@v0.11.3
         with:

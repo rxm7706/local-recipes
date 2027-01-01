@@ -53,7 +53,13 @@ def run(command: str, cwd: Path, **env: str) -> str:
     """Run a command line as a user would type it, show its output, and return it."""
     print(f"::group::{command}", flush=True)
     done = subprocess.run(
-        command, shell=True, cwd=cwd, env={**os.environ, **env}, stdout=subprocess.PIPE, stderr=subprocess.STDOUT
+        command,
+        shell=True,
+        cwd=cwd,
+        env={**os.environ, **env},
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        check=False,
     )
     said = done.stdout.decode("utf-8", "replace")
     print(said[-6000:].encode("ascii", "replace").decode(), "\n::endgroup::", sep="", flush=True)
