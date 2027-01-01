@@ -277,7 +277,7 @@ def render_key_section(name: str, body: dict, root: dict) -> list[str]:
 def describe_lint(message: dict) -> str:
     """The first paragraph of a lint message's documentation, or its text where that is only a link."""
     text = (message.get("documentation") or "").strip().split("\n\n")[0]
-    if not text or text.startswith("http"):
+    if re.sub(r"<?https?://\S+|\bSee\b|[\s.]", "", text) == "":
         text = (message.get("message") or "").replace("${dollar}", "$")
     text = clean_desc(re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text))
     return text if len(text) <= 220 else text[:217] + "..."

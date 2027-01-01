@@ -68,8 +68,8 @@ only matters if a leg is cross-built or emulated.
 
 **Noarch-recipe interaction**: `noarch_platforms:` declares which legs
 build. A listed subdir that is off by default also needs a `provider:`
-entry (a native leg) or a `build_platform:` entry (`linux_aarch64:
-linux_64` = "run the linux_aarch64 leg on a linux_64 host").
+entry (a native leg, the one to ask for on ARM) or a `build_platform:` entry
+(`linux_ppc64le: linux_64` = "run the linux_ppc64le leg on a linux_64 host").
 `test: native_and_emulated` runs the tests natively and, where there is an
 emulator, for the cross-built target.
 
@@ -433,8 +433,9 @@ bot:
   run_deps_from_wheel: true
 ```
 
-Live exemplar: **apache-superset** (this repo's local mirror at
-`recipes/apache-superset/conda-forge.yml`).
+Live exemplar of the platform list: **apache-superset** (this repo's local mirror at
+`recipes/apache-superset/conda-forge.yml`). That file still cross-builds both ARM
+platforms (read 2027-01-01); do not copy its `build_platform` block.
 
 Note: `error_overlinking` is omitted from Shape 3 because there are no
 native binaries to overlink. Adding it is harmless but a no-op.
@@ -609,9 +610,9 @@ build_platform:
 #   unset / `all`         → every leg's tests (the default)
 #   `native`              → only on native platforms
 #   `native_and_emulated` → native, or with an emulator
-# `native_and_emulated` keeps the tests of the emulated linux legs,
-# which catches subprocess/path bugs that a linux_64-only test would
-# miss. It skips those of the cross-built osx_arm64 leg.
+# `native_and_emulated` keeps the tests of the native ARM legs, which
+# catches subprocess/path bugs that a linux_64-only test would miss.
+# The cross-built linux_ppc64le leg tests only where there is an emulator.
 test: native_and_emulated
 ```
 
@@ -750,9 +751,9 @@ Classification key: **LOAD-BEARING** (does real work) · **REDUNDANT-DEFAULT**
 
 ### Minimal-correct baselines by recipe type
 
-- **Rust+PyO3 / maturin** — `pydantic-core-feedstock` is the canonical minimal file: only `bot.automerge`, `build_platform` (3 arches), `conda_build_tool: rattler-build`, `conda_forge_output_validation`, `conda_install_tool: pixi`, `github.*`, `test: native_and_emulated` — and **no** `provider`, `shellcheck`, `store_build_artifacts`, `error_overlinking`, or `bot.inspection/check_solvable/run_deps_from_wheel`. It still builds aarch64+ppc64le+osx_arm64 because it rides conda-forge-pinning's `arch_rebuild` migration; a recipe **not** in that migration (e.g. `lyric-py`) needs an explicit opt-in: `build_platform: {linux_aarch64: linux_64}` (cross) or `provider: {linux_aarch64: default}` (native).
+- **Rust+PyO3 / maturin** — `pydantic-core-feedstock` is the canonical minimal file: only `bot.automerge`, `build_platform` (3 arches), `conda_build_tool: rattler-build`, `conda_forge_output_validation`, `conda_install_tool: pixi`, `github.*`, `test: native_and_emulated` — and **no** `provider`, `shellcheck`, `store_build_artifacts`, `error_overlinking`, or `bot.inspection/check_solvable/run_deps_from_wheel`. It still builds aarch64+ppc64le+osx_arm64 because it rides conda-forge-pinning's `arch_rebuild` migration; a recipe **not** in that migration (e.g. `lyric-py`) needs an explicit opt-in: `provider: {linux_aarch64: default, osx_arm64: default}`. Do not copy its three-arch `build_platform` into a new recipe (see *Native first*).
 - **noarch:python** — `conda_build_tool: rattler-build` + `conda_install_tool: pixi` + `conda_forge_output_validation: true` + the canonical `bot` block; add `noarch_platforms` **only** with platform-conditional run-deps; no `build_platform`/`provider`/`test`/`error_overlinking`/`shellcheck`.
-- **compiled C/C++ (single-arch)** — add `conda_build.error_overlinking: true` only on a **conda-build** (v0) feedstock; add `build_platform` (cross) or `provider` (native) per arch when expanding; raise `c_stdlib_version` only if glibc>2.17 is genuinely needed (`os_version` picks the image, not the glibc floor).
+- **compiled C/C++ (single-arch)** — add `conda_build.error_overlinking: true` only on a **conda-build** (v0) feedstock; add `provider: default` per ARM arch when expanding, and `build_platform` only for an arch with no runner; raise `c_stdlib_version` only if glibc>2.17 is genuinely needed (`os_version` picks the image, not the glibc floor).
 
 > **Verification flags (not bluffed):** (1) whether `error_overlinking` is honored under rattler-build — strong circumstantial evidence it is **not** (wrong namespace; pydantic-core omits it), but the rattler-build config-mapping code wasn't located. (2) Whether `os_version`/`channel_sources` in a *staged-recipes* per-recipe file are honored at build time — `build_all.py` ignores both, but `build_steps.sh`/docker-image selection wasn't traced; the skill treats `os_version: alma9` as a working staged-recipes opt-in, so it's likely read by the build path (not the matrix). (3) There is **no top-level `channels:` key** — extra build channels go in the recipe's `conda_build_config.yaml` `channel_sources`, and `channel_targets` belongs there too; `channel_priority` is a real `conda-forge.yml` key.
 

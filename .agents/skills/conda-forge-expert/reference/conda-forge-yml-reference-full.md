@@ -646,7 +646,7 @@ and only where the fourth column says yes.
 | `InvalidPackageName` | R-014 | lint | no | The recipe `name` can only contain certain characters: |
 | `MissingVersion` | R-015 | lint | no | The package `version` field is required. |
 | `InvalidVersion` | R-016 | lint | no | The package `version` field must be a valid version string. |
-| `PinnedNumpy` | R-017 | lint | no | See <https://conda-forge.org/docs/maintainer/knowledge_base.html#linking-numpy> |
+| `PinnedNumpy` | R-017 | lint | no | Using pinned numpy packages is a deprecated pattern. Consider using the method outlined conda-forge.org > Docs > Maintainer Documentation > Knowledge Base > Building Against NumPy. |
 | `UnexpectedSubsection` | R-018 | lint | no | This check ensures that the passed recipe conforms to the expected recipe v0 schema. |
 | `SourceHash` | R-019 | lint | no | All recipe source URLs must have a hash checksum for integrity checks. |
 | `NoarchValue` | R-020 | lint | no | The `build.noarch` field can only take `python` or `generic` as a value. Recipe v1 also accepts a jinja expression that renders to an empty value, none, "null" or "~" to leave `noarch` unset." |
@@ -660,8 +660,8 @@ and only where the fourth column says yes.
 | `CompiledWheelsNotAllowed` | R-028 | lint | yes | Python wheels are often discouraged as package sources. This is especially the case for compiled wheels, which are forbidden. |
 | `PureWheelsNotAllowed` | R-029 | lint | yes | Python wheels are often discouraged as package sources. This is also the case for pure Python wheels when building non-noarch packages. |
 | `PureWheelsNotAllowedNoarch` | R-030 | hint | yes | Python wheels are often discouraged as package sources. However, pure Python wheels may be used as a source for noarch Python packages, although sdists are preferred. |
-| `RustLicenses` | R-031 | lint | no | <https://conda-forge.org/docs/maintainer/adding_pkgs/#rust> |
-| `GoLicenses` | R-032 | lint | no | <https://conda-forge.org/docs/maintainer/adding_pkgs/#go> |
+| `RustLicenses` | R-031 | lint | no | Rust packages must include the licenses of the Rust dependencies. For more info, visit: https://conda-forge.org/docs/maintainer/adding_pkgs/#rust |
+| `GoLicenses` | R-032 | lint | no | Go packages must include the licenses of the Go dependencies. For more info, visit: https://conda-forge.org/docs/maintainer/adding_pkgs/#go |
 | `StdlibJinja` | R-033 | lint | yes | This recipe is using a compiler, which now requires adding a build dependence on `${{ stdlib("c") }}` as well. Note that this rule applies to each output of the recipe using a compiler. For further details, please see... |
 | `StdlibSysroot` | R-034 | lint | yes | You're setting a requirement on sysroot_linux-<arch> directly; this should now be done by adding a build dependence on `${{ stdlib("c") }}`, and overriding `c_stdlib_version` in `recipe/conda_build_config.yaml` for th... |
 | `StdlibMacos` | R-035 | lint | yes | You're setting a constraint on the `__osx` virtual package directly; this should now be done by adding a build dependence on `${{ stdlib("c") }}`, and overriding `c_stdlib_version` in `recipe/conda_build_config.yaml` ... |

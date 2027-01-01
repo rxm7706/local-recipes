@@ -92,7 +92,9 @@ def _messages() -> dict:
             {"name": "NoarchPythonTestLatest", "identifier": "R1-004", "kind": "lint", "skippable": True,
              "deprecated_in": "", "documentation": "Cover both ends | of the range.\n\nMore text.", "message": "m"},
             {"name": "RustLicenses", "identifier": "R-031", "kind": "lint", "skippable": False,
-             "deprecated_in": "", "documentation": "https://conda-forge.org/docs/", "message": "Bundle the licenses."},
+             "deprecated_in": "", "documentation": "<https://conda-forge.org/docs/>", "message": "Bundle the licenses."},
+            {"name": "PinnedNumpy", "identifier": "R-017", "kind": "hint", "skippable": False,
+             "deprecated_in": "2026.1", "documentation": "See <https://conda-forge.org/docs/>", "message": "Use pinning."},
         ],
     }
 
@@ -147,6 +149,8 @@ def test_the_page_lists_every_key_of_the_bot_block(generator, monkeypatch, sourc
 
     section = _section(doc, "### `bot`")
     assert [key for key in bot["properties"] if f"| `{key}` |" not in section] == []
+    assert "| `check_solvable` | `boolean` \\| `null` | `true` |" in section
+    assert '| `inspection` | `BotConfigInspectionChoice` \\| `null` | `"hint"` |' in section
     # The keys below `version_updates`, and each value a choice allows, are in the definitions.
     updates = _section(doc, "### `BotConfigVersionUpdates`")
     assert [key for key in bot["$defs"]["BotConfigVersionUpdates"]["properties"] if f"| `{key}` |" not in updates] == []
@@ -161,6 +165,7 @@ def test_the_page_says_which_lint_messages_linter_skip_takes(generator, monkeypa
     assert "[Lint messages](#lint-messages)" in _section(doc, "### `linter`")
     rows = [line for line in _section(doc, "## Lint messages").splitlines() if line.startswith("| `")]
     assert rows == [
+        "| `PinnedNumpy` | R-017 | hint (retired in 2026.1) | no | Use pinning. |",
         "| `RustLicenses` | R-031 | lint | no | Bundle the licenses. |",
         "| `NoarchPythonTestLatest` | R1-004 | lint | yes | Cover both ends \\| of the range. |",
     ]
@@ -188,3 +193,16 @@ def test_the_committed_page_names_every_key_of_the_bot_block(generator):
     section = _section(doc, "### `bot`")
 
     assert [key for key in json.loads(_BOT_SCHEMA.read_text())["properties"] if f"| `{key}` |" not in section] == []
+
+
+def test_the_committed_page_has_a_row_for_every_name_linter_skip_takes(generator):
+    """The page carries conda-smithy's own list of those names, in the definition `Lints`."""
+    doc = (generator.REFERENCE_DIR / generator.SCHEMAS["conda-forge"]["out_name"]).read_text()
+    allowed = next(line for line in _section(doc, "### `Lints`").splitlines() if "Allowed values" in line)
+    table = _section(doc, "## Lint messages")
+    rows = [[cell.strip() for cell in line.split(" | ")] for line in table.splitlines() if line.startswith("| `")]
+
+    assert {row[0].strip("| `") for row in rows if row[3] == "yes"} == set(re.findall(r'`"(\w+)"`', allowed))
+    assert f"The {len(rows)} messages" in table
+    assert {row[2] for row in rows} == {"lint", "hint"}
+    assert [row[0] for row in rows if row[4].startswith(("http", "<http", "See <http"))] == []
