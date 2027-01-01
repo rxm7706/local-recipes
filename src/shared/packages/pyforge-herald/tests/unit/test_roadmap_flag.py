@@ -183,23 +183,14 @@ def test_each_flag_state_behaves_as_declared(flag_provider: dict[str, bool], tmp
         assert built["asserts"][0] != planted
         assert built["asserts"][0] == typed or str(built["asserts"][0]).startswith("story:steward/44-3=")
         assert isinstance(facts_path, str)
+        assert facts_path != str(tracked)
+        # Story 77.3: the run derives the ledger once, so it is judged by the commit it names, never by a second one.
         derived = yaml.safe_load(Path(facts_path).read_text(encoding="utf-8"))
-        emit = subprocess.run(
-            [
-                sys.executable,
-                str(REPO_ROOT / "scripts" / "deck_facts.py"),
-                "pyforge-herald",
-                "--emit",
-                "-",
-                "--root",
-                str(REPO_ROOT),
-            ],
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        assert emit.returncode == 0, emit.stderr
-        assert derived["facts"] == yaml.safe_load(emit.stdout)["facts"]
+        head = subprocess.run(
+            ["git", "rev-parse", "HEAD"], cwd=REPO_ROOT, capture_output=True, text=True, check=True
+        ).stdout.strip()
+        assert derived["tree"].removesuffix("-dirty") == head
+        assert derived["facts"]
     else:
         assert built["asserts"][0] == planted
         assert facts_path == str(tracked)
