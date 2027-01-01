@@ -4,6 +4,7 @@
 | `pyforge.steward.gate.prove_rows` | on (permanent) | `prove_rows_gate.py` (CI and `pr-preflight` skip prove-rows when off) | STEWRD-CAP-218 |
 | `pyforge.steward.gate.detectors_sweep` | on (permanent) | `detectors_sweep_gate.py` (CI skips the repo-scope sweep when off) | STEWRD-CAP-218 |
 | `pyforge.steward.gate.pre_push` | on (permanent) | `pre_push_gate.py` (the pre-push hook honors `PYFORGE_PREFLIGHT`; off runs as before) | STEWRD-CAP-218 |
+| `pyforge.steward.lane_cache` | on (permanent) | `preflight.py` (after a red run on an unchanged tree, rerun only the lanes that were not green; off runs every selected lane) | STEWRD-CAP-218 |
 | `GITHUB_BASE_REF` | `prove_rows_gate.py`, `detectors_sweep_gate.py`, `pre_push_gate.py` | On a CI pull request, the base branch whose `origin/<ref>` flags tree the prove-rows, detectors-sweep and pre-push switches are read from when `GITHUB_BASE_SHA` is absent. | STEWRD-CAP-218 |
 | `GITHUB_BASE_SHA` | `prove_rows_gate.py`, `detectors_sweep_gate.py`, `pre_push_gate.py` | On a CI pull request, the base commit whose flags tree the prove-rows, detectors-sweep and pre-push switches are read from. | STEWRD-CAP-218 |
 | `GITHUB_EVENT_NAME` | `prove_rows_gate.py`, `detectors_sweep_gate.py`, `pre_push_gate.py` | `pull_request` makes the prove-rows, detectors-sweep and pre-push switches read the pull request's base; otherwise they read `origin/main`. | STEWRD-CAP-218 |

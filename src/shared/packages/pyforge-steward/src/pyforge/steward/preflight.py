@@ -78,6 +78,9 @@ SCOPE_FLAG_KEY = "pyforge.steward.preflight_ci_arbitrates"
 #: they will use (an xdist lane takes a share of the free cores at admission); OFF, declaration order and the static
 #: per-lane share of Story 71.6. A kill switch: on everywhere.
 CRITICAL_PATH_FLAG_KEY = "pyforge.steward.preflight_critical_path"
+#: Story 248.1 (STEWRD-CAP-218): ON, a repeated red run on an unchanged tree reruns only the lanes that
+#: were not green. OFF, every selected lane runs. Permanent; fallback is every selected lane.
+LANE_CACHE_FLAG_KEY = "pyforge.steward.lane_cache"
 #: Story 117.3: what a lane with no journal history weighs to the scheduler, in seconds, and how many of its last
 #: green runs feed its expected seconds.
 UNKNOWN_LANE_SECONDS = 30.0
@@ -679,6 +682,69 @@ def reusable_run(
     return found if age is not None and -60.0 <= age <= REUSE_MAX_AGE_SECONDS else None
 
 
+def cached_ok_lanes(
+    journal_path: Path,
+    state: TreeState | None,
+    lanes: Sequence[Lane],
+    *,
+    stands_for: Mapping[LaneKey, LaneKey] | None = None,
+    now: datetime | None = None,
+) -> tuple[dict[str, Any] | None, dict[LaneKey, LaneResult]]:
+    """Green lanes of the newest non-ok run of this state, which a repeated red run may skip (Story 248.1).
+
+    A lane is skipped only when that run recorded it with status ``ok`` (or a stand-in lane did) and the run
+    recorded the same clean :class:`TreeState` and ended no more than :data:`REUSE_MAX_AGE_SECONDS` ago. A lane
+    whose last status was not ``ok`` is never skipped. A green last run is left to :func:`reusable_run`. When
+    every selected lane would be skipped, nothing is skipped: a non-ok run is never treated as a whole-run reuse.
+    """
+    empty: dict[LaneKey, LaneResult] = {}
+    if state is None or not state.clean or not journal_path.is_file():
+        return None, empty
+    found: dict[str, Any] | None = None
+    for line in journal_path.read_text(encoding="utf-8").splitlines():
+        stripped = line.strip()
+        if not stripped:
+            continue
+        try:
+            record = json.loads(stripped)
+        except json.JSONDecodeError:
+            continue
+        if not isinstance(record, dict) or "lanes" not in record or record.get("tree") != state.to_journal():
+            continue
+        found = record
+    if found is None or found.get("verdict") == "ok":
+        return None, empty
+    age = _finished_seconds_ago(found, now or datetime.now(tz=UTC))
+    if age is None or not (-60.0 <= age <= REUSE_MAX_AGE_SECONDS):
+        return None, empty
+    status_of: dict[LaneKey, str] = {}
+    for lane in found.get("lanes") or []:
+        if not isinstance(lane, dict):
+            continue
+        status_of[(str(lane.get("task")), str(lane.get("environment")))] = str(lane.get("status"))
+    green = {key for key, status in status_of.items() if status == "ok"}
+    stand_ins = dict(stands_for or {})
+    keep: dict[LaneKey, LaneResult] = {}
+    for lane in lanes:
+        key = _lane_key(lane)
+        own = status_of.get(key)
+        if own is not None and own != "ok":
+            continue
+        if key in green or stand_ins.get(key) in green:
+            keep[key] = LaneResult(
+                lane.task,
+                lane.environment,
+                0.0,
+                0,
+                "ok",
+                0.0,
+                {"cached": True, "cached_from": found.get("run_id")},
+            )
+    if not keep or len(keep) == len(lanes):
+        return None, empty
+    return found, keep
+
+
 def _differing_inputs(earlier: object, now_inputs: Mapping[str, str]) -> dict[str, dict[str, str]] | None:
     """Each digest input whose hash is not the same in the two runs, by name; ``None`` when the earlier run named none."""
     if not isinstance(earlier, dict):
@@ -763,6 +829,14 @@ def _reuse_miss_note(miss: Mapping[str, Any]) -> str:
         f"preflight: run {miss.get('against_run_id')} of {miss.get('against_started_at')} was green on this commit "
         f"and base under another environment, so it is not reused: {cause}."
     )
+
+
+def lane_cache_enabled() -> bool:
+    """True when ``pyforge.steward.lane_cache`` is on. An unreadable tree falls back to every selected lane."""
+    try:
+        return read_boolean(LANE_CACHE_FLAG_KEY, default=True)
+    except FlagConfigError:
+        return False
 
 
 def _critical_path_flag_on() -> bool:
@@ -2292,6 +2366,23 @@ def run_preflight(
         if reuse_miss_record is not None:
             print(_reuse_miss_note(reuse_miss_record), file=sys.stderr)
 
+    cached_from: dict[str, Any] | None = None
+    cached_results: dict[LaneKey, LaneResult] = {}
+    if reuse and lanes and lane_cache_enabled():
+        stands_for_cache = {
+            _lane_key(lane): (FAST_CORE_REPLACES, lane.environment) for lane in (cut.fast_core if cut else ())
+        }
+        cached_from, cached_results = cached_ok_lanes(
+            repo_root / JOURNAL_RELATIVE, state_at_start, lanes, stands_for=stands_for_cache
+        )
+        if cached_results and cached_from is not None:
+            skipped = ", ".join(sorted(lane_label(task, env) for task, env in cached_results))
+            print(
+                f"preflight: run {cached_from.get('run_id')} of this unchanged tree was not green; "
+                f"rerunning only the lanes that were not green. Skipping {skipped}.",
+                file=sys.stderr,
+            )
+
     cores = logical_cores if logical_cores is not None else _logical_core_count()
     worker_count = jobs if jobs is not None else cores
     critical = critical_path if critical_path is not None else _critical_path_flag_on()
@@ -2481,6 +2572,11 @@ def run_preflight(
     results_by_key: dict[LaneKey, LaneResult] = {}
     pending: dict[LaneKey, Lane] = {_lane_key(lane): lane for lane in lanes}
     completed: dict[LaneKey, LaneResult] = {}
+    for key, result in cached_results.items():
+        if key in pending:
+            completed[key] = result
+            results_by_key[key] = result
+            del pending[key]
     weights: dict[LaneKey, int] = {}  # Story 117.3: cores each in-flight lane holds (1, or its xdist share)
     # Story 105.1: the declared turns of the docs-site lanes, which they trade among themselves (_next_lane).
     docs_turns = [index for index, lane in enumerate(lanes) if lane.task in DOCS_SITE_TASKS]
