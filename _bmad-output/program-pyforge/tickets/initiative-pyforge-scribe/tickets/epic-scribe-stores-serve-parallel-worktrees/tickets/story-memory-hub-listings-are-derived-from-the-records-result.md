@@ -1,7 +1,7 @@
 ---
 title: "memory hub listings are derived from the records"
 ticket: 1
-status: in-progress
+status: built
 interactive: false
 review: none
 baseline_revision: "f40164b45d1f29d245d720384b52928f874c2b27"
@@ -21,11 +21,11 @@ Independent review is a later session. Full `pr-preflight` was not run.
 | flag states | `src/platform/config/flags.json:2103`; overlays `flag-overlays.json:141`, `:282`, `:423` | `pixi run --frozen -e pyforge-scribe python -m pytest src/shared/packages/pyforge-scribe/tests/unit/test_bmad_estate_flag.py` | exit 0; on and off |
 | two-state test file | `src/shared/packages/pyforge-scribe/tests/unit/test_bmad_estate_flag.py` names `pyforge.scribe.gate.bmad_estate` with `flag_states` | same file | exit 0 |
 | SKF block | `AGENTS.md` unchanged | `git diff -- AGENTS.md` | empty |
-| station suites | scribe package and live-tree halves | `pixi run --frozen -e pyforge-scribe pyforge-scribe-test` then `pyforge-scribe-live-test` | exit 0, exit 0 |
+| station suites | scribe package and live-tree halves after the ruff reflow of `models.py` | `pixi run --frozen -e pyforge-scribe pyforge-scribe-test` then `pyforge-scribe-live-test` | exit 0, exit 0 |
 | steward trigger map | new test files | `pixi run --frozen -e pyforge-steward python -m pytest src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py -q` | exit 0 |
 | core flags | `src/shared/packages/pyforge-core/tests/unit/test_flags.py:230` | `pixi run --frozen -e pyforge-core python -m pytest src/shared/packages/pyforge-core/tests/unit/test_flags.py -q` | exit 0 |
 | platform CI | `src/platform/tests/test_openfeature_file_flags.py:1331` | `pixi run --frozen -e pyforge-guild platform-ci-local -- --test` | exit 0 |
-| detectors-ci | repo-scope detectors | `pixi run --frozen -e pyforge-guild detectors-ci` | exit 0 |
+| detectors-ci | repo-scope detectors after commit `751c6cd58` | `pixi run --frozen -e pyforge-guild detectors-ci` | exit 0 |
 
 Ruling: existing records have no `hub:` field, so `record_hubs` maps them from the hub files that still list them; a new capture writes `hub:`. Cost if wrong: a record listed on two hub files stays doubly assigned until it gains `hub:`.
 
