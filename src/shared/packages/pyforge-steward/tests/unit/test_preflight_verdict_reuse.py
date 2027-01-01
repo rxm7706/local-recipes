@@ -178,7 +178,9 @@ def test_a_red_run_is_never_reused(repo: Path) -> None:
     assert _run(repo, runs, keep_going=True) == preflight.EXIT_LANE_RED
     runs.red = set()
     assert _run(repo, runs) == preflight.EXIT_OK
-    assert len(runs.started) == 4
+    assert runs.started.count("alpha") == 1 and runs.started.count("beta") == 2, (
+        "a red run is never reused whole; the green lane may be skipped, the red lane reruns"
+    )
 
 
 def test_a_run_that_did_not_pass_every_selected_lane_is_not_enough(repo: Path) -> None:
@@ -312,9 +314,9 @@ def test_a_later_red_run_of_the_same_state_takes_the_green_back(repo: Path) -> N
     runs.red = set()
     started = len(runs.started)
     assert _run(repo, runs) == preflight.EXIT_OK
-    assert len(runs.started) == started + 2, "the newest word on this state was red, so the lanes run"
+    assert len(runs.started) == started + 1, "the newest word on this state was red, so the red lane reruns"
     assert _run(repo, runs) == preflight.EXIT_OK
-    assert len(runs.started) == started + 2, "and that green run is reused again"
+    assert len(runs.started) == started + 1, "and that green run is reused again"
 
 
 def test_a_green_run_older_than_the_limit_is_not_reused(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:

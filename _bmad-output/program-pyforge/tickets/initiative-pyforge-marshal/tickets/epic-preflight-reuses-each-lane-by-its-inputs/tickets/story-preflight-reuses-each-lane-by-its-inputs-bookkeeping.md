@@ -1,0 +1,2 @@
+- (event) Surface reconcile 2027-01-01 (pyforge-core): steward Story 248.1 names its paths. Paths: src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py src/shared/packages/pyforge-core/tests/unit/test_flags.py
+- (event) Surface reconcile 2027-01-01 (pyforge-marshal): steward Story 248.1 names its paths. Paths: src/shared/packages/pyforge-core/tests/unit/test_flags.py

@@ -1846,8 +1846,8 @@ after = [{ epic = 242, needs = "parallel preflights" }, { epic = 243, needs = "t
 [[epic]]
 id = 248
 slug = "epic-preflight-reuses-each-lane-by-its-inputs"
-title = "Preflight reruns only the lanes that were not green (STEWRD-CAP-218)"
-description = "After a red run on an unchanged tree, pr-preflight reruns only the lanes that were not green."
+title = "Preflight reruns only the lanes that were not green, with optional producer refresh (STEWRD-CAP-218)"
+description = "After a red run on an unchanged tree, pr-preflight reruns only the lanes that were not green. Producer refresh ships off behind pyforge.steward.lane_cache_producers."
 covers = ["STEWRD-CAP-218"]
 after = []
 

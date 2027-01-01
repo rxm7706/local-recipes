@@ -45,7 +45,7 @@ import uuid
 from collections.abc import Callable, Mapping, Sequence
 from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
 from dataclasses import asdict, dataclass, field, replace
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -78,6 +78,17 @@ SCOPE_FLAG_KEY = "pyforge.steward.preflight_ci_arbitrates"
 #: they will use (an xdist lane takes a share of the free cores at admission); OFF, declaration order and the static
 #: per-lane share of Story 71.6. A kill switch: on everywhere.
 CRITICAL_PATH_FLAG_KEY = "pyforge.steward.preflight_critical_path"
+#: Story 248.1 (STEWRD-CAP-218): ON, a repeated red run on an unchanged tree reruns only the lanes that
+#: were not green. OFF, every selected lane runs. Permanent; fallback is every selected lane.
+LANE_CACHE_FLAG_KEY = "pyforge.steward.lane_cache"
+#: Story 248.1 (STEWRD-CAP-218): ON (with the lane cache on), a repeated red run also reruns each green
+#: selected producer a not-green selected lane depends on, walking the lane graph's depends-on edges
+#: (producers of producers that themselves rerun included). OFF (the shipped default), a green producer is
+#: skipped like any other green lane. Permanent; fallback is to skip a green producer.
+LANE_CACHE_PRODUCERS_FLAG_KEY = "pyforge.steward.lane_cache_producers"
+#: Story 248.1 (F4): the lane whose report the preflight receipt reads by run id. It is never lane-cached, so its
+#: report always lives under the run that executed it (``preflight_receipt._prove_rows_counts``).
+PROVE_ROWS_TASK = "preflight-prove-rows"
 #: Story 117.3: what a lane with no journal history weighs to the scheduler, in seconds, and how many of its last
 #: green runs feed its expected seconds.
 UNKNOWN_LANE_SECONDS = 30.0
@@ -327,6 +338,8 @@ def lane_medians(journal_path: Path, *, last_n: int = LANE_MEDIAN_RUNS) -> dict[
         for lane in run.get("lanes") or []:
             if not isinstance(lane, dict) or lane.get("status") != "ok":
                 continue
+            if lane.get("cached"):  # Story 248.1 (F6): a cached row's 0.0 s is not a measured run of the lane
+                continue
             key = (str(lane.get("task")), str(lane.get("environment")))
             values = samples.setdefault(key, [])
             if len(values) < last_n:
@@ -361,6 +374,8 @@ def lane_work_medians(journal_path: Path, *, last_n: int = LANE_MEDIAN_RUNS) -> 
     for run in reversed(runs):
         for lane in run.get("lanes") or []:
             if not isinstance(lane, dict) or lane.get("status") != "ok":
+                continue
+            if lane.get("cached"):  # Story 248.1 (F6): a cached row did no work in this run
                 continue
             cpu = lane.get("cpu_seconds")
             workers = lane.get("xdist_workers")
@@ -630,6 +645,46 @@ def _finished_seconds_ago(record: Mapping[str, Any], now: datetime) -> float | N
     return (now - started).total_seconds() - total
 
 
+def _run_finished_at(record: Mapping[str, Any]) -> str | None:
+    """When a journaled run ended (``started_at`` + ``total_seconds``), as ISO, for a cached lane's ``executed_at``."""
+    try:
+        started = datetime.fromisoformat(str(record.get("started_at")))
+        total = float(record.get("total_seconds", 0.0))
+    except TypeError, ValueError:
+        return None
+    if started.tzinfo is None:
+        return None
+    return (started + timedelta(seconds=total)).isoformat()
+
+
+def _ok_lane_rows(record: Mapping[str, Any]) -> dict[LaneKey, dict[str, Any]]:
+    """The ``ok`` lane rows of a run record, keyed by ``(task, environment)``."""
+    rows: dict[LaneKey, dict[str, Any]] = {}
+    for lane in record.get("lanes") or []:
+        if isinstance(lane, dict) and lane.get("status") == "ok":
+            rows[(str(lane.get("task")), str(lane.get("environment")))] = lane
+    return rows
+
+
+def _lane_executed_seconds_ago(row: Mapping[str, Any], record: Mapping[str, Any], now: datetime) -> float | None:
+    """How long ago the lane ``row`` really executed (Story 248.1, F3).
+
+    A cached row (``executed_at``) carries the finish time of the run that executed the lane, propagated across a
+    chain of partial reruns so the clock never refreshes; a row with no ``executed_at`` executed in ``record``
+    itself, so its age is the run's. ``None`` when neither time can be read.
+    """
+    executed_at = row.get("executed_at")
+    if isinstance(executed_at, str):
+        try:
+            when = datetime.fromisoformat(executed_at)
+        except ValueError:
+            return None
+        if when.tzinfo is None:
+            return None
+        return (now - when).total_seconds()
+    return _finished_seconds_ago(record, now)
+
+
 def reusable_run(
     journal_path: Path,
     state: TreeState | None,
@@ -675,8 +730,151 @@ def reusable_run(
             found = record
     if found is None:
         return None
-    age = _finished_seconds_ago(found, now or datetime.now(tz=UTC))
-    return found if age is not None and -60.0 <= age <= REUSE_MAX_AGE_SECONDS else None
+    # Story 248.1 (F3): each covering lane must have executed within the window, measured from when the lane really
+    # ran. A non-cached lane's age is the run's; a cached lane carries its own ``executed_at``, so a whole-run reuse
+    # of a partial rerun never treats a lane executed over the window ago as fresh.
+    now_dt = now or datetime.now(tz=UTC)
+    rows = _ok_lane_rows(found)
+    for key in wanted:
+        stand = stand_ins.get(key)
+        row = rows.get(key) or (rows.get(stand) if stand is not None else None)
+        if row is None:
+            return None
+        age = _lane_executed_seconds_ago(row, found, now_dt)
+        if age is None or not (-60.0 <= age <= REUSE_MAX_AGE_SECONDS):
+            return None
+    return found
+
+
+def cached_ok_lanes(
+    journal_path: Path,
+    state: TreeState | None,
+    lanes: Sequence[Lane],
+    *,
+    stands_for: Mapping[LaneKey, LaneKey] | None = None,
+    now: datetime | None = None,
+    rerun_producers: bool = False,
+) -> tuple[dict[str, Any] | None, dict[LaneKey, LaneResult]]:
+    """Green lanes a repeated red run may skip, from the newest *judged* run of this state (Story 248.1).
+
+    The cache source is the newest judged run in the journal (a run record or a ``reuse`` record; not an
+    ``install`` record). It is this run's source only when it recorded the same clean :class:`TreeState`, carried
+    lanes and was not itself green: a newer judged run on another tree, or a null tree, means every selected lane
+    runs (F1). A lane is skipped only when that source run recorded it with status ``ok`` (or a stand-in lane did),
+    its real execution was no more than :data:`REUSE_MAX_AGE_SECONDS` ago (measured from the run that executed it,
+    not from a chain of partial reruns; F3), and it is not :data:`PROVE_ROWS_TASK`, whose receipt report must stay
+    under the run that executed it (F4). A lane whose own last status was not ``ok`` is never skipped. A green last
+    run is left to :func:`reusable_run`. When every selected lane would be skipped, nothing is skipped: a non-ok
+    run is never treated as a whole-run reuse.
+
+    ``rerun_producers`` is ``pyforge.steward.lane_cache_producers``: on, each green selected producer a rerunning
+    selected lane depends on is pulled back into the run (:func:`_drop_reran_producers`), so a consumer never reads a
+    skipped producer's stale output; off (the shipped default), a green producer is skipped like any other green lane.
+    """
+    empty: dict[LaneKey, LaneResult] = {}
+    if state is None or not state.clean or not journal_path.is_file():
+        return None, empty
+    now_dt = now or datetime.now(tz=UTC)
+    # Story 248.1 (F1): only the newest *judged* run in the journal may be the cache source. A judged run is one
+    # that reached a verdict on a tree (a run record or a ``reuse`` record; not an ``install`` record). If the
+    # newest judged run recorded another tree, or a null tree (a dirty tree, or one that moved while it ran), or was
+    # itself green, this run is not its repeat: every selected lane runs.
+    records: list[dict[str, Any]] = []
+    for line in journal_path.read_text(encoding="utf-8").splitlines():
+        stripped = line.strip()
+        if not stripped:
+            continue
+        try:
+            record = json.loads(stripped)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(record, dict):
+            records.append(record)
+    found_index: int | None = None
+    for index, record in enumerate(records):
+        if "verdict" in record and "tree" in record:
+            found_index = index
+    if found_index is None:
+        return None, empty
+    found = records[found_index]
+    if found.get("tree") != state.to_journal() or "lanes" not in found or found.get("verdict") == "ok":
+        return None, empty
+    # Story 248.1 (G1): a run writes an ``ok`` install record (``phase: install``) before any lane starts, and only
+    # SIGINT journals a run record on the way out (:2913-2944); SIGTERM, SIGHUP and SIGKILL leave none. An ``ok`` install
+    # newer than the cache source whose ``run_id`` has no run record (one carrying ``lanes``) is a run that started
+    # its lanes — rewriting artifacts, perhaps on another tree that then reset — and died before it journaled a
+    # verdict. Its lanes are invisible, so the cache source is no longer the newest word on this tree: every selected
+    # lane runs. A red install (:2640-2655) started no lane and needs no such rule.
+    ran_run_ids = {str(record.get("run_id")) for record in records if "lanes" in record}
+    for record in records[found_index + 1 :]:
+        if (
+            record.get("phase") == "install"
+            and record.get("verdict") == "ok"
+            and str(record.get("run_id")) not in ran_run_ids
+        ):
+            return None, empty
+    rows = _ok_lane_rows(found)
+    status_of: dict[LaneKey, str] = {}
+    for lane in found.get("lanes") or []:
+        if isinstance(lane, dict):
+            status_of[(str(lane.get("task")), str(lane.get("environment")))] = str(lane.get("status"))
+    stand_ins = dict(stands_for or {})
+    keep: dict[LaneKey, LaneResult] = {}
+    for lane in lanes:
+        key = _lane_key(lane)
+        if lane.task == PROVE_ROWS_TASK:  # F4: never cache; its receipt report lives under the run that executed it
+            continue
+        own = status_of.get(key)
+        if own is not None and own != "ok":  # F7: a lane whose own last status was not ``ok`` is never skipped
+            continue
+        stand = stand_ins.get(key)
+        src = rows.get(key) or (rows.get(stand) if stand is not None else None)
+        if src is None:
+            continue
+        age = _lane_executed_seconds_ago(src, found, now_dt)
+        if age is None or not (-60.0 <= age <= REUSE_MAX_AGE_SECONDS):  # F3: a stale execution reruns
+            continue
+        cached_from = src.get("cached_from") if src.get("cached") else found.get("run_id")
+        executed_at = src.get("executed_at") if src.get("cached") else _run_finished_at(found)
+        keep[key] = LaneResult(
+            lane.task,
+            lane.environment,
+            0.0,
+            0,
+            "ok",
+            0.0,
+            {"cached": True, "cached_from": cached_from, "executed_at": executed_at},
+        )
+    if not keep or len(keep) == len(lanes):
+        return None, empty
+    if rerun_producers:
+        keep = _drop_reran_producers(lanes, keep)
+        if not keep:
+            return None, empty
+    return found, keep
+
+
+def _drop_reran_producers(lanes: Sequence[Lane], keep: dict[LaneKey, LaneResult]) -> dict[LaneKey, LaneResult]:
+    """``keep`` without each green selected producer a rerunning selected lane depends on (Story 248.1).
+
+    With ``pyforge.steward.lane_cache_producers`` on, a lane that reruns (a selected lane not in ``keep``) pulls each
+    green producer it depends on back into the run, walking the preflight lane graph's depends-on edges so a producer
+    of a producer that itself reruns reruns too. ``keep`` holds only selected green lanes, so a depends-on edge to a
+    lane this run did not select is never in it and that producer stays out of the run. The walk traverses only
+    selected lanes and pulls each producer in at most once, so it terminates even on a cyclic graph.
+    """
+    lanes_by_key = {_lane_key(lane): lane for lane in lanes}
+    skipped = dict(keep)
+    worklist = [key for key in lanes_by_key if key not in skipped]  # the selected lanes that already rerun
+    while worklist:
+        lane = lanes_by_key.get(worklist.pop())
+        if lane is None:
+            continue
+        for dep_key in lane.depends_on:
+            if dep_key in skipped:  # a green selected producer the cache would otherwise skip
+                del skipped[dep_key]
+                worklist.append(dep_key)
+    return skipped
 
 
 def _differing_inputs(earlier: object, now_inputs: Mapping[str, str]) -> dict[str, dict[str, str]] | None:
@@ -763,6 +961,32 @@ def _reuse_miss_note(miss: Mapping[str, Any]) -> str:
         f"preflight: run {miss.get('against_run_id')} of {miss.get('against_started_at')} was green on this commit "
         f"and base under another environment, so it is not reused: {cause}."
     )
+
+
+def lane_cache_enabled() -> bool:
+    """True when ``pyforge.steward.lane_cache`` is on (Story 248.1).
+
+    The ticket's fallback is every selected lane, so this reads ``default=False``: a missing, unreadable or
+    malformed tree, a missing key, or an unknown environment or overlay (:class:`FlagConfigError`) all read OFF,
+    never ON by accident. The shipped key stays default on in ``flags.json``, so normal runs read it on.
+    """
+    try:
+        return read_boolean(LANE_CACHE_FLAG_KEY, default=False)
+    except FlagConfigError:
+        return False
+
+
+def lane_cache_producers_enabled() -> bool:
+    """True when ``pyforge.steward.lane_cache_producers`` is on (Story 248.1).
+
+    Shipped off, so the default retry keeps the ticket's speed: this reads ``default=False``, and a missing,
+    unreadable or malformed tree, a missing key, or an unknown environment or overlay (:class:`FlagConfigError`) all
+    read OFF. The fallback is to skip a green producer as any other green lane.
+    """
+    try:
+        return read_boolean(LANE_CACHE_PRODUCERS_FLAG_KEY, default=False)
+    except FlagConfigError:
+        return False
 
 
 def _critical_path_flag_on() -> bool:
@@ -2292,6 +2516,27 @@ def run_preflight(
         if reuse_miss_record is not None:
             print(_reuse_miss_note(reuse_miss_record), file=sys.stderr)
 
+    cached_from: dict[str, Any] | None = None
+    cached_results: dict[LaneKey, LaneResult] = {}
+    if reuse and lanes and lane_cache_enabled():
+        stands_for_cache = {
+            _lane_key(lane): (FAST_CORE_REPLACES, lane.environment) for lane in (cut.fast_core if cut else ())
+        }
+        cached_from, cached_results = cached_ok_lanes(
+            repo_root / JOURNAL_RELATIVE,
+            state_at_start,
+            lanes,
+            stands_for=stands_for_cache,
+            rerun_producers=lane_cache_producers_enabled(),
+        )
+        if cached_results and cached_from is not None:
+            skipped = ", ".join(sorted(lane_label(task, env) for task, env in cached_results))
+            print(
+                f"preflight: run {cached_from.get('run_id')} of this unchanged tree was not green; "
+                f"rerunning every selected lane except those skipped as already green. Skipping {skipped}.",
+                file=sys.stderr,
+            )
+
     cores = logical_cores if logical_cores is not None else _logical_core_count()
     worker_count = jobs if jobs is not None else cores
     critical = critical_path if critical_path is not None else _critical_path_flag_on()
@@ -2481,6 +2726,11 @@ def run_preflight(
     results_by_key: dict[LaneKey, LaneResult] = {}
     pending: dict[LaneKey, Lane] = {_lane_key(lane): lane for lane in lanes}
     completed: dict[LaneKey, LaneResult] = {}
+    for key, result in cached_results.items():
+        if key in pending:
+            completed[key] = result
+            results_by_key[key] = result
+            del pending[key]
     weights: dict[LaneKey, int] = {}  # Story 117.3: cores each in-flight lane holds (1, or its xdist share)
     # Story 105.1: the declared turns of the docs-site lanes, which they trade among themselves (_next_lane).
     docs_turns = [index for index, lane in enumerate(lanes) if lane.task in DOCS_SITE_TASKS]

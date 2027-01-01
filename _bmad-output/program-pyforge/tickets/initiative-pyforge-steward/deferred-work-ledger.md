@@ -11808,3 +11808,15 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: low
   promoted: 2026-12-27
   status: open
+
+### DW-steward-248-1: A rerunning red lane can read stale outputs of a green producer lane the lane cache skipped.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-preflight-reuses-each-lane-by-its-inputs/tickets/story-preflight-reuses-each-lane-by-its-inputs-result.md`
+  summary: A rerunning red lane can read stale outputs of a green producer lane the lane cache skipped.
+  evidence: A rerunning red lane can read stale outputs of a green producer lane the lane cache skipped. In `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py:744` `cached_ok_lanes` skips a producer whose last run was green, so a consumer it reruns (`pages-check` reads `pages-build`'s `docs-site/build/site`; the eight coverage gates in `scripts/coverage_gates_ci.py:672` read `.steward/coverage/*.json` their suites wrote) reads a file no lane in this run regenerated, and the F1 fix does not close it because a task run outside the preflight can rewrite those files with no journal record. The ticket says rerun only the lanes that were not green, so also running every green producer a rerunning lane depends on departs from that literal text and is the operator's ruling (independent review recommended option (a): run the producers). Severity: high
+  location: src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py:744
+  origin: spec-deferred 83b612fbf458 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: high
+  promoted: 2027-01-01 — ingested from a bullet by scripts/deferred_work_intake.py
+  resolution: 2027-01-01 — fixed: Story 248.1 landed the permanent flag `pyforge.steward.lane_cache_producers` (shipped off; operator option B). WHILE it is on (with `pyforge.steward.lane_cache` on), a rerunning not-green selected lane also reruns each green selected producer it depends on, so a consumer never reads a skipped producer's stale output. The walk is `_drop_reran_producers` at src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py:857, wired at src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py:2530 and applied at src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py:850. Test `src/shared/packages/pyforge-steward/tests/unit/test_lane_cache_producers_flag.py::test_run_preflight_reruns_the_green_producer_when_the_flag_is_on` drives the full `run_preflight` entry point and passes with the producer-refresh branch in place, and fails with it reverted (the green producer is skipped); WHILE the flag is off the producer stays skipped (`::test_run_preflight_skips_the_green_producer_when_the_flag_is_off`).
+  status: closed
