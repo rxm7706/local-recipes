@@ -30,8 +30,8 @@ The verdict still FAILs unstamped drift (`chain.py:2244-2255`). This Story does 
 | --- | --- | --- | --- |
 | DOCTOR-CAP-122 stamp | `scripts/detectors.py:444` keeps the verdict row; `scripts/spec_surface_check.py:543-557` skips the write while the flag is on | `src/shared/packages/pyforge-doctor/tests/unit/test_live_spec_surface_stamp_removed.py:54` plants a stamp call, then runs `detectors._doctor_source_row("spec-surface", ...)` | On `b75194f10` the plant test already passed (exit 0, 1 passed in 126.89s): detectors-ci never called the stamp. After the change, the same test plus the two siblings: exit 0, 5 passed |
 | DOCTOR-CAP-122 land | `scripts/spec_surface_check.py:543-557`; landing skip `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py:536-537` | `src/shared/packages/pyforge-doctor/tests/unit/test_live_spec_surface_stamp_removed.py:84` | Red on `b75194f10` before the stamp skip: exit 1, baseline bytes changed, stdout `baseline stamped: ... doctor/foo`. Green after: exit 0 |
-| DOCTOR-CAP-122 flag | same stamp skip; fallback is `read_boolean(..., default=False)` at `narrowed_docs_checks.py:12` | `src/shared/packages/pyforge-doctor/tests/unit/test_live_spec_surface_stamp_removed.py:99`; `test_narrowed_docs_checks_flag.py:19` | Flag-off test already green on `b75194f10` (exit 0): the stamp still writes. After the change: exit 0 |
-| Flag inventory | `src/platform/config/flags.json:1788-1801`; overlays `flag-overlays.json:122`, `:261`, `:400`; contract `contract.md:175` | `pixi run -e pyforge-guild detectors-ci` (`flag_gate_check` pass); core `test_flags.py` | flag-gate exit 0 in the detectors-ci run; core flags 4 passed, exit 0 |
+| DOCTOR-CAP-122 flag | same stamp skip; fallback is `read_boolean(..., default=False)` at `narrowed_docs_checks.py:12` | `src/shared/packages/pyforge-doctor/tests/unit/test_live_spec_surface_stamp_removed.py:99`; `src/shared/packages/pyforge-doctor/tests/unit/test_narrowed_docs_checks_flag.py:19` | Flag-off test already green on `b75194f10` (exit 0): the stamp still writes. After the change: exit 0 |
+| Flag inventory | `src/platform/config/flags.json:1788-1801`; overlays `src/platform/config/flag-overlays.json:122`, `:261`, `:400`; contract `contract.md:175` | `src/shared/packages/pyforge-core/tests/unit/test_flags.py`; `src/shared/packages/pyforge-doctor/tests/unit/test_narrowed_docs_checks_flag.py` | core flags 4 passed, exit 0. The two-state test names the key with `flag_states` |
 | Must not change `_bmad/method/scripts/tickets.py` | no edit | `git diff --name-only -- _bmad/method/scripts/tickets.py` | empty |
 
 ### Red runs
@@ -41,11 +41,11 @@ The verdict still FAILs unstamped drift (`chain.py:2244-2255`). This Story does 
 
 ### Green runs
 
-- The three tests in `test_live_spec_surface_stamp_removed.py` plus `test_narrowed_docs_checks_flag.py`: exit 0, 5 passed.
+- The three tests in `src/shared/packages/pyforge-doctor/tests/unit/test_live_spec_surface_stamp_removed.py` plus `src/shared/packages/pyforge-doctor/tests/unit/test_narrowed_docs_checks_flag.py`: exit 0, 5 passed.
 - `pixi run --frozen -e pyforge-doctor pyforge-doctor-test`: exit 0, 3739 passed.
 - `pixi run --frozen -e pyforge-doctor pyforge-doctor-live-test`: exit 0, 1808 passed then 4 passed.
-- Steward `test_station_tests_trigger_map.py`: exit 0, 72 passed.
-- `pixi run -e pyforge-guild detectors-ci`: exit 1. The only FINDINGS row is `spec-surface` drift on files this Story changed. The lead stamps. This session did not stamp.
+- Steward `src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py`: exit 0, 72 passed.
+- `pixi run -e pyforge-guild detectors-ci` after the first commit: exit 1. FINDINGS: `flag_gate_check` (short test names in this result), `spec-surface` drift, `docs-currency` on `docs/how-to/reconcile-spec-surface.md`. This session does not stamp. The lead stamps and writes the memlog Surface reconcile lines.
 
 ## Review
 
