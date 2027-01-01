@@ -158,8 +158,9 @@ def test_member_without_description_or_urls_emits_no_comment(load_module):
     assert lines == ["    - bmad-loop >=0.11.1"]
 
 
-def test_comments_align_to_one_column_including_selector_nested(load_module):
+def test_comments_align_to_one_column_including_selector_nested(load_module, monkeypatch):
     mod = load_module("bmad_suite_metapackage.py")
+    monkeypatch.setattr(mod, "_PLATFORM_SELECTORS", {"mybmad-dashboard": "linux or osx"})
     lines = mod._format_run_lines([
         _pin(mod, "bmad-loop", "0.11.1", description="Short.", urls=[]),
         _pin(mod, "bmad-method-test-architecture-enterprise", "1.25.0",

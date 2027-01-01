@@ -143,6 +143,8 @@ def _version(root: Path) -> str:
 def mod(load_module, monkeypatch):
     module = load_module(SCRIPT)
     monkeypatch.setattr(module, "_calver_stamp", lambda when=None: STAMP)
+    # No real member sits under a selector since 2027-01-01 (steward Story 249.1); this suite keeps one that does.
+    monkeypatch.setattr(module, "_PLATFORM_SELECTORS", {"mybmad-dashboard": "linux or osx"})
     return module
 
 
