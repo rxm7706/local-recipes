@@ -1,0 +1,1 @@
+- (event) Surface reconcile 2027-01-01 (pyforge-doctor): steward Story 248.1 re-verified how-to and tutorial pages. Paths: docs/how-to/run-and-read-pr-preflight.md docs/how-to/bootstrap-a-machine-with-steward.md docs/tutorials/onboard-a-machine.md docs/how-to/set-up-macos-windows-or-linux.md
