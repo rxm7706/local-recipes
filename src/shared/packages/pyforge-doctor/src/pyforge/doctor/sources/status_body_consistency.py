@@ -1326,7 +1326,9 @@ def gather_open_questions_reconcile(target: Path) -> tuple[Finding, ...]:
         scanned_specs += 1
         try:
             spec_text = spec_md.read_text(encoding="utf-8")
-            memlog_text = memlog.read_text(encoding="utf-8")
+            from pyforge.doctor.memlog_bookkeeping import read_memlog
+
+            memlog_text = read_memlog(memlog)
         except OSError as exc:
             findings.append(
                 Finding(

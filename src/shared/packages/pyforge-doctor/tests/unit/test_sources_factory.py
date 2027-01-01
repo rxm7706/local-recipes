@@ -2069,6 +2069,10 @@ def test_ticket_tree_story_result_plan_and_story_leaf_classify(tmp_path: Path) -
     assert factory.classify(epic_dir / "story-canary-result.md", repo) == "tracked:run-result"
     assert factory.classify(epic_dir / "story-canary.md", repo) == "tracked:ticket"
     assert factory.classify(epic_dir / "story-canary-plan.md", repo) == "tracked:plan"
+    (epic_dir / "story-canary-bookkeeping.md").write_text(
+        "- (event) Surface reconcile 2026-12-31: x\n", encoding="utf-8"
+    )
+    assert factory.classify(epic_dir / "story-canary-bookkeeping.md", repo) == "tracked:spec"
 
 
 def test_ticket_tree_story_result_needs_sibling_to_classify_as_run_result(tmp_path: Path) -> None:

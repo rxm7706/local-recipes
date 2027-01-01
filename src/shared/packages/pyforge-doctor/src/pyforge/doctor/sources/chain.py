@@ -1926,15 +1926,14 @@ def _sha1(path: Path) -> str | None:
 
 
 def _memlog_text(memlog: Path) -> str:
-    """The memlog's raw text, for per-file reconciliation claims (S-13.2) --
-    verbatim from the original (``errors="replace"`` already tolerates
-    non-UTF-8 bytes without raising)."""
-    if not memlog.is_file():
-        return ""
-    try:
-        return memlog.read_text(encoding="utf-8", errors="replace")
-    except OSError:
-        return ""
+    """The memlog's text merged with per-Story bookkeeping files (Story 95.1).
+
+    ``errors="replace"`` already tolerates non-UTF-8 bytes without raising.
+    A missing memlog still returns any per-Story bookkeeping under the initiative.
+    """
+    from pyforge.doctor.memlog_bookkeeping import read_memlog
+
+    return read_memlog(memlog)
 
 
 def _contract_hash(target: Path, s: dict) -> str:
@@ -1943,17 +1942,32 @@ def _contract_hash(target: Path, s: dict) -> str:
     original's own ``contract_hash()``, over the Spec's own lines rather than the whole file, since every Spec of an
     initiative shares that file. ``""`` when the memlog is absent."""
     h = ""
-    if s["memlog"].exists():
+    memlog = s["memlog"]
+    from pyforge.doctor.memlog_bookkeeping import per_story_files, read_memlog
+
+    has_bookkeeping = bool(per_story_files(memlog))
+    if memlog.exists() or has_bookkeeping:
         # PRESENT but unreadable is not the same as ABSENT. Collapsing it to
         # "" (the absent hash) makes the contract hash unconditionally differ
         # from the baseline, so `spec_moved` is always True and every gating
         # `drift` FAIL silently becomes a non-gating `drift-presumed` WARN --
         # the run then reports OK. Raise instead; `_spec_current_state`'s own
         # per-spec try/except turns it into a named unevaluable WARN.
-        try:
-            text = s["memlog"].read_bytes().decode("utf-8", errors="replace")
-        except OSError:
-            text = _unhashable(s["memlog"])
+        if memlog.exists():
+            try:
+                memlog.read_bytes()
+            except OSError:
+                text = _unhashable(memlog)
+                lines = reconcile_lines(text, s["initiative"], s["slug"])
+                h = hashlib.sha1("\n".join(lines).encode("utf-8")).hexdigest()
+                if s["drift"].startswith("sentinel:"):
+                    sentinel = target / s["drift"].split(":", 1)[1].strip()
+                    if sentinel.is_file():
+                        h += "+" + (_sha1(sentinel) or _unhashable(sentinel))
+                    else:
+                        h += "+missing"
+                return h
+        text = read_memlog(memlog)
         lines = reconcile_lines(text, s["initiative"], s["slug"])
         h = hashlib.sha1("\n".join(lines).encode("utf-8")).hexdigest()
     if s["drift"].startswith("sentinel:"):

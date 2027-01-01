@@ -761,6 +761,9 @@ _TREE_WRITER_TOKENS: dict[str, str] = {
     r"^tickets/epic-[a-z0-9-]+/tickets/(?:story|spike|bug)-[a-z0-9-]+-result\.md$": (
         "write `<stem>-result.md` beside it"
     ),
+    r"^tickets/epic-[a-z0-9-]+/tickets/(?:story|spike|bug)-[a-z0-9-]+-bookkeeping\.md$": (
+        "story-<slug>-bookkeeping.md"
+    ),
     r"^tickets/epic-[a-z0-9-]+/tickets/(?:story|spike|bug)-[a-z0-9-]+\.md$": 'LEAF_TYPES = ("story", "spike", "bug")',
     r"^tickets/(epic-[a-z0-9-]+)/\1-retrospective\.md$": "epic-<slug>-retrospective.md",
     r"^archive-v6/.+$": "its walks skip `archive-v6/`",

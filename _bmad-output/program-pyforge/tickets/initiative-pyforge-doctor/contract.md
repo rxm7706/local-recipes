@@ -173,6 +173,7 @@ registered runner (canopy:AD-24).
 | `pyforge.doctor.derived_flag_checks` | `derived_flag_checks.py` | `read_boolean` |
 | `pyforge.doctor.gate_flag_reader` | `gate_flag_reader.py` | `read_boolean` |
 | `pyforge.doctor.narrowed_docs_checks` | `narrowed_docs_checks.py` | `read_boolean` |
+| `pyforge.doctor.parallel_planning` | `parallel_planning.py` | `read_boolean` |
 | `pyforge.steward.derived_registries` | `derived_registries.py` | `read_boolean` |
 
 ## Environment variables
