@@ -9787,7 +9787,7 @@ capabilities:
     ledger: "pyforge-scribe:CAP-53"
     cited_as: ["spec-pyforge-scribe CAP-53", "spec-pyforge-scribe:CAP-53", "pyforge-scribe:CAP-53"]
     handle: "Scribe shall let parallel worktrees use its database, memory records and recall without conflict."
-    marker: "(ready 2026-12-29)"
+    marker: "(ready 2026-12-29; not met: two concurrent scribe live suites still share one scribe_graph database, and recall in a fresh worktree returns no cited result, DW-scribe-73-1-1)"
     provenance: ""
   - id: "KNWPCK-CAP-1"
     spec: "pyforge-knowledge-packs"

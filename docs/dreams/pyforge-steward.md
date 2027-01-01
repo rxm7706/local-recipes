@@ -14157,9 +14157,9 @@ This entry replaces the Wave 3 closeout board as the live resume board. A new se
 | 4b | marshal **146.1** | step 3 | A detector run at `--jobs 4` shows no ticket-store timeout. |
 | 5 | steward Epic **245** | step 4 | Every gate sits behind an on-or-off switch. The session-hook patch is prepared and the operator is asked. |
 
-- **Done:** Waves 0–3. Story 117.59. PR #100. Wave 4 step 1: steward 246.4, scribe 44.13, doctor 98.1, marshal 87.25, steward 117.61, doctor 99.1. Doctor 94.1. Doctor 95.1 landing PR #106. Doctor 95.1 after this PR.
+- **Done:** Waves 0–3. Story 117.59. PR #100. Wave 4 step 1: steward 246.4, scribe 44.13, doctor 98.1, marshal 87.25, steward 117.61, doctor 99.1. Doctor 94.1. Doctor 95.1 landing PR #106. Doctor 95.1 after this PR. Scribe 73.1 landing PR #108. Scribe 73.1 after this PR.
 - **Running:** this PR.
-- **Next:** scribe 73.1.
+- **Next:** steward 248.1.
 - **Blocked:** Epic 245 Stories wait on step 5. The four-at-once repeat waits on an operator time.
 - **Open PRs:** this PR once it is opened.
 

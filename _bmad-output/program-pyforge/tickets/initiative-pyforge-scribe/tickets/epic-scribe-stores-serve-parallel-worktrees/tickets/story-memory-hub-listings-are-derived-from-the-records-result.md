@@ -1,7 +1,7 @@
 ---
 title: "memory hub listings are derived from the records"
 ticket: 1
-status: built
+status: done
 interactive: false
 review: none
 baseline_revision: "f40164b45d1f29d245d720384b52928f874c2b27"
