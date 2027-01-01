@@ -1,7 +1,7 @@
 ---
 title: "the ticket store is read in process without its lock"
 ticket: 1
-status: built
+status: done
 interactive: false
 review: independent
 baseline_revision: "6a178791be43b576ba86fa3a5a7fd28fba038897"
@@ -136,5 +136,7 @@ Leftover lows are deferred under review budget (bx). No deferred-work id is mint
 - L7: doctor's `ticket_trace.py:211` still starts `tickets.py` as a process.
 - F2 leftover: concurrent `move` window, recorded in `contract.md:349-350`.
 - An 8 s provider timeout still reads the default (`flags.py:424-435`).
+
+Done mark, 2027-01-01: `tickets.py mark` set this Story `done`, and L1 to L7, the F2 leftover and the 8 s provider timeout are now `DW-marshal-146-1-1` through `DW-marshal-146-1-9` in the marshal `deferred-work-ledger.md`.
 
 - Verdict: PASS

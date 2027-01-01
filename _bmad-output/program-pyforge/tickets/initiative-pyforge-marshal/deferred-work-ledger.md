@@ -12246,3 +12246,93 @@ status: open
   severity: low
   promoted: 2026-12-25 — ingested from a bullet by scripts/deferred_work_intake.py
   status: open
+
+### DW-marshal-146-1-1: A bad `PYFORGE_ENVIRONMENT` or an unreadable overlay makes `read_boolean` raise a non-`TicketTreeError`
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-dispatches-independent-stories-together/tickets/story-the-ticket-store-is-read-in-process-without-its-lock-result.md`
+  summary: A bad `PYFORGE_ENVIRONMENT` or an unreadable overlay makes `read_boolean` raise a non-`TicketTreeError`
+  evidence: 2027-01-01, L1 of the re-review of Story 146.1, lines read on this date. `src/shared/packages/pyforge-core/src/pyforge/core/flags.py:534` calls `current_environment()` before any read. An unknown `PYFORGE_ENVIRONMENT` raises `UnknownEnvironmentError` (`flags.py:183-188`, `:106-107`). An unreadable overlay raises `OverlayDocumentError` (`flags.py:197-201`, `:110-111`). `_reads_in_process` (`src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py:418`) does not catch that, so a ticket-store read can raise a non-`TicketTreeError`.
+  location: src/shared/packages/pyforge-core/src/pyforge/core/flags.py:534
+  origin: marshal Story 146.1, written by hand
+  severity: low
+  status: open
+
+### DW-marshal-146-1-2: A caller deeper than the script's recursion limit can hit `sys.setrecursionlimit`
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-dispatches-independent-stories-together/tickets/story-the-ticket-store-is-read-in-process-without-its-lock-result.md`
+  summary: A caller deeper than the script's recursion limit can hit `sys.setrecursionlimit`
+  evidence: 2027-01-01, L2 of the re-review of Story 146.1, line read on this date. `_bmad/method/scripts/tickets.py:656` calls `sys.setrecursionlimit(max(1000, 3 * len(tickets) + 100))`. A caller whose stack is already deeper than that new limit can hit the limit when the script runs in process.
+  location: _bmad/method/scripts/tickets.py:656
+  origin: marshal Story 146.1, written by hand
+  severity: low
+  status: open
+
+### DW-marshal-146-1-3: In-process missing-script and crash error text still differ from the process path
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-dispatches-independent-stories-together/tickets/story-the-ticket-store-is-read-in-process-without-its-lock-result.md`
+  summary: In-process missing-script and crash error text still differ from the process path
+  evidence: 2027-01-01, L3 of the re-review of Story 146.1, lines read on this date. A missing script in process returns `can't open file ...: No such file or directory` (`src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py:465`). A crash in process writes `traceback.format_exc()` and exit 1 (`ticket_tree.py:472-474`). Both texts still differ from the process path.
+  location: src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py:465
+  origin: marshal Story 146.1, written by hand
+  severity: low
+  status: open
+
+### DW-marshal-146-1-4: `compile()` still inherits the leaf's future annotations
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-dispatches-independent-stories-together/tickets/story-the-ticket-store-is-read-in-process-without-its-lock-result.md`
+  summary: `compile()` still inherits the leaf's future annotations
+  evidence: 2027-01-01, L4 of the re-review of Story 146.1, line read on this date. `src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py:442` calls `compile(script.read_bytes(), str(script), "exec")` with the default `dont_inherit=False`. The leaf has `from __future__ import annotations` (`ticket_tree.py:35`); `_bmad/method/scripts/tickets.py` has none, so the in-process compile inherits the leaf's future annotations.
+  location: src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py:442
+  origin: marshal Story 146.1, written by hand
+  severity: low
+  status: open
+
+### DW-marshal-146-1-5: Dispatch comments still say the script runs through `process`
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-dispatches-independent-stories-together/tickets/story-the-ticket-store-is-read-in-process-without-its-lock-result.md`
+  summary: Dispatch comments still say the script runs through `process`
+  evidence: 2027-01-01, L5 of the re-review of Story 146.1, lines read on this date. `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:5717` says the script runs through `process`. `dispatch.py:5785` says `status` and `next_tickets` run the ticket tree's own script through `process`. With `pyforge.marshal.parallel_dispatch` on, those reads do not.
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:5717
+  origin: marshal Story 146.1, written by hand
+  severity: low
+  status: open
+
+### DW-marshal-146-1-6: The result file cites `T:436` for "`tickets.py` unchanged"
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-dispatches-independent-stories-together/tickets/story-the-ticket-store-is-read-in-process-without-its-lock-result.md`
+  summary: The result file cites `T:436` for "`tickets.py` unchanged"
+  evidence: 2027-01-01, L6 of the re-review of Story 146.1, line read on this date. The result file cites `T:436` for "`tickets.py` unchanged". `src/shared/packages/pyforge-core/tests/unit/test_ticket_tree.py:436` is `test_a_read_in_process_leaves_the_process_as_it_was`. The blob check holds: `_bmad/method/scripts/tickets.py` is blob `e9a7f0325a97c1d3b21ebd71df13723ce07db685`.
+  location: src/shared/packages/pyforge-core/tests/unit/test_ticket_tree.py:436
+  origin: marshal Story 146.1, written by hand
+  severity: low
+  status: open
+
+### DW-marshal-146-1-7: Doctor's ticket trace still starts `tickets.py` as a process
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-dispatches-independent-stories-together/tickets/story-the-ticket-store-is-read-in-process-without-its-lock-result.md`
+  summary: Doctor's ticket trace still starts `tickets.py` as a process
+  evidence: 2027-01-01, L7 of the re-review of Story 146.1, line read on this date. `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ticket_trace.py:211` builds argv as `[sys.executable, str(script), ...]` and starts `tickets.py` as a process.
+  location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ticket_trace.py:211
+  origin: marshal Story 146.1, written by hand
+  severity: low
+  status: open
+
+### DW-marshal-146-1-8: A read without the lock can fall between two files of one `tickets.py move`
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-dispatches-independent-stories-together/tickets/story-the-ticket-store-is-read-in-process-without-its-lock-result.md`
+  summary: A read without the lock can fall between two files of one `tickets.py move`
+  evidence: 2027-01-01, F2 leftover of the re-review of Story 146.1, lines read on this date. `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-core/contract.md:349-350` records: "A read without the lock can fall between two files of one `tickets.py move`."
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-core/contract.md:349-350
+  origin: marshal Story 146.1, written by hand
+  severity: low
+  status: open
+
+### DW-marshal-146-1-9: A provider that is not ready within 8 s still reads the default
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-dispatches-independent-stories-together/tickets/story-the-ticket-store-is-read-in-process-without-its-lock-result.md`
+  summary: A provider that is not ready within 8 s still reads the default
+  evidence: 2027-01-01, leftover of the re-review of Story 146.1, lines read on this date. `src/shared/packages/pyforge-core/src/pyforge/core/flags.py:424-435` waits up to 8 s for the FILE provider and returns False when it is not ready. `flags.py:461-462` then reads the default with a warning.
+  location: src/shared/packages/pyforge-core/src/pyforge/core/flags.py:424-435
+  origin: marshal Story 146.1, written by hand
+  severity: low
+  status: open
