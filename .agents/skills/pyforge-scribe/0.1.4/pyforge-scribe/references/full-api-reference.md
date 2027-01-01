@@ -8,8 +8,9 @@ stations and `src/platform/` do not import them: the CLI is the contract (§ *Us
 - `capture(memory_root: Path, capture_type: CaptureType, text: str, *, slug: str | None = None,
   description: str | None = None, supersedes: str | None = None, hub: str | None = None) ->
   CaptureResult` — Append one new record under `memory_root/<capture_type>/` (AD-1/AD-2/FR-7);
-  `hub` names the hub under `memory_root/hubs/` that receives its index line (`None`: the
-  record type's own), and an unknown or malformed hub raises `ValueError` before any write.
+  `hub` names the hub the record belongs to (`None`: the record type's own). WHILE the flag is
+  on, capture writes `hub:` on the record and does not edit the hub file; WHILE it is off, that
+  hub receives the index line. An unknown or malformed hub raises `ValueError` before any write.
   [AST:src/pyforge/scribe/capture.py:L71]
 - `hub_names(memory_root: Path) -> list[str]` — The hubs under `memory_root/hubs/`, by name,
   sorted. [AST:src/pyforge/scribe/capture.py:L287]

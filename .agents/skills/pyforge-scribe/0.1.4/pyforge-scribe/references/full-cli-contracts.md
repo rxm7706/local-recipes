@@ -39,6 +39,14 @@ promotion with exit 2 before the proposal is shown [SRC:src/pyforge/scribe/cli.p
 is rewritten to a pointer stub that keeps its original body below the pointer line. `--transcripts` leaves a
 candidate that holds a secret out, with a warning, and captures the rest.
 
+**Hub** (`scribe hub NAME`) [SRC:src/pyforge/scribe/cli.py:L1046-L1067]:
+WHEN a hub is read, the listing comes from the records. `NAME` is a hub under
+`.agents/memory/hubs/`. An unknown hub exits 2 and writes nothing. The hub file
+keeps its title and `Read when:` line; a flag-on capture does not rewrite it.
+`--format` and `--json` print one JSON object of the listing
+[SRC:src/pyforge/scribe/cli.py:L1063-L1067]. `read_hub` rebuilds `## Entries` from
+the records [SRC:src/pyforge/scribe/capture.py:L312-L325].
+
 **Promotion lag** (`scribe promotion-lag [--source PATH] [--limit N]`) [SRC:src/pyforge/scribe/cli.py:L305-L344]:
 advisory (operator ruling 2026-12-19 (em)). Prints a summary line (the count of notes `--promote` would
 propose, their median and oldest age in days), the count it left out as `receipt` or `spent`, any note it cannot read (named and skipped), and the oldest `--limit` of them (default 10; 0 lists every note),
@@ -174,8 +182,9 @@ frontmatter `description` moves reds it until the catalog is re-rendered.
 - `capture_cmd` writes each record through
   `capture(memory_root, capture_type, text, hub=..., description=..., enforcement=...)`
   [SRC:src/pyforge/scribe/cli.py:L251-L253], which, under one lock, resolves the hub with
-  `_require_hub`, writes the record file and appends the line with `_append_hub_line`
-  [SRC:src/pyforge/scribe/capture.py:L133-L159].
+  `_require_hub` and writes the record file. WHILE the flag is on, a hub listing is derived
+  on read; WHILE it is off, `_append_hub_line` still edits the hub file
+  [SRC:src/pyforge/scribe/capture.py:L133-L168].
 - `graph_compile` calls `compile_graph(memory_root=..., repo_root=..., nightly=...)`
   [SRC:src/pyforge/scribe/cli.py:L471], which opens the store with
   `open_graph_store(store_path or default_store_path(repo_root))`

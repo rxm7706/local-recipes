@@ -263,7 +263,7 @@ plugin, the kill switch off).
 `project` | `reference` (`CAPTURE_TYPES`).
 
 **`CaptureResult`** [AST:src/pyforge/scribe/capture.py:L63] — `record`, `path`,
-`memory_index_line` (the line appended to the hub, not to `MEMORY.md`).
+`memory_index_line` (the hub listing line for the record, not a line of `MEMORY.md`).
 
 **`RecallAnswer`** [AST:src/pyforge/scribe/recall.py:L119] — `grounded`, `text`,
 `citation`, `node_id`. `grounded=False` is the explicit miss, never fabricated
@@ -277,8 +277,7 @@ covers commits after it.
 
 ## Architecture at a Glance
 
-- **Capture** — only write path: one file into `.agents/memory/<type>/` plus one line
-  appended to a hub under `.agents/memory/hubs/`; never `MEMORY.md`
+- **Capture** — only write path: one file into `.agents/memory/<type>/`. WHILE the flag is on, that is the only write and `scribe hub` derives the listing; WHILE it is off, capture also appends one hub line; never `MEMORY.md`
   [SRC:src/pyforge/scribe/capture.py:L1-L24].
 - **Compile** — derived read-model; full rebuild; GraphStore port, not a raw engine; the
   planning store is read as the BMAD v7 ticket tree [SRC:src/pyforge/scribe/compile.py:L1-L107].

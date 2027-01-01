@@ -263,8 +263,8 @@ other tool and person.
 hygiene: no secrets, decision-grade facts only. See "Add to it" below for the command.
 
 - **At session start** read `.agents/memory/MEMORY.md` — one line per hub, each saying when to read
-  it; open a hub (`.agents/memory/hubs/<name>.md`, one line per rule, ruling or reference) when its
-  trigger fires, or run `scribe recall "…" --mode memory`. Every harness but Codex is given the index by its own
+  it; run `scribe hub <name>` when its trigger fires (the listing is derived from the records, one line
+  per rule, ruling or reference), or run `scribe recall "…" --mode memory`. Every harness but Codex is given the index by its own
   always-on surface (an `@` import line in `CLAUDE.md` or `GEMINI.md`, a generated Cursor rule that Devin also reads, a
   generated block of `.github/copilot-instructions.md`; `scripts/harness_projection.py` renders and checks them, and
   `docs/how-to/configure-your-coding-agent.md` § *The team-memory index in every harness* lists each); Codex reads the file.

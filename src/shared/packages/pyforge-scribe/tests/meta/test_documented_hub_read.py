@@ -59,3 +59,72 @@ def test_public_capture_text_does_not_claim_every_capture_appends_a_hub_line() -
         text = path.read_text(encoding="utf-8")
         assert "and appends its index line under `## Entries` in a hub" not in text, path
         assert "and appends one\nindex line under `## Entries` in a hub" not in text, path
+
+
+SKILL_PACKAGE = Path(".agents") / "skills" / "pyforge-scribe" / "0.1.4" / "pyforge-scribe"
+SKILL_COPIES = (
+    Path(".agents") / "skills" / "pyforge-scribe" / "0.1.4" / "pyforge-scribe",
+    Path(".claude") / "skills" / "pyforge-scribe" / "0.1.4" / "pyforge-scribe",
+    Path(".devin") / "skills" / "pyforge-scribe" / "0.1.4" / "pyforge-scribe",
+)
+
+
+def _skill_text(root: Path, relative: str) -> str:
+    return (root / SKILL_PACKAGE / relative).read_text(encoding="utf-8")
+
+
+def test_skill_architecture_does_not_claim_every_capture_appends_a_hub_line() -> None:
+    text = _skill_text(_repo_root(), "SKILL.md")
+    collapsed = " ".join(text.split())
+    assert "one line appended to a hub" not in collapsed
+    assert "the line appended to the hub" not in collapsed
+    architecture = text.split("## Architecture at a Glance", 1)[1].split("## CLI", 1)[0]
+    assert "scribe hub" in architecture or "derived" in architecture.lower(), architecture
+
+
+def test_skill_api_does_not_say_the_hub_receives_the_index_line() -> None:
+    text = _skill_text(_repo_root(), "references/full-api-reference.md")
+    assert "receives its index line" not in text
+    assert "hub:" in text or "derived" in text.lower() or "scribe hub" in text
+
+
+def test_full_cli_contracts_name_scribe_hub() -> None:
+    text = _skill_text(_repo_root(), "references/full-cli-contracts.md")
+    assert "scribe hub" in text, "full-cli-contracts.md must name the public hub-read verb"
+    assert "writes the record file and appends the line with `_append_hub_line`" not in text
+
+
+def test_compiled_skill_copies_match_the_canonical_tree() -> None:
+    root = _repo_root()
+    relatives = ("SKILL.md", "references/full-api-reference.md", "references/full-cli-contracts.md")
+    canonical = {rel: (root / SKILL_COPIES[0] / rel).read_text(encoding="utf-8") for rel in relatives}
+    for copy in SKILL_COPIES[1:]:
+        for rel, expected in canonical.items():
+            got = (root / copy / rel).read_text(encoding="utf-8")
+            assert got == expected, f"{copy / rel} drifted from {SKILL_COPIES[0] / rel}"
+
+
+def test_agents_md_boot_names_the_public_hub_read() -> None:
+    text = (_repo_root() / "AGENTS.md").read_text(encoding="utf-8")
+    team = text.split("## Team memory", 1)[1].split("## ", 1)[0]
+    assert "scribe hub" in team, "AGENTS.md § Team memory must name the documented hub read"
+    assert "open a hub when its trigger fires" not in team
+
+
+def test_agents_md_on_trigger_names_the_public_hub_read() -> None:
+    text = (_repo_root() / "docs" / "reference" / "agents-md-on-trigger.md").read_text(encoding="utf-8")
+    assert "scribe hub" in text, "agents-md-on-trigger.md must name the documented hub read"
+    assert "open a hub (`.agents/memory/hubs/<name>.md`" not in text
+
+
+def test_memory_index_instruction_names_scribe_hub_not_the_hub_file() -> None:
+    text = (_repo_root() / ".agents" / "memory" / "MEMORY.md").read_text(encoding="utf-8")
+    intro = text.split("## Feedback", 1)[0]
+    assert "scribe hub" in intro
+    assert "open" in intro and "hubs/<name>.md" not in intro
+
+
+def test_gemini_boot_names_the_public_hub_read() -> None:
+    text = (_repo_root() / "GEMINI.md").read_text(encoding="utf-8")
+    assert "scribe hub" in text, "GEMINI.md must name the documented hub read"
+    assert "open a hub when its trigger" not in text

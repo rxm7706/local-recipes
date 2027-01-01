@@ -100,10 +100,10 @@ def capture(
     belongs to the compile step, which must tolerate a dangling reference
     without crashing an unattended nightly run.
 
-    ``hub`` (CAP-1 as amended 2026-11-28) names the hub under
-    ``memory_root/hubs/`` that receives the record's index line; ``None`` means
-    the record type's own hub. An unknown or malformed hub name raises
-    ``ValueError`` naming the hubs that exist, before any write.
+    ``hub`` (CAP-1 as amended 2026-11-28) names the hub the record belongs to
+    (``None``: the type's own). WHILE the flag is on, capture writes ``hub:`` on
+    the record; WHILE it is off, the hub file receives the index line. An unknown
+    or malformed hub name raises ``ValueError`` before any write.
 
     ``enforcement`` (``"<tier> — <enforcer>"``, the tier one of ``detector``, ``hook``, ``prose``) is written as the
     record's last paragraph, ``Enforcement: <tier> — <enforcer>``, the one line a feedback record carries (Story 46.3's

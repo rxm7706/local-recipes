@@ -14,7 +14,7 @@ Gemini-specific:
 - Before ending a session, run `scribe capture` — the session-close ritual for every harness
   (`AGENTS.md` § *Team memory*), not a Gemini-specific step.
 
-Team memory index, imported so it is already in context when the session starts (open a hub when its trigger
+Team memory index, imported so it is already in context when the session starts (run `scribe hub <name>` when its trigger
 fires; `AGENTS.md` § *Team memory*). Gemini CLI expands the first line; Antigravity expands only the
 bracketed-label form, so the second line is its own. `scripts/harness_projection.py` checks both.
 
