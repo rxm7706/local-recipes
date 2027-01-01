@@ -45,7 +45,8 @@ The verdict still FAILs unstamped drift (`chain.py:2244-2255`). This Story does 
 - `pixi run --frozen -e pyforge-doctor pyforge-doctor-test`: exit 0, 3739 passed.
 - `pixi run --frozen -e pyforge-doctor pyforge-doctor-live-test`: exit 0, 1808 passed then 4 passed.
 - Steward `src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py`: exit 0, 72 passed.
-- `pixi run -e pyforge-guild detectors-ci` after the first commit: exit 1. FINDINGS: `flag_gate_check` (short test names in this result), `spec-surface` drift, `docs-currency` on `docs/how-to/reconcile-spec-surface.md`. This session does not stamp. The lead stamps and writes the memlog Surface reconcile lines.
+- `pixi run -e pyforge-guild detectors-ci` after the first commit: exit 1. FINDINGS: `flag_gate_check` (short test names in this result), `spec-surface` drift, `docs-currency` on `docs/how-to/reconcile-spec-surface.md`.
+- After the how-to re-verify and the path names in this result: `flag_gate_check` pass, `docs-currency` pass, `ticket-trace` pass. `pixi run -e pyforge-guild detectors-ci` after that commit: exit 1. The remaining FINDINGS row is `spec-surface` drift on files this Story changed. This session does not stamp. The lead stamps and writes the memlog Surface reconcile lines.
 
 ## Review
 
