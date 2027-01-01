@@ -1,6 +1,6 @@
 handle: Scribe shall let parallel worktrees use its database, memory records and recall
   without conflict.
-marker: (ready 2026-12-29)
+marker: '(ready 2026-12-29; not met: two concurrent scribe live suites still share one scribe_graph database, and recall in a fresh worktree returns no cited result, DW-scribe-73-1-1)'
 cited_as:
 - spec-pyforge-scribe CAP-53
 - spec-pyforge-scribe:CAP-53
