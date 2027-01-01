@@ -132,7 +132,7 @@ Minted 2026-12-06 from the station Dream's entry of the same date, "Marshal runs
 - CORE-CAP-6: The leaf shall provide one sanctioned way to invoke a subprocess, chosen between two real designs rather than merged by copy count
 - CORE-CAP-7: The shared floor shall stay a floor, with one sole-ownership meta-test per extracted primitive
 - MARSHL-REQ-263 (FR-263): One module in the leaf shall answer the program folder, a station's initiative folder and the path of `tickets.py` ← spec-pyforge-core:CORE-CAP-16
-- MARSHL-REQ-264 (FR-264): One leaf module shall run the ticket tree's own script to read the tree ← spec-pyforge-core:CORE-CAP-17
+- MARSHL-REQ-264 (FR-264): One leaf module shall run read-only ticket-tree commands in process, without the exclusive lock, WHILE `pyforge.marshal.parallel_dispatch` is on, else through the tree's own script ← spec-pyforge-core:CORE-CAP-17
 - MARSHL-REQ-193 (FR-193): Marshal shall dispatch a single story through a marshal verb, not through a session's discipline ← MARSHL-CAP-159, MARSHL-CAP-160, MARSHL-CAP-161, MARSHL-CAP-162, MARSHL-CAP-163, MARSHL-CAP-164, MARSHL-CAP-166
 - MARSHL-REQ-265 (FR-265): The testing kit shall write a small v7 store under a directory a test gives, with the statuses, prerequisites and notes it needs ← spec-pyforge-testing-charter:TEST-CAP-8
 - TEST-CAP-3: The testing kit shall spare a station author from hand-rolling CLI runner fixtures, DB factories or mocks that another station already wrote
