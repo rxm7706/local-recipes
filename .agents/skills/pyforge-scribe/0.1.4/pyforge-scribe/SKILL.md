@@ -129,7 +129,8 @@ read the verb's paragraph there before you run a verb you have not run.
 
 | Verb | What it does | Gotcha |
 |---|---|---|
-| `capture --type feedback\|project\|reference --text TEXT [--hub NAME] [--description RULE] [--enforcement "TIER — ENFORCER"]`, or `--promote`, or `--transcripts` | Writes one record under `.agents/memory/<type>/` and appends its index line under `## Entries` in a hub [SRC:src/pyforge/scribe/cli.py:L142-L260] | An unknown hub, a hub with no `## Entries` heading, or a `--description` that is blank or over 120 characters exits `2` before any write [SRC:src/pyforge/scribe/capture.py:L283-L291] [SRC:src/pyforge/scribe/cli.py:L242-L256]; a feedback record ends with one `Enforcement: <detector|hook|prose> — <enforcer>` line (`--enforcement` names it, else `prose — <description>`; an invalid tier exits `2`); a `--text` or `--description` that holds a secret-shaped value (a token, a key, a password assignment, a private-key block) exits `2` before any write, naming the pattern, never the value [SRC:src/pyforge/scribe/capture.py:L131]; `MEMORY.md` is never read or written [SRC:src/pyforge/scribe/capture.py:L3-L10] |
+| `capture --type feedback\|project\|reference --text TEXT [--hub NAME] [--description RULE] [--enforcement "TIER — ENFORCER"]`, or `--promote`, or `--transcripts` | Writes one record under `.agents/memory/<type>/`. WHILE `pyforge.scribe.gate.bmad_estate` is on, that is the only write; WHILE it is off, capture also appends the hub line [SRC:src/pyforge/scribe/cli.py:L142-L260] | An unknown hub, a hub with no `## Entries` heading, or a `--description` that is blank or over 120 characters exits `2` before any write [SRC:src/pyforge/scribe/capture.py:L283-L291] [SRC:src/pyforge/scribe/cli.py:L242-L256]; a feedback record ends with one `Enforcement: <detector|hook|prose> — <enforcer>` line (`--enforcement` names it, else `prose — <description>`; an invalid tier exits `2`); a `--text` or `--description` that holds a secret-shaped value (a token, a key, a password assignment, a private-key block) exits `2` before any write, naming the pattern, never the value [SRC:src/pyforge/scribe/capture.py:L131]; `MEMORY.md` is never read or written [SRC:src/pyforge/scribe/capture.py:L3-L10] |
+| `hub NAME` | Prints the hub listing derived from the records (SCRIBE-CAP-53) | An unknown hub exits `2` and writes nothing; run from the repo root in `-e pyforge-guild` |
 | `promotion-lag [--source PATH] [--limit N]` | Lists the private auto-memory notes `capture --promote` would propose, with their age in days, oldest first (advisory) [SRC:src/pyforge/scribe/cli.py:L305-L344] | Writes nothing and exits `0` however long a note has waited, or when this clone has no auto-memory folder; an explicit `--source` that is not a directory exits `2`; the pre-push hook runs it after a green `pr-preflight` |
 | `graph compile [--nightly]` | Rebuilds the whole graph from team memory, git history, CHANGELOGs, Herald fact ledgers, transcripts and the planning store as the BMAD v7 ticket tree [SRC:src/pyforge/scribe/cli.py:L456-L491] | Never prompts; an overlapping run against the same store skips with exit `0`; the planning store is reached only through `pyforge.core.planning_store` and `pyforge.core.ticket_tree` [SRC:src/pyforge/scribe/compile.py:L440-L470]; sets `stale: true` by a git-timestamp comparison, no LLM call [SRC:src/pyforge/scribe/compile.py:L61-L73] |
 | `recall <query> [--semantic] [--scope SLUG] [--kind KIND]... [--mode planning\|memory\|code]` | Prints the answer plus `[source: ...]` when grounded, else `no grounded answer found` [SRC:src/pyforge/scribe/cli.py:L494] | Never serves a stale node, and withholds a node whose source gained a commit after the store's `compiled_at` [SRC:src/pyforge/scribe/recall.py:L295-L302]; `--mode` and `--kind` are exclusive; `--scope` takes a `pyforge-<station>` slug and admits that station's initiative [SRC:src/pyforge/scribe/recall.py:L134-L159] |
@@ -165,9 +166,9 @@ before a run starts. The runner runs `scribe recall` and nothing else: no `captu
 ## Common Workflows
 
 **Direct capture:** `scribe capture --type <t> --text "…" [--hub <name>] [--description "…"] [--enforcement "<tier> — <enforcer>"]`
-→ `capture_cmd` [AST:src/pyforge/scribe/cli.py:L143] → one file under `.agents/memory/<type>/`
-and its index line appended under `## Entries` in the hub `--hub` names, by default
-`.agents/memory/hubs/<type>.md` [SRC:src/pyforge/scribe/capture.py:L158-L159]. `MEMORY.md`
+→ `capture_cmd` [AST:src/pyforge/scribe/cli.py:L143] → one file under `.agents/memory/<type>/`.
+WHILE the flag is on that is the only write; `scribe hub <name>` derives the listing.
+WHILE the flag is off, capture also appends the hub line [SRC:src/pyforge/scribe/capture.py:L158-L159]. `MEMORY.md`
 is never written.
 
 **Promote user-local memory:** `scribe capture --promote` → proposal, then
@@ -294,6 +295,7 @@ scribe --version
 scribe capture --type <feedback|project|reference> --text "<raw>" [--hub NAME] [--description TEXT] [--enforcement "TIER — ENFORCER"]
 scribe capture --promote [--source PATH]
 scribe capture --transcripts [--source PATH]
+scribe hub NAME
 scribe promotion-lag [--source PATH] [--limit N]
 scribe graph compile [--nightly]
 scribe recall <query> [--semantic] [--scope SLUG] [--kind KIND]… [--mode planning|memory|code]

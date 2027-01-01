@@ -7,7 +7,7 @@ the v7 snapshot. By operator ruling 2026-12-07 (bd), 'One real tree for everythi
 opens a hub must not be sent to any of them.
 
 This guard reads the live ``.agents/memory/``: every line of ``MEMORY.md``, every line of each hub under ``hubs/``
-(its ``Read when:`` line and its entry lines), and each record's description and *How to apply* text, against the
+(its ``Read when:`` line and its entry lines), each derived hub-listing line a flag-on capture adds, and each record's description and *How to apply* text, against the
 closed list in ``data/team_memory_retired_names.toml``. A ``project`` record is judged by its description alone. A
 record's *Why* text is not judged, and ``archive/.claude/memory/`` is never read: a dated record stays as written.
 
@@ -34,6 +34,7 @@ from pathlib import Path
 
 import pytest
 
+from pyforge.scribe.capture import read_hub
 from pyforge.scribe.models import CAPTURE_TYPES, CaptureRecord, CaptureType, parse_capture_file
 
 pytestmark = pytest.mark.live_tree
@@ -118,9 +119,22 @@ def hits(memory: Path, retired: Sequence[Retired]) -> tuple[list[Hit], list[str]
 
     found: list[Hit] = []
     unreadable: list[str] = []
-    for rel in [INDEX, *sorted(f"{HUBS}/{hub.name}" for hub in (memory / HUBS).glob("*.md"))]:
-        for number, line in enumerate((memory / rel).read_text(encoding="utf-8").splitlines(), start=1):
+    for number, line in enumerate((memory / INDEX).read_text(encoding="utf-8").splitlines(), start=1):
+        found += [Hit(INDEX, f"line {number}", name) for name in names(line)]
+    for hub in sorted((memory / HUBS).glob("*.md")):
+        rel = f"{HUBS}/{hub.name}"
+        file_lines = hub.read_text(encoding="utf-8").splitlines()
+        for number, line in enumerate(file_lines, start=1):
             found += [Hit(rel, f"line {number}", name) for name in names(line)]
+        try:
+            derived_lines = read_hub(memory, hub.stem).splitlines()
+        except ValueError:
+            derived_lines = []
+        file_line_set = set(file_lines)
+        for number, line in enumerate(derived_lines, start=1):
+            if line in file_line_set:
+                continue
+            found += [Hit(rel, f"derived line {number}", name) for name in names(line)]
     for kind in CAPTURE_TYPES:
         for path in sorted((memory / kind).glob("*.md")):
             rel = f"{kind}/{path.name}"
@@ -389,12 +403,20 @@ def _plant_index_trigger(memory: Path) -> list[str]:
 
 def _plant_record_description(memory: Path) -> list[str]:
     _rewrite(memory, "feedback", "a-rule", description="Render each SPEC.md with bmad-spec")
-    return ["feedback/a-rule.md description names `SPEC.md`", "feedback/a-rule.md description names `bmad-spec`"]
+    return [
+        "hubs/feedback.md derived line 7 names `SPEC.md`",
+        "hubs/feedback.md derived line 7 names `bmad-spec`",
+        "feedback/a-rule.md description names `SPEC.md`",
+        "feedback/a-rule.md description names `bmad-spec`",
+    ]
 
 
 def _plant_project_description(memory: Path) -> list[str]:
     _rewrite(memory, "project", "a-decision", description="Planning moved out of planning-artifacts/ on a date")
-    return ["project/a-decision.md description names `planning-artifacts/`"]
+    return [
+        "hubs/project.md derived line 7 names `planning-artifacts/`",
+        "project/a-decision.md description names `planning-artifacts/`",
+    ]
 
 
 @pytest.mark.parametrize(
@@ -462,15 +484,24 @@ def test_an_archived_record_is_never_read(tmp_path: Path, former_home: str) -> N
 def test_a_kept_row_holds_the_names_its_file_carries(tmp_path: Path) -> None:
     memory = _plant_clean_tree(tmp_path)
     _plant_record_description(memory)
-    kept = [Kept("feedback/a-rule.md", ("SPEC.md", "bmad-spec"), "Story 44.9 re-points it")]
+    kept = [
+        Kept("feedback/a-rule.md", ("SPEC.md", "bmad-spec"), "Story 44.9 re-points it"),
+        Kept("hubs/feedback.md", ("SPEC.md", "bmad-spec"), "the derived listing carries the kept description"),
+    ]
     assert _findings(memory, kept) == []
 
 
 def test_a_kept_record_that_gains_a_name_is_named(tmp_path: Path) -> None:
     memory = _plant_clean_tree(tmp_path)
     _plant_record_description(memory)
-    kept = [Kept("feedback/a-rule.md", ("SPEC.md",), "Story 44.9 re-points it")]
-    assert _findings(memory, kept) == ["feedback/a-rule.md description names `bmad-spec`, a retired planning artifact"]
+    kept = [
+        Kept("feedback/a-rule.md", ("SPEC.md",), "Story 44.9 re-points it"),
+        Kept("hubs/feedback.md", ("SPEC.md",), "the derived listing carries the kept description"),
+    ]
+    assert _findings(memory, kept) == [
+        "hubs/feedback.md derived line 7 names `bmad-spec`, a retired planning artifact",
+        "feedback/a-rule.md description names `bmad-spec`, a retired planning artifact",
+    ]
 
 
 def test_a_kept_row_whose_file_no_longer_carries_its_name_is_named(tmp_path: Path) -> None:
@@ -535,3 +566,25 @@ def test_a_record_that_cannot_be_read_is_named(tmp_path: Path) -> None:
     (memory / "feedback" / "flat.md").write_text("no frontmatter here\n", encoding="utf-8")
     findings = _findings(memory)
     assert len(findings) == 1 and findings[0].startswith("feedback/flat.md could not be read"), findings
+
+
+def test_a_flag_on_capture_is_judged_on_the_derived_hub_listing(tmp_path: Path) -> None:
+    """A record the hub file does not list still appears when the hub is read from the records."""
+    memory = _plant_clean_tree(tmp_path)
+    slug = "flag-on-rule"
+    record = CaptureRecord(
+        type="feedback",
+        name=slug,
+        description="Render each SPEC.md before work",
+        text="The flag-on rule.\n\n**How to apply:** follow it.",
+        hub="feedback",
+    )
+    (memory / "feedback" / f"{slug}.md").write_text(
+        record.to_frontmatter() + "\n" + record.text + "\n", encoding="utf-8"
+    )
+    hub_text = (memory / HUBS / "feedback.md").read_text(encoding="utf-8")
+    assert slug not in hub_text
+
+    findings = _findings(memory)
+
+    assert any(line.startswith(f"{HUBS}/feedback.md") and "SPEC.md" in line for line in findings), findings

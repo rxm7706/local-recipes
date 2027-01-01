@@ -6,9 +6,10 @@ its gotchas; § *Usage* gives the exit codes.
 
 **Capture** (`scribe capture`) [SRC:src/pyforge/scribe/cli.py:L142-L260]:
 `--type` is `feedback` | `project` | `reference` and `--text` is required unless
-`--promote` or `--transcripts` is set. Writes one file under `.agents/memory/<type>/`
-and appends its index line under `## Entries` in a hub, `.agents/memory/hubs/<name>.md`:
-`--hub <name>` names an existing hub, and without it the line goes to the type's own hub
+`--promote` or `--transcripts` is set. Writes one file under `.agents/memory/<type>/`.
+WHILE `pyforge.scribe.gate.bmad_estate` is on, a capture writes only that record;
+WHILE it is off, capture also appends its index line under `## Entries` in a hub:
+`--hub <name>` names an existing hub, and without it the type's own hub
 (`hubs/feedback.md`, `hubs/project.md` or `hubs/reference.md`). An unknown hub exits 2 naming the
 hubs that exist, and a hub with no `## Entries` heading exits 2 naming that file, both before any write
 [SRC:src/pyforge/scribe/capture.py:L283-L291]. `.agents/memory/MEMORY.md`, which lists the

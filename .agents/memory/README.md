@@ -74,8 +74,8 @@ pays. It lists hubs only: one line per hub under its `## Feedback`,
 - [CI workflows](hubs/ci-workflows.md) — read before editing a workflow or a CI job's triggers
 ```
 
-A hub, `hubs/<name>.md`, is read on demand. It lists its records under
-`## Entries`, one line per record, the description being the rule itself:
+A hub is read on demand with `scribe hub <name>`. The listing is derived from
+the records under `## Entries`, one line per record, the description being the rule itself:
 
 ```markdown
 # CI workflows

@@ -47,9 +47,11 @@ scribe capture --type <feedback|project|reference> --text "<raw text>" [--descri
 
 Writes a new file under `.agents/memory/<type>/` (frontmatter
 `name`/`description`/`metadata.type`, matching the CURRENT live
-auto-memory schema — see `.agents/memory/README.md`) and appends one
-index line under `## Entries` in a hub, `.agents/memory/hubs/<name>.md`
-(`--hub <name>`, default the record type's own hub); `.agents/memory/MEMORY.md`,
+auto-memory schema — see `.agents/memory/README.md`). WHILE
+`pyforge.scribe.gate.bmad_estate` is on, a capture writes only that new
+record and `scribe hub <name>` derives the listing; WHILE the flag is off,
+capture still appends one index line under `## Entries` in the hub
+(`--hub <name>`, default the record type's own hub). `.agents/memory/MEMORY.md`,
 which lists the hubs, is never written. A slug collision appends a
 numeric suffix rather than overwriting the original. No network calls;
 no file outside `.agents/memory/` is ever touched.

@@ -2,14 +2,14 @@
 
 The CLI is the sole public contract: `capture` (direct write, Wave 1,
 `--promote` scan-classify-propose-confirm, Story 1.3, or `--transcripts`
-scan-propose-confirm over raw session transcripts, Story 3.1), `graph
-compile [--nightly]` (Story 2.2/2.3 -- rebuilds the compiled graph,
-unattended), `recall <query>` (Story 2.4 -- grounded, cited retrieval over
-that compiled graph), and `index build|report|move-list|refresh` (Story 6.1
--- the graphify `compile_surface` extra's explicit ingest + report verbs;
-Story 6.2 adds `refresh`, the cocoindex incremental-ingest extra's own
-verb). Other components integrate with Scribe via this CLI, never by
-importing internal modules directly (AD-7).
+scan-propose-confirm over raw session transcripts, Story 3.1), `hub <name>`
+(derived listing, Story 73.1), `graph compile [--nightly]` (Story 2.2/2.3 --
+rebuilds the compiled graph, unattended), `recall <query>` (Story 2.4 --
+grounded, cited retrieval over that compiled graph), and `index
+build|report|move-list|refresh` (Story 6.1 -- the graphify extra's ingest +
+report verbs; Story 6.2 adds `refresh`, the cocoindex extra's own verb).
+Other components integrate with Scribe via this CLI, never by importing
+internal modules directly (AD-7).
 """
 
 from __future__ import annotations
@@ -165,7 +165,7 @@ def capture_cmd(
     hub: str | None = typer.Option(
         None,
         "--hub",
-        help="Hub under .agents/memory/hubs/ that lists the record (default: the type's own hub).",
+        help="Hub the record belongs to (default: the type's own hub). WHILE the flag is on the listing is derived.",
     ),
     description: str | None = typer.Option(
         None,
@@ -191,10 +191,10 @@ def capture_cmd(
     output_format: OutputFormat = _FORMAT_OPTION,
     as_json: bool = _JSON_OPTION,
 ) -> None:
-    """Append a new record directly into `.agents/memory/<type>/` (AD-1), its index line
-    under a hub (`--hub`, default the type's own), or
-    with `--promote`, scan user-local auto-memory and propose promotions, or
-    with `--transcripts`, scan raw session transcripts and propose captures."""
+    """Append a new record directly into `.agents/memory/<type>/` (AD-1). WHILE the
+    flag is on a capture writes only the new record; WHILE it is off the hub listing
+    is also edited. `--promote` proposes promotions, or `--transcripts` proposes
+    captures from session transcripts."""
     if promote and transcripts:
         typer.echo("--transcripts is mutually exclusive with --promote", err=True)
         raise typer.Exit(code=2)
@@ -1041,6 +1041,30 @@ def main(argv: list[str] | None = None) -> int | None:
     if any(token in {"-h", "--help"} for token in tokens):
         mark_retrofit_help()
     return app(args=argv)
+
+
+@app.command("hub")
+def hub_cmd(
+    name: str = typer.Argument(..., help="Hub name under .agents/memory/hubs/."),
+    output_format: OutputFormat = _FORMAT_OPTION,
+    as_json: bool = _JSON_OPTION,
+) -> None:
+    """Print a hub listing derived from the records (SCRIBE-CAP-53).
+
+    WHEN a hub is read, the listing comes from the records. The hub file keeps its
+    title and `Read when:` line; a flag-on capture does not rewrite it.
+    """
+    from pyforge.scribe.capture import read_hub
+
+    try:
+        listing = read_hub(_MEMORY_ROOT, name)
+    except ValueError as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(code=2) from exc
+    if _wants_json(output_format, as_json):
+        _echo_json({"hub": name, "listing": listing})
+        return
+    typer.echo(listing, nl=False)
 
 
 if __name__ == "__main__":
