@@ -3,13 +3,13 @@ title: "Documentation Style Guide"
 description: Project-specific documentation conventions based on Google style and Diataxis structure
 sources:
   - https://github.com/bmad-code-org/BMAD-METHOD/blob/main/docs/_STYLE_GUIDE.md
-  - .agents/skills/bmad-os-diataxis/SKILL.md
+  - .agents/skills/bmad-os-docs-audit/SKILL.md
   - docs-site/package.json
-verified: 2026-11-24
+verified: 2027-01-01
 ---
 
 :::note[Provenance]
-Vendored 2026-09-20 from BMAD-METHOD's `docs/_STYLE_GUIDE.md` (MIT License, © 2025 BMad Code, LLC) so this repo's `bmad-os-diataxis` skill reads the same rules the upstream skills were written against. Kept as close to upstream as possible on purpose: the only edits replace "BMAD" with "PyForge" where the sentence is about the reader's product, and paths that assume upstream's `docs-site/` layout stay as written until this repo's docs site matches it (herald Dream, 2026-09-20). Re-vendor rather than fork.
+Vendored 2026-09-20 from BMAD-METHOD's `docs/_STYLE_GUIDE.md` (MIT License, © 2025 BMad Code, LLC) so this repo's documentation follows the same rules as upstream's. The `bmad-os-docs-audit` skill hands it to each subagent that writes a page. Kept as close to upstream as possible on purpose: the only edits replace "BMAD" with "PyForge" where the sentence is about the reader's product, and paths that assume upstream's `docs-site/` layout stay as written until this repo's docs site matches it (herald Dream, 2026-09-20). Re-vendor rather than fork.
 :::
 
 This project adheres to the [Google Developer Documentation Style Guide](https://developers.google.com/style) and uses [Diataxis](https://diataxis.fr/) to structure content. Only project-specific conventions follow.

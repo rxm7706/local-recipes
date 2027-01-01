@@ -2043,11 +2043,6 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "herald Story 74.5: planning_store.initiative_dir names herald's initiative folder at the root, and the "
             "capability id map's prefix row names the companions folder where contract.md is read",
         ),
-        "src/shared/packages/pyforge-herald/tests/meta/test_release_comms_routing.py": (
-            ("_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md",),
-            "herald Story 74.5: planning_store.initiative_dir names steward's initiative folder at the root, where "
-            "the adoption register is a companion of steward's Spec",
-        ),
         "src/shared/packages/pyforge-herald/tests/meta/test_roadmap.py": (
             ("docs/map.yaml", "scripts/docs_roadmap.py"),
             "herald Story 75.3: planning_store.store_root names the program store's folder at the root, and the test "

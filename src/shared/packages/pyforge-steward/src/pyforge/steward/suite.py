@@ -37,7 +37,6 @@ from pyforge.core import planning_store
 
 from .interfaces import DutyResult
 from .provision import (
-    _V6_MODULE_NAMES,
     applied_core_version,
     install_record_states,
     module_install_states,
@@ -119,7 +118,7 @@ _WIRED_SETTLED_VALUES = frozenset(
 
 @dataclass(frozen=True)
 class SuitePackageDef:
-    """One of the 13 bmad-suite roster rows and how to probe it."""
+    """One of the bmad-suite roster rows and how to probe it."""
 
     name: str
     npm_name: str | None = None  # None => skip npm (invisible / collision)
@@ -134,7 +133,7 @@ class SuitePackageDef:
     install_class: str = INSTALL_CLASS_MODULE
     wire_pixi_task: str | None = None  # vscode-extension class: pixi task name
     cli_bin: str | None = None  # cli class: executable expected on PATH (default: name)
-    # Story 46.9: the module's code, or the 6.x name of the module-set row it became, read from the install record.
+    # Story 46.9: the module's code, or its module-set row's name, read from the install record.
     module_code: str | None = None
     # Story 164.6: left the suite's active set; the row stays, as the manifest's does (CAP-40).
     deprecated: bool = False
@@ -164,20 +163,6 @@ SUITE_PACKAGES: tuple[SuitePackageDef, ...] = (
         module_code="tea",
     ),
     SuitePackageDef(
-        name="bmad-builder",
-        deprecated=True,
-        npm_name="bmad-builder",
-        github_repo="bmad-code-org/bmad-builder",
-        wire_bmad_config_keys=("bmb",),
-        wire_skill_names_all=(
-            "bmad-bmb-setup",
-            "bmad-agent-builder",
-            "bmad-workflow-builder",
-            "bmad-module-builder",
-            "bmad-eval-runner",
-        ),
-    ),
-    SuitePackageDef(
         name="bmad-creative-intelligence-suite",
         deprecated=True,
         npm_name="bmad-creative-intelligence-suite",
@@ -193,23 +178,12 @@ SUITE_PACKAGES: tuple[SuitePackageDef, ...] = (
         wire_skill_prefixes=("skf-",),
         install_class=INSTALL_CLASS_OWN_INSTALLER,
     ),
-    # 2026-09-05 (Story 45.1): bmad-method-wds-expansion retired from the roster —
-    # upstream deprecated (folded into bmm as the bmad-ux skill); provision still
-    # refuses `--module wds`. bmad-eval-quality took its seat.
     SuitePackageDef(
         name="bmad-eval-quality",
         npm_name="eval-quality",  # npm 0.1.0 lags the commit-pinned 0.2.0 line
         github_repo="bmad-code-org/bmad-eval-quality",
         install_class=INSTALL_CLASS_CLI,
         cli_bin="eval-quality",
-    ),
-    SuitePackageDef(
-        name="bmad-utility-skills",
-        deprecated=True,
-        npm_name=None,
-        github_repo="bmad-code-org/bmad-utility-skills",
-        wire_skill_prefixes=("bmad-os-",),
-        module_code="utility-skills",
     ),
     SuitePackageDef(
         name="bmad-labs-skills",
@@ -224,39 +198,16 @@ SUITE_PACKAGES: tuple[SuitePackageDef, ...] = (
         ),
     ),
     SuitePackageDef(
-        name="bmad-module-template",
-        deprecated=True,
-        npm_name=None,
-        github_repo="bmad-code-org/bmad-module-template",
-        wire_policy="n/a",
-        install_class=INSTALL_CLASS_SCAFFOLD_NA,
-    ),
-    SuitePackageDef(
         name="bmad-manticore",
         npm_name=None,
         github_repo="bmad-code-org/bmad-manticore",
         wire_skill_prefixes=("mc-",),
         install_class=INSTALL_CLASS_STUDIO_MODULE,
     ),
-    SuitePackageDef(
-        name="bmad-dashboard",
-        deprecated=True,
-        npm_name=None,  # npm bmad-dashboard is an unrelated collision
-        github_repo="bmad-code-org/bmad-method-ui",
-        install_class=INSTALL_CLASS_VSCODE_EXTENSION,
-        wire_pixi_task="bmad-dashboard-install",
-    ),
-    SuitePackageDef(
-        name="mybmad-dashboard",
-        deprecated=True,
-        npm_name=None,
-        github_repo="bmad-code-org/bmad-method-ui",
-        install_class=INSTALL_CLASS_VSCODE_EXTENSION,
-        wire_pixi_task="mybmad",
-    ),
 )
 
-assert len(SUITE_PACKAGES) == 13
+# 13 until 2027-01-01, when the five whose repository is archived or gone left (Story 249.1).
+assert len(SUITE_PACKAGES) == 8
 
 #: The members ``steward suite pipeline-truth`` reports: the roster's rows not marked ``deprecated``.
 ACTIVE_SUITE_PACKAGES: tuple[SuitePackageDef, ...] = tuple(p for p in SUITE_PACKAGES if not p.deprecated)
@@ -373,8 +324,7 @@ def fetch_github_latest(
     """Fail-open GitHub latest release tag, else newest parseable tag.
 
     ``package`` is accepted so ProbeHooks can be package-aware (baseline
-    replay for shared ``owner/repo`` rows like bmad-dashboard /
-    mybmad-dashboard); the live network path ignores it.
+    replay for shared ``owner/repo`` rows); the live network path ignores it.
     """
     del package  # live fetch is repo-scoped only
     release_url = _GITHUB_LATEST_RELEASE_URL.format(owner_repo=owner_repo)
@@ -585,11 +535,7 @@ def probe_wired(repo: Path, pkg: SuitePackageDef) -> StageProbe:
                 ok=True,
                 detail="deprecated upstream; wiring deliberately skipped",
             )
-        if (
-            pkg.install_class == INSTALL_CLASS_SCAFFOLD_NA
-            or pkg.name == "bmad-module-template"
-            or pkg.wire_policy == "n/a"
-        ):
+        if pkg.install_class == INSTALL_CLASS_SCAFFOLD_NA or pkg.wire_policy == "n/a":
             return StageProbe(
                 value="n/a",
                 ok=True,
@@ -735,9 +681,8 @@ def probe_wired(repo: Path, pkg: SuitePackageDef) -> StageProbe:
         # falls through to the (now five-name-aware) census below.
         if pkg.module_code is not None:
             # Story 165.3: the states are the install record's, keyed by module and by module-set row.
-            code = _V6_MODULE_NAMES.get(pkg.module_code, pkg.module_code)
-            source = f"install record: {code}"
-            state = module_install_states(cwd=repo).get(code)
+            source = f"install record: {pkg.module_code}"
+            state = module_install_states(cwd=repo).get(pkg.module_code)
             if state == "installed":
                 return StageProbe(value="wired", ok=True, detail=f"{source} installed")
             return StageProbe(
@@ -858,7 +803,7 @@ class ProbeHooks:
     """Injectable probe callables — tests stub these; live uses module defaults.
 
     ``github`` takes ``(owner_repo, package)`` so baseline replay can disambiguate
-    packages that share one GitHub repo (bmad-dashboard / mybmad-dashboard).
+    packages that share one GitHub repo.
     """
 
     npm: Callable[[str], str | None] = field(default=fetch_npm_latest)
@@ -978,7 +923,7 @@ def build_pipeline_truth_report(
 
 # Values from archive/docs/dreams/bmad-suite-channel-product.md + install-matrix.md
 # (channel bmad-method 6.3.0 relic; TEA tag-unreleased 1.23.3; npm-stale
-# builder/CIS/WDS; wired vs unwired census from the Dream).
+# CIS; wired vs unwired census from the Dream).
 BASELINE_2026_08_22: dict[str, dict[str, str | None]] = {
     "bmad-method": {
         "upstream_npm": "6.11.0",
@@ -1004,14 +949,6 @@ BASELINE_2026_08_22: dict[str, dict[str, str | None]] = {
         "installed": "1.23.2",
         "wired": "unwired",
     },
-    "bmad-builder": {
-        "upstream_npm": "1.1.0",
-        "upstream_github": "2.2.1",
-        "recipe": "2.2.1",
-        "channel": "2.2.1",
-        "installed": "2.2.1",
-        "wired": "unwired",
-    },
     "bmad-creative-intelligence-suite": {
         "upstream_npm": "0.1.9",
         "upstream_github": "0.3.1",
@@ -1028,7 +965,7 @@ BASELINE_2026_08_22: dict[str, dict[str, str | None]] = {
         "installed": None,
         "wired": "wired",
     },
-    # Joined 2026-09-05 (Story 45.1) in WDS's seat — this row is recorded
+    # Joined 2026-09-05 (Story 45.1) — this row is recorded
     # 2026-09-05, not 2026-08-22: upstream tag/npm still v0.1.0; recipe, channel
     # (SelfExplainML upload 2026-09-05) and the pixi-installed bin all on the
     # commit-pinned 0.2.0 line; eval-quality on PATH -> runnable.
@@ -1040,14 +977,6 @@ BASELINE_2026_08_22: dict[str, dict[str, str | None]] = {
         "installed": "0.2.0.dev0",
         "wired": "runnable",
     },
-    "bmad-utility-skills": {
-        "upstream_npm": None,
-        "upstream_github": "2.0.0",
-        "recipe": "2.0.0",
-        "channel": "2.0.0",
-        "installed": "2.0.0",
-        "wired": "unwired",
-    },
     "bmad-labs-skills": {
         "upstream_npm": None,
         "upstream_github": "1.0.0",
@@ -1056,14 +985,6 @@ BASELINE_2026_08_22: dict[str, dict[str, str | None]] = {
         "installed": "1.0.0.dev0",
         "wired": "wired",
     },
-    "bmad-module-template": {
-        "upstream_npm": None,
-        "upstream_github": "0.1.0",
-        "recipe": "0.1.0",
-        "channel": "0.1.0",
-        "installed": "0.1.0",
-        "wired": "n/a",
-    },
     "bmad-manticore": {
         "upstream_npm": None,
         "upstream_github": "3.1.0",
@@ -1071,22 +992,6 @@ BASELINE_2026_08_22: dict[str, dict[str, str | None]] = {
         "channel": "3.1.0.dev0",
         "installed": "3.1.0.dev0",
         "wired": "unwired",
-    },
-    "bmad-dashboard": {
-        "upstream_npm": None,
-        "upstream_github": "1.2.2",
-        "recipe": "1.2.2.dev0",
-        "channel": "1.2.2.dev0",
-        "installed": "1.2.2.dev0",
-        "wired": "wired",
-    },
-    "mybmad-dashboard": {
-        "upstream_npm": None,
-        "upstream_github": "0.1.0",
-        "recipe": "0.1.0.dev0",
-        "channel": "0.1.0.dev0",
-        "installed": "0.1.0.dev0",
-        "wired": "wired",
     },
 }
 
@@ -1108,7 +1013,7 @@ def hooks_from_baseline(
         return None
 
     def github(owner_repo: str, package: str | None = None) -> str | None:
-        # Package-aware lookup — shared GitHub repos (dashboard / mybmad) must
+        # Package-aware lookup — shared GitHub repos must
         # not collide on first-match-by-repo.
         if package is not None:
             row = baseline.get(package)

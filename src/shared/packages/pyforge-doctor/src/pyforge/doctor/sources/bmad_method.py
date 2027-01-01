@@ -97,7 +97,7 @@ exactly as before this story.
 manifest-driven watched set + registry-aware upstream.** The suite pass's
 watched set is now the UNION of steward's tracked
 ``recipes/bmad-suite/suite-members.yaml`` (active members with a local
-``recipes/<name>/recipe.yaml``, including ``mybmad-dashboard``) and every
+``recipes/<name>/recipe.yaml``) and every
 ``bmad-*`` pin ``_dependency_tables`` already walks -- deduped, sorted --
 falling back to pixi-only when the manifest is absent (fail-open). Upstream
 resolution is no longer npm-first: ``_resolve_upstream_latest`` reads each
@@ -105,7 +105,7 @@ member's ``extra.cfe-upstream-registry`` and queries the authoritative
 registry (``github`` -> GitHub only, ``npm`` -> npm only, ``pypi`` -> PyPI
 only); when the registry is absent/unknown, every applicable source is tried
 and ``max()`` of the successfully parsed release triples wins -- never a
-stale npm stub alone for GitHub-canonical packages (builder/CIS/dashboard).
+stale npm stub alone for a GitHub-canonical package (CIS).
 CORE CAP-1/CAP-2's own npm comparison path is unchanged; Story 15.2's
 channel/recipe checks reuse ``_resolve_upstream_latest`` instead of CAP-2's
 npm fetch alone. The suite loop's shared budget bumps to ``15.0`` s
@@ -137,10 +137,8 @@ coverage.
 
 **Story 20.1 (Epic 20): the suite pass learns each package's own probe
 class.** ``_resolve_upstream_latest`` compares every suite package via
-releases/tags or npm -- but 7 of the roster's 13 ``suite-members.yaml``
-entries (``bmad-eval-quality``, ``bmad-utility-skills``,
-``bmad-labs-skills``, ``bmad-module-template``, ``bmad-manticore``,
-``bmad-dashboard``, ``mybmad-dashboard``) are pinned to a raw commit on
+releases/tags or npm -- but some ``suite-members.yaml`` entries (among
+them ``bmad-labs-skills``) are pinned to a raw commit on
 their default branch, not a version tag -- querying releases/tags for them
 either 404s or returns a stale/irrelevant tag. Each watched package's own
 already-tracked ``extra.cfe-source-kind`` (``recipes/<name>/recipe.yaml``)

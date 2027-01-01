@@ -1,11 +1,8 @@
 """Advisory-lens boundary test (Story 11.1).
 
-Steward 46.2 provisioned two ``bmad-utility-skills`` for Warden to wield as
-advisory lenses: ``bmad-os-review-pr`` (PR-review depth) and
-``bmad-os-findings-triage`` (finding consolidation). Neither ships as a
-hook-book plugin class in production code (``hooks.py`` / ``scanner_plugins.py``
-stay unchanged) -- they operate at the persona/skill layer, consulted by an
-agent embodying ``bmad-agent-warden`` during PR review.
+An advisory lens is a second reader beside the gate: it adds a note and never a finding, a rung or a verdict. Warden wielded
+two, skills of ``bmad-utility-skills`` for PR-review depth and for finding consolidation, until that repository was deleted
+(steward Story 249.1). The boundary stands for any lens that follows them, so the test stays.
 
 This test builds a test-local stand-in plugin (mirroring
 ``scanner_plugins.OptionalScanPlugin``'s shape) purely to give the "cannot
@@ -70,7 +67,7 @@ class _AdvisoryLensVerdictClaim:
     the specific theft this story's boundary test must foreclose."""
 
     hook_spec: str = PR_GATE_VERDICT.name
-    owner: str = "bmad-os-findings-triage"
+    owner: str = "triage-lens"
 
     def call(self, point: str, context: MutableMapping[str, Any]) -> Any:
         return context
@@ -94,7 +91,7 @@ def _rungs_fed_from(
 
 
 def test_advisory_lens_contributes_a_note_never_a_finding():
-    plugin = _AdvisoryLensPlugin("bmad-os-review-pr", "PR review depth note")
+    plugin = _AdvisoryLensPlugin("review-lens", "PR review depth note")
     registry = PluginRegistry()
     registry.register(plugin)
 
@@ -111,7 +108,7 @@ def test_compose_is_identical_with_and_without_the_advisory_lens():
     context_without: dict[str, Any] = {}
     invoke_pr_gate(PR_GATE_SCAN, "around", context_without, registry=registry_without)
 
-    plugin = _AdvisoryLensPlugin("bmad-os-findings-triage", "finding consolidation note")
+    plugin = _AdvisoryLensPlugin("triage-lens", "finding consolidation note")
     registry_with = PluginRegistry()
     registry_with.register(plugin)
     context_with: dict[str, Any] = {}

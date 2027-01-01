@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from pyforge.steward.provision import _V6_MODULE_NAMES, module_install_states
+from pyforge.steward.provision import module_install_states
 from pyforge.steward.suite import (
     INSTALL_CLASS_CLI,
     INSTALL_CLASS_INSTALLER_TREE,
@@ -31,14 +31,23 @@ from pyforge.steward.suite import (
 # station's live-tree half (pyforge-<station>-live-test) and fires on what it reads, not on every edit of the package.
 pytestmark = pytest.mark.live_tree
 
-_SIX_CLASSES = {
+_NON_MODULE_CLASSES = {
     "bmad-method": INSTALL_CLASS_INSTALLER_TREE,
     "bmad-loop": INSTALL_CLASS_RUNNER_HOME,
     "bmad-module-skill-forge": INSTALL_CLASS_OWN_INSTALLER,
     "bmad-labs-skills": INSTALL_CLASS_PLUGIN_PATH,
-    "bmad-dashboard": INSTALL_CLASS_VSCODE_EXTENSION,
-    "bmad-module-template": INSTALL_CLASS_SCAFFOLD_NA,
 }
+
+#: Members of the two classes whose last roster row left on 2027-01-01, its repository gone (steward Story 249.1). The
+#: classes stay, as the skip class did when its last member left (Story 45.1).
+_SCAFFOLD = SuitePackageDef(name="a-template", install_class=INSTALL_CLASS_SCAFFOLD_NA)
+_EXTENSION = SuitePackageDef(
+    name="an-extension", install_class=INSTALL_CLASS_VSCODE_EXTENSION, wire_pixi_task="an-extension-install"
+)
+#: A package wired by all of its skill folders, with a config key beside them that must not decide.
+_SKILL_SET = SuitePackageDef(
+    name="a-skill-set", wire_skill_names_all=("one-setup", "one-agent", "one-eval"), wire_bmad_config_keys=("one",)
+)
 
 
 def _repo_root() -> Path:
@@ -53,11 +62,10 @@ def _by_name() -> dict[str, SuitePackageDef]:
     return {p.name: p for p in SUITE_PACKAGES}
 
 
-def test_six_non_module_pieces_declare_playbook_classes():
+def test_the_non_module_pieces_declare_playbook_classes():
     roster = _by_name()
-    for name, install_class in _SIX_CLASSES.items():
+    for name, install_class in _NON_MODULE_CLASSES.items():
         assert roster[name].install_class == install_class, name
-    assert roster["mybmad-dashboard"].install_class == INSTALL_CLASS_VSCODE_EXTENSION
     assert roster["bmad-eval-quality"].install_class == INSTALL_CLASS_CLI
 
 
@@ -68,11 +76,7 @@ def test_template_never_reports_wired_even_with_module_census_hits(tmp_path: Pat
     skills.mkdir(parents=True)
     (skills / "bmad-loop-setup").mkdir()
     (tmp_path / "docs" / "dashboard").mkdir(parents=True)
-    pkg = _by_name()["bmad-module-template"]
-    probe = probe_wired(tmp_path, pkg)
-    assert probe.value == "n/a"
-    assert probe.value != "wired"
-    assert pkg.install_class == INSTALL_CLASS_SCAFFOLD_NA
+    assert probe_wired(tmp_path, _SCAFFOLD).value == "n/a"
 
 
 def test_loop_skill_census_alone_is_not_wired(tmp_path: Path):
@@ -114,18 +118,18 @@ def test_labs_plugin_path_documented_from_playbook(tmp_path: Path):
 def test_dashboard_docs_surface_alone_is_not_wired(tmp_path: Path):
     (tmp_path / "docs" / "dashboard").mkdir(parents=True)
     (tmp_path / "presentations" / "agentic-sdlc").mkdir(parents=True)
-    probe = probe_wired(tmp_path, _by_name()["bmad-dashboard"])
+    probe = probe_wired(tmp_path, _EXTENSION)
     assert probe.value != "wired"
     assert probe.value == "missing"
-    assert probe.detail == "VS Code extension / web: pixi.toml declares no task bmad-dashboard-install"
+    assert probe.detail == "VS Code extension / web: pixi.toml declares no task an-extension-install"
 
 
 def test_dashboard_pixi_task_is_runnable(tmp_path: Path):
     (tmp_path / "pixi.toml").write_text(
-        '[feature.any-feature.tasks.bmad-dashboard-install]\ncmd = "bmad-dashboard-install"\n',
+        '[feature.any-feature.tasks.an-extension-install]\ncmd = "true"\n',
         encoding="utf-8",
     )
-    probe = probe_wired(tmp_path, _by_name()["bmad-dashboard"])
+    probe = probe_wired(tmp_path, _EXTENSION)
     assert probe.value == "runnable"
 
 
@@ -195,8 +199,7 @@ def test_method_installer_tree_is_not_read_from_a_v7_config_beside_a_bmad_skill_
 
 
 def test_module_code_reads_the_v7_install_record(tmp_path: Path):
-    """Story 165.3: on v7 TEA and the utility skills are wired by the install record (the utility row is the 6.x
-    `utility-skills`), and a 6.x roster left in `_bmad/custom/config.toml` is not read."""
+    """Story 165.3: on v7 TEA and the creative suite are wired by the install record, and a 6.x roster left in `_bmad/custom/config.toml` is not read."""
     root = _v7_record(tmp_path)
     by_name = _by_name()
     assert probe_wired(root, by_name["bmad-method-test-architecture-enterprise"]).value == "unwired"
@@ -205,12 +208,12 @@ def test_module_code_reads_the_v7_install_record(tmp_path: Path):
     (tea / "bmod.toml").write_text('[bmod]\ncode = "tea"\nversion = "4.10.3"\nskills = []\n', encoding="utf-8")
     config = root / "_bmad" / "custom" / "config.toml"
     config.parent.mkdir(parents=True)
-    config.write_text('[modules.utility-skills]\nprovisioned_by = "steward"\n', encoding="utf-8")
+    config.write_text('[modules.cis]\nprovisioned_by = "steward"\n', encoding="utf-8")
 
     probe = probe_wired(root, by_name["bmad-method-test-architecture-enterprise"])
     assert (probe.value, probe.detail) == ("wired", "install record: tea installed")
-    utility = probe_wired(root, by_name["bmad-utility-skills"])
-    assert (utility.value, utility.detail) == ("unwired", "install record: utility not installed")
+    creative = probe_wired(root, by_name["bmad-creative-intelligence-suite"])
+    assert (creative.value, creative.detail) == ("unwired", "install record: cis not installed")
 
 
 def test_module_code_on_a_partial_v7_install_names_what_disagrees(tmp_path: Path):
@@ -233,8 +236,7 @@ def test_module_code_on_a_partial_v7_install_names_what_disagrees(tmp_path: Path
 
 
 def test_the_skip_class_stays_after_its_last_member_left_the_roster():
-    # WDS left the roster 2026-09-05 (Story 45.1); the skip class itself stays.
-    assert "bmad-method-wds-expansion" not in _by_name()
+    # Its last member left the roster 2026-09-05 (Story 45.1); the skip class itself stays.
     retired = SuitePackageDef(name="retired-module", install_class=INSTALL_CLASS_SKIP)
     assert probe_wired(Path("."), retired).value == "skip"
 
@@ -270,7 +272,7 @@ def test_cli_class_falls_back_to_the_local_recipes_env_bin_dir(tmp_path: Path, m
     assert str(exe) in runnable.detail
 
 
-def test_report_names_each_of_the_six_by_class(tmp_path: Path):
+def test_report_names_each_non_module_piece_by_class(tmp_path: Path):
     (tmp_path / "scripts").mkdir()
     (tmp_path / "scripts" / "bmad-loop-worktree").write_text("#!/bin/sh\n", encoding="utf-8")
     (tmp_path / "_bmad" / "core").mkdir(parents=True)
@@ -278,10 +280,6 @@ def test_report_names_each_of_the_six_by_class(tmp_path: Path):
     playbook = tmp_path / INSTALL_CLASS_PLAYBOOK_REL
     playbook.parent.mkdir(parents=True)
     playbook.write_text("npx skills add bmad-labs/skills\n", encoding="utf-8")
-    (tmp_path / "pixi.toml").write_text(
-        '[feature.any-feature.tasks.bmad-dashboard-install]\ncmd = "x"\n[feature.any-feature.tasks.mybmad]\ncmd = "y"\n',
-        encoding="utf-8",
-    )
 
     def _wired(repo: Path, pkg: SuitePackageDef) -> StageProbe:
         return probe_wired(repo, pkg)
@@ -296,17 +294,16 @@ def test_report_names_each_of_the_six_by_class(tmp_path: Path):
     )
     report = build_pipeline_truth_report(tmp_path, hooks=hooks)
     by_name = {p.name: p for p in report.packages}
-    for name, install_class in _SIX_CLASSES.items():
+    for name, install_class in _NON_MODULE_CLASSES.items():
         row = by_name[name]
         assert row.install_class == install_class
         assert row.wired.value != "wired"
-    assert by_name["bmad-module-template"].wired.value == "n/a"
     text = format_pipeline_truth(report, as_json=False)
-    for token in _SIX_CLASSES.values():
+    for token in _NON_MODULE_CLASSES.values():
         assert token in text
 
 
-def test_baseline_json_names_install_class_for_the_six(capsys):
+def test_baseline_json_names_install_class_for_the_non_module_pieces(capsys):
     import json
 
     from pyforge.steward.cli import EXIT_OK, main
@@ -315,12 +312,11 @@ def test_baseline_json_names_install_class_for_the_six(capsys):
     assert rc == EXIT_OK
     payload = json.loads(capsys.readouterr().out)
     by_name = {p["name"]: p for p in payload["packages"]}
-    for name, install_class in _SIX_CLASSES.items():
+    for name, install_class in _NON_MODULE_CLASSES.items():
         assert by_name[name]["install_class"] == install_class
-    assert by_name["bmad-module-template"]["wired"]["value"] == "n/a"
 
 
-# ── Story 46.9: wired fixes -- labs, bmb, tea/cis/utility-skills, manticore ─
+# ── Story 46.9: wired fixes -- labs, a whole skill set, tea/cis, manticore ─
 
 
 def test_labs_wired_when_all_three_consented_skills_present(tmp_path: Path):
@@ -332,51 +328,26 @@ def test_labs_wired_when_all_three_consented_skills_present(tmp_path: Path):
     assert probe.value == "wired"
 
 
-def test_bmb_wired_when_all_five_skill_dirs_present(tmp_path: Path):
+def test_a_skill_set_is_wired_when_every_folder_is_present(tmp_path: Path):
     skills = tmp_path / ".agents" / "skills"
     skills.mkdir(parents=True)
-    for name in (
-        "bmad-bmb-setup",
-        "bmad-agent-builder",
-        "bmad-workflow-builder",
-        "bmad-module-builder",
-        "bmad-eval-runner",
-    ):
+    for name in _SKILL_SET.wire_skill_names_all:
         (skills / name).mkdir()
-    probe = probe_wired(tmp_path, _by_name()["bmad-builder"])
-    assert probe.value == "wired"
+    assert probe_wired(tmp_path, _SKILL_SET).value == "wired"
 
 
-def test_bmb_unwired_when_only_three_of_five_present(tmp_path: Path):
-    """The genuine behavior IMPROVEMENT: the old prefix-based census
-    (`bmad-bmb-`, `bmad-agent-builder`, `bmad-module-builder`) would have
-    falsely reported `wired` on this partial-provision state; the new
-    five-name-ALL census correctly does not."""
+def test_a_partial_skill_set_stays_unwired_even_with_the_config_key_present(tmp_path: Path):
+    """Review finding (HIGH) of Story 46.9: an earlier draft's `wire_skill_names_all` check ran first and not alone, so
+    a miss fell through to the package's `wire_bmad_config_keys` check, which reports a hit from a key that the config
+    merge writes whether or not every skill folder landed."""
     skills = tmp_path / ".agents" / "skills"
     skills.mkdir(parents=True)
-    for name in ("bmad-bmb-setup", "bmad-agent-builder", "bmad-module-builder"):
+    for name in _SKILL_SET.wire_skill_names_all[:2]:
         (skills / name).mkdir()
-    probe = probe_wired(tmp_path, _by_name()["bmad-builder"])
-    assert probe.value == "unwired"
-
-
-def test_bmb_partial_dirs_stays_unwired_even_with_the_config_key_present(tmp_path: Path):
-    """Review finding (HIGH), reproduced live against this repo's own real
-    `_bmad/config.yaml`: an earlier draft's `wire_skill_names_all` check
-    only ran FIRST, not EXCLUSIVELY -- a miss fell through to bmb's own
-    auxiliary `wire_bmad_config_keys=("bmb",)` check, which independently
-    reports a hit from the `bmb:` key `merge-config.py` writes regardless
-    of whether all five skill dirs actually landed. This repo's own
-    `_bmad/config.yaml` genuinely carries that key today, so this is not a
-    hypothetical: the fixture below reproduces the exact live shape."""
-    skills = tmp_path / ".agents" / "skills"
-    skills.mkdir(parents=True)
-    for name in ("bmad-bmb-setup", "bmad-agent-builder", "bmad-module-builder"):
-        (skills / name).mkdir()
+    assert probe_wired(tmp_path, _SKILL_SET).value == "unwired"
     (tmp_path / "_bmad").mkdir()
-    (tmp_path / "_bmad" / "config.yaml").write_text("bmb:\n  provisioned_by: steward\n", encoding="utf-8")
-    probe = probe_wired(tmp_path, _by_name()["bmad-builder"])
-    assert probe.value == "unwired"
+    (tmp_path / "_bmad" / "config.yaml").write_text("one:\n  provisioned_by: steward\n", encoding="utf-8")
+    assert probe_wired(tmp_path, _SKILL_SET).value == "unwired"
 
 
 def test_a_6x_roster_wires_no_module_code(tmp_path: Path):
@@ -465,28 +436,16 @@ def test_manticore_studio_root_env_set_but_empty_falls_back_to_default_not_cwd(t
     assert str(cwd_with_content) not in (probe.detail or "")
 
 
-def test_live_repo_wired_predicates_ad9_and_five_name_and_studio(monkeypatch):
-    """Task 2 AC (live, this repo): labs/bmb/tea/cis/utility-skills are each
-    probed via their respective corrected mechanisms -- all five are
-    backed by git-tracked `.agents/skills/` content, so these five
-    assertions hold on any clone, not just this machine.
-
-    Since the move to BMAD v7 (Story 164.6) `bmad-builder` has left the
-    suite's active set (operator ruling 2026-12-07 (aq)): Story 164.1 retired
-    its skills, Toolsmith in BMAD-METHOD takes its place, and its probe reads
-    `unwired`. A builder skill tree coming back fails this test. The creative
-    suite and the utility skills left too (rulings (aq) and (ar)); their
-    probe reads the v6 module record under `_bmad/` (AD-9), which Story
-    164.2's setup rewrites, so their expected value is derived from that
-    record, as manticore's is from its studio below: true on the tree before
-    that rewrite and after it, and red when the probe stops following the
-    record. The labs skills' four folders come from the committed lock
-    (Story 164.1), so labs reads `wired` on any clone.
+def test_live_repo_wired_predicates_ad9_and_studio(monkeypatch):
+    """Task 2 AC (live, this repo): labs, tea and cis are each probed by their own mechanism. Labs and tea are backed
+    by git-tracked `.agents/skills/` content, so those assertions hold on any clone, not just this machine. The
+    creative suite left the active set at the move to BMAD v7 (operator ruling 2026-12-07 (aq)), so its expected value
+    is derived from the install record, as manticore's is from its studio below.
 
     manticore is different in kind (review finding, Story 46.6): its
     backing state is `$PYFORGE_STUDIO_ROOT` (default `~/pyforge-studio`),
     a directory AD-3 deliberately keeps OUTSIDE git -- never portable
-    across machines or clones the way the other five are. An earlier draft
+    across machines or clones the way the others are. An earlier draft
     hardcoded `== "wired"` here because Story 46.6 happened to complete its
     real studio install on THIS machine, which would fail on any other
     machine (or a fresh clone) where that install never ran. The fix:
@@ -499,13 +458,11 @@ def test_live_repo_wired_predicates_ad9_and_five_name_and_studio(monkeypatch):
     repo = _repo_root()
     roster = _by_name()
     assert probe_wired(repo, roster["bmad-labs-skills"]).value == "wired"
-    assert probe_wired(repo, roster["bmad-builder"]).value == "unwired"
     assert probe_wired(repo, roster["bmad-method-test-architecture-enterprise"]).value == "wired"
     states = module_install_states(cwd=repo)
-    for departed in ("bmad-creative-intelligence-suite", "bmad-utility-skills"):
-        code = roster[departed].module_code
-        expected = "wired" if states.get(_V6_MODULE_NAMES.get(code, code)) == "installed" else "unwired"
-        assert probe_wired(repo, roster[departed]).value == expected, departed
+    creative = roster["bmad-creative-intelligence-suite"]
+    expected = "wired" if states.get(creative.module_code) == "installed" else "unwired"
+    assert probe_wired(repo, creative).value == expected
 
     studio_root = Path("~/pyforge-studio").expanduser()
     studio_skills = studio_root / ".claude" / "skills"
@@ -518,19 +475,17 @@ def test_live_repo_wired_predicates_ad9_and_five_name_and_studio(monkeypatch):
     assert probe_wired(repo, roster["bmad-manticore"]).value == expected_manticore
 
 
-def test_live_repo_names_six_and_template_is_n_a():
-    """Story 46.9: `bmad-labs-skills` is the one exception to "the six
+def test_live_repo_names_each_non_module_piece():
+    """Story 46.9: `bmad-labs-skills` is the one exception to "the
     non-module classes never report wired" -- this repo's own live state has
     all four Story 46.5-consented skills actually provisioned under
     `.agents/skills/`, so the plugin-path class's fixed probe correctly
     reports `wired`, not the stale `documented`."""
     repo = _repo_root()
     roster = _by_name()
-    for name, install_class in _SIX_CLASSES.items():
+    for name, install_class in _NON_MODULE_CLASSES.items():
         probe = probe_wired(repo, roster[name])
-        if name == "bmad-module-template":
-            assert probe.value == "n/a"
-        elif name == "bmad-labs-skills":
+        if name == "bmad-labs-skills":
             assert probe.value == "wired"
         else:
             assert probe.value != "wired", name

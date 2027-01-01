@@ -452,7 +452,7 @@ def test_wired_column_agrees_with_live_pipeline_truth_for_every_row():
         "adoption-register.md § 1 'Wired' column disagrees with a live "
         f"steward suite pipeline-truth run (register, live, detail): {disagreements}"
     )
-    assert len(SUITE_PACKAGES) == 13, "the story's own '13-row register' claim assumes 13 members"
+    assert len(SUITE_PACKAGES) == 8, "the register holds eight rows: six active members and two that left"
 
 
 # ── § 1 and § 4 version cells against the tree (Story 173.3) ────────────────
@@ -636,8 +636,8 @@ def _section_4_disagreements(root: Path) -> list[tuple[str, str, str, str]]:
 
 
 def test_section_4_holds_the_departed_members_and_each_wired_cell_is_live_or_marked():
-    """Since the move to BMAD v7 (Story 164.6) § 4 holds the seven members that left the suite's active set: its rows
-    are exactly the roster's `deprecated` rows, and each Wired cell either agrees with the live wired probe (local and
+    """Since the move to BMAD v7 (Story 164.6) § 4 holds the members that left the suite's active set and stay on
+    its list (two since Story 249.1): its rows are exactly the roster's `deprecated` rows, and each Wired cell either agrees with the live wired probe (local and
     offline, like § 1's test) or begins with `was`, the page's mark of the value the row held at the move, on a member
     the probe no longer finds."""
     disagreements = _section_4_disagreements(_repo_root())
@@ -648,7 +648,7 @@ def test_section_4_holds_the_departed_members_and_each_wired_cell_is_live_or_mar
     )
 
 
-@pytest.mark.parametrize("member", ["bmad-utility-skills", "bmad-labs-skills"])
+@pytest.mark.parametrize("member", ["bmad-labs-skills"])
 @pytest.mark.parametrize("planted", ["was wired", "was unwired"])
 def test_a_historical_mark_on_a_member_the_probe_still_finds_is_named(member: str, planted: str, monkeypatch):
     """Story 173.3 (DW-steward-164-6-8): the mark is no way past the live probe. A cell that carries it on a member the

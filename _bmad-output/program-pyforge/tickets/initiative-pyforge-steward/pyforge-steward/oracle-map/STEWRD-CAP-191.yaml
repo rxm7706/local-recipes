@@ -11,6 +11,7 @@ tests:
 - unit/test_skill_writers_keep_one_tree.py
 - unit/test_skill_forge_writes_the_one_tree.py
 - meta/test_skill_path_filters.py
+- unit/test_gone_upstreams_stay_out.py
 notes: 'Story 164.1 (done on the execution branch, released by the operator on 2026-12-11):
   the module set `docs/governance/bmad-module-set.toml`, the estate''s list `docs/governance/estate-skills.toml`,
   the committed `skills-lock.json` and the check `scripts/skill_lock_check.py` (pixi
@@ -32,5 +33,7 @@ notes: 'Story 164.1 (done on the execution branch, released by the operator on 2
   is Story 165.3''s. Story 173.1: the check''s `scripts` rule holds the scripts setup
   copies to `_bmad/<row name>/scripts/` to the row''s `scripts_digest`, which the
   upgrade apply writes; `unit/test_upgrade_apply.py` and `unit/test_skill_forge_row.py`
-  hold the writer.'
+  hold the writer. Story 249.1: `unit/test_gone_upstreams_stay_out.py` fails when
+  the lock, the module set, the suite''s list or the roster names a BMAD repository
+  that is archived or gone.'
 id: STEWRD-CAP-191

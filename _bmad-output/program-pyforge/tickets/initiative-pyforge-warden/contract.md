@@ -467,7 +467,6 @@ exists in that Spec and that each path named exists.
 |---|---|---|
 | The MCP face: `start_audit` and `get_audit` (section 6) | `django_warden_fabric/mcp_asgi.py` | `spec-pyforge-unifying-strategy:UNIFY-CAP-4`, `spec-pyforge-unifying-strategy:UNIFY-CAP-20` |
 | The station skill and the persona | `.claude/skills/pyforge-warden/`, `.claude/skills/bmad-agent-warden/` | `spec-pyforge-unifying-strategy:UNIFY-CAP-15`, `spec-pyforge-unifying-strategy:UNIFY-CAP-16` |
-| The two review lenses warden wields, `bmad-os-review-pr` and `bmad-os-findings-triage` (warden Story 11.1) | `.claude/skills/bmad-os-review-pr/`, `.claude/skills/bmad-os-findings-triage/` | `spec-pyforge-steward:STEWRD-CAP-32` (Station routing) |
 | The TEA advisory's provisioning: the `tea` roster entry and the `tea-test-review` task (section 10.1) | steward's `provision --module tea` | `spec-pyforge-steward:STEWRD-CAP-33` |
 
 ### Recorded as-is
