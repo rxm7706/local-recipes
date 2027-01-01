@@ -9,7 +9,7 @@ baseline_revision: "6a178791be43b576ba86fa3a5a7fd28fba038897"
 
 # 146.1 result
 
-MARSHL-CAP-319 and CORE-CAP-17. `S` is `src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py`, `T` is `src/shared/packages/pyforge-core/tests/unit/test_ticket_tree.py`, `L` is `src/shared/packages/pyforge-core/tests/unit/test_ticket_tree_reads_the_tracked_store.py`.
+MARSHL-CAP-319 and CORE-CAP-17. `S` is `src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py`, `T` is `src/shared/packages/pyforge-core/tests/unit/test_ticket_tree.py`, `L` is `src/shared/packages/pyforge-core/tests/unit/test_ticket_tree_reads_the_tracked_store.py`, `F` is `src/shared/packages/pyforge-core/src/pyforge/core/flags.py`.
 
 ## Change
 
@@ -26,19 +26,19 @@ Both states of the flag are tested in `src/shared/packages/pyforge-core/tests/un
 
 | ID | Implementation (file:line) | Executed Test / Command | Observed Result |
 |---|---|---|---|
-| MARSHL-CAP-319 read | `S:457`, `S:487` | `T:321` (five commands), `L` `seam` fixture over the nine initiatives | passed; the process seam ran nothing with the flag on |
-| MARSHL-CAP-319 lock | `S:451` | `T:321`; `L:202` while another process holds the exclusive lock | passed |
-| MARSHL-CAP-319 tickets | no edit | `git diff --quiet 6a178791be43b576ba86fa3a5a7fd28fba038897 -- _bmad/method/scripts/tickets.py`; `T:433` | exit 0; blob `e9a7f0325a97c1d3b21ebd71df13723ce07db685` |
+| MARSHL-CAP-319 read | `S:457`, `S:487` | `T:324` (five commands), `L` `seam` fixture over the nine initiatives | passed; the process seam ran nothing with the flag on |
+| MARSHL-CAP-319 lock | `S:451`; `F:563` for reads at once | `T:324`; `T:520` for the first 16 reads of a process at once; `L:202` while another process holds the exclusive lock | passed |
+| MARSHL-CAP-319 tickets | no edit | `git diff --quiet 6a178791be43b576ba86fa3a5a7fd28fba038897 -- _bmad/method/scripts/tickets.py`; `T:436` | exit 0; blob `e9a7f0325a97c1d3b21ebd71df13723ce07db685` |
 | MARSHL-CAP-319 jobs | `S:487` | `pixi run --frozen -e pyforge-guild python scripts/detectors.py --scope repo --jobs 4` | no ticket-store timeout in the output; exit 1 for `docs-currency` alone, see Gates |
-| MARSHL-CAP-319 flag | `S:413-418` | `T:333`, `T:341`; `L:213` waits for the lock with the flag off | passed |
-| CORE-CAP-17 same object | `S:421-477` | `T:351`, `L:150`, `L:158` | passed |
-| CORE-CAP-17 same errors | `S:421-477` | `T:359`, `T:371`, `T:379`, `L:167` | passed |
-| CORE-CAP-17 `mark` | `S:68` | `T:389` | passed |
+| MARSHL-CAP-319 flag | `S:413-418` | `T:336`, `T:344`; `L:213` waits for the lock with the flag off | passed |
+| CORE-CAP-17 same object | `S:421-477` | `T:354`, `L:150`, `L:158` | passed |
+| CORE-CAP-17 same errors | `S:421-477` | `T:362`, `T:374`, `T:382`, `L:167` | passed |
+| CORE-CAP-17 `mark` | `S:68` | `T:392` | passed |
 | CORE-CAP-17 by path | `S` | `pixi run --frozen -e site python src/shared/packages/pyforge-core/tests/by_path/read_fixture_store.py` | exit 0 |
 
 ### Red, before the code change
 
-- `pixi run --frozen -e pyforge-core python -m pytest <T> -q --tb=line`: exit 1, `7 failed, 88 passed`. Failed: the five cases of `T:321` and the two of `T:448`.
+- `pixi run --frozen -e pyforge-core python -m pytest <T> -q --tb=line`: exit 1, `7 failed, 88 passed`. Failed: the five cases of `T:324` and the two of `T:451`.
 - `pixi run --frozen -e pyforge-core python -m pytest <L> -q --tb=line --durations=8`: exit 1, `1 failed, 89 passed, 37 errors`. The 37 errors are the flag-on cases of the `seam` fixture.
 - The same file with `-k another_process_holds` on the baseline source: exit 1, `1 failed, 1 passed`, with `timed out waiting for ticket store`.
 
@@ -63,6 +63,41 @@ The other new cases hold what must not change, so they pass on the baseline. Eac
 | `detectors.py --scope repo --jobs 4` | 1 | the same one finding, no timeout |
 
 The finding is `docs/how-to/driving-a-pyforge-station-backlog.md`: it lists `ticket_tree.py` as a source and its `verified` date is a day older than this change. The page is outside this Story's surface, so it is not edited. Its text was read against the change and still holds; only the date moves. With that one-line patch applied, `docs-currency` and `spec-surface` each exit 0.
+
+## Send-back 1
+
+The first independent full review judged `8efa83b1b` and came back NOT CLEAR, with one blocking finding, F1. This send-back closes F1 alone. The independent re-review is still owed.
+
+**F1:** with the flag on, reads at once could take the exclusive lock and time out. Where the flagd provider is installed (`pyforge-guild`, `pyforge-steward`), `read_boolean` bound the provider and remembered its source before the provider was ready. A second thread then read at once, got `PROVIDER_NOT_READY`, and took the default, off. That read ran `tickets.py` as a process, which takes the lock.
+
+**Fix:** `read_boolean` binds the provider, waits for it and evaluates under one process-local lock (`F:395`, `F:563`). A second thread waits for the provider and no longer reads the default. The lock covers the evaluation too, so a read of another flag tree cannot replace the provider between the two steps. What a missing key, an unreadable tree, a real off and a bad environment read as is unchanged. `S` and `tickets.py` are not edited.
+
+**Test:** `T:520` starts 16 first reads together, on one flag tree and on two. It runs on a stand-in provider in each environment, and on the installed flagd provider where there is one. `pyforge-core` holds none, so the two installed cases skip there.
+
+| Check | At `8efa83b1b` source | With the fix |
+|---|---|---|
+| `T -k first_reads_of_a_process` in `pyforge-core` | exit 1, `2 failed, 2 skipped` | exit 0 |
+| the same in `pyforge-guild` | exit 1, `4 failed` | exit 0, `4 passed`, 6 runs of 6 |
+| `T` and `test_flags_reader.py` in `pyforge-core` | not run | exit 0, `256 passed, 3 skipped` |
+| the same in `pyforge-guild` and in `pyforge-steward` | not run | exit 0, `259 passed` in each |
+| `pyforge-guild`, cold process, flag on, another process holding the lock, 16 `status` reads of a copy of the store | exit 1, 12 returned, 4 `timed out waiting for ticket store`, 30.5 s | exit 0, 16 returned, 3 runs of 3, 5.8 s to 6.5 s |
+
+Gates, run again with the fix:
+
+| Command | Exit | Result |
+|---|---|---|
+| `pyforge-core-test` | 0 | `716 passed, 3 skipped`, then `2401 passed` |
+| `pyforge-marshal-test` | 0 | `14600 passed, 17 skipped`, then `27 passed, 4 skipped` |
+| `pyforge-marshal-live-test` | 0 | `1053 passed` |
+| `src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py` in `pyforge-steward` | 0 | `72 passed` |
+| `src/shared/packages/pyforge-steward/tests/meta/test_flag_provider_leak_order.py` in `pyforge-steward` | 0 | `5 passed` |
+| by-path script in `site` | 0 | the fixture's statuses |
+| `lint-types` | 0 | ok |
+| `pyforge-testing-kit-test` | 0 | `221 passed`, then `58 passed` |
+| `detectors-ci` | 1 | one finding: `docs-currency-authored-stale`, `docs/how-to/driving-a-pyforge-station-backlog.md` (off this surface) |
+
+- Ruling: the lock is in `flags.py` and not around the flag read in `ticket_tree.py` - a thread that reads another flag binds the same provider, and would leave the race open - reads of an on flag in one process queue for the evaluation.
+- Left as it was: a provider that is not ready within 8 s still reads the default with a warning, for one thread as for many, and a ticket read then takes the lock.
 
 ## Rulings
 

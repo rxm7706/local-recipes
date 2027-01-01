@@ -74,6 +74,7 @@ import re
 import shutil
 import sys
 import tempfile
+import threading
 import time
 from collections.abc import Mapping
 from datetime import date, timedelta
@@ -389,6 +390,9 @@ def render(environment: str, *, flags_path: Path | str | None = None) -> bytes:
 
 _RENDER_DIR: Path | None = None
 _PROVIDER_SOURCE: str | None = None
+#: One OpenFeature read at a time: the provider is the process's own, and it answers the default until it is ready.
+#: A second thread waits for it here, and no thread binds another tree between a read's binding and its answer.
+_PROVIDER_LOCK = threading.RLock()
 
 
 def _render_dir() -> Path:
@@ -524,8 +528,8 @@ def read_boolean(key: str, default: bool = False, *, flags_path: Path | str | No
     WARN plus ``default``, which could read ON.
 
     When OpenFeature is installed (Story 76.3), the composed tree is evaluated
-    through the in-process FILE provider; otherwise the same semantics are read
-    directly from the composed JSON.
+    through the in-process FILE provider, one thread at a time; otherwise the same
+    semantics are read directly from the composed JSON.
     """
     environment = current_environment()  # before any read: a bad environment never reads ON
     resolved = cutover_root.resolve_flags_path(flags_path)
@@ -556,8 +560,8 @@ def read_boolean(key: str, default: bool = False, *, flags_path: Path | str | No
         or not isinstance(variants[variant], bool)
     ):
         return structural
-    evaluation_path = _evaluation_path(resolved, environment)
-    via_openfeature = _read_boolean_openfeature(key, default, evaluation_path)
+    with _PROVIDER_LOCK:
+        via_openfeature = _read_boolean_openfeature(key, default, _evaluation_path(resolved, environment))
     if via_openfeature is not None:
         return via_openfeature
     return structural

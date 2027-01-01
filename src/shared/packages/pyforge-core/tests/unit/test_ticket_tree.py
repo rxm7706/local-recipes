@@ -12,13 +12,16 @@ import json
 import os
 import subprocess
 import sys
-from collections.abc import Sequence
+import threading
+import time
+from collections.abc import Iterator, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from types import ModuleType, SimpleNamespace
 
 import pytest
 
-from pyforge.core import planning_store, ticket_tree
+from pyforge.core import flags, planning_store, ticket_tree
 from pyforge.core.errors import PyforgeError
 from pyforge.core.process import PosixProcess, ProcessError, ProcessResult
 from pyforge.core.ticket_tree import TicketRow, TicketStoreRefused, TicketTreeError
@@ -463,6 +466,77 @@ def test_four_reads_at_once_run_one_by_one_and_each_get_their_own_answer(checkou
         found = list(pool.map(lambda ref: ticket_tree.find(checkout, "marshal", ref)["ref"], refs))
     assert found == refs
     assert not _marker(checkout, "overlapped").exists()
+
+
+def _stand_in_openfeature(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The OpenFeature modules ``pyforge.core.flags`` loads, for an environment without them. As the installed ones
+    do, ``set_provider`` returns before the provider is ready, and until then a read answers its default with
+    ``PROVIDER_NOT_READY``."""
+
+    class FlagdProvider:
+        def __init__(self, *, resolver_type: str, offline_flag_source_path: str) -> None:
+            self.source = Path(offline_flag_source_path)
+            self.ready_at = float("inf")
+
+    bound: list[FlagdProvider] = []
+
+    def set_provider(provider: FlagdProvider) -> None:
+        provider.ready_at = time.monotonic() + 0.05
+        bound.append(provider)
+
+    def get_boolean_details(key: str, default: bool) -> SimpleNamespace:
+        provider = bound[-1]
+        if time.monotonic() < provider.ready_at:
+            return SimpleNamespace(value=default, error_code="PROVIDER_NOT_READY", error_message=None)
+        flag = json.loads(provider.source.read_text(encoding="utf-8"))["flags"][key]
+        return SimpleNamespace(value=flag["variants"][flag["defaultVariant"]], error_code=None, error_message=None)
+
+    client = SimpleNamespace(get_boolean_details=get_boolean_details)
+    flagd = "openfeature.contrib.provider.flagd"
+    for name, names in {
+        "openfeature.api": {"set_provider": set_provider, "get_client": lambda: client},
+        flagd: {"FlagdProvider": FlagdProvider},
+        f"{flagd}.config": {"ResolverType": SimpleNamespace(FILE="file")},
+    }.items():
+        module = ModuleType(name)
+        module.__dict__.update(names)
+        monkeypatch.setitem(sys.modules, name, module)
+
+
+@pytest.fixture(params=["stand-in", "installed"])
+def cold_flag_provider(request, monkeypatch) -> Iterator[None]:
+    """No flag provider bound yet, as in a process that has read no flag. ``installed`` is the real flagd provider,
+    which ``pyforge-guild`` and ``pyforge-steward`` hold; the leaf's own environment does not, and skips it."""
+    if request.param == "stand-in":
+        _stand_in_openfeature(monkeypatch)
+    else:
+        pytest.importorskip("openfeature.contrib.provider.flagd")
+    flags._PROVIDER_SOURCE = None  # noqa: SLF001 -- the process-local provider pin
+    yield
+    flags._PROVIDER_SOURCE = None  # noqa: SLF001 -- the next read binds its own provider again
+
+
+@pytest.mark.parametrize("roots", [1, 2])
+def test_the_first_reads_of_a_process_at_once_all_run_in_process(tmp_path, capsys, cold_flag_provider, roots):
+    """The first flag read binds the flag provider, which is not ready at once: a read beside it must not take that
+    for the flag being off, and so run the script with the lock. With two roots, each read binds its own flag tree."""
+    checkouts = [tmp_path / f"checkout-{n}" for n in range(roots)]
+    for root in checkouts:
+        _write(planning_store.tickets_script(root), STAND_IN)
+        _set_flag(root, on=True)
+    runner, threads = FakeRunner(), 16
+    together = threading.Barrier(threads)
+
+    def read(n: int) -> str:
+        together.wait(timeout=30)
+        return ticket_tree.status(checkouts[n % roots], "marshal", runner=runner).get("root", "ran as a process")
+
+    with ThreadPoolExecutor(max_workers=threads) as pool:
+        answers = list(pool.map(read, range(threads)))
+    assert answers == [str(checkouts[n % roots]) for n in range(threads)]
+    assert runner.calls == []
+    assert capsys.readouterr().err == ""
+    assert flags._PROVIDER_SOURCE is not None  # noqa: SLF001 -- the reads went through the provider
 
 
 # -- without a process: a written tree -----------------------------------------------------------------------------
