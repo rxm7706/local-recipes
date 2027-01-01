@@ -11,15 +11,18 @@ from __future__ import annotations
 import json
 import subprocess
 import threading
+import time
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
 
-from pyforge.steward import preflight
+from pyforge.steward import preflight, preflight_receipt
 
 INV = "pyforge-guild"
 _NOOP_INSTALL = lambda _env: 0  # noqa: E731
 LANES = {"alpha": "pytest a -q", "beta": "pytest b -q"}
+THREE_LANES = {"alpha": "pytest a -q", "beta": "pytest b -q", "gamma": "pytest g -q"}
 LANE_CACHE_FLAG = "pyforge.steward.lane_cache"
 
 
@@ -170,13 +173,20 @@ def test_the_flag_off_runs_every_selected_lane(repo: Path, monkeypatch: pytest.M
 
 
 def test_a_red_lane_is_never_skipped(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """F7: at least three lanes, so a skipped red lane shows (a two-lane all-red run hides it behind the
+    all-skip guard)."""
+    (repo / "pixi.toml").write_text(_pixi(THREE_LANES), encoding="utf-8")
+    _commit(repo, "three lanes")
     _patch_lane_cache(monkeypatch, True)
     runs = Runs()
-    runs.red = {"alpha", "beta"}
+    runs.red = {"beta", "gamma"}
     assert _run(repo, runs, keep_going=True) == preflight.EXIT_LANE_RED
-    runs.red = {"beta"}
+    assert sorted(runs.started) == ["alpha", "beta", "gamma"]
+    before = len(runs.started)
     assert _run(repo, runs, keep_going=True) == preflight.EXIT_LANE_RED
-    assert runs.started == ["alpha", "beta", "alpha", "beta"], "both lanes were red, so both rerun"
+    reran = sorted(runs.started[before:])
+    assert reran == ["beta", "gamma"], "both red lanes rerun; the one green lane is skipped"
+    assert "alpha" not in reran
 
 
 def test_whole_run_green_reuse_still_starts_no_lane(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -189,3 +199,297 @@ def test_whole_run_green_reuse_still_starts_no_lane(repo: Path, monkeypatch: pyt
     assert sorted(runs.started) == ["alpha", "beta"]
     reuse = _journal(repo)[-1]
     assert reuse["phase"] == "reuse" and reuse["verdict"] == "ok"
+
+
+# --- F1/F3/F4/F6/F7 send-back (review 1 NOT CLEAR) ---------------------------------------------------------------
+
+_INV = INV
+
+
+def _write_journal(repo: Path, records: list[dict]) -> None:
+    path = repo / preflight.JOURNAL_RELATIVE
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("".join(json.dumps(r) + "\n" for r in records), encoding="utf-8")
+
+
+def _lane_row(task: str, status: str, **extra: object) -> dict:
+    return {"task": task, "environment": _INV, "status": status, **extra}
+
+
+def _red_run(state: preflight.TreeState, lanes: list[dict], *, now: datetime, age_s: float = 30.0) -> dict:
+    """A journaled non-ok run of ``state`` that finished ``age_s`` seconds before ``now``."""
+    return {
+        "run_id": "r1",
+        "verdict": "red",
+        "tree": state.to_journal(),
+        "started_at": (now - timedelta(seconds=age_s + 5.0)).isoformat(),
+        "total_seconds": 5.0,
+        "lanes": lanes,
+    }
+
+
+class ArtifactRuns(Runs):
+    """alpha builds an ignored artifact from the tracked file; beta judges the artifact (F1 false-green).
+
+    beta waits for alpha to (re)write the artifact before it reads, so the test is not a lane race: when alpha runs
+    it rebuilds the artifact from the current tree; when alpha is skipped the stale artifact is what beta sees.
+    """
+
+    root: Path
+
+    def __call__(self, ctx: preflight.LaneRunContext) -> int:
+        super().__call__(ctx)
+        out = self.root / ".steward" / "artifact.txt"
+        if ctx.lane.task == "alpha":
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text((self.root / "tracked.txt").read_text(encoding="utf-8"), encoding="utf-8")
+            return 0
+        deadline = time.monotonic() + 5.0
+        while not out.is_file() and time.monotonic() < deadline:
+            time.sleep(0.01)
+        time.sleep(0.2)  # let a running alpha overwrite a stale artifact before beta judges it
+        return 0 if out.is_file() and out.read_text(encoding="utf-8") == "good\n" else 1
+
+
+@pytest.mark.parametrize("how", ["commit_then_reset", "dirty_edit_then_checkout"])
+def test_a_tree_that_changed_and_came_back_reruns_every_lane(
+    repo: Path, monkeypatch: pytest.MonkeyPatch, how: str
+) -> None:
+    """F1: a later judged run on another tree (or a null tree) means the cache is not this run's source."""
+    _patch_lane_cache(monkeypatch, True)
+    runs = ArtifactRuns()
+    runs.root = repo
+    head_a = _git(repo, "rev-parse", "HEAD")
+    assert _run(repo, runs, keep_going=True) == preflight.EXIT_LANE_RED  # tracked.txt == "one": beta red
+    (repo / "tracked.txt").write_text("good\n", encoding="utf-8")
+    if how == "commit_then_reset":
+        _commit(repo, "try a fix")
+    assert _run(repo, runs, keep_going=True) == preflight.EXIT_OK  # tree B (clean) or dirty (null tree)
+    if how == "commit_then_reset":
+        _git(repo, "reset", "-q", "--hard", head_a)
+    else:
+        _git(repo, "checkout", "-q", "--", "tracked.txt")
+    assert (repo / "tracked.txt").read_text(encoding="utf-8") == "one\n"
+    before = len(runs.started)
+    code = _run(repo, runs, keep_going=True)
+    reran = runs.started[before:]
+    assert "alpha" in reran, "alpha must rerun on tree A; a later run on another/null tree is not a cache source"
+    assert code == preflight.EXIT_LANE_RED, "tree A holds 'one', which beta rejects, so the run is red"
+
+
+def test_a_later_run_with_a_null_tree_reruns_every_lane(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """F1: a ``PYFORGE_PREFLIGHT_REUSE=0`` run left a red lane under a null tree; the next run reruns every lane."""
+    _patch_lane_cache(monkeypatch, True)
+
+    class Residue(Runs):
+        leave = False
+
+        def __call__(self, ctx: preflight.LaneRunContext) -> int:
+            code = super().__call__(ctx)
+            if self.leave and ctx.lane.task == "alpha":
+                (repo / "residue.txt").write_text("x\n", encoding="utf-8")
+            return code
+
+    runs = Residue()
+    runs.red = {"beta"}
+    assert _run(repo, runs, keep_going=True) == preflight.EXIT_LANE_RED
+    runs.red, runs.leave = {"alpha"}, True
+    assert _run(repo, runs, keep_going=True, reuse=False) == preflight.EXIT_LANE_RED
+    assert _judged(repo)[-1]["tree"] is None, "the reuse-off run's untracked residue made the tree dirty (null)"
+    (repo / "residue.txt").unlink()
+    runs.red, runs.leave = set(), False
+    before = len(runs.started)
+    assert _run(repo, runs) == preflight.EXIT_OK
+    assert sorted(runs.started[before:]) == ["alpha", "beta"], "alpha's newest run was red under a null tree"
+
+
+def test_cached_ok_lanes_reruns_a_lane_whose_execution_is_older_than_the_window(repo: Path) -> None:
+    """F3: a cached lane's age is measured from the run that executed it, not from the chain of reruns."""
+    state = preflight.tree_state(repo)
+    assert state is not None
+    now = datetime.now(tz=UTC)
+    stale = (now - timedelta(seconds=preflight.REUSE_MAX_AGE_SECONDS + 300.0)).isoformat()
+    run = _red_run(
+        state,
+        [
+            _lane_row("alpha", "ok", seconds=0.0, cached=True, cached_from="r0", executed_at=stale),
+            _lane_row("beta", "red"),
+        ],
+        now=now,
+    )
+    _write_journal(repo, [run])
+    lanes = [preflight.Lane("alpha", _INV), preflight.Lane("beta", _INV)]
+    found, keep = preflight.cached_ok_lanes(repo / preflight.JOURNAL_RELATIVE, state, lanes, now=now)
+    assert (("alpha", _INV)) not in keep, "a lane executed over the window ago must rerun, not be skipped again"
+
+
+def test_reusable_run_rejects_a_green_run_whose_cached_lane_is_stale(repo: Path) -> None:
+    """F3: a whole-run reuse must not treat a cached lane as fresh when its execution is older than the window."""
+    state = preflight.tree_state(repo)
+    assert state is not None
+    now = datetime.now(tz=UTC)
+    lanes = [preflight.Lane("alpha", _INV), preflight.Lane("beta", _INV)]
+    run = {
+        "run_id": "g1",
+        "verdict": "ok",
+        "tree": state.to_journal(),
+        "started_at": (now - timedelta(seconds=60.0)).isoformat(),
+        "total_seconds": 5.0,
+        "lanes": [
+            _lane_row(
+                "alpha",
+                "ok",
+                seconds=0.0,
+                cached=True,
+                cached_from="r0",
+                executed_at=(now - timedelta(seconds=preflight.REUSE_MAX_AGE_SECONDS + 300.0)).isoformat(),
+            ),
+            _lane_row("beta", "ok", seconds=1.0),
+        ],
+    }
+    _write_journal(repo, [run])
+    assert preflight.reusable_run(repo / preflight.JOURNAL_RELATIVE, state, lanes, now=now) is None
+    run["lanes"][0]["executed_at"] = (now - timedelta(seconds=60.0)).isoformat()  # a fresh cached execution
+    _write_journal(repo, [run])
+    assert preflight.reusable_run(repo / preflight.JOURNAL_RELATIVE, state, lanes, now=now) is not None
+
+
+def test_a_partial_rerun_keeps_a_readable_preflight_receipt(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """F4: the receipt reads the report of the run that executed ``preflight-prove-rows``."""
+    _patch_lane_cache(monkeypatch, True)
+    (repo / "pixi.toml").write_text(_pixi({**LANES, "preflight-prove-rows": "true"}), encoding="utf-8")
+    _commit(repo, "with prove rows")
+
+    class Prove(Runs):
+        def __call__(self, ctx: preflight.LaneRunContext) -> int:
+            if ctx.lane.task == "preflight-prove-rows":
+                out = repo / ".steward" / "preflight" / "prove-rows" / f"{ctx.env['PYFORGE_PREFLIGHT_RUN_ID']}.json"
+                out.parent.mkdir(parents=True, exist_ok=True)
+                out.write_text(json.dumps({"rows": [], "not_judged": 0, "exit_code": 0}), encoding="utf-8")
+            return super().__call__(ctx)
+
+    runs = Prove()
+    runs.red = {"beta"}
+    assert _run(repo, runs, keep_going=True) == preflight.EXIT_LANE_RED
+    runs.red = set()
+    assert _run(repo, runs) == preflight.EXIT_OK
+    last = preflight_receipt._last_journal_record(repo)
+    assert preflight_receipt._prove_rows_counts(repo, last) == (0, 0), "the partial rerun executed prove-rows"
+    assert _run(repo, runs) == preflight.EXIT_OK  # whole-run reuse of the partial rerun
+    again = preflight_receipt._prove_rows_counts(repo, preflight_receipt._last_journal_record(repo))
+    assert again == (0, 0), "the reuse of the partial run keeps a readable report too"
+
+
+def test_cached_rows_do_not_poison_lane_medians(repo: Path) -> None:
+    """F6: a cached ``ok`` row (seconds 0.0) must not count toward a lane's median."""
+    state = preflight.tree_state(repo)
+    assert state is not None
+    now = datetime.now(tz=UTC)
+
+    def green_run(run_id: str, lane: dict) -> dict:
+        return {
+            "run_id": run_id,
+            "verdict": "ok",
+            "tree": state.to_journal(),
+            "started_at": (now - timedelta(seconds=60.0)).isoformat(),
+            "total_seconds": 1.0,
+            "lanes": [lane],
+        }
+
+    records = [green_run("r0", _lane_row("alpha", "ok", seconds=0.4))]
+    records += [
+        green_run(
+            f"r{i}", _lane_row("alpha", "ok", seconds=0.0, cached=True, cached_from="r0", executed_at=now.isoformat())
+        )
+        for i in range(1, 4)
+    ]
+    _write_journal(repo, records)
+    medians = preflight.lane_medians(repo / preflight.JOURNAL_RELATIVE)
+    assert medians[("alpha", _INV)] == 0.4, "cached rows (seconds 0.0) must not drag the median to 0"
+
+
+def test_a_red_lane_with_a_green_stand_in_is_not_skipped(repo: Path) -> None:
+    """F7 (own-status guard): gamma's own last status is red, so a green stand-in must not skip it."""
+    state = preflight.tree_state(repo)
+    assert state is not None
+    now = datetime.now(tz=UTC)
+    run = _red_run(
+        state,
+        [_lane_row("alpha", "ok"), _lane_row("beta", "ok"), _lane_row("gamma", "red"), _lane_row("delta", "red")],
+        now=now,
+    )
+    _write_journal(repo, [run])
+    lanes = [preflight.Lane("alpha", _INV), preflight.Lane("gamma", _INV), preflight.Lane("delta", _INV)]
+    stands_for = {("gamma", _INV): ("beta", _INV)}
+    _found, keep = preflight.cached_ok_lanes(
+        repo / preflight.JOURNAL_RELATIVE, state, lanes, stands_for=stands_for, now=now
+    )
+    assert ("gamma", _INV) not in keep, "a lane whose own last status is red is never skipped via a stand-in"
+    assert ("alpha", _INV) in keep
+
+
+@pytest.mark.parametrize("status", ["cancelled", "not-run"])
+def test_a_lane_that_was_not_green_is_not_counted_green_for_a_stand_in(repo: Path, status: str) -> None:
+    """F7 (green set): a cancelled or not-run lane must not stand in as green for another lane."""
+    state = preflight.tree_state(repo)
+    assert state is not None
+    now = datetime.now(tz=UTC)
+    run = _red_run(
+        state,
+        [_lane_row("alpha", "ok"), _lane_row("beta", status), _lane_row("gamma", "red")],
+        now=now,
+    )
+    _write_journal(repo, [run])
+    lanes = [preflight.Lane("alpha", _INV), preflight.Lane("ss", _INV), preflight.Lane("gamma", _INV)]
+    stands_for = {("ss", _INV): ("beta", _INV)}
+    _found, keep = preflight.cached_ok_lanes(
+        repo / preflight.JOURNAL_RELATIVE, state, lanes, stands_for=stands_for, now=now
+    )
+    assert ("ss", _INV) not in keep, f"a {status} stand-in must not skip the lane it stands for"
+
+
+def test_a_cached_stand_in_lane_is_skipped(repo: Path) -> None:
+    """F7 (stand-ins): a green stand-in lets the lane it stands for be skipped."""
+    state = preflight.tree_state(repo)
+    assert state is not None
+    now = datetime.now(tz=UTC)
+    run = _red_run(
+        state,
+        [_lane_row("alpha", "ok"), _lane_row("beta", "ok"), _lane_row("gamma", "red")],
+        now=now,
+    )
+    _write_journal(repo, [run])
+    lanes = [preflight.Lane("alpha", _INV), preflight.Lane("ss", _INV), preflight.Lane("gamma", _INV)]
+    stands_for = {("ss", _INV): ("beta", _INV)}
+    _found, keep = preflight.cached_ok_lanes(
+        repo / preflight.JOURNAL_RELATIVE, state, lanes, stands_for=stands_for, now=now
+    )
+    assert ("ss", _INV) in keep, "a green stand-in (beta) covers ss"
+
+
+def test_a_non_ok_run_with_all_selected_lanes_green_is_not_a_whole_run_reuse(repo: Path) -> None:
+    """F7 (all-skip guard): a non-ok run is never treated as a whole-run reuse, even when every selected lane is ok."""
+    state = preflight.tree_state(repo)
+    assert state is not None
+    now = datetime.now(tz=UTC)
+    run = _red_run(
+        state,
+        [_lane_row("alpha", "ok"), _lane_row("beta", "ok"), _lane_row("gamma", "red")],
+        now=now,
+    )
+    _write_journal(repo, [run])
+    lanes = [preflight.Lane("alpha", _INV), preflight.Lane("beta", _INV)]  # gamma (the red lane) is not selected
+    found, keep = preflight.cached_ok_lanes(repo / preflight.JOURNAL_RELATIVE, state, lanes, now=now)
+    assert found is None and not keep, "when every selected lane would be skipped, nothing is skipped"
+
+
+def test_reuse_disabled_runs_every_selected_lane(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """F7 (reuse gate): ``PYFORGE_PREFLIGHT_REUSE=0`` never consults the lane cache."""
+    _patch_lane_cache(monkeypatch, True)
+    runs = Runs()
+    runs.red = {"beta"}
+    assert _run(repo, runs, keep_going=True) == preflight.EXIT_LANE_RED
+    before = len(runs.started)
+    runs.red = set()
+    assert _run(repo, runs, reuse=False) == preflight.EXIT_OK
+    assert sorted(runs.started[before:]) == ["alpha", "beta"], "reuse off reruns every selected lane"
