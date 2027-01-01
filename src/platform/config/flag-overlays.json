@@ -133,6 +133,7 @@
     "pyforge.mason.gate.cfe_seam": "on",
     "pyforge.steward.gate.summary_checks": "on",
     "pyforge.steward.gate.prove_rows": "on",
+    "pyforge.steward.parallel_perf_kit": "on",
     "pyforge.scribe.gate.instruction_parity": "on",
     "pyforge.scribe.gate.team_memory": "on"
   },
@@ -270,6 +271,7 @@
     "pyforge.mason.gate.cfe_seam": "on",
     "pyforge.steward.gate.summary_checks": "on",
     "pyforge.steward.gate.prove_rows": "on",
+    "pyforge.steward.parallel_perf_kit": "on",
     "pyforge.scribe.gate.instruction_parity": "on",
     "pyforge.scribe.gate.team_memory": "on"
   },
@@ -407,6 +409,7 @@
     "pyforge.mason.gate.cfe_seam": "on",
     "pyforge.steward.gate.summary_checks": "on",
     "pyforge.steward.gate.prove_rows": "on",
+    "pyforge.steward.parallel_perf_kit": "on",
     "pyforge.scribe.gate.instruction_parity": "on",
     "pyforge.scribe.gate.team_memory": "on"
   }

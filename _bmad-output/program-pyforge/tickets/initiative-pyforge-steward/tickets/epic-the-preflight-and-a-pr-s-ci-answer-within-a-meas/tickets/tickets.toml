@@ -698,3 +698,16 @@ after = []
 hitl = false
 risk = "low"
 notes = ["from: churn rulings (cn)-(cp) of 2026-12-17"]
+
+[[entry]]
+id = 59
+type = "story"
+title = "a performance kit measures the preflight on each machine"
+description = "An operator runs one kit on any Linux machine, gets the preflight's times alone and with up to four at once at frozen commits, and compares two machines or two commits."
+verify = "compare refuses two result folders whose machine and commits both differ; a run while another preflight runs starts nothing; no result file holds a home path"
+covers = ["STEWRD-CAP-175"]
+after = []
+hitl = false
+risk = "low"
+notes = ["from: operator, 2026-12-31, 'Folder, then PR'"]
+refine = true

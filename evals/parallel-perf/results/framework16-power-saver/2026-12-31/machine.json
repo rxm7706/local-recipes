@@ -1,0 +1,22 @@
+{
+  "label": "framework16-power-saver",
+  "platform": "linux-x86_64",
+  "threads": 16,
+  "kernel": "7.0.0-1025-oem",
+  "pixi": "pixi 0.87.0",
+  "git": "git version 2.53.0",
+  "home_free_gb": 216,
+  "cpu": "AMD Ryzen 7 7840HS w/ Radeon 780M Graphics",
+  "cores": 8,
+  "ghz_cap_now": 3.8,
+  "ghz_hardware_max": 5.14,
+  "governor": "powersave",
+  "energy_preference": "power",
+  "power_profile": "power-saver",
+  "on_mains": true,
+  "ram_gb": 61,
+  "disk": "WD_BLACK SN850X 2000GB",
+  "home_filesystem": "ext4",
+  "tmp_filesystem": "tmpfs",
+  "os": "Ubuntu 26.04.1 LTS"
+}

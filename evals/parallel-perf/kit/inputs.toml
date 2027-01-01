@@ -1,0 +1,33 @@
+# The frozen inputs. Change these only for a new round, never between machines of one round.
+round = "2026-12-31"
+repo = "https://github.com/rxm7706/local-recipes.git"
+main = "2683cc62ae0cd6ade961c1765427d8aae4fe89ee"
+
+# Four real pull requests, one per station. base is the commit each branched from.
+[[pr]]
+clone = "a"
+number = 94
+station = "steward"
+head = "8791b0ccaaa8ad70634bad8ab525539ccc6a9aa9"
+base = "80a0d421d89cdf48d7d8f56d01f8860f61cbdf78"
+
+[[pr]]
+clone = "b"
+number = 84
+station = "doctor"
+head = "04380fe8cdbcc21803cba98c111db38107baab6c"
+base = "9fff9d1bd62a7aa4eba54d4d6e3c4efaecc92bf9"
+
+[[pr]]
+clone = "c"
+number = 90
+station = "herald"
+head = "a21cbdffe38a685814ccc2ef07b5dbf748b40d9a"
+base = "24897a87962b9f93302067719a7462928c56a082"
+
+[[pr]]
+clone = "d"
+number = 89
+station = "marshal"
+head = "c271067f7142af83739737609f932ffc8f8f4860"
+base = "e5dadee8a919bcb79152ac036bf3188a38b0179c"

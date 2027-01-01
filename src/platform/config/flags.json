@@ -2025,6 +2025,21 @@
         "cleanup_by": "permanent"
       }
     },
+    "pyforge.steward.parallel_perf_kit": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "steward",
+        "story": "117-59-a-performance-kit-measures-the-preflight-on-each-machine",
+        "created": "2026-12-31",
+        "on_everywhere": "2026-12-31",
+        "cleanup_by": "permanent"
+      }
+    },
     "pyforge.scribe.gate.instruction_parity": {
       "state": "ENABLED",
       "variants": {
