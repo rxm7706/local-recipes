@@ -3,7 +3,7 @@ title: "the ticket store is read in process without its lock"
 ticket: 1
 status: built
 interactive: false
-review: "none"
+review: independent
 baseline_revision: "6a178791be43b576ba86fa3a5a7fd28fba038897"
 ---
 
@@ -66,7 +66,7 @@ The finding is `docs/how-to/driving-a-pyforge-station-backlog.md`: it lists `tic
 
 ## Send-back 1
 
-The first independent full review judged `8efa83b1b` and came back NOT CLEAR, with one blocking finding, F1. This send-back closes F1 alone. The independent re-review is still owed.
+The first independent full review judged `8efa83b1b` and came back NOT CLEAR, with one blocking finding, F1. This send-back closes F1 alone.
 
 **F1:** with the flag on, reads at once could take the exclusive lock and time out. Where the flagd provider is installed (`pyforge-guild`, `pyforge-steward`), `read_boolean` bound the provider and remembered its source before the provider was ready. A second thread then read at once, got `PROVIDER_NOT_READY`, and took the default, off. That read ran `tickets.py` as a process, which takes the lock.
 
@@ -104,7 +104,7 @@ Gates, run again with the fix:
 - Ruling: the script's own `main` runs with three names replaced (`argparse`, `print`, `store_locks`) - no rule of the script is written a second time, and arguments it refuses are refused the same way - a BMAD upgrade that renames one of them makes each read raise and name it (`S:443-445`), and `L` turns red.
 - Ruling: the flag is read from the judged root and never from the working directory - the module promises that no answer depends on the working directory - a root with no flag tree keeps the locked read.
 - Ruling: a read in process uses the running interpreter also when `PYFORGE_TICKETS_RUNNER` is `uv` - the variable picks how a process starts - an environment with no PyYAML raises `TicketTreeError`.
-- Ruling: no review ran here - the brief gives the review to another session - the review is still owed.
+- Ruling: no review ran here - the brief gives the review to another session - the independent reviews ran after the build.
 
 ## Risks
 
@@ -116,3 +116,25 @@ Gates, run again with the fix:
 
 - The spec-surface stamp: `spec-surface` reports no drift, and the stamp writes nothing while `pyforge.doctor.narrowed_docs_checks` is on.
 - A full `pr-preflight`, by the brief.
+
+## Review
+
+The one full independent review judged `8efa83b1be814c97de61cbc01c738045e594e488` and did not clear it: one blocking finding, F1, and leftover lows.
+
+- F1, concurrent first reads took the exclusive lock: fixed in send-back 1.
+
+The one re-review judged `64e8687ee46a867fd9785cb04f60d79643190e67` and cleared it. F1 is closed and nothing blocks. F2, a read during `tickets.py move`, is recorded in `contract.md:349-350`; closing it with the exclusive lock would fail MARSHL-CAP-319 lock. The glue review of the `origin/main` merge judged `68c11033f982f71be04f2197a49d11fdf318793c` and cleared it. Its isolation was incomplete: the brief allowed no subagent, so the lenses and the gap sweep ran in one context.
+
+Leftover lows are deferred under review budget (bx). No deferred-work id is minted here: `deferred-work-ledger.md` is off this Story's surface, so the lead files them on the done-mark PR.
+
+- L1: a bad `PYFORGE_ENVIRONMENT` or an unreadable overlay raises a non-`TicketTreeError` (`flags.py:534`).
+- L2: a caller deeper than the script's recursion limit can hit `tickets.py:656`.
+- L3: in-process missing-script and crash error text still differ from the process path (`ticket_tree.py:465`, `:472-474`).
+- L4: `compile()` still inherits the leaf's future annotations (`ticket_tree.py:442`).
+- L5: `dispatch.py:5717` and `:5785` still say the script runs through `process`.
+- L6: this file cites `T:436` for "`tickets.py` unchanged"; that test is `test_a_read_in_process_leaves_the_process_as_it_was`. The blob check holds.
+- L7: doctor's `ticket_trace.py:211` still starts `tickets.py` as a process.
+- F2 leftover: concurrent `move` window, recorded in `contract.md:349-350`.
+- An 8 s provider timeout still reads the default (`flags.py:424-435`).
+
+- Verdict: PASS
