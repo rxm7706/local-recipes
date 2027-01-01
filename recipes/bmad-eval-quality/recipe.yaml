@@ -84,7 +84,7 @@ extra:
   cfe-pip-check: "false:not-a-python-package"
   cfe-on-conda-forge-status: confirmed-on-conda-forge
   cfe-on-conda-forge-feedstock: https://github.com/conda-forge/bmad-eval-quality-feedstock
-  cfe-forge-recipe-updates-needed: [windows-test-call, nodejs-floor]
+  cfe-forge-recipe-updates-needed: [windows-test-call, nodejs-floor, native-arm-runners]
   cfe-forge-blocker-list: []
   cfe-last-checked: "2026-12-24T17:45:00Z"
   cfe-generated-by-version: 8.85.2

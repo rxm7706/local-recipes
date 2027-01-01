@@ -86,8 +86,8 @@ extra:
   cfe-on-conda-forge-status: pending-submission-to-conda-forge
   cfe-on-conda-forge-feedstock: none
   cfe-forge-recipe-updates-needed: none
-  cfe-forge-blocker-list: []
-  cfe-last-checked: 2026-12-16T17:42:21Z
+  cfe-forge-blocker-list: [upstream-repository-gone]
+  cfe-last-checked: "2027-01-01T15:22:55Z"
   cfe-generated-by-version: 8.110.0
   cfe-generated-at-datetime: 2026-12-16T17:42:21Z
   cfe-local-build-status: not-attempted
@@ -97,4 +97,7 @@ extra:
 ####
 # CFE comments
 # Header:
+#    # 2027-01-01 (mason Story 55.3): github.com/elvince/bmad-dashboard-extension answers 404, for the
+#    # repository and for the source archive above, so this recipe cannot be built
+#    # again. Its version stays where it was.
 ####

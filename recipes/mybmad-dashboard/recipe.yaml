@@ -161,9 +161,9 @@ extra:
   cfe-on-conda-forge-status: pending-approval-on-conda-forge
   cfe-on-conda-forge-feedstock: none
   cfe-forge-recipe-updates-needed: none
-  cfe-forge-blocker-list: []
+  cfe-forge-blocker-list: [upstream-repository-gone]
   cfe-submission-pr: https://github.com/conda-forge/staged-recipes/pull/33513
-  cfe-last-checked: "2026-07-12T14:24:56Z"
+  cfe-last-checked: "2027-01-01T15:22:55Z"
   cfe-generated-by-version: 8.76.0
   cfe-generated-at-datetime: "2026-07-12T14:24:56Z"
   cfe-local-build-status: success
@@ -173,6 +173,9 @@ extra:
 ####
 # CFE comments
 # Header:
+#    # 2027-01-01 (mason Story 55.3): github.com/bmad-code-org/bmad-method-ui answers 404, for the
+#    # repository and for the source archive above, so this recipe cannot be built
+#    # again. Its version stays where it was.
 #    # CONSUME-NOT-SUBMIT mirror of conda-forge/staged-recipes PR #33513
 #    # (author killua156; external PR — G58/db-gpt precedent). Body is a
 #    # faithful verbatim mirror incl. the upstream author's extensive header

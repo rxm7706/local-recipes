@@ -84,9 +84,10 @@ extra:
   cfe-on-conda-forge-feedstock: none
   cfe-forge-recipe-updates-needed: none
   cfe-forge-blocker-list:
+    - upstream-repository-gone
     - upstream ships no LICENSE file (vendored MIT; hold merge until upstream adds one)
   cfe-submission-pr: https://github.com/conda-forge/staged-recipes/pull/33129
-  cfe-last-checked: "2026-07-12T14:52:00Z"
+  cfe-last-checked: "2027-01-01T15:22:55Z"
   cfe-generated-by-version: 8.76.0
   cfe-generated-at-datetime: "2026-07-12T14:52:00Z"
   cfe-local-build-status: success
@@ -96,6 +97,9 @@ extra:
 ####
 # CFE comments
 # Header:
+#    # 2027-01-01 (mason Story 55.3): github.com/bmad-code-org/bmad-utility-skills answers 404, for the
+#    # repository and for the source archive above, so this recipe cannot be built
+#    # again. Its version stays where it was.
 #    # Version bumped 1.3.0 -> 2.0.0 (upstream has no release tags;
 #    # pinned to latest main commit) in the 2026-07-12 BMAD-recipe sweep.
 #    # v2.0.0 restructured the repo root to .claude-plugin/ + README.md +

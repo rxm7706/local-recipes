@@ -2,42 +2,45 @@
 schema_version: 1
 
 context:
-  name: bmad-method-test-architecture-enterprise
-  version: "4.10.3"
+  version: "5.0.0"
 
 package:
-  name: ${{ name }}
+  name: bmad-method-test-architecture-enterprise
   version: ${{ version }}
 
 source:
   url: https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: 5669aea72114b004cbf035897ce3135e7d2b300837dc95ffa46225b5045eade0
+  sha256: 88e22a2b633c1cf8e21b8c20a4bcb4018e945554a9fe06fcba944ea06ba803cd
 
 build:
-  number: 1
+  number: 0
   noarch: generic
 
 requirements:
   build:
-    - nodejs >=22.20.0
+    - nodejs
+    - pnpm
+    - pnpm-licenses
   run:
-    - python >=3.10
     - nodejs >=22.20.0
+    - if: unix
+      then: __unix
+    - if: win
+      then: __win
+  run_constraints:
+    # Optional peer dependency, used by tea-evaluate.
     - bmad-eval-quality >=10.3.0
 
 tests:
+  - package_contents:
+      files:
+        - lib/node_modules/bmad-method-test-architecture-enterprise/package.json
+        - lib/node_modules/bmad-method-test-architecture-enterprise/.claude-plugin/marketplace.json
+        - lib/node_modules/bmad-method-test-architecture-enterprise/skills/bmad-tea/SKILL.md
+        - lib/node_modules/bmad-method-test-architecture-enterprise/skills/bmod-tea/bmod.toml
   - script:
-      - if: not win
+      - if: unix
         then:
-          - bmad-tea-install "${PWD}/tea-skills"
-          - tea-evaluate digest --evaluation "${PWD}/tea-skills/bmad-tea-evaluate/assets"
-        else:
-          - call bmad-tea-install.bat tea-skills
-          - call tea-evaluate.bat digest --evaluation tea-skills\bmad-tea-evaluate\assets
-  - script:
-      - if: not win
-        then:
-          - bmad-tea-install --help
           - tea-atdd-red-check --help
           - tea-atdd-runner --help
           - tea-automate --help
@@ -45,7 +48,6 @@ tests:
           - tea-evaluate --help
           - tea-fragment-selection-runner --help
           - tea-framework --help
-          - tea-migrate-customizations --help
           - tea-nfr --help
           - tea-nfr-runner --help
           - tea-routing-runner --help
@@ -58,16 +60,9 @@ tests:
           - tea-trace-runner --help
           - tea-transcript-runner --help
           - tea-unit-check --help
-          - test -f "${CONDA_PREFIX}/lib/node_modules/bmad-method-test-architecture-enterprise/skills/bmad-tea/SKILL.md"
-          - test -f "${CONDA_PREFIX}/lib/node_modules/bmad-method-test-architecture-enterprise/skills/bmod-tea/SKILL.md"
-          - test -f "${CONDA_PREFIX}/lib/node_modules/bmad-method-test-architecture-enterprise/skills/bmad-tea-test-review/SKILL.md"
-          - test -f "${CONDA_PREFIX}/lib/node_modules/bmad-method-test-architecture-enterprise/cli/test-review.js"
-          - test -f "${CONDA_PREFIX}/lib/node_modules/bmad-method-test-architecture-enterprise/package.json"
-          - test -f "${CONDA_PREFIX}/lib/node_modules/bmad-method-test-architecture-enterprise/.claude-plugin/marketplace.json"
-          - test ! -e "${CONDA_PREFIX}/lib/node_modules/bmad-method-test-architecture-enterprise/node_modules/.bin"
-          - bmad-tea-install "${PWD}/tea-skills" && test -f "${PWD}/tea-skills/bmad-tea/SKILL.md"
+          # No --help, so check an empty project instead.
+          - mkdir -p empty && tea-migrate-customizations --project-root empty --check
         else:
-          - call bmad-tea-install.bat --help
           - call tea-atdd-red-check.bat --help
           - call tea-atdd-runner.bat --help
           - call tea-automate.bat --help
@@ -75,7 +70,6 @@ tests:
           - call tea-evaluate.bat --help
           - call tea-fragment-selection-runner.bat --help
           - call tea-framework.bat --help
-          - call tea-migrate-customizations.bat --help
           - call tea-nfr.bat --help
           - call tea-nfr-runner.bat --help
           - call tea-routing-runner.bat --help
@@ -88,32 +82,27 @@ tests:
           - call tea-trace-runner.bat --help
           - call tea-transcript-runner.bat --help
           - call tea-unit-check.bat --help
-          - if not exist "%CONDA_PREFIX%\lib\node_modules\bmad-method-test-architecture-enterprise\skills\bmad-tea\SKILL.md" exit 1
-          - if not exist "%CONDA_PREFIX%\lib\node_modules\bmad-method-test-architecture-enterprise\cli\test-review.js" exit 1
-          - if not exist "%CONDA_PREFIX%\lib\node_modules\bmad-method-test-architecture-enterprise\.claude-plugin\marketplace.json" exit 1
+          - mkdir empty && call tea-migrate-customizations.bat --project-root empty --check
 
 about:
   homepage: https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise
-  documentation: https://bmad-code-org.github.io/bmad-method-test-architecture-enterprise/
   repository: https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise
-  license: MIT AND ISC AND BlueOak-1.0.0 AND BSD-3-Clause AND BSD-2-Clause AND Python-2.0
+  documentation: https://bmad-code-org.github.io/bmad-method-test-architecture-enterprise/
+  summary: Master Test Architect for quality strategy, test automation, and release gates
+  description: |
+    TEA (Test Engineering Architect) is a standalone BMad Method module for
+    risk-based test strategy, test automation, traceability, non-functional
+    requirements, evaluations and release gate decisions. It ships the TEA
+    agent skills and the tea-* command line tools they use.
+  # The bundled npm dependencies add everything after MIT.
+  license: MIT AND BlueOak-1.0.0 AND BSD-2-Clause AND BSD-3-Clause AND ISC AND Python-2.0
   license_file:
     - LICENSE
-    - ThirdPartyLicenses.txt
-  summary: BMad Method TEA agent for quality strategy, test automation, and release gates
-  description: |
-    The BMad Method Test Architecture Enterprise (TEA) module provides risk-based
-    test strategy, test automation guidance, and release gate decisions through the
-    TEA (Murat) expert agent persona. Its skills cover teaching, framework and CI
-    setup, test design, red-phase and expand-mode test generation with run-and-heal,
-    traceability, non-functional requirements, evaluation and test review; the
-    tea-* command-line tools run them headless.
-
-    After installation, run ``bmad-tea-install`` in your project directory to copy the
-    skills into ``.claude/skills/`` so Claude Code can discover them.
+    - third-party-licenses.txt
 
 extra:
   recipe-maintainers:
+    - killua156
     - rxm7706
 
 #### CFE metadata AND comments
@@ -130,24 +119,31 @@ extra:
   cfe-source-kind: github-tag
   cfe-noarch: generic
   cfe-pip-check: "false:not-a-python-package"
-  cfe-on-conda-forge-status: pending-approval-on-conda-forge
-  cfe-on-conda-forge-feedstock: none
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/bmad-method-test-architecture-enterprise-feedstock
   cfe-forge-recipe-updates-needed: none
   cfe-forge-blocker-list: []
   cfe-submission-pr: https://github.com/conda-forge/staged-recipes/pull/33292
-  cfe-last-checked: "2026-12-25T05:35:22Z"
+  cfe-last-checked: "2027-01-01T15:22:55Z"
   cfe-generated-by-version: 8.76.0
   cfe-generated-at-datetime: "2026-07-12T14:52:00Z"
   cfe-local-build-status: success
-  cfe-local-build-datetime: "2026-12-25T05:39:00Z"
+  cfe-local-build-datetime: "2027-01-01T15:20:45Z"
   cfe-local-build-platform: linux-64
   cfe-local-build-tool: rattler-build
 ####
 # CFE comments
 # Header:
-#    # The open staged-recipes PR #33292 is EXTERNAL (author killua156,
-#    # branch killua156:tea) — consume-not-submit; do not open a
-#    # competing PR (G58/db-gpt precedent).
+#    # 2027-01-01 (mason Story 55.3): this recipe now mirrors its conda-forge
+#    # feedstock at commit 9091cbcff: recipe.yaml, build.sh, build.bat,
+#    # write_wrappers.js and conda-forge.yml are the feedstock's text. 4.10.3 ->
+#    # 5.0.0: same 20 commands, dependencies and engines as 4.11.0; upstream
+#    # dropped Maestro and added Mobilewright. What the mirror had and the
+#    # feedstock does not is gone: bmad-tea-install (the skills come from
+#    # `bmad-method install` or the Skills CLI), the run dependency on
+#    # bmad-eval-quality (now a run constraint) and the test that loads it.
+#    # The feedstock came from staged-recipes PR #33292 (killua156). Everything
+#    # below this entry is the history of the recipe the mirror replaced.
 #    # Version bumped 1.15.1 -> 1.19.0 (latest upstream tag) in the
 #    # 2026-07-12 BMAD-recipe sweep.
 #    # Version bumped 1.19.1 -> 1.23.2 in the 2026-08-21 BMAD 6.11.0 sweep.
@@ -201,38 +197,21 @@ extra:
 #    #     2026-12-24, see requirements below.
 #    #   Version moved, so build.number resets to 0 (G113).
 # build:
-#    # Since 1.20.0 upstream ships a WORKING `tea-test-review` bin entry
-#    # (package.json bin -> cli/test-review.js; it was EMPTY {} in 1.19.1) —
-#    # the original G110 case study. The build vendors cli/ + prod node_modules
-#    # (npm install --omit=dev at build time — build-time network is allowed,
-#    # G73) into lib/node_modules/ (share/ before 4.10.3 build 1), strips node_modules/.bin symlinks (G6 — noarch symlink
-#    # check), and writes one dirname-relative sh wrapper (unix) / %~dp0-relative
-#    # .bat shim (win) PER BIN. Since 4.10.3 both scripts read the list from
-#    # package.json "bin" at build time, so a new bin needs no script edit; the
-#    # tests still name each bin, so re-read "bin" on every bump (G110).
-#    # Since 4.10.3 the vendoring step is `npm ci --omit=dev --no-bin-links`
-#    # from upstream's lockfile (G112's clean production install).
-#    # number 1 (2026-12-24): the package moved from share/ to lib/node_modules/.
-#    # tea-evaluate loads its engine with require() and a bare import() of
-#    # eval-quality. Node looks for it in the node_modules folders above the
-#    # importing file (import() ignores NODE_PATH), so from share/ the conda
-#    # package bmad-eval-quality, at lib/node_modules/eval-quality, was out of
-#    # reach and every tea-evaluate command that needs it exited 12.
-#    # conda-forge.yml no longer lists win_64 (2026-12-24): the recipe has no
-#    # platform-specific run requirement, so both legs would publish one file name,
-#    # and the Windows build has no bin/ wrappers. The Linux build carries the
-#    # wrappers of both systems (G111, G116).
+#    # write_wrappers.js reads package.json "bin" and writes one launcher a command,
+#    # a shell script on unix and a .bat on Windows, so a new command needs no
+#    # script edit. The tests name each command: re-read "bin" on a bump (G110).
+#    # The package sits in lib/node_modules/ because tea-evaluate loads eval-quality,
+#    # and Node finds it only in a node_modules folder above the importing file
+#    # (import() ignores NODE_PATH). From share/ every such command exited 12.
+#    # nodejs is unpinned in build, so conda-forge builds one package for each Node
+#    # its pinning names (24 and 26).
 # tests:
-#    # The first test fails with exit 12 when tea-evaluate cannot load the engine;
-#    # --help loads nothing and passes either way. The Windows lines name each
-#    # .bat with call: without it cmd.exe hands over to the .bat and the lines
-#    # after it never run. The Windows branch has not run on this host (G114).
+#    # --help loads no peer package and passes with or without bmad-eval-quality.
+#    # tea-migrate-customizations runs on an empty project instead.
+#    # The Windows lines have not run on this host (G114).
 # requirements:
-#    # bmad-eval-quality: upstream marks the peer optional, but the evaluate skill
-#    # cannot give a verdict without it (operator 2026-12-24: a new repository
-#    # needs it installed). The floor is upstream's peer range.
-#    # nodejs >=22.20.0 mirrors upstream engines.node floor only — no ceiling
-#    # (G103: never copy npm engines caps into conda run deps). build:
-#    # nodejs provides npm for the vendoring step; run: nodejs runs the
-#    # twenty tea-* CLIs; python runs bmad-tea-install.
+#    # nodejs >=22.20.0 in run is upstream's engines floor, with no ceiling (G103).
+#    # An unpinned run line would let a solve take an older Node.
+#    # bmad-eval-quality: upstream marks the peer optional; the evaluate skill gives
+#    # no verdict without it, so install it beside this package. bmad-suite does.
 ####
