@@ -5318,3 +5318,13 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   origin: doctor Story 94.1, written by hand
   severity: medium
   status: open
+
+### DW-doctor-95-1-1: Epic 95 still carries the unmet remainder of DOCTOR-CAP-123 for Wave 5
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-parallel-planning-keeps-records-and-ids-apart/tickets/story-bookkeeping-memlog-entries-go-to-per-story-files-result.md`
+  summary: Story 95.1 is done and is the only live covering Story of DOCTOR-CAP-123, but the capability Success is not fully met. Wave 5 still carries the remaining Epic 95 work.
+  evidence: 2027-01-01. Success of DOCTOR-CAP-123 (`_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/capabilities-pyforge-doctor/capabilities-pyforge-doctor.md:509`): "Two concurrent allocations return different ids. Two branches deferring work on one station merge cleanly. A pull request that changes no planning file is unaffected by another branch's planning state." Story 95.1 sent bookkeeping memlog entries to per-Story files (result `status: done` at `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-parallel-planning-keeps-records-and-ids-apart/tickets/story-bookkeeping-memlog-entries-go-to-per-story-files-result.md:4`). Epic 95 Done when keeps the rest for Wave 5 (`epic-parallel-planning-keeps-records-and-ids-apart.md:36-38`). Unmet remainder, read this session: (1) `scripts/mint_story.py:17` still takes the epic's next sequential id, and `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/id_mint_collision.py:8-11` still compares minted ids against `origin/main` and other branches. (2) Each initiative still stores deferred work in one `deferred-work-ledger.md` (`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/store.py:94`). (3) `ticket-trace` still runs `tickets.py trace` once per initiative (`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ticket_trace.py:6-10`), and `spec-lint` still passes every epic and story ticket under an initiative (`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/spec_lint.py:8-9`). Remaining Epic 95 planned scope also stays Wave 5 (`epic-parallel-planning-keeps-records-and-ids-apart.md:58-71`). `--ship DOCTOR-CAP-123` was not run.
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/capabilities-pyforge-doctor/capabilities-pyforge-doctor.md:509
+  origin: doctor Story 95.1, written by hand
+  severity: medium
+  status: open
