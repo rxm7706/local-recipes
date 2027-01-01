@@ -6,9 +6,11 @@ bot:
   check_solvable: true
   inspection: hint
 provider:
+  linux_aarch64: default
   osx_arm64: default
 noarch_platforms:
   - linux_64
+  - linux_aarch64
   - osx_64
   - osx_arm64
 

@@ -2,10 +2,14 @@ conda_build_tool: rattler-build
 conda_install_tool: pixi
 noarch_platforms:
 - linux_64
+- linux_aarch64
+- osx_64
 - osx_arm64
 - win_64
 provider:
+  linux_aarch64: default
   osx_arm64: default
+test: native_and_emulated
 github:
   branch_name: main
   tooling_branch_name: main

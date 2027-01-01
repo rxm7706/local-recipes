@@ -28,7 +28,8 @@ The same files go to the feedstocks, so a wrong test would stop a release there.
 - **MASON-CAP-18 — use:** That test shall run `bmad setup` and start each skill by the script its `SKILL.md` names.
 - **MASON-CAP-18 — one file:** Each recipe's test shall be one file that runs unchanged on unix and Windows.
 - **MASON-CAP-18 — commands:** The workflow shall run the commands of the `bmad-method` description, read from it, in order.
-- **MASON-CAP-18 — platforms:** The workflow shall run on linux-64, win-64 and osx-arm64.
+- **MASON-CAP-18 — platforms:** The workflow shall run on linux-64, linux-aarch64, osx-64, osx-arm64 and win-64.
+- **MASON-CAP-18 — matrix:** Each BMAD recipe with a live source shall have a `conda-forge.yml` whose package installs on those five.
 - **MASON-CAP-18 — equal:** IF a skill or the bmad-loop program differs from upstream's route, THEN the workflow shall fail.
 - **MASON-CAP-18 — official:** `bmad-install-all` shall install the modules of upstream's installer and no other.
 
@@ -45,7 +46,8 @@ The same files go to the feedstocks, so a wrong test would stop a release there.
 | MASON-CAP-18 use | the same projects | setup and each start exit 0 | recipe test |
 | MASON-CAP-18 one file | the six recipes | no list of `.bat` calls in a test | search |
 | MASON-CAP-18 commands | `documented_install.py --list` | the description's commands | unit run |
-| MASON-CAP-18 platforms | the workflow | three green jobs | CI |
+| MASON-CAP-18 platforms | the workflow | five green jobs | CI |
+| MASON-CAP-18 matrix | each `conda-forge.yml` and package type | no platform of the five left out | read-through and a five-platform lock |
 | MASON-CAP-18 equal | one changed skill file | the comparison fails | planted break |
 | MASON-CAP-18 official | `bmad-install-all --dry-run` | the installer's own module list | recipe test |
 
@@ -57,4 +59,5 @@ The same files go to the feedstocks, so a wrong test would stop a release there.
 ## Notes
 
 - Decision: 2027-01-01, operator: "even if locally we can test only linux - thats fine on CI".
+- Decision: 2027-01-01, operator: "full supported matrix for install is now linux_64, linux_aarch64, osx_64, osx_arm64, win_64", since some users run linux_aarch64 Docker images, and "we have to review and fix the conda-forge.yaml for all the recipes in scope for this PR".
 - Assumption: a recipe's own test installs skills at release tags, so that a change on an upstream branch cannot stop a feedstock's build. The workflow tests the newest code, as the documented commands take it.

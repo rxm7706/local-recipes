@@ -12,7 +12,7 @@ verified: 2027-01-01
 
 # GitHub Actions recipe CI
 
-Task-oriented guide for on-demand recipe CI workflows. These workflows run **on-demand only**: a push or a pull request does not start a recipe platform build. The one exception is `bmad-recipes.yml`, which a pull request that touches `recipes/bmad-*/` starts: it builds the BMAD recipes on Linux, Windows and macOS ARM, runs the install commands the `bmad-method` package documents, and compares the result with upstream's npx and uv route.
+Task-oriented guide for on-demand recipe CI workflows. These workflows run **on-demand only**: a push or a pull request does not start a recipe platform build. The one exception is `bmad-recipes.yml`, which a pull request that touches `recipes/bmad-*/` starts: it builds the BMAD recipes on Linux and macOS (x86 and ARM each) and on Windows, runs the install commands the `bmad-method` package documents, and compares the result with upstream's npx and uv route.
 
 ## Repo workflow inventory
 

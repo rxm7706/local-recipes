@@ -5,3 +5,8 @@ github:
 conda_build:
   error_overlinking: true
 conda_forge_output_validation: true
+# The package is built for each platform; these two are not built unless they are named.
+provider:
+  linux_aarch64: default
+  osx_arm64: default
+test: native_and_emulated

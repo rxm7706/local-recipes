@@ -1,6 +1,6 @@
 name: BMAD recipes
 
-# Builds and tests the BMAD recipes on Linux, Windows and macOS ARM, then runs the install commands that the
+# Builds and tests the BMAD recipes on Linux, macOS (x86 and ARM each) and Windows, then runs the install commands that the
 # bmad-method package documents and compares the result with upstream's own npx and uv route
 # (recipes/bmad-suite/documented_install.py).
 
@@ -31,10 +31,14 @@ jobs:
         include:
           - platform: linux-64
             os: ubuntu-latest
-          - platform: win-64
-            os: windows-latest
+          - platform: linux-aarch64
+            os: ubuntu-24.04-arm
+          - platform: osx-64
+            os: macos-15-intel
           - platform: osx-arm64
             os: macos-latest
+          - platform: win-64
+            os: windows-latest
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     defaults:
