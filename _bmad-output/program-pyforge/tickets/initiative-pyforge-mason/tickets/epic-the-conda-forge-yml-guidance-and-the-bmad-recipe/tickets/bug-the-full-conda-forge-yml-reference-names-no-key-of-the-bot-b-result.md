@@ -7,6 +7,8 @@ baseline_revision: "9d469d589e00bc9eed296dbe00c2eb03f58c2a50"
 
 # 55.1 result
 
+MASON-CAP-26. Minted 2027-01-01 on the operator's ask of that date (the mason Dream's entry).
+
 `G` is `.agents/skills/conda-forge-expert/scripts/gen_yml_reference.py`, `T` is
 `.agents/skills/conda-forge-expert/tests/unit/test_gen_yml_reference.py`, and the page is
 `.agents/skills/conda-forge-expert/reference/conda-forge-yml-reference-full.md`.

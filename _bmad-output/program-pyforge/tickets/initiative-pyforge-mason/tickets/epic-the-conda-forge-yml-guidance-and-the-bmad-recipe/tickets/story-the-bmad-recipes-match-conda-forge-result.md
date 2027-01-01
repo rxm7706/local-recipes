@@ -7,6 +7,8 @@ baseline_revision: "9d469d589e00bc9eed296dbe00c2eb03f58c2a50"
 
 # 55.3 result
 
+MASON-CAP-18. Minted 2027-01-01 on the operator's ask of that date (the mason Dream's entry).
+
 Read on 2027-01-01 from each feedstock, each upstream repository and npm. Builds ran on linux-64 with rattler-build and the
 estate's conda-forge pinning.
 
