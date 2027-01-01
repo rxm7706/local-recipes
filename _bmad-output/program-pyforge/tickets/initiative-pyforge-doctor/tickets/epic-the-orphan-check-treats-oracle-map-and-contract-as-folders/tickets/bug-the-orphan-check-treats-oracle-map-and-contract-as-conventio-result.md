@@ -1,7 +1,7 @@
 ---
 title: "the orphan check treats oracle-map and contract as conventional folders"
 ticket: 1
-status: built
+status: done
 baseline_revision: "b1120abb14dbbd451e3f28a8b2701a0bdaaa10b1"
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "the interrupt test starts its timer after the handler is ready"
 ticket: 61
-status: built
+status: done
 interactive: false
 review: none
 baseline_revision: "b1120abb14dbbd451e3f28a8b2701a0bdaaa10b1"
