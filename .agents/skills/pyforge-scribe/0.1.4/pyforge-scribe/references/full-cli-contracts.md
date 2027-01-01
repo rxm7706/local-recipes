@@ -6,9 +6,10 @@ its gotchas; § *Usage* gives the exit codes.
 
 **Capture** (`scribe capture`) [SRC:src/pyforge/scribe/cli.py:L142-L260]:
 `--type` is `feedback` | `project` | `reference` and `--text` is required unless
-`--promote` or `--transcripts` is set. Writes one file under `.agents/memory/<type>/`
-and appends its index line under `## Entries` in a hub, `.agents/memory/hubs/<name>.md`:
-`--hub <name>` names an existing hub, and without it the line goes to the type's own hub
+`--promote` or `--transcripts` is set. Writes one file under `.agents/memory/<type>/`.
+WHILE `pyforge.scribe.gate.bmad_estate` is on, a capture writes only that record;
+WHILE it is off, capture also appends its index line under `## Entries` in a hub:
+`--hub <name>` names an existing hub, and without it the type's own hub
 (`hubs/feedback.md`, `hubs/project.md` or `hubs/reference.md`). An unknown hub exits 2 naming the
 hubs that exist, and a hub with no `## Entries` heading exits 2 naming that file, both before any write
 [SRC:src/pyforge/scribe/capture.py:L283-L291]. `.agents/memory/MEMORY.md`, which lists the
@@ -38,6 +39,14 @@ promotion with exit 2 before the proposal is shown [SRC:src/pyforge/scribe/cli.p
 is rewritten to a pointer stub that keeps its original body below the pointer line. `--transcripts` leaves a
 candidate that holds a secret out, with a warning, and captures the rest.
 
+**Hub** (`scribe hub NAME`) [SRC:src/pyforge/scribe/cli.py:L1046-L1067]:
+WHEN a hub is read, the listing comes from the records. `NAME` is a hub under
+`.agents/memory/hubs/`. An unknown hub exits 2 and writes nothing. The hub file
+keeps its title and `Read when:` line; a flag-on capture does not rewrite it.
+`--format` and `--json` print one JSON object of the listing
+[SRC:src/pyforge/scribe/cli.py:L1063-L1067]. `read_hub` rebuilds `## Entries` from
+the records [SRC:src/pyforge/scribe/capture.py:L312-L325].
+
 **Promotion lag** (`scribe promotion-lag [--source PATH] [--limit N]`) [SRC:src/pyforge/scribe/cli.py:L305-L344]:
 advisory (operator ruling 2026-12-19 (em)). Prints a summary line (the count of notes `--promote` would
 propose, their median and oldest age in days), the count it left out as `receipt` or `spent`, any note it cannot read (named and skipped), and the oldest `--limit` of them (default 10; 0 lists every note),
@@ -65,7 +74,7 @@ graphify target list (`src/shared/packages/`, `src/platform/`, `scripts/` — St
 default (air-gap). Never `recipes/` or the repo root.
 
 **Staleness** (Story 6.3 and 8.4, spec-pyforge-scribe:CAP-11 and CAP-26)
-[SRC:src/pyforge/scribe/models.py:L159-L172] [SRC:src/pyforge/scribe/compile.py:L61-L73]:
+[SRC:src/pyforge/scribe/models.py:L157-L170] [SRC:src/pyforge/scribe/compile.py:L61-L73]:
 the compile clock is the store's `compiled_at`, the moment the compile started —
 never a node's `valid_from`. `scribe graph compile` sets `stale: true` on a current
 node whose citation's source file has a git commit authored after `compiled_at`, with
@@ -77,7 +86,7 @@ between nightlies is never served before the next compile flags it
 time: the flat file as the `compiled_at` key of its JSON document, the PostgreSQL and
 plane stores as one reserved row of the node relation they already have (id
 `COMPILED_AT_ROW_ID`, `scribe:compiled_at`; never a column, never a node: a store
-refuses a `GraphNode` under that id) [SRC:src/pyforge/scribe/models.py:L132-L137]. A
+refuses a `GraphNode` under that id) [SRC:src/pyforge/scribe/models.py:L130-L135]. A
 third-party store with no `compiled_at` degrades to the stored `stale` bit alone. That
 recall-time withhold does not set `GraphNode.stale`; a consumer gets fresh answers by
 calling `scribe recall`, never by reading the compiled graph's `stale` bits.
@@ -173,8 +182,9 @@ frontmatter `description` moves reds it until the catalog is re-rendered.
 - `capture_cmd` writes each record through
   `capture(memory_root, capture_type, text, hub=..., description=..., enforcement=...)`
   [SRC:src/pyforge/scribe/cli.py:L251-L253], which, under one lock, resolves the hub with
-  `_require_hub`, writes the record file and appends the line with `_append_hub_line`
-  [SRC:src/pyforge/scribe/capture.py:L133-L159].
+  `_require_hub` and writes the record file. WHILE the flag is on, a hub listing is derived
+  on read; WHILE it is off, `_append_hub_line` still edits the hub file
+  [SRC:src/pyforge/scribe/capture.py:L133-L168].
 - `graph_compile` calls `compile_graph(memory_root=..., repo_root=..., nightly=...)`
   [SRC:src/pyforge/scribe/cli.py:L471], which opens the store with
   `open_graph_store(store_path or default_store_path(repo_root))`

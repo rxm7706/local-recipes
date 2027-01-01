@@ -31,6 +31,7 @@ from pathlib import Path
 
 import pytest
 
+from pyforge.scribe.capture import read_hub, record_hubs
 from pyforge.scribe.models import CAPTURE_TYPES, CaptureRecord, CaptureType, parse_capture_file
 
 pytestmark = pytest.mark.live_tree
@@ -79,23 +80,30 @@ def _index_findings(memory: Path) -> tuple[list[str], dict[str, int]]:
 
 
 def _hub_findings(memory: Path, hub: str, records: set[str], linked_from: dict[str, list[str]]) -> list[str]:
-    """Faults of one hub; records it links are added to `linked_from`."""
-    lines = (memory / hub).read_text(encoding="utf-8").splitlines()
+    """Faults of one hub; records its derived listing names are added to `linked_from`."""
+    path = memory / hub
+    lines = path.read_text(encoding="utf-8").splitlines()
     findings: list[str] = []
     if ENTRIES not in lines:
         findings.append(f"{hub} has no {ENTRIES!r} heading")
-    if len(lines) > HUB_LINE_LIMIT:
-        findings.append(f"{hub} has {len(lines)} lines; it must stay within {HUB_LINE_LIMIT}")
+        return findings
+    derived = read_hub(memory, Path(hub).stem)
+    derived_lines = derived.splitlines()
+    line_count = max(len(lines), len(derived_lines))
+    if line_count > HUB_LINE_LIMIT:
+        findings.append(f"{hub} has {line_count} lines; it must stay within {HUB_LINE_LIMIT}")
     for number, target in _links(lines):
-        path = posixpath.normpath(posixpath.join(HUBS, target))
-        if not (memory / path).is_file():
+        linked = posixpath.normpath(posixpath.join(HUBS, target))
+        if not (memory / linked).is_file():
             findings.append(f"{hub} line {number} links {target}, which does not exist")
-        elif path not in records:
+        elif linked not in records:
             findings.append(
                 f"{hub} line {number} links {target}, which is not a record under {', '.join(CAPTURE_TYPES)}"
             )
-        else:
-            linked_from.setdefault(path, []).append(hub)
+    for number, target in _links(derived_lines):
+        linked = posixpath.normpath(posixpath.join(HUBS, target))
+        if linked in records:
+            linked_from.setdefault(linked, []).append(hub)
     return findings
 
 
@@ -137,6 +145,9 @@ def index_findings(memory: Path) -> list[str]:
         findings += _hub_line_findings(memory, hub, records)
     for record in sorted(records):
         homes = linked_from.get(record, [])
+        assigned = [f"{HUBS}/{name}.md" for name in record_hubs(memory, record)]
+        if assigned:
+            homes = assigned
         if not homes:
             findings.append(f"{record} is linked from no hub")
         elif len(homes) > 1:

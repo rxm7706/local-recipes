@@ -496,6 +496,7 @@ jobs:
             docs/how-to/run-a-deferral-burn-down.md
             docs/how-to/run-and-read-pr-preflight.md
             docs/how-to/work-from-a-fresh-clone.md
+            docs/reference/agent-brief-template.md
             docs/reference/agent-instruction-notes.md
             docs/reference/agents-md-on-trigger.md
             docs/reference/bmad-estate-llms-full.md

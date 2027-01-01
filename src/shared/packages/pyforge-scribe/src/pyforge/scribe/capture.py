@@ -1,10 +1,13 @@
 """pyforge.scribe.capture — the direct-capture write path (AD-1 / AD-2 / FR-7).
 
-`capture()` is the ONLY write path this module exposes, and it writes ONLY
-under `<memory_root>/<type>/` plus one appended index line in a hub,
-`<memory_root>/hubs/<name>.md` — no other path. The hub is the record type's
-own (`hubs/feedback.md`, `hubs/project.md`, `hubs/reference.md`) unless the
-caller names another existing hub (CAP-1 as amended 2026-11-28, Story 37.3).
+`capture()` is the ONLY write path this module exposes. WHILE
+``pyforge.scribe.gate.bmad_estate`` is on it writes ONLY the new record under
+`<memory_root>/<type>/`; a hub listing is derived from the records when the
+hub is read (SCRIBE-CAP-53, Story 73.1). WHILE the flag is off it also
+appends one index line in a hub, `<memory_root>/hubs/<name>.md`. The hub is
+the record type's own (`hubs/feedback.md`, `hubs/project.md`,
+`hubs/reference.md`) unless the caller names another existing hub (CAP-1 as
+amended 2026-11-28, Story 37.3).
 `<memory_root>/MEMORY.md`, which every session imports, lists hubs only
 (CAP-36) and is never read or written here; a new hub is a deliberate hand
 edit with its `MEMORY.md` line, never created by a capture. It is append-only / no-clobber:
@@ -34,7 +37,8 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
-from pyforge.scribe.models import CAPTURE_TYPES, CaptureRecord, CaptureType
+from pyforge.scribe.gate_flags import bmad_estate_hubs_derived
+from pyforge.scribe.models import CAPTURE_TYPES, CaptureRecord, CaptureType, parse_capture_file
 from pyforge.scribe.secret_scan import refuse_secrets
 
 HUBS_DIR = "hubs"
@@ -51,6 +55,8 @@ _HUB_NAME = re.compile(r"[a-z0-9][a-z0-9-]*")
 _SLUG_MAX_LEN = 60
 _DESCRIPTION_MAX_LEN = 120
 _LOCK_TIMEOUT_S = 10.0
+#: A hub entry: `- [name](../kind/record.md) — <the record's description>`.
+_HUB_ENTRY = re.compile(r"^- \[[^\]]*\]\((?P<target>[^)\s]+)\) — (?P<description>.+)$")
 
 
 @dataclass(frozen=True)
@@ -94,10 +100,10 @@ def capture(
     belongs to the compile step, which must tolerate a dangling reference
     without crashing an unattended nightly run.
 
-    ``hub`` (CAP-1 as amended 2026-11-28) names the hub under
-    ``memory_root/hubs/`` that receives the record's index line; ``None`` means
-    the record type's own hub. An unknown or malformed hub name raises
-    ``ValueError`` naming the hubs that exist, before any write.
+    ``hub`` (CAP-1 as amended 2026-11-28) names the hub the record belongs to
+    (``None``: the type's own). WHILE the flag is on, capture writes ``hub:`` on
+    the record; WHILE it is off, the hub file receives the index line. An unknown
+    or malformed hub name raises ``ValueError`` before any write.
 
     ``enforcement`` (``"<tier> — <enforcer>"``, the tier one of ``detector``, ``hook``, ``prose``) is written as the
     record's last paragraph, ``Enforcement: <tier> — <enforcer>``, the one line a feedback record carries (Story 46.3's
@@ -144,19 +150,22 @@ def capture(
             body += f"\n\n{ENFORCEMENT_LABEL} {given}"
         elif capture_type == "feedback" and in_text is None:
             body += f"\n\n{ENFORCEMENT_LABEL} {default_enforcement(final_description)}"
+        hub_name = hub if hub is not None else capture_type
         record = CaptureRecord(
             type=capture_type,
             name=final_slug,
             description=final_description,
             text=body,
             supersedes=supersedes,
+            hub=hub_name,
         )
 
         path = type_dir / f"{final_slug}.md"
         path.write_text(record.to_frontmatter() + "\n" + body + "\n", encoding="utf-8")
 
         index_line = f"- [{final_slug}](../{capture_type}/{final_slug}.md) — {final_description}"
-        _append_hub_line(hub_path, index_line)
+        if not bmad_estate_hubs_derived():
+            _append_hub_line(hub_path, index_line)
 
     return CaptureResult(record=record, path=path, memory_index_line=index_line)
 
@@ -278,6 +287,76 @@ def canonical_text(text: str) -> str:
 def hub_names(memory_root: Path) -> list[str]:
     """The hubs under ``memory_root/hubs/``, by name, sorted."""
     return sorted(path.stem for path in (memory_root / HUBS_DIR).glob("*.md"))
+
+
+def record_hubs(memory_root: Path, record_rel: str) -> list[str]:
+    """The hubs a record belongs to: its ``hub:`` field, else every hub file that lists it."""
+    path = memory_root / record_rel
+    try:
+        record = parse_capture_file(path)
+    except ValueError:
+        record = None
+    if record is not None and record.hub:
+        return [record.hub]
+    return _hubs_listing_record(memory_root, record_rel)
+
+
+def record_hub_name(memory_root: Path, record_rel: str) -> str | None:
+    """The one hub a record belongs to, or None when it has none or more than one."""
+    hubs = record_hubs(memory_root, record_rel)
+    if len(hubs) == 1:
+        return hubs[0]
+    return None
+
+
+def read_hub(memory_root: Path, name: str) -> str:
+    """The hub text whose ``## Entries`` listing is derived from the records (SCRIBE-CAP-53)."""
+    hub_path = _require_hub(memory_root, name)
+    lines = hub_path.read_text(encoding="utf-8").splitlines()
+    heading_idx = lines.index(ENTRIES_HEADING)
+    body_end = len(lines)
+    for i in range(heading_idx + 1, len(lines)):
+        if lines[i].startswith("## "):
+            body_end = i
+            break
+    entries = _derived_hub_entries(memory_root, name)
+    body = [""] + entries if entries else [""]
+    tail = [""] + lines[body_end:] if body_end < len(lines) else []
+    return "\n".join(lines[: heading_idx + 1] + body + tail).rstrip("\n") + "\n"
+
+
+def _derived_hub_entries(memory_root: Path, hub: str) -> list[str]:
+    """One listing line per record assigned to ``hub``, ordered by type then slug."""
+    entries: list[tuple[str, str, str]] = []
+    for capture_type in CAPTURE_TYPES:
+        type_dir = memory_root / capture_type
+        if not type_dir.is_dir():
+            continue
+        for path in sorted(type_dir.glob("*.md")):
+            rel = f"{capture_type}/{path.name}"
+            if hub not in record_hubs(memory_root, rel):
+                continue
+            try:
+                record = parse_capture_file(path)
+            except ValueError:
+                continue
+            line = f"- [{record.name}](../{capture_type}/{record.name}.md) — {record.description}"
+            entries.append((capture_type, record.name, line))
+    return [line for _type, _name, line in entries]
+
+
+def _hubs_listing_record(memory_root: Path, record_rel: str) -> list[str]:
+    """Hub names whose on-disk listing still links ``record_rel`` (legacy records with no ``hub:``)."""
+    found: list[str] = []
+    target = f"../{record_rel}"
+    for name in hub_names(memory_root):
+        text = (memory_root / HUBS_DIR / f"{name}.md").read_text(encoding="utf-8")
+        for line in text.splitlines():
+            match = _HUB_ENTRY.match(line)
+            if match is not None and match["target"] == target:
+                found.append(name)
+                break
+    return found
 
 
 def _require_hub(memory_root: Path, name: str) -> Path:

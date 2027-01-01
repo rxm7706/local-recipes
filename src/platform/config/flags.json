@@ -2099,6 +2099,21 @@
         "on_everywhere": "2026-12-31",
         "cleanup_by": "permanent"
       }
+    },
+    "pyforge.scribe.gate.bmad_estate": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "scribe",
+        "story": "73-1-memory-hub-listings-are-derived-from-the-records",
+        "created": "2027-01-01",
+        "on_everywhere": "2027-01-01",
+        "cleanup_by": "permanent"
+      }
     }
   }
 }

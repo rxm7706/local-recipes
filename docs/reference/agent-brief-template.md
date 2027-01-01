@@ -4,7 +4,7 @@ sources:
   - docs/governance/guild-roster.json
   - .agents/memory/hubs/orchestration.md
   - src/shared/packages/pyforge-steward/tests/meta/test_agent_brief_template.py
-verified: 2026-12-31
+verified: 2027-01-01
 ---
 
 # Agent brief template
@@ -13,8 +13,9 @@ Every brief that starts a session or a subagent follows this page (steward Story
 rulings (ek), principle P5, (er) and (ep) of 2026-12-19). It is a checklist for the lead and a source to paste from: under
 each clause heading, the quotation is the plain words the brief says, and the citations name the record that holds the rule
 and the reason for it. The coordination rules live in the team-memory hub
-`.agents/memory/hubs/orchestration.md`; read it before briefing, and the page points at it without
-restating it.
+`orchestration` (`.agents/memory/hubs/orchestration.md`); before briefing, run
+`scribe hub orchestration` for the listing derived from the records. The hub file keeps
+the title and `Read when:`. The page points at the hub without restating it.
 
 Copy each quotation into the brief, in this order, and fill each field in angle brackets. Three clauses say when they
 apply (outward submission, deferral resolution lines, tests); leave one out of a brief it does not apply to, a read-only

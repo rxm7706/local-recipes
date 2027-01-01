@@ -5,7 +5,7 @@ sources:
   - src/shared/packages/pyforge-steward/tests/unit/test_cli.py
   - src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py
   - src/shared/packages/pyforge-mason/src/pyforge/mason/cli.py
-verified: 2026-12-28
+verified: 2027-01-01
 ---
 
 # Station CLI Operations
@@ -61,7 +61,7 @@ To record a decision:
 pixi run -e pyforge-guild scribe capture --type <feedback|project|reference> --text "..." --description "<the rule>" [--hub <name>] [--enforcement "<tier> — <enforcer>"]
 ```
 
-`--description` is optional, but without it the hub line is the start of `--text`; pass it every time. A feedback record ends with an `Enforcement: <detector|hook|prose> — <enforcer>` line: pass `--enforcement` when a check or a session-hook denial row enforces the rule; without it capture writes `Enforcement: prose — <the description>`.
+`--description` is optional, but without it the hub line is the start of `--text`; pass it every time. A feedback record ends with an `Enforcement: <detector|hook|prose> — <enforcer>` line: pass `--enforcement` when a check or a session-hook denial row enforces the rule; without it capture writes `Enforcement: prose — <the description>`. WHILE `pyforge.scribe.gate.bmad_estate` is on, a capture writes only the new record. Open a hub with `pixi run -e pyforge-guild scribe hub <name>`; the listing is derived from the records.
 
 ## Adding New CLI Duties
 

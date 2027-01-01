@@ -1,0 +1,5 @@
+- (event) Surface reconcile 2027-01-01: src/shared/packages/pyforge-scribe/src/pyforge/scribe/capture.py src/shared/packages/pyforge-scribe/src/pyforge/scribe/gate_flags.py src/shared/packages/pyforge-scribe/src/pyforge/scribe/models.py src/shared/packages/pyforge-core/tests/unit/test_flags.py
+- (event) Surface reconcile 2027-01-01 (pyforge-core): scribe Story 73.1 names its paths. Paths: src/shared/packages/pyforge-scribe/src/pyforge/scribe/capture.py src/shared/packages/pyforge-scribe/src/pyforge/scribe/gate_flags.py src/shared/packages/pyforge-scribe/src/pyforge/scribe/models.py src/shared/packages/pyforge-core/tests/unit/test_flags.py
+- (event) Surface reconcile 2027-01-01 (pyforge-marshal): scribe Story 73.1 names its paths. Paths: src/shared/packages/pyforge-core/tests/unit/test_flags.py
+- (event) Surface reconcile 2027-01-01 (pyforge-core): scribe Story 73.1 send-back names co-governed paths. Paths: src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py
+- (event) Surface reconcile 2027-01-01 (pyforge-core): scribe Story 73.1 send-back 2 names co-governed paths. Paths: src/shared/packages/pyforge-scribe/src/pyforge/scribe/capture.py

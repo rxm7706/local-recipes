@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pytest
 
-from pyforge.scribe.capture import capture
+from pyforge.scribe.capture import capture, read_hub
 from pyforge.scribe.models import CaptureRecord, parse_capture_file
 
 _MEMORY_MD_STARTER = """# Team Memory Index
@@ -55,13 +55,13 @@ def test_happy_path_writes_file_and_one_index_line(memory_root: Path) -> None:
     assert "metadata:\n  type: project\n" in content
     assert "ADR-005b: in-house gateway replaces LiteLLM" in content
 
-    hub = (memory_root / "hubs" / "project.md").read_text(encoding="utf-8")
+    hub = read_hub(memory_root, "project")
     assert hub.count(result.memory_index_line) == 1
     assert result.memory_index_line.startswith("- [adr-005b-in-house-gateway-replaces-litellm](../project/")
-    # Exactly one new line landed in the project hub, and no other hub grew.
+    # Exactly one listing line belongs to the project hub, and no other hub lists the record.
     assert hub.split("## Entries", 1)[1].count("- [") == 1
     for other in ("feedback", "reference"):
-        assert "- [" not in (memory_root / "hubs" / f"{other}.md").read_text(encoding="utf-8")
+        assert "- [" not in read_hub(memory_root, other)
 
 
 def test_frontmatter_round_trips_through_from_frontmatter(memory_root: Path) -> None:
@@ -88,7 +88,7 @@ def test_slug_collision_appends_numeric_suffix_without_clobbering(memory_root: P
     original_content = first.path.read_text(encoding="utf-8")
     assert "same text every time" in original_content
 
-    hub = (memory_root / "hubs" / "feedback.md").read_text(encoding="utf-8")
+    hub = read_hub(memory_root, "feedback")
     assert hub.count(first.record.name) >= 1
     assert hub.count(second.record.name) >= 1
     assert hub.split("## Entries", 1)[1].count("- [") == 2
@@ -118,7 +118,7 @@ def test_concurrent_captures_lose_no_entries(memory_root: Path) -> None:
     written = list((memory_root / "project").glob("*.md"))
     assert len(written) == 20
 
-    hub = (memory_root / "hubs" / "project.md").read_text(encoding="utf-8")
+    hub = read_hub(memory_root, "project")
     assert hub.split("## Entries", 1)[1].count("- [") == 20
 
 
@@ -179,10 +179,9 @@ def test_different_types_land_in_matching_subdirectory_and_section(memory_root: 
     assert project_result.path.parent.name == "project"
     assert reference_result.path.parent.name == "reference"
 
-    hubs = memory_root / "hubs"
-    assert feedback_result.memory_index_line in (hubs / "feedback.md").read_text(encoding="utf-8")
-    assert project_result.memory_index_line in (hubs / "project.md").read_text(encoding="utf-8")
-    assert reference_result.memory_index_line in (hubs / "reference.md").read_text(encoding="utf-8")
+    assert feedback_result.memory_index_line in read_hub(memory_root, "feedback")
+    assert project_result.memory_index_line in read_hub(memory_root, "project")
+    assert reference_result.memory_index_line in read_hub(memory_root, "reference")
 
 
 # ---- Story 37.3 (CAP-1 as amended 2026-11-28): capture files each line under a hub
@@ -199,14 +198,25 @@ def test_a_named_hub_receives_the_line(memory_root: Path) -> None:
         "# CI workflows\n\nRead when: editing a workflow.\n\n## Entries\n\n- [old](../feedback/old.md) — Old.\n",
         encoding="utf-8",
     )
+    (memory_root / "feedback").mkdir(exist_ok=True)
+    (memory_root / "feedback" / "old.md").write_text(
+        CaptureRecord(
+            type="feedback", name="old", description="Old.", text="Old body.", hub="ci-workflows"
+        ).to_frontmatter()
+        + "\nOld body.\n",
+        encoding="utf-8",
+    )
     result = capture(memory_root, "feedback", "Pin the runner image.", hub="ci-workflows")
-    hub = (memory_root / "hubs" / "ci-workflows.md").read_text(encoding="utf-8")
-    assert hub.endswith(result.memory_index_line + "\n")
+    hub = read_hub(memory_root, "ci-workflows")
+    assert result.memory_index_line in hub
     assert hub.count("- [") == 2
-    assert "- [" not in (memory_root / "hubs" / "feedback.md").read_text(encoding="utf-8")
+    assert "- [" not in read_hub(memory_root, "feedback")
 
 
-def test_the_line_lands_inside_entries_when_a_section_follows(memory_root: Path) -> None:
+def test_the_line_lands_inside_entries_when_a_section_follows(
+    memory_root: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr("pyforge.scribe.capture.bmad_estate_hubs_derived", lambda: False)
     hub_path = memory_root / "hubs" / "project.md"
     hub_path.write_text(
         "# Project\n\n## Entries\n\n- [a](../project/a.md) — A.\n\n## Notes\n\nKept.\n", encoding="utf-8"
@@ -234,8 +244,11 @@ def test_a_hub_without_entries_is_refused_before_any_write(memory_root: Path) ->
     assert list((memory_root / "reference").glob("*.md")) == []
 
 
-def test_a_grouped_hub_keeps_every_line_and_gains_one_at_the_end(memory_root: Path) -> None:
+def test_a_grouped_hub_keeps_every_line_and_gains_one_at_the_end(
+    memory_root: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     """Review m1: blank lines that group entries stay, so the landing heal reads the change as an append."""
+    monkeypatch.setattr("pyforge.scribe.capture.bmad_estate_hubs_derived", lambda: False)
     hub_path = memory_root / "hubs" / "feedback.md"
     before = "# Feedback\n\n## Entries\n\n- [a](../feedback/a.md) — A.\n\n- [b](../feedback/b.md) — B.\n\n"
     hub_path.write_text(before, encoding="utf-8")

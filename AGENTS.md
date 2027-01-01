@@ -71,7 +71,7 @@ A (`rxm7706/local-recipes`) is the PyForge control plane: Dreams, the planning s
 
 ## Team memory — read at session start, every harness
 
-Read `.agents/memory/MEMORY.md` at session start and open a hub when its trigger fires; it is the checked-in team memory, not an operator's auto-memory (`~/.claude/projects/<encoded-path>/memory/`). The session-close ritual, in every harness, is `scribe capture` and `marshal context advisory`: no secrets, decision-grade facts only. Fix-now is the default (`.agents/memory/feedback/pre-existing-findings-fix-now-is-the-default.md`).
+Read `.agents/memory/MEMORY.md` at session start and run `scribe hub <name>` when its trigger fires; it is the checked-in team memory, not an operator's auto-memory (`~/.claude/projects/<encoded-path>/memory/`). The session-close ritual, in every harness, is `scribe capture` and `marshal context advisory`: no secrets, decision-grade facts only. Fix-now is the default (`.agents/memory/feedback/pre-existing-findings-fix-now-is-the-default.md`).
 
 ## How each harness loads this file
 
