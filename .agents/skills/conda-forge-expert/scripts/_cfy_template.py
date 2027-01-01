@@ -34,10 +34,12 @@ def render_conda_forge_yml(
     Args:
         compiled: per-platform compiled recipe (maturin/PyO3, compiled-C/C++,
             Go, Rust-CLI, compiled CRAN/CPAN/LuaRocks). Adds the ARM platform
-            matrix (``build_platform`` + ``test``). noarch
+            matrix (``provider`` + ``test``). noarch
             (python/generic) and npm omit it (one artifact / per-platform JS).
-            No ``provider``: conda-smithy keys it by the build platform, so an
-            entry for an ARM target does nothing.
+            Each ARM leg runs on conda-forge's own runner, where its tests run. No
+            ``build_platform``: conda-forge's reviewers refuse a cross-build where
+            there is a runner (the skillsctl submission, 2026-12-30), and an entry
+            for a platform would make its ``provider`` line do nothing.
         noarch_python: noarch:python recipe → ``bot.inspection: update`` (the bot
             rewrites the recipe's requirements on a version PR); everything else →
             ``hint`` (the bot only lists what it would change, so hand-tuned
@@ -81,9 +83,9 @@ def render_conda_forge_yml(
         lines.append("  run_deps_from_wheel: true")
     if compiled:
         lines += [
-            "build_platform:",
-            "  linux_aarch64: linux_64",
-            "  osx_arm64: osx_64",
+            "provider:",
+            "  linux_aarch64: default",
+            "  osx_arm64: default",
             "test: native_and_emulated",
         ]
     if noarch_platforms:

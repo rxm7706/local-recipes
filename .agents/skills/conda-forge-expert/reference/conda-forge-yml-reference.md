@@ -53,6 +53,14 @@ without thinking about the others usually produces a misconfigured leg.
 | `noarch_platforms` | For `noarch` recipes only — which enabled subdirs build (default `[linux_64]`). Each gets one `.ci_support/<target>_*.yaml`. A recipe with no platform branch gives the same artifact from every leg; one with `__unix` / `__win`-guarded selectors gives one noarch artifact per branch. | Build and test coverage for noarch packages |
 | `test` | Which test legs run. Unset means `all` (`test_on_native_only: true` gives `native_and_emulated`). `native` = only on native platforms; `native_and_emulated` = native or with an emulator. | Test execution under emulation |
 
+**Native first.** Where conda-forge has a runner for a platform, ask for it with
+`provider.<platform>: default`. Use `build_platform` for a platform with no runner,
+such as `linux_ppc64le` (`build_platform: {linux_ppc64le: linux_64}`). A conda-forge
+core member refused the cross-build of both ARM platforms in the skillsctl
+submission (2026-12-30): "We don't want to cross-compile, but use the native
+runners". conda-forge's docs state no preference for ppc64le; they put a
+cross-build at 6 to 7 times the speed of an emulated one (read 2027-01-01).
+
 **Compiled-recipe interaction**: `build_platform:` is the cross-compile
 lever; `provider:` turns a platform on for a native build and picks its
 service. `noarch_platforms:` does not apply (not a noarch recipe). `test:`
@@ -412,10 +420,11 @@ noarch_platforms:
   - osx_arm64
   - linux_ppc64le
   - linux_aarch64
-build_platform:          # each line also turns that leg on
-  linux_aarch64: linux_64
+provider:                # conda-forge's own ARM runners
+  linux_aarch64: default
+  osx_arm64: default
+build_platform:          # no ppc64le runner; the line also turns the leg on
   linux_ppc64le: linux_64
-  osx_arm64: osx_64
 test: native_and_emulated
 bot:
   automerge: true
@@ -578,23 +587,20 @@ noarch_platforms:
   - linux_ppc64le
   - linux_aarch64
 
-# Maps <test-target-subdir>: <build-host-subdir>. For noarch this
-# routes WHERE THE BUILD LEG'S RUNNER LIVES — the produced artifact
-# is platform-agnostic, but the host that executes the build script
-# still runs on real hardware. Setting e.g. `osx_arm64: osx_64`
-# puts the osx_arm64 leg on an osx_64 runner. Under `test: native`
-# or `native_and_emulated` (set below) conda-smithy adds
-# `--test skip` to that leg.
-# Useful when native runners for a target subdir are slow, scarce,
-# or absent (Apple-silicon CI was scarce pre-2024; emulated aarch64
-# is slower than native linux_64 + cross-test).
-build_platform:
-  linux_aarch64: linux_64
-  linux_ppc64le: linux_64
-  osx_arm64: osx_64
+# Turns on conda-forge's own ARM runners, which are off by default.
+# The legs run natively there, so their tests run.
+provider:
+  linux_aarch64: default
+  osx_arm64: default
 
-# No `provider:` block: every subdir above is built on an enabled
-# platform (the `build_platform` map turns the other three on).
+# Maps <test-target-subdir>: <build-host-subdir>, for a subdir
+# conda-forge has no runner for. For noarch this routes WHERE THE
+# BUILD LEG'S RUNNER LIVES — the produced artifact is
+# platform-agnostic, but the host that executes the build script
+# still runs on real hardware. The line also turns the leg on, so the
+# subdir needs no `provider:` line.
+build_platform:
+  linux_ppc64le: linux_64
 # `provider.<build platform>` would only move a leg to another CI
 # service (`azure` / `github_actions`), or turn a platform on for a
 # native build (`default`). `None` disables one.
@@ -634,7 +640,7 @@ comments for keys you remove.
 | `conda_forge_output_validation` | Validates the built `.conda`. | The schema default is `false`; every conda-forge feedstock sets `true`. Leave it on. |
 | `recipe_dir` | Directory containing `recipe.yaml`. | Default `recipe`; multi-recipe feedstocks override. |
 | `linter.skip` | conda-smithy message class names (e.g. `NoarchPythonTestLatest`), not codes; the legacy `lint_*` / `hint_*` values are deprecated and hinted. | Sparingly, with a written justification. |
-| `build_platform` | `<target>: <build platform>` map; add a `linux_aarch64: linux_64` entry to cross-build. | To ship an architecture by cross-compiling. |
+| `build_platform` | `<target>: <build platform>` map; add a `linux_ppc64le: linux_64` entry to cross-build. | To ship an architecture conda-forge has no runner for. |
 | `trusted_publishers` | CI jobs (GitHub/GitLab) that may ask conda-forge for a version update with no stored secret. | Upstream's release workflow should publish the feedstock's version bump. |
 
 `linter.skip` takes a message's class name. Some classes cannot be skipped:
@@ -692,7 +698,7 @@ where those keys finally activate.
 **So a per-recipe staged-recipes `conda-forge.yml` should usually carry only
 `conda_build_tool: rattler-build`** (for a v1 recipe) — plus, *deliberately and
 knowing they do nothing yet*, any keys you want **pre-seeded into the feedstock**
-(e.g. `build_platform: {osx_arm64: osx_64}` to enable Apple Silicon day-one,
+(e.g. `provider: {osx_arm64: default}` to enable Apple Silicon day-one,
 `noarch_platforms`, `os_version`). Everything else is inert-and-forwarded or pure
 cargo-cult in the PR.
 
@@ -776,17 +782,17 @@ bot:
 **COMPILED recipes also get the ARM matrix** (maturin/PyO3, compiled-C/C++, Go,
 Rust-CLI, compiled CRAN/CPAN/LuaRocks):
 ```yaml
-build_platform:
-  linux_aarch64: linux_64
-  osx_arm64: osx_64
+provider:
+  linux_aarch64: default
+  osx_arm64: default
 test: native_and_emulated
 ```
 
-`build_platform` turns both legs on by itself, cross-built on `linux_64` and
-`osx_64`. `test: native_and_emulated` runs a leg's tests natively or under an
-emulator. There is no `provider:` block: conda-smithy reads `provider` by build
-platform, so a `provider.linux_aarch64` or `provider.osx_arm64` line beside this
-map changes nothing in the build matrix.
+Both legs run on conda-forge's own ARM runners (`ubuntu-24.04-arm` and `macos-15`
+with conda-smithy 2026.12.22), so their tests run. There is no `build_platform:`
+block: an entry for a platform cross-builds it and makes its `provider` line do
+nothing. Until 2027-01-01 this pre-seed cross-built both; conda-forge's reviewers
+refuse that (see *Native first* above).
 
 **By recipe type:**
 
@@ -809,7 +815,7 @@ mangles hand-tuned host/Rust pins (especially paired with `automerge: true`).
 
 **Caveat — ARM is pre-seeded but untested in the PR** ([G82](../SKILL.md)):
 staged-recipes can't build osx-arm64/aarch64 pre-merge, so the feedstock's *first*
-CI validates the ARM legs. Reliable for Rust/maturin/Go cross-compile; for complex
+CI validates the ARM legs. Reliable for Rust/maturin/Go; for complex
 C/C++ (SIMD/asm) or a dep that lacks ARM builds (G40), a *tested* post-merge
 expansion PR is safer than a red feedstock.
 

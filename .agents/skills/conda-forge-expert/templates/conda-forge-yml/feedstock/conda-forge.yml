@@ -20,9 +20,9 @@ bot:
   #     - "1.0.0rc1"                      # tags the bot keeps mis-detecting as releases
 
 # ── COMPILED recipes — ARM platform matrix (omit for noarch + npm) ──────────
-# build_platform:
-#   linux_aarch64: linux_64
-#   osx_arm64: osx_64
+# provider:                              # conda-forge's own ARM runners; never a cross-build
+#   linux_aarch64: default               # (build_platform) where there is a runner
+#   osx_arm64: default
 # test: native_and_emulated
 
 # ── Optional ────────────────────────────────────────────────────────────────

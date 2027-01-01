@@ -5,6 +5,8 @@
 > `pixi run -e cfe gen-yml-reference` after the upstream schema changes.
 >
 > **Schema source**: <https://raw.githubusercontent.com/conda-forge/conda-smithy/main/conda_smithy/data/conda-forge.json>
+> and, for `bot`, <https://raw.githubusercontent.com/conda-forge/conda-forge-bot/refs/heads/main/conda_forge_tick/cf_tick_schema.json>
+> and, for `linter-messages`, <https://raw.githubusercontent.com/conda-forge/conda-smithy/main/conda_smithy/data/linter-messages.json>
 >
 > **Curated companion** (opinionated subset + rationale + canonical shapes):
 > [`conda-forge-yml-reference.md`](conda-forge-yml-reference.md)
@@ -19,7 +21,7 @@ Per-feedstock + per-recipe smithy config. Consumed by `conda smithy rerender` an
 |---|---|---|
 | [`appveyor`](#appveyor) | object \| `null` | — |
 | [`azure`](#azure) | `AzureConfig` \| `null` | — |
-| [`bot`](#bot) | `cf_tick_schema.json` | — |
+| [`bot`](#bot) | object (see nested keys) | `{}` |
 | [`build_platform`](#build_platform) | `build_platform` \| `null` | — |
 | [`build_with_mambabuild`](#build_with_mambabuild) | `boolean` \| `null` | `true` |
 | [`channel_priority`](#channel_priority) | `ChannelPriorityConfig` \| `null` | `"strict"` |
@@ -104,7 +106,22 @@ Per-feedstock + per-recipe smithy config. Consumed by `conda smithy rerender` an
 
 ### `bot`
 
-- **Type**: `cf_tick_schema.json`
+- **Type**: object (see nested keys)
+- **Default**: `{}`
+- **Description**: Dictates the behavior of the conda-forge auto-tick bot which issues automatic version updates/migrations for feedstocks. A valid example is: ```yaml bot: # can the bot automerge PRs it makes on this feedstock automerge: true # only automerge on successful version PRs, migrations are not automerged automerge: 'version' # only automerge on successful migration PRs, versions are not automerged automerge: 'migration' # only open PRs if resulting environment is solvable, useful for tightly coupled packages check_solvable: true # The bot.inspection key in the conda-forge.yml can have one of seven possible values and controls # the bots behaviour for automatic dependency updates: inspection: hint # generate hints using rattler-build inspection: update # update recipe using rattler-build inspection: disabled # don't update recipe, don't generate hints # any branches listed in this section will get bot migration PRs in addition # to the default branch abi_migration_branches: - 'v1.10.x' version_updates: # use this for packages that are updated too frequently random_fraction_to_keep: 0.1 # keeps 10% of versions at random exclude: - '08.14' # even/odd version filtering for unstable versions even_odd_versions: true allowed_tag_globs: 'python-*' sources: - rawurl use_curl: true ``` The `abi_migration_branches` feature is useful to, for example, add a long-term support (LTS) branch for a package.
+
+**Nested keys:**
+
+| Key | Type | Default | Description |
+|---|---|---|---|
+| `abi_migration_branches` | array of `string` \| `null` | `[]` | List of branches for additional bot migration PRs. Make sure branch names are `str` by quoting the value. |
+| `automerge` | `boolean` \| `BotConfigAutoMergeChoice` \| `null` | `false` | Automatically merge PRs if possible |
+| `check_solvable` | `boolean` \| `null` | `true` | Open PRs only if resulting environment is solvable. |
+| `inspection` | `BotConfigInspectionChoice` \| `null` | `"hint"` | Method for generating hints or updating recipe |
+| `remake_prs_with_conflicts` | `boolean` \| `null` | `true` | Automatically remake untouched bot PRs with conflicts. |
+| `run_deps_from_wheel` | `boolean` \| `null` | `false` | Update run dependencies from the pip wheel |
+| `update_static_libs` | `boolean` \| `null` | `false` | Update packages in `host` that are used for static linking. For bot to issue update PRs, you must have both an abstract specification of the library (e.g., `llvmdev 15.0.*`) and a concrete specification (e.g., `llvmde... |
+| `version_updates` | `BotConfigVersionUpdates` \| `null` | — | Bot config for version update PRs |
 
 ---
 
@@ -256,7 +273,7 @@ Per-feedstock + per-recipe smithy config. Consumed by `conda smithy rerender` an
 |---|---|---|---|
 | `command` | `string` \| `null` | `"bash"` | The command to run in Docker |
 | `executable` | `string` \| `null` | `"docker"` | The executable for Docker |
-| `fallback_image` | `string` \| `null` | `"quay.io/condaforge/linux-anvil-comp7"` | The fallback image for Docker |
+| `fallback_image` | `string` \| `null` | `"quay.io/condaforge/linux-anvil-x86_64:alma10"` | The fallback image for Docker |
 | `interactive` | `boolean` \| `Nullable` \| `null` | `null` | ⚠️ Whether to run Docker in interactive mode |
 | `run_args` | `string` \| `null` | `""` | Additional arguments to pass to `docker run`. |
 
@@ -337,6 +354,8 @@ Per-feedstock + per-recipe smithy config. Consumed by `conda smithy rerender` an
 | Key | Type | Default | Description |
 |---|---|---|---|
 | `skip` | array of `LegacyLints` \| `Lints` \| `null` | — | List of lints to skip |
+
+The names `skip` takes, and what each one means: [Lint messages](#lint-messages).
 
 ---
 
@@ -575,7 +594,7 @@ Per-feedstock + per-recipe smithy config. Consumed by `conda smithy rerender` an
 
 | Key | Type | Default | Description |
 |---|---|---|---|
-| `build_workspace_dir` | `string` \| array of `ConditionalValue__class__str__` \| `Nullable` \| `null` | `[]` | Directory to build in. On Linux, defaults to the feedstock's `build_artifacts` directory; it is mounted in the Docker container at `/opt/conda-bld/feedstock_root/build_artifacts`, where the build happens. On macOS, de... |
+| `build_workspace_dir` | `string` \| array of `ConditionalValue__class__str__` \| `Nullable` \| `null` | `[]` | Directory to build in. On Linux, defaults to the feedstock's `build_artifacts` directory; it is mounted in the Docker container at `/conda-bld/feedstock_root/build_artifacts`, where the build happens. On macOS, defaul... |
 | `free_disk_space` | enum: `"skip"`, `"quick"`, `"max"` \| array of `Literal__skip____quick____max__` \| `Nullable` \| `null` | `[]` | Free up disk space before building. Takes one of the following values: - `skip`: does not do anything (the default) - `quick`: cleans a subset of components that balances space gained against the time necessary to do ... |
 | `pagefile_size` | `integer` \| array of `ConditionalValue__class__int__` \| `Nullable` \| `null` | `[]` | Override the default paging (swap) file size, in GiB. For example, 8 means 8 GiB. |
 | `resize_partitions` | `boolean` \| array of `ConditionalValue__class__bool__` \| `Nullable` \| `null` | `[]` | Whether to resize partitions to use all available space. Currently only supported for certain providers on GitHub Actions for Windows. |
@@ -585,7 +604,114 @@ Per-feedstock + per-recipe smithy config. Consumed by `conda smithy rerender` an
 
 ---
 
-## Schema definitions / `$defs` (26)
+## Lint messages
+
+The 97 messages `conda-smithy lint` can report. `linter.skip` takes the name, never the code,
+and only where the fourth column says yes.
+
+| Name | Code | Kind | `linter.skip` | What it says |
+|---|---|---|---|---|
+| `MaintainerMissing` | CF-001 | lint | no | Maintainers listed in `extra.recipe-maintainers` must be valid Github usernames or `@conda-forge/*` teams. |
+| `PackageToAvoid` | CF-002 | hint | yes | Some package names may not be used in recipes directly, or under some circumstances. |
+| `NoVariantConfigs` | CF-003 | lint | no | No variant config files could be found in `.ci_support/*.yaml` , which means that build matrix is empty and no packages will be built. |
+| `NoEmptyVariantsFile` | CF-004 | lint | no | Variants files can't be empty. |
+| `NoCustomGhaWorkflows` | CF-005 | lint | no | Due to its stature in the open-source community, conda-forge has enhanced access to certain CI services. This access is a community resource entrusted to conda-forge for use in building packages. We thus cannot suppor... |
+| `PinnedDependencyOverridden` | CF-006 | hint | yes | Hint when dependency specification overrides a pin. |
+| `DeprecatedEnvironmentVariable` | CF-007 | hint | no | Hint when a deprecated environment variable is used. |
+| `InconclusiveMaintainerCheck` | CF-008 | lint | no | The recipe maintainer existence check could not be completed. |
+| `WorkflowSettingsPlatformOsMismatch` | CF-009 | lint | no | Lint when a value in `workflow_settings` has mismatched `os` and `platforms`. |
+| `WorkflowSettingsOverlappingEntries` | CF-010 | lint | no | Lint when there are overlapping entries in `workflow_settings`. |
+| `WorkflowSettingsNonPlatformSpecificPath` | CF-011 | lint | no | Lint when a path variable in `workflow_settings` is not correctly platform-specific. |
+| `WorkflowSettingsSpecificEntryTooLoose` | CF-012 | lint | no | Lint when a variable in `workflow_settings` is not correctly restricted to applicable os, platform or provider. |
+| `MismatchedFeedstockName` | CF-013 | lint | no | Lint when the feedstock name is mismatched to recipe name. |
+| `NoDuplicateKeys` | FC-001 | lint | no | `conda-forge.yml` must not contain duplicate keys. |
+| `OsVersionLower` | FC-002 | hint | yes | The feedstock has been configured to use an older `os_version` value in `conda-forge.yml`. Usually this is needed for _newer_ versions of the Linux image (e.g. opt-in early for `alma10` while the default is still `alm... |
+| `LegacyLinterSkip` | FC-003 | hint | no | The `linter.skip` list is using a legacy value. |
+| `SchemaValidationError` | FC-004 | lint | no | The document failed validaton. |
+| `SchemaDeprecatedKey` | FC-005 | hint | no | The document uses a deprecated key. |
+| `UnexpectedSection` | R-000 | lint | no | Recipe files must not contain unknown top-level keys. |
+| `SectionOrder` | R-001 | lint | no | The top-level sections of a recipe file must always follow the same order. |
+| `MissingAboutItem` | R-002 | lint | no | The `about` section requires three fields: homepage (`home` in v1), license, and summary. |
+| `NoMaintainers` | R-003 | lint | yes | All recipes must list at least one maintainer under `extra/recipe-maintainers`. |
+| `MaintainersMustBeList` | R-004 | lint | no | The `extra/recipe-maintainers` only accepts a list of strings as a value. |
+| `RequiredTests` | R-005 | lint | no | All recipes must have a non-empty `test` section. |
+| `RecommendedTests` | R-006 | hint | yes | All recipes must have a non-empty `test` section. |
+| `UnknownLicense` | R-007 | lint | no | All recipes must have a license identifier, but it can't be "unknown". |
+| `BuildNumberMissing` | R-008 | lint | no | All recipes must define a `build.number` value. |
+| `RequirementsOrder` | R-009 | lint | no | The different subcategories of the `requirements` section must follow a strict order: `build`, `host`, `run`, `run_constrained`. |
+| `LicenseFieldMentionsLicense` | R-010 | lint | no | Licenses should omit the term 'License' in its name. |
+| `TooManyEmptyLines` | R-011 | lint | no | Recipe files should end with a single empty line, not more. |
+| `TooFewEmptyLines` | R-012 | lint | no | Recipe files should end with a single empty line. |
+| `LicenseFamily` | R-013 | lint | no | The field `license_file` must be always present. |
+| `InvalidPackageName` | R-014 | lint | no | The recipe `name` can only contain certain characters: |
+| `MissingVersion` | R-015 | lint | no | The package `version` field is required. |
+| `InvalidVersion` | R-016 | lint | no | The package `version` field must be a valid version string. |
+| `PinnedNumpy` | R-017 | lint | no | See <https://conda-forge.org/docs/maintainer/knowledge_base.html#linking-numpy> |
+| `UnexpectedSubsection` | R-018 | lint | no | This check ensures that the passed recipe conforms to the expected recipe v0 schema. |
+| `SourceHash` | R-019 | lint | no | All recipe source URLs must have a hash checksum for integrity checks. |
+| `NoarchValue` | R-020 | lint | no | The `build.noarch` field can only take `python` or `generic` as a value. Recipe v1 also accepts a jinja expression that renders to an empty value, none, "null" or "~" to leave `noarch` unset." |
+| `RequirementJoinVersionOperator` | R-021 | lint | no | conda recipes should use the three-field matchspec syntax to express requirements: `name [version [build]]`. This means having no spaces between operator and version literals. |
+| `RequirementSeparateNameVersion` | R-022 | lint | no | conda recipes should use the three-field matchspec syntax to express requirements: `name [version [build]]`. This means having a space between name and version. |
+| `LanguageHostRun` | R-023 | lint | no | Packages may depend on certain languages (e.g. Python, R) that require depending on the language runtime both in `host` and `run`. |
+| `LanguageHostRunUnpinned` | R-024 | lint | no | Packages may depend on certain languages (e.g. Python, R) that require depending on the language runtime both in `host` and `run`. They should not pin it to a particular version when the package is not `noarch`. |
+| `JinjaExpression` | R-025 | hint | no | Jinja expressions should add a space between the double curly braces. |
+| `PythonLowerBound` | R-026 | lint | no | Noarch Python recipes should always pin the lower bound on their `python` requirement. |
+| `PinSubpackagePinCompatible` | R-027 | lint | no | The Jinja functions `pin_subpackage` and `pin_compatible` may be confused because both would add version constraints to a package name. However, they have different purposes. |
+| `CompiledWheelsNotAllowed` | R-028 | lint | yes | Python wheels are often discouraged as package sources. This is especially the case for compiled wheels, which are forbidden. |
+| `PureWheelsNotAllowed` | R-029 | lint | yes | Python wheels are often discouraged as package sources. This is also the case for pure Python wheels when building non-noarch packages. |
+| `PureWheelsNotAllowedNoarch` | R-030 | hint | yes | Python wheels are often discouraged as package sources. However, pure Python wheels may be used as a source for noarch Python packages, although sdists are preferred. |
+| `RustLicenses` | R-031 | lint | no | <https://conda-forge.org/docs/maintainer/adding_pkgs/#rust> |
+| `GoLicenses` | R-032 | lint | no | <https://conda-forge.org/docs/maintainer/adding_pkgs/#go> |
+| `StdlibJinja` | R-033 | lint | yes | This recipe is using a compiler, which now requires adding a build dependence on `${{ stdlib("c") }}` as well. Note that this rule applies to each output of the recipe using a compiler. For further details, please see... |
+| `StdlibSysroot` | R-034 | lint | yes | You're setting a requirement on sysroot_linux-<arch> directly; this should now be done by adding a build dependence on `${{ stdlib("c") }}`, and overriding `c_stdlib_version` in `recipe/conda_build_config.yaml` for th... |
+| `StdlibMacos` | R-035 | lint | yes | You're setting a constraint on the `__osx` virtual package directly; this should now be done by adding a build dependence on `${{ stdlib("c") }}`, and overriding `c_stdlib_version` in `recipe/conda_build_config.yaml` ... |
+| `NotParsableLint` | R-036 | lint | yes | The conda recipe should be parsable by at least one backend. If none can parse it, this constitutes an error that needs to be remediated. |
+| `NotParsableHint` | R-037 | hint | yes | The conda recipe should be parsable by at least one backend. Sometimes, only some backends fail, which is not critical, but should be looked into. |
+| `PythonIsAbi3Bool` | R-038 | lint | no | The `is_abi3` variant variable is now a boolean value instead of a string (i.e., 'true' or 'false'). Please change syntax like `is_abi3 == 'true' to `is_abi3`. |
+| `ExtraFeedstockNameSuffix` | R-039 | lint | no | The feedstock-name in the `extra` section must not end with '-feedstock'. The '-feedstock' suffix is automatically appended during feedstock creation. |
+| `VersionParsedAsFloat` | R-040 | lint | no | ${key} has a value that is interpreted as a floating-point number. Please quote it (like `"${value}"`${v0_hint}) to ensure that it is interpreted as string and preserved exactly. |
+| `SuggestNoarch` | R-041 | hint | yes | `noarch` packages are strongly preferred when possible. See https://conda-forge.org/docs/maintainer/knowledge_base.html#noarch-builds. |
+| `ScriptShellcheckReport` | R-042 | hint | yes | This issue is raised when `shellcheck` is enabled and detects problems in your build `.sh` scripts. |
+| `ScriptShellcheckFailure` | R-043 | hint | no | This issue is raised when `shellcheck` is enabled but could not run successfully (something went wrong). |
+| `LicenseSpdx` | R-044 | hint | no | The `license` field must be a valid SPDX identifier. |
+| `InvalidLicenseException` | R-045 | hint | no | The `license` field may accept some SPDX exception expressions, as controlled by the SPDX exceptions list, as shipped by the `spdx-license-list-data` conda package. |
+| `PythonBuildBackendHost` | R-046 | hint | yes | Build backends in Python packages must be explictly added to `host`. |
+| `PythonMinPin` | R-047 | hint | yes | Python packages should depend on certain `>={min_version}` at runtime, but build and test against `{min_version}.*`. |
+| `SpaceSeparatedSpecs` | R-048 | hint | no | Prefer `name [version [build]]` match spec syntax. |
+| `UsePip` | R-049 | hint | yes | Python packages should be built with `pip install ...`, not `python setup.py install`, which is deprecated. |
+| `LegacyPypiUrl` | R-050 | hint | no | Grayskull and the conda-forge example recipe used to have pypi.io as a default, but the canonical URL is now files.pythonhosted.org. |
+| `DuplicateRecipes` | R-051 | lint | no | If recipe folder contains both meta.yaml and recipe.yaml |
+| `RedundantPythonMin` | R-052 | hint | yes | conda-forge's global pinning already provides the `python_min` variable, so recipes should not redefine it to the same (or a lower) value. Doing so is redundant and unintentionally overrides platforms where the global... |
+| `Abi3MissingAbi3Audit` | R-053 | hint | yes | abi3 (Python version-independent) packages are built once against `python_min` but install on every later Python version. An extension module that accidentally links against non-abi3 CPython API therefore only fails a... |
+| `SourceHashEmptyFile` | R-054 | lint | no | A source's checksum matches the checksum of an empty (zero-byte) file. This almost always indicates that the file was not actually downloaded when the checksum was computed -- for example because a redirect was not fo... |
+| `FormattedSelectors` | R0-001 | lint | no | Recipe format v0 (`meta.yaml`) supports the notion of line selectors as trailing comments: |
+| `OldPythonSelectorsLint` | R0-002 | lint | no | Recipe v0 selectors used to include one Python version selector per release, like `py27` for Python 2.7 and `py35` for Python 3.5. This was deprecated in favor of the `py` integer, which is preferred. |
+| `OldPythonSelectorsHint` | R0-003 | hint | no | Recipe v0 selectors (see `R0-002`) used to include one Python version selector per release, like `py27` for Python 2.7 and `py35` for Python 3.5. This was deprecated in favor of the `py` integer, which is preferred. |
+| `NoarchSelectorsV0` | R0-004 | lint | yes | Noarch packages are not generally compatible with v0 selectors |
+| `JinjaDefinitions` | R0-005 | lint | no | In v0 recipes, Jinja definitions must follow a particular style. |
+| `LegacyToolchain` | R0-006 | lint | no | The `toolchain` package is deprecated. Use compilers as outlined in <https://conda-forge.org/docs/maintainer/knowledge_base.html#compilers>. |
+| `InvalidLicenseFamily` | R0-007 | lint | no | conda-build checks for valid license families in v0 recipes. |
+| `SectionHasInvalidType` | R0-008 | lint | no | The given section must be a dictionary, a list, or either. |
+| `NoCommentSelectors` | R1-001 | lint | no | Recipe v0 selectors (see `R0-002`) are not supported in v1 recipes. |
+| `NoarchSelectorsV1` | R1-002 | lint | yes | Noarch packages are not generally compatible with v1 conditional blocks. |
+| `RattlerBldBat` | R1-003 | hint | no | `rattler-build` does not use `bld.bat` scripts, but `build.bat`. |
+| `NoarchPythonTestLatest` | R1-004 | lint | yes | `noarch: python` packages install on every Python version at or above `python_min`, so every `python` test must cover both ends of that range. A single version is fine when `python` in `run` has an upper bound, since ... |
+| `PythonVersionIndependentTestLatest` | R1-005 | hint | yes | Python version-independent packages (e.g. `abi3`) are built once against `python_min` but should install on every Python version at or above it, so tests should cover both ends of that range. |
+| `RattlerSpdir` | R1-006 | hint | yes | rattler-build defines `$SP_DIR` (the environment's site-packages directory, `%SP_DIR%` on Windows), so recipes no longer need to set it themselves or hardcode the path. Older abi3 recipes exported it manually as a wor... |
+| `Abi3CrossPythonRunExports` | R1-007 | hint | yes | abi3 (Python version-independent) recipes used to carry a manual workaround for a rattler-build limitation: they ignored the `python` run-export coming from the `cross-python_<target_platform>` build dependency, which... |
+| `UnsupportedSchemaVersion` | R1-008 | lint | no | Recipe v1 (`recipe.yaml`) has a `schema_version` field that must be an integer. The recipe must use a supported schema version. |
+| `MalformedSectionV1` | R1-009 | lint | no | A section has a shape the linter cannot read, so it was skipped. |
+| `MacosDeploymentTargetRename` | RC-000 | lint | no | The `MACOSX_DEPLOYMENT_TARGET` key in ${recipe_config_file} needs to be removed or replaced by `c_stdlib_version`, appropriately restricted to macOS. |
+| `MacosStdlibBelowPinning` | RC-001 | lint | no | You are setting `c_stdlib_version` on macOS below the current global baseline in conda-forge (${baseline}). |
+| `MacosSdkBelowStdlib` | RC-002 | lint | no | You are setting `MACOSX_SDK_VERSION` below `c_stdlib_version`, in conda_build_config.yaml which is not possible! Please ensure `MACOSX_SDK_VERSION` is at least `c_stdlib_version` (you can leave it out if it is equal).... |
+| `MoreThanOneConfigFile` | RC-003 | lint | no | Only one recipe variants file must be used in a feedstock. |
+| `CompilerOverrideWithoutVersion` | RC-004 | lint | no | The compiler package is built from two variant keys, e.g. `cxx_compiler` (the name) and `cxx_compiler_version`. If a recipe overrides only the name, the version still comes from conda-forge's global pinning, where it ... |
+| `RedundantCompilerOverride` | RC-005 | hint | yes | The recipe sets a compiler (and possibly its version) to what conda-forge's global pinning already provides. Such overrides are redundant, and keep the feedstock on that compiler when the global pinning moves on. Remo... |
+| `VersionInCompilerName` | RC-006 | lint | no | Visual Studio compilers are now selected with the `vs` compiler and the year as the compiler version. Names with the year in them, like `vs2019`, refer to the old `vs2019_win-64` packages, whose versions are `19.x`. C... |
+
+---
+
+## Schema definitions / `$defs` (31)
 
 Named definitions referenced by `$ref` from keys above.
 
@@ -628,6 +754,51 @@ Named definitions referenced by `$ref` from keys above.
 | `variable_groups` | array of `string` \| `null` | — | List of variable groups to use in Azure CI jobs. If empty and the conda-forge azure project ID is being used, then the value `anaconda-org` is automatically used. |
 | `variables` | mapping str → `string` \| `null` | — | Variables |
 
+### `BotConfigAutoMergeChoice`
+
+- **Type**: enum: `"version"`, `"migration"`
+- **Allowed values**: `"version"`, `"migration"`
+
+### `BotConfigInspectionChoice`
+
+- **Type**: enum: `"hint"`, `"update"`, `"disabled"`
+- **Allowed values**: `"hint"`, `"update"`, `"disabled"`
+
+### `BotConfigVersionUpdates`
+
+- **Type**: object (see nested keys)
+- **Description**: Dictates the behavior of the conda-forge auto-tick bot for version updates.
+
+**Nested keys:**
+
+| Key | Type | Default | Description |
+|---|---|---|---|
+| `allowed_tag_globs` | `string` \| array of `string` \| `null` | `null` | For version sources that parse repo/vcs tags (e.g., `gittags`, `github`, `githubreleases`), the list of glob patterns that define which tags are allowed. This field can be used to filter the set of tags to only those ... |
+| `even_odd_versions` | `boolean` \| `null` | `null` | For projects that follow even/odd versioning schemes (like GNOME), set to true to only accept stable versions (even minor numbers: 1.2.x, 1.4.x) and ignore development versions (odd minor numbers: 1.1.x, 1.3.x). Leave... |
+| `exclude` | array of `string` \| `null` | `[]` | List of versions to exclude. Make sure branch names are `str` by quoting the value. |
+| `nvidia` | `BotConfigVersionUpdatesNVIDIA` \| `null` | — | Bot config for version update PRs using the NVIDIA updater. |
+| `random_fraction_to_keep` | `number` \| `null` | `null` | Fraction of versions to keep for frequently updated packages |
+| `skip` | `boolean` \| `null` | `false` | Skip automatic version updates. Useful in cases where the source project's version numbers don't conform to PEP440. |
+| `sources` | array of `BotConfigVersionUpdatesSourcesChoice` \| `null` | `null` | List of sources to find new versions (i.e. the strings like 1.2.3) for the package. The following sources are available: - `cran`: Update from CRAN - `github`: Update from the GitHub releases RSS feed (includes pre-re... |
+| `use_curl` | `boolean` \| `null` | `null` | If True, use `curl` to test if URLs exist, otherwise use `wget`. |
+
+### `BotConfigVersionUpdatesNVIDIA`
+
+- **Type**: object (see nested keys)
+- **Description**: Dictates the behavior of the conda-forge auto-tick bot for version updates using the NVIDIA source.
+
+**Nested keys:**
+
+| Key | Type | Default | Description |
+|---|---|---|---|
+| `compute_subdir` | `string` \| `null` | `null` | For sources from `developer.download.nvidia.com/compute`, this stringdefines the subdirectory in which to find the JSON blob containing metadataabout the latest releases of a package. |
+| `json_name` | `string` \| `null` | `null` | For sources from `developer.download.nvidia.com/compute`, this stringdefines the name of the package in the JSON blob containing metadataabout the latest releases of a package. |
+
+### `BotConfigVersionUpdatesSourcesChoice`
+
+- **Type**: enum: `"cran"`, `"github"`, `"githubreleases"`, `"incrementalpharawurl"`, `"librariesio"`, `"npm"`, …
+- **Allowed values**: `"cran"`, `"github"`, `"githubreleases"`, `"incrementalpharawurl"`, `"librariesio"`, `"npm"`, `"nvidia"`, `"pypi"`, `"rawurl"`, `"rosdistro"`
+
 ### `CIservices`
 
 - **Type**: enum: `"azure"`, `"github_actions"`, `"default"`, `"emulated"`, `"native"`, `"None"`
@@ -660,7 +831,7 @@ Named definitions referenced by `$ref` from keys above.
 |---|---|---|---|
 | `command` | `string` \| `null` | `"bash"` | The command to run in Docker |
 | `executable` | `string` \| `null` | `"docker"` | The executable for Docker |
-| `fallback_image` | `string` \| `null` | `"quay.io/condaforge/linux-anvil-comp7"` | The fallback image for Docker |
+| `fallback_image` | `string` \| `null` | `"quay.io/condaforge/linux-anvil-x86_64:alma10"` | The fallback image for Docker |
 | `interactive` | `boolean` \| `Nullable` \| `null` | `null` | ⚠️ Whether to run Docker in interactive mode |
 | `run_args` | `string` \| `null` | `""` | Additional arguments to pass to `docker run`. |
 
@@ -839,7 +1010,7 @@ Named definitions referenced by `$ref` from keys above.
 
 | Key | Type | Default | Description |
 |---|---|---|---|
-| `build_workspace_dir` | `string` \| array of `ConditionalValue__class__str__` \| `Nullable` \| `null` | `[]` | Directory to build in. On Linux, defaults to the feedstock's `build_artifacts` directory; it is mounted in the Docker container at `/opt/conda-bld/feedstock_root/build_artifacts`, where the build happens. On macOS, de... |
+| `build_workspace_dir` | `string` \| array of `ConditionalValue__class__str__` \| `Nullable` \| `null` | `[]` | Directory to build in. On Linux, defaults to the feedstock's `build_artifacts` directory; it is mounted in the Docker container at `/conda-bld/feedstock_root/build_artifacts`, where the build happens. On macOS, defaul... |
 | `free_disk_space` | enum: `"skip"`, `"quick"`, `"max"` \| array of `Literal__skip____quick____max__` \| `Nullable` \| `null` | `[]` | Free up disk space before building. Takes one of the following values: - `skip`: does not do anything (the default) - `quick`: cleans a subset of components that balances space gained against the time necessary to do ... |
 | `pagefile_size` | `integer` \| array of `ConditionalValue__class__int__` \| `Nullable` \| `null` | `[]` | Override the default paging (swap) file size, in GiB. For example, 8 means 8 GiB. |
 | `resize_partitions` | `boolean` \| array of `ConditionalValue__class__bool__` \| `Nullable` \| `null` | `[]` | Whether to resize partitions to use all available space. Currently only supported for certain providers on GitHub Actions for Windows. |
