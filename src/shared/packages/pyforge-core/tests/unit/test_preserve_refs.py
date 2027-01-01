@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
+import time
 from dataclasses import replace
 from pathlib import Path
 
@@ -41,6 +43,41 @@ from pyforge.core.preserve_refs import (
 
 def _run(repo: Path, *args: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run(["git", *args], cwd=repo, capture_output=True, text=True, check=True)
+
+
+def _git_env_without_git_vars() -> dict[str, str]:
+    return {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+
+
+def _run_own_repo(repo: Path, *args: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        ["git", *args],
+        cwd=repo,
+        capture_output=True,
+        text=True,
+        check=True,
+        env=_git_env_without_git_vars(),
+    )
+
+
+def _init_dirty_repo(tmp_path: Path) -> Path:
+    work = tmp_path / "work"
+    subprocess.run(
+        ["git", "init", str(work)],
+        cwd=tmp_path,
+        check=True,
+        capture_output=True,
+        text=True,
+        env=_git_env_without_git_vars(),
+    )
+    identity_email = "t@example.com"
+    _run_own_repo(work, "config", "user.email", identity_email)
+    _run_own_repo(work, "config", "user.name", "t")
+    (work / "tracked.txt").write_text("v1\n", encoding="utf-8")
+    _run_own_repo(work, "add", "tracked.txt")
+    _run_own_repo(work, "commit", "-m", "init")
+    (work / "tracked.txt").write_text("dirty\n", encoding="utf-8")
+    return work
 
 
 @pytest.fixture
@@ -116,6 +153,26 @@ def test_snapshot_includes_untracked_without_moving_head(git_pair: tuple[Path, P
     assert _run(repo, "symbolic-ref", "HEAD").stdout.strip() == branch_before
     assert "new.txt" in _run(repo, "ls-tree", "-r", "--name-only", snap).stdout
     assert _run(repo, "show", f"{snap}:tracked.txt").stdout.strip() == "v2"
+
+
+def test_snapshot_commit_carries_fixed_author_and_committer_dates(tmp_path: Path):
+    repo = _init_dirty_repo(tmp_path)
+    snap = snapshot_worktree_commit(repo)
+    assert snap is not None
+    author_unix = _run_own_repo(repo, "log", "-1", "--format=%at", snap).stdout.strip()
+    committer_unix = _run_own_repo(repo, "log", "-1", "--format=%ct", snap).stdout.strip()
+    assert author_unix == "946684800"
+    assert committer_unix == "946684800"
+
+
+def test_two_snapshots_1_1_seconds_apart_share_one_identity(tmp_path: Path):
+    repo = _init_dirty_repo(tmp_path)
+    first = snapshot_worktree_commit(repo)
+    assert first is not None
+    time.sleep(1.1)
+    second = snapshot_worktree_commit(repo)
+    assert second is not None
+    assert first == second, f"snapshot identities differ: {first} then {second}"
 
 
 def test_tag_noop_same_name_same_object(git_pair: tuple[Path, Path]):
