@@ -14,7 +14,7 @@ sources:
   - scripts/platform-ci-local.sh
   - scripts/precommit_ruff_fix.py
   - .pre-commit-config.yaml
-verified: 2026-12-31
+verified: 2027-01-01
 ---
 
 # How to run and read the pre-push preflight
