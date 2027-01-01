@@ -5197,7 +5197,7 @@ capabilities:
     ledger: "pyforge-doctor:CAP-122"
     cited_as: ["spec-pyforge-doctor CAP-122", "spec-pyforge-doctor:CAP-122", "pyforge-doctor:CAP-122"]
     handle: "Doctor shall narrow its docs checks and run fleet-wide checks after the merge."
-    marker: "(ready 2026-12-29)"
+    marker: "(ready 2026-12-29; not met: the chain-currency sweep still runs in detectors-ci, a baseline row still stores a line number, and a stale docs-currency date still fails, DW-doctor-94-1-1)"
     provenance: ""
   - id: "DOCTOR-CAP-123"
     spec: "pyforge-doctor"
