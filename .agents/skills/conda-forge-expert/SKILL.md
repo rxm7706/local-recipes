@@ -7,7 +7,7 @@ description: |
 
   USE THIS SKILL WHEN: creating or updating conda recipes, fixing conda-forge
   build failures, or performing any task related to conda packaging.
-version: 8.110.4
+version: 8.111.0
 allowed-tools: [conda_forge_server]
 ---
 
@@ -4826,6 +4826,7 @@ To run an off-cycle audit locally: `.agents/skills/conda-forge-expert/automation
 
 ## Version History
 
+- **v8.111.0** (Jan 1, 2027) — **The full `conda-forge.yml` page lists the `bot` keys and the lint messages, and a new compiled recipe asks for conda-forge's own ARM runners (MINOR; G82 corrected).** The retro of the Test Architect feedstock's move to 5.0.0 (mason Epic 55). It is also the first number since v8.110.4: the 33 dated entries recorded without one between 2026-12-16 and 2026-12-27 ship under it. See `CHANGELOG.md`.
 - **v8.110.4** (Dec 17, 2026) — **BMAD v7 wave 2 green-fix: eight conda-forge-expert meta tests read the converted tree (PATCH; test-only; no new gotcha).** The fleet-picture, forward-dependency, dashboard-resolver and bmad-loop-skills meta tests are restated to the v7 facts they guard: the ticket-trace probe, the archived v6 epics files, a scratch checkout for `PROJECT_SOURCES`, and the lock's record of bmad-loop's three skills. No script changed. See `CHANGELOG.md`.
 - **v8.110.3** (Dec 16, 2026) — **doctor Story 83.4 follow-up: the spec-surface stamp's meta-test reads the ticket tree (PATCH; no new gotcha).** `scripts/spec_surface_check.py` keys a Spec `<initiative>/<spec slug>`, reads its surface from the initiative's ticket and is reconciled by a `Surface reconcile` line on the initiative's `.memlog.md`; `tests/meta/test_spec_surface_check.py` now builds its fixtures with the testing kit instead of v6 `SPEC.md` folders. Test-only. See `CHANGELOG.md`.
 - **v8.110.2** (Dec 16, 2026) — **steward Story 165.6: the skill's live text, its audit automation and its tests name the real tree, and the retired-skill guard reads the v7 store (PATCH; no new gotcha).** Live paths name `.agents/skills/`, the skill's real folder; the harness folders hold links to it. `tests/meta/test_no_retired_bmad_skill_ids.py` scans the PRD and marshal's two documents in the program store, and the archived v6 epics files leave the scan. See `CHANGELOG.md`.
