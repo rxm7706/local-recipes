@@ -179,32 +179,30 @@ def _cli_append(
     story: str | None = None,
     python: str | Path | None = None,
     env: dict[str, str] | None = None,
+    isolated: bool = False,
 ) -> subprocess.CompletedProcess[str]:
-    argv = [
-        str(python or sys.executable),
-        str(_repo_root() / "scripts" / "memlog.py"),
-        "append",
-        "--path",
-        str(memlog),
-        "--type",
-        "event",
-        "--text",
-        text,
-    ]
+    argv = [str(python or sys.executable)]
+    if isolated:
+        argv.append("-S")
+    argv.extend(
+        [
+            str(_repo_root() / "scripts" / "memlog.py"),
+            "append",
+            "--path",
+            str(memlog),
+            "--type",
+            "event",
+            "--text",
+            text,
+        ]
+    )
     if story is not None:
         argv.extend(["--story", story])
     return subprocess.run(argv, cwd=repo, capture_output=True, text=True, env=env or _cli_env(), check=False)
 
 
-def _station_python(env_name: str) -> Path:
-    """The interpreter that env installs; estate reconcile and marshal landing launch ``scripts/memlog.py`` with it."""
-    python = _repo_root().joinpath(".pixi", "envs", env_name, "bin", "python")
-    assert python.is_file(), python
-    return python
-
-
 def _station_cli_env() -> dict[str, str]:
-    """Drop the doctor suite's ``PYTHONPATH`` so the child is the station interpreter's own env."""
+    """Drop the doctor suite's ``PYTHONPATH`` so the child cannot import Doctor from the suite env."""
     env = _cli_env()
     env.pop("PYTHONPATH", None)
     env.pop("PYTHONHOME", None)
@@ -360,18 +358,19 @@ def test_cli_two_branches_appending_co_governor_bookkeeping_merge(
     assert marshal_memlog.read_text(encoding="utf-8") == _MEMLOG
 
 
-@pytest.mark.parametrize("station_env", ["pyforge-steward", "pyforge-marshal"])
 def test_cli_two_branches_merge_when_station_python_launches_memlog(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, station_env: str
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Send-back 4: estate reconcile and marshal landing launch ``scripts/memlog.py``
-    with that station's Python, which cannot import ``pyforge.doctor`` from the env.
+    """Send-back 4/5: estate reconcile and marshal landing launch ``scripts/memlog.py``
+    with an interpreter that cannot import ``pyforge.doctor`` from the env.
+    CI's doctor-live job installs only the doctor env, so this test uses that
+    interpreter with site packages skipped rather than a sibling pixi env.
     Two such branches that name ``--story`` must still merge."""
     _flag(tmp_path, monkeypatch, on=True)
-    python = _station_python(station_env)
+    python = Path(sys.executable)
     station_env_vars = _station_cli_env()
     cannot_import = subprocess.run(
-        [str(python), "-c", "import pyforge.doctor"],
+        [str(python), "-S", "-c", "import pyforge.doctor"],
         capture_output=True,
         text=True,
         env=station_env_vars,
@@ -391,7 +390,9 @@ def test_cli_two_branches_merge_when_station_python_launches_memlog(
     reconcile_b = "Surface reconcile 2026-12-31 (pyforge-marshal): pkg/b.py"
 
     assert _git(repo, "checkout", "-q", "-b", "branch-a").returncode == 0
-    done_a = _cli_append(repo, marshal_memlog, reconcile_a, story=str(story_a), python=python, env=station_env_vars)
+    done_a = _cli_append(
+        repo, marshal_memlog, reconcile_a, story=str(story_a), python=python, env=station_env_vars, isolated=True
+    )
     assert done_a.returncode == 0, done_a.stdout + done_a.stderr
     assert reconcile_a not in marshal_memlog.read_text(encoding="utf-8")
     marshal_book_a = marshal_memlog.parent / "tickets" / "epic-one" / "tickets" / "story-alpha-bookkeeping.md"
@@ -402,7 +403,9 @@ def test_cli_two_branches_merge_when_station_python_launches_memlog(
 
     assert _git(repo, "checkout", "-q", "main").returncode == 0
     assert _git(repo, "checkout", "-q", "-b", "branch-b").returncode == 0
-    done_b = _cli_append(repo, marshal_memlog, reconcile_b, story=str(story_b), python=python, env=station_env_vars)
+    done_b = _cli_append(
+        repo, marshal_memlog, reconcile_b, story=str(story_b), python=python, env=station_env_vars, isolated=True
+    )
     assert done_b.returncode == 0, done_b.stdout + done_b.stderr
     assert reconcile_b not in marshal_memlog.read_text(encoding="utf-8")
     marshal_book_b = marshal_memlog.parent / "tickets" / "epic-one" / "tickets" / "story-beta-bookkeeping.md"

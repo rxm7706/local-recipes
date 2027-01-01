@@ -9,6 +9,6 @@ WHILE pyforge.doctor.parallel_planning is on, a bookkeeping memlog (event) line 
 
 Why: doctor Story 95.1 (DOCTOR-CAP-123). Two branches that both appended bookkeeping to one initiative memlog conflicted on merge.
 
-How to apply: append bookkeeping with python scripts/memlog.py append --workspace <initiative> --story story-<slug> --type event --text "Surface reconcile ...". Treat an initiative memlog as the shared file plus every story-<slug>-bookkeeping.md under that initiative. Station code that reads a memlog uses the doctor merge helper; agents use the memlog script. Do not put the write in pyforge.doctor.
+How to apply: append bookkeeping with the checkout memlog script: append --workspace <initiative> --story story-<slug> --type event --text "Surface reconcile ...". Treat an initiative memlog as the shared file plus every story-<slug>-bookkeeping.md under that initiative. Station code that reads a memlog uses the doctor merge helper; agents use the memlog script. Do not put the write in pyforge.doctor.
 
-Enforcement: prose — scripts/memlog.py write_bookkeeping and pyforge.doctor.memlog_bookkeeping.read_memlog
+Enforcement: prose — the checkout memlog script write_bookkeeping and pyforge.doctor.memlog_bookkeeping.read_memlog

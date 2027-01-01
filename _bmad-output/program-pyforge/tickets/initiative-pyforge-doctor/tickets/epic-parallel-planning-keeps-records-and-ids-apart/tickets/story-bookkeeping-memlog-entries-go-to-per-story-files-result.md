@@ -153,6 +153,32 @@ Estate reconcile launches git through `pyforge.core.process` (`PosixProcess().ru
 - `test_subprocess_files_equal_the_pins`: exit 0.
 - This session does not stamp spec-surface: `pyforge.doctor.narrowed_docs_checks` is on.
 
+## Send-back 5
+
+`scripts/bmad_drift_check.py` now lists the Story 95.1 bookkeeping row in `TICKET_TREE_SHAPES`, same rows in the same order as `factory.TICKET_TREE_SHAPES`. Live team-memory descriptions, hub lines and How to apply no longer name the retired token. `test_cli_two_branches_merge_when_station_python_launches_memlog` launches the checkout memlog script with this suite's interpreter, site packages skipped, so CI's doctor-live job needs no sibling pixi env. Two such branches still merge. Writes stay in the checkout memlog script. `_SUBPROCESS_FILES` is unchanged. `_bmad/method/scripts/tickets.py` is unchanged. No docs page lists the files this send-back changed under `sources:`. Status stays `built`.
+
+| ID | Implementation (file:line) | Executed Test / Command | Observed Result |
+| --- | --- | --- | --- |
+| Reference ticket-tree rows | `scripts/bmad_drift_check.py:269-275` matches `factory.py:1397-1403` | `test_reference_ticket_tree_rows_equal_factorys` | Red on `9f7d544b1`: exit 1, index 7 was the story leaf. Green: exit 0 |
+| Retired-name judged surfaces | hub `chain-planning.md:64`; descriptions and How to apply reworded | `test_live_team_memory_teaches_no_retired_name` | Red on `9f7d544b1`: exit 1, three findings. Green: exit 0 |
+| Station-interpreter merge without sibling envs | `test_live_memlog_bookkeeping.py:361-423`; `-S` launch at `:184-186` and `:373` | `test_cli_two_branches_merge_when_station_python_launches_memlog` | Red on `9f7d544b1`: exit 1, sibling interpreter missing. Green: exit 0, two branches merged |
+
+### Red runs (send-back 5)
+
+- `test_reference_ticket_tree_rows_equal_factorys`: exit 1 on `9f7d544b1`.
+- `test_live_team_memory_teaches_no_retired_name`: exit 1 on `9f7d544b1`.
+- `test_cli_two_branches_merge_when_station_python_launches_memlog`: exit 1 on `9f7d544b1`. Both params failed because `.pixi/envs/pyforge-steward/bin/python` and `.pixi/envs/pyforge-marshal/bin/python` were absent.
+
+### Green runs (send-back 5)
+
+- Same three nodes: each exit 0.
+- `pixi run --frozen -e pyforge-guild scripts-lib-test`: exit 0, 2026 passed, 3 skipped.
+- `pixi run --frozen -e pyforge-scribe pyforge-scribe-live-test`: exit 0, 744 passed, 1 skipped.
+- `pixi run --frozen -e pyforge-doctor pyforge-doctor-test`: exit 0, 3753 passed.
+- `pixi run --frozen -e pyforge-doctor pyforge-doctor-live-test`: exit 0, 1827 passed then 4 passed.
+- Steward trigger-map: exit 0, 72 passed.
+- This session does not stamp spec-surface: `pyforge.doctor.narrowed_docs_checks` is on.
+
 ## Review
 
 Build session; `review: none`. Independent review is a later session.

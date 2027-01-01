@@ -1,6 +1,6 @@
 ---
 name: "scripts-memlog-py-inserts-this-checkout-s-pyforge-core-and-p"
-description: "scripts/memlog.py puts checkout Doctor sources on sys.path so station Python still routes bookkeeping"
+description: "The checkout memlog script puts checkout Doctor sources on sys.path so station Python still routes bookkeeping"
 metadata:
   type: feedback
 ---
