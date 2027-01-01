@@ -1,7 +1,7 @@
 ---
 title: "a preserve snapshot commit has a fixed date"
 ticket: 25
-status: built
+status: done
 baseline_revision: "b1120abb14dbbd451e3f28a8b2701a0bdaaa10b1"
 ---
 
