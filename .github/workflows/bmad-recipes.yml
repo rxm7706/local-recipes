@@ -71,8 +71,9 @@ jobs:
         run: |
           set -euo pipefail
           failed=""
-          for recipe in bmad-loop bmad-method bmad-eval-quality bmad-manticore \
-            bmad-method-test-architecture-enterprise bmad-module-skill-forge; do
+          for recipe in bmad-loop bmad-method bmad-eval-quality bmad-method-sample-data \
+            bmad-method-test-architecture-enterprise bmad-module-skill-forge bmad-manticore \
+            bmad-animotion bmad-blender-cinematographer bmad-holodeck-simulator; do
             echo "::group::$recipe"
             pixi exec --spec rattler-build rattler-build build \
               --recipe "recipes/$recipe/recipe.yaml" --output-dir "$RUNNER_TEMP/channel" -c conda-forge || failed="$failed $recipe"

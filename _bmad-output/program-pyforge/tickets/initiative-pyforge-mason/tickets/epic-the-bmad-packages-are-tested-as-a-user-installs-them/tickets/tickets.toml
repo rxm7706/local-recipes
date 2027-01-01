@@ -8,3 +8,14 @@ covers = ["MASON-CAP-18"]
 after = []
 hitl = false
 risk = "medium"
+
+[[entry]]
+id = 2
+type = "story"
+title = "recipes for the studio modules and sample data"
+description = "Each of four optional BMad modules has a package with a command that installs its skills, and BMad's sample inputs have a package that the workflow uses for its ticket tree."
+verify = "the workflow builds and tests the ten recipes on the five platforms, and the bmad-loop program plans the sample initiative"
+covers = ["MASON-CAP-18"]
+after = [1]
+hitl = false
+risk = "low"

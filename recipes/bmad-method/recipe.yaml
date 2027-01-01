@@ -128,7 +128,8 @@ about:
         pixi add bmad-module-skill-forge
         pixi run bmad-skill-forge-install -t claude-code,universal --no-telemetry
 
-    Manticore, or any module that has no package, at a release tag:
+    Manticore, or any module that has no package, at a release tag, or at a full
+    commit where it has no release:
 
         pixi run bmad-method install -m "bmad-code-org/bmad-manticore/skills#v4.0.0" -t claude-code,universal -y --no-telemetry
 
@@ -142,7 +143,8 @@ about:
         pixi update bmad-module-skill-forge
         pixi run bmad-skill-forge-install -t claude-code,universal --no-telemetry
 
-    For a module that has no package, run its install command with the newer tag.
+    For a module that has no package, run its install command with the newer tag or
+    commit.
 
     After every install and update, ask your coding agent to run `bmad setup`.
   documentation: https://docs.bmad-method.org

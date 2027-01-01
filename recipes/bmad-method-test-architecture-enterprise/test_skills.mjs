@@ -4,6 +4,7 @@
 //   node test_skills.mjs <install command and its own flags>
 // It reads the network: the skills come from GitHub, at release tags that do not move.
 // With SKILLS_PROJECT set and no command, it tests the skills that project already holds.
+// With SKILL_SCRIPT set, it also asks that script of a skill for its help, from both folders.
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
@@ -85,6 +86,11 @@ console.log(`${started} skill starts, from both folders`)
 // Skill Forge checks its own setup with a script that setup copied.
 const preflight = join(project, '_bmad', 'skf', 'scripts', 'skf-preflight.py')
 if (names.includes('skf-forger')) assert.equal(JSON.parse(must('uv', 'run', preflight, '--project-root', project, '--config-only')).status, 'ok')
+
+if (process.env.SKILL_SCRIPT) {
+  for (const folder of [universal, claude]) assert.match(must('uv', 'run', join(folder, ...process.env.SKILL_SCRIPT.split('/')), '--help'), /usage:/i)
+  console.log(`${process.env.SKILL_SCRIPT} runs, from both folders`)
+}
 
 must('bmad-method', 'status', '-d', project)
 console.log('bmad setup and bmad-method status pass')

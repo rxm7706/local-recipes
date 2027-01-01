@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: mason
-source_fingerprint: e30fe2f7ad0ad763
-story_count: 161
+source_fingerprint: 5b1b6b5a514053df
+story_count: 162
 test_file_count: 51
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-mason`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 161
+- **Stories parsed:** 162
 - **Epics parsed:** 56
 - **Test files inventoried:** 51 under `src/shared/packages/pyforge-mason/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `e30fe2f7ad0ad763`
+- **Source fingerprint:** `5b1b6b5a514053df`
 
 ## Risk Assessment
 
@@ -315,6 +315,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 55.2 | a generated conda-forge.yml cross-builds ARM where conda-forge has runners | none observed |
 | 55.3 | the BMAD recipes match conda-forge | none observed |
 | 56.1 | the documented install commands work on three platforms | none observed |
+| 56.2 | recipes for the studio modules and sample data | none observed |
 
 ## Quality Gates
 

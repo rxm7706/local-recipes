@@ -13,51 +13,59 @@ source:
   sha256: f96ed20a13cc9d21a89685af125e8661b95551dbd2c2bd7a3cf9feff0a9543ca
 
 build:
-  number: 0
+  number: 1
   noarch: generic
+  python:
+    # The scripts are data here: a compiled copy would land in the user's skill folders.
+    skip_pyc_compilation:
+      - "**/*.py"
+  script:
+    file: build.py
+    interpreter: python
+    env:
+      MODULE_TITLE: Manticore
+      MODULE_SHIPS: skills .claude-plugin README.md LICENSE docs/user-guide.md
 
 requirements:
+  build:
+    - python
   run:
-    - python >=3.10
+    # It installs the skills, and brings the Node, Python, uv and git they use.
+    - bmad-method >=7.3.0
+    - ffmpeg
 
 tests:
   - script:
-      - python run_test.py
+      env:
+        SKILL_SCRIPT: mc-setup/scripts/check_deps.py
+      content:
+        - node test_skills.mjs bmad-manticore-install
     files:
       recipe:
-        - run_test.py
+        - test_skills.mjs
+  - package_contents:
+      files:
+        - bin/bmad-manticore-install
+        - Scripts/bmad-manticore-install.bat
 
 about:
   homepage: https://github.com/bmad-code-org/bmad-manticore
   repository: https://github.com/bmad-code-org/bmad-manticore
   license: MIT
   license_file: LICENSE
-  summary: BMad Manticore — AI video production pipeline packaged as an installable BMad Method module (15 mc-* skills)
+  summary: AI video production pipeline for coding agents, as a BMad module of 15 skills
   description: |
-    BMad Manticore is an AI video production pipeline for content creators,
-    distributed as an installable BMad Method module / Claude Code plugin
-    marketplace. It orchestrates the path from a spoken brain dump to a
-    rendered, graphics-rich video: script drafting in the creator's own words
-    under a quote-or-cut contract, a word-level cut plan over raw footage,
-    preview renders at every stage, brand-themed motion-graphics overlays,
-    CTA placement, a title/thumbnail package, and an offered final-quality
-    render — with approval gates at every taste decision and an editor
-    timeline export written alongside at every step.
+    BMad Manticore is an AI video production pipeline for content creators: from
+    a spoken brain dump to a rendered video, with an approval gate at every
+    taste decision. Its 15 skills cover the script, the cut, the graphics, the
+    audio, the title and the thumbnail.
 
-    This package ships the module content: the 15 ``mc-*`` skills (mc-agent,
-    mc-setup, mc-new, mc-braindump, mc-outline, mc-script, mc-cut, mc-beats,
-    mc-graphics, mc-assets, mc-audio, mc-package, mc-pipeline, mc-retro,
-    mc-stream-pack), the module manifest, the plugin marketplace manifest,
-    and the user guide.
+    This package holds the skills. Its command installs them into the project
+    you run it in:
 
-    After installation, run ``bmad-manticore-install`` in your project
-    directory to copy the skills into ``.claude/skills/`` so Claude Code can
-    discover them (or pass an explicit destination directory).
+        pixi run bmad-manticore-install -t claude-code,universal
 
-    The skills orchestrate external tools that this package does NOT install:
-    the pipeline's own prerequisites are uv, ffmpeg, node, and git, plus
-    whichever optional transcription / generation / motion-graphics engines
-    you opt into during ``mc-setup``. Install those separately.
+    Then ask your coding agent to run `bmad setup`.
 
 extra:
   recipe-maintainers:
@@ -81,20 +89,21 @@ extra:
   cfe-on-conda-forge-feedstock: none
   cfe-forge-recipe-updates-needed: none
   cfe-forge-blocker-list: []
-  cfe-last-checked: "2026-12-11T00:00:00Z"
+  cfe-last-checked: "2027-01-01T19:00:00Z"
   cfe-generated-by-version: 8.79.1
   cfe-generated-at-datetime: "2026-07-26T00:00:00Z"
   cfe-local-build-status: success
-  cfe-local-build-datetime: "2026-12-12T03:51:34Z"
+  cfe-local-build-datetime: "2027-01-01T19:00:00Z"
   cfe-local-build-platform: linux-64
   cfe-local-build-tool: rattler-build
 ####
 # CFE comments
 # Header:
 #    # Packaged in the 2026-07-26 agent-CLI wave alongside caveman / codegraph /
-#    # headroom-ai. Same shape as the sibling bmad-code-org content bundles
-#    # (bmad-labs-skills): a noarch:generic skills payload
-#    # under share/<name>/ plus a Python installer entry point.
+#    # headroom-ai: a noarch:generic skills payload under share/<name>/.
+#    # 2027-01-01 (mason Story 56.2): the command installs through the
+#    # bmad-method installer, for the coding agents the user names with -t. It
+#    # was a Python script that copied the skills for Claude Code alone.
 # context:
 #    # Snapshot of main at c9bcf759 (head as of the 2026-08-21 BMAD 6.11.0
 #    # sweep). Upstream renumbered past 2.0.0 without tagging it — "Release
@@ -126,9 +135,7 @@ extra:
 #    # so license_file resolves from the extracted archive — canonical
 #    # License-File pattern (1), no vendored copy needed.
 # requirements:
-#    # python is required only by the bmad-manticore-install entry point.
-#    # The pipeline's real runtime prerequisites (uv, ffmpeg, node, git) are
-#    # NOT declared: the skills are markdown instructions executed by a coding
-#    # agent, and the tool set is chosen per-project during mc-setup. Pinning
-#    # them here would force an 11-dep install on a documentation payload.
+#    # bmad-method brings the Node, Python, uv and git the skills use, and
+#    # ffmpeg is the one other program the pipeline always needs. The engines
+#    # for transcription, generation and graphics are chosen in mc-setup.
 ####

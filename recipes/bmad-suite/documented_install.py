@@ -94,25 +94,12 @@ def same_skills(ours: Path, theirs: Path, names: set[str]) -> None:
         assert not differing, f"{name} differs from upstream's route in {differing}"
 
 
-def loop_reads_a_ticket(project: Path) -> None:
-    """The loop's program picks the one ticket of a small BMad v7 tree. It starts no agent."""
-    tree = project / "_bmad-output" / "initiative-demo"
-    epic = tree / "tickets" / "epic-hello"
-    (epic / "tickets").mkdir(parents=True)
-    (tree / "initiative-demo.md").write_text(
-        '---\ntype: initiative\ntitle: "Demo"\n---\n\n# Demo\n\n- CAP-1: The demo shall print hello.\n'
-    )
-    (tree / "tickets" / "tickets.toml").write_text(
-        '[[epic]]\nid = 1\nslug = "epic-hello"\ntitle = "Hello"\ndescription = "It prints hello."\ncovers = ["CAP-1"]\n'
-    )
-    (epic / "epic-hello.md").write_text(
-        '---\nid: 1\ntype: epic\ntitle: "Hello"\nparent: initiative-demo\n---\n\n# Hello\n'
-    )
-    (epic / "tickets" / "tickets.toml").write_text(
-        '[[entry]]\nid = 1\ntype = "story"\ntitle = "Print hello"\ndescription = "It prints hello."\nverify = "It prints hello."\n'
-    )
+def loop_reads_the_sample_tickets(project: Path) -> None:
+    """The loop's program plans BMad's own sample initiative, which the sample-data package holds. It starts no agent."""
+    run("pixi add bmad-method-sample-data", project)
+    run("pixi run bmad-sample-data copy sample-initiatives/initiative-clean-field-ops", project)
     with (project / "_bmad" / "custom" / "config.user.toml").open("a", encoding="utf-8") as config:
-        config.write('\n[core]\nactive_initiative = "initiative-demo"\n')
+        config.write('\n[core]\nactive_initiative = "initiative-clean-field-ops"\n')
     run("pixi run bmad-loop init", project)
     policy = project / ".bmad-loop" / "policy.toml"
     text, changed = re.subn(
@@ -123,7 +110,7 @@ def loop_reads_a_ticket(project: Path) -> None:
     run("pixi run git add -A", project)
     run('pixi run git -c user.name=test -c user.email=test@example.invalid commit -q -m "Set up"', project)
     plan = run("pixi run bmad-loop run --dry-run", project)
-    assert "1 ready of 1 tickets" in plan and "bmad-build-auto ticket 1.1" in plan
+    assert "3 ready of 5 tickets" in plan and "bmad-build-auto ticket 1.2" in plan
 
 
 def pixi_route(project: Path, channel: str | None) -> None:
@@ -153,7 +140,8 @@ def pixi_route(project: Path, channel: str | None) -> None:
     # `bmad setup`, then each skill's first step, as the recipes test them.
     check = RECIPES / "bmad-method" / "test_skills.mjs"
     run(f'pixi run node "{check}"', project, SKILLS_PROJECT=str(project))
-    loop_reads_a_ticket(project)
+    if channel:  # the sample-data package is not on conda-forge
+        loop_reads_the_sample_tickets(project)
 
 
 def upstream_route(project: Path, skill_forge: str) -> Path:

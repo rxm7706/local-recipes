@@ -2142,3 +2142,28 @@ So:
 Not this entry's: a push to a feedstock, which is the operator's, and a loop run that starts a coding agent.
 
 Owner `spec-pyforge-mason` (MASON-CAP-18; Epic 56).
+
+## 2027-01-01 — BMad's studio modules and its sample inputs have packages
+
+The operator named four optional BMad modules and said on 2027-01-01: "we need recipes for all of them -- we currently only
+have recipes for manticore". Of `bmad-method-sample-data` they asked "how would we use it, what can we do for packaging".
+
+What was read that day:
+
+- `bmad-manticore` is MIT, at release 4.0.0. `bmad-animotion` is Apache-2.0, with no release.
+- `bmad-blender-cinematographer` and `bmad-holodeck-simulator` publish no license and no release. Nobody may hand out their files.
+- `bmad-method-sample-data` is MIT: 259 files of test inputs for BMad v7, two whole ticket trees among them. The `bmad-loop`
+  program plans the clean one.
+
+So:
+
+- **Each module has a package with one command that installs its skills**, through the installer of `bmad-method`, for the
+  coding agents the user names.
+- **A module with no license keeps its files upstream.** Its package holds our command, which fetches the skill at a fixed commit.
+- **The sample inputs have a package with a command that copies a sample into a project.** The workflow takes its ticket tree
+  from there, in place of one made by hand.
+
+Not this entry's: a submission to conda-forge, a request to upstream for a license, and the official set that
+`bmad-install-all` installs.
+
+Owner `spec-pyforge-mason` (MASON-CAP-18; Epic 56, Story 56.2).

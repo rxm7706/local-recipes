@@ -31,15 +31,16 @@ A user on Linux, Windows or macOS who types the commands of the `bmad-method` pa
 | Story | Slice | Requirements covered |
 | --- | --- | --- |
 | 56.1 | the recipes' own tests, and the workflow that runs the documented commands | MASON-CAP-18 |
+| 56.2 | a package for each of four optional modules and for the sample inputs | MASON-CAP-18 |
 
 ## Done when
 
-- The six recipes build and pass their tests on linux-64, win-64 and osx-arm64.
-- The documented commands run in order on the three platforms and give what upstream's route gives.
+- The ten recipes build and pass their tests on linux-64, linux-aarch64, osx-64, osx-arm64 and win-64.
+- The documented commands run in order on the five platforms and give what upstream's route gives.
 
 ## Boundaries
 
-- Non-goal: a push to a feedstock. The operator makes it.
+- Non-goal: a push to a feedstock, or a submission of a new recipe. The operator makes it.
 - Non-goal: a bmad-loop run that starts a coding agent.
 
 ## References

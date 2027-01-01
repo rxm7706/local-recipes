@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  # Upstream has no version and no tag. The date is the commit's.
+  version: "0.0.0.dev20261230"
+  commit: bb9b74ed8b773a65935feaa196af288c9be4b17e
+
+package:
+  name: bmad-method-sample-data
+  version: ${{ version }}
+
+source:
+  url: https://github.com/bmad-code-org/bmad-method-sample-data/archive/${{ commit }}.tar.gz
+  sha256: 68ed91c631152c68653332ecdf25ae0c6cbc3feee3c286adaf8d0c66d395013b
+
+build:
+  number: 0
+  noarch: generic
+  python:
+    # The scripts are data here.
+    skip_pyc_compilation:
+      - "**/*.py"
+  script:
+    file: build.py
+    interpreter: python
+
+requirements:
+  build:
+    - python
+  run:
+    - python >=3.10
+
+tests:
+  - script:
+      - python run_test.py
+    files:
+      recipe:
+        - run_test.py
+  - package_contents:
+      files:
+        - bin/bmad-sample-data
+        - Scripts/bmad-sample-data.bat
+
+about:
+  homepage: https://github.com/bmad-code-org/bmad-method-sample-data
+  repository: https://github.com/bmad-code-org/bmad-method-sample-data
+  license: MIT
+  license_file: LICENSE
+  summary: Sample inputs for trying and testing the BMad Method, with a command to copy one into a project
+  description: |
+    Test inputs for BMad Method v7: two complete planning trees, chaotic meeting
+    transcripts, good and bad requirement documents, 64 demo ideas, starters for
+    nine large open source projects and a small COBOL kit.
+
+        bmad-sample-data list
+        bmad-sample-data list sample-initiatives
+        bmad-sample-data copy sample-initiatives/initiative-clean-field-ops
+
+    The last one puts a planning tree with five tickets into `_bmad-output/`,
+    ready for `bmad-loop run --dry-run` or for an agent to work on.
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: bmad-method-sample-data
+  cfe-upstream-registry: github
+  cfe-upstream-name: bmad-code-org/bmad-method-sample-data
+  cfe-purls:
+    - pkg:conda/bmad-method-sample-data@${{ version }}?channel=conda-forge
+    - pkg:github/bmad-code-org/bmad-method-sample-data
+  cfe-upstream-repo: https://github.com/bmad-code-org/bmad-method-sample-data
+  cfe-upstream-homepage: https://github.com/bmad-code-org/bmad-method-sample-data
+  cfe-import-names: []
+  cfe-source-kind: github-commit
+  cfe-noarch: generic
+  cfe-pip-check: "false:not-a-python-package"
+  cfe-on-conda-forge-status: not-submitted
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: "2027-01-01T19:00:00Z"
+  cfe-local-build-status: success
+  cfe-local-build-datetime: "2027-01-01T19:00:00Z"
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2027-01-01 (mason Story 56.2): new. `recipes/bmad-suite/documented_install.py` uses its clean initiative to test
+#    # the bmad-loop program on a real BMad v7 ticket tree.
+####

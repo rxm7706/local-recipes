@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  # Upstream has no tag yet. 1.0.0 is the version its bmod.toml names, and the date is the commit's.
+  version: "1.0.0.dev20261215"
+  commit: e13a71718c56d03d8467248d6a1cebb16cf9ca63
+
+package:
+  name: bmad-animotion
+  version: ${{ version }}
+
+source:
+  url: https://github.com/bmad-code-org/bmad-animotion/archive/${{ commit }}.tar.gz
+  sha256: b80468b5933ec6784731e60b3b438c669639707dc00b4df9ea6e82dd8caaeba8
+
+build:
+  number: 0
+  noarch: generic
+  python:
+    # The scripts are data here: a compiled copy would land in the user's skill folders.
+    skip_pyc_compilation:
+      - "**/*.py"
+  script:
+    file: build.py
+    interpreter: python
+    env:
+      MODULE_TITLE: Animotion
+      MODULE_SHIPS: skills README.md LICENSE TRADEMARK.md
+
+requirements:
+  build:
+    - python
+  run:
+    # It installs the skills, and brings the Node, Python, uv and git they use.
+    - bmad-method >=7.3.0
+    - ffmpeg
+
+tests:
+  - script:
+      env:
+        SKILL_SCRIPT: bmad-animotion/scripts/help.py
+      content:
+        - node test_skills.mjs bmad-animotion-install
+    files:
+      recipe:
+        - test_skills.mjs
+  - package_contents:
+      files:
+        - bin/bmad-animotion-install
+        - Scripts/bmad-animotion-install.bat
+
+about:
+  homepage: https://github.com/bmad-code-org/bmad-animotion
+  repository: https://github.com/bmad-code-org/bmad-animotion
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Handmade 2D and 2.5D animation with a coding agent, as a BMad module
+  description: |
+    BMad Animotion is an agent skill and its tools for handmade 2D and 2.5D
+    animation: storyboards, sets, puppet rigs, voice, sound and lighting, up to
+    a rendered and checked video. Its optional local AI models are not in this
+    package; the skill asks before it downloads one.
+
+    This package holds the skills. Its command installs them into the project
+    you run it in:
+
+        pixi run bmad-animotion-install -t claude-code,universal
+
+    Then ask your coding agent to run `bmad setup`.
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: bmad-animotion
+  cfe-upstream-registry: github
+  cfe-upstream-name: bmad-code-org/bmad-animotion
+  cfe-purls:
+    - pkg:conda/bmad-animotion@${{ version }}?channel=conda-forge
+    - pkg:github/bmad-code-org/bmad-animotion
+  cfe-upstream-repo: https://github.com/bmad-code-org/bmad-animotion
+  cfe-upstream-homepage: https://github.com/bmad-code-org/bmad-animotion
+  cfe-import-names: []
+  cfe-source-kind: github-commit
+  cfe-noarch: generic
+  cfe-pip-check: "false:not-a-python-package"
+  cfe-on-conda-forge-status: not-submitted
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: []
+  cfe-last-checked: "2027-01-01T19:00:00Z"
+  cfe-local-build-status: success
+  cfe-local-build-datetime: "2027-01-01T19:00:00Z"
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2027-01-01 (mason Story 56.2): new. Apache-2.0; TRADEMARK.md keeps the BMad names out of that license.
+####

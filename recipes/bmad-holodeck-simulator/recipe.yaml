@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  # Upstream has no version and no tag yet. The date is the commit's.
+  version: "0.0.0.dev20261227"
+  commit: c732d188d7fa53e32727d72745702abe8049d1f6
+
+package:
+  name: bmad-holodeck-simulator
+  version: ${{ version }}
+
+build:
+  number: 0
+  noarch: generic
+  python:
+    # The scripts are data here: a compiled copy would land in the user's skill folders.
+    skip_pyc_compilation:
+      - "**/*.py"
+  script:
+    file: build.py
+    interpreter: python
+    env:
+      MODULE_TITLE: Holodeck Simulator
+      MODULE_SOURCE: bmad-code-org/bmad-holodeck-simulator/skills#${{ commit }}
+
+requirements:
+  build:
+    - python
+  run:
+    # It installs the skills, and brings the Node, Python, uv and git they use.
+    - bmad-method >=7.3.0
+
+tests:
+  - script:
+      env:
+        SKILL_SCRIPT: holodeck-simulator/scripts/milo.py
+      content:
+        - node test_skills.mjs bmad-holodeck-simulator-install
+    files:
+      recipe:
+        - test_skills.mjs
+  - package_contents:
+      files:
+        - bin/bmad-holodeck-simulator-install
+        - Scripts/bmad-holodeck-simulator-install.bat
+
+about:
+  homepage: https://github.com/bmad-code-org/bmad-holodeck-simulator
+  repository: https://github.com/bmad-code-org/bmad-holodeck-simulator
+  # The license of this command. The skill it fetches has none.
+  license: BSD-3-Clause
+  license_file: LICENSE.txt
+  summary: Installs the Holodeck Simulator skill, for imagined worlds, rehearsal and adventures
+  description: |
+    Holodeck Simulator is an agent skill that runs an imagined world in chat:
+    explore a place, talk to its characters, rehearse a conversation or play an
+    illustrated adventure.
+
+    This package does not hold the skill, since upstream publishes no license
+    yet. Its command fetches the skill from GitHub, at a fixed commit, into the
+    project you run it in:
+
+        pixi run bmad-holodeck-simulator-install -t claude-code,universal
+
+    Then ask your coding agent to run `bmad setup`.
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: bmad-holodeck-simulator
+  cfe-upstream-registry: github
+  cfe-upstream-name: bmad-code-org/bmad-holodeck-simulator
+  cfe-purls:
+    - pkg:conda/bmad-holodeck-simulator@${{ version }}?channel=conda-forge
+    - pkg:github/bmad-code-org/bmad-holodeck-simulator
+  cfe-upstream-repo: https://github.com/bmad-code-org/bmad-holodeck-simulator
+  cfe-upstream-homepage: https://github.com/bmad-code-org/bmad-holodeck-simulator
+  cfe-import-names: []
+  cfe-source-kind: github-commit
+  cfe-noarch: generic
+  cfe-pip-check: "false:not-a-python-package"
+  cfe-on-conda-forge-status: not-applicable
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: [upstream-has-no-license]
+  cfe-last-checked: "2027-01-01T19:00:00Z"
+  cfe-local-build-status: success
+  cfe-local-build-datetime: "2027-01-01T19:00:00Z"
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2027-01-01 (mason Story 56.2): upstream has no LICENSE file, so nobody may redistribute the skill. The
+#    # package holds our command alone. It can go to conda-forge, with the skill in it, once upstream adds a license.
+####

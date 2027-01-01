@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  # Upstream has no version and no tag yet. The date is the commit's.
+  version: "0.0.0.dev20261228"
+  commit: b001f8508ab170be80285673ab96737329ce9751
+
+package:
+  name: bmad-blender-cinematographer
+  version: ${{ version }}
+
+build:
+  number: 0
+  noarch: generic
+  python:
+    # The scripts are data here: a compiled copy would land in the user's skill folders.
+    skip_pyc_compilation:
+      - "**/*.py"
+  script:
+    file: build.py
+    interpreter: python
+    env:
+      MODULE_TITLE: Blender Cinematographer
+      MODULE_SOURCE: bmad-code-org/bmad-blender-cinematographer/skills#${{ commit }}
+
+requirements:
+  build:
+    - python
+  run:
+    # It installs the skills, and brings the Node, Python, uv and git they use.
+    - bmad-method >=7.3.0
+    - ffmpeg
+
+tests:
+  - script:
+      env:
+        SKILL_SCRIPT: blender-cinematographer/scripts/framing.py
+      content:
+        - node test_skills.mjs bmad-blender-cinematographer-install
+    files:
+      recipe:
+        - test_skills.mjs
+  - package_contents:
+      files:
+        - bin/bmad-blender-cinematographer-install
+        - Scripts/bmad-blender-cinematographer-install.bat
+
+about:
+  homepage: https://github.com/bmad-code-org/bmad-blender-cinematographer
+  repository: https://github.com/bmad-code-org/bmad-blender-cinematographer
+  # The license of this command. The skill it fetches has none.
+  license: BSD-3-Clause
+  license_file: LICENSE.txt
+  summary: Installs the Blender Cinematographer skill, which directs 3D animation in Blender
+  description: |
+    Blender Cinematographer is an agent skill that directs original 3D animation
+    in Blender, from a first idea to a finished shot. Blender itself is not on
+    conda-forge: install it from https://www.blender.org/download/.
+
+    This package does not hold the skill, since upstream publishes no license
+    yet. Its command fetches the skill from GitHub, at a fixed commit, into the
+    project you run it in:
+
+        pixi run bmad-blender-cinematographer-install -t claude-code,universal
+
+    Then ask your coding agent to run `bmad setup`.
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+
+#### CFE metadata AND comments
+# CFE metadata
+  cfe-conda-name: bmad-blender-cinematographer
+  cfe-upstream-registry: github
+  cfe-upstream-name: bmad-code-org/bmad-blender-cinematographer
+  cfe-purls:
+    - pkg:conda/bmad-blender-cinematographer@${{ version }}?channel=conda-forge
+    - pkg:github/bmad-code-org/bmad-blender-cinematographer
+  cfe-upstream-repo: https://github.com/bmad-code-org/bmad-blender-cinematographer
+  cfe-upstream-homepage: https://github.com/bmad-code-org/bmad-blender-cinematographer
+  cfe-import-names: []
+  cfe-source-kind: github-commit
+  cfe-noarch: generic
+  cfe-pip-check: "false:not-a-python-package"
+  cfe-on-conda-forge-status: not-applicable
+  cfe-forge-recipe-updates-needed: none
+  cfe-forge-blocker-list: [upstream-has-no-license]
+  cfe-last-checked: "2027-01-01T19:00:00Z"
+  cfe-local-build-status: success
+  cfe-local-build-datetime: "2027-01-01T19:00:00Z"
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
+####
+# CFE comments
+# Header:
+#    # 2027-01-01 (mason Story 56.2): upstream has no LICENSE file, so nobody may redistribute the skill. The
+#    # package holds our command alone. It can go to conda-forge, with the skill in it, once upstream adds a license.
+####
