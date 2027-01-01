@@ -13,7 +13,7 @@ source:
   sha256: f23f8c20efdb56c0759bd1f9266763a157c76e29db5fc530dd60f4b2f52b5cf1
 
 build:
-  number: 0
+  number: 1
   script:
     - if: unix
       then:

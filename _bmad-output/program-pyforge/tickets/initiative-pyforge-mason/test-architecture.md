@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: mason
-source_fingerprint: 77477d6042bc7cdd
-story_count: 160
+source_fingerprint: e30fe2f7ad0ad763
+story_count: 161
 test_file_count: 51
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-mason`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 160
-- **Epics parsed:** 55
+- **Stories parsed:** 161
+- **Epics parsed:** 56
 - **Test files inventoried:** 51 under `src/shared/packages/pyforge-mason/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `77477d6042bc7cdd`
+- **Source fingerprint:** `e30fe2f7ad0ad763`
 
 ## Risk Assessment
 
@@ -92,6 +92,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - Epic 37: The mason Spec, PRD and package say what is built (spec-pyforge-mason MASON-CAP-2, spec-pyforge-mason:MASON-CAP-8..MASON-CAP-35, MASON-CAP-37)
 - Epic 46: Mason's self-diagnosis is not called doctor (spec-pyforge-mason MASON-CAP-5, MASON-CAP-29)
+- Epic 56: The BMAD packages are tested as a user installs them (MASON-CAP-18)
 
 ## Test Inventory
 
@@ -313,6 +314,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 55.1 | the full conda-forge.yml reference names no key of the bot block | none observed |
 | 55.2 | a generated conda-forge.yml cross-builds ARM where conda-forge has runners | none observed |
 | 55.3 | the BMAD recipes match conda-forge | none observed |
+| 56.1 | the documented install commands work on three platforms | none observed |
 
 ## Quality Gates
 

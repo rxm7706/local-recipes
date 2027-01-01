@@ -13,7 +13,7 @@ source:
   sha256: 0c8c7d9209629bda8c670454d67c222559bf931f19c1ee3e0ab3902353ca3633
 
 build:
-  number: 1
+  number: 2
   noarch: generic
 
 requirements:
