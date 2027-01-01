@@ -1,7 +1,7 @@
 ---
 title: "the spec-not-behind-memlog test passes with full history"
 ticket: 13
-status: built
+status: done
 interactive: false
 review: none
 baseline_revision: "b1120abb14dbbd451e3f28a8b2701a0bdaaa10b1"
