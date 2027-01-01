@@ -2,7 +2,7 @@
 schema_version: 1
 
 context:
-  version: "14.6.4"
+  version: "14.6.6"
 
 package:
   name: bmad-module-skill-forge
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://registry.npmjs.org/bmad-module-skill-forge/-/bmad-module-skill-forge-${{ version }}.tgz
-  sha256: 35baa3ad57fc4dc0d225755fcef851f7b9353a887eba663bbc3ac78458a398c9
+  sha256: afa8bd4f744e6dc8f6f22a2b7a6181cb91a3058b19334fd38dedf4dbf71a8b6a
   # Keeps npm pack away from the build scripts and npm's own logs in SRC_DIR.
   target_directory: src
 
@@ -23,6 +23,8 @@ build:
         - cd src
         - npm pack --ignore-scripts
         - npm install --global "${SRC_DIR}/src/bmad-module-skill-forge-${{ version }}.tgz"
+        - install -m 755 "${RECIPE_DIR}/bmad-skill-forge-install.mjs" "${PREFIX}/lib/node_modules/bmad-module-skill-forge/"
+        - ln -s ../lib/node_modules/bmad-module-skill-forge/bmad-skill-forge-install.mjs "${PREFIX}/bin/bmad-skill-forge-install"
         - pnpm install --prod --ignore-scripts
         - pnpm-licenses generate-disclaimer --prod --output-file=third-party-licenses.txt
       else:
@@ -31,6 +33,10 @@ build:
         - call npm pack --ignore-scripts
         - if %ERRORLEVEL% neq 0 exit 1
         - call npm install --global %SRC_DIR%/src/bmad-module-skill-forge-${{ version }}.tgz
+        - if %ERRORLEVEL% neq 0 exit 1
+        - copy /Y "%RECIPE_DIR%\bmad-skill-forge-install.mjs" "%PREFIX%\node_modules\bmad-module-skill-forge\"
+        - if %ERRORLEVEL% neq 0 exit 1
+        - copy /Y "%RECIPE_DIR%\bmad-skill-forge-install.cmd" "%PREFIX%\"
         - if %ERRORLEVEL% neq 0 exit 1
         - call pnpm install --prod --ignore-scripts
         - if %ERRORLEVEL% neq 0 exit 1
@@ -48,10 +54,25 @@ requirements:
     - nodejs
     - python
     - uv
+    # bmad-skill-forge-install lays the skills with its installer.
+    - bmad-method >=7.3.0
 
 tests:
   - script:
-      - bmad-module-skill-forge --help
+      env:
+        PACKAGED_VERSION: ${{ version }}
+      content:
+        - if: unix
+          then:
+            - bmad-module-skill-forge --help
+          else:
+            - call bmad-module-skill-forge --help
+        - node --test run_test.mjs
+        - node test_skills.mjs bmad-skill-forge-install
+    files:
+      recipe:
+        - run_test.mjs
+        - test_skills.mjs
 
 about:
   license: MIT
@@ -61,6 +82,14 @@ about:
   summary: BMAD module — Turn code and docs into instructions AI agents can actually follow. Progressive capability tiers (Quick/Forge/Forge+/Deep).
   description: |
     **Turn code and docs into instructions AI agents can actually follow.**
+
+    Skill Forge is a set of agent skills. This command installs them into the
+    project you run it in, at the release of this package:
+
+        pixi run bmad-skill-forge-install -t claude-code,universal
+
+    Then ask your coding agent to run `bmad setup skf`. To update, run
+    `pixi update` and the command again.
   homepage: https://github.com/armelhbobdad/bmad-module-skill-forge
   repository: https://github.com/armelhbobdad/bmad-module-skill-forge
 

@@ -4,9 +4,11 @@
 // Both lists are read from the installed package (modules.yaml, agents.json),
 // so they follow the packaged bmad-method version. A plain module name installs
 // the module's default branch; --pinned names a release of each module instead.
+// bmad-loop is skills and a program. When the bmad-loop conda package is in the
+// environment, its bmad-loop-install command then brings the program to match.
 import { spawnSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
+import { existsSync, readFileSync } from 'node:fs'
+import { delimiter, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const pkgDir = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -15,7 +17,7 @@ const DEFAULT_MODULES = ['method', 'toolsmith', 'founder', 'creative', 'tea', 'b
 // What --pinned installs for the modules that live outside BMAD-METHOD. The
 // others are released with bmad-method, under the same version.
 const PINNED = {
-  tea: 'tea#v4.10.3',
+  tea: 'tea#v5.0.0',
   // The skills of the bmad-loop 0.13.2 program. That tag keeps them inside the
   // Python package and has no top-level skills folder, so the path is spelled out.
   'bmad-loop': 'bmad-code-org/bmad-loop/src/bmad_loop/data/skills#v0.13.2',
@@ -86,6 +88,23 @@ function shellWord(word) {
   return /^[\w@%+=:,./#~-]+$/.test(word) ? word : `'${word.replaceAll("'", "'\\''")}'`
 }
 
+// The value of -m or --modules, in each form bmad-method reads, or null.
+function modulesGiven(words) {
+  let given = null
+  words.forEach((word, i) => {
+    const joined = /^(?:-[yhv]*m|--modules=)(.+)$/.exec(word)
+    if (joined) given = joined[1].replace(/^=/, '')
+    else if (/^(?:-[yhv]*m|--modules)$/.test(word)) given = words[i + 1] ?? ''
+  })
+  return given
+}
+
+function onPath(name) {
+  const names = process.platform === 'win32' ? [`${name}.exe`, `${name}.bat`] : [name]
+  const dirs = (process.env.PATH ?? '').split(delimiter).filter(Boolean)
+  return dirs.flatMap((dir) => names.map((file) => join(dir, file))).find((file) => existsSync(file))
+}
+
 const args = process.argv.slice(2)
 const pinned = args.includes('--pinned')
 const forwarded = args.filter((arg) => arg !== '--dry-run' && arg !== '--pinned')
@@ -107,6 +126,10 @@ Flags
 Every other flag goes to bmad-method install as given, e.g. -d <path>, --copy,
 --no-telemetry, --debug. A -m or -t given here replaces the list below.
 
+When the bmad-loop conda package is in the environment, bmad-loop-install then
+brings the bmad-loop program to match: the newest code of its default branch, or
+the packaged release with --pinned.
+
 Modules (${picked.length}): ${picked.join(',')}${always.length > 0 ? `\n  installed with any of them: ${always.join(',')}` : ''}
 Agents: ${toolIds.length}, from ${join(pkgDir, 'agents.json')}
   bmad-method --list-tools lists them`)
@@ -118,14 +141,26 @@ if (pinned && forwarded.some((arg) => /^(-[yhv]*m|--modules(=|$))/.test(arg))) {
   fail('--pinned names the modules itself; to pick modules, leave it out and give -m a ref, e.g. -m method#v7.3.0')
 }
 
+// A -m with its own refs or sources chooses its own loop, so only the plain name counts.
+const loopWanted = (modulesGiven(forwarded) ?? 'bmad-loop').split(',').some((code) => ['bmad-loop', 'loop'].includes(code.trim()))
+const loopProgram = loopWanted ? onPath('bmad-loop-install') : undefined
+const loopArgs = pinned ? ['--pinned'] : []
 const command = ['install', '-m', allModules, '-t', toolIds.join(','), '-y', ...forwarded]
 
 if (args.includes('--dry-run')) {
   console.log(['bmad-method', ...command].map(shellWord).join(' '))
   console.error(`dry run, nothing executed; runs as ${shellWord(process.execPath)} ${shellWord(cli)} with the arguments above`)
+  if (loopProgram) console.error(['then:', 'bmad-loop-install', ...loopArgs].join(' '))
   process.exit(0)
 }
 
 const child = spawnSync(process.execPath, [cli, ...command], { stdio: 'inherit' })
 if (child.error) fail(`cannot run ${cli}: ${child.error.message}`)
-process.exit(child.status ?? 1)
+if (child.status !== 0 || !loopWanted) process.exit(child.status ?? 1)
+if (!loopProgram) {
+  console.log('The bmad-loop skills are installed. Their program is the bmad-loop conda package, which is not in this environment.')
+  process.exit(0)
+}
+const loop = spawnSync(loopProgram, loopArgs, { stdio: 'inherit' })
+if (loop.error) fail(`cannot run ${loopProgram}: ${loop.error.message}`)
+process.exit(loop.status ?? 1)

@@ -2,7 +2,7 @@
 schema_version: 1
 
 context:
-  version: "0.13.2"
+  version: 0.13.2
 
 package:
   name: bmad-loop
@@ -14,11 +14,14 @@ source:
 
 build:
   noarch: python
-  number: 1
-  script: python -m pip install . -vv --no-deps --no-build-isolation
+  number: 2
+  script:
+    - python -m pip install . -vv --no-deps --no-build-isolation
+    - python -c "import os, shutil, sysconfig; shutil.copy(os.path.join(os.environ['RECIPE_DIR'], 'bmad_loop_conda.py'), sysconfig.get_path('purelib'))"
   python:
     entry_points:
-      - bmad-loop = bmad_loop.cli:main
+      - bmad-loop = bmad_loop_conda:main
+      - bmad-loop-install = bmad_loop_conda:install
 
 requirements:
   host:
@@ -32,11 +35,15 @@ requirements:
         - tmux >=3.2  # or herdr or psmux
       else:
         - __win
-        - uv
+        # Required on Windows by the default branch.
+        - python-tzdata >=2026.5
+    # `bmad-loop-install` fetches the default branch with these two.
+    - uv >=0.13.4
+    - git
     - python >=${{ python_min }}
     - pyyaml >=6.0
     - regex >=2024.11.6
-    - psutil >=7.2.2  # non-linux
+    - psutil >=7.2.2
     - textual >=8.0,<9  # tui
     - tomlkit >=0.13  # tui
     - pyte >=0.8.2  # tui
@@ -50,14 +57,20 @@ tests:
       imports:
         - bmad_loop
         - bmad_loop.tui.app
+        - bmad_loop_conda
         - httpx
       pip_check: true
       python_version:
         - ${{ python_min }}.*
-        - "*"
+        - '*'
   - script:
       - bmad-loop --version
       - bmad-loop --help
+      - bmad-loop-install --help
+      - python test_bmad_loop_conda.py
+    files:
+      recipe:
+        - test_bmad_loop_conda.py
 
 about:
   summary: Deterministic ralph-loop orchestrator for the BMAD implementation phase
@@ -68,6 +81,13 @@ about:
     fresh agent sessions (tmux-multiplexed), gating progression on
     configurable policy (.bmad-loop/policy.toml). Includes a Textual
     TUI dashboard (`bmad-loop tui`) for live run monitoring.
+
+    `bmad-loop` runs the release this package holds. `bmad-loop-install` fetches
+    the newest code of the default branch into this environment, and `bmad-loop`
+    then runs that. `bmad-loop-install --pinned` goes back to the release, and
+    `--status` says which one runs. A BMad v7 project needs the default branch:
+    release ${{ version }} runs the plans of BMad v6 and not the ticket tree of BMad v7.
+    `bmad-install-all`, in the `bmad-method` package, does this step for you.
   homepage: https://github.com/bmad-code-org/bmad-loop
   repository: https://github.com/bmad-code-org/bmad-loop
   documentation: https://github.com/bmad-code-org/bmad-loop#readme

@@ -30,17 +30,13 @@ requirements:
 
 tests:
   - script:
-      - if: not win
-        then:
-          - test "$(eval-quality --version)" = ${{ version }}
-          - eval-quality --help | grep -q "eval-quality score"
-          - eval-quality compile --in "${PREFIX}/lib/node_modules/eval-quality/corpus/dev/contracts/satisfied-declarations.json" > /dev/null
-          - eval-quality-gates --help | grep -q "eval-quality-gates <gate>"
-        else:
-          - call eval-quality.bat --version | findstr /C:"${{ version }}"
-          - call eval-quality.bat --help | findstr /C:"eval-quality score"
-          - call eval-quality.bat compile --in "%PREFIX%\lib\node_modules\eval-quality\corpus\dev\contracts\satisfied-declarations.json" > NUL
-          - call eval-quality-gates.bat --help | findstr /C:"eval-quality-gates <gate>"
+      env:
+        PACKAGED_VERSION: ${{ version }}
+      content:
+        - node --test run_test.mjs
+    files:
+      recipe:
+        - run_test.mjs
 
 about:
   homepage: https://github.com/bmad-code-org/bmad-eval-quality

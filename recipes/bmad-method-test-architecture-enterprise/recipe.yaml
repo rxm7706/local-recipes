@@ -39,50 +39,19 @@ tests:
         - lib/node_modules/bmad-method-test-architecture-enterprise/skills/bmad-tea/SKILL.md
         - lib/node_modules/bmad-method-test-architecture-enterprise/skills/bmod-tea/bmod.toml
   - script:
-      - if: unix
-        then:
-          - tea-atdd-red-check --help
-          - tea-atdd-runner --help
-          - tea-automate --help
-          - tea-ci-runner --help
-          - tea-evaluate --help
-          - tea-fragment-selection-runner --help
-          - tea-framework --help
-          - tea-nfr --help
-          - tea-nfr-runner --help
-          - tea-routing-runner --help
-          - tea-skill-runner --help
-          - tea-teach --help
-          - tea-test-design --help
-          - tea-test-design-runner --help
-          - tea-test-review --help
-          - tea-trace --help
-          - tea-trace-runner --help
-          - tea-transcript-runner --help
-          - tea-unit-check --help
-          # No --help, so check an empty project instead.
-          - mkdir -p empty && tea-migrate-customizations --project-root empty --check
-        else:
-          - call tea-atdd-red-check.bat --help
-          - call tea-atdd-runner.bat --help
-          - call tea-automate.bat --help
-          - call tea-ci-runner.bat --help
-          - call tea-evaluate.bat --help
-          - call tea-fragment-selection-runner.bat --help
-          - call tea-framework.bat --help
-          - call tea-nfr.bat --help
-          - call tea-nfr-runner.bat --help
-          - call tea-routing-runner.bat --help
-          - call tea-skill-runner.bat --help
-          - call tea-teach.bat --help
-          - call tea-test-design.bat --help
-          - call tea-test-design-runner.bat --help
-          - call tea-test-review.bat --help
-          - call tea-trace.bat --help
-          - call tea-trace-runner.bat --help
-          - call tea-transcript-runner.bat --help
-          - call tea-unit-check.bat --help
-          - mkdir empty && call tea-migrate-customizations.bat --project-root empty --check
+      env:
+        PACKAGED_VERSION: ${{ version }}
+      content:
+        - node --test run_test.mjs
+        # The skills of this package, laid by the BMad installer.
+        - node test_skills.mjs bmad-method install -y -m "{prefix}/lib/node_modules/bmad-method-test-architecture-enterprise/skills"
+    files:
+      recipe:
+        - run_test.mjs
+        - test_skills.mjs
+    requirements:
+      run:
+        - bmad-method >=7.3.0
 
 about:
   homepage: https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise

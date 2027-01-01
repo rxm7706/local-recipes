@@ -22,23 +22,10 @@ requirements:
 
 tests:
   - script:
-      - if: not win
-        then:
-          - bmad-manticore-install --help
-          - test -d "${CONDA_PREFIX}/share/bmad-manticore/skills"
-          - test -d "${CONDA_PREFIX}/share/bmad-manticore/skills/mc-agent"
-          - test -d "${CONDA_PREFIX}/share/bmad-manticore/skills/mc-setup"
-          - test -d "${CONDA_PREFIX}/share/bmad-manticore/skills/mc-braindump"
-          - test -d "${CONDA_PREFIX}/share/bmad-manticore/skills/mc-cut"
-          - test -f "${CONDA_PREFIX}/share/bmad-manticore/skills/module.yaml"
-          - test -f "${CONDA_PREFIX}/share/bmad-manticore/.claude-plugin/marketplace.json"
-          - test -f "${CONDA_PREFIX}/share/bmad-manticore/docs/user-guide.md"
-      - if: win
-        then:
-          - bmad-manticore-install.bat --help
-          - if not exist "%CONDA_PREFIX%\share\bmad-manticore\skills" exit 1
-          - if not exist "%CONDA_PREFIX%\share\bmad-manticore\skills\mc-agent" exit 1
-          - if not exist "%CONDA_PREFIX%\share\bmad-manticore\.claude-plugin\marketplace.json" exit 1
+      - python run_test.py
+    files:
+      recipe:
+        - run_test.py
 
 about:
   homepage: https://github.com/bmad-code-org/bmad-manticore
