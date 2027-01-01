@@ -1,6 +1,84 @@
 ---
 title: "the ticket store is read in process without its lock"
 ticket: 1
-status: in-review
+status: built
+interactive: false
+review: "none"
 baseline_revision: "6a178791be43b576ba86fa3a5a7fd28fba038897"
 ---
+
+# 146.1 result
+
+MARSHL-CAP-319 and CORE-CAP-17. `S` is `src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py`, `T` is `src/shared/packages/pyforge-core/tests/unit/test_ticket_tree.py`, `L` is `src/shared/packages/pyforge-core/tests/unit/test_ticket_tree_reads_the_tracked_store.py`.
+
+## Change
+
+- While `pyforge.marshal.parallel_dispatch` is on, `status`, `next_tickets`, `find`, `trace` and `program_status` run the `main` of `tickets.py` in the calling process, with its `store_locks` left out (`S:421-477`, chosen at `S:487`).
+- The script's own parser, checks, error text and exit codes stay in use, so the object and the errors are those of the process.
+- `mark` runs as a process in both states (`S:68`, `S:487`). So does every command while the flag is off.
+- The flag is read from the tree `PYFORGE_FLAGS_PATH` names, else from the judged root's own tree (`S:413-418`).
+- `src/platform/config/flags.json:2148` declares the flag: owner marshal, on, permanent. `flag-overlays.json` sets it on in the three environments.
+- `pyforge-core/contract.md` describes both paths and lists the flag key.
+
+## Verification & AC Proof
+
+| ID | Implementation (file:line) | Executed Test / Command | Observed Result |
+|---|---|---|---|
+| MARSHL-CAP-319 read | `S:457`, `S:487` | `T:317` (five commands), `L` `seam` fixture over the nine initiatives | passed; the process seam ran nothing with the flag on |
+| MARSHL-CAP-319 lock | `S:451` | `T:317`; `L:202` while another process holds the exclusive lock | passed |
+| MARSHL-CAP-319 tickets | no edit | `git diff --quiet 6a178791be43b576ba86fa3a5a7fd28fba038897 -- _bmad/method/scripts/tickets.py`; `T:428` | exit 0; blob `e9a7f0325a97c1d3b21ebd71df13723ce07db685` |
+| MARSHL-CAP-319 jobs | `S:487` | `pixi run --frozen -e pyforge-guild python scripts/detectors.py --scope repo --jobs 4` | no ticket-store timeout in the output; exit 1 for `docs-currency` alone, see Gates |
+| MARSHL-CAP-319 flag | `S:413-418` | `T:329`, `T:337`; `L:213` waits for the lock with the flag off | passed |
+| CORE-CAP-17 same object | `S:421-477` | `T:347`, `L:150`, `L:158` | passed |
+| CORE-CAP-17 same errors | `S:421-477` | `T:355`, `T:367`, `T:375`, `L:167` | passed |
+| CORE-CAP-17 `mark` | `S:68` | `T:385` | passed |
+| CORE-CAP-17 by path | `S` | `pixi run --frozen -e site python src/shared/packages/pyforge-core/tests/by_path/read_fixture_store.py` | exit 0 |
+
+### Red, before the code change
+
+- `pixi run --frozen -e pyforge-core python -m pytest <T> -q --tb=line`: exit 1, `7 failed, 88 passed`. Failed: the five cases of `T:317` and the two of `T:443`.
+- `pixi run --frozen -e pyforge-core python -m pytest <L> -q --tb=line --durations=8`: exit 1, `1 failed, 89 passed, 37 errors`. The 37 errors are the flag-on cases of the `seam` fixture.
+- The same file with `-k another_process_holds` on the baseline source: exit 1, `1 failed, 1 passed`, with `timed out waiting for ticket store`.
+
+The other new cases hold what must not change, so they pass on the baseline. Each was shown to fail with one part of the fix reverted on a copy of the package: 14 single reverts of `S` against `T` and two against `L`, each exit 1.
+
+### Green
+
+- `T`: exit 0, `95 passed`. `L`: exit 0, `90 passed`.
+
+### Gates
+
+| Command | Exit | Result |
+|---|---|---|
+| `pyforge-core-test` | 0 | both halves pass |
+| `pyforge-marshal-test` | 0 | `14600 passed, 17 skipped`, then `27 passed, 4 skipped` |
+| `pyforge-marshal-live-test` | 0 | `1053 passed` |
+| steward `test_station_tests_trigger_map.py` | 0 | `72 passed` |
+| by-path script in `site` | 0 | the fixture's statuses |
+| `lint-types` | 0 | ok |
+| `pyforge-testing-kit-test` | 0 | `221 passed`, then `58 passed` |
+| `detectors-ci` | 1 | one finding: `docs-currency-authored-stale` |
+| `detectors.py --scope repo --jobs 4` | 1 | the same one finding, no timeout |
+
+The finding is `docs/how-to/driving-a-pyforge-station-backlog.md`: it lists `ticket_tree.py` as a source and its `verified` date is a day older than this change. The page is outside this Story's surface, so it is not edited. Its text was read against the change and still holds; only the date moves. With that one-line patch applied, `docs-currency` and `spec-surface` each exit 0.
+
+## Rulings
+
+- Ruling: the script's own `main` runs with three names replaced (`argparse`, `print`, `store_locks`) - no rule of the script is written a second time, and arguments it refuses are refused the same way - a BMAD upgrade that renames one of them makes each read raise and name it (`S:443-445`), and `L` turns red.
+- Ruling: the flag is read from the judged root and never from the working directory - the module promises that no answer depends on the working directory - a root with no flag tree keeps the locked read.
+- Ruling: a read in process uses the running interpreter also when `PYFORGE_TICKETS_RUNNER` is `uv` - the variable picks how a process starts - an environment with no PyYAML raises `TicketTreeError`.
+- Ruling: no review ran here - the brief gives the review to another session - the review is still owed.
+
+## Risks
+
+- A read without the lock can fall between two files of one `tickets.py move` and show a ticket twice or not at all. Each file is replaced whole, so none is read half written. No code of the estate runs `move`.
+- `L` runs each command in both states on the whole store, and takes about 2 min 40 s.
+
+## Not run
+
+- The spec-surface stamp: `spec-surface` reports no drift, and the stamp writes nothing while `pyforge.doctor.narrowed_docs_checks` is on.
+- A full `pr-preflight`, by the brief.
+
+## Follow-ups
+
+- Doctor's ticket trace still queues on the ticket store's exclusive lock. `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ticket_trace.py:211` starts `tickets.py` as a process, two commands for each of nine initiatives and four at a time, so it holds the lock for most of its 16 to 34 seconds and another caller that takes the lock can still reach the 30 second limit. Severity: low
