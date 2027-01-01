@@ -52,7 +52,8 @@ with tempfile.TemporaryDirectory() as folder:
     # claude reads .claude/skills; codex stands for the agents that share .agents/skills.
     assert "init complete" in run("bmad-loop", "init", "--project", folder, "--cli", "claude", "--cli", "codex")
     assert "[stories]" in (project / ".bmad-loop" / "policy.toml").read_text(encoding="utf-8")
-    assert "bmad-loop" in json.dumps(json.loads((project / ".claude" / "settings.json").read_text(encoding="utf-8"))["hooks"])
+    hooks = json.dumps(json.loads((project / ".claude" / "settings.json").read_text(encoding="utf-8"))["hooks"])
+    assert "bmad-loop" in hooks and "source" not in hooks, hooks
     for skill in ("bmad-loop-resolve", "bmad-loop-setup", "bmad-loop-sweep"):
         for target in (".claude", ".agents"):
             text = (project / target / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")

@@ -39,6 +39,10 @@ def _commit(folder: Path) -> str:
 
 def main() -> int:
     """Run the source copy if there is one, else the packaged release."""
+    if os.name == "nt":
+        # `bmad-loop init` writes the command's own path into the hooks. conda starts it through Scripts/bmad-loop-script.py,
+        # and the program would then look for bmad-loop.exe beside python.exe, where conda has none.
+        sys.argv[0] = str(Path(sys.prefix) / "Scripts" / "bmad-loop.exe")
     python = _python(_source())
     if not python.exists():
         from bmad_loop.cli import main as release

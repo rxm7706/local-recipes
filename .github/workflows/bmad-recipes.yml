@@ -70,13 +70,15 @@ jobs:
       - name: Build and test the recipes
         run: |
           set -euo pipefail
+          failed=""
           for recipe in bmad-loop bmad-method bmad-eval-quality bmad-manticore \
             bmad-method-test-architecture-enterprise bmad-module-skill-forge; do
             echo "::group::$recipe"
             pixi exec --spec rattler-build rattler-build build \
-              --recipe "recipes/$recipe/recipe.yaml" --output-dir "$RUNNER_TEMP/channel" -c conda-forge
+              --recipe "recipes/$recipe/recipe.yaml" --output-dir "$RUNNER_TEMP/channel" -c conda-forge || failed="$failed $recipe"
             echo "::endgroup::"
           done
+          if [ -n "$failed" ]; then echo "::error::failed:$failed"; exit 1; fi
 
       - name: Run the documented commands and compare them with upstream's
         run: |
