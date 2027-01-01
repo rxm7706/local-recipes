@@ -22,21 +22,23 @@ MARSHL-CAP-319 and CORE-CAP-17. `S` is `src/shared/packages/pyforge-core/src/pyf
 
 ## Verification & AC Proof
 
+Both states of the flag are tested in `src/shared/packages/pyforge-core/tests/unit/test_ticket_tree.py` (`T`) and `src/shared/packages/pyforge-core/tests/unit/test_ticket_tree_reads_the_tracked_store.py` (`L`).
+
 | ID | Implementation (file:line) | Executed Test / Command | Observed Result |
 |---|---|---|---|
-| MARSHL-CAP-319 read | `S:457`, `S:487` | `T:317` (five commands), `L` `seam` fixture over the nine initiatives | passed; the process seam ran nothing with the flag on |
-| MARSHL-CAP-319 lock | `S:451` | `T:317`; `L:202` while another process holds the exclusive lock | passed |
-| MARSHL-CAP-319 tickets | no edit | `git diff --quiet 6a178791be43b576ba86fa3a5a7fd28fba038897 -- _bmad/method/scripts/tickets.py`; `T:428` | exit 0; blob `e9a7f0325a97c1d3b21ebd71df13723ce07db685` |
+| MARSHL-CAP-319 read | `S:457`, `S:487` | `T:321` (five commands), `L` `seam` fixture over the nine initiatives | passed; the process seam ran nothing with the flag on |
+| MARSHL-CAP-319 lock | `S:451` | `T:321`; `L:202` while another process holds the exclusive lock | passed |
+| MARSHL-CAP-319 tickets | no edit | `git diff --quiet 6a178791be43b576ba86fa3a5a7fd28fba038897 -- _bmad/method/scripts/tickets.py`; `T:433` | exit 0; blob `e9a7f0325a97c1d3b21ebd71df13723ce07db685` |
 | MARSHL-CAP-319 jobs | `S:487` | `pixi run --frozen -e pyforge-guild python scripts/detectors.py --scope repo --jobs 4` | no ticket-store timeout in the output; exit 1 for `docs-currency` alone, see Gates |
-| MARSHL-CAP-319 flag | `S:413-418` | `T:329`, `T:337`; `L:213` waits for the lock with the flag off | passed |
-| CORE-CAP-17 same object | `S:421-477` | `T:347`, `L:150`, `L:158` | passed |
-| CORE-CAP-17 same errors | `S:421-477` | `T:355`, `T:367`, `T:375`, `L:167` | passed |
-| CORE-CAP-17 `mark` | `S:68` | `T:385` | passed |
+| MARSHL-CAP-319 flag | `S:413-418` | `T:333`, `T:341`; `L:213` waits for the lock with the flag off | passed |
+| CORE-CAP-17 same object | `S:421-477` | `T:351`, `L:150`, `L:158` | passed |
+| CORE-CAP-17 same errors | `S:421-477` | `T:359`, `T:371`, `T:379`, `L:167` | passed |
+| CORE-CAP-17 `mark` | `S:68` | `T:389` | passed |
 | CORE-CAP-17 by path | `S` | `pixi run --frozen -e site python src/shared/packages/pyforge-core/tests/by_path/read_fixture_store.py` | exit 0 |
 
 ### Red, before the code change
 
-- `pixi run --frozen -e pyforge-core python -m pytest <T> -q --tb=line`: exit 1, `7 failed, 88 passed`. Failed: the five cases of `T:317` and the two of `T:443`.
+- `pixi run --frozen -e pyforge-core python -m pytest <T> -q --tb=line`: exit 1, `7 failed, 88 passed`. Failed: the five cases of `T:321` and the two of `T:448`.
 - `pixi run --frozen -e pyforge-core python -m pytest <L> -q --tb=line --durations=8`: exit 1, `1 failed, 89 passed, 37 errors`. The 37 errors are the flag-on cases of the `seam` fixture.
 - The same file with `-k another_process_holds` on the baseline source: exit 1, `1 failed, 1 passed`, with `timed out waiting for ticket store`.
 
@@ -53,7 +55,7 @@ The other new cases hold what must not change, so they pass on the baseline. Eac
 | `pyforge-core-test` | 0 | both halves pass |
 | `pyforge-marshal-test` | 0 | `14600 passed, 17 skipped`, then `27 passed, 4 skipped` |
 | `pyforge-marshal-live-test` | 0 | `1053 passed` |
-| steward `test_station_tests_trigger_map.py` | 0 | `72 passed` |
+| `src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py` in `pyforge-steward` | 0 | `72 passed` |
 | by-path script in `site` | 0 | the fixture's statuses |
 | `lint-types` | 0 | ok |
 | `pyforge-testing-kit-test` | 0 | `221 passed`, then `58 passed` |
@@ -73,12 +75,9 @@ The finding is `docs/how-to/driving-a-pyforge-station-backlog.md`: it lists `tic
 
 - A read without the lock can fall between two files of one `tickets.py move` and show a ticket twice or not at all. Each file is replaced whole, so none is read half written. No code of the estate runs `move`.
 - `L` runs each command in both states on the whole store, and takes about 2 min 40 s.
+- Doctor's ticket trace is not changed by this Story and still takes the exclusive lock: `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ticket_trace.py:211` starts `tickets.py` as a process, 18 times a run. It no longer shares the queue with the leaf's readers.
 
 ## Not run
 
 - The spec-surface stamp: `spec-surface` reports no drift, and the stamp writes nothing while `pyforge.doctor.narrowed_docs_checks` is on.
 - A full `pr-preflight`, by the brief.
-
-## Follow-ups
-
-- Doctor's ticket trace still queues on the ticket store's exclusive lock. `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ticket_trace.py:211` starts `tickets.py` as a process, two commands for each of nine initiatives and four at a time, so it holds the lock for most of its 16 to 34 seconds and another caller that takes the lock can still reach the 30 second limit. Severity: low

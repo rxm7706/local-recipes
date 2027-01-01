@@ -241,7 +241,12 @@ def answer(args):
     Path(__file__).with_name("pid").write_text(str(os.getpid()))
     ref = getattr(args, "ref", None)
     if ref and ref.startswith("slow."):
+        inside = Path(__file__).with_name("inside")
+        if inside.exists():
+            Path(__file__).with_name("overlapped").write_text("yes")
+        inside.write_text("yes")
         time.sleep(0.02)
+        inside.unlink(missing_ok=True)
     if ref == "refused":
         raise StoreRefusal("the store forbids it")
     if ref == "missing":
@@ -292,14 +297,13 @@ READS = {
 }
 
 
-def _flag_tree(path: Path, *, on: bool) -> Path:
-    variant = "on" if on else "off"
+def _flagd_tree(path: Path, variant: str) -> Path:
     flag = {"state": "ENABLED", "variants": {"on": True, "off": False}, "defaultVariant": variant}
     return _write(path, json.dumps({"flags": {FLAG: flag}}))
 
 
 def _set_flag(root: Path, *, on: bool) -> None:
-    _flag_tree(root / "src" / "platform" / "config" / "flags.json", on=on)
+    _flagd_tree(root / "src" / "platform" / "config" / "flags.json", "on" if on else "off")
 
 
 @pytest.fixture
@@ -411,7 +415,8 @@ def test_the_flag_is_the_judged_roots_own_and_never_the_working_directorys(check
 
 def test_the_environments_flag_tree_wins_over_the_roots(checkout, tmp_path_factory, monkeypatch):
     _set_flag(checkout, on=True)
-    monkeypatch.setenv("PYFORGE_FLAGS_PATH", str(_flag_tree(tmp_path_factory.mktemp("env") / "flags.json", on=False)))
+    named = _flagd_tree(tmp_path_factory.mktemp("env") / "flags.json", "off")
+    monkeypatch.setenv("PYFORGE_FLAGS_PATH", str(named))
     runner = FakeRunner()
     ticket_tree.status(checkout, "marshal", runner=runner)
     assert len(runner.calls) == 1
@@ -450,14 +455,14 @@ def test_a_script_that_lost_a_name_the_read_replaces_raises_and_names_it(checkou
     assert not _marker(checkout, "pid").exists()
 
 
-def test_four_reads_at_once_each_get_their_own_answer_and_leave_the_process_as_it_was(checkout):
+def test_four_reads_at_once_run_one_by_one_and_each_get_their_own_answer(checkout):
+    """One by one, because the script sets interpreter-wide values each read puts back."""
     _set_flag(checkout, on=True)
-    limit = sys.getrecursionlimit()
     refs = [f"slow.{n}" for n in range(1, 13)]
     with ThreadPoolExecutor(max_workers=4) as pool:
         found = list(pool.map(lambda ref: ticket_tree.find(checkout, "marshal", ref)["ref"], refs))
     assert found == refs
-    assert sys.getrecursionlimit() == limit
+    assert not _marker(checkout, "overlapped").exists()
 
 
 # -- without a process: a written tree -----------------------------------------------------------------------------
