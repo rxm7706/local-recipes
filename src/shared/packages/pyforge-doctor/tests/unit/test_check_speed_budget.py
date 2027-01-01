@@ -37,7 +37,14 @@ this process and for the child processes it waited on; on Windows
 ``os.times()`` reports no child CPU, so there the measure undercounts. Time a
 run spends blocked (a network wait, a sleep) is not CPU, so this measure
 would not see it; ``doctor check`` is offline by design (NFR-1). Each run's
-wall time is still reported beside its CPU when the budget fails.
+wall time is still reported beside its CPU when the budget warns or fails.
+
+Doctor bug 99.1 (operator ruling 2026-12-31): five seconds is the target
+and ten seconds is the limit. A median CPU at most 5.0 s passes with no
+warning. A median over 5.0 s and at most 10.0 s passes and warns, naming
+the median and the five timed runs. A median over 10.0 s fails. In CI the
+warning also writes a GitHub ``::warning`` annotation. The live
+``doctor check`` measurement below is unchanged.
 """
 
 from __future__ import annotations
@@ -71,9 +78,50 @@ except IndexError:
 # PRD SM-C1's own number, adopted verbatim (not a newly-invented budget).
 # Measured 2026-10-12 (Story 44.1): about 2.75s of CPU a run idle, 3.6-4.0s
 # under heavy load -- about 1.8x headroom idle, 1.25x loaded.
+# Bug 99.1: 5.0 s is the target; 10.0 s is the fail line (operator 2026-12-31).
 _BUDGET_SECONDS = 5.0
+_FAIL_SECONDS = 10.0
 _WARMUP_ITERATIONS = 1
 _ITERATIONS = 5
+
+
+def _speed_budget_detail(
+    median_cpu: float, cpu_runs: list[float] | tuple[float, ...], wall_runs: list[float] | tuple[float, ...]
+) -> str:
+    """One line naming the median CPU and the five timed runs as cpu/wall."""
+    runs = [f"{c:.2f}/{w:.2f}" for c, w in zip(cpu_runs, wall_runs, strict=True)]
+    return (
+        f"doctor check spent a median {median_cpu:.2f}s of CPU (judged; timed runs as cpu/wall: "
+        f"{runs}, after {_WARMUP_ITERATIONS} warm-up) against the monorepo root -- target "
+        f"{_BUDGET_SECONDS}s, fail over {_FAIL_SECONDS}s (PRD SM-C1)"
+    )
+
+
+def _write_github_warning(message: str) -> None:
+    """Write a GitHub Actions warning annotation on the real stdout.
+
+    pytest captures stdout, so a passing test's ``print`` would never reach
+    the runner log GitHub scans for ``::warning``.
+    """
+    sys.__stdout__.write(f"::warning title=doctor speed budget::{message}\n")
+    sys.__stdout__.flush()
+
+
+def judge_speed_budget(
+    median_cpu: float,
+    cpu_runs: list[float] | tuple[float, ...],
+    wall_runs: list[float] | tuple[float, ...],
+) -> None:
+    """Pass at most 5 s, warn over 5 s and at most 10 s, fail over 10 s."""
+    if median_cpu <= _BUDGET_SECONDS:
+        return
+    detail = _speed_budget_detail(median_cpu, cpu_runs, wall_runs)
+    if median_cpu <= _FAIL_SECONDS:
+        print(f"WARN: {detail}")
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            _write_github_warning(detail)
+        return
+    raise AssertionError(detail)
 
 
 def _cpu_seconds() -> float:
@@ -154,9 +202,4 @@ def test_doctor_check_completes_within_the_five_second_budget(capsys):
 
     assert len(cpu_runs) == _ITERATIONS
     median_cpu = statistics.median(cpu_runs)
-    assert median_cpu < _BUDGET_SECONDS, (
-        f"doctor check spent a median {median_cpu:.2f}s of CPU (judged; timed runs as cpu/wall: "
-        f"{[f'{c:.2f}/{w:.2f}' for c, w in zip(cpu_runs, wall_runs, strict=True)]}, after "
-        f"{_WARMUP_ITERATIONS} warm-up) against the monorepo root -- over the documented "
-        f"{_BUDGET_SECONDS}s budget (PRD SM-C1)"
-    )
+    judge_speed_budget(median_cpu, cpu_runs, wall_runs)
