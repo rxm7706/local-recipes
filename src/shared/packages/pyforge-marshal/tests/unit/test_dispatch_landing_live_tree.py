@@ -47,6 +47,31 @@ from pyforge.marshal.dispatch_land import (
 pytestmark = pytest.mark.live_tree
 
 
+def _flag_tree_with_narrowed_docs_checks_off(tmp_path: Path) -> Path:
+    """Copy this checkout's flags.json and pin Story 94.1's flag off.
+
+    The live stamp is a child process, so it reads ``PYFORGE_FLAGS_PATH``.
+    Copy ``flags.json`` alone: a one-key tree drops ``pyforge.cutover_root``,
+    and a sibling overlays file would still render this key on.
+    """
+    import json
+
+    src = _repo_root() / "src" / "platform" / "config" / "flags.json"
+    payload = json.loads(src.read_text(encoding="utf-8"))
+    payload["flags"]["pyforge.doctor.narrowed_docs_checks"]["defaultVariant"] = "off"
+    dest_dir = tmp_path / "flags-fallback"
+    dest_dir.mkdir()
+    dest = dest_dir / "flags.json"
+    dest.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    return dest
+
+
+@pytest.fixture(autouse=True)
+def _stamp_fallback_flag_off(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Story 94.1: existing landing stamp tests exercise the flag-off fallback."""
+    monkeypatch.setenv("PYFORGE_FLAGS_PATH", str(_flag_tree_with_narrowed_docs_checks_off(tmp_path)))
+
+
 _CO_GOV_INITIATIVE = "marshal"
 _CO_GOV_STATION = "marshal/station"
 _CO_GOV_CORE = "marshal/core"

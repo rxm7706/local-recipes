@@ -540,6 +540,22 @@ def main() -> int:
         )
         return 2
 
+    # Story 94.1 (DOCTOR-CAP-122): WHILE narrowed_docs_checks is on, the stamp writes nothing.
+    # WHILE it is off, or the flag cannot be read, the stamp still runs (the story fallback).
+    try:
+        from pyforge.doctor.narrowed_docs_checks import narrowed_docs_checks_enabled
+    except ImportError:
+        narrowed_on = False
+    else:
+        narrowed_on = narrowed_docs_checks_enabled()
+    if narrowed_on:
+        print(
+            "spec-surface stamp skipped: pyforge.doctor.narrowed_docs_checks is on; "
+            "baseline untouched",
+            file=sys.stderr,
+        )
+        return 0
+
     # Expensive live-state walk and arg validation stay OUTSIDE the lock --
     # they read the working tree and the spec set, never the baseline.
     unevaluable: dict[str, str] = {}
