@@ -1,15 +1,19 @@
 """``pyforge.core.ticket_tree``: the one reader of the ticket tree (marshal Story 139.1, CORE-CAP-17).
 
 Package half: every case runs on a fake process runner or on a tree written under ``tmp_path`` (and the by-path
-case on the fixture tree tracked in this package), so the module runs from a copy of the package alone.
+case on the fixture tree tracked in this package), so the module runs from a copy of the package alone. The cases that
+hold both states of ``pyforge.marshal.parallel_dispatch`` (marshal Story 146.1) run a small script with the shape of
+``tickets.py`` written under ``tmp_path``; the installed script is the live-tree half's.
 """
 
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from collections.abc import Sequence
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pytest
@@ -53,8 +57,10 @@ ROOT = Path("/checkout")
 
 @pytest.fixture(autouse=True)
 def _default_runner(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Every case starts on the default runner, whatever the session's environment sets."""
+    """Every case starts on the default runner and on the judged root's own flag tree, whatever the session sets."""
     monkeypatch.delenv("PYFORGE_TICKETS_RUNNER", raising=False)
+    monkeypatch.delenv("PYFORGE_FLAGS_PATH", raising=False)
+    monkeypatch.delenv("PYFORGE_ENVIRONMENT", raising=False)
 
 
 def _head(root: Path = ROOT) -> list[str]:
@@ -199,6 +205,259 @@ def test_both_failures_are_pyforge_errors_and_distinct():
     assert issubclass(TicketTreeError, PyforgeError)
     assert not issubclass(TicketStoreRefused, TicketTreeError)
     assert not issubclass(TicketTreeError, TicketStoreRefused)
+
+
+# -- the read-only commands in both states of pyforge.marshal.parallel_dispatch (marshal Story 146.1) ---------------
+
+FLAG = "pyforge.marshal.parallel_dispatch"
+
+#: The shape of ``tickets.py``: it parses ``sys.argv``, takes ``store_locks`` around the command, prints one JSON
+#: object, and turns each failure into the script's own exit code and ``error`` text. It leaves a ``locked`` file when
+#: it takes the lock and a ``pid`` file naming the process it ran in.
+STAND_IN = """
+import argparse
+import contextlib
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+
+
+class StoreRefusal(Exception):
+    pass
+
+
+@contextlib.contextmanager
+def store_locks(stores, timeout=30):
+    Path(__file__).with_name("locked").write_text("yes")
+    yield
+
+
+def answer(args):
+    sys.setrecursionlimit(4321)
+    Path(__file__).with_name("pid").write_text(str(os.getpid()))
+    ref = getattr(args, "ref", None)
+    if ref and ref.startswith("slow."):
+        time.sleep(0.02)
+    if ref == "refused":
+        raise StoreRefusal("the store forbids it")
+    if ref == "missing":
+        raise ValueError("no ticket matches 'missing'")
+    if ref == "boom":
+        raise RuntimeError("boom")
+    return {"command": args.command, "dir": args.dir, "root": args.project_root, "ref": ref, "text": "\u2014"}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--project-root")
+    sub = parser.add_subparsers(dest="command", required=True)
+    for name in ("status", "next", "trace", "find", "mark"):
+        command = sub.add_parser(name)
+        command.add_argument("dir")
+        if name in ("find", "mark"):
+            command.add_argument("ref")
+        if name == "mark":
+            command.add_argument("status")
+    args = parser.parse_args()
+    try:
+        with store_locks({args.dir}):
+            result = answer(args)
+        if result["ref"] == "text":
+            print("not json")
+            return 0
+        print(json.dumps(result, ensure_ascii=False))
+        return 0
+    except StoreRefusal as e:
+        print(json.dumps({"error": str(e)}), file=sys.stderr)
+        return 2
+    except ValueError as e:
+        print(json.dumps({"error": str(e)}), file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+"""
+
+READS = {
+    "status": lambda root, runner=None: ticket_tree.status(root, "marshal", runner=runner),
+    "next_tickets": lambda root, runner=None: ticket_tree.next_tickets(root, "marshal", runner=runner),
+    "find": lambda root, runner=None: ticket_tree.find(root, "marshal", "1.1", runner=runner),
+    "trace": lambda root, runner=None: ticket_tree.trace(root, "marshal", runner=runner),
+    "program_status": lambda root, runner=None: ticket_tree.program_status(root, runner=runner),
+}
+
+
+def _flag_tree(path: Path, *, on: bool) -> Path:
+    variant = "on" if on else "off"
+    flag = {"state": "ENABLED", "variants": {"on": True, "off": False}, "defaultVariant": variant}
+    return _write(path, json.dumps({"flags": {FLAG: flag}}))
+
+
+def _set_flag(root: Path, *, on: bool) -> None:
+    _flag_tree(root / "src" / "platform" / "config" / "flags.json", on=on)
+
+
+@pytest.fixture
+def checkout(tmp_path: Path) -> Path:
+    """A checkout root holding the stand-in script and no flag tree."""
+    _write(planning_store.tickets_script(tmp_path), STAND_IN)
+    return tmp_path
+
+
+def _marker(root: Path, name: str) -> Path:
+    return planning_store.tickets_script(root).with_name(name)
+
+
+@pytest.mark.parametrize("name", READS)
+def test_with_the_flag_on_a_read_runs_in_process_and_takes_no_lock(checkout, name):
+    _set_flag(checkout, on=True)
+    runner = FakeRunner()
+    payload = READS[name](checkout, runner)
+    assert payload["root"] == str(checkout)
+    assert payload["text"] == "\u2014"
+    assert runner.calls == []
+    assert _marker(checkout, "pid").read_text() == str(os.getpid())
+    assert not _marker(checkout, "locked").exists()
+
+
+@pytest.mark.parametrize("name", READS)
+def test_with_the_flag_off_a_read_runs_the_script_and_takes_its_lock(checkout, name):
+    _set_flag(checkout, on=False)
+    READS[name](checkout)
+    assert _marker(checkout, "pid").read_text() != str(os.getpid())
+    assert _marker(checkout, "locked").exists()
+
+
+@pytest.mark.parametrize("name", READS)
+def test_with_the_flag_off_a_read_goes_through_the_process_seam(checkout, name):
+    _set_flag(checkout, on=False)
+    runner = FakeRunner()
+    assert READS[name](checkout, runner) == {"ok": True}
+    ((argv, cwd),) = runner.calls
+    assert argv[:4] == _head(checkout)
+    assert cwd == checkout
+
+
+@pytest.mark.parametrize("name", READS)
+def test_a_read_returns_the_same_object_in_both_states(checkout, name):
+    _set_flag(checkout, on=False)
+    through_the_process = READS[name](checkout)
+    _set_flag(checkout, on=True)
+    assert READS[name](checkout) == through_the_process
+
+
+@pytest.mark.parametrize("ref", ["refused", "missing", "text", "-x", "--help"])
+def test_a_read_raises_the_same_error_in_both_states(checkout, ref):
+    """A refusal, a malformed tree, output that is no JSON object, and a reference the script's own parser refuses or
+    answers with its help: the type, the text and the exit code are one in both states."""
+    raised = []
+    for on in (False, True):
+        _set_flag(checkout, on=on)
+        with pytest.raises((TicketTreeError, TicketStoreRefused)) as caught:
+            ticket_tree.find(checkout, "marshal", ref)
+        raised.append((type(caught.value), str(caught.value), caught.value.returncode))
+    assert raised[0] == raised[1]
+
+
+def test_a_crash_in_the_script_raises_ticket_tree_error_in_both_states(checkout):
+    for on in (False, True):
+        _set_flag(checkout, on=on)
+        with pytest.raises(TicketTreeError, match="RuntimeError: boom") as caught:
+            ticket_tree.find(checkout, "marshal", "boom")
+        assert caught.value.returncode == 1
+
+
+def test_a_script_that_is_not_there_raises_the_same_error_type_in_both_states(tmp_path):
+    raised = []
+    for on in (False, True):
+        _set_flag(tmp_path, on=on)
+        with pytest.raises((TicketTreeError, TicketStoreRefused), match="No such file or directory") as caught:
+            ticket_tree.status(tmp_path, "marshal")
+        raised.append((type(caught.value), caught.value.returncode))
+    assert raised[0] == raised[1]
+
+
+def test_mark_runs_the_script_and_takes_its_lock_with_the_flag_on(checkout):
+    _set_flag(checkout, on=True)
+    runner = FakeRunner()
+    ticket_tree.mark(checkout, "marshal", "1.1", "done", runner=runner)
+    folder = str(planning_store.initiative_dir(checkout, "marshal"))
+    assert runner.calls == [([*_head(checkout), "mark", folder, "1.1", "done"], checkout)]
+    ticket_tree.mark(checkout, "marshal", "1.1", "done")
+    assert _marker(checkout, "pid").read_text() != str(os.getpid())
+    assert _marker(checkout, "locked").exists()
+
+
+def test_a_root_with_no_flag_tree_reads_through_the_process_seam(checkout):
+    runner = FakeRunner()
+    assert ticket_tree.status(checkout, "marshal", runner=runner) == {"ok": True}
+    assert len(runner.calls) == 1
+
+
+def test_the_flag_is_the_judged_roots_own_and_never_the_working_directorys(checkout, tmp_path_factory, monkeypatch):
+    elsewhere = tmp_path_factory.mktemp("elsewhere")
+    _set_flag(elsewhere, on=True)
+    _set_flag(checkout, on=False)
+    monkeypatch.chdir(elsewhere)
+    runner = FakeRunner()
+    ticket_tree.status(checkout, "marshal", runner=runner)
+    assert len(runner.calls) == 1
+
+
+def test_the_environments_flag_tree_wins_over_the_roots(checkout, tmp_path_factory, monkeypatch):
+    _set_flag(checkout, on=True)
+    monkeypatch.setenv("PYFORGE_FLAGS_PATH", str(_flag_tree(tmp_path_factory.mktemp("env") / "flags.json", on=False)))
+    runner = FakeRunner()
+    ticket_tree.status(checkout, "marshal", runner=runner)
+    assert len(runner.calls) == 1
+
+
+def test_a_runner_the_reader_does_not_know_raises_with_the_flag_on_too(checkout, monkeypatch):
+    _set_flag(checkout, on=True)
+    monkeypatch.setenv(ticket_tree.RUNNER_ENV, "pip")
+    with pytest.raises(TicketTreeError, match="PYFORGE_TICKETS_RUNNER='pip'"):
+        ticket_tree.status(checkout, "marshal")
+    assert not _marker(checkout, "pid").exists()
+
+
+def test_a_read_in_process_leaves_the_process_as_it_was(checkout, monkeypatch, capfd):
+    """The script sets two interpreter-wide values and prints: none of it reaches the caller, and no cache is
+    written beside the script."""
+    _set_flag(checkout, on=True)
+    monkeypatch.setattr(sys, "dont_write_bytecode", False)
+    limit, argv = sys.getrecursionlimit(), list(sys.argv)
+    source = planning_store.tickets_script(checkout).read_bytes()
+    ticket_tree.status(checkout, "marshal")
+    assert (sys.getrecursionlimit(), sys.dont_write_bytecode, sys.argv) == (limit, False, argv)
+    assert capfd.readouterr() == ("", "")
+    assert planning_store.tickets_script(checkout).read_bytes() == source
+    assert not _marker(checkout, "__pycache__").exists()
+
+
+@pytest.mark.parametrize("name", ["store_locks", "main"])
+def test_a_script_that_lost_a_name_the_read_replaces_raises_and_names_it(checkout, name):
+    """A later ``tickets.py`` that takes its lock another way is refused, never read with the lock on in silence."""
+    script = planning_store.tickets_script(checkout)
+    script.write_text(STAND_IN.replace(name, f"other_{name}"), encoding="utf-8")
+    _set_flag(checkout, on=True)
+    with pytest.raises(TicketTreeError, match=name):
+        ticket_tree.status(checkout, "marshal")
+    assert not _marker(checkout, "pid").exists()
+
+
+def test_four_reads_at_once_each_get_their_own_answer_and_leave_the_process_as_it_was(checkout):
+    _set_flag(checkout, on=True)
+    limit = sys.getrecursionlimit()
+    refs = [f"slow.{n}" for n in range(1, 13)]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        found = list(pool.map(lambda ref: ticket_tree.find(checkout, "marshal", ref)["ref"], refs))
+    assert found == refs
+    assert sys.getrecursionlimit() == limit
 
 
 # -- without a process: a written tree -----------------------------------------------------------------------------

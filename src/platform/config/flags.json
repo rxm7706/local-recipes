@@ -2144,6 +2144,21 @@
         "on_everywhere": "",
         "cleanup_by": "permanent"
       }
+    },
+    "pyforge.marshal.parallel_dispatch": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "146-1-the-ticket-store-is-read-in-process-without-its-lock",
+        "created": "2027-01-01",
+        "on_everywhere": "2027-01-01",
+        "cleanup_by": "permanent"
+      }
     }
   }
 }
