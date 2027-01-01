@@ -11808,3 +11808,14 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: low
   promoted: 2026-12-27
   status: open
+
+### DW-steward-248-1: A rerunning red lane can read stale outputs of a green producer lane the lane cache skipped.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-preflight-reuses-each-lane-by-its-inputs/tickets/story-preflight-reuses-each-lane-by-its-inputs-result.md`
+  summary: A rerunning red lane can read stale outputs of a green producer lane the lane cache skipped.
+  evidence: A rerunning red lane can read stale outputs of a green producer lane the lane cache skipped. In `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py:744` `cached_ok_lanes` skips a producer whose last run was green, so a consumer it reruns (`pages-check` reads `pages-build`'s `docs-site/build/site`; the eight coverage gates in `scripts/coverage_gates_ci.py:672` read `.steward/coverage/*.json` their suites wrote) reads a file no lane in this run regenerated, and the F1 fix does not close it because a task run outside the preflight can rewrite those files with no journal record. The ticket says rerun only the lanes that were not green, so also running every green producer a rerunning lane depends on departs from that literal text and is the operator's ruling (independent review recommended option (a): run the producers). Severity: high
+  location: src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py:744
+  origin: spec-deferred 83b612fbf458 — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: high
+  promoted: 2027-01-01 — ingested from a bullet by scripts/deferred_work_intake.py
+  status: open
