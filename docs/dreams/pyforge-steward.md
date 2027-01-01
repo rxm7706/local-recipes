@@ -14158,9 +14158,9 @@ This entry replaces the Wave 3 closeout board as the live resume board. A new se
 | 4b | marshal **146.1** | step 3 | A detector run at `--jobs 4` shows no ticket-store timeout. |
 | 5 | steward Epic **245** | step 4 | Every gate sits behind an on-or-off switch. The session-hook patch is prepared and the operator is asked. |
 
-- **Done:** Waves 0–3. Story 117.59. PR #100. Wave 4 step 1: steward 246.4, scribe 44.13, doctor 98.1, marshal 87.25, steward 117.61, doctor 99.1. Doctor 94.1. Doctor 95.1 landing PR #106. Doctor 95.1. Scribe 73.1 landing PR #108. Scribe 73.1. Steward 248.1 landing PR #112. Steward 248.1 after this PR. STEWRD-CAP-218 ships in this PR.
-- **Running:** this PR.
-- **Next:** herald 77.3 and marshal 146.1.
+- **Done:** Waves 0–3. Story 117.59. PR #100. Wave 4 step 1: steward 246.4, scribe 44.13, doctor 98.1, marshal 87.25, steward 117.61, doctor 99.1. Doctor 94.1. Doctor 95.1 landing PR #106. Doctor 95.1. Scribe 73.1 landing PR #108. Scribe 73.1. Steward 248.1 landing PR #112. Steward 248.1. STEWRD-CAP-218 shipped in PR #113. Planning PR #114. Herald 77.3 landing PR #115. Herald 77.3 after this PR.
+- **Running:** this PR. Marshal 146.1 send-back 1 after its first review did not clear.
+- **Next:** finish marshal 146.1: re-review, land, mark `done`. Then Epic 245.
 - **Blocked:** Epic 245 Stories wait on step 5. The four-at-once repeat waits on an operator time. Wave 5 step 0 is steward 211.10 after Wave 4, including Epic 245. Stories 211.1 to 211.9 stay unbuilt.
 - **Open PRs:** this PR once it is opened.
 
@@ -14211,5 +14211,18 @@ The operator, 2027-01-01, on the seven send-backs of Story 248.1, adopted review
 The operator, 2027-01-01: "ok lets add this work to the start of wave 5 - and focus on finishing up wave 4". Wave 5 step 0 is steward Story 211.10, the Windows checkout names. Stories 211.1 to 211.9 stay unbuilt. Do not mint or build 211.10 during Wave 4.
 
 The live Wave 4 board above now names herald 77.3 and marshal 146.1 as next.
+
+Owner `spec-pyforge-steward`. No new CAP.
+
+
+## 2027-01-01 — Wave 4 step 4a done: herald 77.3
+
+Herald Story 77.3 landed in PR #115. This entry marks that Story done. `tickets.py mark` set 77.3 `done`. The five leftover lows of its re-review are `DW-herald-77-3-1` through `DW-herald-77-3-5`. HERALD-CAP-69 stays `(shipped 2026-12-31)`.
+
+WHILE `pyforge.herald.gate.roadmap` is on, a test run derives each live deck's facts once. The live test reads each row from its source. WHILE the flag is off, deck facts stay hand-kept.
+
+Marshal Story 146.1 is still open. Its first independent review did not clear concurrent lock-free reads. Review budget (bx) still binds: one re-review of the send-back.
+
+The live Wave 4 board above now names marshal 146.1 as the remaining step 4 Story.
 
 Owner `spec-pyforge-steward`. No new CAP.
