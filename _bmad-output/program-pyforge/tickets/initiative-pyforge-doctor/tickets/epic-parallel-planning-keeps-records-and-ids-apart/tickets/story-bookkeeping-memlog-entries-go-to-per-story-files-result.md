@@ -29,13 +29,13 @@ Ruling: CLI resolution names a Story from a unique changed ticket, plan, result 
 
 | ID | Implementation (file:line) | Executed Test / Command | Observed Result |
 | --- | --- | --- | --- |
-| DOCTOR-CAP-123 files | `scripts/memlog.py:239-269` writes bookkeeping to `bookkeeping_path`; CLI `scripts/memlog.py:297-299` and `cmd_append` at `:305-306` stop after that write | `src/shared/packages/pyforge-doctor/tests/unit/test_live_memlog_bookkeeping.py:197`; `:213` | Flag-off CLI with `--story` was red: exit 1, the line appeared twice. Green: exit 0, count 1. Flag-on CLI green: exit 0 |
-| DOCTOR-CAP-123 merge | `memlog_bookkeeping.py:61-78`; `chain.py:1928-1936`, `chain.py:1970`; `status_body_consistency.py:1329-1331`; stamp reader `scripts/spec_surface_check.py:283-298` | `test_sources_chain_spec_surface.py:1788`; `test_sources_status_body_open_questions.py:120`; `test_live_sources_chain_spec_surface.py:429` | Stamp `_spec_lines` was red: exit 1, named lines `()`. Green: exit 0. Chain and status-body readers green; mutation of each merge site red, exit 1 |
-| DOCTOR-CAP-123 branches | `scripts/memlog.py:200-236` resolves a unique changed plan or result; marshal `dispatch_land.py:778-793`; steward `estate_reconcile.py:258-260` | `test_live_memlog_bookkeeping.py:229` | Red: exit 1, CLI without `--story` wrote the shared memlog. Green: exit 0, two branches merged |
-| DOCTOR-CAP-123 flag | `scripts/memlog.py:264-269`; CLI stop at `:297-299` | `src/shared/packages/pyforge-doctor/tests/unit/test_live_memlog_bookkeeping.py:197`; `src/shared/packages/pyforge-doctor/tests/unit/test_parallel_planning_flag.py` | Flag-off CLI writes the shared memlog once. Two-state test names the key with `flag_states` |
+| DOCTOR-CAP-123 files | `scripts/memlog.py:81-93` puts checkout Doctor sources on `sys.path`; `write_bookkeeping` `:277-308` writes bookkeeping to `bookkeeping_write_path`; CLI `_maybe_per_story_bookkeeping` `:322-338` and `cmd_append` at `:344-345` stop after that write | `src/shared/packages/pyforge-doctor/tests/unit/test_live_memlog_bookkeeping.py:214`; `:230` | Flag-off CLI with `--story` was red: exit 1, the line appeared twice. Green: exit 0, count 1. Flag-on CLI green: exit 0 |
+| DOCTOR-CAP-123 merge | `memlog_bookkeeping.py:105-122`; `chain.py:1928-1936`, `chain.py:1970`; `status_body_consistency.py:1329-1331`; stamp reader `scripts/spec_surface_check.py:283-298` | `test_sources_chain_spec_surface.py:1788`; `test_sources_status_body_open_questions.py:120`; `test_live_sources_chain_spec_surface.py:429` | Stamp `_spec_lines` was red: exit 1, named lines `()`. Green: exit 0. Chain and status-body readers green; mutation of each merge site red, exit 1 |
+| DOCTOR-CAP-123 branches | `scripts/memlog.py:248-274` resolves a unique changed plan or result; marshal `dispatch_land.py:804-819`; steward `estate_reconcile.py:224-261` and `:267-282` | `test_live_memlog_bookkeeping.py:246`; station-python merge `:364` | Red: exit 1, CLI without `--story` wrote the shared memlog. Green: exit 0, two branches merged. Steward and marshal Python two-branch co-governor merge: exit 0 |
+| DOCTOR-CAP-123 flag | `scripts/memlog.py:303-308`; CLI stop at `:322-338` | `src/shared/packages/pyforge-doctor/tests/unit/test_live_memlog_bookkeeping.py:214`; `src/shared/packages/pyforge-doctor/tests/unit/test_parallel_planning_flag.py` | Flag-off CLI writes the shared memlog once. Steward Python flag-off `--story` also wrote the shared memlog once. Two-state test names the key with `flag_states` |
 | Stamp write | `scripts/spec_surface_check.py:346-397` | `test_live_sources_chain_spec_surface.py:453` | Red: exit 1, stamp bookkeeping never reached the per-Story file. Green: exit 0 |
 | Must not change `_bmad/method/scripts/tickets.py` | no edit | `git diff --name-only -- _bmad/method/scripts/tickets.py` | empty; blob `e9a7f0325a97c1d3b21ebd71df13723ce07db685` matches `origin/main` |
-| Cover check | `scripts/story_covers_check.py:92` skips `story-<slug>-bookkeeping.md` | `tests/scripts/test_story_covers_check.py` `test_a_per_story_bookkeeping_file_is_not_a_story_ticket` | Red: exit 1, cannot judge, no frontmatter. Green: exit 0 |
+| Cover check | `scripts/story_covers_check.py:92` skips `story-<slug>-bookkeeping.md` | `tests/scripts/test_story_covers_check.py:114` `test_a_per_story_bookkeeping_file_is_not_a_story_ticket` | Red: exit 1, cannot judge, no frontmatter. Green: exit 0 |
 | Ticket files | `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/store.py:608-621` leaves `story-<slug>-bookkeeping.md` out of `ticket_files` | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_store.py:306`; `tests/scripts/test_flag_gate_check.py:2812` | Red: exit 1, the bookkeeping file was listed and judged. Green: exit 0 |
 
 ### Red runs (send-back)
@@ -73,10 +73,10 @@ The branch-only shared-memlog appends from the first send-back were restored to 
 
 | ID | Implementation (file:line) | Executed Test / Command | Observed Result |
 | --- | --- | --- | --- |
-| Co-governor CLI merge | `scripts/memlog.py:233-259`; `memlog_bookkeeping.py:27-42`, `:65-94` | `test_live_memlog_bookkeeping.py:290` | Red: exit 1, marshal shared memlog held the reconcile line. Green: exit 0, two branches merged |
+| Co-governor CLI merge | `scripts/memlog.py:248-274`; `memlog_bookkeeping.py:27-42`, `:65-94` | `test_live_memlog_bookkeeping.py:307` | Red: exit 1, marshal shared memlog held the reconcile line. Green: exit 0, two branches merged |
 | Co-governor stamp write | `scripts/spec_surface_check.py:346-362` | `test_live_sources_chain_spec_surface.py:494` | Red: exit 1, stamp wrote the shared marshal memlog. Green: exit 0 |
-| Marshal landing `--story` | `dispatch_land.py:438-468` | `test_dispatch_landing.py:508` | Red: exit 1, `arg is None`. Green: exit 0 |
-| Steward estate `--story` | `estate_reconcile.py:224-261` | `test_estate_reconcile.py:368` | Red: exit 1, `found is None`. Green: exit 0 |
+| Marshal landing `--story` | `dispatch_land.py:438-467`; launch `:804-819` | `test_dispatch_landing.py:508` | Red: exit 1, `arg is None`. Green: exit 0 |
+| Steward estate `--story` | `estate_reconcile.py:224-261`; launch `:267-282` | `test_estate_reconcile.py:368` | Red: exit 1, `found is None`. Green: exit 0 |
 
 ### Red runs (send-back 2)
 
@@ -121,6 +121,36 @@ Estate reconcile launches git through `pyforge.core.process` (`PosixProcess().ru
 - `pixi run --frozen -e pyforge-steward pyforge-steward-live-test`: exit 0, 2719 passed, 4 skipped, then 75 passed.
 - `pixi run --frozen -e pyforge-core pyforge-core-live-test`: exit 0, 2348 passed, 679 deselected.
 - Steward trigger-map: exit 0, 72 passed.
+- This session does not stamp spec-surface: `pyforge.doctor.narrowed_docs_checks` is on.
+
+## Send-back 4
+
+`scripts/memlog.py` puts this checkout's `pyforge-core` and `pyforge-doctor` sources on `sys.path` before it imports Doctor, matching `scripts/spec_surface_check.py`. Steward estate reconcile and marshal landing launch that script with their own Python, which cannot import `pyforge.doctor` from the env. WHILE `pyforge.doctor.parallel_planning` is on, those launches still write per-Story bookkeeping. WHILE the flag is off, the shared memlog still receives the entry once. Writes stay in `scripts/memlog.py`. `_SUBPROCESS_FILES` is unchanged. `_bmad/method/scripts/tickets.py` is unchanged. Pages that list `scripts/memlog.py` under `sources:` were re-read: `docs/how-to/reconcile-spec-surface.md` and `docs/how-to/one-chain-station-ops.md` still describe `--story` bookkeeping.
+
+| ID | Implementation (file:line) | Executed Test / Command | Observed Result |
+| --- | --- | --- | --- |
+| Station Python bookkeeping | `scripts/memlog.py:81-93`; steward launch `estate_reconcile.py:267-282`; marshal launch `dispatch_land.py:804-819` | `test_live_memlog_bookkeeping.py:364` | Red on `d4c27c9dc`: exit 1, steward and marshal Python wrote the shared marshal memlog. Green: exit 0, two such branches merged |
+| Two-branch co-governor merge | same writer | steward Python replay and marshal Python replay of the co-governor merge | both merge exits 0; shared marshal memlog unchanged |
+
+### Red runs (send-back 4)
+
+- `test_cli_two_branches_merge_when_station_python_launches_memlog`: `pixi run --frozen -e pyforge-doctor python -m pytest src/shared/packages/pyforge-doctor/tests/unit/test_live_memlog_bookkeeping.py::test_cli_two_branches_merge_when_station_python_launches_memlog -q --tb=short`. Exit 1 on `d4c27c9dc`. Steward and marshal Python each wrote the reconcile line onto marshal's shared memlog.
+- Same node after the writer was restored to `d4c27c9dc`: exit 1. Both params failed on the shared memlog line.
+
+### Green runs (send-back 4)
+
+- Same node: exit 0.
+- Steward Python two-branch co-governor merge: exit 0. Marshal Python two-branch co-governor merge: exit 0.
+- Steward Python flag-off `--story` append: exit 0, shared memlog held the line once.
+- `pixi run --frozen -e pyforge-doctor pyforge-doctor-test`: exit 0, 3753 passed.
+- `pixi run --frozen -e pyforge-doctor pyforge-doctor-live-test`: exit 0, 1828 passed then 4 passed.
+- `pixi run --frozen -e pyforge-steward pyforge-steward-test`: exit 0, 3318 passed, 4 skipped, then 33 passed.
+- `pixi run --frozen -e pyforge-steward pyforge-steward-live-test`: exit 0, 2719 passed, 4 skipped, then 75 passed.
+- `pixi run --frozen -e pyforge-marshal pyforge-marshal-test`: exit 0, 14600 passed, 17 skipped, then 27 passed, 4 skipped.
+- `pixi run --frozen -e pyforge-marshal pyforge-marshal-live-test`: exit 0, 1053 passed.
+- `pixi run --frozen -e pyforge-core pyforge-core-live-test`: exit 0, 2348 passed, 679 deselected.
+- Steward trigger-map: exit 0, 72 passed.
+- `test_subprocess_files_equal_the_pins`: exit 0.
 - This session does not stamp spec-surface: `pyforge.doctor.narrowed_docs_checks` is on.
 
 ## Review

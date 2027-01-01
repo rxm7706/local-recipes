@@ -78,6 +78,21 @@ from pathlib import Path
 
 MEMLOG = ".memlog.md"
 
+# Station interpreters that launch this script (steward estate reconcile,
+# marshal landing) cannot import pyforge.doctor from the installed env.
+# Put this checkout's sources first, matching scripts/spec_surface_check.py.
+_REPO_ROOT = Path(__file__).resolve().parent.parent
+
+
+def _ensure_doctor_sources() -> None:
+    for package in ("pyforge-core", "pyforge-doctor"):
+        source = str(_REPO_ROOT / "src" / "shared" / "packages" / package / "src")
+        if source not in sys.path:
+            sys.path.insert(0, source)
+
+
+_ensure_doctor_sources()
+
 
 def now() -> str:
     return datetime.now().strftime("%Y-%m-%dT%H:%M")
@@ -270,8 +285,9 @@ def write_bookkeeping(
     """Write one memlog entry; return the file that received it.
 
     WHILE ``pyforge.doctor.parallel_planning`` is on, a bookkeeping line goes to
-    ``story-<slug>-bookkeeping.md`` beside the Story. WHILE the flag is off, or
-    Doctor cannot be imported, the shared memlog still receives the entry.
+    ``story-<slug>-bookkeeping.md`` beside the Story. WHILE the flag is off, the
+    shared memlog still receives the entry. Doctor is imported from this
+    checkout's sources so a station interpreter still routes the write.
     """
     entry = _format_entry(text, entry_type=entry_type, by=by)
     tag = entry_type or ""

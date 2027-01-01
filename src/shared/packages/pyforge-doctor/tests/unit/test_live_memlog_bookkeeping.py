@@ -177,9 +177,11 @@ def _cli_append(
     text: str,
     *,
     story: str | None = None,
+    python: str | Path | None = None,
+    env: dict[str, str] | None = None,
 ) -> subprocess.CompletedProcess[str]:
     argv = [
-        sys.executable,
+        str(python or sys.executable),
         str(_repo_root() / "scripts" / "memlog.py"),
         "append",
         "--path",
@@ -191,7 +193,22 @@ def _cli_append(
     ]
     if story is not None:
         argv.extend(["--story", story])
-    return subprocess.run(argv, cwd=repo, capture_output=True, text=True, env=_cli_env(), check=False)
+    return subprocess.run(argv, cwd=repo, capture_output=True, text=True, env=env or _cli_env(), check=False)
+
+
+def _station_python(env_name: str) -> Path:
+    """The interpreter that env installs; estate reconcile and marshal landing launch ``scripts/memlog.py`` with it."""
+    python = _repo_root().joinpath(".pixi", "envs", env_name, "bin", "python")
+    assert python.is_file(), python
+    return python
+
+
+def _station_cli_env() -> dict[str, str]:
+    """Drop the doctor suite's ``PYTHONPATH`` so the child is the station interpreter's own env."""
+    env = _cli_env()
+    env.pop("PYTHONPATH", None)
+    env.pop("PYTHONHOME", None)
+    return env
 
 
 def test_cli_append_with_story_writes_the_flag_off_shared_memlog_once(
@@ -326,6 +343,66 @@ def test_cli_two_branches_appending_co_governor_bookkeeping_merge(
     assert _git(repo, "checkout", "-q", "-b", "branch-b").returncode == 0
     result_b.write_text("---\nstatus: built\n---\n", encoding="utf-8")
     done_b = _cli_append(repo, marshal_memlog, reconcile_b)
+    assert done_b.returncode == 0, done_b.stdout + done_b.stderr
+    assert reconcile_b not in marshal_memlog.read_text(encoding="utf-8")
+    marshal_book_b = marshal_memlog.parent / "tickets" / "epic-one" / "tickets" / "story-beta-bookkeeping.md"
+    assert marshal_book_b.is_file(), marshal_book_b
+    assert reconcile_b in marshal_book_b.read_text(encoding="utf-8")
+    assert _git(repo, "add", "-A").returncode == 0
+    assert _git(repo, "commit", "-q", "-m", "bookkeeping b").returncode == 0
+
+    merged = _git(repo, "merge", "--no-edit", "branch-a")
+    assert merged.returncode == 0, merged.stdout + merged.stderr
+    assert "CONFLICT" not in (merged.stdout + merged.stderr)
+    text = read_memlog(marshal_memlog)
+    assert reconcile_a in text
+    assert reconcile_b in text
+    assert marshal_memlog.read_text(encoding="utf-8") == _MEMLOG
+
+
+@pytest.mark.parametrize("station_env", ["pyforge-steward", "pyforge-marshal"])
+def test_cli_two_branches_merge_when_station_python_launches_memlog(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, station_env: str
+) -> None:
+    """Send-back 4: estate reconcile and marshal landing launch ``scripts/memlog.py``
+    with that station's Python, which cannot import ``pyforge.doctor`` from the env.
+    Two such branches that name ``--story`` must still merge."""
+    _flag(tmp_path, monkeypatch, on=True)
+    python = _station_python(station_env)
+    station_env_vars = _station_cli_env()
+    cannot_import = subprocess.run(
+        [str(python), "-c", "import pyforge.doctor"],
+        capture_output=True,
+        text=True,
+        env=station_env_vars,
+        check=False,
+    )
+    assert cannot_import.returncode != 0, cannot_import.stdout + cannot_import.stderr
+
+    repo = tmp_path / "repo"
+    _init_repo(repo)
+    _doctor_memlog, marshal_memlog, story_a, story_b = _two_initiative_tree(repo)
+    assert _git(repo, "add", "-A").returncode == 0
+    committed = _git(repo, "commit", "-q", "-m", "base")
+    assert committed.returncode == 0, committed.stderr
+    assert _git(repo, "update-ref", "refs/remotes/origin/main", "HEAD").returncode == 0
+
+    reconcile_a = "Surface reconcile 2026-12-31 (pyforge-marshal): pkg/a.py"
+    reconcile_b = "Surface reconcile 2026-12-31 (pyforge-marshal): pkg/b.py"
+
+    assert _git(repo, "checkout", "-q", "-b", "branch-a").returncode == 0
+    done_a = _cli_append(repo, marshal_memlog, reconcile_a, story=str(story_a), python=python, env=station_env_vars)
+    assert done_a.returncode == 0, done_a.stdout + done_a.stderr
+    assert reconcile_a not in marshal_memlog.read_text(encoding="utf-8")
+    marshal_book_a = marshal_memlog.parent / "tickets" / "epic-one" / "tickets" / "story-alpha-bookkeeping.md"
+    assert marshal_book_a.is_file(), marshal_book_a
+    assert reconcile_a in marshal_book_a.read_text(encoding="utf-8")
+    assert _git(repo, "add", "-A").returncode == 0
+    assert _git(repo, "commit", "-q", "-m", "bookkeeping a").returncode == 0
+
+    assert _git(repo, "checkout", "-q", "main").returncode == 0
+    assert _git(repo, "checkout", "-q", "-b", "branch-b").returncode == 0
+    done_b = _cli_append(repo, marshal_memlog, reconcile_b, story=str(story_b), python=python, env=station_env_vars)
     assert done_b.returncode == 0, done_b.stdout + done_b.stderr
     assert reconcile_b not in marshal_memlog.read_text(encoding="utf-8")
     marshal_book_b = marshal_memlog.parent / "tickets" / "epic-one" / "tickets" / "story-beta-bookkeeping.md"
