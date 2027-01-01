@@ -1,7 +1,7 @@
 ---
 title: "the spec-surface stamp is removed"
 ticket: "1"
-status: built
+status: done
 interactive: false
 review: none
 baseline_revision: "b75194f106363fd70b848bcfc8f10ac51ef8c028"

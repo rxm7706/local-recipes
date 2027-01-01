@@ -13911,17 +13911,27 @@ Any harness reads this card. Commands are pixi, git, and `gh`. A harness-specifi
 
 ### Board and PR description standard
 
-Every PR of this effort uses the PR #77 layout, updated to the live plan:
+The reviewed body is PR #99, https://github.com/rxm7706/local-recipes/pull/99. It keeps the PR #77 five-part core and adds Saved records, Operator rulings, Capability ledger, and How to resume. Every later effort PR uses that nine-section order, updated to the live plan:
 
 1. Summary of this PR
 2. Full plan by waves, with the revised tables
 3. How the work is coordinated, including this card
 4. Board checkpoint: Done / Running / Next / Blocked / Open PRs
 5. Test plan
+6. Saved records
+7. Operator rulings
+8. Capability ledger
+9. How to resume
+
+The PR title follows the landed titles of this effort. It names the station, the Story id, and what the change does. Examples: `steward Story 117.59 — a performance kit measures the preflight on each machine` (PR #100); `scribe Stories 72.1 and 72.2 — instructions and team memory match the CI merge gate` (PR #96); `Mark landed Stories 72.1, 72.2 and 96.4 done` (PR #97); `Wave 3 closeout: done marks, capability ships, operating card, 248.1 on Wave 4` (PR #99); `doctor Story 94.1 — the spec-surface stamp is removed` (PR #104); `Mark landed Stories 246.4, 44.13, 98.1, 87.25, 117.61 and 99.1 done` (PR #103 after retitle).
+
+A combined PR of more than one station names each station and Story id. A done-mark PR names the Story ids. A planning or closeout PR names the work it records.
+
+The operator said on 2026-12-31: "bodies of Wave 4 PRs look good; titles do not match prior titles; update the card if needed on the current or next PR."
 
 The lead reports the board after each landing or blocker. A later session reuses this card from the Dream and from the PR body. It does not reconstruct the rules from chat memory.
 
-A pause or checkpoint is the resume record for a new machine, session, agent, or model. After merge, the tracked record is this Dream: the operating card, the Wave 4 assignment, the pause checkpoint, and the Wave 3 closeout board. PR #99, https://github.com/rxm7706/local-recipes/pull/99, carries the same board in GitHub form. PR #77 remains the five-part layout standard; its Wave 3 still lists Story 241.5, so a session that reads only #77 rebuilds a stale board. Live capability markers: `docs/foundry/capability-id-map.yaml`.
+A pause or checkpoint is the resume record for a new machine, session, agent, or model. After merge, the tracked record is this Dream: the operating card, the Wave 4 assignment, the pause checkpoint, and the Wave 3 closeout board. PR #99, https://github.com/rxm7706/local-recipes/pull/99, carries the same board in GitHub form. PR #77 remains the five-part core of that layout; its Wave 3 still lists Story 241.5, so a session that reads only #77 rebuilds a stale board. Live capability markers: `docs/foundry/capability-id-map.yaml`.
 
 ### Marshal adoption
 
@@ -14146,11 +14156,11 @@ This entry replaces the Wave 3 closeout board as the live resume board. A new se
 | 4b | marshal **146.1** | step 3 | A detector run at `--jobs 4` shows no ticket-store timeout. |
 | 5 | steward Epic **245** | step 4 | Every gate sits behind an on-or-off switch. The session-hook patch is prepared and the operator is asked. |
 
-- **Done:** Waves 0–3. Story 117.59. PR #100.
-- **Running:** this planning PR.
-- **Next:** land this planning PR, then Wave 4 step 1.
+- **Done:** Waves 0–3. Story 117.59. PR #100. Wave 4 step 1: steward 246.4, scribe 44.13, doctor 98.1, marshal 87.25, steward 117.61, doctor 99.1. Doctor 94.1 after this PR.
+- **Running:** this PR.
+- **Next:** doctor 95.1.
 - **Blocked:** Epic 245 Stories wait on step 5. The four-at-once repeat waits on an operator time.
-- **Open PRs:** this planning PR once it is opened.
+- **Open PRs:** this PR once it is opened.
 
 Owner `spec-pyforge-steward`. No new CAP.
 
