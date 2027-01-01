@@ -1,0 +1,1 @@
+- (event) Surface reconcile 2027-01-01 (pyforge-doctor): scribe Story 73.1 re-verified how-to pages. Paths: docs/how-to/configure-your-coding-agent.md docs/how-to/launch-a-cost-saving-interactive-session.md docs/how-to/station-cli-operations.md

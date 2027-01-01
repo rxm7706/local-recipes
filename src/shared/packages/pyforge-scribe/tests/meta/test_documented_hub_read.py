@@ -33,10 +33,11 @@ def test_memory_index_names_the_public_hub_read() -> None:
     assert "scribe hub" in text, "MEMORY.md must name the public hub-read verb a session runs"
 
 
-def test_the_documented_hub_read_lists_the_session_close_record(monkeypatch: pytest.MonkeyPatch) -> None:
-    root = _repo_root()
-    monkeypatch.chdir(root)
-    memory = root / ".agents" / "memory"
+def test_the_documented_hub_read_lists_the_session_close_record() -> None:
+    # Path reads use a subdirectory of the located root; TEAM_MEMORY_ROOT is
+    # cwd-relative and pixi runs this suite from the worktree root, so the CLI
+    # does not need chdir (which would hand the bare repo root to the code).
+    memory = _repo_root() / ".agents" / "memory"
     record = memory / "feedback" / f"{SESSION_CLOSE_SLUG}.md"
     assert record.is_file(), record
     hub_file = (memory / "hubs" / f"{SESSION_CLOSE_HUB}.md").read_text(encoding="utf-8")
