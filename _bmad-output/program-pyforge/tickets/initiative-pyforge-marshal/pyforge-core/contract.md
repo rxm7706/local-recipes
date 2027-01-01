@@ -338,12 +338,20 @@ written, and each empty for a ticket no entry lists, marshal Story 139.27); `v6_
 reference the same way and raises on a key two entries share. A caller with neither `uv` nor an installed
 `pyforge-core` loads both modules from the tree and reads statuses this way. Through the script v7 ships, `status`,
 `next_tickets`, `find`, `trace` and `mark` run `_bmad/method/scripts/tickets.py` once on a station's initiative, and
-`program_status` runs `status` on the program folder, each as `<runner> <script> --project-root <repo_root> <command>
-<folder> ...` through the leaf's process seam (a `runner` keyword takes another `ProcessPort`), and return the one
-JSON object the script prints. `runner_argv` gives the head of that argv: the running interpreter (`sys.executable`,
-the pixi environment's Python, which carries PyYAML from conda-forge) by default, and `uv run` when
+`program_status` runs `status` on the program folder, and each returns the one JSON object the script prints. How the
+script runs depends on the command and on `pyforge.marshal.parallel_dispatch` (marshal Story 146.1). `mark` always runs
+as `<runner> <script> --project-root <repo_root> <command> <folder> ...` through the leaf's process seam (a `runner`
+keyword takes another `ProcessPort`), and so does every command while the flag is off; the script then takes its
+exclusive lock on the store, for a read too. While the flag is on, the read-only commands (`status`, `next_tickets`,
+`find`, `trace`, `program_status`) run the script's own `main` in the calling process, without that lock: no process
+starts, the `runner` keyword is not used, and the object and the errors are those of the process. The flag is read from
+the tree `PYFORGE_FLAGS_PATH` names, else from `repo_root`'s own; a root with no flag tree reads as off. A script that
+has lost a name the read in process replaces raises `TicketTreeError`. A read without the lock can fall between two
+files of one `tickets.py move`. `runner_argv` gives the head of the process's argv: the running interpreter
+(`sys.executable`, the pixi environment's Python, which carries PyYAML from conda-forge) by default, and `uv run` when
 `PYFORGE_TICKETS_RUNNER` (`RUNNER_ENV`) is `uv`, the way BMAD ships the script; any other value raises
-`TicketTreeError` before a process starts (steward Story 164.17). Exit 2 raises `TicketStoreRefused`, any other non-zero exit, a script that cannot
+`TicketTreeError` before the script runs, in both states of the flag (steward Story 164.17). Exit 2 raises
+`TicketStoreRefused`, any other non-zero exit, a script that cannot
 start and output that is not one JSON object raise `TicketTreeError`, each a `PyforgeError` carrying the script's
 `error` text. What the script judges stays the script's, and the one write, `mark`, always goes through it.
 
@@ -361,7 +369,7 @@ A role is `read` (the leaf reads it) or `set` (the leaf sets it in its own envir
 | `STATION_REMOTE` | `read` | `pyforge.core.station_port` | `1` (also `true`, `yes`) selects the HTTP path over the in-process station port. |
 | `PYFORGE_HOST` | `read` | `pyforge.core.published_loop` | The host the published plane is read from (default `http://127.0.0.1:8000`). |
 | `PYFORGE_IDP_BEARER_FILE` | `read` | `pyforge.core.published_loop` | The file holding the operator's IdP bearer, presented to the host mint. |
-| `PYFORGE_TICKETS_RUNNER` | `read` | `pyforge.core.ticket_tree` | How the ticket tree's script runs: `python` (the default when unset or empty) runs it with the running interpreter, `uv` runs it as `uv run <script>`; any other value raises `TicketTreeError`. |
+| `PYFORGE_TICKETS_RUNNER` | `read` | `pyforge.core.ticket_tree` | How the ticket tree's script runs as a process: `python` (the default when unset or empty) runs it with the running interpreter, `uv` runs it as `uv run <script>`; any other value raises `TicketTreeError`. |
 | `PYFORGE_PREFLIGHT_PRESERVE_TAGS_PROOF` | `set` | `pyforge.core.preserve_refs` | Set to `1` around the one-refspec push of a preserve tag, so the repository's pre-push hook knows the push carries preserve tags only. |
 | `GIT_INDEX_FILE` | `set` | `pyforge.core.preserve_refs` | A private index while the snapshot commit is built, so the working tree's index is untouched. |
 | `GIT_AUTHOR_NAME` | `set` | `pyforge.core.preserve_refs` | The snapshot commit's author, `pyforge-preserve`. |
@@ -391,6 +399,7 @@ A role is `read` (the leaf reads it) or `set` (the leaf sets it in its own envir
 | `pyforge.cutover_root` | `pyforge.core.cutover_root` | The writer lock and root of record (fnd:CUTOVR-CAP-8): `local-recipes` or `foundry`. The operator flips it by hand; nothing flips it automatically. |
 | `pyforge.marshal.front_door_environment` | `pyforge.core.dispatch` | The kill switch of the front door's environment-naming refusal (spec-pyforge-core:CORE-CAP-11): off reads an uninstalled roster station as an unknown station, and so turns off the re-run of CORE-CAP-18 too, which starts from that refusal. |
 | `pyforge.marshal.front_door_rerun` | `pyforge.core.dispatch` | The kill switch of the front door's re-run of an uninstalled roster station in its own installed environment (spec-pyforge-core:CORE-CAP-18): off refuses it as CORE-CAP-11 says. |
+| `pyforge.marshal.parallel_dispatch` | `pyforge.core.ticket_tree` | Where a read-only ticket-tree command runs (spec-pyforge-core:CORE-CAP-17): on runs it in the calling process without the store's exclusive lock, off runs the script as a process, which takes the lock. `mark` is the same in both states. |
 
 A string in the leaf's own `pyforge.core` namespace is not a flag key: `pyforge.core.hooks` is the entry-point group,
 and `pyforge.core.example` the example hook spec's name.

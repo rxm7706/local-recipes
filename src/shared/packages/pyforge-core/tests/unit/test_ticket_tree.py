@@ -1,20 +1,27 @@
 """``pyforge.core.ticket_tree``: the one reader of the ticket tree (marshal Story 139.1, CORE-CAP-17).
 
 Package half: every case runs on a fake process runner or on a tree written under ``tmp_path`` (and the by-path
-case on the fixture tree tracked in this package), so the module runs from a copy of the package alone.
+case on the fixture tree tracked in this package), so the module runs from a copy of the package alone. The cases that
+hold both states of ``pyforge.marshal.parallel_dispatch`` (marshal Story 146.1) run a small script with the shape of
+``tickets.py`` written under ``tmp_path``; the installed script is the live-tree half's.
 """
 
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
-from collections.abc import Sequence
+import threading
+import time
+from collections.abc import Iterator, Sequence
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from types import ModuleType, SimpleNamespace
 
 import pytest
 
-from pyforge.core import planning_store, ticket_tree
+from pyforge.core import flags, planning_store, ticket_tree
 from pyforge.core.errors import PyforgeError
 from pyforge.core.process import PosixProcess, ProcessError, ProcessResult
 from pyforge.core.ticket_tree import TicketRow, TicketStoreRefused, TicketTreeError
@@ -53,8 +60,10 @@ ROOT = Path("/checkout")
 
 @pytest.fixture(autouse=True)
 def _default_runner(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Every case starts on the default runner, whatever the session's environment sets."""
+    """Every case starts on the default runner and on the judged root's own flag tree, whatever the session sets."""
     monkeypatch.delenv("PYFORGE_TICKETS_RUNNER", raising=False)
+    monkeypatch.delenv("PYFORGE_FLAGS_PATH", raising=False)
+    monkeypatch.delenv("PYFORGE_ENVIRONMENT", raising=False)
 
 
 def _head(root: Path = ROOT) -> list[str]:
@@ -199,6 +208,335 @@ def test_both_failures_are_pyforge_errors_and_distinct():
     assert issubclass(TicketTreeError, PyforgeError)
     assert not issubclass(TicketStoreRefused, TicketTreeError)
     assert not issubclass(TicketTreeError, TicketStoreRefused)
+
+
+# -- the read-only commands in both states of pyforge.marshal.parallel_dispatch (marshal Story 146.1) ---------------
+
+FLAG = "pyforge.marshal.parallel_dispatch"
+
+#: The shape of ``tickets.py``: it parses ``sys.argv``, takes ``store_locks`` around the command, prints one JSON
+#: object, and turns each failure into the script's own exit code and ``error`` text. It leaves a ``locked`` file when
+#: it takes the lock and a ``pid`` file naming the process it ran in.
+STAND_IN = """
+import argparse
+import contextlib
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+
+
+class StoreRefusal(Exception):
+    pass
+
+
+@contextlib.contextmanager
+def store_locks(stores, timeout=30):
+    Path(__file__).with_name("locked").write_text("yes")
+    yield
+
+
+def answer(args):
+    sys.setrecursionlimit(4321)
+    Path(__file__).with_name("pid").write_text(str(os.getpid()))
+    ref = getattr(args, "ref", None)
+    if ref and ref.startswith("slow."):
+        inside = Path(__file__).with_name("inside")
+        if inside.exists():
+            Path(__file__).with_name("overlapped").write_text("yes")
+        inside.write_text("yes")
+        time.sleep(0.02)
+        inside.unlink(missing_ok=True)
+    if ref == "refused":
+        raise StoreRefusal("the store forbids it")
+    if ref == "missing":
+        raise ValueError("no ticket matches 'missing'")
+    if ref == "boom":
+        raise RuntimeError("boom")
+    return {"command": args.command, "dir": args.dir, "root": args.project_root, "ref": ref, "text": "\u2014"}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--project-root")
+    sub = parser.add_subparsers(dest="command", required=True)
+    for name in ("status", "next", "trace", "find", "mark"):
+        command = sub.add_parser(name)
+        command.add_argument("dir")
+        if name in ("find", "mark"):
+            command.add_argument("ref")
+        if name == "mark":
+            command.add_argument("status")
+    args = parser.parse_args()
+    try:
+        with store_locks({args.dir}):
+            result = answer(args)
+        if result["ref"] == "text":
+            print("not json")
+            return 0
+        print(json.dumps(result, ensure_ascii=False))
+        return 0
+    except StoreRefusal as e:
+        print(json.dumps({"error": str(e)}), file=sys.stderr)
+        return 2
+    except ValueError as e:
+        print(json.dumps({"error": str(e)}), file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+"""
+
+READS = {
+    "status": lambda root, runner=None: ticket_tree.status(root, "marshal", runner=runner),
+    "next_tickets": lambda root, runner=None: ticket_tree.next_tickets(root, "marshal", runner=runner),
+    "find": lambda root, runner=None: ticket_tree.find(root, "marshal", "1.1", runner=runner),
+    "trace": lambda root, runner=None: ticket_tree.trace(root, "marshal", runner=runner),
+    "program_status": lambda root, runner=None: ticket_tree.program_status(root, runner=runner),
+}
+
+
+def _flagd_tree(path: Path, variant: str) -> Path:
+    flag = {"state": "ENABLED", "variants": {"on": True, "off": False}, "defaultVariant": variant}
+    return _write(path, json.dumps({"flags": {FLAG: flag}}))
+
+
+def _set_flag(root: Path, *, on: bool) -> None:
+    _flagd_tree(root / "src" / "platform" / "config" / "flags.json", "on" if on else "off")
+
+
+@pytest.fixture
+def checkout(tmp_path: Path) -> Path:
+    """A checkout root holding the stand-in script and no flag tree."""
+    _write(planning_store.tickets_script(tmp_path), STAND_IN)
+    return tmp_path
+
+
+def _marker(root: Path, name: str) -> Path:
+    return planning_store.tickets_script(root).with_name(name)
+
+
+@pytest.mark.parametrize("name", READS)
+def test_with_the_flag_on_a_read_runs_in_process_and_takes_no_lock(checkout, name):
+    _set_flag(checkout, on=True)
+    runner = FakeRunner()
+    payload = READS[name](checkout, runner)
+    assert payload["root"] == str(checkout)
+    assert payload["text"] == "\u2014"
+    assert runner.calls == []
+    assert _marker(checkout, "pid").read_text() == str(os.getpid())
+    assert not _marker(checkout, "locked").exists()
+
+
+@pytest.mark.parametrize("name", READS)
+def test_with_the_flag_off_a_read_runs_the_script_and_takes_its_lock(checkout, name):
+    _set_flag(checkout, on=False)
+    READS[name](checkout)
+    assert _marker(checkout, "pid").read_text() != str(os.getpid())
+    assert _marker(checkout, "locked").exists()
+
+
+@pytest.mark.parametrize("name", READS)
+def test_with_the_flag_off_a_read_goes_through_the_process_seam(checkout, name):
+    _set_flag(checkout, on=False)
+    runner = FakeRunner()
+    assert READS[name](checkout, runner) == {"ok": True}
+    ((argv, cwd),) = runner.calls
+    assert argv[:4] == _head(checkout)
+    assert cwd == checkout
+
+
+@pytest.mark.parametrize("name", READS)
+def test_a_read_returns_the_same_object_in_both_states(checkout, name):
+    _set_flag(checkout, on=False)
+    through_the_process = READS[name](checkout)
+    _set_flag(checkout, on=True)
+    assert READS[name](checkout) == through_the_process
+
+
+@pytest.mark.parametrize("ref", ["refused", "missing", "text", "-x", "--help"])
+def test_a_read_raises_the_same_error_in_both_states(checkout, ref):
+    """A refusal, a malformed tree, output that is no JSON object, and a reference the script's own parser refuses or
+    answers with its help: the type, the text and the exit code are one in both states."""
+    raised = []
+    for on in (False, True):
+        _set_flag(checkout, on=on)
+        with pytest.raises((TicketTreeError, TicketStoreRefused)) as caught:
+            ticket_tree.find(checkout, "marshal", ref)
+        raised.append((type(caught.value), str(caught.value), caught.value.returncode))
+    assert raised[0] == raised[1]
+
+
+def test_a_crash_in_the_script_raises_ticket_tree_error_in_both_states(checkout):
+    for on in (False, True):
+        _set_flag(checkout, on=on)
+        with pytest.raises(TicketTreeError, match="RuntimeError: boom") as caught:
+            ticket_tree.find(checkout, "marshal", "boom")
+        assert caught.value.returncode == 1
+
+
+def test_a_script_that_is_not_there_raises_the_same_error_type_in_both_states(tmp_path):
+    raised = []
+    for on in (False, True):
+        _set_flag(tmp_path, on=on)
+        with pytest.raises((TicketTreeError, TicketStoreRefused), match="No such file or directory") as caught:
+            ticket_tree.status(tmp_path, "marshal")
+        raised.append((type(caught.value), caught.value.returncode))
+    assert raised[0] == raised[1]
+
+
+def test_mark_runs_the_script_and_takes_its_lock_with_the_flag_on(checkout):
+    _set_flag(checkout, on=True)
+    runner = FakeRunner()
+    ticket_tree.mark(checkout, "marshal", "1.1", "done", runner=runner)
+    folder = str(planning_store.initiative_dir(checkout, "marshal"))
+    assert runner.calls == [([*_head(checkout), "mark", folder, "1.1", "done"], checkout)]
+    ticket_tree.mark(checkout, "marshal", "1.1", "done")
+    assert _marker(checkout, "pid").read_text() != str(os.getpid())
+    assert _marker(checkout, "locked").exists()
+
+
+def test_a_root_with_no_flag_tree_reads_through_the_process_seam(checkout):
+    runner = FakeRunner()
+    assert ticket_tree.status(checkout, "marshal", runner=runner) == {"ok": True}
+    assert len(runner.calls) == 1
+
+
+def test_the_flag_is_the_judged_roots_own_and_never_the_working_directorys(checkout, tmp_path_factory, monkeypatch):
+    elsewhere = tmp_path_factory.mktemp("elsewhere")
+    _set_flag(elsewhere, on=True)
+    _set_flag(checkout, on=False)
+    monkeypatch.chdir(elsewhere)
+    runner = FakeRunner()
+    ticket_tree.status(checkout, "marshal", runner=runner)
+    assert len(runner.calls) == 1
+
+
+def test_the_environments_flag_tree_wins_over_the_roots(checkout, tmp_path_factory, monkeypatch):
+    _set_flag(checkout, on=True)
+    named = _flagd_tree(tmp_path_factory.mktemp("env") / "flags.json", "off")
+    monkeypatch.setenv("PYFORGE_FLAGS_PATH", str(named))
+    runner = FakeRunner()
+    ticket_tree.status(checkout, "marshal", runner=runner)
+    assert len(runner.calls) == 1
+
+
+def test_a_runner_the_reader_does_not_know_raises_with_the_flag_on_too(checkout, monkeypatch):
+    _set_flag(checkout, on=True)
+    monkeypatch.setenv(ticket_tree.RUNNER_ENV, "pip")
+    with pytest.raises(TicketTreeError, match="PYFORGE_TICKETS_RUNNER='pip'"):
+        ticket_tree.status(checkout, "marshal")
+    assert not _marker(checkout, "pid").exists()
+
+
+def test_a_read_in_process_leaves_the_process_as_it_was(checkout, monkeypatch, capfd):
+    """The script sets two interpreter-wide values and prints: none of it reaches the caller, and no cache is
+    written beside the script."""
+    _set_flag(checkout, on=True)
+    monkeypatch.setattr(sys, "dont_write_bytecode", False)
+    limit, argv = sys.getrecursionlimit(), list(sys.argv)
+    source = planning_store.tickets_script(checkout).read_bytes()
+    ticket_tree.status(checkout, "marshal")
+    assert (sys.getrecursionlimit(), sys.dont_write_bytecode, sys.argv) == (limit, False, argv)
+    assert capfd.readouterr() == ("", "")
+    assert planning_store.tickets_script(checkout).read_bytes() == source
+    assert not _marker(checkout, "__pycache__").exists()
+
+
+@pytest.mark.parametrize("name", ["store_locks", "main"])
+def test_a_script_that_lost_a_name_the_read_replaces_raises_and_names_it(checkout, name):
+    """A later ``tickets.py`` that takes its lock another way is refused, never read with the lock on in silence."""
+    script = planning_store.tickets_script(checkout)
+    script.write_text(STAND_IN.replace(name, f"other_{name}"), encoding="utf-8")
+    _set_flag(checkout, on=True)
+    with pytest.raises(TicketTreeError, match=name):
+        ticket_tree.status(checkout, "marshal")
+    assert not _marker(checkout, "pid").exists()
+
+
+def test_four_reads_at_once_run_one_by_one_and_each_get_their_own_answer(checkout):
+    """One by one, because the script sets interpreter-wide values each read puts back."""
+    _set_flag(checkout, on=True)
+    refs = [f"slow.{n}" for n in range(1, 13)]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        found = list(pool.map(lambda ref: ticket_tree.find(checkout, "marshal", ref)["ref"], refs))
+    assert found == refs
+    assert not _marker(checkout, "overlapped").exists()
+
+
+def _stand_in_openfeature(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The OpenFeature modules ``pyforge.core.flags`` loads, for an environment without them. As the installed ones
+    do, ``set_provider`` returns before the provider is ready, and until then a read answers its default with
+    ``PROVIDER_NOT_READY``."""
+
+    class FlagdProvider:
+        def __init__(self, *, resolver_type: str, offline_flag_source_path: str) -> None:
+            self.source = Path(offline_flag_source_path)
+            self.ready_at = float("inf")
+
+    bound: list[FlagdProvider] = []
+
+    def set_provider(provider: FlagdProvider) -> None:
+        provider.ready_at = time.monotonic() + 0.05
+        bound.append(provider)
+
+    def get_boolean_details(key: str, default: bool) -> SimpleNamespace:
+        provider = bound[-1]
+        if time.monotonic() < provider.ready_at:
+            return SimpleNamespace(value=default, error_code="PROVIDER_NOT_READY", error_message=None)
+        flag = json.loads(provider.source.read_text(encoding="utf-8"))["flags"][key]
+        return SimpleNamespace(value=flag["variants"][flag["defaultVariant"]], error_code=None, error_message=None)
+
+    client = SimpleNamespace(get_boolean_details=get_boolean_details)
+    flagd = "openfeature.contrib.provider.flagd"
+    for name, names in {
+        "openfeature.api": {"set_provider": set_provider, "get_client": lambda: client},
+        flagd: {"FlagdProvider": FlagdProvider},
+        f"{flagd}.config": {"ResolverType": SimpleNamespace(FILE="file")},
+    }.items():
+        module = ModuleType(name)
+        module.__dict__.update(names)
+        monkeypatch.setitem(sys.modules, name, module)
+
+
+@pytest.fixture(params=["stand-in", "installed"])
+def cold_flag_provider(request, monkeypatch) -> Iterator[None]:
+    """No flag provider bound yet, as in a process that has read no flag. ``installed`` is the real flagd provider,
+    which ``pyforge-guild`` and ``pyforge-steward`` hold; the leaf's own environment does not, and skips it."""
+    if request.param == "stand-in":
+        _stand_in_openfeature(monkeypatch)
+    else:
+        pytest.importorskip("openfeature.contrib.provider.flagd")
+    flags._PROVIDER_SOURCE = None  # noqa: SLF001 -- the process-local provider pin
+    yield
+    flags._PROVIDER_SOURCE = None  # noqa: SLF001 -- the next read binds its own provider again
+
+
+@pytest.mark.parametrize("roots", [1, 2])
+def test_the_first_reads_of_a_process_at_once_all_run_in_process(tmp_path, capsys, cold_flag_provider, roots):
+    """The first flag read binds the flag provider, which is not ready at once: a read beside it must not take that
+    for the flag being off, and so run the script with the lock. With two roots, each read binds its own flag tree."""
+    checkouts = [tmp_path / f"checkout-{n}" for n in range(roots)]
+    for root in checkouts:
+        _write(planning_store.tickets_script(root), STAND_IN)
+        _set_flag(root, on=True)
+    runner, threads = FakeRunner(), 16
+    together = threading.Barrier(threads)
+
+    def read(n: int) -> str:
+        together.wait(timeout=30)
+        return ticket_tree.status(checkouts[n % roots], "marshal", runner=runner).get("root", "ran as a process")
+
+    with ThreadPoolExecutor(max_workers=threads) as pool:
+        answers = list(pool.map(read, range(threads)))
+    assert answers == [str(checkouts[n % roots]) for n in range(threads)]
+    assert runner.calls == []
+    assert capsys.readouterr().err == ""
+    assert flags._PROVIDER_SOURCE is not None  # noqa: SLF001 -- the reads went through the provider
 
 
 # -- without a process: a written tree -----------------------------------------------------------------------------

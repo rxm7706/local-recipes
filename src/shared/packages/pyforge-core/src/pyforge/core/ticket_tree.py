@@ -5,13 +5,23 @@ Two ways in. Without a process, ``read_statuses`` and ``v6_keys`` read an initia
 nor an installed ``pyforge-core`` (herald's page and deck scripts, in the ``site`` environment or a blobless clone)
 loads this module from the tree with ``src/shared/packages/pyforge-core/src`` on ``sys.path`` and reads statuses.
 Through the script v7 ships, ``status``, ``next_tickets``, ``find``, ``trace``, ``mark`` and ``program_status`` each run
-``_bmad/method/scripts/tickets.py`` once through the leaf's process seam, as ``<runner> <script> --project-root
-<repo_root> <command> <folder> ...``, and return the one JSON object it prints. The runner is the running
-interpreter (``sys.executable``, the pixi environment's Python, whose PyYAML comes from conda-forge) unless
-``PYFORGE_TICKETS_RUNNER`` is ``uv``, which runs the script the way BMAD ships it, ``uv run``, with ``uv`` resolving
-the script's inline PyYAML; any other value is refused (``runner_argv``). Every call passes the project root and
-the folder, so no answer depends on the working directory, on ``core.active_initiative`` or on which ``_bmad/`` a
-linked worktree resolves.
+``_bmad/method/scripts/tickets.py`` once and return the one JSON object it prints.
+
+How the script runs depends on the command and on the flag ``pyforge.marshal.parallel_dispatch`` (marshal Story 146.1).
+``mark`` always runs as a process through the leaf's process seam, as ``<runner> <script> --project-root <repo_root>
+<command> <folder> ...``, and so does every command while the flag is off; the script then takes its exclusive lock on
+the store, a read too, so readers queue. While the flag is on, the five read-only commands run the script's own
+``main`` in this process, on the same arguments, with its lock left out (``_run_in_process``): a read starts no process,
+waits for no other process, and returns the same object or raises the same error. A read without the lock can see the store
+between two files of one ``tickets.py move``; every single file is replaced whole, so no file is read half written. The
+flag is read from the tree ``PYFORGE_FLAGS_PATH`` names, else from ``repo_root``'s own; a root with no flag tree reads
+as off.
+
+The runner is the running interpreter (``sys.executable``, the pixi environment's Python, whose PyYAML comes from
+conda-forge) unless ``PYFORGE_TICKETS_RUNNER`` is ``uv``, which runs the script the way BMAD ships it, ``uv run``, with
+``uv`` resolving the script's inline PyYAML; any other value is refused (``runner_argv``), in both states of the flag.
+A read in process always uses the running interpreter. Every call passes the project root and the folder, so no answer
+depends on the working directory, on ``core.active_initiative`` or on which ``_bmad/`` a linked worktree resolves.
 
 What the script judges stays the script's: which ticket is next, what a prerequisite holds back, drift and trace are
 never re-derived here, and the one write, ``mark``, always goes through the script. ``read_statuses`` follows the
@@ -24,19 +34,26 @@ environment declares for the default runner and ``uv`` resolves for the ``uv`` r
 
 from __future__ import annotations
 
+import argparse
+import contextlib
+import io
 import json
 import os
 import re
 import sys
+import threading
 import tomllib
+import traceback
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from types import ModuleType
+from typing import IO, Any
 
+from pyforge.core import cutover_root, flags
 from pyforge.core.errors import PyforgeError
 from pyforge.core.planning_store import initiative_dir, store_root, tickets_script
-from pyforge.core.process import PosixProcess, ProcessError, ProcessPort
+from pyforge.core.process import PosixProcess, ProcessError, ProcessPort, ProcessResult
 
 _UV = "uv"
 #: The environment variable that picks how the script runs, and its two values.
@@ -45,6 +62,14 @@ _RUNNER_PYTHON = "python"
 _RUNNER_UV = "uv"
 _RUNNERS = (_RUNNER_PYTHON, _RUNNER_UV)
 _EXIT_REFUSED = 2
+#: While it is on, a read-only command runs in this process and takes no lock (MARSHL-CAP-319).
+_PARALLEL_DISPATCH_FLAG = "pyforge.marshal.parallel_dispatch"
+#: The script's commands that write nothing. Any other runs as a process, with the lock, in both states of the flag.
+_READ_ONLY = frozenset({"status", "next", "find", "trace"})
+#: The names of the script a read in process replaces or calls. A script without one of them is refused.
+_SCRIPT_NAMES = ("argparse", "main", "store_locks")
+#: One read in process at a time: the script sets interpreter-wide values, which are put back before the next.
+_IN_PROCESS = threading.Lock()
 _TICKETS = "tickets"
 _BREAKDOWN = "tickets.toml"
 _LEAF_TYPES = frozenset({"story", "spike", "bug"})
@@ -356,7 +381,7 @@ def v6_keys(repo_root: Path, station: str) -> dict[str, str]:
     return keys
 
 
-# -- through the script --------------------------------------------------------------------------------------------
+# -- through the script, as a process or in this one ----------------------------------------------------------------
 
 
 def _error_text(stderr: str) -> str:
@@ -385,15 +410,87 @@ def runner_argv(script: Path, environ: Mapping[str, str] | None = None) -> list[
     raise TicketTreeError(f"{RUNNER_ENV}={chosen!r} is not one of {', '.join(_RUNNERS)}")
 
 
+def _reads_in_process(root: Path) -> bool:
+    """Whether ``pyforge.marshal.parallel_dispatch`` is on in the tree ``PYFORGE_FLAGS_PATH`` names, else in
+    ``root``'s own; never in the working directory's. With neither tree the answer is off, the locked read."""
+    named = os.environ.get(cutover_root.ENV_FLAGS_PATH)
+    tree = Path(named) if named and Path(named).is_file() else root / cutover_root.LOCAL_DEV_RELATIVE
+    return tree.is_file() and flags.read_boolean(_PARALLEL_DISPATCH_FLAG, default=False, flags_path=tree)
+
+
+def _load_script(script: Path, argv: Sequence[str], out: IO[str], err: IO[str]) -> ModuleType:
+    """``script`` as a module of its own, never in ``sys.modules`` and with no cache written, whose ``main`` parses
+    ``argv``, prints to ``out`` and ``err``, and takes no store lock."""
+
+    class Parser(argparse.ArgumentParser):
+        """The script's parser on ``argv`` in place of ``sys.argv``; its subcommands' parsers are of this class too."""
+
+        def __init__(self, *args: Any, **kwargs: Any) -> None:
+            super().__init__(*args, **{"prog": script.name, "color": False, **kwargs})
+
+        def parse_args(self, args: Any = None, namespace: Any = None) -> Any:
+            return super().parse_args(list(argv) if args is None else args, namespace)
+
+        def _print_message(self, message: str, file: Any = None) -> None:
+            (err if file is sys.stderr else out).write(message or "")
+
+    def script_print(*values: object, sep: str = " ", end: str = "\n", file: Any = None, flush: bool = False) -> None:
+        print(*values, sep=sep, end=end, file=err if file is sys.stderr else out, flush=flush)
+
+    module = ModuleType("pyforge_core_tickets_script")
+    module.__file__ = str(script)
+    exec(compile(script.read_bytes(), str(script), "exec"), module.__dict__)
+    lost = [name for name in _SCRIPT_NAMES if not hasattr(module, name)]
+    if lost:
+        raise TicketTreeError(f"{script} has no {', '.join(lost)}: it cannot be read in process without its lock")
+    parsing = ModuleType("argparse")
+    parsing.__dict__.update({**vars(argparse), "ArgumentParser": Parser})
+    replaced = {
+        "argparse": parsing,
+        "print": script_print,
+        "store_locks": lambda *_args, **_kwargs: contextlib.nullcontext(),
+    }
+    module.__dict__.update(replaced)
+    return module
+
+
+def _run_in_process(script: Path, argv: Sequence[str]) -> ProcessResult:
+    """Run ``script``'s ``main`` on ``argv`` in this process without its store lock, and return what the process
+    would: the exit code and the text of each stream. For a read-only command alone: a write needs the lock."""
+    out, err = io.StringIO(), io.StringIO()
+    with _IN_PROCESS:
+        writes_no_cache, recursion_limit = sys.dont_write_bytecode, sys.getrecursionlimit()
+        try:
+            if not script.is_file():  # the interpreter's own answer for a script that is not there
+                return ProcessResult(_EXIT_REFUSED, "", f"can't open file {str(script)!r}: No such file or directory")
+            returncode = _load_script(script, argv, out, err).main()
+        except TicketTreeError:
+            raise
+        except SystemExit as exc:  # the script's parser, on arguments it refuses or a request for help
+            returncode = exc.code if isinstance(exc.code, int) else int(exc.code is not None)
+        except Exception:  # as the interpreter ends a process whose script raised
+            err.write(traceback.format_exc())
+            returncode = 1
+        finally:
+            sys.dont_write_bytecode = writes_no_cache
+            sys.setrecursionlimit(recursion_limit)
+    return ProcessResult(returncode, out.getvalue(), err.getvalue())
+
+
 def _run(
     repo_root: Path, command: str, folder: Path, extra: Sequence[str], runner: ProcessPort | None
 ) -> dict[str, Any]:
     root = Path(repo_root)
-    argv = [*runner_argv(tickets_script(root)), "--project-root", str(root), command, str(folder), *extra]
-    try:
-        result = (runner if runner is not None else PosixProcess()).run(argv, cwd=root)
-    except ProcessError as exc:
-        raise TicketTreeError(f"tickets.py {command} could not run: {exc}") from exc
+    script = tickets_script(root)
+    head = runner_argv(script)
+    argv = ["--project-root", str(root), command, str(folder), *extra]
+    if command in _READ_ONLY and _reads_in_process(root):
+        result = _run_in_process(script, argv)
+    else:
+        try:
+            result = (runner if runner is not None else PosixProcess()).run([*head, *argv], cwd=root)
+        except ProcessError as exc:
+            raise TicketTreeError(f"tickets.py {command} could not run: {exc}") from exc
     if result.returncode != 0:
         text = _error_text(result.stderr) or result.stdout.strip() or f"tickets.py {command} exited {result.returncode}"
         if result.returncode == _EXIT_REFUSED:
