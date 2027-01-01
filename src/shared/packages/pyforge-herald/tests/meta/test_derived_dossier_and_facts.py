@@ -9,18 +9,23 @@ schedule. The deck test drops ``retired-cap``. A second docs-site install whose 
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
 import os
+import re
 import stat
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 
 import pytest
 import yaml
 from pages_astro import apply_derived_statuses, derived_facts_file, needs_node
-from pyforge.core import planning_store
+from pyforge.core import planning_store, ticket_tree
 from pyforge.testing_kit import ticket_store as kit
+
+from pyforge.herald.cli import TOP_LEVEL_COMMANDS
 
 pytestmark = pytest.mark.live_tree
 
@@ -164,6 +169,85 @@ def _facts_emit(root: Path, slug: str = "pyforge-herald") -> dict:
     return yaml.safe_load(done.stdout)
 
 
+def _git(*args: str) -> str:
+    done = subprocess.run(["git", *args], cwd=REPO_ROOT, capture_output=True, text=True, check=True)
+    return done.stdout.strip()
+
+
+def _frontmatter(path: Path) -> dict:
+    return yaml.safe_load(path.read_text(encoding="utf-8").split("---\n", 2)[1])
+
+
+def _epic_status(tickets: Path, slug: str) -> str:
+    """The status an epic's own file gives; empty where a planned epic has no file yet."""
+    path = tickets / slug / f"{slug}.md"
+    return str(_frontmatter(path).get("status", "")) if slug and path.is_file() else ""
+
+
+def _done_total(statuses: list[str]) -> tuple[int, int]:
+    return statuses.count("done"), len(statuses)
+
+
+def _herald_rows_from_live_sources() -> dict[str, str]:
+    """Each row herald's live ledger holds, read here from the source the row names, never through ``deck_facts.py``
+    (Story 77.3). A row the script gains needs its source read here too."""
+    rows: dict[str, str] = {}
+    stations = json.loads((REPO_ROOT / "docs/governance/guild-roster.json").read_text(encoding="utf-8"))["stations"]
+    rows["guild_stations"] = ", ".join(stations)
+
+    fleet = {"stories": (0, 0), "epics": (0, 0)}
+    for name in [*stations, "guild"]:
+        tickets = planning_store.initiative_dir(REPO_ROOT, name) / "tickets"
+        epics = tomllib.loads((tickets / "tickets.toml").read_text(encoding="utf-8")).get("epic", [])
+        counts = {
+            "stories": _done_total(
+                [row.status for row in ticket_tree.read_statuses(REPO_ROOT, name) if row.status != "dropped"]
+            ),
+            "epics": _done_total([_epic_status(tickets, epic.get("slug", "")) for epic in epics]),
+        }
+        for kind, (done, total) in counts.items():
+            fleet[kind] = (fleet[kind][0] + done, fleet[kind][1] + total)
+            if name != "guild":
+                rows[f"{name}_{kind}_done_total"] = f"{done}/{total}"
+            if name == "herald":
+                rows[f"{kind}_done_total"] = f"{done}/{total}"
+    rows |= {f"fleet_{kind}_done_total": f"{done}/{total}" for kind, (done, total) in fleet.items()}
+
+    initiative = planning_store.initiative_dir(REPO_ROOT, "herald")
+    ticket = initiative / f"{initiative.name}.md"
+    caps = set(re.findall(r"^- (HERALD-CAP-\d+):", ticket.read_text(encoding="utf-8"), re.MULTILINE))
+    id_map = yaml.safe_load((REPO_ROOT / "docs/foundry/capability-id-map.yaml").read_text(encoding="utf-8"))
+    markers = [str(row.get("marker", "")) for row in id_map["capabilities"] if row["id"] in caps]
+    rows |= {f"caps_{m}": str(sum(x.startswith(f"({m} ") for x in markers)) for m in ("shipped", "ready", "retired")}
+    rows["spec_capabilities"] = str(len(caps))
+    rows["spec_status"] = _frontmatter(ticket)["status"]
+    rows["dream_status"] = _frontmatter(REPO_ROOT / "docs/dreams/pyforge-herald.md")["status"]
+
+    lock = (REPO_ROOT / "pixi.lock").read_text(encoding="utf-8")
+    guild_env = re.search(r"^  pyforge-guild:\n(?:    .*\n)+", lock, re.MULTILINE)
+    assert guild_env, "pixi.lock locks no pyforge-guild environment"
+    for row, locked in (
+        ("bmad_core_version", set(re.findall(r"/bmad-method-(\d[^-/]*)-", lock))),
+        ("bmad_loop_version", set(re.findall(r"/bmad-loop-(\d[^-/]*)-", guild_env[0]))),
+    ):
+        if len(locked) == 1:  # no one version, no row
+            rows[row] = locked.pop()
+    rows["cfe_skill_version"] = str(_frontmatter(REPO_ROOT / ".agents/skills/conda-forge-expert/SKILL.md")["version"])
+
+    package = REPO_ROOT / "src/shared/packages/pyforge-herald/pyproject.toml"
+    project = tomllib.loads(package.read_text(encoding="utf-8"))["project"]
+    rows["package_version"] = project["version"]
+    rows["console_entry"] = min(project["scripts"])
+    rows["herald_verbs"] = ", ".join(TOP_LEVEL_COMMANDS)
+
+    recipes = {path.split("/")[1] for path in _git("ls-files", "--", "recipes").splitlines() if path.count("/") > 1}
+    rows["recipes_count"] = str(len([name for name in recipes - {"example", "examples"} if name[0] != "."]))
+    (poster,) = (REPO_ROOT / "presentations/pyforge-herald/project").glob("* Infographic standalone.html")
+    rows["tree_commit_date"] = _git("log", "-1", "--format=%cs")
+    rows["poster_last_commit_date"] = _git("log", "-1", "--format=%cs", "--", str(poster))
+    return rows
+
+
 def _nested_status_asserts(doc: object) -> list[str]:
     found: list[str] = []
 
@@ -270,20 +354,16 @@ def test_retiring_a_capability_needs_no_dossier_edit(tmp_path: Path) -> None:
 @needs_node
 def test_a_pages_build_derives_facts_from_live_sources(tmp_path: Path) -> None:
     """HERALD-CAP-69 facts: the Pages build derives deck facts; loaders read the derived ledger. Story 77.3: the live
-    ledger is the run's one derivation, so it is judged against the capability id map, never against a second one."""
+    ledger is the run's one derivation, so each of its rows is judged against the source it names and its stamp against
+    the commit checked out, never against a second derivation: stale rows fail whatever commit the ledger names."""
     live_path = derived_facts_file(REPO_ROOT, "pyforge-herald", gate_on=True)
     assert isinstance(live_path, str), live_path
-    assert Path(live_path) != REPO_ROOT / "presentations/pyforge-herald/facts.yaml"
     derived = yaml.safe_load(Path(live_path).read_text(encoding="utf-8"))
     derived_rows = {row["id"]: str(row["value"]) for row in derived["facts"]}
-    assert "caps_retired" in derived_rows
-    id_map = yaml.safe_load((REPO_ROOT / "docs/foundry/capability-id-map.yaml").read_text(encoding="utf-8"))
-    retired = {
-        row["id"]
-        for row in id_map["capabilities"]
-        if str(row.get("marker", "")).startswith("(retired ") and str(row["id"]).startswith("HERALD-CAP-")
-    }
-    assert derived_rows["caps_retired"] == str(len(retired))
+    if importlib.util.find_spec("pyforge.doctor"):  # herald's own environment has no doctor, so no ground-truth row
+        derived_rows = {fid: value for fid, value in derived_rows.items() if not fid.startswith("groundtruth_")}
+    assert derived_rows == _herald_rows_from_live_sources()
+    assert derived["tree"].removesuffix("-dirty") == _git("rev-parse", "HEAD")
     root = _tree(tmp_path)
     stale = root / "presentations/pyforge-herald/facts.yaml"
     path = derived_facts_file(root, "pyforge-herald", gate_on=True)
