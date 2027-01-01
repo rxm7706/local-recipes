@@ -7,6 +7,8 @@ baseline_revision: "b1120abb14dbbd451e3f28a8b2701a0bdaaa10b1"
 
 # 99.1 result
 
+Covers `REQ-01`, `REQ-02`, `REQ-05`, `REQ-03` and `REQ-04`.
+
 `J` is `pixi run --frozen -e pyforge-doctor python -m pytest src/shared/packages/pyforge-doctor/tests/unit/test_speed_budget_judgment.py -q -p no:cacheprovider`.
 `S` is `pixi run --frozen -e pyforge-doctor python -m pytest src/shared/packages/pyforge-doctor/tests/unit/test_check_speed_budget.py -q -p no:cacheprovider`.
 `<scratch>` is `/home/rxm7706/.cache/pyforge-preflight-tmp/w4-99-1`. The baseline is `b1120abb14dbbd451e3f28a8b2701a0bdaaa10b1`.

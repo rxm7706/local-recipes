@@ -7,6 +7,8 @@ baseline_revision: "b1120abb14dbbd451e3f28a8b2701a0bdaaa10b1"
 
 # 98.1 result
 
+Covers `REQ-01`, `REQ-02` and `REQ-03`.
+
 BUG-04 does not apply: on `b1120abb14dbbd451e3f28a8b2701a0bdaaa10b1` the steward search timed out and judged nothing.
 
 `T` is `src/shared/packages/pyforge-doctor/tests/unit/test_hygiene_definitions.py`. Each pytest command ran as `pixi run --frozen -e pyforge-doctor python -m pytest T::… -q` from this worktree. Scratch copies of the hygiene sweep sit in `/home/rxm7706/.cache/pyforge-preflight-tmp/w4-98-1/`.
