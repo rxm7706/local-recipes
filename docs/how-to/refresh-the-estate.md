@@ -11,7 +11,7 @@ sources:
   - scripts/pin_policy_check.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/policy.py
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/release-cadence.md
-verified: 2026-12-31
+verified: 2027-01-01
 ---
 
 # How to refresh the estate
@@ -179,9 +179,13 @@ and reconcile skips them. Then optional `bump-pixi-version` / `generate-bmad-sui
 the journal says those packages moved — then runs gating checks (`llms-full-check`, `bmad-estate-check`,
 `pin-policy-check`, `pixi lock --check`, …). With the flag on, `pixi-env-matrix-check` is not among
 them. It appends one **spec-surface memlog event** per governing Spec for every
-governed path that moved, on the `.memlog.md` of that Spec's initiative (the line names the Spec's
-slug; a governance Spec's line goes to the guild initiative), and runs **scoped**
-`spec_surface_check.py --write-baseline --spec …` (never a bare global stamp).
+governed path that moved. WHILE `pyforge.doctor.parallel_planning` is on and this branch
+names one Story, that line goes to `story-<slug>-bookkeeping.md` beside the Story; a reader
+of the initiative memlog merges those files with `.memlog.md`. WHILE the flag is off, or
+this branch names no unique Story, the line still appends to the initiative's `.memlog.md`
+(the line names the Spec's slug; a governance Spec's line goes to the guild initiative).
+It then runs **scoped** `spec_surface_check.py --write-baseline --spec …` (never a bare
+global stamp).
 
 The checks and the BMAD-estate catalog run in the `pyforge-guild` env as it is installed
 (`pixi run --as-is`), so install that env first. A generator that fails reds the run (exit 1) after

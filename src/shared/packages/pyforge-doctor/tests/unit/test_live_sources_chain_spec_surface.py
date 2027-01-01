@@ -415,3 +415,77 @@ def test_stamp_script_full_stamp_over_a_corrupt_baseline_refuses_and_writes_noth
     err = capsys.readouterr().err
     assert "scripts/.spec-surface-baseline.json" in err
     assert "git checkout --" in err
+
+
+def _story_bookkeeping(initiative: Path, slug: str = "alpha") -> Path:
+    tickets = initiative / "tickets" / "epic-one" / "tickets"
+    tickets.mkdir(parents=True, exist_ok=True)
+    story = tickets / f"story-{slug}.md"
+    if not story.is_file():
+        story.write_text("---\nid: 1\ntype: story\n---\n# story\n", encoding="utf-8")
+    return tickets / f"story-{slug}-bookkeeping.md"
+
+
+def test_stamp_reader_keeps_a_surface_reconcile_that_lives_only_in_a_per_story_file(
+    script: ModuleType, tmp_path: Path
+) -> None:
+    """Story 95.1 finding 2: ``_spec_lines`` and ``_unreconciled_paths`` read the
+    merged memlog, so a ``Surface reconcile`` that lives only in
+    ``story-<slug>-bookkeeping.md`` still names the drifted path."""
+    repo = tmp_path / "repo"
+    memlog = _drifted_repo(repo)
+    initiative = memlog.parent
+    bookkeeping = _story_bookkeeping(initiative)
+    line = "- (event) Surface reconcile 2026-12-31 (foo): pkg/mod.py\n"
+    bookkeeping.write_text(line, encoding="utf-8")
+    assert "Surface reconcile" not in memlog.read_text(encoding="utf-8")
+
+    named = script._spec_lines("doctor/foo")
+    assert any("pkg/mod.py" in item for item in named), named
+
+    unevaluable: dict[str, str] = {}
+    current = script._live_state(unevaluable)
+    baseline = script._read_baseline()
+    refused = script._unreconciled_paths("doctor/foo", baseline["doctor/foo"], current["doctor/foo"], frozenset())
+    assert refused == [], refused
+
+
+def test_a_scoped_stamp_writes_its_reconcile_line_to_the_per_story_file_while_parallel_planning_is_on(
+    script: ModuleType, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Story 95.1 finding 4: WHILE parallel_planning is on and narrowed_docs_checks
+    is off, the stamp's ``Surface reconcile`` follows the per-Story write."""
+    from pyforge.testing_kit.flags import flagd_tree
+
+    flags_dir = tmp_path / "flags-on"
+    flags_dir.mkdir()
+    tree = flagd_tree(
+        flags_dir,
+        {
+            "pyforge.doctor.narrowed_docs_checks": "off",
+            "pyforge.doctor.parallel_planning": "on",
+        },
+    )
+    monkeypatch.setenv("PYFORGE_FLAGS_PATH", str(tree))
+
+    repo = tmp_path / "repo"
+    memlog = _drifted_repo(repo)
+    initiative = memlog.parent
+    tickets = initiative / "tickets" / "epic-one" / "tickets"
+    tickets.mkdir(parents=True, exist_ok=True)
+    story = tickets / "story-alpha.md"
+    story.write_text("---\nid: 1\ntype: story\n---\n# alpha\n", encoding="utf-8")
+    result = tickets / "story-alpha-result.md"
+    result.write_text("---\nstatus: in-progress\n---\n", encoding="utf-8")
+    _add_commit(repo, "story in progress")
+    result.write_text("---\nstatus: built\n---\n", encoding="utf-8")
+    before = memlog.read_text(encoding="utf-8")
+
+    assert _run(script, monkeypatch, "--write-baseline", "--spec", "doctor/foo", "--accept", "pkg/mod.py") == 0
+
+    bookkeeping = tickets / "story-alpha-bookkeeping.md"
+    assert bookkeeping.is_file(), "stamp bookkeeping never reached the per-Story file"
+    written = bookkeeping.read_text(encoding="utf-8")
+    assert "Surface reconcile" in written
+    assert "pkg/mod.py" in written
+    assert memlog.read_text(encoding="utf-8") == before

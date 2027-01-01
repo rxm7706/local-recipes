@@ -165,3 +165,110 @@ def test_a_decision_write_stays_on_the_shared_memlog(tmp_path: Path, monkeypatch
     assert written == memlog
     assert "mint a capability" in memlog.read_text(encoding="utf-8")
     assert not bookkeeping_path(story).exists()
+
+
+def _cli_env() -> dict[str, str]:
+    return {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+
+
+def _cli_append(
+    repo: Path,
+    memlog: Path,
+    text: str,
+    *,
+    story: str | None = None,
+) -> subprocess.CompletedProcess[str]:
+    argv = [
+        sys.executable,
+        str(_repo_root() / "scripts" / "memlog.py"),
+        "append",
+        "--path",
+        str(memlog),
+        "--type",
+        "event",
+        "--text",
+        text,
+    ]
+    if story is not None:
+        argv.extend(["--story", story])
+    return subprocess.run(argv, cwd=repo, capture_output=True, text=True, env=_cli_env(), check=False)
+
+
+def test_cli_append_with_story_writes_the_flag_off_shared_memlog_once(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Finding 1: the how-to command passes ``--story``. WHILE the flag is off that
+    CLI path must append the shared memlog once, not twice."""
+    _flag(tmp_path, monkeypatch, on=False)
+    repo = tmp_path / "repo"
+    _init_repo(repo)
+    memlog, story, _ = _story_tree(repo / "initiative")
+    done = _cli_append(repo, memlog, _RECONCILE_A, story=story.name.removesuffix(".md"))
+    assert done.returncode == 0, done.stdout + done.stderr
+    text = memlog.read_text(encoding="utf-8")
+    assert text.count(_RECONCILE_A) == 1, text
+    assert not bookkeeping_path(story).exists()
+
+
+def test_cli_append_with_story_writes_a_per_story_file_while_the_flag_is_on(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _flag(tmp_path, monkeypatch, on=True)
+    repo = tmp_path / "repo"
+    _init_repo(repo)
+    memlog, story, _ = _story_tree(repo / "initiative")
+    before = memlog.read_text(encoding="utf-8")
+    done = _cli_append(repo, memlog, _RECONCILE_A, story="story-alpha")
+    assert done.returncode == 0, done.stdout + done.stderr
+    per_story = bookkeeping_path(story)
+    assert per_story.is_file()
+    assert _RECONCILE_A in per_story.read_text(encoding="utf-8")
+    assert memlog.read_text(encoding="utf-8") == before
+
+
+def test_cli_two_branches_without_story_merge_when_only_the_result_files_changed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Finding 3: sessions and station tools append without ``--story``, and a
+    Story ticket often does not change. Two such branches must still merge."""
+    _flag(tmp_path, monkeypatch, on=True)
+    repo = tmp_path / "repo"
+    _init_repo(repo)
+    init = repo / "initiative"
+    memlog, story_a, story_b = _story_tree(init)
+    story_b.write_text("---\nid: 2\ntype: story\n---\n# beta\n", encoding="utf-8")
+    result_a = story_a.with_name("story-alpha-result.md")
+    result_b = story_b.with_name("story-beta-result.md")
+    result_a.write_text("---\nstatus: in-progress\n---\n", encoding="utf-8")
+    result_b.write_text("---\nstatus: in-progress\n---\n", encoding="utf-8")
+    assert _git(repo, "add", "-A").returncode == 0
+    committed = _git(repo, "commit", "-q", "-m", "base")
+    assert committed.returncode == 0, committed.stderr
+    assert _git(repo, "update-ref", "refs/remotes/origin/main", "HEAD").returncode == 0
+
+    assert _git(repo, "checkout", "-q", "-b", "branch-a").returncode == 0
+    result_a.write_text("---\nstatus: built\n---\n", encoding="utf-8")
+    done_a = _cli_append(repo, memlog, _RECONCILE_A)
+    assert done_a.returncode == 0, done_a.stdout + done_a.stderr
+    assert _RECONCILE_A not in memlog.read_text(encoding="utf-8")
+    assert _RECONCILE_A in bookkeeping_path(story_a).read_text(encoding="utf-8")
+    assert _git(repo, "add", "-A").returncode == 0
+    assert _git(repo, "commit", "-q", "-m", "bookkeeping a").returncode == 0
+
+    assert _git(repo, "checkout", "-q", "main").returncode == 0
+    assert _git(repo, "checkout", "-q", "-b", "branch-b").returncode == 0
+    result_b.write_text("---\nstatus: built\n---\n", encoding="utf-8")
+    done_b = _cli_append(repo, memlog, _RECONCILE_B)
+    assert done_b.returncode == 0, done_b.stdout + done_b.stderr
+    assert _RECONCILE_B not in memlog.read_text(encoding="utf-8")
+    assert _RECONCILE_B in bookkeeping_path(story_b).read_text(encoding="utf-8")
+    assert _git(repo, "add", "-A").returncode == 0
+    assert _git(repo, "commit", "-q", "-m", "bookkeeping b").returncode == 0
+
+    merged = _git(repo, "merge", "--no-edit", "branch-a")
+    assert merged.returncode == 0, merged.stdout + merged.stderr
+    assert "CONFLICT" not in (merged.stdout + merged.stderr)
+    text = read_memlog(memlog)
+    assert _RECONCILE_A in text
+    assert _RECONCILE_B in text
+    assert memlog.read_text(encoding="utf-8") == _MEMLOG

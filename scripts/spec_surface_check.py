@@ -97,12 +97,14 @@ from __future__ import annotations
 
 import argparse
 import fcntl
+import importlib.util
 import json
 import os
 import sys
 from contextlib import contextmanager
 from datetime import date
 from pathlib import Path
+from types import ModuleType
 
 # Explicit opt-out: this file still matches detectors.py's `*_check.py` glob
 # by name (kept for doc/CLI continuity), but Story 6.9 reduced it to a
@@ -280,11 +282,17 @@ class StampRefused(Exception):
 
 def _spec_lines(name: str) -> tuple[str, ...]:
     """The `Surface reconcile` lines of Spec NAME (`<initiative>/<slug>`) on its initiative's memlog -- what
-    `gather_spec_surface` tests a path's mention against; an absent or unreadable memlog has none."""
+    `gather_spec_surface` tests a path's mention against; an absent or unreadable memlog has none.
+
+    Story 95.1: a reader of a memlog merges every per-Story bookkeeping file with that memlog, so a
+    `Surface reconcile` that lives only in ``story-<slug>-bookkeeping.md`` still names its path."""
     initiative, _, slug = name.partition("/")
     try:
-        text = store.initiative_memlog(REPO_ROOT, initiative).read_text(encoding="utf-8", errors="replace")
-    except (OSError, ValueError, store.StoreUnavailable):
+        memlog = store.initiative_memlog(REPO_ROOT, initiative)
+        from pyforge.doctor.memlog_bookkeeping import read_memlog
+
+        text = read_memlog(memlog)
+    except (OSError, ValueError, ImportError, store.StoreUnavailable):
         return ()
     return chain.reconcile_lines(text, initiative, slug)
 
@@ -321,21 +329,67 @@ def _usable(entry: object) -> bool:
     return isinstance(entry, dict) and isinstance(entry.get("memlog"), str)
 
 
+def _load_memlog_script() -> ModuleType | None:
+    """The checkout's ``scripts/memlog.py``, or ``None`` when it cannot be loaded."""
+    path = Path(__file__).resolve().parent / "memlog.py"
+    if not path.is_file():
+        return None
+    spec = importlib.util.spec_from_file_location("_spec_surface_memlog", path)
+    if spec is None or spec.loader is None:
+        return None
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+def _stamp_write_target(memlog: Path) -> Path:
+    """Where a stamp's ``Surface reconcile`` line lands: the per-Story file while parallel planning is on
+    and this branch names one Story, else the shared memlog."""
+    try:
+        from pyforge.doctor.memlog_bookkeeping import bookkeeping_path
+        from pyforge.doctor.parallel_planning import parallel_planning_enabled
+    except ImportError:
+        return memlog
+    if not parallel_planning_enabled():
+        return memlog
+    script = _load_memlog_script()
+    if script is None:
+        return memlog
+    story = script._changed_story_file(memlog)
+    if story is None:
+        return memlog
+    return bookkeeping_path(story)
+
+
+def _append_one_line(path: Path, line: str) -> None:
+    prior = path.read_bytes() if path.exists() else b""
+    gap = "" if not prior or prior.endswith(b"\n") else "\n"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as fh:
+        fh.write(gap + line + "\n")
+
+
 def _append_lines(lines: dict[Path, list[str]]) -> dict[Path, bytes | None]:
-    """Append each memlog's lines, and return what each memlog held before (`None`: it was absent), for
-    `_restore`. On a write that fails, restore those already written and raise `StampAborted`: nothing is written."""
+    """Append each memlog's lines, and return what each written file held before (`None`: it was absent), for
+    `_restore`. On a write that fails, restore those already written and raise `StampAborted`: nothing is written.
+
+    Story 95.1: WHILE ``pyforge.doctor.parallel_planning`` is on, the line goes to the Story's bookkeeping file
+    when this branch names one Story, the same write other bookkeeping uses."""
     before: dict[Path, bytes | None] = {}
+    written = Path()
     try:
         for memlog, new in lines.items():
-            before[memlog] = memlog.read_bytes() if memlog.exists() else None
-            prior = before[memlog] or b""
-            gap = "" if not prior or prior.endswith(b"\n") else "\n"
-            with memlog.open("a", encoding="utf-8") as fh:
-                fh.write(gap + "".join(f"{line}\n" for line in new))
+            target = _stamp_write_target(memlog)
+            for line in new:
+                written = target
+                if written not in before:
+                    before[written] = written.read_bytes() if written.exists() else None
+                _append_one_line(written, line)
     except OSError as exc:
         _restore(before)
         raise StampAborted(
-            f"refusing to stamp: {memlog} cannot be written ({exc.__class__.__name__}: {exc}), so the "
+            f"refusing to stamp: {written} cannot be written ({exc.__class__.__name__}: {exc}), so the "
             f"`{chain.SURFACE_RECONCILE}` line the stamp records first cannot be appended.\n"
             f"memlogs and baseline untouched"
         ) from exc

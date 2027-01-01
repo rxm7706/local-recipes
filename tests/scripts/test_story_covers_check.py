@@ -111,3 +111,19 @@ def test_a_tree_with_no_store_cannot_be_judged(tmp_path: Path) -> None:
     assert "cannot judge" in out
 
 
+def test_a_per_story_bookkeeping_file_is_not_a_story_ticket(tmp_path: Path) -> None:
+    """Story 95.1: ``story-<slug>-bookkeeping.md`` sits beside the Story and has
+    no frontmatter. The cover check must skip it the way it skips a plan or result."""
+    tree(tmp_path, story_covers='"DOCTOR-CAP-1"', epic_covers='"DOCTOR-CAP-1"')
+    write(
+        tmp_path,
+        "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor"
+        "/tickets/epic-a/tickets/story-s-bookkeeping.md",
+        "- (event) Surface reconcile 2027-01-01 (pyforge-doctor): pkg/a.py\n",
+    )
+    code, out = run(tmp_path)
+    assert code == 0, out
+    assert "story-covers-check: ok" in out
+    assert "cannot judge" not in out
+
+

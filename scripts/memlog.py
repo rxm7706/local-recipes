@@ -179,18 +179,45 @@ def _append_per_story(path: Path, entry: str) -> None:
     write_atomic(path, body.rstrip("\n") + "\n")
 
 
+def _git_root(start: Path) -> Path | None:
+    """The git checkout that holds ``start``, or None."""
+    for parent in (start, *start.parents):
+        if (parent / ".git").exists():
+            return parent
+    return None
+
+
+def _story_ticket_name(filename: str) -> str | None:
+    """``story-<slug>.md`` for a Story ticket, plan, result or bookkeeping file."""
+    if not filename.startswith("story-") or not filename.endswith(".md"):
+        return None
+    for suffix in ("-result.md", "-plan.md", "-bookkeeping.md"):
+        if filename.endswith(suffix):
+            return filename[: -len(suffix)] + ".md"
+    return filename
+
+
 def _changed_story_file(memlog: Path) -> Path | None:
-    """The unique Story ticket this branch changed, or None when the set is empty or not unique."""
+    """The unique Story this branch changed, or None when the set is empty or not unique.
+
+    A Story ticket often stays still while its plan or result moves, so a
+    changed ``story-<slug>-plan.md`` or ``story-<slug>-result.md`` names the
+    same Story as the ticket itself.
+    """
     initiative = memlog.parent
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     names: list[str] = []
+    root = _git_root(initiative)
+    run_kw: dict = {"capture_output": True, "text": True, "env": env, "check": False}
+    if root is not None:
+        run_kw["cwd"] = root
     for args in (
         ["git", "diff", "--name-only", "origin/main"],
         ["git", "diff", "--name-only", "HEAD"],
         ["git", "ls-files", "--others", "--exclude-standard"],
     ):
         try:
-            proc = subprocess.run(args, capture_output=True, text=True, env=env, check=False)
+            proc = subprocess.run(args, **run_kw)
         except OSError:
             continue
         if proc.returncode == 0:
@@ -198,11 +225,11 @@ def _changed_story_file(memlog: Path) -> Path | None:
     found: list[Path] = []
     for name in names:
         path = Path(name)
-        if path.name.startswith("story-") and path.name.endswith(".md") and path.parent.name == "tickets":
-            if path.name.endswith(("-result.md", "-plan.md", "-bookkeeping.md")):
-                continue
-            under = [p for p in initiative.glob(f"tickets/epic-*/tickets/{path.name}") if p.is_file()]
-            found.extend(under)
+        ticket = _story_ticket_name(path.name)
+        if ticket is None or path.parent.name != "tickets":
+            continue
+        under = [p for p in initiative.glob(f"tickets/epic-*/tickets/{ticket}") if p.is_file()]
+        found.extend(under)
     unique = tuple(dict.fromkeys(found))
     if len(unique) == 1:
         return unique[0]
@@ -268,8 +295,6 @@ def _maybe_per_story_bookkeeping(path: Path, text: str, entry_type: str | None, 
     if story_file is None:
         return False
     written = write_bookkeeping(path, story_file, text, entry_type=entry_type, by=by)
-    if written == path:
-        return False
     print(json.dumps({"ok": True, "memlog": str(written), "entries": 1}))
     return True
 

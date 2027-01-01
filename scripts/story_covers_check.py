@@ -89,7 +89,7 @@ def story_covers(epic_dir: Path, entry: dict) -> set[str]:
     want = str(entry.get("id"))
     if tickets.is_dir():
         for path in sorted(tickets.glob("story-*.md")):
-            if path.name.endswith("-plan.md") or path.name.endswith("-result.md"):
+            if path.name.endswith(("-plan.md", "-result.md", "-bookkeeping.md")):
                 continue
             found = STORY_ID.search(frontmatter(path))
             if found and found.group(1).strip("\"'") == want:
