@@ -2809,6 +2809,16 @@ def test_a_malformed_overlay_document_is_exit_2_and_names_the_input(
 # --- the live tree: what holds whatever stories it carries ---------------------------------------
 
 
+def test_the_live_flag_gate_does_not_judge_a_per_story_bookkeeping_file():
+    """Story 95.1: a tracked ``story-<slug>-bookkeeping.md`` has no frontmatter
+    and is no story spec. The gate must leave it out of its subjects."""
+    rel = (
+        "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/"
+        "epic-parallel-planning-keeps-records-and-ids-apart/tickets/"
+        "story-bookkeeping-memlog-entries-go-to-per-story-files-bookkeeping.md"
+    )
+    assert (REPO_ROOT / rel).is_file(), rel
+    assert rel not in flag_gate_check.story_specs(REPO_ROOT)
 
 
 # --- one declared source, outside every station --------------------------------------------------

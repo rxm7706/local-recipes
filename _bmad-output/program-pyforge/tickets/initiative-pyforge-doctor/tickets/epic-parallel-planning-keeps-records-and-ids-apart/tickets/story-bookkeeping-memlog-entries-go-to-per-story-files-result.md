@@ -36,6 +36,7 @@ Ruling: CLI resolution names a Story from a unique changed ticket, plan, result 
 | Stamp write | `scripts/spec_surface_check.py:346-397` | `test_live_sources_chain_spec_surface.py:453` | Red: exit 1, stamp bookkeeping never reached the per-Story file. Green: exit 0 |
 | Must not change `_bmad/method/scripts/tickets.py` | no edit | `git diff --name-only -- _bmad/method/scripts/tickets.py` | empty; blob `e9a7f0325a97c1d3b21ebd71df13723ce07db685` matches `origin/main` |
 | Cover check | `scripts/story_covers_check.py:92` skips `story-<slug>-bookkeeping.md` | `tests/scripts/test_story_covers_check.py` `test_a_per_story_bookkeeping_file_is_not_a_story_ticket` | Red: exit 1, cannot judge, no frontmatter. Green: exit 0 |
+| Ticket files | `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/store.py:608-621` leaves `story-<slug>-bookkeeping.md` out of `ticket_files` | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_store.py:306`; `tests/scripts/test_flag_gate_check.py:2812` | Red: exit 1, the bookkeeping file was listed and judged. Green: exit 0 |
 
 ### Red runs (send-back)
 

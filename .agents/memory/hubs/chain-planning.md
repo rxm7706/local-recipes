@@ -60,3 +60,4 @@ Read when: writing a memlog line, changing an initiative ticket's requirement li
 - [while-pyforge-doctor-parallel-planning-is-off-and-story-or-u](../feedback/while-pyforge-doctor-parallel-planning-is-off-and-story-or-u.md) — CLI memlog append stops after write_bookkeeping, including the flag-off shared write
 - [scripts-memlog-py-append-without-story-still-lands-bookkeepi](../feedback/scripts-memlog-py-append-without-story-still-lands-bookkeepi.md) — CLI Story resolution treats a unique changed plan or result as that Story
 - [a-per-story-bookkeeping-file-is-story-slug-bookkeeping-md-be](../feedback/a-per-story-bookkeeping-file-is-story-slug-bookkeeping-md-be.md) — story_covers_check skips story-<slug>-bookkeeping.md beside a Story ticket
+- [store-ticket-files-lists-plans-and-story-files-a-tracked-sto](../feedback/store-ticket-files-lists-plans-and-story-files-a-tracked-sto.md) — store.ticket_files leaves story-<slug>-bookkeeping.md out of the ticket listing

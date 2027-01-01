@@ -607,14 +607,17 @@ def unlisted_epic_folders(repo_root: Path, initiative: str) -> tuple[Path, ...]:
 
 def ticket_files(repo_root: Path, initiative: str) -> tuple[Path, ...]:
     """Every Markdown file in the ``tickets/`` folder of each of ``initiative``'s listed epics, the plans and the story
-    files, sorted (doctor Story 83.6). No file is read, so one whose frontmatter cannot be read hides none of its
-    neighbours: a source that judges each file on its own reads each itself. Raises ``StoreUnavailable`` as ``epics``
-    does; an epic with no ``tickets/`` folder has none."""
+    files, sorted (doctor Story 83.6). A ``story-<slug>-bookkeeping.md`` is neither, and is left out (Story 95.1).
+    No file is read, so one whose frontmatter cannot be read hides none of its neighbours: a source that judges each
+    file on its own reads each itself. Raises ``StoreUnavailable`` as ``epics`` does; an epic with no ``tickets/``
+    folder has none."""
     out: list[Path] = []
     for epic in epics(repo_root, initiative):
         directory = epic.folder / _TICKETS
         if directory.is_dir():
-            out.extend(path for path in directory.glob("*.md") if path.is_file())
+            out.extend(
+                path for path in directory.glob("*.md") if path.is_file() and not path.name.endswith("-bookkeeping.md")
+            )
     return tuple(sorted(out))
 
 

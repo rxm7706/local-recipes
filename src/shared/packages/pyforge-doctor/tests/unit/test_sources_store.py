@@ -303,6 +303,18 @@ def test_ticket_files_lists_every_plan_and_story_file_of_each_epic(program: Path
     assert store.ticket_files(program, "guild") == ()
 
 
+def test_ticket_files_skips_a_per_story_bookkeeping_file(program: Path) -> None:
+    """Story 95.1: ``story-<slug>-bookkeeping.md`` sits beside the Story and is
+    not a plan or a story file. Listing it as a ticket file would make the flag
+    gate judge a file with no frontmatter."""
+    first_epic, _ = store.epics(program, "doctor")
+    bookkeeping = first_epic.folder / "tickets" / "story-a-story-that-is-done-bookkeeping.md"
+    bookkeeping.write_text("- (event) Surface reconcile 2027-01-01 (pyforge-doctor): pkg/a.py\n", encoding="utf-8")
+    files = store.ticket_files(program, "doctor")
+    assert bookkeeping not in files
+    assert len(files) == 6
+
+
 def test_ticket_files_reads_no_file_so_one_that_cannot_be_read_hides_no_neighbour(program: Path) -> None:
     (done, *_) = store.entries(program, "doctor")
     assert done.plan is not None
