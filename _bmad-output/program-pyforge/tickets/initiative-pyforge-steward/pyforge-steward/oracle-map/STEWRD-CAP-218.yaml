@@ -31,9 +31,11 @@ tests:
 - unit/test_pre_push_gate.py
 - unit/test_preflight_lane_cache.py
 - unit/test_lane_cache_flag.py
+- unit/test_lane_cache_producers_flag.py
 notes: 'Stories 241.1 to 241.4: each of the six path-filtered workflows reports one
   summary check, prove-rows runs in CI behind its flag, the Detectors sweep is blocking
   behind its flag, and the pre-push hook honors PYFORGE_PREFLIGHT. Story 248.1: after
   a red run on an unchanged tree, rerun only the lanes that were not green, behind
-  pyforge.steward.lane_cache.'
+  pyforge.steward.lane_cache; with pyforge.steward.lane_cache_producers on, also rerun
+  each green selected producer a not-green selected lane depends on.'
 id: STEWRD-CAP-218

@@ -2129,6 +2129,21 @@
         "on_everywhere": "2027-01-01",
         "cleanup_by": "permanent"
       }
+    },
+    "pyforge.steward.lane_cache_producers": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "steward",
+        "story": "248-1-preflight-reuses-each-lane-by-its-inputs",
+        "created": "2027-01-01",
+        "on_everywhere": "",
+        "cleanup_by": "permanent"
+      }
     }
   }
 }

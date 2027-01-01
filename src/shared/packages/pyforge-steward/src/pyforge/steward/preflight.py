@@ -81,6 +81,11 @@ CRITICAL_PATH_FLAG_KEY = "pyforge.steward.preflight_critical_path"
 #: Story 248.1 (STEWRD-CAP-218): ON, a repeated red run on an unchanged tree reruns only the lanes that
 #: were not green. OFF, every selected lane runs. Permanent; fallback is every selected lane.
 LANE_CACHE_FLAG_KEY = "pyforge.steward.lane_cache"
+#: Story 248.1 (STEWRD-CAP-218): ON (with the lane cache on), a repeated red run also reruns each green
+#: selected producer a not-green selected lane depends on, walking the lane graph's depends-on edges
+#: (producers of producers that themselves rerun included). OFF (the shipped default), a green producer is
+#: skipped like any other green lane. Permanent; fallback is to skip a green producer.
+LANE_CACHE_PRODUCERS_FLAG_KEY = "pyforge.steward.lane_cache_producers"
 #: Story 248.1 (F4): the lane whose report the preflight receipt reads by run id. It is never lane-cached, so its
 #: report always lives under the run that executed it (``preflight_receipt._prove_rows_counts``).
 PROVE_ROWS_TASK = "preflight-prove-rows"
@@ -748,6 +753,7 @@ def cached_ok_lanes(
     *,
     stands_for: Mapping[LaneKey, LaneKey] | None = None,
     now: datetime | None = None,
+    rerun_producers: bool = False,
 ) -> tuple[dict[str, Any] | None, dict[LaneKey, LaneResult]]:
     """Green lanes a repeated red run may skip, from the newest *judged* run of this state (Story 248.1).
 
@@ -760,6 +766,10 @@ def cached_ok_lanes(
     under the run that executed it (F4). A lane whose own last status was not ``ok`` is never skipped. A green last
     run is left to :func:`reusable_run`. When every selected lane would be skipped, nothing is skipped: a non-ok
     run is never treated as a whole-run reuse.
+
+    ``rerun_producers`` is ``pyforge.steward.lane_cache_producers``: on, each green selected producer a rerunning
+    selected lane depends on is pulled back into the run (:func:`_drop_reran_producers`), so a consumer never reads a
+    skipped producer's stale output; off (the shipped default), a green producer is skipped like any other green lane.
     """
     empty: dict[LaneKey, LaneResult] = {}
     if state is None or not state.clean or not journal_path.is_file():
@@ -837,7 +847,34 @@ def cached_ok_lanes(
         )
     if not keep or len(keep) == len(lanes):
         return None, empty
+    if rerun_producers:
+        keep = _drop_reran_producers(lanes, keep)
+        if not keep:
+            return None, empty
     return found, keep
+
+
+def _drop_reran_producers(lanes: Sequence[Lane], keep: dict[LaneKey, LaneResult]) -> dict[LaneKey, LaneResult]:
+    """``keep`` without each green selected producer a rerunning selected lane depends on (Story 248.1).
+
+    With ``pyforge.steward.lane_cache_producers`` on, a lane that reruns (a selected lane not in ``keep``) pulls each
+    green producer it depends on back into the run, walking the preflight lane graph's depends-on edges so a producer
+    of a producer that itself reruns reruns too. ``keep`` holds only selected green lanes, so a depends-on edge to a
+    lane this run did not select is never in it and that producer stays out of the run. The walk traverses only
+    selected lanes and pulls each producer in at most once, so it terminates even on a cyclic graph.
+    """
+    lanes_by_key = {_lane_key(lane): lane for lane in lanes}
+    skipped = dict(keep)
+    worklist = [key for key in lanes_by_key if key not in skipped]  # the selected lanes that already rerun
+    while worklist:
+        lane = lanes_by_key.get(worklist.pop())
+        if lane is None:
+            continue
+        for dep_key in lane.depends_on:
+            if dep_key in skipped:  # a green selected producer the cache would otherwise skip
+                del skipped[dep_key]
+                worklist.append(dep_key)
+    return skipped
 
 
 def _differing_inputs(earlier: object, now_inputs: Mapping[str, str]) -> dict[str, dict[str, str]] | None:
@@ -935,6 +972,19 @@ def lane_cache_enabled() -> bool:
     """
     try:
         return read_boolean(LANE_CACHE_FLAG_KEY, default=False)
+    except FlagConfigError:
+        return False
+
+
+def lane_cache_producers_enabled() -> bool:
+    """True when ``pyforge.steward.lane_cache_producers`` is on (Story 248.1).
+
+    Shipped off, so the default retry keeps the ticket's speed: this reads ``default=False``, and a missing,
+    unreadable or malformed tree, a missing key, or an unknown environment or overlay (:class:`FlagConfigError`) all
+    read OFF. The fallback is to skip a green producer as any other green lane.
+    """
+    try:
+        return read_boolean(LANE_CACHE_PRODUCERS_FLAG_KEY, default=False)
     except FlagConfigError:
         return False
 
@@ -2473,7 +2523,11 @@ def run_preflight(
             _lane_key(lane): (FAST_CORE_REPLACES, lane.environment) for lane in (cut.fast_core if cut else ())
         }
         cached_from, cached_results = cached_ok_lanes(
-            repo_root / JOURNAL_RELATIVE, state_at_start, lanes, stands_for=stands_for_cache
+            repo_root / JOURNAL_RELATIVE,
+            state_at_start,
+            lanes,
+            stands_for=stands_for_cache,
+            rerun_producers=lane_cache_producers_enabled(),
         )
         if cached_results and cached_from is not None:
             skipped = ", ".join(sorted(lane_label(task, env) for task, env in cached_results))
