@@ -13911,23 +13911,23 @@ Any harness reads this card. Commands are pixi, git, and `gh`. A harness-specifi
 
 ### Board and PR description standard
 
-The reviewed body is PR #99, https://github.com/rxm7706/local-recipes/pull/99. It keeps the PR #77 five-part core and adds Saved records, Operator rulings, Capability ledger, and How to resume. Every later effort PR uses that nine-section order, updated to the live plan:
+The reviewed body is PR #99, https://github.com/rxm7706/local-recipes/pull/99. It keeps the PR #77 five-part core and adds Saved records, Operator rulings, Capability ledger, and How to resume. PR #99 also carried pause headings `Where we paused` and `How to resume after the pause`. Every later effort PR uses the live nine-section order, updated to the live plan:
 
-1. Summary of this PR
-2. Full plan by waves, with the revised tables
-3. How the work is coordinated, including this card
-4. Board checkpoint: Done / Running / Next / Blocked / Open PRs
-5. Test plan
-6. Saved records
-7. Operator rulings
-8. Capability ledger
-9. How to resume
+1. Summary
+2. Saved records a new session must read
+3. Operator rulings that still bind
+4. Capability ledger at this checkpoint
+5. The full plan by waves
+6. How the work is coordinated
+7. How to resume
+8. Board checkpoint
+9. Test plan
 
 The PR title follows the landed titles of this effort. It names the station, the Story id, and what the change does. Examples: `steward Story 117.59 — a performance kit measures the preflight on each machine` (PR #100); `scribe Stories 72.1 and 72.2 — instructions and team memory match the CI merge gate` (PR #96); `Mark landed Stories 72.1, 72.2 and 96.4 done` (PR #97); `Wave 3 closeout: done marks, capability ships, operating card, 248.1 on Wave 4` (PR #99); `doctor Story 94.1 — the spec-surface stamp is removed` (PR #104); `Mark landed Stories 246.4, 44.13, 98.1, 87.25, 117.61 and 99.1 done` (PR #103 after retitle).
 
 A combined PR of more than one station names each station and Story id. A done-mark PR names the Story ids. A planning or closeout PR names the work it records.
 
-The operator said on 2026-12-31: "bodies of Wave 4 PRs look good; titles do not match prior titles; update the card if needed on the current or next PR."
+The operator said on 2026-12-31: "the Body looks good on these PRs but the title isnt - the title dont - see the prior titles - update the orchestrator operator card if needed as part of the current PR or next PR"
 
 The lead reports the board after each landing or blocker. A later session reuses this card from the Dream and from the PR body. It does not reconstruct the rules from chat memory.
 
