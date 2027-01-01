@@ -1,0 +1,32 @@
+[[entry]]
+id = 1
+type = "bug"
+title = "the full conda-forge.yml reference names no key of the bot block"
+description = "The generated page says it mirrors every key. Its `bot` section holds a file name and no key, and its `linter` section does not show the names `linter.skip` takes."
+verify = "the page lists each key of the bot schema and each lint message with its code and whether it can be skipped; a test fails when a bot key is missing"
+covers = ["MASON-CAP-26"]
+after = []
+hitl = false
+risk = "low"
+
+[[entry]]
+id = 2
+type = "bug"
+title = "a generated conda-forge.yml cross-builds ARM where conda-forge has runners"
+description = "The file the skill writes for a compiled recipe cross-builds `linux_aarch64` and `osx_arm64`. conda-forge's reviewers ask for its native runners there."
+verify = "the renderer writes `provider: default` for both platforms and no `build_platform` for them; the pinned conda-smithy renders both legs on ARM runners; the skill's pages say the same"
+covers = ["MASON-CAP-26"]
+after = []
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 3
+type = "story"
+title = "the BMAD recipes match conda-forge"
+description = "Each BMAD recipe is at its feedstock's version, or at upstream's latest where it has no feedstock, and each has a `conda-forge.yml` a feedstock could start from."
+verify = "the two recipes behind conda-forge build and pass their tests on linux-64 at the feedstock's version; the pinned conda-smithy lints each changed recipe; a recipe whose source is gone names that as its blocker"
+covers = ["MASON-CAP-18"]
+after = [2]
+hitl = false
+risk = "medium"

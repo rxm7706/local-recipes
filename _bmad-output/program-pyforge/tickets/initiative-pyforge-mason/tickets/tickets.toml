@@ -383,3 +383,11 @@ title = "Mason drops its finished CFE history checks (MASON-CAP-39)"
 description = "Mason's seam with conda-forge-expert is held by its live tests alone."
 covers = ["MASON-CAP-39"]
 after = []
+
+[[epic]]
+id = 55
+slug = "epic-the-conda-forge-yml-guidance-and-the-bmad-recipe"
+title = "The conda-forge.yml guidance and the BMAD recipes match conda-forge (MASON-CAP-18, MASON-CAP-26)"
+description = "The skill's conda-forge.yml pages and generator say what conda-forge asks for, and each BMAD recipe builds at conda-forge's version or the latest one."
+covers = ["MASON-CAP-18", "MASON-CAP-26"]
+after = []

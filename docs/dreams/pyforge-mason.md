@@ -2079,3 +2079,37 @@ So:
 - **The operator's 2026-12-29 answer still holds:** remove only MASON-REQ-45 from MASON-CAP-7, and keep mason's seam tests.
 
 Owner `spec-pyforge-mason` (MASON-CAP-39; Epic 54).
+
+## 2027-01-01 — The conda-forge.yml guidance says what conda-forge's reviewers ask for, and the BMAD recipes match conda-forge
+
+The Test Architect feedstock went to 5.0.0 that day, and its `conda-forge.yml` was worked out with the operator. Three
+things came out of it. The operator said: "we need to add this to CFE / our repo in local-recipes -- so that our skill and
+LLMs know best practices", then "keep both, extend the generator for bot and linter", and "use this PR to also update all
+bmad related local-recipes to either match conda-forge or be the latest version available -- where needed you should also
+fix the local-recipes conda-forge.yml for bmad recipes".
+
+What was read on 2027-01-01:
+
+- The skill has two `conda-forge.yml` pages: a curated one for judgement and a generated one that says it mirrors every
+  key. The generated page names no key of the `bot` block, because the schema points at a second file there. Its `linter`
+  section does not show the names `linter.skip` takes; they sit in a definition far below.
+- The file the skill writes for a compiled recipe cross-builds `linux_aarch64` and `osx_arm64`. A conda-forge core member
+  refused that on the staged-recipes pull request of `skillsctl` (number 36449, 2026-12-30): "We don't want to
+  cross-compile, but use the native runners", with `provider` set to `default` for both.
+- Two BMAD recipes were behind conda-forge: `bmad-method-test-architecture-enterprise` (4.10.3, conda-forge 5.0.0) and
+  `bmad-module-skill-forge` (14.2.0, conda-forge 14.6.4). Most of the others had a `conda-forge.yml` with no build tool in
+  it. The repositories five of them build from answer 404.
+
+So:
+
+- **The generated page is complete.** It lists the keys of the `bot` block and the lint messages `linter.skip` takes, each
+  read from its upstream file, never typed by hand. Both pages stay.
+- **A generated `conda-forge.yml` asks for native ARM runners.** Cross-building stays the way for a platform conda-forge has
+  no runner for, `linux_ppc64le` among them.
+- **Each BMAD recipe matches conda-forge where a feedstock exists, and the latest upstream version where none does.** A
+  recipe whose source is gone says so and is not moved.
+
+Not this entry's: the versions of the BMAD skills the estate installs (`docs/governance/bmad-module-set.toml`), which are
+steward's, and any change to a feedstock.
+
+Owner `spec-pyforge-mason` (MASON-CAP-18, MASON-CAP-26; Epic 55).
