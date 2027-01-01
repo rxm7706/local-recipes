@@ -57,8 +57,9 @@ about:
         bmad-sample-data list sample-initiatives
         bmad-sample-data copy sample-initiatives/initiative-clean-field-ops
 
-    The last one puts a planning tree with five tickets into `_bmad-output/`,
-    ready for `bmad-loop run --dry-run` or for an agent to work on.
+    The last one puts a planning tree with five tickets into `_bmad-output/`, and
+    says which two settings make BMad and `bmad-loop` work on it. That needs the
+    newest `bmad-loop` (`bmad-loop-install`): release 0.13.2 reads no BMad v7 tickets.
 
 extra:
   recipe-maintainers:
@@ -78,7 +79,7 @@ extra:
   cfe-source-kind: github-commit
   cfe-noarch: generic
   cfe-pip-check: "false:not-a-python-package"
-  cfe-on-conda-forge-status: not-submitted
+  cfe-on-conda-forge-status: local-channel-only
   cfe-forge-recipe-updates-needed: none
   cfe-forge-blocker-list: []
   cfe-last-checked: "2027-01-01T19:00:00Z"
@@ -89,6 +90,7 @@ extra:
 ####
 # CFE comments
 # Header:
+#    # 2027-01-01, operator: this recipe stays local. Nothing of it goes to conda-forge or upstream.
 #    # 2027-01-01 (mason Story 56.2): new. `recipes/bmad-suite/documented_install.py` uses its clean initiative to test
 #    # the bmad-loop program on a real BMad v7 ticket tree.
 ####

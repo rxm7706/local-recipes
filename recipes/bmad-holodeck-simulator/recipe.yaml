@@ -35,10 +35,13 @@ tests:
   - script:
       env:
         SKILL_SCRIPT: holodeck-simulator/scripts/milo.py
+        EXPECTED_SKILLS: "holodeck-simulator:1"
       content:
+        - node test_install.mjs bmad-holodeck-simulator-install "bmad-code-org/bmad-holodeck-simulator/skills#${{ commit }}"
         - node test_skills.mjs bmad-holodeck-simulator-install
     files:
       recipe:
+        - test_install.mjs
         - test_skills.mjs
   - package_contents:
       files:
@@ -49,8 +52,8 @@ about:
   homepage: https://github.com/bmad-code-org/bmad-holodeck-simulator
   repository: https://github.com/bmad-code-org/bmad-holodeck-simulator
   # The license of this command. The skill it fetches has none.
-  license: BSD-3-Clause
-  license_file: LICENSE.txt
+  license: Apache-2.0
+  license_file: LICENSE
   summary: Installs the Holodeck Simulator skill, for imagined worlds, rehearsal and adventures
   description: |
     Holodeck Simulator is an agent skill that runs an imagined world in chat:
@@ -83,7 +86,7 @@ extra:
   cfe-source-kind: github-commit
   cfe-noarch: generic
   cfe-pip-check: "false:not-a-python-package"
-  cfe-on-conda-forge-status: not-applicable
+  cfe-on-conda-forge-status: local-channel-only
   cfe-forge-recipe-updates-needed: none
   cfe-forge-blocker-list: [upstream-has-no-license]
   cfe-last-checked: "2027-01-01T19:00:00Z"
@@ -94,6 +97,7 @@ extra:
 ####
 # CFE comments
 # Header:
+#    # 2027-01-01, operator: this recipe stays local. Nothing of it goes to conda-forge or upstream.
 #    # 2027-01-01 (mason Story 56.2): upstream has no LICENSE file, so nobody may redistribute the skill. The
-#    # package holds our command alone. It can go to conda-forge, with the skill in it, once upstream adds a license.
+#    # package holds our command alone.
 ####

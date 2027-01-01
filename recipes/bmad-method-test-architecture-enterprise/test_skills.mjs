@@ -2,12 +2,14 @@
 // empty project, then start them the way a coding agent does. The same file serves each
 // recipe that installs skills, on unix and Windows. Run with
 //   node test_skills.mjs <install command and its own flags>
-// It reads the network: the skills come from GitHub, at release tags that do not move.
-// With SKILLS_PROJECT set and no command, it tests the skills that project already holds.
-// With SKILL_SCRIPT set, it also asks that script of a skill for its help, from both folders.
+// It reads the network. The module's skills are at a fixed release or commit; BMad's core
+// tools, which bmad-method adds to each install, are the newest unless the command pins them.
+// EXPECTED_SKILLS says what the command must bring: "mc-:15" is at least 15 skills whose name
+// starts with mc-. With SKILLS_PROJECT set and no command, it tests the skills that project
+// holds. With SKILL_SCRIPT set, it also asks that script of a skill for its help.
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { existsSync, mkdtempSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
@@ -40,13 +42,27 @@ if (command.length > 0) {
 
 // Each skill is whole in both folders. .claude/skills holds links or copies, as the system allows.
 const names = Object.keys(JSON.parse(readFileSync(join(project, 'skills-lock.json'), 'utf8')).skills)
-assert.ok(names.includes('bmad') && names.length > 10, names.join(' '))
+assert.ok(names.includes('bmad'), names.join(' '))
+const expected = (process.env.EXPECTED_SKILLS ?? '').split(' ').filter(Boolean).map((word) => word.split(':'))
+assert.ok(expected.length > 0, 'EXPECTED_SKILLS names no skill')
+for (const [start, least] of expected) {
+  const found = names.filter((name) => name.startsWith(start)).length
+  assert.ok(Number(least) > 0 && found >= Number(least), `${found} skills start with ${start}, not ${least}: ${names.join(' ')}`)
+}
 const folders = ['.agents', '.claude'].map((folder) => join(project, folder, 'skills'))
 const read = (folder, name) => readFileSync(join(folder, name, 'SKILL.md'), 'utf8')
+// Each file of a folder with its content, through links. uv and Python leave a cache behind.
+function content(folder, at = '') {
+  return readdirSync(join(folder, at)).filter((name) => name !== '__pycache__').flatMap((name) => {
+    const path = at ? `${at}/${name}` : name
+    return statSync(join(folder, path)).isDirectory() ? content(folder, path) : [[path, readFileSync(join(folder, path), 'base64')]]
+  })
+}
 for (const name of names) {
-  const [universal, claude] = folders.map((folder) => read(folder, name))
-  assert.match(universal, new RegExp(`^name: ['"]?${name}['"]?\\r?$`, 'm'), name)
-  assert.equal(claude, universal, name)
+  assert.match(read(folders[0], name), new RegExp(`^name: ['"]?${name}['"]?\\r?$`, 'm'), name)
+  const [universal, claude] = folders.map((folder) => new Map(content(join(folder, name))))
+  assert.deepEqual([...claude.keys()].sort(), [...universal.keys()].sort(), name)
+  for (const [path, bytes] of universal) assert.ok(claude.get(path) === bytes, `${name}/${path} differs in the two folders`)
 }
 console.log(`${names.length} skills installed for Claude Code and .agents`)
 
@@ -65,23 +81,26 @@ must(...setup, '--module-answers', 'answers.toml')
 assert.ok(existsSync(join(project, '_bmad', 'config.toml')))
 
 // The first step of a skill is a script of _bmad/scripts that its SKILL.md names. Run it from both folders.
+// Skill Forge names the customization script by a variable, {resolveCustomizationHelper}.
 const scripts = join(project, '_bmad', 'scripts')
-let started = 0
-for (const folder of [universal, claude]) {
-  for (const name of names) {
-    const text = read(folder, name)
-    if (text.includes('scripts/render_skill.py')) {
-      const shown = must('uv', 'run', join(scripts, 'render_skill.py'), '--project-root', project, '--skill', join(folder, name))
-      assert.ok(shown.trim() && !/^HALT/m.test(shown), `${name}: ${shown}`)
-      started += 1
-    } else if (text.includes('scripts/resolve_customization.py')) {
-      JSON.parse(must('uv', 'run', join(scripts, 'resolve_customization.py'), '--skill', join(folder, name), '--project-root', project))
-      started += 1
-    }
-  }
+function start(folder, name) {
+  const text = read(folder, name)
+  const skill = ['--project-root', project, '--skill', join(folder, name)]
+  if (text.includes('scripts/render_skill.py')) {
+    const shown = must('uv', 'run', join(scripts, 'render_skill.py'), ...skill)
+    assert.ok(shown.trim() && !/^HALT/m.test(shown), `${name}: ${shown}`)
+  } else if (/resolve_?customization/i.test(text) && existsSync(join(folder, name, 'customize.toml'))) {
+    JSON.parse(must('uv', 'run', join(scripts, 'resolve_customization.py'), ...skill))
+  } else if (text.includes('scripts/resolve_config.py')) {
+    JSON.parse(must('uv', 'run', join(scripts, 'resolve_config.py'), '--project-root', project, '--key', 'core'))
+  } else return false
+  return true
 }
-assert.ok(started > 0)
-console.log(`${started} skill starts, from both folders`)
+const started = names.filter((name) => [universal, claude].map((folder) => start(folder, name)).every(Boolean))
+const silent = names.filter((name) => !started.includes(name))
+console.log(`${started.length} skills start, from both folders. No start script: ${silent.join(' ') || 'none'}`)
+// SKILL_SCRIPT stands for the start of a module whose one skill names none.
+for (const [first] of process.env.SKILL_SCRIPT ? [] : expected) assert.ok(started.some((name) => name.startsWith(first)), `no ${first} skill starts`)
 
 // Skill Forge checks its own setup with a script that setup copied.
 const preflight = join(project, '_bmad', 'skf', 'scripts', 'skf-preflight.py')

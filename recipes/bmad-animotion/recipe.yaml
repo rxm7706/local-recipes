@@ -40,10 +40,13 @@ tests:
   - script:
       env:
         SKILL_SCRIPT: bmad-animotion/scripts/help.py
+        EXPECTED_SKILLS: "bmad-animotion:1"
       content:
+        - node test_install.mjs bmad-animotion-install "/share/bmad-animotion/skills"
         - node test_skills.mjs bmad-animotion-install
     files:
       recipe:
+        - test_install.mjs
         - test_skills.mjs
   - package_contents:
       files:
@@ -87,7 +90,7 @@ extra:
   cfe-source-kind: github-commit
   cfe-noarch: generic
   cfe-pip-check: "false:not-a-python-package"
-  cfe-on-conda-forge-status: not-submitted
+  cfe-on-conda-forge-status: local-channel-only
   cfe-forge-recipe-updates-needed: none
   cfe-forge-blocker-list: []
   cfe-last-checked: "2027-01-01T19:00:00Z"
@@ -98,5 +101,6 @@ extra:
 ####
 # CFE comments
 # Header:
+#    # 2027-01-01, operator: this recipe stays local. Nothing of it goes to conda-forge or upstream.
 #    # 2027-01-01 (mason Story 56.2): new. Apache-2.0; TRADEMARK.md keeps the BMad names out of that license.
 ####

@@ -120,7 +120,8 @@ Installs every BMad module for every coding agent bmad-method supports. Runs:
 
 Flags
       --pinned     Install a release of each module, not its default branch.
-                   Names the modules itself, so it takes no -m
+                   Names the modules itself, so it takes no -m. A skill
+                   that the release lacks stays, if the project has it
       --dry-run    Print that command and exit without running it
   -h, --help       Show this help
 Every other flag goes to bmad-method install as given, e.g. -d <path>, --copy,

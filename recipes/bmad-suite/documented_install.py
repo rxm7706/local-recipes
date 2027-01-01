@@ -25,6 +25,8 @@ MODULES = "method,toolsmith,tea,bmad-loop,creative,founder"
 TARGETS = "-t claude-code,universal"
 LOOP_GIT = "bmad-loop[tui] @ git+https://github.com/bmad-code-org/bmad-loop.git"
 SKILL_FORGE = "armelhbobdad/bmad-module-skill-forge"
+#: The least number of skills of each module, by the start of their names. test_skills.mjs counts them.
+EXPECTED = "bmad-agent-:6 bmad-toolsmith:1 bmad-founder-:1 bmad-creative-:1 bmad-tea:9 bmad-loop-:3 skf-:16 mc-:15"
 SECTIONS = (
     "Installing in a new repository",
     "Installing the official BMad modules and programs",
@@ -139,7 +141,7 @@ def pixi_route(project: Path, channel: str | None) -> None:
 
     # `bmad setup`, then each skill's first step, as the recipes test them.
     check = RECIPES / "bmad-method" / "test_skills.mjs"
-    run(f'pixi run node "{check}"', project, SKILLS_PROJECT=str(project))
+    run(f'pixi run node "{check}"', project, SKILLS_PROJECT=str(project), EXPECTED_SKILLS=EXPECTED)
     if channel:  # the sample-data package is not on conda-forge
         loop_reads_the_sample_tickets(project)
 

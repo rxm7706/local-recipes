@@ -43,19 +43,38 @@ def main() -> int:
         # `bmad-loop init` writes the command's own path into the hooks. conda starts it through Scripts/bmad-loop-script.py,
         # and the program would then look for bmad-loop.exe beside python.exe, where conda has none.
         sys.argv[0] = str(Path(sys.prefix) / "Scripts" / "bmad-loop.exe")
-    python = _python(_source())
-    if not python.exists():
+    if not _source().exists():
         from bmad_loop.cli import main as release
 
         return release()
-    command = [str(python), "-c", START, sys.argv[0], *sys.argv[1:]]
+    python = _python(_source())
+    if not python.exists():
+        print(f"bmad-loop: {_status()}", file=sys.stderr)
+        return 1
+    # -P keeps the folder the user is in off the import path: a project may hold a yaml.py of its own.
+    command = [str(python), "-P", "-c", START, sys.argv[0], *sys.argv[1:]]
     if os.name == "nt":
-        return subprocess.call(command)
+        return _wait(subprocess.Popen(command))
     os.execv(command[0], command)
 
 
+def _wait(child: subprocess.Popen[bytes]) -> int:
+    """The child's exit code. Ctrl-C reaches the child as well, which stops by itself after it has saved its run."""
+    while True:
+        try:
+            return child.wait()
+        except KeyboardInterrupt:
+            continue
+
+
 def _status() -> str:
-    if _python(_source()).exists():
+    if _source().exists():
+        if not _python(_source()).exists():
+            # The copy links to the Python it was made with, which an update of the environment can replace.
+            return (
+                "the source copy was made for another Python and cannot start. Run `bmad-loop-install` to fetch it "
+                "again, or `bmad-loop-install --pinned` for the packaged release"
+            )
         return f"bmad-loop runs the source copy, commit {_commit(_source())}"
     return f"bmad-loop runs the packaged release, {metadata.version('bmad-loop')}"
 
@@ -67,7 +86,7 @@ def _install_source(ref: str | None, dry_run: bool) -> int:
     steps = [
         ["uv", "venv", "--quiet", "--relocatable", "--system-site-packages", "--python", sys.executable, str(new)],
         ["uv", "pip", "install", "--python", str(_python(new)), "--no-deps", "--refresh", wanted],
-        [str(_python(new)), "-c", CHECK],
+        [str(_python(new)), "-P", "-c", CHECK],
     ]
     if dry_run:
         for step in steps:
@@ -84,8 +103,27 @@ def _install_source(ref: str | None, dry_run: bool) -> int:
             shutil.rmtree(new, ignore_errors=True)
             print(f"bmad-loop-install: failed, nothing changed; {_status()}", file=sys.stderr)
             return code
-    shutil.rmtree(_source(), ignore_errors=True)
-    new.rename(_source())
+    return _replace(new)
+
+
+def _replace(new: Path | None) -> int:
+    """Put `new` where the source copy is, or only take that copy away. The old copy stays whole until the new one is in."""
+    source = _source()
+    old = source.with_name(f"source.old-{os.getpid()}")
+    try:
+        if source.exists():
+            source.rename(old)
+        if new:
+            new.rename(source)
+    except OSError as error:
+        if old.exists():
+            old.rename(source)
+        if new:
+            shutil.rmtree(new, ignore_errors=True)
+        print(f"bmad-loop-install: failed, nothing changed: {error}. Is a bmad-loop running?", file=sys.stderr)
+        return 1
+    for left in source.parent.glob("source.old-*"):
+        shutil.rmtree(left, ignore_errors=True)
     print(_status())
     return 0
 
@@ -110,6 +148,4 @@ def install() -> int:
     if options.dry_run:
         print(f"remove {_source()}")
         return 0
-    shutil.rmtree(_source(), ignore_errors=True)
-    print(_status())
-    return 0
+    return _replace(None)

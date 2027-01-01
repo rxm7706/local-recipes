@@ -38,10 +38,13 @@ tests:
   - script:
       env:
         SKILL_SCRIPT: mc-setup/scripts/check_deps.py
+        EXPECTED_SKILLS: "mc-:15"
       content:
+        - node test_install.mjs bmad-manticore-install "/share/bmad-manticore/skills"
         - node test_skills.mjs bmad-manticore-install
     files:
       recipe:
+        - test_install.mjs
         - test_skills.mjs
   - package_contents:
       files:
@@ -85,7 +88,7 @@ extra:
   cfe-source-kind: github-tag
   cfe-noarch: generic
   cfe-pip-check: "false:not-a-python-package"
-  cfe-on-conda-forge-status: pending-submission-to-conda-forge
+  cfe-on-conda-forge-status: local-channel-only
   cfe-on-conda-forge-feedstock: none
   cfe-forge-recipe-updates-needed: none
   cfe-forge-blocker-list: []
@@ -99,6 +102,7 @@ extra:
 ####
 # CFE comments
 # Header:
+#    # 2027-01-01, operator: this recipe stays local. Nothing of it goes to conda-forge or upstream.
 #    # Packaged in the 2026-07-26 agent-CLI wave alongside caveman / codegraph /
 #    # headroom-ai: a noarch:generic skills payload under share/<name>/.
 #    # 2027-01-01 (mason Story 56.2): the command installs through the

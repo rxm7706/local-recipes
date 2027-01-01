@@ -41,6 +41,7 @@ tests:
   - script:
       env:
         PACKAGED_VERSION: ${{ version }}
+        EXPECTED_SKILLS: "bmad-tea:9"
       content:
         - node --test run_test.mjs
         # The skills of this package, laid by the BMad installer.

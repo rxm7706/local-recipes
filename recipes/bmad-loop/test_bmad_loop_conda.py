@@ -9,12 +9,14 @@ import venv
 from importlib import metadata
 from pathlib import Path
 
+import bmad_loop_conda
+
 SOURCE = Path(sys.prefix) / "share" / "bmad-loop" / "source"
 RELEASE = metadata.version("bmad-loop")
 
 
-def run(*command: str) -> str:
-    done = subprocess.run(command, capture_output=True, text=True)
+def run(*command: str, cwd: str | None = None) -> str:
+    done = subprocess.run(command, capture_output=True, text=True, cwd=cwd, check=False)
     assert done.returncode == 0, (command, done.stdout, done.stderr)
     return done.stdout.strip()
 
@@ -33,12 +35,44 @@ venv.create(SOURCE, system_site_packages=True, with_pip=False)
 (packages / "bmad_loop").mkdir()
 (packages / "bmad_loop" / "__init__.py").write_text("")
 (packages / "bmad_loop" / "cli.py").write_text(
-    "import sys\n\ndef main():\n    print('source copy', sys.argv[0], sys.argv[1:])\n    return 0\n"
+    "import argparse\nimport sys\n\ndef main():\n    print('source copy', sys.argv[0], sys.argv[1:])\n    return 0\n"
 )
 said = run("bmad-loop", "run", "--dry-run")
 assert said.startswith("source copy") and said.endswith("['run', '--dry-run']"), said
 assert str(SOURCE) not in said, f"hooks would name the source copy, which --pinned removes: {said}"
 assert run("bmad-loop-install", "--status").startswith("bmad-loop runs the source copy")
+
+# A project's own argparse.py is not the one the program imports.
+with tempfile.TemporaryDirectory() as folder:
+    (Path(folder) / "argparse.py").write_text("raise SystemExit('the file of the project ran')\n")
+    assert run("bmad-loop", cwd=folder).startswith("source copy")
+
+# A new copy that cannot take its place leaves the one that is there.
+assert bmad_loop_conda._replace(SOURCE.with_name("source.new")) == 1
+assert run("bmad-loop").startswith("source copy")
+assert [path.name for path in SOURCE.parent.glob("source*")] == ["source"]
+
+# An update of the environment's Python breaks the copy. The command says so, and does not change to the release unasked.
+python = bmad_loop_conda._python(SOURCE)
+python.unlink()
+done = subprocess.run(["bmad-loop", "--version"], capture_output=True, text=True, check=False)
+assert done.returncode == 1 and "bmad-loop-install" in done.stderr and RELEASE not in done.stdout, done
+assert "cannot start" in run("bmad-loop-install", "--status")
+
+
+class Child:
+    """A program that needs two more moments after Ctrl-C to save its run."""
+
+    interrupts = 2
+
+    def wait(self) -> int:
+        if self.interrupts:
+            self.interrupts -= 1
+            raise KeyboardInterrupt
+        return 5
+
+
+assert bmad_loop_conda._wait(Child()) == 5
 
 assert run("bmad-loop-install", "--pinned") == f"bmad-loop runs the packaged release, {RELEASE}"
 assert not SOURCE.exists()

@@ -31,6 +31,14 @@ test('the CLI reports the packaged version', () => {
   if (process.env.BMAD_EXPECTED_VERSION) assert.equal(stdout, process.env.BMAD_EXPECTED_VERSION)
 })
 
+test('both commands print their help', () => {
+  for (const name of ['bmad-method', 'bmad-install-all']) {
+    const { status, text } = run(name, '--help')
+    assert.equal(status, 0, text)
+    assert.match(text, /--dry-run|install/)
+  }
+})
+
 test('node satisfies the engines floor of package.json', () => {
   const floor = Number(/(\d+)/.exec(pkg.engines.node)[1])
   assert.ok(Number(process.versions.node.split('.')[0]) >= floor, `node ${process.versions.node} < ${pkg.engines.node}`)

@@ -1,6 +1,7 @@
 """The `bmad-sample-data` command: list BMad's sample inputs, and copy one into a project."""
 
 import argparse
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -24,7 +25,8 @@ def main() -> int:
 
     asked = options.folder if options.verb == "list" else options.sample
     found = (DATA / asked).resolve()
-    if not found.is_relative_to(DATA) or not found.exists():
+    whole = options.verb == "copy" and found == DATA
+    if whole or not found.is_relative_to(DATA) or not found.exists():
         print(f"bmad-sample-data: no sample {asked!r}; see `bmad-sample-data list`", file=sys.stderr)
         return 1
     if options.verb == "list":
@@ -34,17 +36,22 @@ def main() -> int:
 
     initiative = found.parent == DATA / "sample-initiatives" and found.is_dir()
     to = options.to or (Path("_bmad-output") / found.name if initiative else Path(found.name))
-    if to.exists():
+    if os.path.lexists(to):
         print(f"bmad-sample-data: {to} exists already; nothing was copied", file=sys.stderr)
         return 1
-    to.parent.mkdir(parents=True, exist_ok=True)
-    if found.is_dir():
-        shutil.copytree(found, to)
-    else:
-        shutil.copy(found, to)
+    try:
+        to.parent.mkdir(parents=True, exist_ok=True)
+        if found.is_dir():
+            shutil.copytree(found, to)
+        else:
+            shutil.copy(found, to)
+    except OSError as error:
+        print(f"bmad-sample-data: cannot copy to {to}: {error}", file=sys.stderr)
+        return 1
     print(f"copied {asked} to {to.as_posix()}")
     if initiative:
         print(f'To work on it, set active_initiative = "{to.name}" under [core] in _bmad/custom/config.user.toml.')
+        print('For bmad-loop, also set source = "tickets" under [stories] in .bmad-loop/policy.toml.')
     return 0
 
 

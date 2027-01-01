@@ -34,4 +34,7 @@ with tempfile.TemporaryDirectory() as project:
     run("bmad-sample-data copy index.md input.md", project)
     assert (Path(project) / "input.md").read_bytes() == (data / "index.md").read_bytes()
     run("bmad-sample-data copy ../sample_data.py", project, code=1)
+    run("bmad-sample-data copy .", project, code=1)
+    run("bmad-sample-data copy index.md input.md/index.md", project, code=1)
+    assert sorted(path.name for path in Path(project).iterdir()) == ["_bmad-output", "input.md"]
 print(f"bmad-sample-data copies a sample; the package holds {len(files(data))} files")

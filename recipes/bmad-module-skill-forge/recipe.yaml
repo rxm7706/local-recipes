@@ -61,12 +61,8 @@ tests:
   - script:
       env:
         PACKAGED_VERSION: ${{ version }}
+        EXPECTED_SKILLS: "skf-:16"
       content:
-        - if: unix
-          then:
-            - bmad-module-skill-forge --help
-          else:
-            - call bmad-module-skill-forge --help
         - node --test run_test.mjs
         - node test_skills.mjs bmad-skill-forge-install
     files:

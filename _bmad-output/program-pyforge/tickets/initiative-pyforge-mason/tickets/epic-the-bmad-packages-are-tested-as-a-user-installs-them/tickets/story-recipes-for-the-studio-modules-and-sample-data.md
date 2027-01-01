@@ -20,7 +20,7 @@ surface: ["recipes/bmad-*/**", ".github/workflows/bmad-recipes.yml", "docs/how-t
 Each of four optional BMad modules has a package with a command that installs its skills, and BMad's sample inputs have a
 package that the workflow uses for its ticket tree.
 
-The new recipes stay in this repository until the operator asks for a submission, so a fault reaches no user. That makes it
+The five recipes stay in this repository, by the operator's decision, so a fault reaches no conda-forge user. That makes it
 low risk.
 
 ## Requirements
@@ -29,7 +29,7 @@ low risk.
   `bmad-holodeck-simulator` shall each have a recipe with a `<package>-install` command.
 - **MASON-CAP-18 — one way in:** That command shall install the skills with `bmad-method install` and pass it every other flag.
 - **MASON-CAP-18 — license:** IF upstream publishes no license, THEN the package shall hold no file of upstream's.
-- **MASON-CAP-18 — fixed:** A package shall install the same skill files on each run, from its own files or from a full commit.
+- **MASON-CAP-18 — fixed:** A package shall install the same files of its module on each run, from its own files or a full commit.
 - **MASON-CAP-18 — use:** Each recipe's test shall install the skills for Claude Code and `.agents/skills`, and run one script
   of the module from both folders.
 - **MASON-CAP-18 — samples:** `bmad-method-sample-data` shall hold upstream's samples, with a command that lists them and
@@ -61,4 +61,5 @@ low risk.
 ## Notes
 
 - Decision: 2027-01-01, operator: "we need recipes for all of them -- we currently only have recipes for manticore".
+- Decision: 2027-01-01, operator: "Keep them local". No submission to conda-forge, and no request to upstream.
 - Assumption: a module with no version takes `0.0.0.dev<date of its commit>`, which sorts below any version upstream may choose.

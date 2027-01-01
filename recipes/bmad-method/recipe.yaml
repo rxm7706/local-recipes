@@ -47,20 +47,8 @@ tests:
         BMAD_EXPECTED_VERSION: ${{ version }}
         BMAD_TEA_VERSION: ${{ tea_version }}
         BMAD_LOOP_VERSION: ${{ bmad_loop_version }}
+        EXPECTED_SKILLS: "bmad-agent-:6 bmad-build:1 bmad-toolsmith:1 bmad-founder-:1 bmad-creative-:1 bmad-tea:9 bmad-loop-:3"
       content:
-        - if: unix
-          then:
-            - bmad-method --help
-            - bmad-method --version
-            - bmad-install-all --help
-            - bmad-install-all --dry-run
-            - bmad-install-all --pinned --dry-run
-          else:
-            - call bmad-method --help
-            - call bmad-method --version
-            - call bmad-install-all --help
-            - call bmad-install-all --dry-run
-            - call bmad-install-all --pinned --dry-run
         - node --test run_test.mjs
         - node test_skills.mjs bmad-install-all --pinned
     files:
@@ -118,7 +106,7 @@ about:
 
     This takes the newest of everything: the skills of each module and the
     `bmad-loop` program, from their default branches on GitHub. Add `--pinned` for
-    released versions, the same files on every install. The ticket tree of BMad v7
+    released versions, the same files in every new repository. The ticket tree of BMad v7
     needs the newest `bmad-loop`; release ${{ bmad_loop_version }} runs the plans of BMad v6.
 
     **Installing an optional module**

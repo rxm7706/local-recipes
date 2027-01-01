@@ -60,4 +60,5 @@ The same files go to the feedstocks, so a wrong test would stop a release there.
 
 - Decision: 2027-01-01, operator: "even if locally we can test only linux - thats fine on CI".
 - Decision: 2027-01-01, operator: "full supported matrix for install is now linux_64, linux_aarch64, osx_64, osx_arm64, win_64", since some users run linux_aarch64 Docker images, and "we have to review and fix the conda-forge.yaml for all the recipes in scope for this PR".
-- Assumption: a recipe's own test installs skills at release tags, so that a change on an upstream branch cannot stop a feedstock's build. The workflow tests the newest code, as the documented commands take it.
+- Assumption: a recipe's own test installs its module's skills at a release tag, so that a change on that module's branch cannot stop a feedstock's build. `bmad-method` adds BMad's newest core tools to each install that does not pin them, so a break there can still stop Skill Forge's or Test Architect's. The workflow tests the newest code, as the documented commands take it.
+- Assumption: `bmad-autopilot` installs on four of the five platforms. Its program is a shell script, and it is on no conda-forge feedstock.
