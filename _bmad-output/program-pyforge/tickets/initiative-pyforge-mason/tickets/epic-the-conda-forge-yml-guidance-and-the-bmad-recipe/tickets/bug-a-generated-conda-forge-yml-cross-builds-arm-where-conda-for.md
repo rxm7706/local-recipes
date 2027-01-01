@@ -10,7 +10,7 @@ refined: true
 hitl: false
 risk: medium
 severity: P2
-surface: [".agents/skills/conda-forge-expert/**"]
+surface: [".agents/skills/conda-forge-expert/**", ".agents/skills/mason-feedstock-platform-expansion/**"]
 ---
 
 # a generated conda-forge.yml cross-builds ARM where conda-forge has runners

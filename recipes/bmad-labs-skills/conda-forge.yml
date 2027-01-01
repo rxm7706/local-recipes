@@ -5,9 +5,6 @@ bot:
   automerge: true
   check_solvable: true
   inspection: hint
-noarch_platforms:
-  - linux_64
-  - win_64
 
 #### CFE metadata AND comments
 # CFE comments

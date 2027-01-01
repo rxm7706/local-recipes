@@ -13,7 +13,7 @@ source:
   sha256: 513f9653e25fd299de54dc794215e503e4879564a4b718783d8773ffc2e0d2a8
 
 build:
-  number: 0
+  number: 1
   noarch: generic
 
 requirements:
@@ -30,9 +30,10 @@ tests:
           - test -d "${CONDA_PREFIX}/share/bmad-method-wds-expansion/agents/wds-agent-saga-analyst"
           - test -d "${CONDA_PREFIX}/share/bmad-method-wds-expansion/workflows"
           - test -f "${CONDA_PREFIX}/share/bmad-method-wds-expansion/module.yaml"
+          - test -f "${CONDA_PREFIX}/Scripts/bmad-wds-install.bat"
       - if: win
         then:
-          - bmad-wds-install.bat --help
+          - call bmad-wds-install.bat --help
           - if not exist "%CONDA_PREFIX%\share\bmad-method-wds-expansion\agents" exit 1
           - if not exist "%CONDA_PREFIX%\share\bmad-method-wds-expansion\workflows" exit 1
           - if not exist "%CONDA_PREFIX%\share\bmad-method-wds-expansion\module.yaml" exit 1
@@ -67,16 +68,19 @@ extra:
   cfe-forge-recipe-updates-needed: none
   cfe-forge-blocker-list: []
   cfe-submission-pr: https://github.com/conda-forge/staged-recipes/pull/33126
-  cfe-last-checked: "2026-07-12T14:52:00Z"
+  cfe-last-checked: "2027-01-01T15:36:34Z"
   cfe-generated-by-version: 8.76.0
   cfe-generated-at-datetime: "2026-07-12T14:52:00Z"
   cfe-local-build-status: success
-  cfe-local-build-datetime: "2026-07-12T15:59:32Z"
+  cfe-local-build-datetime: "2027-01-01T15:36:34Z"
   cfe-local-build-platform: linux-64
   cfe-local-build-tool: rattler-build
 ####
 # CFE comments
 # Header:
+#    # 2027-01-01 (mason Story 55.3): build.sh writes the Windows command too, so the
+#    # package has it on every system (G116). The content changed, so the build number
+#    # moves. conda-forge.yml no longer lists win_64: both legs would publish one name.
 #    # Version bumped 0.3.1 -> 0.4.3 (latest upstream tag) in the
 #    # 2026-07-12 BMAD-recipe sweep.
 ####

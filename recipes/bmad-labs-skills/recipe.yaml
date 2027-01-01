@@ -36,7 +36,7 @@ tests:
           - test -f "${CONDA_PREFIX}/share/bmad-labs-skills/.claude-plugin/marketplace.json"
       - if: win
         then:
-          - bmad-labs-skills-install.bat --help
+          - call bmad-labs-skills-install.bat --help
           - if not exist "%CONDA_PREFIX%\share\bmad-labs-skills\skills" exit 1
           - if not exist "%CONDA_PREFIX%\share\bmad-labs-skills\.claude-plugin\marketplace.json" exit 1
 
@@ -84,11 +84,11 @@ extra:
   cfe-on-conda-forge-feedstock: none
   cfe-forge-recipe-updates-needed: none
   cfe-forge-blocker-list: []
-  cfe-last-checked: "2027-01-01T15:22:55Z"
+  cfe-last-checked: "2027-01-01T15:36:33Z"
   cfe-generated-by-version: 8.76.0
   cfe-generated-at-datetime: "2026-07-12T15:10:00Z"
   cfe-local-build-status: success
-  cfe-local-build-datetime: "2027-01-01T15:21:56Z"
+  cfe-local-build-datetime: "2027-01-01T15:36:33Z"
   cfe-local-build-platform: linux-64
   cfe-local-build-tool: rattler-build
 ####

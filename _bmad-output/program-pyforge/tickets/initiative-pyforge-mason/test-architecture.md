@@ -5,7 +5,7 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: mason
-source_fingerprint: a7b6f8dd1bf3630b
+source_fingerprint: 77477d6042bc7cdd
 story_count: 160
 test_file_count: 51
 coverage_target_unit: ">=80%"
@@ -25,7 +25,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - **Test files inventoried:** 51 under `src/shared/packages/pyforge-mason/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `a7b6f8dd1bf3630b`
+- **Source fingerprint:** `77477d6042bc7cdd`
 
 ## Risk Assessment
 

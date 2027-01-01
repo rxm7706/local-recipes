@@ -8,7 +8,7 @@ companions: []
 after: []
 risk: medium
 refined: true
-surface: [".agents/skills/conda-forge-expert/**", "recipes/bmad-*/**", "recipes/bmalph/**", "recipes/mybmad-dashboard/**", "docs/dreams/pyforge-mason.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/**"]
+surface: [".agents/skills/conda-forge-expert/**", ".agents/skills/mason-feedstock-platform-expansion/**", "recipes/bmad-*/**", "recipes/bmalph/**", "recipes/mybmad-dashboard/**", "docs/dreams/pyforge-mason.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/**"]
 updated: 2027-01-01
 ---
 

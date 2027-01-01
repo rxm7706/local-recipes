@@ -309,14 +309,15 @@ points at `conda-forge/<feedstock>-feedstock`.
 For **compiled** recipes (`recipe_shape: compiled`):
 
 ```yaml
-# Platform-expansion delta = the ARM matrix (build_platform + provider + test).
+# Platform-expansion delta = the platform matrix (provider or build_platform, + test).
+# Name a target in one of the two: build_platform makes its provider line dead.
 # Do NOT re-add the universal pre-seed (conda_build_tool/conda_install_tool/bot)
 # if already upstream. workflow_settings.store_build_artifacts is optional
 # reviewer-convenience (win-exclude per G18), NOT a default.
-build_platform:
-  <new-target>: <build-host>    # e.g. linux_aarch64: linux_64, osx_arm64: osx_64
 provider:
-  <new-target>: azure           # enables the otherwise-disabled arch (field default None)
+  <new-target>: default         # linux_aarch64, osx_arm64: conda-forge's own runners
+build_platform:
+  <new-target>: <build-host>    # only with no runner, e.g. linux_ppc64le: linux_64
 test: native_and_emulated
 ```
 

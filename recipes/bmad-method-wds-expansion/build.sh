@@ -19,3 +19,10 @@ cp CHANGELOG.md LICENSE README.md "${SHARE}/"
 mkdir -p "${PREFIX}/bin"
 cp "${RECIPE_DIR}/bmad_wds_install.py" "${PREFIX}/bin/bmad-wds-install"
 chmod +x "${PREFIX}/bin/bmad-wds-install"
+
+# Windows entry point, written by this same noarch build (CFE G116): one package
+# serves every system. %~dp0 resolves at run time to <prefix>\Scripts\.
+mkdir -p "${PREFIX}/Scripts"
+cp "${RECIPE_DIR}/bmad_wds_install.py" "${PREFIX}/Scripts/bmad-wds-install-script.py"
+printf '@"%%~dp0..\\python.exe" "%%~dp0bmad-wds-install-script.py" %%*\r\n' \
+    > "${PREFIX}/Scripts/bmad-wds-install.bat"
