@@ -11,6 +11,7 @@ from pathlib import Path
 
 import pytest
 
+from pyforge.scribe.capture import read_hub
 from pyforge.scribe.models import parse_capture_file
 
 pytestmark = pytest.mark.live_tree
@@ -84,20 +85,20 @@ def _current_records() -> list[tuple[str, Path, str]]:
 
 
 def test_preflight_gates_hub_states_no_hook_denies_a_skipped_preflight() -> None:
-    text = (_memory() / "hubs" / "preflight-gates.md").read_text(encoding="utf-8")
+    text = read_hub(_memory(), "preflight-gates")
     lowered = text.lower()
     assert "no session hook denies" in lowered or "no hook denies" in lowered
     assert "skip" in lowered
 
 
 def test_landing_ledger_hub_states_auto_merge_is_on() -> None:
-    text = (_memory() / "hubs" / "landing-ledger.md").read_text(encoding="utf-8")
+    text = read_hub(_memory(), "landing-ledger")
     assert "auto-merge is on" in text.lower()
     assert "auto-merge is off" not in text.lower()
 
 
 def test_project_hub_records_d2_and_d3_amendments() -> None:
-    text = (_memory() / "hubs" / "project.md").read_text(encoding="utf-8")
+    text = read_hub(_memory(), "project")
     lowered = text.lower()
     assert "d2 amended 2026-12-29" in lowered
     assert "d3 amended 2026-12-29" in lowered
@@ -121,30 +122,30 @@ def test_no_current_record_requires_a_full_preflight_before_a_push() -> None:
 
 
 def test_project_hub_records_the_twelve_decisions_of_2026_12_29() -> None:
-    text = (_memory() / "hubs" / "project.md").read_text(encoding="utf-8")
+    text = read_hub(_memory(), "project")
     assert "12 decisions of 2026-12-29" in text or "twelve decisions of 2026-12-29" in text.lower()
 
 
 def test_project_hub_records_the_eight_decisions_of_2026_12_30() -> None:
-    text = (_memory() / "hubs" / "project.md").read_text(encoding="utf-8")
+    text = read_hub(_memory(), "project")
     assert "eight decisions of 2026-12-30" in text.lower() or "8 decisions of 2026-12-30" in text
 
 
 def test_project_hub_records_the_mason_req_45_answer() -> None:
-    text = (_memory() / "hubs" / "project.md").read_text(encoding="utf-8")
+    text = read_hub(_memory(), "project")
     assert "MASON-REQ-45" in text
     assert "MASON-CAP-7" in text
 
 
 def test_project_hub_records_the_pending_ledger_answer() -> None:
-    text = (_memory() / "hubs" / "project.md").read_text(encoding="utf-8")
+    text = read_hub(_memory(), "project")
     lowered = text.lower()
     assert "later-phase capabilities stay pending" in lowered
     assert "stories are minted" in lowered
 
 
 def test_project_hub_records_the_three_retired_exemptions() -> None:
-    text = (_memory() / "hubs" / "project.md").read_text(encoding="utf-8")
+    text = read_hub(_memory(), "project")
     assert "no-new-user-surface" in text
     assert "docs-only" in text
     assert "standalone-product" in text

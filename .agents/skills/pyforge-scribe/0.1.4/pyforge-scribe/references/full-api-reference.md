@@ -10,9 +10,9 @@ stations and `src/platform/` do not import them: the CLI is the contract (§ *Us
   CaptureResult` — Append one new record under `memory_root/<capture_type>/` (AD-1/AD-2/FR-7);
   `hub` names the hub under `memory_root/hubs/` that receives its index line (`None`: the
   record type's own), and an unknown or malformed hub raises `ValueError` before any write.
-  [AST:src/pyforge/scribe/capture.py:L65]
+  [AST:src/pyforge/scribe/capture.py:L71]
 - `hub_names(memory_root: Path) -> list[str]` — The hubs under `memory_root/hubs/`, by name,
-  sorted. [AST:src/pyforge/scribe/capture.py:L278]
+  sorted. [AST:src/pyforge/scribe/capture.py:L287]
 
 ### `catalog.py`
 
@@ -128,7 +128,7 @@ stations and `src/platform/` do not import them: the CLI is the contract (§ *Us
 
 - `parse_capture_file(path: Path) -> "CaptureRecord"` — Parse a whole
   `.agents/memory/<type>/*.md` file written by `to_frontmatter()`.
-  [AST:src/pyforge/scribe/models.py:L190]
+  [AST:src/pyforge/scribe/models.py:L198]
 
 ### `recall.py`
 

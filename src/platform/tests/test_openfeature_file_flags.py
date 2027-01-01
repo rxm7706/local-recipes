@@ -1328,4 +1328,5 @@ _FLAG_GATE_KEYS = (
     "pyforge.steward.parallel_perf_kit",
     "pyforge.scribe.gate.instruction_parity",
     "pyforge.scribe.gate.team_memory",
+    "pyforge.scribe.gate.bmad_estate",
 )

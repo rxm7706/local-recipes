@@ -261,14 +261,14 @@ plugin, the kill switch off).
 **`CaptureType`** [SRC:src/pyforge/scribe/models.py:L34-L44] — `feedback` |
 `project` | `reference` (`CAPTURE_TYPES`).
 
-**`CaptureResult`** [AST:src/pyforge/scribe/capture.py:L57] — `record`, `path`,
+**`CaptureResult`** [AST:src/pyforge/scribe/capture.py:L63] — `record`, `path`,
 `memory_index_line` (the line appended to the hub, not to `MEMORY.md`).
 
 **`RecallAnswer`** [AST:src/pyforge/scribe/recall.py:L119] — `grounded`, `text`,
 `citation`, `node_id`. `grounded=False` is the explicit miss, never fabricated
 prose.
 
-**`GraphNode`** [AST:src/pyforge/scribe/models.py:L140] — `id`, `kind`, `title`,
+**`GraphNode`** [AST:src/pyforge/scribe/models.py:L148] — `id`, `kind`, `title`,
 `text`, `citation`, `valid_from`, `valid_until`, `superseded_by`, `stale`
 (Story 6.3). `is_current` is `valid_until is None`. `stale` is set by the compile
 against the store's `compiled_at`, only on a current node; recall's own withhold
@@ -339,7 +339,7 @@ The 20 classes. A line lists the class's fields and methods as the source declar
 
 - `class CaptureResult` — What `capture()` did, for the CLI layer to report back: `record:
   CaptureRecord`, `path: Path`, `memory_index_line: str`.
-  [AST:src/pyforge/scribe/capture.py:L57]
+  [AST:src/pyforge/scribe/capture.py:L63]
 
 ### `catalog.py`
 
@@ -420,7 +420,7 @@ The 20 classes. A line lists the class's fields and methods as the source declar
 - `class GraphNode(BaseModel)` — One compiled knowledge-graph fact (Story 2.1/2.2, AD-1/AD-5):
   `id: str`, `kind: GraphNodeKind`, `title: str`, `text: str`, `citation: str`, `valid_from:
   datetime`, `valid_until: Optional[datetime] = None`, `superseded_by: Optional[str] = None`,
-  `stale: bool = False`, `def is_current(self) -> bool`. [AST:src/pyforge/scribe/models.py:L140]
+  `stale: bool = False`, `def is_current(self) -> bool`. [AST:src/pyforge/scribe/models.py:L148]
 
 ### `recall.py`
 

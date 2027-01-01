@@ -53,6 +53,7 @@ class CaptureRecord(BaseModel):
     description: str
     text: str
     supersedes: Optional[str] = None
+    hub: Optional[str] = None
     captured_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     source: str = "scribe capture"
 
@@ -79,6 +80,8 @@ class CaptureRecord(BaseModel):
         ]
         if self.supersedes is not None:
             lines.append(f'supersedes: "{_escape(self.supersedes)}"')
+        if self.hub is not None:
+            lines.append(f'hub: "{_escape(self.hub)}"')
         lines.append("---")
         return "\n".join(lines) + "\n"
 
@@ -97,6 +100,7 @@ class CaptureRecord(BaseModel):
         description = ""
         capture_type: Optional[str] = None
         supersedes: Optional[str] = None
+        hub: Optional[str] = None
         in_metadata = False
         for line in frontmatter.splitlines():
             if line.strip() in ("", "---"):
@@ -117,11 +121,15 @@ class CaptureRecord(BaseModel):
                 raw = line.split(":", 1)[1].strip()
                 supersedes = _unescape(raw) if raw else None
                 in_metadata = False
+            elif line.startswith("hub:"):
+                raw = line.split(":", 1)[1].strip()
+                hub = _unescape(raw) if raw else None
+                in_metadata = False
 
         if capture_type not in CAPTURE_TYPES:
             raise ValueError(f"invalid or missing metadata.type in frontmatter: {capture_type!r}")
 
-        return cls(type=capture_type, name=name, description=description, text=text, supersedes=supersedes)
+        return cls(type=capture_type, name=name, description=description, text=text, supersedes=supersedes, hub=hub)
 
 
 #: What kind of real-tool surface a compiled `GraphNode` was read from

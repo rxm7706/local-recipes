@@ -17,6 +17,7 @@ from typer.testing import CliRunner
 
 import pyforge.scribe.cli as cli_module
 import pyforge.scribe.promote as promote_module
+from pyforge.scribe.capture import read_hub
 from pyforge.scribe.cli import app
 from pyforge.scribe.extras import cocoindex_flow as cocoindex_module
 from pyforge.scribe.extras import graphify as graphify_module
@@ -137,7 +138,7 @@ def test_capture_happy_path(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> 
     written = list(project_dir.glob("*.md"))
     assert len(written) == 1
     assert "ADR-005b" in written[0].read_text(encoding="utf-8")
-    assert written[0].name in (memory / "hubs" / "project.md").read_text(encoding="utf-8")
+    assert written[0].name in read_hub(memory, "project")
     assert (memory / "MEMORY.md").read_text(encoding="utf-8") == _MEMORY_MD_STARTER
 
 
@@ -154,8 +155,8 @@ def test_capture_hub_files_the_line_under_that_hub(tmp_path: Path, monkeypatch: 
     )
 
     assert result.exit_code == 0, result.output
-    assert "pin-the-runner-image" in (memory / "hubs" / "ci-workflows.md").read_text(encoding="utf-8")
-    assert "- [" not in (memory / "hubs" / "feedback.md").read_text(encoding="utf-8")
+    assert "pin-the-runner-image" in read_hub(memory, "ci-workflows")
+    assert "- [" not in read_hub(memory, "feedback")
     assert (memory / "MEMORY.md").read_bytes() == before
 
 
@@ -201,7 +202,7 @@ def test_capture_description_names_the_frontmatter_and_the_hub_line(
     assert result.exit_code == 0, result.output
     (record,) = (memory / "feedback").glob("*.md")
     assert 'description: "Pin the runner image."' in record.read_text(encoding="utf-8")
-    hub = (memory / "hubs" / "feedback.md").read_text(encoding="utf-8")
+    hub = read_hub(memory, "feedback")
     assert hub.rstrip("\n").endswith(f"({'../feedback/' + record.name}) — Pin the runner image.")
 
 
@@ -213,7 +214,7 @@ def test_capture_description_at_the_limit_is_kept_whole(tmp_path: Path, monkeypa
     result = runner.invoke(app, ["capture", "--type", "project", "--text", "body", "--description", description])
 
     assert result.exit_code == 0, result.output
-    hub = (tmp_path / ".agents" / "memory" / "hubs" / "project.md").read_text(encoding="utf-8")
+    hub = read_hub(tmp_path / ".agents" / "memory", "project")
     assert hub.rstrip("\n").endswith(" — " + description)
 
 
@@ -295,7 +296,7 @@ def test_capture_slug_collision_writes_second_distinct_file(tmp_path: Path, monk
     memory = tmp_path / ".agents" / "memory"
     written = sorted((memory / "feedback").glob("*.md"))
     assert len(written) == 2
-    hub = (memory / "hubs" / "feedback.md").read_text(encoding="utf-8")
+    hub = read_hub(memory, "feedback")
     assert hub.count("- [") == 2
     assert (memory / "MEMORY.md").read_text(encoding="utf-8") == _MEMORY_MD_STARTER
 
@@ -338,7 +339,7 @@ def test_capture_promote_confirm_yes_writes_file_and_prints_proposal(
     assert "run-tests-first" in output
     assert "pointer-stub:" in output
 
-    hub = (tmp_path / ".agents" / "memory" / "hubs" / "feedback.md").read_text(encoding="utf-8")
+    hub = read_hub(tmp_path / ".agents" / "memory", "feedback")
     assert "run-tests-first" in hub
     assert "hubs/feedback.md line:" in output
 
@@ -527,8 +528,8 @@ def test_capture_transcripts_confirm_yes_writes_file_and_prints_proposal(
     assert "session-a.jsonl:L1" in output
     assert "captured:" in output
 
-    hubs = (tmp_path / ".agents" / "memory" / "hubs").glob("*.md")
-    assert any("SQLite" in hub.read_text(encoding="utf-8") for hub in hubs)
+    memory = tmp_path / ".agents" / "memory"
+    assert any("SQLite" in read_hub(memory, path.stem) for path in (memory / "hubs").glob("*.md"))
 
     # No pointer-stub write-back (unlike --promote): the source transcript
     # is left byte-for-byte unmodified -- it's a historical log, not a
@@ -1573,9 +1574,9 @@ def test_capture_promote_proposal_names_each_class_and_the_hub_the_rule_files_un
     assert "[spent] project_state.md -- finished-status" in output
     assert "hubs/widget-builds.md line:" in output
     assert "hub chosen by:" in output
-    hub = (memory / "hubs" / "widget-builds.md").read_text(encoding="utf-8")
+    hub = read_hub(memory, "widget-builds")
     assert "[widget-log](../feedback/widget-log.md)" in hub.split("## Entries")[1]
-    assert "- [" not in (memory / "hubs" / "feedback.md").read_text(encoding="utf-8")
+    assert "- [" not in read_hub(memory, "feedback")
 
 
 def test_capture_transcripts_leaves_out_a_candidate_with_a_secret_and_warns_naming_the_pattern(

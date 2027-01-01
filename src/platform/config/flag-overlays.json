@@ -137,7 +137,8 @@
     "pyforge.steward.gate.prove_rows": "on",
     "pyforge.steward.parallel_perf_kit": "on",
     "pyforge.scribe.gate.instruction_parity": "on",
-    "pyforge.scribe.gate.team_memory": "on"
+    "pyforge.scribe.gate.team_memory": "on",
+    "pyforge.scribe.gate.bmad_estate": "on"
   },
   "staging": {
     "pyforge.cutover_root": "local-recipes",
@@ -277,7 +278,8 @@
     "pyforge.steward.gate.prove_rows": "on",
     "pyforge.steward.parallel_perf_kit": "on",
     "pyforge.scribe.gate.instruction_parity": "on",
-    "pyforge.scribe.gate.team_memory": "on"
+    "pyforge.scribe.gate.team_memory": "on",
+    "pyforge.scribe.gate.bmad_estate": "on"
   },
   "production": {
     "pyforge.cutover_root": "local-recipes",
@@ -417,6 +419,7 @@
     "pyforge.steward.gate.prove_rows": "on",
     "pyforge.steward.parallel_perf_kit": "on",
     "pyforge.scribe.gate.instruction_parity": "on",
-    "pyforge.scribe.gate.team_memory": "on"
+    "pyforge.scribe.gate.team_memory": "on",
+    "pyforge.scribe.gate.bmad_estate": "on"
   }
 }

@@ -16,6 +16,7 @@ from pathlib import Path
 
 import pytest
 
+from pyforge.scribe.capture import read_hub
 from pyforge.scribe.promote import (
     apply_promotion,
     classify_and_draft,
@@ -386,7 +387,7 @@ def test_apply_promotion_writes_via_capture_and_stubs_the_source(
     assert "31eb4e6bba" not in content
     assert "run the full test suite" in content
 
-    hub = (memory_root / "hubs" / "feedback.md").read_text(encoding="utf-8")
+    hub = read_hub(memory_root, "feedback")
     assert hub.count(results[0].memory_index_line) == 1
     assert "run-tests-first" not in (memory_root / "MEMORY.md").read_text(encoding="utf-8")
 
@@ -870,9 +871,9 @@ def test_a_note_that_names_a_hub_in_its_frontmatter_lands_in_that_hub(
     assert entry.classification == "team-relevant"
     assert entry.hub == "release-trains"
     assert "frontmatter" in entry.hub_reason
-    hub = (topic_hubs / "hubs" / "release-trains.md").read_text(encoding="utf-8")
+    hub = read_hub(topic_hubs, "release-trains")
     assert hub.split("## Entries")[1].count(results[0].memory_index_line) == 1
-    assert "- [" not in (topic_hubs / "hubs" / "feedback.md").read_text(encoding="utf-8")
+    assert "- [" not in read_hub(topic_hubs, "feedback")
 
 
 def test_a_note_without_a_named_hub_lands_in_the_hub_its_triggers_match(
@@ -891,9 +892,9 @@ def test_a_note_without_a_named_hub_lands_in_the_hub_its_triggers_match(
 
     assert entry.hub == "widget-builds"
     assert "Read when" in entry.hub_reason
-    hub = (topic_hubs / "hubs" / "widget-builds.md").read_text(encoding="utf-8")
+    hub = read_hub(topic_hubs, "widget-builds")
     assert hub.split("## Entries")[1].count(results[0].memory_index_line) == 1
-    assert "- [" not in (topic_hubs / "hubs" / "feedback.md").read_text(encoding="utf-8")
+    assert "- [" not in read_hub(topic_hubs, "feedback")
     assert (topic_hubs / "feedback" / "widget-log.md").is_file()
 
 
@@ -910,7 +911,7 @@ def test_a_note_no_topic_fits_lands_in_its_type_hub(source_root: Path, topic_hub
 
     assert entry.hub == "feedback"
     assert "no topic hub fits" in entry.hub_reason
-    assert (topic_hubs / "hubs" / "feedback.md").read_text(encoding="utf-8").count(results[0].memory_index_line) == 1
+    assert read_hub(topic_hubs, "feedback").count(results[0].memory_index_line) == 1
 
 
 def test_a_note_that_names_an_unknown_hub_is_classified_stale_naming_the_hubs(
