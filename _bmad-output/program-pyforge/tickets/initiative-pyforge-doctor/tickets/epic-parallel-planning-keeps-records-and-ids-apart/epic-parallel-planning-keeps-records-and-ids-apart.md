@@ -7,8 +7,9 @@ sources: [docs/dreams/pyforge-doctor.md, docs/dreams/pyforge-steward.md]
 companions: []
 after: []
 risk: high
-refined: false
-updated: 2026-12-30
+refined: true
+surface: ["src/shared/packages/pyforge-doctor/**", "scripts/memlog.py", "scripts/detectors.py", "scripts/deferred_work_check.py", "src/platform/config/flags.json", "src/platform/config/flag-overlays.json", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md", "scripts/.spec-surface-baseline.json", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/test-architecture.md"]
+updated: 2026-12-31
 ---
 
 # Parallel planning keeps records and ids apart (DOCTOR-CAP-123)
@@ -21,11 +22,20 @@ Minted 2026-12-29 from the station Dream's entry of that date, "Doctor's checks 
 
 Two branches plan on one station at once without conflicting records or colliding ids.
 
+## Requirements
+
+- DOCTOR-CAP-123: Doctor shall keep planning records apart and mint collision-resistant ids without contacting origin.
+
+## Story Coverage Matrix
+
+| Story | Slice | Requirements covered |
+| --- | --- | --- |
+| 95.1 | bookkeeping memlog entries go to per-Story files | DOCTOR-CAP-123 |
+
 ## Done when
 
-- Two branches that mint ids without contacting origin receive different ids.
-- Two branches deferring work on one station merge cleanly.
-- A pull request that changes no planning file is unaffected by another branch's planning state.
+- Two branches that append bookkeeping merge cleanly.
+- Remaining Epic 95 Done when stays for Wave 5.
 
 ## Boundaries
 
@@ -58,3 +68,4 @@ Planned scope, to be cut into Stories when the epic is refined:
 - The deferred_work_check.py wrapper and the follow-up half of deferred-work go.
 - bmad-drift drops its classification failures.
 - The speed budget and other timing tests run on a schedule.
+- Decision: 2026-12-31 — Story 95.1 is minted for Wave 4 step 2b and waits on Story 94.1 alone. The remaining Epic 95 work stays for Wave 5.

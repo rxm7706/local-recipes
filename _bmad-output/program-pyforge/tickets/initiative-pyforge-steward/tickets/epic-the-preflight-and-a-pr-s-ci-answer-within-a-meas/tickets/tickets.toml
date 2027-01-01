@@ -711,3 +711,14 @@ hitl = false
 risk = "low"
 notes = ["from: operator, 2026-12-31, 'Folder, then PR'"]
 refine = true
+
+[[entry]]
+id = 61
+type = "bug"
+title = "the interrupt test starts its timer after the handler is ready"
+description = "test_sigint_keeps_scratch_root starts its timer after the interrupt handler is ready, so the test no longer races the running lane."
+verify = "the interrupt timer starts after the handler is ready; the scratch root stays"
+covers = ["STEWRD-CAP-175"]
+after = []
+hitl = false
+risk = "low"

@@ -1,0 +1,14 @@
+# Wave 4 entries.
+
+[[entry]]
+id = 1
+type = "story"
+title = "memory hub listings are derived from the records"
+description = "Memory hub listings are derived from the records, and a capture writes only the new record."
+verify = "a capture writes only the new record; hubs list from the records"
+covers = ["SCRIBE-CAP-53"]
+after = ["72.1", "72.2", "72.3"]
+notes = ["needs: doctor:94.1", "needs: doctor:95.1", "needs: scribe:44.13"]
+hitl = false
+risk = "medium"
+refine = true

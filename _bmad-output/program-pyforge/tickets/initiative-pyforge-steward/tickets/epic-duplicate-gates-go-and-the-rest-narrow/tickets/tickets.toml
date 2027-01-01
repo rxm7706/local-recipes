@@ -21,3 +21,14 @@ after = [1]
 hitl = false
 risk = "medium"
 refine = true
+
+[[entry]]
+id = 4
+type = "bug"
+title = "the cross-station fixture spells the conda-smithy pin once"
+description = "The steward cross-station fixture does not repeat the conda-smithy CalVer pin, and the pin test passes."
+verify = "the pin test exits 0"
+covers = ["STEWRD-CAP-223"]
+after = []
+hitl = false
+risk = "low"

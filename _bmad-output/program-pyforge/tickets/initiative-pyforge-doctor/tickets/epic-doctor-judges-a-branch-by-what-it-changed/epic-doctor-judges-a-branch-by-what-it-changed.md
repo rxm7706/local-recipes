@@ -7,8 +7,9 @@ sources: [docs/dreams/pyforge-doctor.md, docs/dreams/pyforge-steward.md]
 companions: []
 after: []
 risk: high
-refined: false
-updated: 2026-12-30
+refined: true
+surface: ["src/shared/packages/pyforge-doctor/**", "scripts/spec_surface_check.py", "scripts/chain_currency_sweep_check.py", "scripts/docs_*.py", "scripts/detectors.py", "docs/MAP.md", "docs/map.yaml", "src/platform/config/flags.json", "src/platform/config/flag-overlays.json", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md", "scripts/.spec-surface-baseline.json", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/test-architecture.md"]
+updated: 2026-12-31
 ---
 
 # Doctor narrows its docs checks and runs fleet-wide checks after the merge (DOCTOR-CAP-122)
@@ -21,11 +22,20 @@ Minted 2026-12-29 from the station Dream's entry of that date, "Doctor's checks 
 
 Two branches that change different files under one Spec merge cleanly, and no stamp or sweep stands between them.
 
+## Requirements
+
+- DOCTOR-CAP-122: Doctor shall narrow its docs checks and run fleet-wide checks after the merge.
+
+## Story Coverage Matrix
+
+| Story | Slice | Requirements covered |
+| --- | --- | --- |
+| 94.1 | the spec-surface stamp is removed | DOCTOR-CAP-122 |
+
 ## Done when
 
-- No spec-surface stamp or chain-currency sweep runs in detectors-ci.
-- No baseline row stores a line number.
-- A stale docs-currency date is a warning.
+- No spec-surface stamp runs in detectors-ci.
+- Remaining Epic 94 Done when stays for Wave 5.
 
 ## Boundaries
 
@@ -59,3 +69,5 @@ Planned scope, to be cut into Stories when the epic is refined:
 - The page registry is read from each page's frontmatter and rendered at build time (A21).
 - The generated docs pages render at the Pages build, and the flag inventory is a post-merge artifact (A3, B4, B17).
 - Fleet and clock detectors run post-merge or on a schedule.
+- Decision: 2026-12-31 — Story 94.1 is minted for Wave 4 step 2a. The remaining Epic 94 work stays for Wave 5.
+- Decision: 2026-12-31 — Story 94.1 waits on Story 96.4, the gate-flag reader. Story 96.4 is done.

@@ -8,14 +8,14 @@ companions: []
 after: []
 risk: high
 refined: false
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 
 # Every gate sits behind an on-or-off switch (STEWRD-CAP-222)
 
 ## Description
 
-Minted 2026-12-29 from the station Dream's entry of that date, "Every gate sits behind a flag, and work that can wait runs after the merge". Amended 2026-12-30: each gate has a binary on/off switch, and GitHub workflow triggers decide when work runs. CI jobs, detectors, preflight lanes, marshal gates, live tests and hooks have no shared switch. This epic is Wave 4 step 2. It follows Story 248.1 after the pause, the preflight profile, and the keep-or-drop ruling.
+Minted 2026-12-29 from the station Dream's entry of that date, "Every gate sits behind a flag, and work that can wait runs after the merge". Amended 2026-12-30: each gate has a binary on/off switch, and GitHub workflow triggers decide when work runs. CI jobs, detectors, preflight lanes, marshal gates, live tests and hooks have no shared switch. This epic is Wave 4 step 5. It follows herald Story 77.3 and marshal Story 146.1.
 
 ## Outcome
 
@@ -47,6 +47,7 @@ The operator turns any gate on or off with one switch read from main.
 - Decision: 2026-12-29 — the operator lands the session-hook patch that protects the protected gate flags.
 - Decision: 2026-12-30 — each gate switch is binary on/off, read from origin/main. GitHub workflow triggers pull_request, push to main and schedule decide when work runs. The five-state timing flag goes.
 - Decision: 2026-12-31 — operator ruling: Story 248.1 is the first step of Wave 4, after the preflight profile. This epic is Wave 4 step 2 and follows 248.1.
+- Decision: 2026-12-31 — Epic 245 is Wave 4 step 5 and follows Stories 77.3 and 146.1. The earlier step 2 assignment is replaced.
 
 Planned scope, to be cut into Stories when the epic is refined:
 

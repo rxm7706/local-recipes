@@ -1,0 +1,13 @@
+# Wave 4 step 1f.
+
+[[entry]]
+id = 1
+type = "bug"
+title = "the speed budget warns over five seconds and fails over ten"
+description = "The speed-budget test warns when the median is over 5 s and fails when it is over 10 s, locally and in CI."
+verify = "4.9 s passes; 5.1 s warns; 10.1 s fails"
+covers = ["REQ-01", "REQ-02", "REQ-05", "REQ-03", "REQ-04"]
+after = []
+hitl = false
+risk = "low"
+refine = true

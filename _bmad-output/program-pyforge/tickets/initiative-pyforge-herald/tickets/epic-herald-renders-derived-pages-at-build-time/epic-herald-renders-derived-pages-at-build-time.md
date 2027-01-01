@@ -32,6 +32,7 @@ A reader sees the current roadmap, dossier and deck facts, and no branch commits
 | --- | --- | --- |
 | 77.1 | a status change commits no generated page | HERALD-CAP-69 |
 | 77.2 | dossier facts and live tests follow the derived pages | HERALD-CAP-69 |
+| 77.3 | deck facts are derived once per test run | HERALD-CAP-69 |
 
 ## Done when
 

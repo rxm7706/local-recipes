@@ -154,3 +154,14 @@ hitl = false
 risk = "low"
 v6_key = "44-12-the-compile-joins-plans-through-core-s-ticket-rows-keeps-every-entry-title-in-the-ticket-index-and-degrades-on-a-file-it-cannot-read"
 notes = ["needs: marshal:139.1"]
+
+[[entry]]
+id = 13
+type = "bug"
+title = "the spec-not-behind-memlog test passes with full history"
+description = "Scribe test_spec_not_behind_memlog passes on a full-history checkout, including the three steward memlog decisions of 2026-12-31."
+verify = "the test exits 0 with full history"
+covers = ["SCRIBE-CAP-35"]
+after = []
+hitl = false
+risk = "low"

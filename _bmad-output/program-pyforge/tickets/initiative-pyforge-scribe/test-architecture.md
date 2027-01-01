@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: scribe
-source_fingerprint: 61b211fd2b92196b
-story_count: 188
-test_file_count: 44
+source_fingerprint: 7d069e51e3e64896
+story_count: 190
+test_file_count: 47
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-scribe`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 188
+- **Stories parsed:** 190
 - **Epics parsed:** 73
-- **Test files inventoried:** 44 under `src/shared/packages/pyforge-scribe/tests/`
+- **Test files inventoried:** 47 under `src/shared/packages/pyforge-scribe/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `61b211fd2b92196b`
+- **Source fingerprint:** `7d069e51e3e64896`
 
 ## Risk Assessment
 
@@ -136,6 +136,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_currency.py` | meta | 46.3 |
 | `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_home.py` | meta | none observed |
 | `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_index.py` | meta | 32.2, 37.2, 44.11, 45.3 |
+| `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_matches_the_ci_merge_gate.py` | meta | none observed |
 | `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_retired_names.py` | meta | 44.8, 44.9, 46.3 |
 | `src/shared/packages/pyforge-scribe/tests/unit/test_capture.py` | unit | 33.2, 37.3 |
 | `src/shared/packages/pyforge-scribe/tests/unit/test_catalog_bmad_estate.py` | unit | 41.2, 44.3, 45.3 |
@@ -150,6 +151,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-scribe/tests/unit/test_graph_store_plane.py` | unit | 35.1 |
 | `src/shared/packages/pyforge-scribe/tests/unit/test_graph_store_plane_inmemory.py` | unit | none observed |
 | `src/shared/packages/pyforge-scribe/tests/unit/test_graph_store_plugins.py` | unit | 37.3 |
+| `src/shared/packages/pyforge-scribe/tests/unit/test_instruction_parity_flag.py` | unit | 72.1 |
 | `src/shared/packages/pyforge-scribe/tests/unit/test_navigation_owner.py` | unit | 33.1 |
 | `src/shared/packages/pyforge-scribe/tests/unit/test_promote.py` | unit | 37.3 |
 | `src/shared/packages/pyforge-scribe/tests/unit/test_promotion_lag.py` | unit | none observed |
@@ -158,6 +160,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-scribe/tests/unit/test_retrofit_flags.py` | unit | none observed |
 | `src/shared/packages/pyforge-scribe/tests/unit/test_secret_scan.py` | unit | none observed |
 | `src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py` | unit | 37.3 |
+| `src/shared/packages/pyforge-scribe/tests/unit/test_team_memory_flag.py` | unit | none observed |
 | `src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py` | unit | 37.3 |
 
 ## Story Coverage Matrix
@@ -267,6 +270,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 44.10 | the BMAD v7 snapshot and its pointers say v7 is installed, and the two 6.x fi... | none observed |
 | 44.11 | the scribe skill and persona are rebuilt on the v7 store | `src/shared/packages/pyforge-scribe/tests/meta/test_cutover_wording.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_guild_env_membership.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_no_harness_skill_path.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_sentinel_intake.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_skf_skill_ownership.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_skill_follows_the_v7_store.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_spec_not_behind_memlog.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_station_persona.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_index.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_extras_move_list.py` |
 | 44.12 | the compile joins plans through core's ticket rows, keeps every entry title i... | `src/shared/packages/pyforge-scribe/tests/unit/test_compile.py` |
+| 44.13 | the spec-not-behind-memlog test passes with full history | none observed |
 | 45.1 | the requirement lines of scribe's initiative pass spec lint | none observed |
 | 45.2 | scribe's converted plans and entries pass the ticket trace | none observed |
 | 45.3 | scribe's open deferral rows from the move's Epic are triaged | `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_no_store_path_literals.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_skill_follows_the_v7_store.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_spec_not_behind_memlog.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_index.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_catalog_bmad_estate.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_recall.py` |
@@ -349,9 +353,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 70.3 | Release Keep is published | none observed |
 | 70.4 | A new person can start from the folder's README | none observed |
 | 71.1 | living pages name the result file | none observed |
-| 72.1 | the instructions describe the CI merge gate | `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py` |
+| 72.1 | the instructions describe the CI merge gate | `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_instruction_parity_flag.py` |
 | 72.2 | team memory matches the CI merge gate | none observed |
 | 72.3 | the instructions name the gate switches | `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py` |
+| 73.1 | memory hub listings are derived from the records | none observed |
 
 ## Quality Gates
 

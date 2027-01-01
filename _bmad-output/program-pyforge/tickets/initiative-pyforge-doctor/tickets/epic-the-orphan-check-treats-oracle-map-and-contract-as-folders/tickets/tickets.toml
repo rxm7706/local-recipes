@@ -1,0 +1,13 @@
+# Wave 4 step 1 entries follow.
+
+[[entry]]
+id = 1
+type = "bug"
+title = "the orphan check treats oracle-map and contract as conventional folders"
+description = "Doctor treats oracle-map and contract as conventional folders, and the steward search finishes and judges the tree."
+verify = "oracle-map and contract are conventional; steward search finishes"
+covers = ["REQ-01", "REQ-02", "REQ-03"]
+after = []
+hitl = false
+risk = "low"
+refine = true

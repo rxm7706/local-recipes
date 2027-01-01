@@ -1,40 +1,51 @@
 ---
 type: epic
-title: "Preflight reuses each lane by its inputs (STEWRD-CAP-218)"
+title: "Preflight reruns only the lanes that were not green (STEWRD-CAP-218)"
 parent: initiative-pyforge-steward
 covers: [STEWRD-CAP-218]
 sources: [docs/dreams/pyforge-steward.md]
 companions: []
 after: []
 risk: high
-refined: false
+refined: true
+surface: ["src/shared/packages/pyforge-steward/**", "docs/governance/preflight-budgets.toml", "tests/scripts/**", "pixi.toml", "docs/how-to/pixi-tasks.md", "src/platform/config/flags.json", "src/platform/config/flag-overlays.json", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/test-architecture.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md"]
 updated: 2026-12-31
 ---
 
-# Preflight reuses each lane by its inputs (STEWRD-CAP-218)
+# Preflight reruns only the lanes that were not green (STEWRD-CAP-218)
 
 ## Description
 
-Holds deferred Story 241.5, moved out of Epic 241 on 2026-12-31. The Story is the first step of Wave 4, after a preflight profile replays it on real run pairs, including reuse of green lanes from red runs. It is not built and not amended before that profile and the keep-or-drop ruling.
+Holds Story 248.1. After the 2026-12-31 ruling, that Story is the smaller rerun rule. After a red run on an unchanged tree, `pr-preflight` reruns only the lanes that were not green.
 
 ## Outcome
 
-Wave 4 starts with that ruling. If the Story is kept, lane reuse lands. If it is dropped, this epic is dropped with it.
+A repeated red run on an unchanged tree reruns only the lanes that were not green.
+
+## Requirements
+
+- STEWRD-CAP-218: WHEN a red run is repeated on an unchanged tree, `pr-preflight` shall rerun only the lanes that were not green.
+
+## Story Coverage Matrix
+
+| Story | Slice | Requirements covered |
+| --- | --- | --- |
+| 248.1 | preflight reruns only the lanes that were not green | STEWRD-CAP-218 |
 
 ## Done when
 
-- The operator rules on Story 248.1 after the preflight profile replay.
-- If the Story is kept, its requirements hold. If it is dropped, this epic is dropped with it.
+- Story 248.1 is done.
+- STEWRD-CAP-218 ships after 248.1 is done.
 
 ## Boundaries
 
-- Non-goal: Building or amending Story 248.1 before that ruling.
-- Non-goal: Closing Epic 241, which now ends at Story 241.4.
+- Non-goal: Full lane reuse by inputs, which the 2026-12-31 ruling dropped.
+- Non-goal: Closing Epic 241, which ends at Story 241.4.
 
 ## References
 
 - parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, STEWRD-CAP-218
-- dream — docs/dreams/pyforge-steward.md, 2026-12-29
+- dream — docs/dreams/pyforge-steward.md, 2026-12-31
 - capability — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/capabilities-pyforge-steward/capabilities-pyforge-steward.md, STEWRD-CAP-218
 
 ## Notes
@@ -43,3 +54,5 @@ Wave 4 starts with that ruling. If the Story is kept, lane reuse lands. If it is
 - Decision: 2026-12-31 — Story 248.1 drops its after wait on 241.4. Story 241.4 is already on main, and Epic 248 does not declare a wait on Epic 241.
 - Decision: 2026-12-31 — operator ruling: Story 248.1 is the first step of Wave 4, after the preflight profile. The board that relies on waves names that Story.
 - Decision: 2026-12-31 — Epic 248 tickets.toml description, Done when, and Boundaries name Story 248.1 as the first step of Wave 4 after the preflight profile.
+- Decision: 2026-12-31 — operator ruling: "Use the new order — Small fixes, then the three conflict Stories, then 245; 248.1 becomes the smaller rerun rule". Story 248.1 drops its other requirements.
+- Decision: 2026-12-31 — Story 248.1 is Wave 4 step 3, after the small fixes and the conflict Stories. The earlier first-step ruling is replaced.

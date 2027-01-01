@@ -1,0 +1,14 @@
+# Wave 4 entries.
+
+[[entry]]
+id = 1
+type = "story"
+title = "the ticket store is read in process without its lock"
+description = "Read-only ticket-store calls run in process without the exclusive lock, and tickets.py is not edited."
+verify = "a detector run at jobs 4 shows no ticket-store timeouts"
+covers = ["MARSHL-CAP-319"]
+after = []
+hitl = false
+risk = "high"
+notes = ["needs: steward:248.1", "needs: marshal:87.25"]
+refine = true

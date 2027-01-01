@@ -653,6 +653,16 @@ verify_commands = [
   "scripts/.spec-surface-baseline.json",
 ]
 
+"44" = [  # SCRIBE-CAP-35 full-history spec-not-behind-memlog, added 2026-12-31.
+  "src/shared/packages/pyforge-scribe/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/**",
+  "docs/dreams/pyforge-scribe.md",
+  "docs/dreams/pyforge-steward.md",
+  "scripts/.spec-surface-baseline.json",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+]
+
 [model_tier_map.heavy]
 dev = { harness = "cursor", model = "composer-2.5-fast" }
 review = { harness = "cursor", model = "composer-2.5-fast" }

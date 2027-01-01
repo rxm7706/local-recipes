@@ -1,7 +1,7 @@
 ---
 title: "a performance kit measures the preflight on each machine"
 ticket: 59
-status: built
+status: done
 interactive: false
 review: none
 baseline_revision: "2683cc62ae0cd6ade961c1765427d8aae4fe89ee"

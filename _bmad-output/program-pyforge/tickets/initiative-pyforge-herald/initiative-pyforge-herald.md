@@ -184,6 +184,7 @@ Herald's Four Moments of Proclamation framework guides all factory communication
 - **Publishing to claude.ai is the operator's act** (2026-11-28, HERALD-CAP-66; HERALD-CAP-47's rule). Nothing herald runs writes to the operator's claude.ai account: the operator publishes, or an operator-owned routine does, and nothing in the repository installs a schedule.
 - **The currency check is advisory, and doctor judges** (2026-11-28, HERALD-CAP-66; Charter §5). The check never gates a pull request; doctor's source runs the script from doctor's own checkout and never imports `pyforge.herald`.
 - **The infographic pptx and Marp pair stay, and a pptx is re-exported only when its inputs change** (2026-11-28, HERALD-CAP-9, HERALD-CAP-22). The refresh run derives with the pinned Playwright headless shell and the bundled fonts from the lock, with no `pixi add` or `pixi update`.
+- WHEN a test run derives deck facts, Herald shall derive them once for that run.
 
 ## Boundaries
 
@@ -237,3 +238,4 @@ Herald's Four Moments of Proclamation framework guides all factory communication
 - Dropped: HERALD-REQ-49 — the fold wrote it from the tail of a PRD sentence ('FR-14.2 is the next free id'), which the PRD never defines as a requirement, so no Story realizes it and its clause only records the next free id (`prd-pyforge-herald-2026-08-01.md` lines 1603 and 1715); operator ruling 2026-12-19 (ed), recorded on `docs/dreams/pyforge-steward.md`.
 - Decision: 2026-12-26 — canonical alignment: the ticket's lines take the ruled names; the memlog holds the decision.
 - Decision: 2026-12-29 — HERALD-CAP-69 minted with Epic 77 for the parallel-work effort; the operator selected the recommended option on cards 1 to 22 and A plus C on card 23. The memlog holds the decisions.
+- Decision: 2026-12-31 — Wave 4 step 4a is herald Story 77.3. Herald derives deck facts once per test run. The Constraints line follows. The memlog holds the decision.

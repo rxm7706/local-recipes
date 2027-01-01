@@ -287,3 +287,14 @@ after = ["87.23"]
 hitl = false
 risk = "low"
 v6_key = "87-24-the-delete-refusing-test-hook-ignores-the-machine-s-own-git-config"
+
+[[entry]]
+id = 25
+type = "bug"
+title = "a preserve snapshot commit has a fixed date"
+description = "The preserve snapshot commit has one fixed date, and the marshal test that reads it stops failing at random."
+verify = "two runs of the same tree read the same snapshot identity"
+covers = ["MARSHL-CAP-287"]
+after = []
+hitl = false
+risk = "low"
