@@ -64,6 +64,7 @@ from pyforge.core.roster import STATIONS as _ROSTER_STATIONS
 from ..checks.env_hygiene import _PRUNED_DIR_NAMES
 from ..cli_bridge import CliBridgeError, run_git
 from ..models import UNEVALUABLE_EVIDENCE_KEY, DoctorStatus, Finding, Source
+from ..narrowed_docs_checks import narrowed_docs_checks_enabled
 from . import degrade_on_exception, store
 
 __all__ = (
@@ -2573,6 +2574,12 @@ def gather_spec_surface(target: Path) -> tuple[Finding, ...]:
     still surfacing its own DRIFT-PRESUMED section. ``stale-surface`` (a
     Spec ``surface:`` glob matching no tracked file, Story 38.2) is the same
     kind of WARN: reported beside the OK verdict, never changing the exit code.
+
+    Doctor Story 94.1 (DOCTOR-CAP-122): WHILE
+    ``pyforge.doctor.narrowed_docs_checks`` is on, a ``drift`` finding does
+    not gate. The stamp writes nothing in that state, so a later governed-file
+    change would otherwise fail ``spec-surface-check`` with no way to land.
+    WHILE the flag is off, or it cannot be read, unstamped drift still FAILs.
     """
     return degrade_on_exception(Source.SPEC_SURFACE, "spec-surface", lambda: _gather_spec_surface(target))
 
@@ -2624,6 +2631,10 @@ def _gather_spec_surface(target: Path) -> tuple[Finding, ...]:
         )
 
     raw, presumed = _check_spec_surface(target, files)
+    # Story 94.1: WHILE the stamp is skipped, drift cannot be cleared by
+    # --write-baseline, so it must not FAIL spec-surface-check.
+    if narrowed_docs_checks_enabled():
+        raw = [item for item in raw if item.get("kind") != "drift"]
     presumed_findings = tuple(
         Finding(
             source=Source.SPEC_SURFACE,

@@ -28,6 +28,7 @@ from pathlib import Path
 from typing import Any
 
 from pyforge.core import planning_store, ticket_tree
+from pyforge.core.flags import read_boolean
 from pyforge.core.process import PosixProcess, ProcessError, ProcessPort
 
 from .adapters.doctor_cli import Unavailable, read_spec_surface
@@ -482,6 +483,10 @@ def _reconcile_spec_surface_drift(
     absorbed into a scoped stamp -- scoping the stamp would accept that
     unrelated drift as reconciled too.
 
+    Doctor Story 94.1 (DOCTOR-CAP-122): WHILE ``pyforge.doctor.narrowed_docs_checks``
+    is on, a landing writes no spec-surface stamp and this reconcile returns
+    without calling the stamp. WHILE the flag is off, the stamp still runs.
+
     Doctor Story 83.4: a spec is keyed ``<initiative>/<slug>`` and its memlog is its initiative's
     (``_initiative_memlog``), the file the stamp reads its ``Surface reconcile`` lines from. The landing
     appends its own event there, and the stamp appends its line there too, so each pass commits the baseline
@@ -528,6 +533,8 @@ def _reconcile_spec_surface_drift(
     subprocess failing, or the reconcile commit failing to push) reports
     through ``MRS-DISP-048`` and refuses: none of THESE may reach
     ``forge.merge_pr`` with known, un-reconciled drift left behind."""
+    if read_boolean("pyforge.doctor.narrowed_docs_checks", default=False):
+        return _SpecSurfaceReconcileOutcome(finding=None, refuse=False)
     first_read = read_spec_surface(worktree, process)
     if isinstance(first_read, Unavailable):
         # Unlike the failures below, this fires before we know whether the

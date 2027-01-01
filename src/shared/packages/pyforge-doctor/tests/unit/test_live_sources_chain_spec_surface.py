@@ -45,6 +45,15 @@ from pyforge.doctor.sources import chain
 pytestmark = pytest.mark.live_tree
 
 
+@pytest.fixture(autouse=True)
+def _stamp_fallback_flag_off(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Story 94.1: existing stamp tests exercise the flag-off fallback."""
+    from pyforge.testing_kit.flags import flagd_tree
+
+    tree = flagd_tree(tmp_path, {"pyforge.doctor.narrowed_docs_checks": "off"})
+    monkeypatch.setenv("PYFORGE_FLAGS_PATH", str(tree))
+
+
 def _repo_root() -> Path:
     """This repository's root, resolved when a test runs (never at import time)."""
     root = Path(__file__).resolve().parents[6]

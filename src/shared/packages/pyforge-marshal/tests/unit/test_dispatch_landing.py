@@ -41,6 +41,26 @@ from pyforge.marshal.dispatch_land import (
 _REAL_EXECUTE_DISPATCH_LAND = execute_dispatch_land
 
 
+@pytest.fixture(autouse=True)
+def _stamp_fallback_flag_off(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Story 94.1: existing landing stamp tests exercise the flag-off fallback.
+
+    Package-half tests must not open the live flag tree. Patch the landing
+    reader so only this key reads off; other keys still walk up to the
+    checkout tree.
+    """
+    from pyforge.marshal import dispatch_land
+
+    real = dispatch_land.read_boolean
+
+    def _read(key: str, default: bool = False, **kwargs):
+        if key == "pyforge.doctor.narrowed_docs_checks":
+            return False
+        return real(key, default, **kwargs)
+
+    monkeypatch.setattr(dispatch_land, "read_boolean", _read)
+
+
 def _built_plan_text(text: str) -> str:
     """Keep a planted spec's frontmatter, and make the plan landable."""
     if not text.startswith("---"):

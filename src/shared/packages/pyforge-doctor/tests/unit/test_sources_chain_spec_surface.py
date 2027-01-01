@@ -62,6 +62,15 @@ def _isolate_git_env(monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.delenv(var, raising=False)
 
 
+@pytest.fixture(autouse=True)
+def _stamp_fallback_flag_off(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Story 94.1: existing drift tests exercise the flag-off fallback."""
+    from pyforge.testing_kit.flags import flagd_tree
+
+    tree = flagd_tree(tmp_path, {"pyforge.doctor.narrowed_docs_checks": "off"})
+    monkeypatch.setenv("PYFORGE_FLAGS_PATH", str(tree))
+
+
 def _git(repo: Path, *args: str) -> str:
     result = subprocess.run(
         ["git", *args],
@@ -271,6 +280,30 @@ def test_governed_file_changed_without_memlog_moving_reports_drift_fail(
     finding = next(f for f in findings if f.check == "drift")
     assert finding.status is DoctorStatus.FAIL
     assert finding.evidence["path"] == "governed.py"
+
+
+def test_governed_file_drift_does_not_fail_when_narrowed_docs_checks_is_on(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Story 94.1: WHILE the flag is on, unstamped drift does not FAIL the gather."""
+    from pyforge.testing_kit.flags import flagd_tree
+
+    tree = flagd_tree(tmp_path, {"pyforge.doctor.narrowed_docs_checks": "on"})
+    monkeypatch.setenv("PYFORGE_FLAGS_PATH", str(tree))
+    repo = tmp_path / "repo"
+    _init_repo(repo)
+    sd = _write_spec(repo, "doctor", "foo", surface=["governed.py"])
+    (sd / ".memlog.md").write_text("initial entry\n", encoding="utf-8")
+    (repo / "governed.py").write_text("x = 1\n", encoding="utf-8")
+    _write_allowlist(repo, [])
+    _add_commit(repo)
+    _stamp(repo)
+    (repo / "governed.py").write_text("x = 2\n", encoding="utf-8")
+    _add_commit(repo, "change governed.py without touching the memlog")
+
+    findings = chain.gather_spec_surface(repo)
+
+    assert not any(f.check == "drift" for f in findings), findings
 
 
 def test_governed_file_changed_after_memlog_moves_and_names_it_is_clean(

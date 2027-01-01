@@ -4,7 +4,7 @@ sources:
   - scripts/spec_surface_check.py
   - scripts/memlog.py
   - .agents/memory/feedback/spec-surface-check-py-s-write-baseline-reads-git-ls-files-so.md
-verified: 2026-12-26
+verified: 2026-12-31
 ---
 
 # How to Reconcile Spec Surface Drift
@@ -12,6 +12,8 @@ verified: 2026-12-26
 PyForge governs every tracked file under a Spec's *surface* (its manifest of files) or an explicit allowlist (`scripts/spec_surface_allowlist.txt`). The `spec-surface-check` detector enforces this by verifying that every change to a governed file is accompanied by a `Surface reconcile` line naming the owning Spec on its initiative's `.memlog.md`, against the hashes stamped in `scripts/.spec-surface-baseline.json`. A Spec is keyed `<initiative>/<spec slug>`, the initiative by its short name (`doctor/pyforge-doctor`, `marshal/pyforge-core`, `guild/pyforge-charter`).
 
 If you add, modify, or remove a governed file without the memlog moving, `spec-surface-check` reports a `drift` finding and `detectors-ci` fails. If a reconcile line for the Spec moved but none names the changed path, you get a `drift-presumed` warning instead.
+
+WHILE `pyforge.doctor.narrowed_docs_checks` is on, `scripts/spec_surface_check.py --write-baseline` writes nothing and leaves the baseline untouched, and `spec-surface-check` does not FAIL a governed-file change: a later branch can pass `detectors-ci` without a stamp, and two branches that change different files under one Spec can merge without a stamp conflict. Coverage findings such as `ungoverned` still FAIL. WHILE the flag is off, or the flag cannot be read, the stamp still writes and unstamped drift still FAILs.
 
 This guide explains how to safely reconcile that drift.
 
@@ -57,7 +59,7 @@ Stage the specific paths you changed rather than `git add .` — check first whe
 
 ## Step 4: Stamp the Baseline
 
-Once the files are staged and the memlog is updated, stamp the new spec surface baseline. **You must scope the stamp to the specific spec that drifted.**
+Once the files are staged and the memlog is updated, stamp the new spec surface baseline. **You must scope the stamp to the specific spec that drifted.** WHILE `pyforge.doctor.narrowed_docs_checks` is on, this command exits 0 and writes nothing.
 
 ```bash
 python scripts/spec_surface_check.py --write-baseline --spec <initiative>/<spec slug>
