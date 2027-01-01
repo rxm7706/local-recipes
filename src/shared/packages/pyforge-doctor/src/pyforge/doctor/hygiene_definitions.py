@@ -197,6 +197,10 @@ _CONVENTIONAL_DIRECTORIES = frozenset(
         # conversion archived beside the ticket.
         "tickets",
         "archive-v6",
+        # Doctor bug 98.1: steward's per-capability oracle-map and contract
+        # folders. Their files stay out of the inbound-reference grep.
+        "oracle-map",
+        "contract",
     }
 )
 
