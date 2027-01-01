@@ -13,7 +13,7 @@ Independent review is a later session. Full `pr-preflight` was not run.
 
 Send-back after independent review 1 returned NOT CLEAR (review tree
 `5fff1d6e5056acef9c3e3b4167d3abed9edb591c`). That send-back fixed F1, F3, F4, F5, F6 and F7, re-verified docs
-(F8), and left F2 for the operator (see `## Follow-ups`). Send-back 2, after re-review 1 returned NOT CLEAR,
+(F8), and left F2 for the operator (see `DW-steward-248-1`). Send-back 2, after re-review 1 returned NOT CLEAR,
 closed G1 (a run killed after its `ok` install record, before its run record, no longer lets the lane cache skip
 a lane — false green / skipped red lane), added the G2 chain-propagation write-path test, corrected the G3 docs
 (the how-to, `contract.md` and `contract/STEWRD-CAP-218.md`: `preflight-prove-rows` always reruns and when an
