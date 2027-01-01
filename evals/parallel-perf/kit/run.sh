@@ -29,7 +29,7 @@ done
 for w in "$@"; do
   # An empty answer is a user manager too busy to reply, not a unit that ended.
   until [ -s "$RUNS/$tag-$w.mempeak" ] || [[ "$(systemctl --user show -P ActiveState "parallel-perf-$tag-$w")" =~ ^(inactive|failed)$ ]]; do sleep 2; done
-  if [ -s "$RUNS/$tag-$w.rc" ] && [ ! -s "$RUNS/$tag-$w.mempeak" ]; then
+  if [ -s "$RUNS/$tag-$w.rc" ] && [ ! -s "$RUNS/$tag-$w.mempeak" ] && [ ! -e "${PERF_PEAK_PROBE:-/sys/fs/cgroup/user.slice/memory.peak}" ]; then
     echo "$tag-$w finished, but this kernel gives no memory.peak for its unit (Linux 5.19 or newer does); stopping" >&2; exit 4
   fi
   [ -s "$RUNS/$tag-$w.mempeak" ] || dead+=" $tag-$w"

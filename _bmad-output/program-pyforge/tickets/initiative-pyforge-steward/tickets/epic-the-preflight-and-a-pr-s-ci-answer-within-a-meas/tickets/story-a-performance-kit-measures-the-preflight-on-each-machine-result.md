@@ -47,8 +47,10 @@ Ruling: an experiment in which one run died has no result at all. Cost if wrong:
 
 Independent review on 2026-12-31, in a session that did not build this: PASS on `7f6bb4769`, with no blocking finding. Its six points to fix, and the attribution of three choices in the Story's Notes, are in the commit after that one:
 
-- The report's start times for quick lanes, its top 3 sum and its text on decision D are recomputed from `runs.json`.
+- The report's start times for quick lanes and its text on decision D are recomputed from `runs.json`. Its top 3 sum follows the ranges in its own table.
 - The README says to edit `kit/inputs.toml`, because the scripts read no other file.
 - A kernel without `memory.peak` ends the measurement after the first run.
 - The summary names a parallel step that was skipped.
 - Two tests keep a margin when the free memory changes while they run.
+
+The reviewer confirmed that commit, `4c108ea3b`: PASS. CI then showed that the flag key was missing from steward's public contract, which the next commit adds. That commit also stops a run that was killed for memory from being taken for an old kernel.

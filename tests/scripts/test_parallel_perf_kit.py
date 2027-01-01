@@ -283,9 +283,16 @@ def test_case_5_a_dead_run_gives_no_result(kit: Kit, how: str) -> None:
 
 def test_case_5_a_kernel_without_peak_memory_stops_the_measurement(kit: Kit) -> None:
     """Every run would look dead, so the first one ends it, not the sixteenth."""
-    done = kit.run("all.sh", "laptop", FAKE_NO_PEAK="1")
+    done = kit.run("all.sh", "laptop", FAKE_NO_PEAK="1", PERF_PEAK_PROBE=str(kit.root / "absent"))
     assert done.returncode == 4, (done.stdout[-2000:], done.stderr[-2000:])
     assert "memory.peak" in done.stderr and len(kit.calls("systemd-run")) == 1
+
+
+def test_case_5_a_run_killed_before_its_peak_was_read_is_only_dead(kit: Kit) -> None:
+    """The kernel can measure, so a missing peak is this run's own fault and the measurement goes on."""
+    kit.set_up()
+    done = kit.run("run.sh", "t", "touched", "default", "a", FAKE_NO_PEAK="1", PERF_PEAK_PROBE=str(kit.kit / "run.sh"))
+    assert done.returncode == 5 and "t-a" in done.stderr and "memory.peak" not in done.stderr
 
 
 def test_case_5_an_interrupted_run_stops_its_units(kit: Kit) -> None:
