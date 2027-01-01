@@ -113,3 +113,20 @@ def test_gemini_boot_names_the_public_hub_read() -> None:
     text = (_repo_root() / "GEMINI.md").read_text(encoding="utf-8")
     assert "scribe hub" in text, "GEMINI.md must name the documented hub read"
     assert "open a hub when its trigger" not in text
+
+
+def test_brief_template_does_not_tell_the_lead_to_read_the_hub_file_as_the_listing() -> None:
+    """A flag-on capture does not rewrite the hub file. The lead must be told to run scribe hub."""
+    text = (_repo_root() / "docs" / "reference" / "agent-brief-template.md").read_text(encoding="utf-8")
+    header = text.split("## ", 1)[0]
+    collapsed = " ".join(header.split())
+    assert "scribe hub" in collapsed, "the brief template must name the documented hub read"
+    assert "read it before briefing" not in collapsed
+    assert "hubs/orchestration.md`; read it" not in collapsed
+
+
+def test_on_trigger_briefing_instruction_names_the_public_hub_read() -> None:
+    text = (_repo_root() / "docs" / "reference" / "agents-md-on-trigger.md").read_text(encoding="utf-8")
+    lines = [line for line in text.splitlines() if "Briefing, starting or coordinating" in line]
+    assert lines, "the on-trigger page must keep the briefing pointer"
+    assert "scribe hub" in lines[0], "the briefing instruction must name the documented hub read"
