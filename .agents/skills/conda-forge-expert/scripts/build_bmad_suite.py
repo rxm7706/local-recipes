@@ -4,7 +4,7 @@ Build every **active** bmad-suite member into the local ``build_artifacts/``
 channel (cheap → heavy), then ``recipes/bmad-suite``.
 
 Members have no inter-package run dependencies; build order is fail-fast
-(light skill payloads first, npm/dashboard compiles last) so an early failure
+(light skill payloads first, npm compiles last) so an early failure
 costs less time and the local channel accumulates artifacts for metapackage
 test solvability (``native-build.sh`` auto-injects ``build_artifacts/<plat>/``).
 
