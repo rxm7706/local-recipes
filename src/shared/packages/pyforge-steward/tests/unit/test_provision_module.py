@@ -282,16 +282,19 @@ def test_v7_a_row_the_lock_already_holds_runs_nothing(tmp_path, monkeypatch, cap
         assert f"row {row!r} is already provisioned" in out and "nothing was run" in out
 
 
-def test_v7_a_module_with_no_row_is_refused_naming_the_module_set(tmp_path, monkeypatch, capsys):
+@pytest.mark.parametrize("code", ["bmb", "utility-skills"])
+def test_v7_a_module_with_no_row_is_refused_naming_the_module_set(tmp_path, monkeypatch, capsys, code: str):
+    """A 6.x module name is no row, so it is refused. `utility-skills` stood for the fixture's `utility` row until
+    Story 249.1, so the case fails if that alias comes back."""
     root = _v7_tree(tmp_path, monkeypatch)
     calls: list[list[str]] = []
     monkeypatch.setattr("pyforge.steward.provision._run_skills_cli", _fake_cli(root, calls))
 
-    rc = main(["provision", "--module", "bmb"])
+    rc = main(["provision", "--module", code])
 
     assert rc == EXIT_FAILED
     err = capsys.readouterr().err
-    assert "docs/governance/bmad-module-set.toml has no row named 'bmb' (its rows: labs, tea, utility)" in err
+    assert f"docs/governance/bmad-module-set.toml has no row named {code!r} (its rows: labs, tea, utility)" in err
     assert calls == []
 
 

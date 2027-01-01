@@ -55,11 +55,12 @@ _FETCH_TIMEOUT_SECONDS = 5.0
 _RELEASE_TRIPLE_RE = re.compile(r"(?:\d+!)?(\d+)\.(\d+)\.(\d+)")
 _USER_AGENT = "pyforge-steward/suite-pipeline-truth"
 
-# The Dream / install-matrix roster — the operator's 13 rows, never derived from
+# The Dream / install-matrix roster — the operator's rows, never derived from
 # pixi pins (skill-forge has no pin; doctor's watched set is a different cut).
-# Story 164.6: seven rows are `deprecated` since the move to BMAD v7 (operator
-# rulings 2026-12-07 (aq) and (ar); the second 2026-12-06 Dream entry's (b)),
-# mirroring recipes/bmad-suite/suite-members.yaml; six stay active.
+# Eight rows, mirroring recipes/bmad-suite/suite-members.yaml: six active, and two
+# `deprecated` since the move to BMAD v7 (Story 164.6; operator rulings 2026-12-07
+# (aq) and (ar)). Five more left on 2027-01-01, their repository archived or gone
+# (Story 249.1).
 BASELINE_ID_2026_08_22 = "2026-08-22-research-matrix"
 
 

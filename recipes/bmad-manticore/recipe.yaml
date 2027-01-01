@@ -106,7 +106,7 @@ extra:
 # Header:
 #    # Packaged in the 2026-07-26 agent-CLI wave alongside caveman / codegraph /
 #    # headroom-ai. Same shape as the sibling bmad-code-org content bundles
-#    # (bmad-utility-skills, bmad-labs-skills): a noarch:generic skills payload
+#    # (bmad-labs-skills): a noarch:generic skills payload
 #    # under share/<name>/ plus a Python installer entry point.
 # context:
 #    # Snapshot of main at c9bcf759 (head as of the 2026-08-21 BMAD 6.11.0
@@ -137,9 +137,7 @@ extra:
 # about:
 #    # Upstream ships its own LICENSE (MIT, Copyright (c) 2026 Brian Madison),
 #    # so license_file resolves from the extracted archive — canonical
-#    # License-File pattern (1), no vendored copy needed. This is the
-#    # difference from bmad-utility-skills, which vendors LICENSE because
-#    # upstream has none (and is therefore submission-held).
+#    # License-File pattern (1), no vendored copy needed.
 # requirements:
 #    # python is required only by the bmad-manticore-install entry point.
 #    # The pipeline's real runtime prerequisites (uv, ffmpeg, node, git) are

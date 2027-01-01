@@ -42,9 +42,7 @@ def test_the_routing_section_names_the_filing_grammar():
     assert "this persona writes no file directly" in " ".join(section.split())
 
 
-def test_the_routing_section_names_no_skill_that_is_not_on_disk():
-    """A reader the section sends to a skill finds it: every code span that names a `bmad-os-*` skill is a folder."""
-    root = _repo_root()
-    section = _routing_section((root / PERSONA_SKILL_MD).read_text(encoding="utf-8"))
-    named = re.findall(r"`(bmad-os-[a-z-]+)`", section)
-    assert [name for name in named if not (root / ".agents/skills" / name / "SKILL.md").is_file()] == []
+def test_the_routing_section_sends_no_reader_to_a_deleted_utility_skill():
+    """The changelog and the posts were two `bmad-os-*` skills; the section names none of that family."""
+    section = _routing_section((_repo_root() / PERSONA_SKILL_MD).read_text(encoding="utf-8"))
+    assert "bmad-os-" not in section

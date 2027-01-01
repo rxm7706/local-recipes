@@ -79,6 +79,19 @@ def test_every_bmad_os_skill_on_disk_is_the_estates_own() -> None:
         assert found == ["bmad-os-docs-audit"], folder
 
 
+def test_no_persona_sends_a_reader_to_a_bmad_os_skill_that_is_not_on_disk() -> None:
+    skills = _root() / ".agents/skills"
+    personas = sorted(skills.glob("bmad-agent-*/SKILL.md"))
+    assert personas
+    dead = {
+        (persona.parent.name, name)
+        for persona in personas
+        for name in re.findall(r"bmad-os-[a-z-]*[a-z]", persona.read_text(encoding="utf-8"))
+        if not (skills / name / "SKILL.md").is_file()
+    }
+    assert dead == set()
+
+
 def test_a_gone_repository_is_named_whole() -> None:
     """The reader of names is no prefix match: a live repository whose name begins with a gone one is not reported."""
     assert _named("https://github.com/bmad-code-org/bmad-builder.git") == ["bmad-code-org/bmad-builder"]
