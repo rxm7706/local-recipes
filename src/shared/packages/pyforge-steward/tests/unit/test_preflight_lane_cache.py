@@ -493,3 +493,98 @@ def test_reuse_disabled_runs_every_selected_lane(repo: Path, monkeypatch: pytest
     runs.red = set()
     assert _run(repo, runs, reuse=False) == preflight.EXIT_OK
     assert sorted(runs.started[before:]) == ["alpha", "beta"], "reuse off reruns every selected lane"
+
+
+# --- G1 send-back 2: a run killed after its install record, before its run record ---------------------------------
+
+
+def _ok_install(run_id: str, *, now: datetime, age_s: float) -> dict:
+    """An ``ok`` install record (``preflight.py`` writes one before any lane starts), with no tree and no lanes."""
+    return {
+        "phase": "install",
+        "run_id": run_id,
+        "started_at": (now - timedelta(seconds=age_s)).isoformat(),
+        "seconds": 1.0,
+        "environments": [_INV],
+        "verdict": "ok",
+    }
+
+
+def test_a_dangling_ok_install_after_the_red_run_reruns_every_lane(repo: Path) -> None:
+    """G1: a run writes an ``ok`` install record before its lanes start, and only SIGINT journals a run record on
+    the way out; SIGTERM, SIGHUP or SIGKILL leave none. An ``ok`` install newer than the cache source with no run
+    record (one carrying ``lanes``) for its ``run_id`` is a run that ran lanes — maybe on another tree — then died
+    before it journaled a verdict. Its lanes are invisible, so every selected lane runs, not the older red greens.
+
+    Equivalent to the killed-run false green: tree A red, a run on tree B rewrote an artifact then was killed, the
+    tree reset to A; without this rule the next run skips ``alpha`` and a consumer reads tree B's artifact (exit 0
+    on a tree that fails)."""
+    state = preflight.tree_state(repo)
+    assert state is not None
+    now = datetime.now(tz=UTC)
+    red = _red_run(state, [_lane_row("alpha", "ok"), _lane_row("beta", "red")], now=now)
+    dangling = _ok_install("killed-run", now=now, age_s=10.0)
+    _write_journal(repo, [red, dangling])
+    lanes = [preflight.Lane("alpha", _INV), preflight.Lane("beta", _INV)]
+    found, keep = preflight.cached_ok_lanes(repo / preflight.JOURNAL_RELATIVE, state, lanes, now=now)
+    assert found is None and not keep, "a dangling ok install newer than the red run makes every selected lane run"
+
+
+def test_a_lane_gone_red_in_a_killed_reuse_off_run_is_not_skipped(repo: Path) -> None:
+    """G1: after a red run, a ``PYFORGE_PREFLIGHT_REUSE=0`` run in which ``alpha`` went red is killed before it
+    journals a run record. The next run must not skip ``alpha`` on the strength of the older red run's green."""
+    state = preflight.tree_state(repo)
+    assert state is not None
+    now = datetime.now(tz=UTC)
+    red = _red_run(state, [_lane_row("alpha", "ok"), _lane_row("beta", "red")], now=now)
+    killed = _ok_install("reuse-off-killed", now=now, age_s=8.0)
+    _write_journal(repo, [red, killed])
+    lanes = [preflight.Lane("alpha", _INV), preflight.Lane("beta", _INV)]
+    _found, keep = preflight.cached_ok_lanes(repo / preflight.JOURNAL_RELATIVE, state, lanes, now=now)
+    assert ("alpha", _INV) not in keep, "alpha may have gone red in the killed run; it is never skipped"
+
+
+def test_an_ok_install_older_than_the_cache_source_does_not_block_reuse(repo: Path) -> None:
+    """G1 boundary: an ``ok`` install of a run that died *before* the cache source is not newer than it, so the
+    later red run re-established this tree's verdict and its green lanes may still be skipped."""
+    state = preflight.tree_state(repo)
+    assert state is not None
+    now = datetime.now(tz=UTC)
+    older_killed = _ok_install("earlier-killed", now=now, age_s=120.0)
+    red = _red_run(state, [_lane_row("alpha", "ok"), _lane_row("beta", "red")], now=now, age_s=30.0)
+    _write_journal(repo, [older_killed, red])
+    lanes = [preflight.Lane("alpha", _INV), preflight.Lane("beta", _INV)]
+    found, keep = preflight.cached_ok_lanes(repo / preflight.JOURNAL_RELATIVE, state, lanes, now=now)
+    assert found is not None and ("alpha", _INV) in keep, "a dangling install older than the cache source is moot"
+
+
+# --- G2 send-back 2: a cached lane's executed_at and cached_from propagate across a chain of partial reruns -------
+
+
+def _alpha_row(record: dict) -> dict:
+    return next(lane for lane in record["lanes"] if lane["task"] == "alpha")
+
+
+def test_a_chain_of_partial_reruns_propagates_the_run_that_executed_a_lane(
+    repo: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """G2 (F3 write path): a cached lane carries the ``run_id`` and finish time of the run that really executed it,
+    propagated unchanged across a chain of partial reruns. A partial rerun must never restart the 30-minute clock
+    (``executed_at``) or re-attribute the lane to itself (``cached_from``).
+
+    This exercises the journal-*write* path (``cached_ok_lanes`` building a cached ``LaneResult``), which the
+    hand-written ``executed_at`` F3 tests do not: run1 executes ``alpha``; run2 caches it from run1; run3 caches it
+    again, now from run2's cached row, where a non-propagating write would point back to run2 instead of run1."""
+    _patch_lane_cache(monkeypatch, True)
+    runs = Runs()
+    runs.red = {"beta"}
+    assert _run(repo, runs, keep_going=True) == preflight.EXIT_LANE_RED  # run1 executes alpha (beta red)
+    run1_id = _judged(repo)[-1]["run_id"]
+    assert _run(repo, runs, keep_going=True) == preflight.EXIT_LANE_RED  # run2: alpha cached from run1
+    run2_alpha = _alpha_row(_judged(repo)[-1])
+    assert run2_alpha.get("cached") is True and run2_alpha["cached_from"] == run1_id
+    assert _run(repo, runs, keep_going=True) == preflight.EXIT_LANE_RED  # run3: alpha cached from run2's cached row
+    run3_alpha = _alpha_row(_judged(repo)[-1])
+    assert run3_alpha.get("cached") is True
+    assert run3_alpha["cached_from"] == run1_id, "cached_from names the run that really executed alpha, not run2"
+    assert run3_alpha["executed_at"] == run2_alpha["executed_at"], "a partial rerun must not refresh alpha's clock"

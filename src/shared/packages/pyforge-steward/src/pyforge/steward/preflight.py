@@ -769,7 +769,7 @@ def cached_ok_lanes(
     # that reached a verdict on a tree (a run record or a ``reuse`` record; not an ``install`` record). If the
     # newest judged run recorded another tree, or a null tree (a dirty tree, or one that moved while it ran), or was
     # itself green, this run is not its repeat: every selected lane runs.
-    found: dict[str, Any] | None = None
+    records: list[dict[str, Any]] = []
     for line in journal_path.read_text(encoding="utf-8").splitlines():
         stripped = line.strip()
         if not stripped:
@@ -778,11 +778,31 @@ def cached_ok_lanes(
             record = json.loads(stripped)
         except json.JSONDecodeError:
             continue
-        if not isinstance(record, dict) or "verdict" not in record or "tree" not in record:
-            continue
-        found = record
-    if found is None or found.get("tree") != state.to_journal() or "lanes" not in found or found.get("verdict") == "ok":
+        if isinstance(record, dict):
+            records.append(record)
+    found_index: int | None = None
+    for index, record in enumerate(records):
+        if "verdict" in record and "tree" in record:
+            found_index = index
+    if found_index is None:
         return None, empty
+    found = records[found_index]
+    if found.get("tree") != state.to_journal() or "lanes" not in found or found.get("verdict") == "ok":
+        return None, empty
+    # Story 248.1 (G1): a run writes an ``ok`` install record (``phase: install``) before any lane starts, and only
+    # SIGINT journals a run record on the way out (:2650); SIGTERM, SIGHUP and SIGKILL leave none. An ``ok`` install
+    # newer than the cache source whose ``run_id`` has no run record (one carrying ``lanes``) is a run that started
+    # its lanes — rewriting artifacts, perhaps on another tree that then reset — and died before it journaled a
+    # verdict. Its lanes are invisible, so the cache source is no longer the newest word on this tree: every selected
+    # lane runs. A red install (:2566) started no lane and needs no such rule.
+    ran_run_ids = {str(record.get("run_id")) for record in records if "lanes" in record}
+    for record in records[found_index + 1 :]:
+        if (
+            record.get("phase") == "install"
+            and record.get("verdict") == "ok"
+            and str(record.get("run_id")) not in ran_run_ids
+        ):
+            return None, empty
     rows = _ok_lane_rows(found)
     status_of: dict[LaneKey, str] = {}
     for lane in found.get("lanes") or []:
