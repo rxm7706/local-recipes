@@ -5308,3 +5308,13 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   origin: doctor Story 91.1, its epic's retrospective; written by hand
   severity: low
   status: open
+
+### DW-doctor-94-1-1: Epic 94 still carries the unmet remainder of DOCTOR-CAP-122 for Wave 5
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-doctor-judges-a-branch-by-what-it-changed/tickets/story-the-spec-surface-stamp-is-removed-result.md`
+  summary: Story 94.1 is done and is the only live covering Story of DOCTOR-CAP-122, but the capability Success is not fully met. Wave 5 still carries the remaining Epic 94 work.
+  evidence: 2026-12-31. Success of DOCTOR-CAP-122 (`_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/capabilities-pyforge-doctor/capabilities-pyforge-doctor.md:505`): "No spec-surface stamp or chain-currency sweep runs in detectors-ci. No baseline row stores a line number. A stale docs-currency date is a warning." Story 94.1 removed the spec-surface stamp while `pyforge.doctor.narrowed_docs_checks` is on (`scripts/spec_surface_check.py:543-557`; result `status: done` at `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-doctor-judges-a-branch-by-what-it-changed/tickets/story-the-spec-surface-stamp-is-removed-result.md:4`). Epic 94 Done when keeps the rest for Wave 5 (`_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-doctor-judges-a-branch-by-what-it-changed/epic-doctor-judges-a-branch-by-what-it-changed.md:37-38`). Unmet remainder, read this session: (1) `scripts/chain_currency_sweep_check.py:41` still declares `DETECTOR = {"scope": "repo"}`, and `pixi run --frozen -e pyforge-guild python scripts/detectors.py --scope repo --list` (the detectors-ci subset, `pixi.toml:1817-1819`) lists `chain_currency_sweep_check` (exit 0). (2) `docs/governance/bmad-v7-conversion-judgments.toml:13` still stores `line = 57` on a judgment row. (3) A stale docs-currency date is still FAIL, not a warning (`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/docs_currency.py:666-671`; `scripts/detectors.py:493` keeps the docs-currency row in detectors-ci). Remaining Epic 94 planned scope also stays Wave 5 (`epic-doctor-judges-a-branch-by-what-it-changed.md:64-71`): chain-currency sweep removal, the named detector retirements, content-anchored baselines, docs-currency dates as warnings, and the later page-registry and post-merge items. `--ship DOCTOR-CAP-122` was not run.
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/capabilities-pyforge-doctor/capabilities-pyforge-doctor.md:505
+  origin: doctor Story 94.1, written by hand
+  severity: medium
+  status: open
