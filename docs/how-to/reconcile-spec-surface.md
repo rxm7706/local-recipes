@@ -13,7 +13,7 @@ PyForge governs every tracked file under a Spec's *surface* (its manifest of fil
 
 If you add, modify, or remove a governed file without the memlog moving, `spec-surface-check` reports a `drift` finding and `detectors-ci` fails. If a reconcile line for the Spec moved but none names the changed path, you get a `drift-presumed` warning instead.
 
-WHILE `pyforge.doctor.narrowed_docs_checks` is on, `scripts/spec_surface_check.py --write-baseline` writes nothing and leaves the baseline untouched. `detectors-ci` still runs the read-only verdict. WHILE the flag is off, or the flag cannot be read, the stamp still writes.
+WHILE `pyforge.doctor.narrowed_docs_checks` is on, `scripts/spec_surface_check.py --write-baseline` writes nothing and leaves the baseline untouched, and `spec-surface-check` does not FAIL a governed-file change: a later branch can pass `detectors-ci` without a stamp, and two branches that change different files under one Spec can merge without a stamp conflict. Coverage findings such as `ungoverned` still FAIL. WHILE the flag is off, or the flag cannot be read, the stamp still writes and unstamped drift still FAILs.
 
 This guide explains how to safely reconcile that drift.
 

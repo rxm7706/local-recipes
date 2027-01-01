@@ -6,6 +6,10 @@
 ``pyforge.doctor.narrowed_docs_checks`` is on, detectors-ci and a landing
 branch write no stamp. WHILE it is off, the stamp still writes.
 
+WHILE the flag is on, a later governed-file change still lets
+``spec-surface-check`` (the detectors-ci row) pass, and the baseline stays
+unwritten. WHILE it is off, unstamped drift still FAILs.
+
 This module loads the checkout's stamp script and ``scripts/detectors.py``,
 so it runs in the live-tree half.
 """
@@ -23,7 +27,18 @@ from test_live_sources_chain_spec_surface import (
     _run,
     _stamp_script_module,
 )
-from test_sources_chain_spec_surface import _isolate_git_env  # noqa: F401
+from test_sources_chain_spec_surface import (  # noqa: F401 -- _isolate_git_env is the module's autouse scrub
+    _add_commit,
+    _init_repo,
+    _isolate_git_env,
+    _stamp,
+    _write_allowlist,
+    _write_spec,
+)
+
+from pyforge.doctor.models import DoctorStatus
+from pyforge.doctor.sources import chain
+from pyforge.doctor.sources.__main__ import main as sources_main
 
 pytestmark = pytest.mark.live_tree
 
@@ -108,3 +123,73 @@ def test_the_stamp_still_writes_when_the_flag_is_off(
 
     assert rc == 0
     assert script.BASELINE.read_bytes() != before
+
+
+def test_a_later_governed_file_change_passes_spec_surface_check_when_the_flag_is_on(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """WHILE the flag is on, a governed-file change does not fail spec-surface-check, and no stamp is written."""
+    _pin_flag(tmp_path, monkeypatch, "on")
+    repo = tmp_path / "repo"
+    _drifted_repo(repo)
+    baseline = repo / "scripts" / ".spec-surface-baseline.json"
+    before = baseline.read_bytes()
+
+    monkeypatch.chdir(repo)
+    rc = sources_main(["spec-surface"])
+
+    assert rc == 0
+    assert baseline.read_bytes() == before
+    findings = chain.gather_spec_surface(repo)
+    assert not any(f.status is DoctorStatus.FAIL for f in findings), findings
+    detectors = (_repo_root() / "scripts" / "detectors.py").read_text(encoding="utf-8")
+    assert '("spec-surface", "spec-surface-check")' in detectors
+
+
+def test_two_governed_files_under_one_spec_pass_without_a_stamp_when_the_flag_is_on(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Two later changes under one Spec pass spec-surface-check with the baseline unwritten."""
+    _pin_flag(tmp_path, monkeypatch, "on")
+    repo = tmp_path / "repo"
+    _init_repo(repo)
+    spec_dir = _write_spec(repo, "doctor", "foo", surface=["pkg/**"])
+    (spec_dir / ".memlog.md").write_text("initial entry\n", encoding="utf-8")
+    (repo / "pkg").mkdir()
+    (repo / "pkg" / "a.py").write_text("x = 1\n", encoding="utf-8")
+    (repo / "pkg" / "b.py").write_text("y = 1\n", encoding="utf-8")
+    _write_allowlist(repo, [("**", "everything else, to keep this test on drift")])
+    _add_commit(repo)
+    _stamp(repo)
+    (repo / "pkg" / "a.py").write_text("x = 2\n", encoding="utf-8")
+    (repo / "pkg" / "b.py").write_text("y = 2\n", encoding="utf-8")
+    _add_commit(repo, "two governed files")
+    baseline = repo / "scripts" / ".spec-surface-baseline.json"
+    before = baseline.read_bytes()
+
+    monkeypatch.chdir(repo)
+    rc = sources_main(["spec-surface"])
+
+    assert rc == 0
+    assert baseline.read_bytes() == before
+    findings = chain.gather_spec_surface(repo)
+    assert not any(f.check == "drift" and f.status is DoctorStatus.FAIL for f in findings), findings
+
+
+def test_unstamped_drift_still_fails_spec_surface_check_when_the_flag_is_off(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """WHILE the flag is off, unstamped drift still FAILs spec-surface-check."""
+    _pin_flag(tmp_path, monkeypatch, "off")
+    repo = tmp_path / "repo"
+    _drifted_repo(repo)
+
+    monkeypatch.chdir(repo)
+    rc = sources_main(["spec-surface"])
+
+    assert rc == 2
+    findings = chain.gather_spec_surface(repo)
+    drift = [f for f in findings if f.check == "drift"]
+    assert drift, findings
+    assert drift[0].status is DoctorStatus.FAIL
+    assert drift[0].evidence["path"] == "pkg/mod.py"
