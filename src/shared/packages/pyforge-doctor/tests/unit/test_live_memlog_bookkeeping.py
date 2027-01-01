@@ -272,3 +272,72 @@ def test_cli_two_branches_without_story_merge_when_only_the_result_files_changed
     assert _RECONCILE_A in text
     assert _RECONCILE_B in text
     assert memlog.read_text(encoding="utf-8") == _MEMLOG
+
+
+def _two_initiative_tree(root: Path) -> tuple[Path, Path, Path, Path]:
+    """Doctor initiative with two Stories, and a marshal initiative with no Story."""
+    doctor = root / "initiative-doctor"
+    marshal = root / "initiative-marshal"
+    doctor_memlog, story_a, story_b = _story_tree(doctor)
+    story_b.write_text("---\nid: 2\ntype: story\n---\n# beta\n", encoding="utf-8")
+    marshal.mkdir(parents=True)
+    marshal_memlog = marshal / ".memlog.md"
+    marshal_memlog.write_text(_MEMLOG, encoding="utf-8")
+    (marshal / "tickets").mkdir()
+    return doctor_memlog, marshal_memlog, story_a, story_b
+
+
+def test_cli_two_branches_appending_co_governor_bookkeeping_merge(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Send-back 2 finding 1: two doctor branches that append a marshal
+    ``Surface reconcile`` without a marshal Story must merge. The write names
+    the writing doctor Story, lands under marshal so marshal's reader sees it,
+    and leaves marshal's shared memlog still."""
+    _flag(tmp_path, monkeypatch, on=True)
+    repo = tmp_path / "repo"
+    _init_repo(repo)
+    _doctor_memlog, marshal_memlog, story_a, story_b = _two_initiative_tree(repo)
+    result_a = story_a.with_name("story-alpha-result.md")
+    result_b = story_b.with_name("story-beta-result.md")
+    result_a.write_text("---\nstatus: in-progress\n---\n", encoding="utf-8")
+    result_b.write_text("---\nstatus: in-progress\n---\n", encoding="utf-8")
+    assert _git(repo, "add", "-A").returncode == 0
+    committed = _git(repo, "commit", "-q", "-m", "base")
+    assert committed.returncode == 0, committed.stderr
+    assert _git(repo, "update-ref", "refs/remotes/origin/main", "HEAD").returncode == 0
+
+    reconcile_a = "Surface reconcile 2026-12-31 (pyforge-marshal): pkg/a.py"
+    reconcile_b = "Surface reconcile 2026-12-31 (pyforge-marshal): pkg/b.py"
+
+    assert _git(repo, "checkout", "-q", "-b", "branch-a").returncode == 0
+    result_a.write_text("---\nstatus: built\n---\n", encoding="utf-8")
+    done_a = _cli_append(repo, marshal_memlog, reconcile_a)
+    assert done_a.returncode == 0, done_a.stdout + done_a.stderr
+    assert reconcile_a not in marshal_memlog.read_text(encoding="utf-8")
+    marshal_book_a = marshal_memlog.parent / "tickets" / "epic-one" / "tickets" / "story-alpha-bookkeeping.md"
+    assert marshal_book_a.is_file(), marshal_book_a
+    assert reconcile_a in marshal_book_a.read_text(encoding="utf-8")
+    assert reconcile_a in read_memlog(marshal_memlog)
+    assert _git(repo, "add", "-A").returncode == 0
+    assert _git(repo, "commit", "-q", "-m", "bookkeeping a").returncode == 0
+
+    assert _git(repo, "checkout", "-q", "main").returncode == 0
+    assert _git(repo, "checkout", "-q", "-b", "branch-b").returncode == 0
+    result_b.write_text("---\nstatus: built\n---\n", encoding="utf-8")
+    done_b = _cli_append(repo, marshal_memlog, reconcile_b)
+    assert done_b.returncode == 0, done_b.stdout + done_b.stderr
+    assert reconcile_b not in marshal_memlog.read_text(encoding="utf-8")
+    marshal_book_b = marshal_memlog.parent / "tickets" / "epic-one" / "tickets" / "story-beta-bookkeeping.md"
+    assert marshal_book_b.is_file(), marshal_book_b
+    assert reconcile_b in marshal_book_b.read_text(encoding="utf-8")
+    assert _git(repo, "add", "-A").returncode == 0
+    assert _git(repo, "commit", "-q", "-m", "bookkeeping b").returncode == 0
+
+    merged = _git(repo, "merge", "--no-edit", "branch-a")
+    assert merged.returncode == 0, merged.stdout + merged.stderr
+    assert "CONFLICT" not in (merged.stdout + merged.stderr)
+    text = read_memlog(marshal_memlog)
+    assert reconcile_a in text
+    assert reconcile_b in text
+    assert marshal_memlog.read_text(encoding="utf-8") == _MEMLOG

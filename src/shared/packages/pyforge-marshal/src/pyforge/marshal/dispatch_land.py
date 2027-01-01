@@ -423,24 +423,47 @@ def _stamp_commit_paths(worktree: Path, baseline_rel: str, spec_names: Iterable[
     return (Path(baseline_rel), *memlogs, *extras)
 
 
-def _landing_story_arg(worktree: Path, memlog_path: Path, key: StoryKey) -> str | None:
-    """The Story file ``--story`` names for a bookkeeping append on ``memlog_path``, when this landing's ticket lives
-    under that memlog's initiative. ``None`` leaves ``scripts/memlog.py`` to resolve the Story from the branch."""
+def _story_file_for_key(worktree: Path, initiative: str, key: StoryKey) -> Path | None:
     try:
-        initiative = None
-        for station in planning_store.initiatives():
-            if planning_store.initiative_dir(worktree, station) == memlog_path.parent:
-                initiative = station
-                break
-        if initiative is None:
-            return None
         rows = ticket_tree.read_statuses(worktree, initiative)
     except ticket_tree.TicketTreeError, planning_store.PlanningStoreError, OSError, ValueError:
         return None
     ref = str(key)
     for row in rows:
         if row.ref == ref and row.story is not None and row.story.is_file():
-            return str(row.story)
+            return row.story
+    return None
+
+
+def _landing_story_arg(worktree: Path, memlog_path: Path, key: StoryKey) -> str | None:
+    """The Story file ``--story`` names for a bookkeeping append on ``memlog_path``.
+
+    The landing ticket is named even when it lives under another initiative, so a
+    doctor landing that reconciles marshal still passes ``--story``. ``None``
+    leaves ``scripts/memlog.py`` to resolve the Story from the branch.
+    """
+    try:
+        target = None
+        for station in planning_store.initiatives():
+            if planning_store.initiative_dir(worktree, station) == memlog_path.parent:
+                target = station
+                break
+        if target is not None:
+            local = _story_file_for_key(worktree, target, key)
+            if local is not None:
+                return str(local)
+        found: list[Path] = []
+        for station in planning_store.initiatives():
+            if station == target:
+                continue
+            story = _story_file_for_key(worktree, station, key)
+            if story is not None:
+                found.append(story)
+        unique = tuple(dict.fromkeys(found))
+        if len(unique) == 1:
+            return str(unique[0])
+    except planning_store.PlanningStoreError, OSError, ValueError:
+        return None
     return None
 
 
@@ -448,11 +471,14 @@ def _bookkeeping_commit_paths(worktree: Path, memlog_path: Path, story_arg: str 
     """The memlog, and the Story bookkeeping file when the append wrote one."""
     paths = [memlog_path.relative_to(worktree)]
     if story_arg:
-        bookkeeping = Path(story_arg).with_name(f"{Path(story_arg).stem}-bookkeeping.md")
-        if bookkeeping.is_file():
-            rel = bookkeeping.relative_to(worktree)
-            if rel not in paths:
-                paths.append(rel)
+        stem = Path(story_arg).stem
+        candidates = [Path(story_arg).with_name(f"{stem}-bookkeeping.md")]
+        candidates.extend(sorted(memlog_path.parent.glob(f"tickets/epic-*/tickets/{stem}-bookkeeping.md")))
+        for bookkeeping in candidates:
+            if bookkeeping.is_file():
+                rel = bookkeeping.relative_to(worktree)
+                if rel not in paths:
+                    paths.append(rel)
     return tuple(paths)
 
 

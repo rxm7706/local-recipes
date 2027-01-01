@@ -34,6 +34,7 @@ from pyforge.marshal.core.model import Severity, Status, status_for
 from pyforge.marshal.core.refs import ORIGIN_MAIN, ORIGIN_MAIN_SHORT, local_branch_ref
 from pyforge.marshal.dispatch_land import (
     _SPEC_SURFACE_NAME_RE,
+    _landing_story_arg,
     _reconcile_spec_surface_drift,
     execute_dispatch_land,
 )
@@ -502,6 +503,20 @@ class _RecordingForge(FakeForge):
     def merge_pr(self, repo, number, strategy, *, expected_head_sha, delete_branch, subject):
         self.merge_calls.append(expected_head_sha.value)
         return None
+
+
+def test_landing_story_arg_names_the_doctor_story_when_reconciling_marshal(tmp_path: Path) -> None:
+    """Doctor Story 95.1 send-back 2: a doctor landing that reconciles marshal
+    still names ``--story`` with the writing doctor Story."""
+    seed_ticket(tmp_path, "doctor", "95.1")
+    marshal_memlog = initiative_dir(tmp_path, "marshal") / ".memlog.md"
+    marshal_memlog.parent.mkdir(parents=True, exist_ok=True)
+    marshal_memlog.write_text("---\ntopic: marshal\nupdated: 2026-12-31T00:00\n---\n", encoding="utf-8")
+    arg = _landing_story_arg(tmp_path, marshal_memlog, normalize("95.1"))
+    assert arg is not None
+    story = Path(arg)
+    assert story.is_file()
+    assert "initiative-pyforge-doctor" in story.as_posix()
 
 
 def test_reconcile_spec_surface_drift_stamps_branch_specs_when_verdict_is_clean(tmp_path: Path, monkeypatch) -> None:

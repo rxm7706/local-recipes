@@ -197,14 +197,7 @@ def _story_ticket_name(filename: str) -> str | None:
     return filename
 
 
-def _changed_story_file(memlog: Path) -> Path | None:
-    """The unique Story this branch changed, or None when the set is empty or not unique.
-
-    A Story ticket often stays still while its plan or result moves, so a
-    changed ``story-<slug>-plan.md`` or ``story-<slug>-result.md`` names the
-    same Story as the ticket itself.
-    """
-    initiative = memlog.parent
+def _changed_names(initiative: Path) -> list[str]:
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     names: list[str] = []
     root = _git_root(initiative)
@@ -222,6 +215,10 @@ def _changed_story_file(memlog: Path) -> Path | None:
             continue
         if proc.returncode == 0:
             names.extend(proc.stdout.splitlines())
+    return names
+
+
+def _stories_named_by(initiative: Path, names: list[str]) -> list[Path]:
     found: list[Path] = []
     for name in names:
         path = Path(name)
@@ -230,9 +227,35 @@ def _changed_story_file(memlog: Path) -> Path | None:
             continue
         under = [p for p in initiative.glob(f"tickets/epic-*/tickets/{ticket}") if p.is_file()]
         found.extend(under)
-    unique = tuple(dict.fromkeys(found))
+    return list(dict.fromkeys(found))
+
+
+def _changed_story_file(memlog: Path) -> Path | None:
+    """The unique Story this branch changed, or None when the set is empty or not unique.
+
+    A Story ticket often stays still while its plan or result moves, so a
+    changed ``story-<slug>-plan.md`` or ``story-<slug>-result.md`` names the
+    same Story as the ticket itself. When the target initiative names no unique
+    Story, the writing Story is named across sibling initiatives.
+    """
+    initiative = memlog.parent
+    names = _changed_names(initiative)
+    unique = _stories_named_by(initiative, names)
     if len(unique) == 1:
         return unique[0]
+    if unique:
+        return None
+    parent = initiative.parent
+    if not parent.is_dir():
+        return None
+    found: list[Path] = []
+    for sibling in sorted(parent.iterdir()):
+        if sibling == initiative or not sibling.is_dir():
+            continue
+        found.extend(_stories_named_by(sibling, names))
+    unique_across = tuple(dict.fromkeys(found))
+    if len(unique_across) == 1:
+        return unique_across[0]
     return None
 
 
@@ -256,13 +279,13 @@ def write_bookkeeping(
         tag = f"{tag} by {by}".strip()
     body = " ".join(text.split())
     try:
-        from pyforge.doctor.memlog_bookkeeping import bookkeeping_path, entry_is_bookkeeping
+        from pyforge.doctor.memlog_bookkeeping import bookkeeping_write_path, entry_is_bookkeeping
         from pyforge.doctor.parallel_planning import parallel_planning_enabled
     except ImportError:
         _append_shared_entry(memlog, entry)
         return memlog
     if entry_is_bookkeeping(tag, body) and parallel_planning_enabled():
-        target = bookkeeping_path(story_file)
+        target = bookkeeping_write_path(memlog, story_file)
         _append_per_story(target, entry)
         return target
     _append_shared_entry(memlog, entry)

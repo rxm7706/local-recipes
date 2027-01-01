@@ -211,8 +211,22 @@ def _story_ticket_name(filename: str) -> str | None:
     return filename
 
 
+def _stories_changed_under(initiative: Path, names: list[str]) -> list[Path]:
+    found: list[Path] = []
+    for name in names:
+        ticket = _story_ticket_name(Path(name).name)
+        if ticket is None:
+            continue
+        found.extend(p for p in initiative.glob(f"tickets/epic-*/tickets/{ticket}") if p.is_file())
+    return list(dict.fromkeys(found))
+
+
 def _unique_changed_story(memlog_path: Path) -> Path | None:
-    """The unique Story this branch changed under ``memlog_path``'s initiative, or ``None``."""
+    """The unique Story this branch changed, or ``None``.
+
+    Looks under ``memlog_path``'s initiative first, then across sibling
+    initiatives, so a doctor Story that reconciles steward still names ``--story``.
+    """
     initiative = memlog_path.parent
     repo = _repo_of(memlog_path)
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
@@ -228,15 +242,22 @@ def _unique_changed_story(memlog_path: Path) -> Path | None:
             continue
         if proc.returncode == 0:
             names.extend(proc.stdout.splitlines())
-    found: list[Path] = []
-    for name in names:
-        ticket = _story_ticket_name(Path(name).name)
-        if ticket is None:
-            continue
-        found.extend(p for p in initiative.glob(f"tickets/epic-*/tickets/{ticket}") if p.is_file())
-    unique = tuple(dict.fromkeys(found))
+    unique = _stories_changed_under(initiative, names)
     if len(unique) == 1:
         return unique[0]
+    if unique:
+        return None
+    parent = initiative.parent
+    if not parent.is_dir():
+        return None
+    found: list[Path] = []
+    for sibling in sorted(parent.iterdir()):
+        if sibling == initiative or not sibling.is_dir():
+            continue
+        found.extend(_stories_changed_under(sibling, names))
+    unique_across = tuple(dict.fromkeys(found))
+    if len(unique_across) == 1:
+        return unique_across[0]
     return None
 
 

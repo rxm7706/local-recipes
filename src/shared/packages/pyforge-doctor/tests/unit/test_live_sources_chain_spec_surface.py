@@ -489,3 +489,58 @@ def test_a_scoped_stamp_writes_its_reconcile_line_to_the_per_story_file_while_pa
     assert "Surface reconcile" in written
     assert "pkg/mod.py" in written
     assert memlog.read_text(encoding="utf-8") == before
+
+
+def test_a_co_governor_stamp_writes_the_per_story_file_while_parallel_planning_is_on(
+    script: ModuleType, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Send-back 2 finding 2: a stamp of a co-governor Spec follows the CLI
+    write. WHILE parallel_planning is on, the marshal ``Surface reconcile``
+    goes to a per-Story file under marshal named for the writing doctor Story,
+    and marshal's shared memlog stays still."""
+    from pyforge.testing_kit.flags import flagd_tree
+
+    flags_dir = tmp_path / "flags-on"
+    flags_dir.mkdir()
+    tree = flagd_tree(
+        flags_dir,
+        {
+            "pyforge.doctor.narrowed_docs_checks": "off",
+            "pyforge.doctor.parallel_planning": "on",
+        },
+    )
+    monkeypatch.setenv("PYFORGE_FLAGS_PATH", str(tree))
+
+    repo = tmp_path / "repo"
+    _init_repo(repo)
+    marshal = _write_spec(repo, "marshal", "foo", surface=["pkg/**"])
+    doctor = _write_spec(repo, "doctor", "bar", surface=["other/**"])
+    memlog = marshal / ".memlog.md"
+    memlog.write_text("initial entry\n", encoding="utf-8")
+    tickets = doctor / "tickets" / "epic-one" / "tickets"
+    tickets.mkdir(parents=True, exist_ok=True)
+    story = tickets / "story-alpha.md"
+    story.write_text("---\nid: 1\ntype: story\n---\n# alpha\n", encoding="utf-8")
+    result = tickets / "story-alpha-result.md"
+    result.write_text("---\nstatus: in-progress\n---\n", encoding="utf-8")
+    (repo / "pkg").mkdir()
+    (repo / "pkg" / "mod.py").write_text("x = 1\n", encoding="utf-8")
+    _write_allowlist(repo, [("**", "everything else, to keep these tests on the stamp")])
+    _add_commit(repo)
+    _stamp(repo)
+    (repo / "pkg" / "mod.py").write_text("x = 2\n", encoding="utf-8")
+    _add_commit(repo, "drift")
+    result.write_text("---\nstatus: built\n---\n", encoding="utf-8")
+    before = memlog.read_text(encoding="utf-8")
+
+    assert _run(script, monkeypatch, "--write-baseline", "--spec", "marshal/foo", "--accept", "pkg/mod.py") == 0
+
+    bookkeeping = marshal / "tickets" / "epic-one" / "tickets" / "story-alpha-bookkeeping.md"
+    assert bookkeeping.is_file(), "co-governor stamp still wrote the shared marshal memlog"
+    written = bookkeeping.read_text(encoding="utf-8")
+    assert "Surface reconcile" in written
+    assert "pkg/mod.py" in written
+    assert memlog.read_text(encoding="utf-8") == before
+    from pyforge.doctor.memlog_bookkeeping import read_memlog
+
+    assert "pkg/mod.py" in read_memlog(memlog)

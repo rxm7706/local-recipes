@@ -10,8 +10,10 @@ from pathlib import Path
 
 from pyforge.doctor.memlog_bookkeeping import (
     bookkeeping_path,
+    bookkeeping_write_path,
     entry_is_bookkeeping,
     read_memlog,
+    resolve_story_file,
 )
 
 _MEMLOG = """---
@@ -49,3 +51,30 @@ def test_a_reader_merges_per_story_files_with_the_memlog(tmp_path: Path) -> None
     merged = read_memlog(memlog)
     assert "keep this on the shared memlog" in merged
     assert _RECONCILE_A in merged
+
+
+def test_resolve_story_file_finds_the_writing_story_on_another_initiative(tmp_path: Path) -> None:
+    """Send-back 2: a marshal memlog append that names a doctor Story slug
+    resolves that doctor Story file."""
+    doctor = tmp_path / "initiative-doctor"
+    marshal = tmp_path / "initiative-marshal"
+    _doctor_memlog, story = _story_tree(doctor)
+    marshal.mkdir()
+    marshal_memlog = marshal / ".memlog.md"
+    marshal_memlog.write_text(_MEMLOG, encoding="utf-8")
+    found = resolve_story_file(marshal_memlog, "story-alpha")
+    assert found == story
+
+
+def test_a_co_governor_write_path_sits_under_the_target_initiative(tmp_path: Path) -> None:
+    """Send-back 2: the per-Story file for a marshal write lives under marshal
+    so marshal's reader merges it, named for the writing doctor Story."""
+    doctor = tmp_path / "initiative-doctor"
+    marshal = tmp_path / "initiative-marshal"
+    _doctor_memlog, story = _story_tree(doctor)
+    marshal.mkdir()
+    marshal_memlog = marshal / ".memlog.md"
+    marshal_memlog.write_text(_MEMLOG, encoding="utf-8")
+    target = bookkeeping_write_path(marshal_memlog, story)
+    assert target == marshal / "tickets" / "epic-one" / "tickets" / "story-alpha-bookkeeping.md"
+    assert bookkeeping_write_path(_doctor_memlog, story) == bookkeeping_path(story)

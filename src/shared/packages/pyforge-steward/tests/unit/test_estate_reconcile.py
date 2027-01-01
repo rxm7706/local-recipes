@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import importlib.util
 import json
+import os
 import shlex
 import shutil
 import subprocess
@@ -15,6 +16,7 @@ from pathlib import Path
 
 import pytest
 import yaml
+from pyforge.core import planning_store
 from pyforge.testing_kit import make_flag_provider_fixture
 from pyforge.testing_kit import ticket_store as kit
 from pyforge.testing_kit.flags import flag_states
@@ -28,6 +30,7 @@ from pyforge.steward.estate_reconcile import (
     WATCH_PATHS,
     ReconcileDeps,
     _build_generators,
+    _unique_changed_story,
     run_reconcile,
     specs_for_moved_paths,
 )
@@ -360,6 +363,35 @@ def test_reconcile_respects_flag_state(tmp_path: Path, flag_provider: dict[str, 
         assert not result.ok
         assert result.details["exit_code"] == EXIT_ESTATE_REFUSAL
         assert ESTATE_FLAG_KEY in result.summary
+
+
+def test_unique_changed_story_names_the_doctor_story_when_reconciling_steward(tmp_path: Path) -> None:
+    """Doctor Story 95.1 send-back 2: estate reconcile that writes steward
+    bookkeeping names the writing doctor Story even when steward has no
+    unique changed Story."""
+    root = tmp_path / "repo"
+    root.mkdir()
+    git_env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    subprocess.run(["git", "init", "-q", "--initial-branch=main"], cwd=root, check=True, env=git_env)
+    subprocess.run(["git", "config", "user.email", "steward-test@example.com"], cwd=root, check=True, env=git_env)
+    subprocess.run(["git", "config", "user.name", "Steward Test"], cwd=root, check=True, env=git_env)
+    subprocess.run(["git", "config", "commit.gpgsign", "false"], cwd=root, check=True, env=git_env)
+    subprocess.run(["git", "config", "core.hooksPath", "/dev/null"], cwd=root, check=True, env=git_env)
+    kit.build_store(root, [kit.Initiative("doctor"), kit.Initiative("steward")])
+    doctor = planning_store.initiative_dir(root, "doctor")
+    tickets = doctor / "tickets" / "epic-one" / "tickets"
+    tickets.mkdir(parents=True)
+    story = tickets / "story-alpha.md"
+    story.write_text("---\nid: 1\ntype: story\n---\n# alpha\n", encoding="utf-8")
+    result = tickets / "story-alpha-result.md"
+    result.write_text("---\nstatus: in-progress\n---\n", encoding="utf-8")
+    subprocess.run(["git", "add", "-A"], cwd=root, check=True, env=git_env)
+    subprocess.run(["git", "commit", "-q", "-m", "base"], cwd=root, check=True, env=git_env)
+    subprocess.run(["git", "update-ref", "refs/remotes/origin/main", "HEAD"], cwd=root, check=True, env=git_env)
+    result.write_text("---\nstatus: built\n---\n", encoding="utf-8")
+    steward_memlog = planning_store.initiative_dir(root, "steward") / ".memlog.md"
+    found = _unique_changed_story(steward_memlog)
+    assert found == story
 
 
 def test_production_seams_run_memlog_from_the_repo_root(tmp_path: Path) -> None:

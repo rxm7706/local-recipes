@@ -180,9 +180,11 @@ the journal says those packages moved — then runs gating checks (`llms-full-ch
 `pin-policy-check`, `pixi lock --check`, …). With the flag on, `pixi-env-matrix-check` is not among
 them. It appends one **spec-surface memlog event** per governing Spec for every
 governed path that moved. WHILE `pyforge.doctor.parallel_planning` is on and this branch
-names one Story, that line goes to `story-<slug>-bookkeeping.md` beside the Story; a reader
-of the initiative memlog merges those files with `.memlog.md`. WHILE the flag is off, or
-this branch names no unique Story, the line still appends to the initiative's `.memlog.md`
+names one Story, that line goes to `story-<slug>-bookkeeping.md` named for that Story
+under the Spec's initiative (the writing Story is named across initiatives when the
+target initiative holds no unique changed Story); a reader of the initiative memlog
+merges those files with `.memlog.md`. WHILE the flag is off, or this branch names no
+unique Story, the line still appends to the initiative's `.memlog.md`
 (the line names the Spec's slug; a governance Spec's line goes to the guild initiative).
 It then runs **scoped** `spec_surface_check.py --write-baseline --spec …` (never a bare
 global stamp).

@@ -61,6 +61,43 @@ Ruling: CLI resolution names a Story from a unique changed ticket, plan, result 
 - `pixi run --frozen -e pyforge-guild detectors-ci`: exit 0.
 - This session does not stamp spec-surface: `pyforge.doctor.narrowed_docs_checks` is on.
 
+## Send-back 2
+
+Co-governor bookkeeping names the writing Story across initiatives and writes under the target initiative, so that initiative's reader merges the line. Marshal `initiative-pyforge-marshal/.memlog.md` and steward `initiative-pyforge-steward/.memlog.md` match `origin/main`. This Story's co-governor lines live on:
+
+- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-parallel-planning-keeps-records-and-ids-apart/tickets/story-bookkeeping-memlog-entries-go-to-per-story-files-bookkeeping.md`
+- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-parallel-planning-keeps-records-and-ids-apart/tickets/story-bookkeeping-memlog-entries-go-to-per-story-files-bookkeeping.md`
+- `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-parallel-planning-keeps-records-and-ids-apart/tickets/story-bookkeeping-memlog-entries-go-to-per-story-files-bookkeeping.md`
+
+The branch-only shared-memlog appends from the first send-back were restored to `origin/main` and re-appended through `scripts/memlog.py` with `--story` onto those per-Story files. Further co-governor lines go only to those files.
+
+| ID | Implementation (file:line) | Executed Test / Command | Observed Result |
+| --- | --- | --- | --- |
+| Co-governor CLI merge | `scripts/memlog.py:233-259`; `memlog_bookkeeping.py:27-42`, `:65-94` | `test_live_memlog_bookkeeping.py:290` | Red: exit 1, marshal shared memlog held the reconcile line. Green: exit 0, two branches merged |
+| Co-governor stamp write | `scripts/spec_surface_check.py:346-362` | `test_live_sources_chain_spec_surface.py:494` | Red: exit 1, stamp wrote the shared marshal memlog. Green: exit 0 |
+| Marshal landing `--story` | `dispatch_land.py:438-468` | `test_dispatch_landing.py:508` | Red: exit 1, `arg is None`. Green: exit 0 |
+| Steward estate `--story` | `estate_reconcile.py:224-261` | `test_estate_reconcile.py:368` | Red: exit 1, `found is None`. Green: exit 0 |
+
+### Red runs (send-back 2)
+
+- `test_cli_two_branches_appending_co_governor_bookkeeping_merge`: `pixi run --frozen -e pyforge-doctor python -m pytest src/shared/packages/pyforge-doctor/tests/unit/test_live_memlog_bookkeeping.py::test_cli_two_branches_appending_co_governor_bookkeeping_merge -q --tb=short`. Exit 1. Marshal's shared memlog held the reconcile line.
+- `test_a_co_governor_stamp_writes_the_per_story_file_while_parallel_planning_is_on`: same runner on that node. Exit 1. The co-governor bookkeeping file was absent.
+- `test_resolve_story_file_finds_the_writing_story_on_another_initiative` and `test_a_co_governor_write_path_sits_under_the_target_initiative`: exit 4, `bookkeeping_write_path` was not imported.
+- `test_landing_story_arg_names_the_doctor_story_when_reconciling_marshal`: `pixi run --frozen -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_landing.py::test_landing_story_arg_names_the_doctor_story_when_reconciling_marshal -q --tb=short`. Exit 1. `--story` was omitted.
+- `test_unique_changed_story_names_the_doctor_story_when_reconciling_steward`: `pixi run --frozen -e pyforge-steward python -m pytest src/shared/packages/pyforge-steward/tests/unit/test_estate_reconcile.py::test_unique_changed_story_names_the_doctor_story_when_reconciling_steward -q --tb=short`. Exit 1. The unique Story was `None`.
+
+### Green runs (send-back 2)
+
+- Each send-back 2 test above: exit 0.
+- `pixi run --frozen -e pyforge-doctor pyforge-doctor-test`: exit 0, 3753 passed.
+- `pixi run --frozen -e pyforge-doctor pyforge-doctor-live-test`: exit 0, 1826 passed then 4 passed.
+- Steward trigger-map: exit 0, 72 passed.
+- `pixi run --frozen -e pyforge-marshal pyforge-marshal-test`: exit 0, 14600 passed, 17 skipped, then 27 passed, 4 skipped.
+- `pixi run --frozen -e pyforge-marshal pyforge-marshal-live-test`: exit 0, 1053 passed after the skill citation re-anchor.
+- `pixi run --frozen -e pyforge-steward pyforge-steward-test`: exit 0, 3318 passed, 4 skipped, then 33 passed.
+- `pixi run --frozen -e pyforge-steward pyforge-steward-live-test`: exit 0, 2719 passed, 4 skipped, then 75 passed.
+- This session does not stamp spec-surface: `pyforge.doctor.narrowed_docs_checks` is on.
+
 ## Review
 
 Build session; `review: none`. Independent review is a later session.

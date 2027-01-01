@@ -1,0 +1,1 @@
+- (event) Surface reconcile 2027-01-01 (pyforge-scribe): doctor Story 95.1 send-back 2 re-anchors marshal skill citations after dispatch_land.py line shift. Paths: .agents/skills/pyforge-marshal/0.1.5/pyforge-marshal/references/full-cli-contracts.md

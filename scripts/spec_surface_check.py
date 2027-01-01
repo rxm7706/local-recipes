@@ -347,7 +347,7 @@ def _stamp_write_target(memlog: Path) -> Path:
     """Where a stamp's ``Surface reconcile`` line lands: the per-Story file while parallel planning is on
     and this branch names one Story, else the shared memlog."""
     try:
-        from pyforge.doctor.memlog_bookkeeping import bookkeeping_path
+        from pyforge.doctor.memlog_bookkeeping import bookkeeping_write_path
         from pyforge.doctor.parallel_planning import parallel_planning_enabled
     except ImportError:
         return memlog
@@ -359,7 +359,7 @@ def _stamp_write_target(memlog: Path) -> Path:
     story = script._changed_story_file(memlog)
     if story is None:
         return memlog
-    return bookkeeping_path(story)
+    return bookkeeping_write_path(memlog, story)
 
 
 def _append_one_line(path: Path, line: str) -> None:
