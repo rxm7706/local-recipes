@@ -16,7 +16,7 @@ flag:
   fallback: "the kit stops before it clones or runs anything"
   cleanup: permanent, no cleanup clock (decision 1 of 2026-12-29)
 context: ["docs/dreams/pyforge-steward.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-and-a-pr-s-ci-answer-within-a-meas/epic-the-preflight-and-a-pr-s-ci-answer-within-a-meas.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/capabilities-pyforge-steward/capabilities-pyforge-steward.md"]
-surface: ["evals/parallel-perf/**", "tests/scripts/test_parallel_perf_kit.py", "scripts/spec_surface_allowlist.txt", "src/platform/config/flags.json", "src/platform/config/flag-overlays.json", "src/shared/packages/pyforge-core/tests/unit/test_flags.py", "src/platform/tests/test_openfeature_file_flags.py", "docs/dreams/pyforge-steward.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md", "scripts/.spec-surface-baseline.json"]
+surface: ["evals/parallel-perf/**", "scripts/parallel_perf_switch.py", "tests/scripts/test_parallel_perf_kit.py", "scripts/spec_surface_allowlist.txt", "src/platform/config/flags.json", "src/platform/config/flag-overlays.json", "src/shared/packages/pyforge-core/tests/unit/test_flags.py", "src/platform/tests/test_openfeature_file_flags.py", "docs/dreams/pyforge-steward.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md", "scripts/.spec-surface-baseline.json"]
 ---
 
 # a performance kit measures the preflight on each machine
@@ -63,6 +63,7 @@ It measures and never gates, so a wrong number costs a wrong priority and nothin
 | STEWRD-CAP-175 quiet | another preflight, test suite or install runs | exit 3 and no run starts | unit test, `tests/scripts/test_parallel_perf_kit.py` |
 | STEWRD-CAP-175 dead run | a run that dies, and an older journal row | no result for that run | unit test, `tests/scripts/test_parallel_perf_kit.py` |
 | STEWRD-CAP-175 fit | memory for two full runs | two runs under their own tag | unit test, `tests/scripts/test_parallel_perf_kit.py` |
+| STEWRD-CAP-175 one fits | memory for one run | no parallel run, and a message that says so | unit test, `tests/scripts/test_parallel_perf_kit.py` |
 | STEWRD-CAP-175 platform | a machine without systemd | the run script stops and names the reason | unit test, `tests/scripts/test_parallel_perf_kit.py` |
 | STEWRD-CAP-175 separate | a second run and a second label | the earlier results are unchanged | unit test, `tests/scripts/test_parallel_perf_kit.py` |
 | STEWRD-CAP-175 flag states | `pyforge.steward.parallel_perf_kit` in each of its states | on runs, off stops before a clone | unit test, `tests/scripts/test_parallel_perf_kit.py` |

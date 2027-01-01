@@ -1,14 +1,9 @@
 # Shared by every script: where the kit is, where the work goes, and the checks before a timed run.
 KIT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 [ "$(uname -s)" = Linux ] && command -v systemd-run >/dev/null || { echo "The timed runs need Linux with systemd (systemd-run, /proc and cgroups). This machine has none; see README, 'macOS'." >&2; exit 4; }
-# The switch of Story 117.59, read from this checkout. A copy of the kit outside a checkout has no flag file and runs.
-flags="$KIT/../../../src/platform/config/flags.json"
-if [ -f "$flags" ] && ! python3 - "$flags" <<'PY'
-import json, sys
-flag = json.load(open(sys.argv[1]))["flags"].get("pyforge.steward.parallel_perf_kit", {})
-sys.exit(flag.get("state") == "DISABLED" or flag.get("variants", {}).get(flag.get("defaultVariant")) is False)
-PY
-then echo 'the flag pyforge.steward.parallel_perf_kit is off; not starting' >&2; exit 6; fi
+# The switch of Story 117.59, read from this checkout. A copy of the kit outside a checkout has no such script and runs.
+switch="$KIT/../../../scripts/parallel_perf_switch.py"
+if [ -f "$switch" ] && ! python3 "$switch"; then echo 'the flag pyforge.steward.parallel_perf_kit is off; not starting' >&2; exit 6; fi
 ROUND="$(sed -n 's/^round = "\(.*\)"/\1/p' "$KIT/inputs.toml")"
 PERF_LABEL="${PERF_LABEL:-unnamed}"
 WORK="${PERF_HOME:-$HOME/.cache/parallel-perf}/$ROUND"; RUNS="$WORK/runs/$PERF_LABEL"

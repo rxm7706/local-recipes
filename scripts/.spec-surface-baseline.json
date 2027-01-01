@@ -6319,12 +6319,12 @@
    "docs/reference/library-llms-full.md": "ac3eeb4a729c55c09ab2e71fbce186a32464edec",
    "docs/reference/pixi-config-jfrog.example.toml": "57d33c4bdc12834e32e0bfde572ae8ae62cdf330",
    "evals/parallel-perf/PROMPT.md": "f7875980c6ce28e2edd85812f3d00e3896cd4d87",
-   "evals/parallel-perf/README.md": "5485e9575c44c008ed375c7c780ef075b1834cd2",
+   "evals/parallel-perf/README.md": "5bfc13c6ed2bb4194dd2db2c05eba5282cb736bd",
    "evals/parallel-perf/kit/all.sh": "c32b4eaf5ff64eca28fb07104f2cda79e88c8f24",
    "evals/parallel-perf/kit/collect.py": "a0a87a3e26102ae676f00529220c5d9ea36d2996",
    "evals/parallel-perf/kit/compare.py": "0c574eff0653334576dc602ce3088a8870acbdeb",
    "evals/parallel-perf/kit/inputs.toml": "6c5c4ab6c0341f50bf1351e8bdd44de7145d2772",
-   "evals/parallel-perf/kit/lib.sh": "2a3307003919e536b3a84740dcc8b82e28079d4d",
+   "evals/parallel-perf/kit/lib.sh": "1e161ce828ff099044d966903d76c9b639da4ac3",
    "evals/parallel-perf/kit/machine.py": "288301a33bbbac6b20994cc4613436500e54b8ab",
    "evals/parallel-perf/kit/run.sh": "179ea4caf4742165e6bf6f1cf05a84f46ab6369b",
    "evals/parallel-perf/kit/sample.py": "c11f9efc175b29fd871b876f4312edcc7114be2d",
@@ -6376,6 +6376,7 @@
    "scripts/pages_build_stamp.py": "70c214ecb05d8547b8b69861951b48664bd93893",
    "scripts/pages_changes.py": "91adca5516bc9441d37ef5ad6264818d12c450fd",
    "scripts/pages_fleet_status.py": "753b590f0e2f58d4051381cc86703590906be252",
+   "scripts/parallel_perf_switch.py": "cc2af191b725bf65f6fadd35eaf28c15814fc074",
    "scripts/pin_policy_check.py": "fb605026e41364a7ccf68db7308a9741ccb0e0de",
    "scripts/pin_policy_lib.py": "602fabbaa71b1c1a7eb433f779b5c46496da70a4",
    "scripts/pin_policy_restore.py": "a5cead215acc4fe48ede5464b1e409b702717930",
@@ -6851,7 +6852,7 @@
    "tests/scripts/test_solve_group_edge_check.py": "4d0702e28addb6aa0b16447395313439bc677408",
    "tests/scripts/test_upstream_todos_check.py": "6ac3e2113d4588742fc8ea3b494956fb2b0ce39b"
   },
-  "memlog": "070b3a6cf0974495a9728a3f4843d14add627ced"
+  "memlog": "02fd61714198917bb899dfe7c2981bcfe7c24d5e"
  },
  "steward/pyforge-unifying-strategy": {
   "files": {

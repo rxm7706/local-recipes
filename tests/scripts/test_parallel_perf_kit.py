@@ -320,6 +320,14 @@ def test_case_6_runs_share_the_free_memory(kit: Kit) -> None:
     assert len(caps) == 2 and sum(map(int, caps)) <= _free_bytes() * 1.1
 
 
+def test_case_6_one_run_that_fits_is_not_repeated(kit: Kit) -> None:
+    done = kit.run("all.sh", "laptop", FAKE_PEAK=str(int(_free_bytes() * 0.5)))
+    assert done.returncode == 0, done.stderr[-2000:]
+    for tag in ("touched-four", "full-parallel-jobs2"):
+        assert f"{tag}: fewer than two runs fit in memory; skipped" in done.stdout
+        assert not list(kit.raw("laptop").glob(f"{tag}*"))
+
+
 def test_case_7_macos_stops_with_the_message(kit: Kit) -> None:
     for script, args in (("run.sh", ("t", "touched", "default", "a")), ("setup.sh", ()), ("all.sh", ("mac",))):
         done = kit.run(script, *args, FAKE_UNAME="Darwin")
@@ -380,8 +388,11 @@ def test_case_8_a_label_is_one_plain_folder_name(kit: Kit, label: str) -> None:
 
 
 def test_case_9_the_flag_stops_the_kit_when_off(kit: Kit) -> None:
+    """``lib.sh`` asks ``scripts/parallel_perf_switch.py``, which reads the flag file of its own checkout."""
     config = kit.root / "src" / "platform" / "config"
     config.mkdir(parents=True)
+    (kit.root / "scripts").mkdir()
+    shutil.copy(REPO_ROOT / "scripts" / "parallel_perf_switch.py", kit.root / "scripts")
 
     flagd_tree(config, {FLAG: "off"})
     for script, args in (("run.sh", ("t", "touched", "default", "a")), ("setup.sh", ()), ("all.sh", ("laptop",))):
@@ -391,10 +402,12 @@ def test_case_9_the_flag_stops_the_kit_when_off(kit: Kit) -> None:
 
     flagd_tree(config, {FLAG: "on"})
     assert kit.run("setup.sh").returncode == 0
+    (config / "flags.json").unlink()
+    assert kit.run("setup.sh").returncode == 0, "no flag file means on"
 
 
 def test_case_9_a_copy_outside_a_checkout_runs(kit: Kit) -> None:
-    assert not (kit.root / "src").exists()
+    assert not (kit.root / "src").exists() and not (kit.root / "scripts").exists()
     kit.set_up()
     installs = [call for call in kit.calls("pixi") if " install " in call]
     assert len(installs) == len(CLONES), "every clone gets its environments"

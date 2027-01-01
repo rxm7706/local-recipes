@@ -55,7 +55,7 @@ Copy `kit/inputs.toml`, change `round` and `main` to the new commit, and run `al
 ## Limits
 
 - **macOS:** the timed runs need Linux with `systemd`, cgroups and `/proc`. On a Mac, `kit/machine.py` works and `run.sh` stops with a message. A Mac version needs another way to cap memory and sample CPU, and a full preflight there is untested.
-- **Switch:** the scripts stop when the flag `pyforge.steward.parallel_perf_kit` is off in the checkout they sit in. A copy outside a checkout has no flag file and runs.
+- **Switch:** the scripts stop when the flag `pyforge.steward.parallel_perf_kit` is off in the checkout they sit in. `scripts/parallel_perf_switch.py` reads it. A copy of this folder outside a checkout has no such script and runs.
 - **Known red lanes:** every full run at the frozen `main` is red in four lanes (`detectors-ci`, `test-ci`, `test-ci-meta`, `pyforge-scribe-live-test`). They come from the uncommitted line that selects every lane and from two problems on `main` at that commit. The times stay comparable, because every run uses `--keep-going`.
 - **2026-12-31 results:** taken before this kit existed, with the scripts it grew from. The power mode was read at the end of the day, not during each run. `touched-four-with-fixes` ran patched clones that the kit cannot repeat.
 - **Warm-up:** the first run in a new clone is slower (161 s against a median of 106 s for PR 89). `all.sh` runs each clone once before it counts; do the same when you call `run.sh` yourself.
