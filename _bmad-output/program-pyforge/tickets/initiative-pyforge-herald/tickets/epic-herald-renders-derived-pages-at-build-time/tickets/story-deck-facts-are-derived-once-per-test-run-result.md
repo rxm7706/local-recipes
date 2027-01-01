@@ -62,8 +62,17 @@ The one full independent review judged `608953fe86d296b79b49bda544bedbe59bdffb18
 
 - F1, a live-source check passes with the hand-kept ledger: fixed in send-back 1.
 - F2, this file claimed more than the live test checked: fixed with F1.
-- F3, the two source-text guards for "once", and F4, a write with no assertion after it: left for the re-review.
 
-The re-review happens in another session and replaces the line below. Status stays `built`.
+The one re-review judged `ca079ebbd207109dc81103c8ef57958c374b26ad` and cleared it. F1 is closed and nothing blocks. Its isolation was incomplete: the brief allowed no subagent, so the lenses and the gap sweep ran in one context.
 
-- Verdict: FAIL
+Five lows, N1 to N5, are deferred under review budget (bx). No deferred-work id is minted here: `deferred-work-ledger.md` is off this Story's surface, so the lead files them on the done-mark PR. Paths are under `src/shared/packages/pyforge-herald/tests/meta/`.
+
+- N1 (F3): the two source-text guards for "once" can miss a break: `test_deck_facts_once_per_run.py:248`, `:260`.
+- N2 (F4): a write with no assertion after it: `test_derived_dossier_and_facts.py:375`.
+- N3: the live test reads `herald_verbs` from `TOP_LEVEL_COMMANDS`, while the row names `herald --help`: `test_derived_dossier_and_facts.py:241`.
+- N4: the test's copy of the derivation rules has no fallbacks, so some states would fail it while `scripts/deck_facts.py` is right: `test_derived_dossier_and_facts.py:224`, `:231`, `:245`.
+- N5: where `pyforge.doctor` imports, the live test does not judge `groundtruth_*` rows: `test_derived_dossier_and_facts.py:363`.
+
+Status stays `built`.
+
+- Verdict: PASS
