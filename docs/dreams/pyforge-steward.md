@@ -13889,6 +13889,7 @@ Any harness reads this card. Commands are pixi, git, and `gh`. A harness-specifi
 - Refresh every effort worktree onto the latest `main` before the next wave of builds. Leave a dirty leftover tree untouched.
 - Write the test first and run it red before the fix.
 - Implementation and review stay separate. A failed review sends the Story back.
+- The operator ruled on 2026-12-31: "we dont need independent reviews for everything --- especially something like Review 94.1 done-mark card. thats wasteful". A done-mark PR and a card-only update of this kind do not take a separate review session. A Story implementation still takes independent review.
 - From Wave 4, ready Stories may share one landing PR. Build stays split.
 - Brief a builder or reviewer with `docs/reference/agent-brief-template.md`. The lead fans work out. A started session starts no further writing session.
 
