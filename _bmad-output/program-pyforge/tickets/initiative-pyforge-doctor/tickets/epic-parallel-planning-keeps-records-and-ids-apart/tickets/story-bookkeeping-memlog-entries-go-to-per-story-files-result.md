@@ -98,6 +98,31 @@ The branch-only shared-memlog appends from the first send-back were restored to 
 - `pixi run --frozen -e pyforge-steward pyforge-steward-live-test`: exit 0, 2719 passed, 4 skipped, then 75 passed.
 - This session does not stamp spec-surface: `pyforge.doctor.narrowed_docs_checks` is on.
 
+## Send-back 3
+
+Estate reconcile launches git through `pyforge.core.process` (`PosixProcess().run`), so the subprocess pin does not grow. `_unique_changed_story` still scrubs `GIT_` from the child env, still catches a launch failure, and still names the unique changed Story on the same initiative, else on a sibling initiative, else `None`. `_SUBPROCESS_FILES` is unchanged. `_bmad/method/scripts/tickets.py` is unchanged.
+
+| ID | Implementation (file:line) | Executed Test / Command | Observed Result |
+| --- | --- | --- | --- |
+| Subprocess pin | `estate_reconcile.py:17`, `:240-242` | `test_subprocess_files_equal_the_pins` | Red: exit 1, `estate_reconcile.py` named as a new entry. Green: exit 0 |
+| Steward estate `--story` | `estate_reconcile.py:224-261` | `test_estate_reconcile.py:368` | Green: exit 0, unique doctor Story named when reconciling steward |
+
+### Red run (send-back 3)
+
+- `test_subprocess_files_equal_the_pins`: `pixi run --frozen -e pyforge-core python -m pytest src/shared/packages/pyforge-core/tests/meta/test_station_exclusions_only_shrink.py::test_subprocess_files_equal_the_pins -q`. Exit 1. Assertion named `pyforge-steward/src/pyforge/steward/estate_reconcile.py` as a new entry outside the guard.
+
+### Green runs (send-back 3)
+
+- Same pin test: exit 0.
+- `test_unique_changed_story_names_the_doctor_story_when_reconciling_steward`: exit 0.
+- `pixi run --frozen -e pyforge-doctor pyforge-doctor-test`: exit 0, 3753 passed.
+- `pixi run --frozen -e pyforge-doctor pyforge-doctor-live-test`: exit 0, 1826 passed then 4 passed.
+- `pixi run --frozen -e pyforge-steward pyforge-steward-test`: exit 0, 3318 passed, 4 skipped, then 33 passed.
+- `pixi run --frozen -e pyforge-steward pyforge-steward-live-test`: exit 0, 2719 passed, 4 skipped, then 75 passed.
+- `pixi run --frozen -e pyforge-core pyforge-core-live-test`: exit 0, 2348 passed, 679 deselected.
+- Steward trigger-map: exit 0, 72 passed.
+- This session does not stamp spec-surface: `pyforge.doctor.narrowed_docs_checks` is on.
+
 ## Review
 
 Build session; `review: none`. Independent review is a later session.

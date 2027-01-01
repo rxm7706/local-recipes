@@ -6,7 +6,6 @@ import hashlib
 import json
 import os
 import shlex
-import subprocess
 import sys
 import time
 from dataclasses import dataclass, field
@@ -15,6 +14,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from pyforge.core import planning_store
+from pyforge.core.process import PosixProcess, ProcessError
 
 from .estate import (
     EstateDeps,
@@ -237,8 +237,8 @@ def _unique_changed_story(memlog_path: Path) -> Path | None:
         ["git", "ls-files", "--others", "--exclude-standard"],
     ):
         try:
-            proc = subprocess.run(args, cwd=repo, capture_output=True, text=True, env=env, check=False)
-        except OSError:
+            proc = PosixProcess().run(args, cwd=repo, env=env)
+        except ProcessError:
             continue
         if proc.returncode == 0:
             names.extend(proc.stdout.splitlines())
