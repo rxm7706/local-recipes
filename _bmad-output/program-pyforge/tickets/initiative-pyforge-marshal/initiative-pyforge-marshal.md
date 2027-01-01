@@ -300,7 +300,7 @@ pyforge-marshal, converted from its v6 planning folder.
 - MARSHL-REQ-261 (FR-261): Before it launches, marshal shall make sure a session in a dispatch worktree resolves that worktree as its project root ← MARSHL-CAP-311
 - MARSHL-REQ-262 (FR-262): One table in marshal's core shall map each plan status and board state to what marshal does with it, `built` among them ← MARSHL-CAP-312
 - MARSHL-REQ-263 (FR-263): One module in the leaf shall answer the program folder, a station's initiative folder and the path of `tickets.py` ← spec-pyforge-core:CORE-CAP-16
-- MARSHL-REQ-264 (FR-264): One leaf module shall run the ticket tree's own script to read the tree ← spec-pyforge-core:CORE-CAP-17
+- MARSHL-REQ-264 (FR-264): One leaf module shall run read-only ticket-tree commands in process, without the exclusive lock, WHILE `pyforge.marshal.parallel_dispatch` is on, else through the tree's own script ← spec-pyforge-core:CORE-CAP-17
 - MARSHL-REQ-265 (FR-265): The testing kit shall write a small v7 store under a directory a test gives, with the statuses, prerequisites and notes it needs ← spec-pyforge-testing-charter:TEST-CAP-8
 - MARSHL-REQ-266 (FR-266): The build harness shall launch `bmad-agent-dev` in auto mode and read the Story's status from its plan or result file ← MARSHL-CAP-313
 - MARSHL-REQ-267 (FR-267): WHEN a build stops `blocked` or its review fails, Marshal shall read that from the result file's keys and its Markdown-parsed `## Review` heading ← MARSHL-CAP-314
@@ -740,7 +740,7 @@ pyforge-marshal, converted from its v6 planning folder.
 - One framework, not many — Playwright for CLI/web/integration, pytest for unit, already proven by Herald and Marshal (20 real test files each at Spec authoring, 2026-08-02); no station introduces a second test framework.
 - No fake passes — a generated document or scaffold that does not reflect real, runnable code is worse than an honestly-absent one, because it reads as done to both the dashboard and a future agent. A `test-architecture.md` containing the literal token "TBD" fails validation.
 - Epics 145 and 146 wait on steward Epic 241 only for the CI merge gate.
-- WHEN a caller reads the ticket store, the call shall take no exclusive lock.
+- WHILE `pyforge.marshal.parallel_dispatch` is on, WHEN a caller reads the ticket store, the call shall take no exclusive lock.
 - Story 146.1 shall not edit `_bmad/method/scripts/tickets.py`.
 
 ## Boundaries
@@ -862,3 +862,5 @@ pyforge-marshal, converted from its v6 planning folder.
 - Decision: 2026-12-29 — MARSHL-CAP-221 and MARSHL-REQ-35 are amended for deferred reviews; MARSHL-CAP-218, MARSHL-CAP-242 and MARSHL-CAP-261 retire when Epic 145 lands. The memlog holds the decision.
 - Decision: 2026-12-31 — operator ruling: marshal Epics 145 and 146 wait on steward Epic 241 only for the CI merge gate. Steward Story 241.5 is deferred out of Epic 241. The memlog holds the decision.
 - Decision: 2026-12-31 — Wave 4 step 4b is marshal Story 146.1. A read-only ticket-store call takes no exclusive lock. tickets.py is not edited. The Constraints lines follow. The memlog holds the decision.
+- Decision: 2027-01-01 — by the lead's reading, CORE-CAP-17, MARSHL-REQ-264, the ticket-store Constraints line and MARSHL-CAP-319's companion are amended so that marshal Story 146.1 can land. While the flag is off, read-only calls keep the process seam and the exclusive lock. The memlog holds the decisions.
+- Source conflict: 2027-01-01 — the PRD's FR-264 still says the module runs `tickets.py` for `status`, `next`, `find` and `trace`, with no flag. MARSHL-REQ-264 and CORE-CAP-17 now allow an in-process read while `pyforge.marshal.parallel_dispatch` is on. The PRD is a source and is not edited here.
