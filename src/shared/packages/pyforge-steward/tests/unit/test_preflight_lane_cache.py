@@ -126,7 +126,10 @@ def test_a_red_run_repeated_on_an_unchanged_tree_reruns_only_lanes_that_were_not
 
     runs.red = set()
     assert _run(repo, runs) == preflight.EXIT_OK
-    assert runs.started == ["alpha", "beta", "beta"], "alpha was green; only beta reruns"
+    # jobs=2 runs alpha and beta on their own threads, so the first run's start order is not fixed; assert the set
+    # of the first run and that only beta reruns, never an exact interleaving (F1).
+    assert sorted(runs.started[:2]) == ["alpha", "beta"]
+    assert runs.started[2:] == ["beta"], "alpha was green; only beta reruns"
     second = _judged(repo)[-1]
     assert second["verdict"] == "ok"
     second_status = {lane["task"]: lane["status"] for lane in second["lanes"]}
@@ -159,7 +162,9 @@ def test_a_tree_that_changed_since_the_red_run_runs_every_selected_lane(
     _commit(repo, "second")
     runs.red = set()
     assert _run(repo, runs) == preflight.EXIT_OK
-    assert runs.started == ["alpha", "beta", "alpha", "beta"]
+    # every selected lane runs in both runs; jobs=2 leaves each run's start order free, so assert per-run sets (F1).
+    assert sorted(runs.started[:2]) == ["alpha", "beta"]
+    assert sorted(runs.started[2:]) == ["alpha", "beta"]
 
 
 def test_the_flag_off_runs_every_selected_lane(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -169,7 +174,9 @@ def test_the_flag_off_runs_every_selected_lane(repo: Path, monkeypatch: pytest.M
     assert _run(repo, runs, keep_going=True) == preflight.EXIT_LANE_RED
     runs.red = set()
     assert _run(repo, runs) == preflight.EXIT_OK
-    assert runs.started == ["alpha", "beta", "alpha", "beta"]
+    # flag off reruns every selected lane in both runs; jobs=2 leaves each run's start order free (F1).
+    assert sorted(runs.started[:2]) == ["alpha", "beta"]
+    assert sorted(runs.started[2:]) == ["alpha", "beta"]
 
 
 def test_a_red_lane_is_never_skipped(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -556,6 +563,38 @@ def test_an_ok_install_older_than_the_cache_source_does_not_block_reuse(repo: Pa
     lanes = [preflight.Lane("alpha", _INV), preflight.Lane("beta", _INV)]
     found, keep = preflight.cached_ok_lanes(repo / preflight.JOURNAL_RELATIVE, state, lanes, now=now)
     assert found is not None and ("alpha", _INV) in keep, "a dangling install older than the cache source is moot"
+
+
+def _red_install(run_id: str, *, now: datetime, age_s: float) -> dict:
+    """A failed-install record (``preflight.py`` writes ``verdict: red`` when the install step fails): no lane ever
+    started, no tree, no ``lanes`` key."""
+    return {
+        "phase": "install",
+        "run_id": run_id,
+        "started_at": (now - timedelta(seconds=age_s)).isoformat(),
+        "seconds": 1.0,
+        "environments": [_INV],
+        "verdict": "red",
+    }
+
+
+def test_a_red_install_after_the_red_run_does_not_block_reuse(repo: Path) -> None:
+    """G1 (F3): only an ``ok`` install newer than the cache source forces every lane to run. A *red* install started
+    no lane — the install step failed before any lane ran — so it is not the signal of a killed run that ran lanes
+    and must be ignored. The older red run stays the newest word on this tree and its green ``alpha`` is still
+    skipped. The ``verdict == "ok"`` gate (``preflight.py:812``) is what keeps a red install from invalidating the
+    cache; revert it and this test goes red (``alpha`` would rerun)."""
+    state = preflight.tree_state(repo)
+    assert state is not None
+    now = datetime.now(tz=UTC)
+    red = _red_run(state, [_lane_row("alpha", "ok"), _lane_row("beta", "red")], now=now, age_s=30.0)
+    later_red_install = _red_install("failed-install", now=now, age_s=8.0)
+    _write_journal(repo, [red, later_red_install])
+    lanes = [preflight.Lane("alpha", _INV), preflight.Lane("beta", _INV)]
+    found, keep = preflight.cached_ok_lanes(repo / preflight.JOURNAL_RELATIVE, state, lanes, now=now)
+    assert found is not None, "a red install started no lane; it does not invalidate the cache source"
+    assert ("alpha", _INV) in keep, "alpha was green in the red run and no later ok install ran; it is still skipped"
+    assert ("beta", _INV) not in keep, "beta was red; it always reruns"
 
 
 # --- G2 send-back 2: a cached lane's executed_at and cached_from propagate across a chain of partial reruns -------

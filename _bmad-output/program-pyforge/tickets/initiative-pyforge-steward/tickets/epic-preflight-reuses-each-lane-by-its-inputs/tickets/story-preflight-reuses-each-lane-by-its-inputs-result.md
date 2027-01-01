@@ -26,6 +26,21 @@ the default, a green producer is skipped like any other green lane, so the defau
 `DW-steward-248-1` is closed by the landed flag (resolution cites path:line in the deferred-work ledger). All paths
 below are under `src/shared/packages/pyforge-steward/src/pyforge/steward/` unless noted.
 
+Send-back 4, after the independent re-review of `3fb08dfef` returned NOT CLEAR, closed that re-review's three
+findings, each a test or docs change only — no production lane-cache line moved, so every implementation citation
+below is unchanged from `3fb08dfef`:
+- **re-review F1** (the three lane-cache tests asserted an exact `runs.started` order, but `run_preflight` runs lanes
+  on `jobs=2` threads so independent lanes may start in either order): the three assertions now compare per-run lane
+  *sets*, never an interleaving (`test_preflight_lane_cache.py`, the three tests below). 45 repeats of the three
+  tests fail 0 times, and a skip-breaking mutant still reds one of them.
+- **re-review F2** (the how-to said the whole selection runs again "when every selected lane was green in that red
+  run"): `docs/how-to/run-and-read-pr-preflight.md:122` now says "when every selected lane was green and none must
+  rerun" and that when a selected lane must rerun the green lanes beside it are skipped, matching `contract.md:217`;
+  the producer-refresh sentences are kept. The docs-site copy is the same inode, so the one edit carries to both.
+- **re-review F3** (the G1 `ok`-install rule ignored a red install only by the `verdict == "ok"` gate at
+  `preflight.py:812`, with no test fixing that behaviour): a new test now proves a later red install never
+  invalidates the lane cache, red on a scratch revert of `:812` and green on HEAD.
+
 ## Verification & AC Proof
 
 | ID | Implementation (file:line) | Executed Test / Command | Observed Result |
@@ -33,6 +48,7 @@ below are under `src/shared/packages/pyforge-steward/src/pyforge/steward/` unles
 | STEWRD-CAP-218 rerun | `preflight.py:749` `cached_ok_lanes`; `:2521` gate; `:2729-2733` consumes the cached results | `pytest .../test_preflight_lane_cache.py::test_a_red_run_repeated_on_an_unchanged_tree_reruns_only_lanes_that_were_not_green` | exit 0 |
 | STEWRD-CAP-218 changed | `preflight.py:800` refuses a source whose tree is not this run's | `.../test_preflight_lane_cache.py::test_a_tree_that_changed_since_the_red_run_runs_every_selected_lane` | exit 0 |
 | STEWRD-CAP-218 off | `preflight.py:966` `lane_cache_enabled`; `:2521` gate | `.../test_preflight_lane_cache.py::test_the_flag_off_runs_every_selected_lane` | exit 0 |
+| re-review F1 order-insensitive | test-only: the three AC tests compare per-run lane *sets* because `run_preflight` runs lanes on `jobs=2` threads (`preflight.py:83`) and each appends from its own thread; no production change | the three tests repeated 45× (`f1_evidence.py`, `f1-*` logs) | fail count 0 over 45 runs; a skip-breaking mutant (cached results not consumed, `:2729`) still reds `test_a_red_run_repeated_on_an_unchanged_tree_reruns_only_lanes_that_were_not_green` (exit 1) |
 | STEWRD-CAP-218 producers off | `preflight.py:979` `lane_cache_producers_enabled` reads `default=False`; the producer-refresh branch `:850` runs only WHILE it is on, so a green producer is skipped like any other green lane | `.../test_lane_cache_producers_flag.py::test_producers_off_skips_a_green_producer_of_a_not_green_selected_lane`; `::test_run_preflight_skips_the_green_producer_when_the_flag_is_off`; `::test_lane_cache_producers_flag_states`; `::test_producers_flag_falls_back_to_off_on_an_unreadable_or_incomplete_tree[malformed, no_tree_in_reach, missing_key]` | exit 0 |
 | STEWRD-CAP-218 producers on | `preflight.py:857` `_drop_reran_producers` drops each green selected producer a rerunning selected lane depends on, walking the depends-on edges (producers of producers included; an unselected producer stays out); wired at `:2530` `rerun_producers=lane_cache_producers_enabled()` and applied at `:850` | `.../test_lane_cache_producers_flag.py::test_producers_on_reruns_a_green_producer_of_a_not_green_selected_lane`; `::test_producers_on_reruns_producers_of_producers`; `::test_producers_on_leaves_an_unselected_producer_out_of_the_run`; end-to-end `::test_run_preflight_reruns_the_green_producer_when_the_flag_is_on` | red before the fix (the green producer is skipped; proven by the `run_preflight` node with the fix reverted); green exit 0 (11 passed) after |
 | F1 newest judged source | `preflight.py:800` the cache source is the newest judged run, refused on another/null tree | `.../test_preflight_lane_cache.py::test_a_tree_that_changed_and_came_back_reruns_every_lane[commit_then_reset, dirty_edit_then_checkout]`; `::test_a_later_run_with_a_null_tree_reruns_every_lane` | red before the fix (false green / skipped red lane); green exit 0 after |
@@ -44,12 +60,13 @@ below are under `src/shared/packages/pyforge-steward/src/pyforge/steward/` unles
 | F7 red lane never skipped | `preflight.py:828` skips a lane only when its own last status is `ok`; `:828`/`:660` rows only count `ok` | `.../test_preflight_lane_cache.py::test_a_red_lane_is_never_skipped` (≥3 lanes); `::test_a_red_lane_with_a_green_stand_in_is_not_skipped`; `::test_a_lane_that_was_not_green_is_not_counted_green_for_a_stand_in[cancelled, not-run]` | exit 0; scratch mutations of `:828` (own guard) and `:660` (`_ok_lane_rows`) each fail them |
 | F7 stand-in / all-skip / reuse gate | stand-in fallback `:831`; all-skip guard `:848`; reuse gate `:2521` | `.../test_preflight_lane_cache.py::test_a_cached_stand_in_lane_is_skipped`; `::test_a_non_ok_run_with_all_selected_lanes_green_is_not_a_whole_run_reuse`; `::test_reuse_disabled_runs_every_selected_lane` | exit 0; scratch mutations of each line fail the matching test |
 | G1 killed-run cache invalidation | `preflight.py:802-815` a dangling `ok` install (`phase: install`) newer than the cache source whose `run_id` has no run record makes every selected lane run | `.../test_preflight_lane_cache.py::test_a_dangling_ok_install_after_the_red_run_reruns_every_lane`; `::test_a_lane_gone_red_in_a_killed_reuse_off_run_is_not_skipped`; `::test_an_ok_install_older_than_the_cache_source_does_not_block_reuse` | red before the fix (false green / skipped red lane); green exit 0 after |
+| G1 red install ignored (re-review F3) | `preflight.py:812` the `and record.get("verdict") == "ok"` gate: a red install started no lane, so it never invalidates the cache source; the older red run's green lane is still skipped | `.../test_preflight_lane_cache.py::test_a_red_install_after_the_red_run_does_not_block_reuse` | green exit 0 on HEAD; red (exit 1) when `:812` is reverted on a scratch copy (`f3copy`, `f3-red-verdict-ok-reverted.log`) — no production change on this branch |
 | G2 chain propagation (write path) | `preflight.py:837` `cached_from` and `:838` `executed_at` carry the run that executed a lane across partial reruns | `.../test_preflight_lane_cache.py::test_a_chain_of_partial_reruns_propagates_the_run_that_executed_a_lane` | exit 0; scratch mutation of `:838` (clock refresh) and of `:837` (`cached_from`) each fail it |
 | Story 117.17 whole-run reuse | `preflight.py:688` `reusable_run` green-run rule unchanged except the F3 per-lane age | `.../test_preflight_verdict_reuse.py` and `test_whole_run_green_reuse_still_starts_no_lane` | exit 0 |
 | two-state flag (lane_cache) | `.../tests/unit/test_lane_cache_flag.py` names `pyforge.steward.lane_cache` with `flag_states` | `pytest .../test_lane_cache_flag.py` | exit 0 |
 | two-state flag (producers) | `.../tests/unit/test_lane_cache_producers_flag.py` names `pyforge.steward.lane_cache_producers` with `flag_states` | `pytest .../test_lane_cache_producers_flag.py -q` | exit 0 (11 passed) |
-| gates: unit files | `.../test_preflight_lane_cache.py`, `test_lane_cache_flag.py`, `test_lane_cache_producers_flag.py`, `test_preflight_verdict_reuse.py` | `pytest <the four files> -q` | exit 0 |
-| station suites | steward package and live-tree halves | `pyforge-steward-test` then `pyforge-steward-live-test` | exit 0 (3357 passed, 4 skipped); exit 0 (2719 passed, 4 skipped) |
+| gates: unit files | `.../test_preflight_lane_cache.py`, `test_lane_cache_flag.py`, `test_lane_cache_producers_flag.py`, `test_preflight_verdict_reuse.py` | `pytest <the four files> -q` | exit 0 (102 passed; send-back 4 re-run, +1 new G1 red-install test) |
+| station suites | steward package and live-tree halves | `pyforge-steward-test` then `pyforge-steward-live-test` | exit 0 (3358 passed, 4 skipped); exit 0 (2719 passed, 4 skipped) |
 | trigger map | `tests/meta/test_station_tests_trigger_map.py` | `pytest .../test_station_tests_trigger_map.py -q` | exit 0 (72 passed) |
 | core flags | `src/shared/packages/pyforge-core/tests/unit/test_flags.py` (`_FLAG_GATE_KEYS` carries `pyforge.steward.lane_cache_producers`) | `pytest .../pyforge-core/.../test_flags.py -q` | exit 0 (4 passed) |
 | lint-types | ruff, ruff-format, mypy, version & pre-commit checks | `pixi run -e pyforge-guild lint-types` | exit 0 |
@@ -57,6 +74,7 @@ below are under `src/shared/packages/pyforge-steward/src/pyforge/steward/` unles
 | spec-surface-check | steward surface governs the changed files; no steward drift | `pixi run -e pyforge-guild spec-surface-check` | exit 0 (`no drift`; warns are pre-existing atlas/marshal/scribe) |
 | tickets.py | blob `e9a7f0325a97c1d3b21ebd71df13723ce07db685` | `git hash-object _bmad/method/scripts/tickets.py` | unchanged |
 | docs (F8) | `docs/how-to/run-and-read-pr-preflight.md:122` states the 30-minute window, `PYFORGE_PREFLIGHT_REUSE=0` turning the cache off, and the full-selection rerun | `pixi run -e pyforge-guild detectors-ci` (`docs-currency`) | exit 0 |
+| docs all-green wording (re-review F2) | `docs/how-to/run-and-read-pr-preflight.md:122` now says the whole selection runs again "when every selected lane was green and none must rerun" and that a selected lane that must rerun skips the green lanes beside it, matching `contract.md:217`; producer-refresh sentences kept; docs-site copy is the same inode | `pixi run -e pyforge-guild detectors-ci` (`docs-currency`) | exit 0 |
 
 Ruling: lane cache applies only when `reuse` is true, the same opt-in as Story 117.17 whole-run reuse. Cost if wrong: `PYFORGE_PREFLIGHT_REUSE=0` would still skip green lanes after a red run.
 
