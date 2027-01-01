@@ -1,0 +1,10 @@
+[[entry]]
+id = 1
+type = "bug"
+title = "the estate installs skills from a repository that is gone"
+description = "Ten installed skills and seven listed packages come from six repositories that are archived or answer 404, so an install from the lock cannot finish."
+verify = "no source of the module set, the lock, the suite's list or steward's roster is archived or missing; the lock check passes; no live instruction names a removed skill"
+covers = ["STEWRD-CAP-40", "STEWRD-CAP-191"]
+after = []
+hitl = false
+risk = "medium"

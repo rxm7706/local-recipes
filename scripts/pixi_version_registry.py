@@ -89,6 +89,8 @@ SITES: tuple[Site, ...] = (
     # tests/scripts/test_workflows_and_scripts_do_what_they_name.py reds a step with no pin or no site.
     _site("pyforge-station-tests.yml setup-pixi (21 jobs)", ".github/workflows/pyforge-station-tests.yml",
           r"pixi-version: v" + _PIXI_VERSION, hits=21, kind="exact"),
+    _site("bmad-recipes.yml setup-pixi", ".github/workflows/bmad-recipes.yml",  # mason 56.1 (2027-01-01)
+          r"pixi-version: v" + _PIXI_VERSION, kind="exact"),
     _site("cfe-regression-net.yml setup-pixi (2 jobs)", ".github/workflows/cfe-regression-net.yml",
           r"pixi-version: v" + _PIXI_VERSION, hits=2, kind="exact"),
     _site("ci-canary.yml setup-pixi (2 jobs)", ".github/workflows/ci-canary.yml",

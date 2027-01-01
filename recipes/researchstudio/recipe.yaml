@@ -107,7 +107,7 @@ extra:
 # CFE comments
 # Header:
 #    # Authored 2026-07-26 at operator request. Same shape as the bmad-code-org
-#    # content bundles (bmad-manticore / bmad-utility-skills / bmad-labs-skills):
+#    # content bundles (bmad-manticore / bmad-labs-skills):
 #    # a noarch:generic skills payload under share/<name>/ plus a Python
 #    # installer entry point.
 # context:

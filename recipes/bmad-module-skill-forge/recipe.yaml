@@ -2,7 +2,7 @@
 schema_version: 1
 
 context:
-  version: "14.2.0"
+  version: "14.6.6"
 
 package:
   name: bmad-module-skill-forge
@@ -10,7 +10,9 @@ package:
 
 source:
   url: https://registry.npmjs.org/bmad-module-skill-forge/-/bmad-module-skill-forge-${{ version }}.tgz
-  sha256: 684be48f2627c235b2dde825736ff77e91aaa353971114d164752b64c5084440
+  sha256: afa8bd4f744e6dc8f6f22a2b7a6181cb91a3058b19334fd38dedf4dbf71a8b6a
+  # Keeps npm pack away from the build scripts and npm's own logs in SRC_DIR.
+  target_directory: src
 
 build:
   number: 0
@@ -18,14 +20,23 @@ build:
     - if: unix
       then:
         - set -ex
+        - cd src
         - npm pack --ignore-scripts
-        - npm install --global "${SRC_DIR}/bmad-module-skill-forge-${{ version }}.tgz"
+        - npm install --global "${SRC_DIR}/src/bmad-module-skill-forge-${{ version }}.tgz"
+        - install -m 755 "${RECIPE_DIR}/bmad-skill-forge-install.mjs" "${PREFIX}/lib/node_modules/bmad-module-skill-forge/"
+        - ln -s ../lib/node_modules/bmad-module-skill-forge/bmad-skill-forge-install.mjs "${PREFIX}/bin/bmad-skill-forge-install"
         - pnpm install --prod --ignore-scripts
         - pnpm-licenses generate-disclaimer --prod --output-file=third-party-licenses.txt
       else:
+        - cd src
+        - if %ERRORLEVEL% neq 0 exit 1
         - call npm pack --ignore-scripts
         - if %ERRORLEVEL% neq 0 exit 1
-        - call npm install --global %SRC_DIR%/bmad-module-skill-forge-${{ version }}.tgz
+        - call npm install --global %SRC_DIR%/src/bmad-module-skill-forge-${{ version }}.tgz
+        - if %ERRORLEVEL% neq 0 exit 1
+        - copy /Y "%RECIPE_DIR%\bmad-skill-forge-install.mjs" "%PREFIX%\node_modules\bmad-module-skill-forge\"
+        - if %ERRORLEVEL% neq 0 exit 1
+        - copy /Y "%RECIPE_DIR%\bmad-skill-forge-install.cmd" "%PREFIX%\"
         - if %ERRORLEVEL% neq 0 exit 1
         - call pnpm install --prod --ignore-scripts
         - if %ERRORLEVEL% neq 0 exit 1
@@ -43,19 +54,38 @@ requirements:
     - nodejs
     - python
     - uv
+    # bmad-skill-forge-install lays the skills with its installer.
+    - bmad-method >=7.3.0
 
 tests:
   - script:
-      - bmad-module-skill-forge --help
+      env:
+        PACKAGED_VERSION: ${{ version }}
+        EXPECTED_SKILLS: "skf-:16"
+      content:
+        - node --test run_test.mjs
+        - node test_skills.mjs bmad-skill-forge-install
+    files:
+      recipe:
+        - run_test.mjs
+        - test_skills.mjs
 
 about:
   license: MIT
   license_file:
-    - LICENSE
-    - third-party-licenses.txt
+    - src/LICENSE
+    - src/third-party-licenses.txt
   summary: BMAD module — Turn code and docs into instructions AI agents can actually follow. Progressive capability tiers (Quick/Forge/Forge+/Deep).
   description: |
     **Turn code and docs into instructions AI agents can actually follow.**
+
+    Skill Forge is a set of agent skills. This command installs them into the
+    project you run it in, at the release of this package:
+
+        pixi run bmad-skill-forge-install -t claude-code,universal
+
+    Then ask your coding agent to run `bmad setup skf`. To update, run
+    `pixi update` and the command again.
   homepage: https://github.com/armelhbobdad/bmad-module-skill-forge
   repository: https://github.com/armelhbobdad/bmad-module-skill-forge
 
@@ -83,16 +113,20 @@ extra:
   cfe-forge-recipe-updates-needed: none
   cfe-forge-blocker-list: []
   cfe-submission-pr: https://github.com/conda-forge/staged-recipes/pull/34220
-  cfe-last-checked: "2026-12-24T17:45:00Z"
+  cfe-last-checked: "2027-01-01T15:22:55Z"
   cfe-generated-by-version: 8.78.0
   cfe-generated-at-datetime: "2026-07-17T09:50:46Z"
   cfe-local-build-status: success
-  cfe-local-build-datetime: "2026-12-24T17:58:58Z"
+  cfe-local-build-datetime: "2027-01-01T15:20:29Z"
   cfe-local-build-platform: linux-64
   cfe-local-build-tool: rattler-build
 ####
 # CFE comments
 # Header:
+#    # 2027-01-01 (mason Story 55.3): 14.2.0 -> 14.6.4, the feedstock's text at commit
+#    # f2ca0a4. The source now unpacks into src/, which keeps npm pack away from the
+#    # build's own files. Upstream is at 14.6.6; the mirror takes what conda-forge
+#    # publishes, so that the suite's floor solves there.
 #    # 2026-12-13 refresh_wave A-currency-2026-12-13: refreshed 12.0.0 -> 13.0.1
 #    # 2026-12-24: 13.0.1 -> 14.2.0, the feedstock's text at commit 154f5952d4, the
 #    # version docs/governance/bmad-module-set.toml names for the skills. From

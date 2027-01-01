@@ -75,10 +75,9 @@ _LOCK_FILE = "pixi.lock"
 _PIN_POLICY = "docs/governance/pin-policy.yaml"
 _CONDA_ARCHIVE_SUFFIXES = (".conda", ".tar.bz2")
 
-# mybmad-dashboard skips win upstream — mirror install-matrix platform note.
-_PLATFORM_SELECTORS: dict[str, str] = {
-    "mybmad-dashboard": "linux or osx",
-}
+# A member its upstream builds for some platforms only, with the recipe condition its
+# run line sits under. None since 2027-01-01 (steward Story 249.1).
+_PLATFORM_SELECTORS: dict[str, str] = {}
 
 
 @dataclass(frozen=True)

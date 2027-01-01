@@ -11,7 +11,7 @@ schema_version: 1
 context:
   name: bmad-suite
   # CalVer refresh stamp (unpadded) — bumped by generate-bmad-suite when pins change.
-  version: "2026.12.24"
+  version: "2027.1.1"
 
 package:
   name: ${{ name }}
@@ -28,12 +28,12 @@ build:
 requirements:
   # GENERATED-BEGIN: suite-run-requirements (bmad_suite_metapackage.py — do not edit by hand)
   run:
-    - bmad-method >=7.3.0,<8                             # "Build More Architect Dreams" - Agile Ai Driven Development — Turn an idea or change request into working software without giving up the thinking. # https://github.com/bmad-code-org/BMAD-METHOD # https://bmadcode.com/ # https://docs.bmad-method.org/
-    - bmad-loop >=0.13.2                                 # Deterministic ralph-loop orchestrator that drives the BMAD implementation phase unattended. # https://github.com/bmad-code-org/bmad-loop # https://github.com/bmad-code-org/bmad-loop#readme
-    - bmad-method-test-architecture-enterprise >=4.10.3  # TEA (Murat) — risk-based test strategy, test automation and release-gate decisions. # https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise # https://bmad-code-org.github.io/bmad-method-test-architecture-enterprise/
-    - bmad-module-skill-forge >=14.2.0                   # Turns code and docs into instructions AI agents can actually follow (Quick/Forge/Forge+/Deep tiers). # https://github.com/armelhbobdad/bmad-module-skill-forge
-    - bmad-eval-quality >=10.3.0                         # Compiles, seals, preflights and scores Behavioral Evaluation Contracts via a clean-vs-planted-defect twin run. # https://github.com/bmad-code-org/bmad-eval-quality
-    - bmad-manticore >=4.0.0                             # AI video-production pipeline packaged as an installable BMad module (15 mc-* skills). # https://github.com/bmad-code-org/bmad-manticore
+    - bmad-method >=7.3.0,<8                            # "Build More Architect Dreams" - Agile Ai Driven Development — Turn an idea or change request into working software without giving up the thinking. # https://github.com/bmad-code-org/BMAD-METHOD # https://bmadcode.com/ # https://docs.bmad-method.org/
+    - bmad-loop >=0.13.2                                # Deterministic ralph-loop orchestrator that drives the BMAD implementation phase unattended. # https://github.com/bmad-code-org/bmad-loop # https://github.com/bmad-code-org/bmad-loop#readme
+    - bmad-method-test-architecture-enterprise >=5.0.0  # TEA (Murat) — risk-based test strategy, test automation and release-gate decisions. # https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise # https://bmad-code-org.github.io/bmad-method-test-architecture-enterprise/
+    - bmad-module-skill-forge >=14.6.4                  # Turns code and docs into instructions AI agents can actually follow (Quick/Forge/Forge+/Deep tiers). # https://github.com/armelhbobdad/bmad-module-skill-forge
+    - bmad-eval-quality >=10.3.0                        # Compiles, seals, preflights and scores Behavioral Evaluation Contracts via a clean-vs-planted-defect twin run. # https://github.com/bmad-code-org/bmad-eval-quality
+    - bmad-manticore >=4.0.0                            # AI video-production pipeline packaged as an installable BMad module (15 mc-* skills). # https://github.com/bmad-code-org/bmad-manticore
   # GENERATED-END: suite-run-requirements
 
 tests:
@@ -50,12 +50,12 @@ tests:
           - bmad-loop --version
           - bmad-module-skill-forge --help
           - bmad-method --help
-          - bmad-tea-install --help
+          - tea-trace --help
         else:
           - call bmad-loop --version
           - call bmad-module-skill-forge --help
           - call bmad-method.bat --help
-          - call bmad-tea-install.bat --help
+          - call tea-trace.bat --help
 
 about:
   homepage: https://bmadcode.com/
@@ -90,10 +90,10 @@ extra:
   cfe-pip-check: "false:not-a-python-package"
   cfe-on-conda-forge-status: not-applicable
   cfe-on-conda-forge-feedstock: none
-  cfe-local-build-status: not-attempted
-  cfe-local-build-datetime: none
-  cfe-local-build-platform: none
-  cfe-local-build-tool: none
+  cfe-local-build-status: success
+  cfe-local-build-datetime: "2027-01-01T15:22:55Z"
+  cfe-local-build-platform: linux-64
+  cfe-local-build-tool: rattler-build
 ####
 # CFE comments
 # Header:

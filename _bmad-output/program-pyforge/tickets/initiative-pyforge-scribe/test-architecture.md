@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: scribe
-source_fingerprint: 7d069e51e3e64896
+source_fingerprint: d019532d082440e7
 story_count: 190
-test_file_count: 47
+test_file_count: 50
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -22,10 +22,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
 - **Stories parsed:** 190
 - **Epics parsed:** 73
-- **Test files inventoried:** 47 under `src/shared/packages/pyforge-scribe/tests/`
+- **Test files inventoried:** 50 under `src/shared/packages/pyforge-scribe/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `7d069e51e3e64896`
+- **Source fingerprint:** `d019532d082440e7`
 
 ## Risk Assessment
 
@@ -116,6 +116,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | Relative path | Level | Linked stories |
 |---------------|-------|----------------|
 | `src/shared/packages/pyforge-scribe/tests/meta/test_cutover_wording.py` | meta | 32.1, 44.5, 44.11 |
+| `src/shared/packages/pyforge-scribe/tests/meta/test_documented_hub_read.py` | meta | none observed |
 | `src/shared/packages/pyforge-scribe/tests/meta/test_exit_codes_match_the_exit_declaration.py` | meta | 36.1 |
 | `src/shared/packages/pyforge-scribe/tests/meta/test_first_portal_slice.py` | meta | 33.1, 34.1 |
 | `src/shared/packages/pyforge-scribe/tests/meta/test_guild_env_membership.py` | meta | 33.1, 44.11 |
@@ -138,6 +139,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_index.py` | meta | 32.2, 37.2, 44.11, 45.3 |
 | `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_matches_the_ci_merge_gate.py` | meta | none observed |
 | `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_retired_names.py` | meta | 44.8, 44.9, 46.3 |
+| `src/shared/packages/pyforge-scribe/tests/unit/test_bmad_estate_flag.py` | unit | none observed |
 | `src/shared/packages/pyforge-scribe/tests/unit/test_capture.py` | unit | 33.2, 37.3 |
 | `src/shared/packages/pyforge-scribe/tests/unit/test_catalog_bmad_estate.py` | unit | 41.2, 44.3, 45.3 |
 | `src/shared/packages/pyforge-scribe/tests/unit/test_cli.py` | unit | 33.1, 35.1, 37.3, 37.4, 41.2 |
@@ -151,6 +153,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-scribe/tests/unit/test_graph_store_plane.py` | unit | 35.1 |
 | `src/shared/packages/pyforge-scribe/tests/unit/test_graph_store_plane_inmemory.py` | unit | none observed |
 | `src/shared/packages/pyforge-scribe/tests/unit/test_graph_store_plugins.py` | unit | 37.3 |
+| `src/shared/packages/pyforge-scribe/tests/unit/test_hub_listings.py` | unit | none observed |
 | `src/shared/packages/pyforge-scribe/tests/unit/test_instruction_parity_flag.py` | unit | 72.1 |
 | `src/shared/packages/pyforge-scribe/tests/unit/test_navigation_owner.py` | unit | 33.1 |
 | `src/shared/packages/pyforge-scribe/tests/unit/test_promote.py` | unit | 37.3 |

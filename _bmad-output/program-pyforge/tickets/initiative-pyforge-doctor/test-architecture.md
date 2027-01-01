@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: doctor
-source_fingerprint: 6e052da536130e77
+source_fingerprint: d9fd0121074195f4
 story_count: 282
-test_file_count: 166
+test_file_count: 172
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -22,10 +22,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
 - **Stories parsed:** 282
 - **Epics parsed:** 98
-- **Test files inventoried:** 166 under `src/shared/packages/pyforge-doctor/tests/`
+- **Test files inventoried:** 172 under `src/shared/packages/pyforge-doctor/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `6e052da536130e77`
+- **Source fingerprint:** `d9fd0121074195f4`
 
 ## Risk Assessment
 
@@ -199,6 +199,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-doctor/tests/unit/test_live_cutover_ledger.py` | unit | 57.3, 83.12 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_live_flag_kill_switch.py` | unit | 58.2, 62.1 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_live_hygiene_definitions.py` | unit | 58.1 |
+| `src/shared/packages/pyforge-doctor/tests/unit/test_live_memlog_bookkeeping.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_bmad_method.py` | unit | 58.2, 83.9 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_board.py` | unit | 58.1, 83.2, 84.5 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_board_chain_layers_audit.py` | unit | 58.1, 69.1, 83.10 |
@@ -227,9 +228,13 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_status_body_promissory.py` | unit | 58.1 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_status_body_status_comment.py` | unit | 58.1 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_ticket_trace.py` | unit | 83.11, 84.3 |
+| `src/shared/packages/pyforge-doctor/tests/unit/test_live_spec_surface_stamp_removed.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_main_stub.py` | unit | none observed |
+| `src/shared/packages/pyforge-doctor/tests/unit/test_memlog_bookkeeping.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_models.py` | unit | 21.17, 56.3, 56.5, 83.11 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_multi_key_flags_flag.py` | unit | none observed |
+| `src/shared/packages/pyforge-doctor/tests/unit/test_narrowed_docs_checks_flag.py` | unit | none observed |
+| `src/shared/packages/pyforge-doctor/tests/unit/test_parallel_planning_flag.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_permanent_flags_flag.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_prescribe_partition.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_prescribe_rank.py` | unit | none observed |
@@ -304,6 +309,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_unmeasured.py` | unit | 21.17, 56.4, 56.5, 78.2 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_warden.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_writer_lock.py` | unit | 56.5, 83.12 |
+| `src/shared/packages/pyforge-doctor/tests/unit/test_speed_budget_judgment.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py` | unit | none observed |
 

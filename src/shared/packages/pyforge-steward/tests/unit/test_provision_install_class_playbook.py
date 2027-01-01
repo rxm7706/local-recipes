@@ -23,20 +23,17 @@ import yaml
 
 from pyforge.steward.cli import INSTALL_CLASS_PLAYBOOK, build_parser
 from pyforge.steward.fresh_clone import NATIVE_CMD
-from pyforge.steward.provision import _V6_MODULE_NAMES
 from pyforge.steward.suite import SUITE_PACKAGES
 
 # Story 117.4 (STEWRD-CAP-175): this module reads the live tree outside its package, so it runs in the
 # station's live-tree half (pyforge-<station>-live-test) and fires on what it reads, not on every edit of the package.
 pytestmark = pytest.mark.live_tree
 
-_SIX_PIECES = (
+_PIECES = (
     "bmad-method",
     "bmad-loop",
     "bmad-module-skill-forge",
     "bmad-labs-skills",
-    "bmad-dashboard",
-    "bmad-module-template",
 )
 
 # One matrix-owned native phrase each piece must carry (install-matrix.md).
@@ -45,8 +42,6 @@ _REQUIRED_CITATIONS = {
     "bmad-loop": 'uv tool install "bmad-loop[tui]',
     "bmad-module-skill-forge": "pyforge steward provision --module skf",
     "bmad-labs-skills": "add bmad-labs/skills/skills#<ref> -s <name>",
-    "bmad-dashboard": "pixi run -e cfe recipe-build recipes/bmad-dashboard",
-    "bmad-module-template": "Use this template",
 }
 
 
@@ -102,13 +97,13 @@ def test_provision_help_does_not_invent_native_commands(capsys):
     assert "uv tool install" not in out
 
 
-def test_playbook_cites_install_matrix_and_lists_six_classes():
+def test_playbook_cites_install_matrix_and_lists_each_piece():
     playbook = _playbook_path().read_text(encoding="utf-8")
     matrix = _matrix_path().read_text(encoding="utf-8")
     assert "install-matrix.md" in playbook
     rows = _playbook_data_rows(playbook)
     found = " ".join(row[0] for row in rows)
-    for piece in _SIX_PIECES:
+    for piece in _PIECES:
         assert piece in found, f"playbook missing piece {piece}"
         matching = [row for row in rows if piece in row[0]]
         assert matching, f"no table row for {piece}"
@@ -147,15 +142,13 @@ def test_the_module_help_names_only_rows_the_module_set_holds(capsys):
     assert "by the name of its row in docs/governance/bmad-module-set.toml" in help_text
 
     codes = {code for pkg in SUITE_PACKAGES for code in (pkg.module_code, *pkg.wire_bmad_config_keys) if code}
-    pieces = {pkg.name for pkg in SUITE_PACKAGES} | codes | set(_V6_MODULE_NAMES)
+    pieces = {pkg.name for pkg in SUITE_PACKAGES} | codes
     short = {name.removeprefix(prefix) for name in pieces for prefix in ("bmad-", "bmad-module-")}
     pieces |= {name for name in short if "-" in name}  # "skill-forge"; a bare "loop" or "template" is a common word
     named = pieces & set(re.findall(r"[a-z][a-z0-9-]*[a-z0-9]", help_text))
     assert named <= _module_rows(), f"the help names {sorted(named - _module_rows())}, which no row holds"
 
 
-#: Row 11 of the register says that this command is not for the template, so it stands there without a name.
-_BAN_WITHOUT_A_NAME = "steward provision --module"
 _REGISTER, _PLAYBOOK, _MATRIX = _PAGES = ("adoption-register.md", "install-class-playbook.md", "install-matrix.md")
 
 
@@ -171,7 +164,7 @@ def _code_spans(text: str) -> list[str]:
 def _steward_commands(page: str) -> list[str]:
     """Each code span of the page that starts with steward's command line."""
     spans = _code_spans(_page_text(page))
-    return [span for span in spans if re.match(r"(?:pyforge )?steward [a-z]", span) and span != _BAN_WITHOUT_A_NAME]
+    return [span for span in spans if re.match(r"(?:pyforge )?steward [a-z]", span)]
 
 
 @pytest.mark.parametrize("page", _PAGES)
@@ -303,7 +296,6 @@ def test_the_row_of_a_tool_that_deletes_work_says_so(page: str, piece: str):
 #: Each table of `_bmad/custom/config.toml` that says how its module arrived, with its module-set row and the command
 #: that lays the row. Labs' skills come one at a time, by consent, so its command takes a skill.
 _PROVISIONED_TABLES = {
-    "utility-skills": ("utility", "steward provision --module utility"),
     "tea": ("tea", "steward provision --module tea"),
     "labs": ("labs", "steward provision --plugin labs --skill <name>"),
 }

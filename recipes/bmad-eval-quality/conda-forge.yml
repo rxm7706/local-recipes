@@ -25,12 +25,10 @@ noarch_platforms:
   - linux_ppc64le
   - linux_aarch64
 build_platform:
-  linux_aarch64: linux_64
   linux_ppc64le: linux_64
-  osx_arm64: osx_64
 provider:
-  linux_ppc64le: default
   linux_aarch64: default
+  osx_arm64: default
 test: native_and_emulated
 bot:
   automerge: true
@@ -78,10 +76,10 @@ shellcheck:
 #    # (3) noarch_platforms is REQUIRED here regardless (G111) — recipe.yaml carries
 #    # if: win / if: unix run selectors, and without this key conda-smithy's
 #    # noarch-selector lint reds the recipe and the __win variant is never built.
-#    # Widening 2 -> 6 subdirs also adds EMULATED linux_ppc64le + linux_aarch64 legs
-#    # that will run `npm ci` under qemu at the feedstock: slow, and the usual first
-#    # thing to drop if those legs prove flaky. Harmless in the staged-recipes PR,
-#    # which has 3 fixed jobs and reads none of these keys (G83/G77).
+#    # 2027-01-01: linux_aarch64 and osx_arm64 run on conda-forge's own ARM runners
+#    # (mason Story 55.3; the reviewers' ask of 2026-12-30), and linux_ppc64le, which
+#    # has no runner, is cross-built. The feedstock still cross-builds all three
+#    # (commit bbd28a3ffc), so this file leads it.
 # conda_build:
 #    # error_overlinking + pkg_format are INERT under conda_build_tool: rattler-build
 #    # (G83) — kept because they are harmless and match the operator's house shape.

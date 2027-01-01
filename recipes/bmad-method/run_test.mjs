@@ -2,7 +2,7 @@
 //   node --test run_test.mjs
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { existsSync, mkdtempSync, readdirSync, readFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { delimiter, isAbsolute, join, relative } from 'node:path'
@@ -29,6 +29,14 @@ test('the CLI reports the packaged version', () => {
   assert.equal(status, 0)
   assert.equal(stdout, pkg.version)
   if (process.env.BMAD_EXPECTED_VERSION) assert.equal(stdout, process.env.BMAD_EXPECTED_VERSION)
+})
+
+test('both commands print their help', () => {
+  for (const name of ['bmad-method', 'bmad-install-all']) {
+    const { status, text } = run(name, '--help')
+    assert.equal(status, 0, text)
+    assert.match(text, /--dry-run|install/)
+  }
 })
 
 test('node satisfies the engines floor of package.json', () => {
@@ -127,4 +135,21 @@ test('bmad-install-all starts the real CLI and passes its exit status on', () =>
   assert.match(text, /--no-such-flag/)
   assert.doesNotMatch(text, loadFailure)
   assert.deepEqual(readdirSync(dir), [])
+})
+
+test('bmad-install-all brings the bmad-loop program when its package is there', () => {
+  // A stand-in for the command of the bmad-loop package, in front on PATH.
+  const dir = emptyDir()
+  const windows = process.platform === 'win32'
+  writeFileSync(join(dir, windows ? 'bmad-loop-install.bat' : 'bmad-loop-install'), windows ? '@echo off\r\n' : '#!/bin/sh\n', { mode: 0o755 })
+  const env = { PATH: `${dir}${delimiter}${process.env.PATH}` }
+  const plan = (...flags) => runWith(env, 'bmad-install-all', '--dry-run', ...flags).text
+
+  assert.match(plan(), /then: bmad-loop-install$/m)
+  assert.match(plan('--pinned'), /then: bmad-loop-install --pinned$/m)
+  assert.match(plan('-m', 'method,bmad-loop'), /then: bmad-loop-install$/m)
+  for (const flags of [['-m', 'method'], ['-mmethod'], ['--modules=method,tea']]) {
+    assert.doesNotMatch(plan(...flags), /bmad-loop-install/, flags.join(' '))
+  }
+  assert.doesNotMatch(run('bmad-install-all', '--dry-run').text, /bmad-loop-install/)
 })

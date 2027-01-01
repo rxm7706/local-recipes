@@ -8,7 +8,7 @@
 # (FR-66..FR-71) and architecture AD-55 are the normative contracts this
 # file is judged against.
 #
-# 31 entries: 8 referenced, 1 copied-managed, 7 copied-seeded,
+# 30 entries: 7 referenced, 1 copied-managed, 7 copied-seeded,
 # 7 generated-derived, 5 hybrid-managed-region, 3 unclassified-deferred.
 #
 # Marshal Story 139.17 (MARSHL-CAP-201, MARSHL-CAP-278) follows the
@@ -77,7 +77,7 @@ never_write:
   - "_bmad/skf/**"
 
 artifacts:
-  # --- REFERENCED (8): not materialized, verified presence + floor only.
+  # --- REFERENCED (7): not materialized, verified presence + floor only.
   # path is "n/a" for every entry here (Story 7.4's own fixture convention;
   # a referenced artifact has no repo path to name). `id` is the only handle
   # FR-95's presence/floor check has on an entry (there is no separate
@@ -145,17 +145,6 @@ artifacts:
       never-write set -- the largest single omission the 2026-07-31 re-audit
       found.
     pin: ">=6.11.0"
-  - id: bmad-method-wds-expansion
-    class: referenced
-    path: "n/a"
-    applies_to: both
-    rationale: >-
-      deprecated upstream and retired from the suite's metapackage on
-      2026-09-05; the roster `recipes/bmad-suite/suite-members.yaml` marks it
-      `deprecated: true` and keeps its recipe. No environment of this workspace
-      installs it, so `marshal seed check` reports it as not installed. The row
-      stays referenced, as marshal Story 139.17 left it.
-    pin: ">=0.4.3"
 
   # --- COPIED-MANAGED (1): materialized, tool-owned, regenerated wholesale.
   - id: bmad-loop-worktree

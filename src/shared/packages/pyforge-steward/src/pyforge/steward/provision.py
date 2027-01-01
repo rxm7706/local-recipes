@@ -322,7 +322,7 @@ def _format_called_process_error(exc: subprocess.CalledProcessError) -> str:
 
 def _run_module(ns: argparse.Namespace) -> DutyResult:
     """`provision --module <name>`: the module set's row of that name, or the row a 6.x module name became."""
-    return _run_row(ns, "--module", _V6_MODULE_NAMES.get(ns.module, ns.module), root=repo_root(), only=None)
+    return _run_row(ns, "--module", ns.module, root=repo_root(), only=None)
 
 
 def _run_plugin(ns: argparse.Namespace) -> DutyResult:
@@ -362,8 +362,6 @@ def _run_plugin(ns: argparse.Namespace) -> DutyResult:
 # partial install upstream warns of ("a record without its skills, or skills without their record").
 
 _MODULE_RECORD_NAME = "bmod.toml"
-#: The module set's rows that a 6.x module name installed (`--module utility-skills` laid the utility skills).
-_V6_MODULE_NAMES: dict[str, str] = {"utility-skills": "utility"}
 
 
 @dataclass(frozen=True)
@@ -612,15 +610,14 @@ def skills_cli_command(source: str, *, cwd: str | Path) -> str:
 
 def module_provision_hint(code: str, *, cwd: str | Path) -> str | None:
     """The ``steward provision --module`` command that installs the module ``code`` on the tree at ``cwd``: a module is
-    its row in the module set, so the command names the row ``code`` is (a 6.x name by the row it became), and there is
-    none when no row is, or when the tree has no module set."""
-    row = _V6_MODULE_NAMES.get(code, code)
+    its row in the module set, so the command names the row ``code`` is, and there is none when no row is, or when the
+    tree has no module set."""
     try:
         rows = _read_module_set(Path(cwd)).get("source", ()) or ()
     except RuntimeError:
         return None
-    named = any(isinstance(r, dict) and r.get("name") == row for r in rows)
-    return f"steward provision --module {row}" if named else None
+    named = any(isinstance(r, dict) and r.get("name") == code for r in rows)
+    return f"steward provision --module {code}" if named else None
 
 
 def _row_source(row: dict[str, object]) -> str:

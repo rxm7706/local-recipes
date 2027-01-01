@@ -1850,3 +1850,11 @@ title = "Preflight reruns only the lanes that were not green, with optional prod
 description = "After a red run on an unchanged tree, pr-preflight reruns only the lanes that were not green. Producer refresh ships off behind pyforge.steward.lane_cache_producers."
 covers = ["STEWRD-CAP-218"]
 after = []
+
+[[epic]]
+id = 249
+slug = "epic-a-bmad-package-whose-repository-is-gone-leaves-the"
+title = "A BMAD package whose repository is archived or gone leaves the suite and the estate (STEWRD-CAP-40, STEWRD-CAP-191)"
+description = "The suite's list, steward's roster and the installed skills hold only BMAD packages whose repository is live."
+covers = ["STEWRD-CAP-40", "STEWRD-CAP-191"]
+after = []

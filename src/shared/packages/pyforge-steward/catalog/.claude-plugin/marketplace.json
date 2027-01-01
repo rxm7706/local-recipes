@@ -9,8 +9,8 @@
   "plugins": [
     {
       "name": "bmad-method-test-architecture-enterprise",
-      "description": "BMad Method TEA agent for quality strategy, test automation, and release gates",
-      "version": "4.10.3",
+      "description": "Master Test Architect for quality strategy, test automation, and release gates",
+      "version": "5.0.0",
       "source": {
         "source": "github",
         "repo": "bmad-code-org/bmad-method-test-architecture-enterprise"

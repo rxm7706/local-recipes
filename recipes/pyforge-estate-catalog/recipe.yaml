@@ -20,9 +20,7 @@ build:
 requirements:
   build:
     - python >=3.10
-    - bmad-builder
     - bmad-creative-intelligence-suite
-    - bmad-utility-skills
     - bmad-method-test-architecture-enterprise
   host:
     - python >=3.10

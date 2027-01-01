@@ -14165,3 +14165,35 @@ This entry replaces the Wave 3 closeout board as the live resume board. A new se
 
 Owner `spec-pyforge-steward`. No new CAP.
 
+
+## 2027-01-01 — A BMAD package whose repository is archived or gone leaves the suite and the estate
+
+The operator, 2027-01-01: "we should stop using the repositories that have been archived or gone -- we dont need to install
+them anymore - we should remove them from the suite so that its no longer part of our suite". And, on what stays: "we want
+bmad-eval-quality .. and we want to use bmad-module-skill-forge too and we will use bmad-loop".
+
+This overturns, for the seven packages below, the rulings of 2026-12-07 (aq) and (ar) that kept their recipes and their rows,
+and the ruling (ar) that kept the ten utility skills installed.
+
+What was read on 2027-01-01, with an authenticated `gh`:
+
+- Gone (HTTP 404): `bmad-code-org/bmad-utility-skills`, `bmad-code-org/bmad-module-template`, `bmad-code-org/bmad-method-ui`
+  (the source of `bmad-dashboard` and `mybmad-dashboard`) and `elvince/bmad-dashboard-extension`.
+- Archived: `bmad-code-org/bmad-builder` and `bmad-code-org/bmad-method-wds-expansion`.
+- The estate had ten skills installed from `bmad-utility-skills`, pinned to a commit nobody can fetch any more, so a fresh
+  install from `skills-lock.json` could not finish.
+
+So:
+
+- **The seven packages leave the suite's list**, and with it steward's roster, the register and the build order.
+- **The ten `bmad-os-*` utility skills are uninstalled**, and the module set loses its `utility` row. The estate's own
+  `bmad-os-docs-audit` stays. The six station personas that named the ten no longer do.
+- **Five recipes go**: `bmad-builder`, `bmad-method-wds-expansion`, `bmad-dashboard-extension`, `bmad-module-template` and
+  `bmad-utility-skills`. Git keeps their history.
+- **The suite keeps its six active members**, `bmad-eval-quality`, `bmad-module-skill-forge` and `bmad-loop` among them.
+
+Left for the operator, because they are more than a package: the host's `mybmad` tile, its database schema and the four
+capability lines that name a package that left (STEWRD-CAP-118 and STEWRD-CAP-124 to 126). The recipes of the two dashboards stay
+until then; they hold the estate's own launcher code.
+
+Owner `spec-pyforge-steward` (STEWRD-CAP-40, STEWRD-CAP-191; Epic 249).

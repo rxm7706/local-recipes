@@ -1,5 +1,5 @@
-# Metapackage with platform-conditional run deps (mybmad-dashboard on linux/osx
-# only). noarch_platforms exercises every target subdir at build/test time.
+# Metapackage. Each listed platform solves and tests the suite's members there:
+# one of them, bmad-module-skill-forge, is built for each platform.
 conda_build_tool: rattler-build
 conda_install_tool: pixi
 conda_forge_output_validation: true
@@ -9,6 +9,9 @@ noarch_platforms:
   - osx_64
   - osx_arm64
   - win_64
+provider:
+  linux_aarch64: default
+  osx_arm64: default
 bot:
   automerge: true
   check_solvable: true

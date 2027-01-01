@@ -1,4 +1,7 @@
-"""Story 52.1 — template is authoring-only; mybmad is a consume sidecar."""
+"""Story 52.1 — the template is never a module; mybmad is a consume sidecar.
+
+Both left the suite's list on 2027-01-01, their repository gone (steward Story 249.1), so the register has no row of them.
+The host still carries the `mybmad` tile and schema, and the register's § 4 says on what terms."""
 
 from __future__ import annotations
 
@@ -49,23 +52,12 @@ def _full_namespace(**overrides):
     return argparse.Namespace(**base)
 
 
-def test_register_row_11_is_authoring_tool_only() -> None:
+def test_the_register_keeps_the_terms_of_the_mybmad_sidecar_and_no_row_of_either() -> None:
     text = (_repo_root() / REGISTER_RELATIVE).read_text(encoding="utf-8")
-    row = next(line for line in text.splitlines() if line.startswith("| 11 |"))
-    assert "wield (authoring tool only)" in row
-    assert "steward / `bmad-builder`" in row
-    assert "never `steward provision --module`" in row
-    assert "skip (catalog row)" not in row
-
-
-def test_register_row_13_is_consume_sidecar() -> None:
-    text = (_repo_root() / REGISTER_RELATIVE).read_text(encoding="utf-8")
-    row = next(line for line in text.splitlines() if line.startswith("| 13 |"))
-    assert "wield (sidecar: estate Postgres schema mybmad + estate OIDC)" in row
-    assert "schema mybmad" in row
-    assert "COMPONENT_OIDC_*" in row
-    assert "DEV FALLBACK ONLY" in row
-    assert "skip (opt-in operator view only)" not in row
+    assert not [line for line in text.splitlines() if line.startswith(("| 11 |", "| 13 |"))]
+    section = " ".join(text[text.index("\n## 4. ") :].split())
+    for term in ("consume sidecar", "schema mybmad", "`COMPONENT_OIDC_*`", "not `/console/`", "DEV FALLBACK ONLY"):
+        assert term in section, term
 
 
 def test_lifecycle_nongoals_name_authoring_tool_and_consume_sidecar() -> None:
@@ -89,15 +81,3 @@ def test_provision_refuses_module_template_as_module() -> None:
         result = ProvisionDuty().run(_full_namespace(module=name))
         assert result.ok is False, name
         assert f"has no row named {name!r}" in result.summary
-
-
-def test_register_wired_column_still_template_na_and_mybmad_was_runnable() -> None:
-    """mybmad's cell is history since Story 173.2: its conda package and the pixi task that ran it left the estate."""
-    text = (_repo_root() / REGISTER_RELATIVE).read_text(encoding="utf-8")
-    row_11 = next(line for line in text.splitlines() if line.startswith("| 11 |"))
-    row_13 = next(line for line in text.splitlines() if line.startswith("| 13 |"))
-    cells_11 = [c.strip() for c in row_11.strip("|").split("|")]
-    cells_13 = [c.strip() for c in row_13.strip("|").split("|")]
-    assert cells_11[3] == "n/a"
-    assert cells_13[3] == "was runnable"
-    assert "not `/console/`" in row_13

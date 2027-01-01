@@ -76,8 +76,8 @@ catalog:
     mirrors: []
 """
 
-# The members the suite still wields (operator ruling 2026-12-18 (dn)): bmad-builder, bmad-creative-intelligence-suite and
-# bmad-utility-skills left the active set, so the catalog does not list them (DW-steward-164-6).
+# The members the suite still wields (operator ruling 2026-12-18 (dn)): bmad-creative-intelligence-suite left the active
+# set, so the catalog does not list it (DW-steward-164-6).
 _WIELDED_MODULES = [p.name for p in ACTIVE_SUITE_PACKAGES if p.install_class == INSTALL_CLASS_MODULE]
 _WIELDED_MODULE_COUNT = len(_WIELDED_MODULES)
 
@@ -825,15 +825,15 @@ def test_the_catalog_lists_only_the_members_the_suite_still_wields(tmp_path: Pat
     engine = _engine(tmp_path, 'sources:\n  wielded-suite: {plugin: wielded-suite, state: "on"}\n')
     names = [r.name for r in engine.listings()]
 
-    for departed in ("bmad-builder", "bmad-creative-intelligence-suite", "bmad-utility-skills"):
-        assert next(p for p in SUITE_PACKAGES if p.name == departed).deprecated
-        assert departed not in names
+    departed = "bmad-creative-intelligence-suite"
+    assert next(p for p in SUITE_PACKAGES if p.name == departed).deprecated
+    assert departed not in names
     assert names == _WIELDED_MODULES
 
 
 def test_wielded_rows_on_a_v7_tree_print_a_row_of_the_module_set_or_no_command(tmp_path: Path) -> None:
     """The review of Story 165.3 (D10): on a tree with a module set, `steward provision --module` installs a row, so a
-    wielded module's hint names its row (a 6.x name by the row it became), and a module with no row prints none."""
+    wielded module's hint names its row, and a module with no row prints none."""
     root = tmp_path / "repo"
     (root / "docs/governance").mkdir(parents=True)
     (root / "docs/governance/bmad-module-set.toml").write_text(
@@ -1711,7 +1711,7 @@ def test_publish_refuses_wielded_suite_module(tmp_path: Path) -> None:
 def test_a_member_that_left_the_active_set_is_an_ordinary_estate_listing(tmp_path: Path) -> None:
     """DW-steward-164-6: only the members the suite still wields are Certified through the wielded-suite source, so a
     departed member's name is neither refused as a duplicate of one nor refused at publish."""
-    departed = "bmad-builder"
+    departed = "bmad-creative-intelligence-suite"
     assert departed not in _WIELDED_MODULES
     engine = _estate_engine(
         tmp_path,

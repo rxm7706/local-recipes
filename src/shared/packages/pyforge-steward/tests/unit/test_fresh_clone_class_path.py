@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import tomllib
 from pathlib import Path
 
 import pytest
@@ -17,7 +16,7 @@ from pyforge.steward.fresh_clone import (
     prove,
 )
 from pyforge.steward.provision import module_provision_hint
-from pyforge.steward.suite import INSTALL_CLASS_PLAYBOOK_REL, INSTALL_MATRIX_REL, SUITE_PACKAGES, probe_wired
+from pyforge.steward.suite import INSTALL_CLASS_PLAYBOOK_REL, INSTALL_MATRIX_REL
 
 # Story 117.4 (STEWRD-CAP-175): this module reads the live tree outside its package, so it runs in the
 # station's live-tree half (pyforge-<station>-live-test) and fires on what it reads, not on every edit of the package.
@@ -74,12 +73,6 @@ def test_fresh_clone_native_commands_are_cited_from_matrix():
     assert not any(f.startswith("bmad-method install") for f in fragments)
     assert "pyforge steward provision --module <row>" in section
     assert "pyforge steward upgrade bmad-core --target <ref> --apply" in section
-    # A dashboard is built by its recipe: `build.sh` alone and the upstream's own build have no source to build here.
-    for name in ("bmad-dashboard", "mybmad-dashboard"):
-        assert f"pixi run -e cfe recipe-build recipes/{name}" in fragments
-    manifest = tomllib.loads((_repo_root() / "pixi.toml").read_text(encoding="utf-8"))
-    assert "recipe-build" in manifest["feature"]["cfe-tasks"]["tasks"]
-    assert "cfe-tasks" in manifest["environments"]["cfe"]["features"]
     assert "npx " not in section
     assert "marshal init" in section
     assert "steward provision --module skf" in section
@@ -89,7 +82,6 @@ def test_fresh_clone_native_commands_are_cited_from_matrix():
     assert "viz-publish-stage" in section
     assert "steward deploy dashboard" not in section
     assert "/console/" in section
-    assert "Use this template" in section
 
 
 def test_fresh_clone_path_rejects_improvised_npm_installer():
@@ -132,7 +124,7 @@ def test_prove_names_a_command_the_tree_does_not_hold(tmp_path: Path, section: s
         (tmp_path / relative).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / relative).write_text(text, encoding="utf-8")
 
-    about_the_section = [f for f in prove(tmp_path).failures if not f.startswith("bmad-")]
+    about_the_section = [f for f in prove(tmp_path).failures if not f.startswith(("bmad-", "kedro-viz"))]
 
     if reason is None:
         assert about_the_section == []
@@ -166,7 +158,7 @@ def test_deleted_guildhall_pixi_tasks_stay_gone():
     assert "`pixi run dashboard-gen`" not in section
 
 
-def test_live_checkout_proves_six_class_outcomes():
+def test_live_checkout_proves_each_class_outcome():
     report = prove(_repo_root())
     assert report.ok, report.summary()
     by_name = {o.name: o for o in report.outcomes}
@@ -177,13 +169,12 @@ def test_live_checkout_proves_six_class_outcomes():
     # consented skills provisioned, so the corrected plugin-path probe
     # reports "wired", not the stale "documented".
     assert by_name["bmad-labs-skills"].actual == "wired"
-    assert by_name["bmad-dashboard"].actual == "runnable"
-    assert by_name["bmad-module-template"].actual == "n/a"
-    assert by_name["bmad-module-template"].actual != "wired"
+    assert by_name["kedro-viz"].actual == "runnable"
+    assert len(by_name) == 5
 
 
 def _dashboard_repo(tmp_path: Path, *, task: bool = True, upload: str | None = "kedro-viz-export") -> Path:
-    """A checkout with only what the bmad-dashboard class reads: playbook, pixi.toml, the producer."""
+    """A checkout with only what the dashboards class reads: playbook, pixi.toml, the producer."""
     playbook = tmp_path / INSTALL_CLASS_PLAYBOOK_REL
     playbook.parent.mkdir(parents=True)
     playbook.write_text("Kedro-Viz: `viz-publish-stage`, `kedro-viz-export`; Lane 1 `/console/`.\n", encoding="utf-8")
@@ -226,12 +217,6 @@ def test_dashboard_runnable_reads_the_kedro_viz_producer_not_a_tracked_export(tm
     assert reason in outcome.detail
 
 
-def test_template_into_repo_never_wired():
-    pkg = next(p for p in SUITE_PACKAGES if p.name == "bmad-module-template")
-    probe = probe_wired(_repo_root(), pkg)
-    assert probe.value == "n/a"
-
-
 def test_prove_fails_when_playbook_improvises_installer(tmp_path: Path):
     playbook = tmp_path / INSTALL_CLASS_PLAYBOOK_REL
     playbook.parent.mkdir(parents=True)
@@ -261,13 +246,12 @@ def test_cli_prove_class_path_on_live_checkout(capsys):
     assert rc_json == EXIT_OK
     assert payload["ok"] is True
     names = {row["name"] for row in payload["outcomes"]}
-    assert names >= {
+    assert names == {
         "bmad-method",
         "bmad-loop",
         "bmad-module-skill-forge",
         "bmad-labs-skills",
-        "bmad-dashboard",
-        "bmad-module-template",
+        "kedro-viz",
     }
 
 

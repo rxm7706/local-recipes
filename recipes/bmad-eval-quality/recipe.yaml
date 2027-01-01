@@ -13,7 +13,7 @@ source:
   sha256: 0c8c7d9209629bda8c670454d67c222559bf931f19c1ee3e0ab3902353ca3633
 
 build:
-  number: 1
+  number: 2
   noarch: generic
 
 requirements:
@@ -30,17 +30,13 @@ requirements:
 
 tests:
   - script:
-      - if: not win
-        then:
-          - test "$(eval-quality --version)" = ${{ version }}
-          - eval-quality --help | grep -q "eval-quality score"
-          - eval-quality compile --in "${PREFIX}/lib/node_modules/eval-quality/corpus/dev/contracts/satisfied-declarations.json" > /dev/null
-          - eval-quality-gates --help | grep -q "eval-quality-gates <gate>"
-        else:
-          - call eval-quality.bat --version | findstr /C:"${{ version }}"
-          - call eval-quality.bat --help | findstr /C:"eval-quality score"
-          - call eval-quality.bat compile --in "%PREFIX%\lib\node_modules\eval-quality\corpus\dev\contracts\satisfied-declarations.json" > NUL
-          - call eval-quality-gates.bat --help | findstr /C:"eval-quality-gates <gate>"
+      env:
+        PACKAGED_VERSION: ${{ version }}
+      content:
+        - node --test run_test.mjs
+    files:
+      recipe:
+        - run_test.mjs
 
 about:
   homepage: https://github.com/bmad-code-org/bmad-eval-quality
@@ -84,7 +80,7 @@ extra:
   cfe-pip-check: "false:not-a-python-package"
   cfe-on-conda-forge-status: confirmed-on-conda-forge
   cfe-on-conda-forge-feedstock: https://github.com/conda-forge/bmad-eval-quality-feedstock
-  cfe-forge-recipe-updates-needed: [windows-test-call, nodejs-floor]
+  cfe-forge-recipe-updates-needed: [windows-test-call, nodejs-floor, native-arm-runners]
   cfe-forge-blocker-list: []
   cfe-last-checked: "2026-12-24T17:45:00Z"
   cfe-generated-by-version: 8.85.2

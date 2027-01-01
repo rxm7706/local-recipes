@@ -13,7 +13,7 @@ source:
   sha256: f23f8c20efdb56c0759bd1f9266763a157c76e29db5fc530dd60f4b2f52b5cf1
 
 build:
-  number: 0
+  number: 1
   script:
     - if: unix
       then:
@@ -34,13 +34,15 @@ build:
 
 requirements:
   build:
-    - nodejs
+    - nodejs >=20
     - pnpm
     - pnpm-licenses
   host:
-    - nodejs
+    - nodejs >=20
   run:
-    - nodejs
+    - git
+    - nodejs >=20
+    - ${{ 'm2w64-jq' if win else 'jq' }}
 
 tests:
   - script:
@@ -75,21 +77,23 @@ extra:
   cfe-source-kind: npm-registry-tarball
   cfe-noarch: compiled
   cfe-pip-check: "false:not-a-python-package"
-  cfe-on-conda-forge-status: pending-approval-on-conda-forge
-  cfe-on-conda-forge-feedstock: none
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/bmalph-feedstock
   cfe-forge-recipe-updates-needed: none
   cfe-forge-blocker-list: []
   cfe-submission-pr: https://github.com/conda-forge/staged-recipes/pull/33557
-  cfe-last-checked: "2026-07-12T14:52:00Z"
+  cfe-last-checked: "2027-01-01T15:36:39Z"
   cfe-generated-by-version: 8.76.0
   cfe-generated-at-datetime: "2026-07-12T14:52:00Z"
   cfe-local-build-status: success
-  cfe-local-build-datetime: 2026-12-13T19:07:05Z
+  cfe-local-build-datetime: "2027-01-01T15:36:39Z"
   cfe-local-build-platform: linux-64
   cfe-local-build-tool: rattler-build
 ####
 # CFE comments
 # Header:
+#    # 2027-01-01 (mason Story 55.3): the feedstock's text at commit 95cfbe9, with its
+#    # git, jq and nodejs >=20 run requirements, which the mirror lacked.
 #    # Already current in the 2026-07-12 BMAD-recipe sweep: npm latest
 #    # is 2.11.0.
 # source:
