@@ -800,11 +800,11 @@ def cached_ok_lanes(
     if found.get("tree") != state.to_journal() or "lanes" not in found or found.get("verdict") == "ok":
         return None, empty
     # Story 248.1 (G1): a run writes an ``ok`` install record (``phase: install``) before any lane starts, and only
-    # SIGINT journals a run record on the way out (:2650); SIGTERM, SIGHUP and SIGKILL leave none. An ``ok`` install
+    # SIGINT journals a run record on the way out (:2913-2944); SIGTERM, SIGHUP and SIGKILL leave none. An ``ok`` install
     # newer than the cache source whose ``run_id`` has no run record (one carrying ``lanes``) is a run that started
     # its lanes — rewriting artifacts, perhaps on another tree that then reset — and died before it journaled a
     # verdict. Its lanes are invisible, so the cache source is no longer the newest word on this tree: every selected
-    # lane runs. A red install (:2566) started no lane and needs no such rule.
+    # lane runs. A red install (:2640-2655) started no lane and needs no such rule.
     ran_run_ids = {str(record.get("run_id")) for record in records if "lanes" in record}
     for record in records[found_index + 1 :]:
         if (
@@ -2533,7 +2533,7 @@ def run_preflight(
             skipped = ", ".join(sorted(lane_label(task, env) for task, env in cached_results))
             print(
                 f"preflight: run {cached_from.get('run_id')} of this unchanged tree was not green; "
-                f"rerunning only the lanes that were not green. Skipping {skipped}.",
+                f"rerunning every selected lane except those skipped as already green. Skipping {skipped}.",
                 file=sys.stderr,
             )
 
