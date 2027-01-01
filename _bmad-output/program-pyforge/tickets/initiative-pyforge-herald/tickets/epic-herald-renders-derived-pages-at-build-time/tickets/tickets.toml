@@ -21,3 +21,16 @@ after = [1]
 hitl = false
 risk = "medium"
 refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "deck facts are derived once per test run"
+description = "Herald derives deck facts once per test run, and the tests that check derivation from live sources still pass."
+verify = "one derivation per run; live-source tests still pass"
+covers = ["HERALD-CAP-69"]
+after = [2]
+hitl = false
+risk = "medium"
+notes = ["needs: steward:248.1"]
+refine = true

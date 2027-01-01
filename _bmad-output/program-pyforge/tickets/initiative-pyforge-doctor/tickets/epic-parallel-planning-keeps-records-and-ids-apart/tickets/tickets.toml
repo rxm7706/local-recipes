@@ -1,0 +1,13 @@
+# Wave 4 entries.
+
+[[entry]]
+id = 1
+type = "story"
+title = "bookkeeping memlog entries go to per-Story files"
+description = "Bookkeeping entries go to per-Story files that readers merge with the memlog, so two branches no longer rewrite one memlog."
+verify = "two branches that append bookkeeping merge cleanly"
+covers = ["DOCTOR-CAP-123"]
+after = ["94.1"]
+hitl = false
+risk = "high"
+refine = true

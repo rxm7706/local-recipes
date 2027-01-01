@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: marshal
-source_fingerprint: e6a9e66f9cbcb140
-story_count: 642
+source_fingerprint: 1256b32897773b8d
+story_count: 644
 test_file_count: 352
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-marshal`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 642
+- **Stories parsed:** 644
 - **Epics parsed:** 145
 - **Test files inventoried:** 352 under `src/shared/packages/pyforge-marshal/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `e6a9e66f9cbcb140`
+- **Source fingerprint:** `1256b32897773b8d`
 
 ## Risk Assessment
 
@@ -999,6 +999,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 87.22 | Every sweep refusal names its next step, and the local path says why it kept ... | none observed |
 | 87.23 | The sweep's delete is tested against a real origin | none observed |
 | 87.24 | The delete-refusing test hook ignores the machine's own git config | none observed |
+| 87.25 | a preserve snapshot commit has a fixed date | none observed |
 | 88.1 | Marshal commits a tracked file under an ignored directory | none observed |
 | 89.1 | A re-dispatch never lands a story whose review failed | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_land_only_spec_gate_89_1.py` |
 | 90.1 | The dispatch supervisor records completion only after the harness session has... | none observed |
@@ -1186,6 +1187,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 142.8 | a status file that does not join is refused before landing | none observed |
 | 143.1 | an adopted repository gets the knowledge-pack pattern | none observed |
 | 144.1 | the EGM knowledge base reviews a 7.3 planning set | none observed |
+| 146.1 | the ticket store is read in process without its lock | none observed |
 
 ## Quality Gates
 

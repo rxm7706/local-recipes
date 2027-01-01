@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: doctor
-source_fingerprint: 3a18e06bde8e9c52
-story_count: 278
-test_file_count: 165
+source_fingerprint: 6e052da536130e77
+story_count: 282
+test_file_count: 166
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-doctor`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 278
-- **Epics parsed:** 96
-- **Test files inventoried:** 165 under `src/shared/packages/pyforge-doctor/tests/`
+- **Stories parsed:** 282
+- **Epics parsed:** 98
+- **Test files inventoried:** 166 under `src/shared/packages/pyforge-doctor/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `3a18e06bde8e9c52`
+- **Source fingerprint:** `6e052da536130e77`
 
 ## Risk Assessment
 
@@ -133,6 +133,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 94: Doctor narrows its docs checks and runs fleet-wide checks after the merge (DOCTOR-CAP-122)
 - Epic 95: Parallel planning keeps records and ids apart (DOCTOR-CAP-123)
 - Epic 97: Every capability sits behind a flag (DOCTOR-CAP-125)
+- Epic 98: The orphan check treats oracle-map and contract as conventional folders (DOCTOR-CAP-42)
+- Epic 99: Doctor check speed budget warns over five seconds and fails over ten (DOCTOR-CAP-1)
 
 ## Test Inventory
 
@@ -143,6 +145,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-doctor/tests/meta/test_cli_bridge_sole_subprocess.py` | meta | none observed |
 | `src/shared/packages/pyforge-doctor/tests/meta/test_coverage_gate_stays_outside_every_station.py` | meta | none observed |
 | `src/shared/packages/pyforge-doctor/tests/meta/test_docs_currency_generator_trust.py` | meta | none observed |
+| `src/shared/packages/pyforge-doctor/tests/meta/test_docs_currency_pixi_on_demand.py` | meta | none observed |
 | `src/shared/packages/pyforge-doctor/tests/meta/test_env_hygiene_no_execution.py` | meta | none observed |
 | `src/shared/packages/pyforge-doctor/tests/meta/test_epics_status_tracks_the_ledger.py` | meta | 83.12 |
 | `src/shared/packages/pyforge-doctor/tests/meta/test_flag_gate_stays_outside_every_station.py` | meta | none observed |
@@ -582,10 +585,14 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 91.1 | two checks hold the ruled names and the dated records | none observed |
 | 92.1 | a story cover sits in its epic and a mint runs the linter | none observed |
 | 93.1 | classify a ticket-tree Story result file as a run result | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_factory.py` |
+| 94.1 | the spec-surface stamp is removed | none observed |
+| 95.1 | bookkeeping memlog entries go to per-Story files | none observed |
 | 96.1 | a permanent flag has no cleanup clock | none observed |
 | 96.2 | a story declares several flags and no new exemption | none observed |
 | 96.3 | flag registry checks derive from the registry | none observed |
 | 96.4 | each gate reads one on-or-off switch from main | none observed |
+| 98.1 | the orphan check treats oracle-map and contract as conventional folders | none observed |
+| 99.1 | the speed budget warns over five seconds and fails over ten | none observed |
 
 ## Quality Gates
 

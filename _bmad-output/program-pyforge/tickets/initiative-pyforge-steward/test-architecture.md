@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: 56888d437f15825d
-story_count: 1161
+source_fingerprint: 98d9f38d72e9674e
+story_count: 1163
 test_file_count: 241
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 1161
+- **Stories parsed:** 1163
 - **Epics parsed:** 248
 - **Test files inventoried:** 241 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `56888d437f15825d`
+- **Source fingerprint:** `98d9f38d72e9674e`
 
 ## Risk Assessment
 
@@ -268,7 +268,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 243: Steward's shared registries are derived or split (STEWRD-CAP-220)
 - Epic 247: Deferrable work runs after the merge (STEWRD-CAP-224)
 - Epic 244: Planning records split, and parallel work is proven (STEWRD-CAP-221)
-- Epic 248: Preflight reuses each lane by its inputs (STEWRD-CAP-218)
+- Epic 248: Preflight reruns only the lanes that were not green (STEWRD-CAP-218)
 
 ### Low-risk epics
 
@@ -1036,6 +1036,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 117.57 | The preflight's tests fix the core count they run on | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_concurrency.py`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_docs_site_mutex.py`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_lane_identity.py` |
 | 117.58 | The pre-push hook reuses a green verdict whenever the tree and environments m... | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_stranded_lane.py`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_verdict_reuse.py` |
 | 117.59 | a performance kit measures the preflight on each machine | none observed |
+| 117.61 | the interrupt test starts its timer after the handler is ready | none observed |
 | 118.1 | steward deploy nic brings up and tears down an NKP cluster on local kind | none observed |
 | 118.2 | nebi-pack and the data-science pack reach Healthy on kind and a notebook spawns | none observed |
 | 118.3 | 118.3: The gitops branch of the monorepo is the GitOps source and a Hetzner c... | none observed |
@@ -1696,7 +1697,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 243.2 | oracle, pixi pages and CI config stop being one shared rewrite | none observed |
 | 246.1 | duplicate and finished gates go | none observed |
 | 246.2 | remaining checks judge only what they need | `src/shared/packages/pyforge-steward/tests/meta/test_story_246_2_narrowed_checks_meta.py`, `src/shared/packages/pyforge-steward/tests/unit/test_story_246_2_remaining_checks.py` |
-| 248.1 | preflight reuses each lane by its inputs | none observed |
+| 246.4 | the cross-station fixture spells the conda-smithy pin once | none observed |
+| 248.1 | preflight reruns only the lanes that were not green | none observed |
 
 ## Quality Gates
 

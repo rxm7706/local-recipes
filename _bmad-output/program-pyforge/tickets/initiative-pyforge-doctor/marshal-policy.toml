@@ -1037,6 +1037,36 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/test-architecture.md",
 ]
 
+"98" = [  # The orphan check treats oracle-map and contract as conventional folders (DOCTOR-CAP-42), added 2026-12-31.
+  "src/shared/packages/pyforge-doctor/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/projects/pyforge-doctor/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+]
+"99" = [  # Doctor check speed budget warns over five seconds and fails over ten (DOCTOR-CAP-1), added 2026-12-31.
+  "src/shared/packages/pyforge-doctor/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/**",
+  "_bmad-output/projects/pyforge-doctor/implementation-artifacts/**",
+  ".gitignore",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "scripts/.spec-surface-baseline.json",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "docs/how-to/run-and-read-pr-preflight.md",
+]
+
 # dispatch (Story 102.1 / spec-pyforge-marshal CAP-161), added 2026-10-15: a re-landing reuses this station's own
 # verified verdict when only merges of main and planning-only commits moved the branch since the head it judged,
 # after a narrow re-check, and still waits for CI (operator rulings 2026-10-15; the Pages stations' speed ask). The

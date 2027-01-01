@@ -7,7 +7,8 @@ sources: [docs/dreams/pyforge-marshal.md, docs/dreams/pyforge-steward.md]
 companions: []
 after: []
 risk: high
-refined: false
+refined: true
+surface: ["src/shared/packages/pyforge-marshal/**", "src/shared/packages/pyforge-core/**", "docs/foundry/upstream-todos.yaml", "src/platform/config/flags.json", "src/platform/config/flag-overlays.json", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md", "scripts/.spec-surface-baseline.json", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/test-architecture.md"]
 updated: 2026-12-29
 ---
 
@@ -20,6 +21,16 @@ Minted 2026-12-29 from the station Dream's entry of that date, "Marshal lands an
 ## Outcome
 
 Independent Stories of one station build at the same time, within a fleet-wide cap of 4.
+
+## Requirements
+
+- MARSHL-CAP-319: Marshal shall dispatch independent Stories of one station together under a fleet-wide cap.
+
+## Story Coverage Matrix
+
+| Story | Slice | Requirements covered |
+| --- | --- | --- |
+| 146.1 | the ticket store is read in process without its lock | MARSHL-CAP-319 |
 
 ## Done when
 
@@ -56,3 +67,4 @@ Planned scope, to be cut into Stories when the epic is refined:
 - pyforge.marshal.one_in_flight_per_station turns off, and dispatch.max_parallel rises.
 - Dispatch verification runs the station suite once and reverifies only on a code change.
 - The drain lock is per station.
+- Decision: 2026-12-31 — Story 146.1 is minted for Wave 4 step 4b. The remaining Epic 146 work stays for Wave 5.

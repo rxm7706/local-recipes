@@ -2790,6 +2790,7 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/test-architecture.md",
 ]
 "246" = [  # Duplicate gates go, and the rest narrow (STEWRD-CAP-223), added 2026-12-29.
+  "src/shared/packages/pyforge-steward/tests/fixtures/cross_station/pixi.toml",
   "src/shared/packages/pyforge-steward/**",
   "scripts/**",
   "tests/scripts/**",
@@ -2877,6 +2878,25 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "scripts/.spec-surface-baseline.json",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/test-architecture.md",
+]
+
+"248" = [  # Preflight reruns only the lanes that were not green (STEWRD-CAP-218), added 2026-12-31.
+  "src/shared/packages/pyforge-steward/**",
+  "docs/governance/preflight-budgets.toml",
+  "tests/scripts/**",
+  "pixi.toml",
+  "docs/how-to/pixi-tasks.md",
+  "src/platform/config/flags.json",
+  "src/platform/config/flag-overlays.json",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/test-architecture.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
 ]
 
 [dispatch]

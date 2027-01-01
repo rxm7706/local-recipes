@@ -1,0 +1,13 @@
+# Wave 4 entries.
+
+[[entry]]
+id = 1
+type = "story"
+title = "the spec-surface stamp is removed"
+description = "No spec-surface stamp runs in detectors-ci, and a branch no longer writes a stamp to land."
+verify = "detectors-ci runs no spec-surface stamp"
+covers = ["DOCTOR-CAP-122"]
+after = ["96.4"]
+hitl = false
+risk = "high"
+refine = true

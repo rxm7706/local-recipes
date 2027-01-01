@@ -1,11 +1,9 @@
-next_id = 1
-
 [[entry]]
 id = 1
 type = "story"
-title = "preflight reuses each lane by its inputs"
-description = "Wave 4 step 1, after the preflight profile. Each preflight lane reuses its green result while its inputs are unchanged, and the receipt no longer requires the head to contain the tip of main."
-verify = "reuse: only the lanes whose inputs changed run; flag state: that lane runs"
+title = "preflight reruns only the lanes that were not green"
+description = "After a red run on an unchanged tree, pr-preflight reruns only the lanes that were not green."
+verify = "rerun: only the lanes that were not green run; changed: every selected lane runs"
 covers = ["STEWRD-CAP-218"]
 after = []
 hitl = false

@@ -7,8 +7,9 @@ sources: [docs/dreams/pyforge-scribe.md, docs/dreams/pyforge-steward.md]
 companions: []
 after: []
 risk: medium
-refined: false
-updated: 2026-12-29
+refined: true
+surface: ["src/shared/packages/pyforge-scribe/**", ".agents/memory/**", "scripts/harness_projection.py", "scripts/docs_bmad_estate.py", "scripts/bmad_estate_check.py", "AGENTS.md", "src/platform/config/flags.json", "src/platform/config/flag-overlays.json", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md", "scripts/.spec-surface-baseline.json", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/test-architecture.md"]
+updated: 2026-12-31
 ---
 
 # Scribe's stores serve parallel worktrees (SCRIBE-CAP-53)
@@ -21,11 +22,20 @@ Minted 2026-12-29 from the station Dream's entry of that date, "Scribe's instruc
 
 Parallel worktrees run scribe's suite, capture memory and recall without interfering.
 
+## Requirements
+
+- SCRIBE-CAP-53: Scribe shall let parallel worktrees use its database, memory records and recall without conflict.
+
+## Story Coverage Matrix
+
+| Story | Slice | Requirements covered |
+| --- | --- | --- |
+| 73.1 | memory hub listings are derived from the records | SCRIBE-CAP-53 |
+
 ## Done when
 
-- Two concurrent scribe live suites pass.
 - scribe capture writes only the new record.
-- Recall in a fresh worktree returns cited results.
+- Remaining Epic 73 Done when stays for Wave 5.
 
 ## Boundaries
 
@@ -55,3 +65,6 @@ Planned scope, to be cut into Stories when the epic is refined:
 - Recall in a worktree with no graph falls back to the primary checkout's graph (D17).
 - The serial-landing and serial-planning records are superseded, and the instructions follow Phases 2 to 5 (D2, D13, C11).
 - Scribe's live-tree tests read the new record formats (C7).
+- Decision: 2026-12-31 — Story 73.1 is minted for Wave 4 step 2c. The remaining Epic 73 work stays for Wave 5.
+- Decision: 2026-12-31 — Story 73.1 waits on Stories 72.1, 72.2 and 72.3. Those Stories are done.
+- Decision: 2026-12-31 — Story 73.1 waits on doctor Stories 94.1 and 95.1. That wait is a Note, not an `after` id.

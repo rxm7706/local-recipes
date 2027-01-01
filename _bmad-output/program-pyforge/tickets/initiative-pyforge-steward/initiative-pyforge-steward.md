@@ -729,7 +729,11 @@ pyforge-steward, converted from its v6 planning folder.
 - `pyforge-pipeline-workbench`: every release is cut into Stories now (operator ruling 69 of `docs/dreams/pyforge-pipeline-workbench.md`, "All of it - I want to reach a point where the entire product and all releases and planning complete"); that those of the later releases are drafts is the lead session's choice. In the lead session's reading, each release after Run is revisited before any of it is built, and the first Story of that release does it.
 - A `PPLWKB` success names scenarios of the test design and no command, because no code exists. The first Story of an epic names the command and the exit code that prove each success it covers.
 - Where a workbench release Run Story's Description or Verify has changed since commit e39dc15a, no session shall dispatch it before a new approval (ruling 123).
-- Epic 241 closes on Stories 241.1 to 241.4. Epic 242 waits only for the CI merge gate. Story 248.1 is the first step of Wave 4, after the preflight profile.
+- Epic 241 closes on Stories 241.1 to 241.4. Epic 242 waits only for the CI merge gate.
+- Wave 4 starts with the small fixes, then doctor 94.1, doctor 95.1 and scribe 73.1.
+- Story 248.1 reruns only the lanes that were not green, after those conflict Stories.
+- Herald Story 77.3 and marshal Story 146.1 follow Story 248.1. Epic 245 follows them.
+- Wave 4 step 5 is Epic 245, after herald Story 77.3 and marshal Story 146.1.
 
 ## Boundaries
 
@@ -971,3 +975,5 @@ pyforge-steward, converted from its v6 planning folder.
 - Decision: 2026-12-31 — operator ruling: defer Story 241.5 out of Epic 241. Epic 241 closes on 241.1 to 241.4. Epic 242 waits on Epic 241 only for the CI merge gate. The memlog holds the decision.
 - Decision: 2026-12-31 — operator ruling: Story 248.1 is the first step of Wave 4, after the preflight profile. The board that relies on waves names that Story. The memlog holds the decision.
 - Decision: 2026-12-31 — STEWRD-CAP-218 companion names Story 248.1 as the first step of Wave 4 after the preflight profile. The capability line stays. The memlog holds the decision.
+- Decision: 2026-12-31 — operator ruling: Wave 4 starts with the small fixes, then the three conflict Stories, then 245. Story 248.1 is the smaller rerun rule. The Constraints lines follow. The memlog holds the decision.
+- Decision: 2026-12-31 — the Wave 4 order replaced the earlier ruling that Story 248.1 is the first step of Wave 4. Epic 245 is Wave 4 step 5.

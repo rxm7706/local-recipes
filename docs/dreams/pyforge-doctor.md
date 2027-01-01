@@ -4553,3 +4553,10 @@ So:
 - **Leftover spec-surface stamp, sweep and reconcile scope is pruned** from Epics 94 and 95. The stamp and the chain-currency sweep still go; no remaining work writes a stamp or a reconcile record.
 
 Owner `spec-pyforge-doctor` (DOCTOR-CAP-122, DOCTOR-CAP-123 and DOCTOR-CAP-124; Epics 94, 95 and 96).
+
+## 2026-12-31 — Doctor's speed budget warns over five seconds
+
+The operator ruled on 2026-12-31: "Let's do the same for CI, let's use 10s and win when we go over 5s". Five seconds is the target. Ten seconds is the limit. The speed-budget test warns over five seconds and fails over ten seconds, locally and in CI. NFR-4 follows this ruling. Doctor Story 99.1 carries the test.
+
+Owner `spec-pyforge-doctor` (DOCTOR-CAP-1, NFR-4; Epic 99, Story 99.1).
+

@@ -14105,3 +14105,52 @@ The kit freezes the commits it measures. It runs the `touched` and the full pref
 The first results are the Framework 16's of 2026-12-31. Their report proposes changes; a proposal is not a ruling. The run scripts need systemd and cgroups, so they do not run on macOS; this Story adds no macOS version.
 
 Owner `spec-pyforge-steward`. No new CAP: STEWRD-CAP-175 holds the wall times the kit measures. Epic 117, Story 117.59.
+
+## 2026-12-31 — Wave 4 starts with the small fixes
+
+The operator ruled on 2026-12-31: "Use the new order — Small fixes, then the three conflict Stories, then 245; 248.1 becomes the smaller rerun rule". Asked where 248.1, deck facts and the store read sit, the operator answered: "use your suggested places for 248.1, deck facts and store read". On doctor's speed budget the operator ruled: "Let's do the same for CI, let's use 10s and win when we go over 5s". The lead reads win as warn.
+
+The pause is over. Performance tests have run. Story 117.59 is marked done in this planning PR. Wave 4 no longer starts with full lane reuse.
+
+The operating card's wall-clock line is amended: one full run took 665 s at `--jobs 4` and 940 s at `--jobs 2`. Until Wave 5 lands, this machine still runs one full local `pr-preflight` at a time. Push uses `touched` at its default `--jobs`. A full run is optional; use `--jobs 4` when it runs alone.
+
+Wave 4 order:
+
+1. Small fixes, one landing PR: steward 246.4, scribe 44.13, doctor 98.1, marshal 87.25, steward 117.61, doctor 99.1.
+2. Doctor 94.1 stamp, then doctor 95.1 memlogs after 94.1 alone, then scribe 73.1 hubs.
+3. Steward 248.1, amended to rerun only the lanes that were not green. Then ship STEWRD-CAP-218.
+4. Herald 77.3 deck facts once per test run, and marshal 146.1 lock-free store read. tickets.py is not edited.
+5. Epic 245. Prepare the session-hook patch and ask the operator.
+
+Then ask the operator for a time to repeat the four-at-once kit. If nothing needs a ruling, Waves 5 and 6 follow without a stop.
+
+Owner `spec-pyforge-steward`. No new CAP.
+
+## 2026-12-31 — Wave 4 board after the performance tests
+
+This entry replaces the Wave 3 closeout board as the live resume board. A new session reads this entry, the operating card, and PR #99. Live capability markers: `docs/foundry/capability-id-map.yaml`.
+
+| Step | Story | Depends on | Acceptance |
+| --- | --- | --- | --- |
+| 1a | steward **246.4** | planning PR | The fixture spells the conda-smithy pin once, and the pin test passes. |
+| 1b | scribe **44.13** | planning PR | `test_spec_not_behind_memlog` passes with full history. |
+| 1c | doctor **98.1** | planning PR | The orphan check treats `oracle-map` and `contract` as conventional folders and finishes on steward. |
+| 1d | marshal **87.25** | planning PR | A preserve snapshot commit has a fixed date. |
+| 1e | steward **117.61** | planning PR | The interrupt test starts its timer after the handler is ready. |
+| 1f | doctor **99.1** | planning PR | The speed budget warns over 5 s and fails over 10 s, locally and in CI. |
+| 2a | doctor **94.1** | step 1 | No spec-surface stamp runs in detectors-ci. |
+| 2b | doctor **95.1** | 94.1 | Two branches that append bookkeeping merge cleanly. |
+| 2c | scribe **73.1** | 94.1 and 95.1 | A capture writes only the new record. |
+| 3 | steward **248.1** | step 2 | A red run on an unchanged tree reruns only the lanes that were not green. |
+| 4a | herald **77.3** | step 3 | Deck facts are derived once per test run. |
+| 4b | marshal **146.1** | step 3 | A detector run at `--jobs 4` shows no ticket-store timeout. |
+| 5 | steward Epic **245** | step 4 | Every gate sits behind an on-or-off switch. The session-hook patch is prepared and the operator is asked. |
+
+- **Done:** Waves 0–3. Story 117.59. PR #100.
+- **Running:** this planning PR.
+- **Next:** land this planning PR, then Wave 4 step 1.
+- **Blocked:** Epic 245 Stories wait on step 5. The four-at-once repeat waits on an operator time.
+- **Open PRs:** this planning PR once it is opened.
+
+Owner `spec-pyforge-steward`. No new CAP.
+

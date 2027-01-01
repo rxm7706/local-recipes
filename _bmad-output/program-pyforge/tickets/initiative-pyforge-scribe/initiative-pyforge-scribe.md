@@ -157,6 +157,7 @@ pyforge-scribe, converted from its v6 planning folder.
 - `pyforge-knowledge-packs` (Dream `docs/dreams/pyforge-knowledge-packs.md`) is a product built in this repository: independent and reusable, installed and used by another repository. No repository is made for it, and `python-foundry` eventually becomes the monorepo of the target state (operator rulings 9 and 10 of that Dream). It follows the estate's pattern for products, which steward's ticket holds in its Constraints, and its own decisions are cited here as `pyforge-knowledge-packs:AD-n`.
 - The PRD's invariants, INV-1 to INV-18, bind every epic of the `pyforge-knowledge-packs` unit as the PRD writes them; its spine's decisions are cited `pyforge-knowledge-packs:AD-n`. The station's Boundaries speak of Scribe; this unit's non-goals are the PRD's *Never*.
 - **Epic 72 policy surface (2026-12-29):** Epic 72's marshal-policy surface names only globs that match a tracked file. Story 72.1's flag-state test path stays on the Story surface. The glob `src/shared/packages/pyforge-scribe/tests/**` covers that test until the file is tracked.
+- WHEN `scribe capture` writes a record, it shall write only that new record.
 
 ## Boundaries
 
@@ -201,3 +202,4 @@ pyforge-scribe, converted from its v6 planning folder.
 - Decision: 2026-12-29 — SCRIBE-CAP-51 is minted with Epic 71, on the operator's word `mint`. The Duet leftover rides this Story. The knowledge-pack move stays out.
 - Decision: 2026-12-29 — SCRIBE-CAP-52, SCRIBE-CAP-53 minted with Epic 72, 73 for the parallel-work effort; the operator selected the recommended option on cards 1 to 22 and A plus C on card 23. The memlog holds the decisions.
 - Decision: 2026-12-29 — Epic 72's marshal-policy surface drops the untracked flag-state test path; the tests glob covers it. The memlog holds the correction.
+- Decision: 2026-12-31 — Wave 4 step 2c is scribe Story 73.1. A capture writes only the new record. The Constraints line follows. The memlog holds the decision.

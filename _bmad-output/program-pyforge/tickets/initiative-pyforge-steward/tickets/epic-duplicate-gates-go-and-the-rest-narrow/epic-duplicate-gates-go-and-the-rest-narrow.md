@@ -8,8 +8,8 @@ companions: []
 after: []
 risk: medium
 refined: true
-surface: ["src/shared/packages/pyforge-steward/**", "scripts/**", "tests/scripts/**", "pixi.toml", ".github/workflows/**", "docs/governance/**", "docs/reference/skills-catalog.md", "docs/reference/library-llms-full.md", "docs/reference/bmad-estate-llms-full.md", "src/platform/config/flags.json", "src/platform/config/flag-overlays.json", "src/shared/packages/pyforge-atlas/tests/**", "src/shared/packages/pyforge-doctor/tests/**", "src/shared/packages/pyforge-herald/tests/**", "src/shared/packages/pyforge-marshal/tests/**", "src/shared/packages/pyforge-mason/tests/**", "src/shared/packages/pyforge-scribe/tests/**", "src/shared/packages/pyforge-warden/tests/**", "src/platform/tests/**", "src/platform/pyproject.toml", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/test-architecture.md"]
-updated: 2026-12-30
+surface: ["src/shared/packages/pyforge-steward/tests/fixtures/cross_station/pixi.toml", "src/shared/packages/pyforge-steward/**", "scripts/**", "tests/scripts/**", "pixi.toml", ".github/workflows/**", "docs/governance/**", "docs/reference/skills-catalog.md", "docs/reference/library-llms-full.md", "docs/reference/bmad-estate-llms-full.md", "src/platform/config/flags.json", "src/platform/config/flag-overlays.json", "src/shared/packages/pyforge-atlas/tests/**", "src/shared/packages/pyforge-doctor/tests/**", "src/shared/packages/pyforge-herald/tests/**", "src/shared/packages/pyforge-marshal/tests/**", "src/shared/packages/pyforge-mason/tests/**", "src/shared/packages/pyforge-scribe/tests/**", "src/shared/packages/pyforge-warden/tests/**", "src/platform/tests/**", "src/platform/pyproject.toml", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/test-architecture.md"]
+updated: 2026-12-31
 ---
 
 # Duplicate gates go, and the rest narrow (STEWRD-CAP-223)
@@ -32,11 +32,13 @@ Each rule has one check, and each check judges only what it needs.
 | --- | --- | --- |
 | 246.1 | duplicate and finished gates go | STEWRD-CAP-223 |
 | 246.2 | remaining checks judge only what they need | STEWRD-CAP-223 |
+| 246.4 | the cross-station fixture spells the conda-smithy pin once | STEWRD-CAP-223 |
 
 ## Done when
 
 - Each removed gate has no remaining caller.
 - Each narrowed check still fails on a planted defect inside its scope.
+- The pin test passes, and the cross-station fixture does not spell the conda-smithy CalVer pin.
 
 ## Boundaries
 

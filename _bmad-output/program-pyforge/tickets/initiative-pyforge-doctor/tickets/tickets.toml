@@ -692,3 +692,19 @@ title = "Every capability sits behind a flag (DOCTOR-CAP-125)"
 description = "Every live capability declares the flag that switches it."
 covers = ["DOCTOR-CAP-125"]
 after = [{ epic = 96, needs = "the permanent flag class" }]
+
+[[epic]]
+id = 98
+slug = "epic-the-orphan-check-treats-oracle-map-and-contract-as-folders"
+title = "The orphan check treats oracle-map and contract as conventional folders (DOCTOR-CAP-42)"
+description = "The orphan check treats oracle-map and contract as conventional folders, finishes on steward, and judges the tree."
+covers = ["DOCTOR-CAP-42"]
+after = []
+
+[[epic]]
+id = 99
+slug = "epic-doctor-check-speed-budget-warns-over-five-seconds"
+title = "Doctor check speed budget warns over five seconds and fails over ten (DOCTOR-CAP-1)"
+description = "A warm median over five seconds warns, and a warm median over ten seconds fails, locally and in CI."
+covers = ["DOCTOR-CAP-1"]
+after = []

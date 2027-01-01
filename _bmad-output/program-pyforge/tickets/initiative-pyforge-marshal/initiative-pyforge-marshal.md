@@ -740,6 +740,8 @@ pyforge-marshal, converted from its v6 planning folder.
 - One framework, not many — Playwright for CLI/web/integration, pytest for unit, already proven by Herald and Marshal (20 real test files each at Spec authoring, 2026-08-02); no station introduces a second test framework.
 - No fake passes — a generated document or scaffold that does not reflect real, runnable code is worse than an honestly-absent one, because it reads as done to both the dashboard and a future agent. A `test-architecture.md` containing the literal token "TBD" fails validation.
 - Epics 145 and 146 wait on steward Epic 241 only for the CI merge gate.
+- WHEN a caller reads the ticket store, the call shall take no exclusive lock.
+- Story 146.1 shall not edit `_bmad/method/scripts/tickets.py`.
 
 ## Boundaries
 
@@ -859,3 +861,4 @@ pyforge-marshal, converted from its v6 planning folder.
 - Decision: 2026-12-29 — MARSHL-CAP-320 minted with Epic 147 for the 12 decisions on gate flags, post-merge work and deferred reviews. The memlog holds the decisions.
 - Decision: 2026-12-29 — MARSHL-CAP-221 and MARSHL-REQ-35 are amended for deferred reviews; MARSHL-CAP-218, MARSHL-CAP-242 and MARSHL-CAP-261 retire when Epic 145 lands. The memlog holds the decision.
 - Decision: 2026-12-31 — operator ruling: marshal Epics 145 and 146 wait on steward Epic 241 only for the CI merge gate. Steward Story 241.5 is deferred out of Epic 241. The memlog holds the decision.
+- Decision: 2026-12-31 — Wave 4 step 4b is marshal Story 146.1. A read-only ticket-store call takes no exclusive lock. tickets.py is not edited. The Constraints lines follow. The memlog holds the decision.
