@@ -1800,6 +1800,21 @@
         "cleanup_by": "permanent"
       }
     },
+    "pyforge.doctor.parallel_planning": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "doctor",
+        "story": "95-1-bookkeeping-memlog-entries-go-to-per-story-files",
+        "created": "2026-12-31",
+        "on_everywhere": "2026-12-31",
+        "cleanup_by": "permanent"
+      }
+    },
     "pyforge.guild.gate.flag_gate": {
       "state": "ENABLED",
       "variants": {

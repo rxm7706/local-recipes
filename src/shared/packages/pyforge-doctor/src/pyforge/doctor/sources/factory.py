@@ -1394,6 +1394,13 @@ TICKET_TREE_SHAPES: tuple[Tier3RunArtifactRule, ...] = (
         "tracked:run-result",
         ".agents/skills/bmad-agent-dev/references/finalize.md",
     ),
+    # Per-Story bookkeeping, ``story-<slug>-bookkeeping.md`` beside the story file (doctor Story 95.1):
+    # listed before the story leaf, whose pattern would otherwise claim it.
+    _tier3_run_rule(
+        rf"^tickets/epic-[a-z0-9-]+/tickets/{_LEAF}-bookkeeping\.md$",
+        "tracked:spec",
+        "scripts/memlog.py",
+    ),
     # A story leaf: a ticket's story file.
     _tier3_run_rule(rf"^tickets/epic-[a-z0-9-]+/tickets/{_LEAF}\.md$", "tracked:ticket", _TICKETS_SCRIPT),
     # An epic's retrospective, `<epic folder>-retrospective.md` in the epic folder.

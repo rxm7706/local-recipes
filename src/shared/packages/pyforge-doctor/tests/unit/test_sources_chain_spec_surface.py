@@ -1783,3 +1783,35 @@ def test_a_path_needing_quoting_is_read_literally(tmp_path: Path) -> None:
     # And the literal path really is governed by the literal glob.
     ungoverned = {f.evidence["path"] for f in chain.gather_spec_surface(repo) if f.check == "ungoverned"}
     assert "diátaxis.md" not in ungoverned
+
+
+def test_chain_reader_merges_a_per_story_surface_reconcile(tmp_path: Path) -> None:
+    """Story 95.1: ``chain._contract_hash`` and ``gather_spec_surface`` read a memlog
+    through the merge, so a ``Surface reconcile`` that lives only in a per-Story
+    bookkeeping file still names the drifted path."""
+    repo = tmp_path / "repo"
+    _init_repo(repo)
+    sd = _write_spec(repo, "doctor", "foo", surface=["pkg/**"])
+    memlog = sd / ".memlog.md"
+    memlog.write_text("initial entry\n", encoding="utf-8")
+    (repo / "pkg").mkdir()
+    (repo / "pkg" / "mod.py").write_text("x = 1\n", encoding="utf-8")
+    _write_allowlist(repo, [("**", "everything else, to keep this test on drift")])
+    _add_commit(repo)
+    _stamp(repo)
+    (repo / "pkg" / "mod.py").write_text("x = 2\n", encoding="utf-8")
+    _add_commit(repo, "drift")
+
+    tickets = sd / "tickets" / "epic-one" / "tickets"
+    tickets.mkdir(parents=True)
+    story = tickets / "story-alpha.md"
+    story.write_text("---\nid: 1\ntype: story\n---\n# alpha\n", encoding="utf-8")
+    bookkeeping = tickets / "story-alpha-bookkeeping.md"
+    bookkeeping.write_text(_reconcile("foo", "pkg/mod.py"), encoding="utf-8")
+    assert "Surface reconcile" not in memlog.read_text(encoding="utf-8")
+
+    specs, _ = _specs_and_governed(repo)
+    after = chain._contract_hash(repo, specs["doctor/foo"])
+    assert after != ""
+    findings = chain.gather_spec_surface(repo)
+    assert not any(f.check in ("drift", "drift-presumed") for f in findings), [(f.check, f.message) for f in findings]

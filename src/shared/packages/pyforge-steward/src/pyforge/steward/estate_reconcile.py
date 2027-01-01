@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import shlex
 import sys
 import time
@@ -13,6 +14,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from pyforge.core import planning_store
+from pyforge.core.process import PosixProcess, ProcessError
 
 from .estate import (
     EstateDeps,
@@ -199,6 +201,66 @@ class ReconcileSeams:
     stamp_spec: Callable[[Path, str], int]
 
 
+def _story_ticket_name(filename: str) -> str | None:
+    """``story-<slug>.md`` for a Story ticket, plan, result or bookkeeping file."""
+    if not filename.startswith("story-") or not filename.endswith(".md"):
+        return None
+    for suffix in ("-result.md", "-plan.md", "-bookkeeping.md"):
+        if filename.endswith(suffix):
+            return filename[: -len(suffix)] + ".md"
+    return filename
+
+
+def _stories_changed_under(initiative: Path, names: list[str]) -> list[Path]:
+    found: list[Path] = []
+    for name in names:
+        ticket = _story_ticket_name(Path(name).name)
+        if ticket is None:
+            continue
+        found.extend(p for p in initiative.glob(f"tickets/epic-*/tickets/{ticket}") if p.is_file())
+    return list(dict.fromkeys(found))
+
+
+def _unique_changed_story(memlog_path: Path) -> Path | None:
+    """The unique Story this branch changed, or ``None``.
+
+    Looks under ``memlog_path``'s initiative first, then across sibling
+    initiatives, so a doctor Story that reconciles steward still names ``--story``.
+    """
+    initiative = memlog_path.parent
+    repo = _repo_of(memlog_path)
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    names: list[str] = []
+    for args in (
+        ["git", "diff", "--name-only", "origin/main"],
+        ["git", "diff", "--name-only", "HEAD"],
+        ["git", "ls-files", "--others", "--exclude-standard"],
+    ):
+        try:
+            proc = PosixProcess().run(args, cwd=repo, env=env)
+        except ProcessError:
+            continue
+        if proc.returncode == 0:
+            names.extend(proc.stdout.splitlines())
+    unique = _stories_changed_under(initiative, names)
+    if len(unique) == 1:
+        return unique[0]
+    if unique:
+        return None
+    parent = initiative.parent
+    if not parent.is_dir():
+        return None
+    found: list[Path] = []
+    for sibling in sorted(parent.iterdir()):
+        if sibling == initiative or not sibling.is_dir():
+            continue
+        found.extend(_stories_changed_under(sibling, names))
+    unique_across = tuple(dict.fromkeys(found))
+    if len(unique_across) == 1:
+        return unique_across[0]
+    return None
+
+
 def production_reconcile_seams(runner: Callable[[list[str], Path], Any]) -> ReconcileSeams:
     """The memlog, git-add and stamp seams the CLI duty runs; the dataclass defaults are no-ops."""
 
@@ -214,6 +276,9 @@ def production_reconcile_seams(runner: Callable[[list[str], Path], Any]) -> Reco
             "--text",
             text,
         ]
+        story = _unique_changed_story(memlog_path)
+        if story is not None:
+            argv.extend(["--story", str(story)])
         return int(runner(argv, _repo_of(memlog_path)).returncode)
 
     def git_add(root: Path, paths: list[str]) -> int:

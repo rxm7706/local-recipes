@@ -413,7 +413,73 @@ def _stamp_commit_paths(worktree: Path, baseline_rel: str, spec_names: Iterable[
             continue  # a key no initiative holds: the stamp refused it already
         if memlog not in memlogs:
             memlogs.append(memlog)
-    return (Path(baseline_rel), *memlogs)
+    extras: list[Path] = []
+    for memlog in memlogs:
+        folder = (worktree / memlog).parent
+        for bookkeeping in sorted(folder.glob("tickets/epic-*/tickets/story-*-bookkeeping.md")):
+            rel = bookkeeping.relative_to(worktree)
+            if rel not in extras:
+                extras.append(rel)
+    return (Path(baseline_rel), *memlogs, *extras)
+
+
+def _story_file_for_key(worktree: Path, initiative: str, key: StoryKey) -> Path | None:
+    try:
+        rows = ticket_tree.read_statuses(worktree, initiative)
+    except ticket_tree.TicketTreeError, planning_store.PlanningStoreError, OSError, ValueError:
+        return None
+    ref = str(key)
+    for row in rows:
+        if row.ref == ref and row.story is not None and row.story.is_file():
+            return row.story
+    return None
+
+
+def _landing_story_arg(worktree: Path, memlog_path: Path, key: StoryKey) -> str | None:
+    """The Story file ``--story`` names for a bookkeeping append on ``memlog_path``.
+
+    The landing ticket is named even when it lives under another initiative, so a
+    doctor landing that reconciles marshal still passes ``--story``. ``None``
+    leaves ``scripts/memlog.py`` to resolve the Story from the branch.
+    """
+    try:
+        target = None
+        for station in planning_store.initiatives():
+            if planning_store.initiative_dir(worktree, station) == memlog_path.parent:
+                target = station
+                break
+        if target is not None:
+            local = _story_file_for_key(worktree, target, key)
+            if local is not None:
+                return str(local)
+        found: list[Path] = []
+        for station in planning_store.initiatives():
+            if station == target:
+                continue
+            story = _story_file_for_key(worktree, station, key)
+            if story is not None:
+                found.append(story)
+        unique = tuple(dict.fromkeys(found))
+        if len(unique) == 1:
+            return str(unique[0])
+    except planning_store.PlanningStoreError, OSError, ValueError:
+        return None
+    return None
+
+
+def _bookkeeping_commit_paths(worktree: Path, memlog_path: Path, story_arg: str | None) -> tuple[Path, ...]:
+    """The memlog, and the Story bookkeeping file when the append wrote one."""
+    paths = [memlog_path.relative_to(worktree)]
+    if story_arg:
+        stem = Path(story_arg).stem
+        candidates = [Path(story_arg).with_name(f"{stem}-bookkeeping.md")]
+        candidates.extend(sorted(memlog_path.parent.glob(f"tickets/epic-*/tickets/{stem}-bookkeeping.md")))
+        for bookkeeping in candidates:
+            if bookkeeping.is_file():
+                rel = bookkeeping.relative_to(worktree)
+                if rel not in paths:
+                    paths.append(rel)
+    return tuple(paths)
 
 
 def _own_path_stamp_refusals(worktree: Path, own_paths: frozenset[str]) -> dict[str, set[str]]:
@@ -735,21 +801,25 @@ def _reconcile_spec_surface_drift(
         for name, paths in sorted(own.items()):
             memlog_path = memlog_paths[name]
             text = f"Story {key} landed{run_note}: {', '.join(sorted(paths))}"
+            story_arg = _landing_story_arg(worktree, memlog_path, key)
+            argv = [
+                sys.executable,
+                str(memlog_script),
+                "append",
+                "--path",
+                str(memlog_path),
+                "--type",
+                "event",
+                "--text",
+                text,
+                "--by",
+                "marshal",
+            ]
+            if story_arg:
+                argv.extend(["--story", story_arg])
             try:
                 result = process.run(
-                    [
-                        sys.executable,
-                        str(memlog_script),
-                        "append",
-                        "--path",
-                        str(memlog_path),
-                        "--type",
-                        "event",
-                        "--text",
-                        text,
-                        "--by",
-                        "marshal",
-                    ],
+                    argv,
                     cwd=worktree,
                 )
             except ProcessError as exc:
@@ -779,7 +849,9 @@ def _reconcile_spec_surface_drift(
                     ),
                     refuse=True,
                 )
-            written.add(memlog_path.relative_to(worktree).as_posix())
+            commit_paths = _bookkeeping_commit_paths(worktree, memlog_path, story_arg)
+            for rel in commit_paths:
+                written.add(rel.as_posix())
             reconciled[name] = paths
             # Story 53.2 review (B4/E2): commit each spec's memlog append as
             # soon as it succeeds, rather than batching every spec's commit
@@ -792,7 +864,7 @@ def _reconcile_spec_surface_drift(
             try:
                 vcs.commit_paths(
                     worktree,
-                    (memlog_path.relative_to(worktree),),
+                    commit_paths,
                     to_redacted_text(f"marshal: reconcile spec-surface drift for {key} ({name})"),
                 )
             except VcsCommandError as exc:

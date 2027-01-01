@@ -117,6 +117,28 @@ def test_gather_open_questions_ok_when_no_memlog(tmp_path: Path):
     assert findings[0].evidence["scanned_specs"] == 0
 
 
+def test_status_body_reader_merges_a_question_from_a_per_story_file(tmp_path: Path) -> None:
+    """Story 95.1: ``gather_open_questions_reconcile`` reads a memlog through the
+    merge, so a question that lives only in a per-Story bookkeeping file still
+    counts against ``open_questions``."""
+    from pyforge.core import planning_store
+
+    ROWS.write_ticket(tmp_path, "warden", _ticket(0), _memlog("- (note) shared memlog has no question"))
+    folder = planning_store.initiative_dir(tmp_path, "warden")
+    tickets = folder / "tickets" / "epic-one" / "tickets"
+    tickets.mkdir(parents=True)
+    (tickets / "story-alpha.md").write_text("---\nid: 1\ntype: story\n---\n# alpha\n", encoding="utf-8")
+    (tickets / "story-alpha-bookkeeping.md").write_text(f"{_QUESTION}\n", encoding="utf-8")
+    memlog = folder / ".memlog.md"
+    assert "Should the source read the second host" not in memlog.read_text(encoding="utf-8")
+    hits = [
+        f
+        for f in sbc.gather_open_questions_reconcile(tmp_path)
+        if f.check == sbc._CHECK_OPEN_QUESTIONS and f.status == DoctorStatus.WARN
+    ]
+    assert hits, "the per-Story question never reached the status-body reader"
+
+
 def test_gather_combined_includes_cap2(tmp_path: Path):
     repo = _open_questions_repo(tmp_path)
     findings = sbc.gather(repo)

@@ -71,11 +71,27 @@ from __future__ import annotations  # keep type-hint syntax lazy so the script r
 import argparse
 import json
 import os
+import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
 
 MEMLOG = ".memlog.md"
+
+# Station interpreters that launch this script (steward estate reconcile,
+# marshal landing) cannot import pyforge.doctor from the installed env.
+# Put this checkout's sources first, matching scripts/spec_surface_check.py.
+_REPO_ROOT = Path(__file__).resolve().parent.parent
+
+
+def _ensure_doctor_sources() -> None:
+    for package in ("pyforge-core", "pyforge-doctor"):
+        source = str(_REPO_ROOT / "src" / "shared" / "packages" / package / "src")
+        if source not in sys.path:
+            sys.path.insert(0, source)
+
+
+_ensure_doctor_sources()
 
 
 def now() -> str:
@@ -161,10 +177,173 @@ def cmd_init(args) -> int:
     return 0
 
 
+def _format_entry(text: str, *, entry_type: str | None, by: str | None) -> str:
+    collapsed = " ".join(text.split())
+    label = entry_type or ""
+    if by:
+        label = f"{label} by {by}".strip()
+    tag = f"({label}) " if label else ""
+    return f"- {tag}{collapsed}"
+
+
+def _append_per_story(path: Path, entry: str) -> None:
+    """Append ``entry`` to a ``story-<slug>-bookkeeping.md`` file, creating it when absent."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    prior = path.read_text(encoding="utf-8") if path.is_file() else ""
+    body = (prior.rstrip("\n") + "\n" + entry) if prior.strip() else entry
+    write_atomic(path, body.rstrip("\n") + "\n")
+
+
+def _git_root(start: Path) -> Path | None:
+    """The git checkout that holds ``start``, or None."""
+    for parent in (start, *start.parents):
+        if (parent / ".git").exists():
+            return parent
+    return None
+
+
+def _story_ticket_name(filename: str) -> str | None:
+    """``story-<slug>.md`` for a Story ticket, plan, result or bookkeeping file."""
+    if not filename.startswith("story-") or not filename.endswith(".md"):
+        return None
+    for suffix in ("-result.md", "-plan.md", "-bookkeeping.md"):
+        if filename.endswith(suffix):
+            return filename[: -len(suffix)] + ".md"
+    return filename
+
+
+def _changed_names(initiative: Path) -> list[str]:
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    names: list[str] = []
+    root = _git_root(initiative)
+    run_kw: dict = {"capture_output": True, "text": True, "env": env, "check": False}
+    if root is not None:
+        run_kw["cwd"] = root
+    for args in (
+        ["git", "diff", "--name-only", "origin/main"],
+        ["git", "diff", "--name-only", "HEAD"],
+        ["git", "ls-files", "--others", "--exclude-standard"],
+    ):
+        try:
+            proc = subprocess.run(args, **run_kw)
+        except OSError:
+            continue
+        if proc.returncode == 0:
+            names.extend(proc.stdout.splitlines())
+    return names
+
+
+def _stories_named_by(initiative: Path, names: list[str]) -> list[Path]:
+    found: list[Path] = []
+    for name in names:
+        path = Path(name)
+        ticket = _story_ticket_name(path.name)
+        if ticket is None or path.parent.name != "tickets":
+            continue
+        under = [p for p in initiative.glob(f"tickets/epic-*/tickets/{ticket}") if p.is_file()]
+        found.extend(under)
+    return list(dict.fromkeys(found))
+
+
+def _changed_story_file(memlog: Path) -> Path | None:
+    """The unique Story this branch changed, or None when the set is empty or not unique.
+
+    A Story ticket often stays still while its plan or result moves, so a
+    changed ``story-<slug>-plan.md`` or ``story-<slug>-result.md`` names the
+    same Story as the ticket itself. When the target initiative names no unique
+    Story, the writing Story is named across sibling initiatives.
+    """
+    initiative = memlog.parent
+    names = _changed_names(initiative)
+    unique = _stories_named_by(initiative, names)
+    if len(unique) == 1:
+        return unique[0]
+    if unique:
+        return None
+    parent = initiative.parent
+    if not parent.is_dir():
+        return None
+    found: list[Path] = []
+    for sibling in sorted(parent.iterdir()):
+        if sibling == initiative or not sibling.is_dir():
+            continue
+        found.extend(_stories_named_by(sibling, names))
+    unique_across = tuple(dict.fromkeys(found))
+    if len(unique_across) == 1:
+        return unique_across[0]
+    return None
+
+
+def write_bookkeeping(
+    memlog: Path,
+    story_file: Path,
+    text: str,
+    *,
+    entry_type: str | None = "event",
+    by: str | None = None,
+) -> Path:
+    """Write one memlog entry; return the file that received it.
+
+    WHILE ``pyforge.doctor.parallel_planning`` is on, a bookkeeping line goes to
+    ``story-<slug>-bookkeeping.md`` beside the Story. WHILE the flag is off, the
+    shared memlog still receives the entry. Doctor is imported from this
+    checkout's sources so a station interpreter still routes the write.
+    """
+    entry = _format_entry(text, entry_type=entry_type, by=by)
+    tag = entry_type or ""
+    if by:
+        tag = f"{tag} by {by}".strip()
+    body = " ".join(text.split())
+    try:
+        from pyforge.doctor.memlog_bookkeeping import bookkeeping_write_path, entry_is_bookkeeping
+        from pyforge.doctor.parallel_planning import parallel_planning_enabled
+    except ImportError:
+        _append_shared_entry(memlog, entry)
+        return memlog
+    if entry_is_bookkeeping(tag, body) and parallel_planning_enabled():
+        target = bookkeeping_write_path(memlog, story_file)
+        _append_per_story(target, entry)
+        return target
+    _append_shared_entry(memlog, entry)
+    return memlog
+
+
+def _append_shared_entry(memlog: Path, entry: str) -> None:
+    if not memlog.is_file():
+        memlog.parent.mkdir(parents=True, exist_ok=True)
+        write_atomic(memlog, entry + "\n")
+        return
+    meta, body = split(memlog.read_text(encoding="utf-8"))
+    body = (body.rstrip("\n") + "\n" + entry) if body.strip() else entry
+    touch(meta)
+    write_atomic(memlog, render(meta, body))
+
+
+def _maybe_per_story_bookkeeping(path: Path, text: str, entry_type: str | None, by: str | None, story: str | None):
+    """Route a bookkeeping append to a per-Story file when Doctor's flag is on. Returns True when routed."""
+    try:
+        from pyforge.doctor.memlog_bookkeeping import entry_is_bookkeeping, resolve_story_file
+    except ImportError:
+        return False
+    tag = entry_type or ""
+    if by:
+        tag = f"{tag} by {by}".strip()
+    if not entry_is_bookkeeping(tag, text):
+        return False
+    story_file = resolve_story_file(path, story) if story else _changed_story_file(path)
+    if story_file is None:
+        return False
+    written = write_bookkeeping(path, story_file, text, entry_type=entry_type, by=by)
+    print(json.dumps({"ok": True, "memlog": str(written), "entries": 1}))
+    return True
+
+
 def cmd_append(args) -> int:
     path = resolve(args)
-    meta, body = split(path.read_text(encoding="utf-8"))
     text = " ".join(args.text.split())  # collapse newlines/runs → one-line entry, no prose bloat
+    if _maybe_per_story_bookkeeping(path, text, args.type, args.by, getattr(args, "story", None)):
+        return 0
+    meta, body = split(path.read_text(encoding="utf-8"))
     label = args.type or ""
     if args.by:
         label = f"{label} by {args.by}".strip()  # attribution: "(idea by user)" / "(by coach)"
@@ -208,6 +387,7 @@ def main(argv: list[str] | None = None) -> int:
     pa.add_argument("--text", required=True)
     pa.add_argument("--type", help="entry kind, rendered as an inline tag")
     pa.add_argument("--by", help="who the entry came from (e.g. user, coach); rendered into the tag")
+    pa.add_argument("--story", help="Story slug or path; bookkeeping goes to that Story's file while the flag is on")
     pa.set_defaults(func=cmd_append)
 
     pset = sub.add_parser("set", help="set a descriptive frontmatter field")
