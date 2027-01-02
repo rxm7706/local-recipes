@@ -75,7 +75,7 @@ def read_gate(name: str, *, repo: Path | None = None) -> bool:
     if not isinstance(entry, Mapping):
         return True
     variant = entry.get("defaultVariant")
-    if variant not in _SWITCHES:
+    if not isinstance(variant, str) or variant not in _SWITCHES:
         return True
     return variant == _ON
 
