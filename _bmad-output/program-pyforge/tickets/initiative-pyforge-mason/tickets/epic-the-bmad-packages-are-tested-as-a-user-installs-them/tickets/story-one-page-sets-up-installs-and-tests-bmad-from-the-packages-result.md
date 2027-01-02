@@ -1,7 +1,7 @@
 ---
 title: "one page sets up, installs and tests BMAD from the packages"
 ticket: 4
-status: built
+status: done
 baseline_revision: "7cbdd367a"
 ---
 

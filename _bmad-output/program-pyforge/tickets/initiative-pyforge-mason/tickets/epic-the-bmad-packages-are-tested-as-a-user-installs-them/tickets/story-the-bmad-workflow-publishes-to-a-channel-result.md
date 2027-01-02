@@ -1,7 +1,7 @@
 ---
 title: "the BMAD workflow publishes to a channel"
 ticket: 3
-status: built
+status: done
 baseline_revision: "045b88f73"
 ---
 

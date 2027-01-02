@@ -1,7 +1,7 @@
 ---
 title: "the Windows workflow builds and publishes a recipe again"
 ticket: 6
-status: built
+status: done
 baseline_revision: "07f065241"
 ---
 
