@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: 1529f38b4d19ce89
-story_count: 1166
-test_file_count: 244
+source_fingerprint: 04660c77241d356a
+story_count: 1167
+test_file_count: 247
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 1166
+- **Stories parsed:** 1167
 - **Epics parsed:** 249
-- **Test files inventoried:** 244 under `src/shared/packages/pyforge-steward/tests/`
+- **Test files inventoried:** 247 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `1529f38b4d19ce89`
+- **Source fingerprint:** `04660c77241d356a`
 
 ## Risk Assessment
 
@@ -341,6 +341,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/meta/test_public_contract.py` | meta | 122.2, 165.5, 166.1 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_pull_request_exempt_surfaces.py` | meta | 117.48 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_release_cadence_runbook.py` | meta | 165.1, 165.5 |
+| `src/shared/packages/pyforge-steward/tests/meta/test_remaining_gate_switches.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_session_check_entry_points.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_shared_registries_live.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_skf_domain_skills.py` | meta | 100.11, 165.10 |
@@ -406,6 +407,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/unit/test_events_stream_consumer.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_frame_preflight.py` | unit | 165.7 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_fresh_clone_class_path.py` | unit | 122.3, 165.5 |
+| `src/shared/packages/pyforge-steward/tests/unit/test_gate_flags_flag.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_glass.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_gone_upstreams_stay_out.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_guards.py` | unit | 133.1 |
@@ -489,6 +491,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/unit/test_provision_runner.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_provision_verify.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_quarantine.py` | unit | none observed |
+| `src/shared/packages/pyforge-steward/tests/unit/test_remaining_gate_surfaces.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_restore_duty.py` | unit | 152.1 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_retrofit_flags.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_revoke_duty.py` | unit | none observed |
@@ -1610,6 +1613,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 211.7 | a push and a session from Windows say what ran | none observed |
 | 211.8 | a new machine is ready from pixi alone | none observed |
 | 211.9 | every shell finds the same tools on each system | none observed |
+| 211.10 | Windows can check out every tracked name | none observed |
 | 212.1 | The product's folder builds by itself and a job runs it on three systems | none observed |
 | 212.2 | Trial Engine: mise writes settings and installs on macOS and Windows | none observed |
 | 212.3 | Trial Shells: the guide's lines give each start the same programs | none observed |

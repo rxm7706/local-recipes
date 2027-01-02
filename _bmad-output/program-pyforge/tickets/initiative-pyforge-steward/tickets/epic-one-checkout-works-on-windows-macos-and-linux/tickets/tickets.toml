@@ -1,4 +1,16 @@
 [[entry]]
+id = 10
+type = "story"
+title = "Windows can check out every tracked name"
+description = "Eighteen tracked files under the steward oracle map hold a colon in the file name. Windows cannot check those names out. This Story renames them, makes the path helper write names Windows can hold, and adds a Windows-names check that refuses the next such name."
+verify = "the Windows-names check exits 1 on the old names and names all eighteen; after the rename it exits 0; a full Windows checkout of the branch succeeds"
+covers = ["STEWRD-CAP-217", "STEWRD-REQ-90"]
+after = []
+hitl = false
+risk = "high"
+refine = true
+
+[[entry]]
 id = 1
 type = "story"
 title = "a clean checkout is clean on Windows, macOS and Linux"
@@ -14,10 +26,10 @@ refine = true
 id = 2
 type = "story"
 title = "a guard refuses what one of the three systems cannot hold"
-description = "A check reads git's index and refuses each name, line ending, link or path that Windows, macOS or Linux cannot hold. It runs in `detectors-ci`, before each commit, and in the workflow of Story 211.1. A Linux machine then cannot commit a problem that only shows on another system."
+description = "A check reads git's index and refuses each name, line ending, link or path that Windows, macOS or Linux cannot hold. Story 211.10 lands the Windows-names rule first. This Story extends that same check with the other rules. It runs in `detectors-ci`, before each commit, and in the workflow of Story 211.1. A Linux machine then cannot commit a problem that only shows on another system."
 verify = "each rule's test is red without its rule; the check names all three pairs on `f94042dc1` and exits 0 on the finished tree"
 covers = ["STEWRD-CAP-217", "STEWRD-REQ-90"]
-after = [1]
+after = [1, 10]
 hitl = false
 risk = "medium"
 refine = true
