@@ -11832,3 +11832,83 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   promoted: 2027-01-01 — ingested from a bullet by scripts/deferred_work_intake.py
   resolution: 2027-01-01 — already fixed: Story 245.1. The session-denials hook consults origin/main's `session_denials` switch in `_session_denials_skipped` at `.agents/hooks/pre-shell.py:3958` and calls it at `.agents/hooks/pre-shell.py:4020`. The off, on and missing-origin/main cases are `tests/scripts/test_pre_shell_hook.py:5037`, `tests/scripts/test_pre_shell_hook.py:5045` and `tests/scripts/test_pre_shell_hook.py:5052`.
   status: closed
+
+### DW-steward-245-1-2: `gate_surfaces.py` helpers are unused by live CI, preflight, marshal, and hooks
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-gate-sits-behind-a-timing-flag/tickets/story-every-remaining-gate-reads-its-switch-from-main-result.md`
+  summary: `gate_surfaces.py` helpers are unused by live CI, preflight, marshal, and hooks
+  evidence: 2027-01-02, leftover of the re-review of Story 245.1, lines read on this date. `src/shared/packages/pyforge-steward/src/pyforge/steward/gate_surfaces.py:15` defines `run_ci_gate`; `:23` `preflight_consults_gate`; `:28` `marshal_consults_gate`; `:33` `pytest_consults_gate`; `:38` `hook_consults_gate`. The only importer is `src/shared/packages/pyforge-steward/tests/unit/test_remaining_gate_surfaces.py:16`. Live preflight consults `pyforge.core.gate_flags.apply_gate` at `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py:2258`. Live marshal consults the same reader at `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py:839`. The session-denials hook consults at `.agents/hooks/pre-shell.py:3958` and calls it at `.agents/hooks/pre-shell.py:4020`.
+  location: src/shared/packages/pyforge-steward/src/pyforge/steward/gate_surfaces.py:38
+  origin: steward Story 245.1, written by hand
+  severity: low
+  status: open
+
+### DW-steward-245-1-3: `_key_for` reads the working-tree `scripts/gate_flags.toml` first
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-gate-sits-behind-a-timing-flag/tickets/story-every-remaining-gate-reads-its-switch-from-main-result.md`
+  summary: `_key_for` reads the working-tree `scripts/gate_flags.toml` first
+  evidence: 2027-01-02, leftover of the re-review of Story 245.1, lines read on this date. `src/shared/packages/pyforge-core/src/pyforge/core/gate_flags.py:256` starts `_key_for`. `:257-259` load `repo / _REGISTRY_REL` from the working tree; `_REGISTRY_REL` is `scripts/gate_flags.toml` (`:38`). The source-ref fallback runs only on `OSError`, `TOMLDecodeError` or `UnicodeDecodeError` (`:260-261`). Switch values still come from the source ref (`:278-280`). A branch that remaps a name to another key can change which origin/main value is read.
+  location: src/shared/packages/pyforge-core/src/pyforge/core/gate_flags.py:256
+  origin: steward Story 245.1, written by hand
+  severity: low
+  status: open
+
+### DW-steward-245-1-4: Doctor `gate_flag_reader.source_ref` has no `HEAD^1` fallback; 241.x readers stay
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-gate-sits-behind-a-timing-flag/tickets/story-every-remaining-gate-reads-its-switch-from-main-result.md`
+  summary: Doctor `gate_flag_reader.source_ref` has no `HEAD^1` fallback; 241.x readers stay
+  evidence: 2027-01-02, leftover of the re-review of Story 245.1, lines read on this date. `src/shared/packages/pyforge-doctor/src/pyforge/doctor/gate_flag_reader.py:122` starts `source_ref`. On `pull_request` it uses `GITHUB_BASE_SHA` (`:126-128`) else `origin/<GITHUB_BASE_REF>` (`:129-132`) else `ORIGIN_MAIN` (`:133`). There is no `HEAD^1` fallback. Core `pyforge.core.gate_flags.source_ref` does fall back to `HEAD^1` (`src/shared/packages/pyforge-core/src/pyforge/core/gate_flags.py:218-220`). Detectors CI checks out depth 0 (`.github/workflows/detectors.yml:150`), so `origin/main` is present there. `src/shared/packages/pyforge-steward/src/pyforge/steward/pre_push_gate.py:67-77` and `src/shared/packages/pyforge-steward/src/pyforge/steward/detectors_sweep_gate.py:61-71` also have no `HEAD^1` fallback; the pre-push hook runs locally where `origin/main` exists.
+  location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/gate_flag_reader.py:122
+  origin: steward Story 245.1, written by hand
+  severity: low
+  status: open
+
+### DW-steward-245-1-5: Overlay compose can keep a `flags.json` `off` reading on while the overlay stays `on`
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-gate-sits-behind-a-timing-flag/tickets/story-every-remaining-gate-reads-its-switch-from-main-result.md`
+  summary: Overlay compose can keep a `flags.json` `off` reading on while the overlay stays `on`
+  evidence: 2027-01-02, leftover of the re-review of Story 245.1, lines read on this date. Overlay compose is the documented flag model: `src/shared/packages/pyforge-core/src/pyforge/core/gate_flags.py:312-315` copies each overlay variant onto `defaultVariant`. `src/platform/config/flag-overlays.json:130` holds `pyforge.guild.gate.station_suites` `on` in `dev`; `:129` holds `pyforge.guild.gate.lint_types` `on`. An in-memory probe on this HEAD set `flags.json` `station_suites` `defaultVariant` to `off` and left the `dev` overlay `on`; `_compose` rendered `on`. Turning only `flags.json` off does not skip `station_suites` or `lint_types` while the overlay stays `on`.
+  location: src/platform/config/flag-overlays.json:130
+  origin: steward Story 245.1, written by hand
+  severity: low
+  status: open
+
+### DW-steward-245-1-6: lint-types pixi `depends-on` includes `target-version-check` and `precommit-config-check`; the skip covers the ruff/mypy verbs
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-gate-sits-behind-a-timing-flag/tickets/story-every-remaining-gate-reads-its-switch-from-main-result.md`
+  summary: lint-types pixi `depends-on` includes `target-version-check` and `precommit-config-check`; the skip covers the ruff/mypy verbs
+  evidence: 2027-01-02, leftover of the re-review of Story 245.1, lines read on this date. `pixi.toml:1634` sets lint-types `depends-on` to `ruff`, `ruff-format`, `mypy`, `target-version-check` and `precommit-config-check`. `scripts/lint_types.py:281-288` skips only the ruff/mypy verbs when `lint-types` is off. `scripts/target_version_check.py` and `scripts/precommit_config_check.py` have no `skip_script_if_off` consult. CI runs `pixi run --frozen -e pyforge-guild lint-types` (`.github/workflows/lint-types.yml:140`), so those two depends-on tasks still run. Local preflight maps the `lint-types` lane (`src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py:107`) and skips the whole lane at `:2256-2260`. Incomplete skip of the CI/pixi task, not a hide.
+  location: pixi.toml:1634
+  origin: steward Story 245.1, written by hand
+  severity: low
+  status: open
+
+### DW-steward-245-1-7: `_LANE_GATES` has no `writer-lock` or secret-scan lane
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-gate-sits-behind-a-timing-flag/tickets/story-every-remaining-gate-reads-its-switch-from-main-result.md`
+  summary: `_LANE_GATES` has no `writer-lock` or secret-scan lane
+  evidence: 2027-01-02, leftover of the re-review of Story 245.1, lines read on this date. `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py:105-135` is `_LANE_GATES`. It maps `lint-types`, `detectors-ci` and the station suites; it has no `writer-lock` or secret-scan key. Writer-lock is a detectors sweep row (`scripts/detectors.py:517`). Direct `writer-lock-check` still runs (`pixi.toml:1693`). The NIC secret scan consults `secret_scans` in `scripts/nic_config_secret_scan.py:91-94`; it is not a preflight lane.
+  location: src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py:105
+  origin: steward Story 245.1, written by hand
+  severity: low
+  status: open
+
+### DW-steward-245-1-8: `pre_push` off still means Story 241.4 legacy full preflight
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-gate-sits-behind-a-timing-flag/tickets/story-every-remaining-gate-reads-its-switch-from-main-result.md`
+  summary: `pre_push` off still means Story 241.4 legacy full preflight
+  evidence: 2027-01-02, leftover of the re-review of Story 245.1, lines read on this date. When `pyforge.steward.gate.pre_push` is off, `src/shared/packages/pyforge-steward/src/pyforge/steward/pre_push_gate.py:144-146` returns `HookDecision("legacy", ...)`. The hook then sets `gate_action="legacy"` at `scripts/pre_push_preflight.sh:214`. That 241.4 contract is older than this Story: off is not a recorded skip that exits 0.
+  location: scripts/pre_push_preflight.sh:214
+  origin: steward Story 245.1, written by hand
+  severity: low
+  status: open
+
+### DW-steward-245-1-9: `guild-container` still uses a default checkout and does not run on `pull_request`
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-gate-sits-behind-a-timing-flag/tickets/story-every-remaining-gate-reads-its-switch-from-main-result.md`
+  summary: `guild-container` still uses a default checkout and does not run on `pull_request`
+  evidence: 2027-01-02, leftover of the re-review of Story 245.1, lines read on this date. `.github/workflows/pyforge-station-tests.yml:2042` starts the `guild-container` job. `:2048` keeps `github.event_name != 'pull_request'`. `:2056` is a bare `actions/checkout@v7` with no `fetch-depth`.
+  location: .github/workflows/pyforge-station-tests.yml:2042
+  origin: steward Story 245.1, written by hand
+  severity: low
+  status: open

@@ -1,7 +1,7 @@
 ---
 title: "every remaining gate reads its switch from main"
 ticket: 1
-status: built
+status: done
 baseline_revision: "0f8ea0784775639ea30ab4ed13e9b9b0c53312e3"
 ---
 
@@ -38,3 +38,5 @@ Ruling: each station suite's pytest `conftest.py`, `tests/scripts/conftest.py`, 
 Send-back 2: `core-test`, `core-live-test`, `testing-kit-test` and `testing-kit-live-test` now check out at `fetch-depth: 2` (`.github/workflows/pyforge-station-tests.yml:820`, `:842`, `:873`, `:894`). A depth-2 clone of the send-back HEAD, PR env, no `GITHUB_BASE_SHA`, no `origin/main`, read `source_ref` as `HEAD^1`. A scratch fixture whose parent held `station_suites` composed off and whose child `flags.json` was on skipped with `skipped station_suites: switch off` and returned 0. `guild-container` still uses a default checkout (`:2056`) and does not run on `pull_request` (`:2048`). Team-memory record `.agents/memory/feedback/roster-row-session-guard-write-forbids-editing-agents-hooks.md:11` now names roster id `session-guard-write`.
 
 Glue send-back: PR #123 carried marshal CORE-CAP-17's live_tree Constraints split (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md:745`) and steward Story 248.1's producer-refresh Constraints line (`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md:734`). `src/shared/packages/pyforge-scribe/tests/meta/test_spec_not_behind_memlog.py::test_live_tree_no_initiative_ticket_is_behind_its_memlog` exits 0. The result no longer says those three memlog rows remain. Send-back 2 verification above still holds. `DW-steward-245-1-1` stays closed.
+
+Done mark, 2027-01-02: `tickets.py mark` set this Story `done`, and the leftover lows of its re-review are `DW-steward-245-1-2` through `DW-steward-245-1-9` in the steward `deferred-work-ledger.md`. `DW-steward-245-1-1` stays closed. STEWRD-CAP-222 stays `(ready 2026-12-29)` until Story 245.2 is also done.
