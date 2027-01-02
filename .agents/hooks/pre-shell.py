@@ -3955,6 +3955,24 @@ def emit_warn(reason: str) -> None:
 # --------------------------------------------------------------------------
 
 
+def _session_denials_skipped() -> bool:
+    """True when origin/main (or the PR base) turns session_denials off.
+
+    The hook is stdlib-only, so the consult loads ``pyforge.core.gate_switch``
+    through ``_core_module``. A missing or unreadable switch reads on, so the
+    denials still run. A skip prints to stderr: hook stdout is the harness
+    verdict.
+    """
+    try:
+        gate_switch = _core_module("pyforge.core.gate_switch")
+        if gate_switch.read_gate("session_denials"):
+            return False
+        print("skipped session_denials: switch off", file=sys.stderr)
+        return True
+    except Exception:
+        return False
+
+
 def main() -> int:
     raw = sys.stdin.read()
     try:
@@ -3997,6 +4015,9 @@ def main() -> int:
         print(f"[pre-shell guardrail] {reason}", file=sys.stderr)
         return 2
     if kind not in ("bash", "edit_write", "mcp"):
+        return 0
+
+    if _session_denials_skipped():
         return 0
 
     ctx = build_context(harness, kind, payload)

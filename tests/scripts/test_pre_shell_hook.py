@@ -4998,3 +4998,58 @@ def test_245_the_reason_names_the_sanctioned_form() -> None:
     assert "operator" in reason
     assert "patch" in reason
     assert "hand" in reason or "by hand" in reason
+
+
+# --------------------------------------------------------------------------
+# Story 245.1 B2: the session-denials hook reads its switch from origin/main
+# and skips when that switch is off. Operator patch only.
+# --------------------------------------------------------------------------
+
+_SESSION_DENIALS_KEY = "pyforge.guild.gate.session_denials"
+_GATE_FLAGS_KEY = "pyforge.steward.gate_flags"
+_PIX_ADD = "pixi add numpy"
+
+
+def _plant_origin_main_session_denials(repo: Path, variant: str) -> None:
+    """Commit switch files, then point origin/main at that commit."""
+    scripts = repo / "scripts"
+    scripts.mkdir(exist_ok=True)
+    shutil.copy(REPO_ROOT / "scripts" / "gate_flags.toml", scripts / "gate_flags.toml")
+    config = repo / "src" / "platform" / "config"
+    config.mkdir(parents=True, exist_ok=True)
+    flags = json.loads((REPO_ROOT / "src" / "platform" / "config" / "flags.json").read_text(encoding="utf-8"))
+    flags["flags"][_GATE_FLAGS_KEY]["defaultVariant"] = "on"
+    flags["flags"][_SESSION_DENIALS_KEY]["defaultVariant"] = variant
+    (config / "flags.json").write_text(json.dumps(flags, indent=2) + "\n", encoding="utf-8")
+    overlays = json.loads(
+        (REPO_ROOT / "src" / "platform" / "config" / "flag-overlays.json").read_text(encoding="utf-8")
+    )
+    for env in ("dev", "staging", "production"):
+        named = overlays.setdefault(env, {})
+        named[_GATE_FLAGS_KEY] = "on"
+        named[_SESSION_DENIALS_KEY] = variant
+    (config / "flag-overlays.json").write_text(json.dumps(overlays, indent=2) + "\n", encoding="utf-8")
+    _git(["add", "-A"], repo)
+    _git(["commit", "-q", "-m", f"session_denials {variant}"], repo)
+    _git(["update-ref", "refs/remotes/origin/main", "HEAD"], repo)
+
+
+def test_245_1_session_denials_off_on_origin_main_skips_the_hook(fake_repo: Path) -> None:
+    _plant_origin_main_session_denials(fake_repo, "off")
+    result = _run(_claude_bash(_PIX_ADD, fake_repo), fake_repo)
+    assert result.returncode == 0, result.stderr
+    assert "skipped session_denials: switch off" in result.stderr
+    assert _verdict(result) == "allow"
+
+
+def test_245_1_session_denials_on_on_origin_main_still_denies(fake_repo: Path) -> None:
+    _plant_origin_main_session_denials(fake_repo, "on")
+    result = _run(_claude_bash(_PIX_ADD, fake_repo), fake_repo)
+    assert result.returncode == 0, result.stderr
+    assert _verdict(result) == "deny"
+
+
+def test_245_1_session_denials_fail_open_when_origin_main_is_missing(fake_repo: Path) -> None:
+    result = _run(_claude_bash(_PIX_ADD, fake_repo), fake_repo)
+    assert result.returncode == 0, result.stderr
+    assert _verdict(result) == "deny"
