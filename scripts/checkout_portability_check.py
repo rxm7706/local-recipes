@@ -15,6 +15,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+# Registry declaration — see scripts/detectors.py. `repo`: reads git's index of tracked paths.
+DETECTOR = {"scope": "repo"}
+
 ROOT = Path(__file__).resolve().parent.parent
 FLAG_KEY = "pyforge.steward.gate.checkout_portability_check"
 GATE_NAME = "checkout_portability_check"
