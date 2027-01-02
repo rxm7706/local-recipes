@@ -38,7 +38,7 @@ MASON-CAP-18. Minted 2027-01-01 on the operator's ask of that date (the mason Dr
   `isolation`; a misspelled table of the loop; a misspelled key of its plugin; a settings file of another name; the personal hook file
   not ignored. The loop's own check passes the fifth and the sixth.
 - **A hole in the test, found that way:** git on the first machine ignored the personal hook file for every project, so the last change
-  passed at first. The test now asks git what it holds, and the change was repeated without that machine's ignore file.
+  passed at first. The test now asks git what it holds, and leaves out the machine's own ignore file.
 
 ## Review
 
@@ -69,3 +69,6 @@ The other checked the facts against each project's source. It had 20 findings, f
 | The policy to copy turns on what the text advises against | Test Architect is a step of its own, for later |
 | The test did not prove what the loop reads | it compares the loaded policy with the page |
 | The other 15, medium and low | changed on the pages and in the tables of what was run |
+
+The second agent read the fixes at `39eb2840f`: no high finding, two of its own only partly closed, and nine new small ones. All are
+answered: among them, the loop's policy has to be copied again after a change, and the page says which skills a wrong key stops.

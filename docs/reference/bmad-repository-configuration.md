@@ -43,7 +43,7 @@ bmad = { features = ["bmad"], no-default-feature = true }
 pixi run -e bmad bmad-install-all -t claude-code,universal --no-telemetry
 ```
 
-`--pinned` takes released versions, and its loop reads no v7 tickets. `--copy` writes files in place of links, for colleagues on Windows. Start the agent with `pixi run -e bmad claude`, then run `/bmad setup`. In a new repository, the four packages can stand under `[dependencies]`, and every command is without `-e bmad`. Without pixi, upstream's way gives the same skills: `npx bmad-method install`, with Node.js 22 and uv on the machine.
+`--pinned` takes released versions, and its loop reads no v7 tickets. `--copy` writes files in place of links, for colleagues on Windows. Start the agent with `pixi run -e bmad claude`, then run `/bmad setup`. In a new repository, the four packages can stand under `[dependencies]`, and every command is without `-e bmad`. Without pixi, upstream's way gives the same skills: `npx bmad-method install -m method,toolsmith,tea,bmad-loop,creative,founder`, with Node.js 22 and uv on the machine.
 
 ## Before the first commit
 
@@ -68,6 +68,9 @@ Linters, formatters, type checks, pre-commit hooks and secret scans leave out `.
 | The skill folders `.agents/`, `.claude/` | the install | commit | the skills. Never edit one: an update replaces it |
 | `_bmad/config.toml` | `bmad setup` | commit | the answers for the whole team. Do not edit it |
 | `_bmad/scripts/`, `_bmad/method/scripts/` | `bmad setup` | commit | the scripts that every skill starts with. A file of your own in there is deleted when setup renews them |
+| `.gitignore`, `.gitattributes` | you, pixi, `bmad-loop init` | commit | what stays out of git |
+| `_bmad/custom/.gitignore` | `bmad setup` | commit | the line that keeps personal files out |
+| `.v6-v7-migration-backup-*` | the clean-up after BMad v6 | yours | the old files. Delete it when the move is done |
 | `_bmad/custom/config.toml` | you, or `bmad-customize` | commit | the team's changes to `_bmad/config.toml` |
 | `_bmad/custom/config.user.toml` | setup, `bmad` | yours | personal answers, and the active initiative |
 | `_bmad/custom/<skill>.toml` | you, or `bmad-customize` | commit | the team's changes to one skill |
@@ -103,7 +106,7 @@ For the settings of the modules, such as `[modules.tea]`: `_bmad/custom/config.u
 
 - A single value replaces the weaker one. A list is added to it, so you cannot take an entry away.
 - Write only what differs. A copy of a whole `customize.toml` keeps old defaults after an update.
-- A key that the skill does not know stops the skills that plan, build and review, with `HALT` and the name of the key. Other skills, all of Test Architect's among them, pass over it in silence, and so does every skill with a key of `rules.toml`. Only the check finds it, so run it after each change.
+- A key that the skill does not know stops `bmad-agent-dev`, `bmad-agent-po`, `bmad-code-review`, `bmad-retrospective`, `bmad-walkthrough`, `bmad-distill` and the two deprecated builders, with `HALT` and the name of the key. Every other skill passes over it in silence, and so does each skill with a key of `rules.toml`. Only the check finds it, so run it after each change.
 - Agents such as `bmad-agent-dev` take `persistent_facts` under `[agent]`. Workflows such as `bmad-code-review` and **bmad-build-auto** take it under `[workflow]`. A rule for all of them needs `[rules.agent]` and `[rules.workflow]`.
 
 ## Setup
@@ -283,7 +286,7 @@ Each runs no agent. In a repository where BMAD has its own environment, add `-e 
 | Test Architect is at 4.11 | the environment holds an older Node.js | an environment of its own |
 | A skill works for one person and not for another | a skill in the home folder hides the one of the project | keep BMAD in one of the two places |
 | On Windows, Claude Code finds no skills in a clone | its skill folder holds links, and git for Windows can write a link as a text file | commit the skills of an install with `--copy`, or turn on Developer Mode and `core.symlinks` before the clone |
-| The skills that plan, build and review stop without a network | they start with `uv run --no-cache`, which fetches a Python package each time | no setting for it; plan for a network or a package mirror |
+| `bmad-agent-dev`, `bmad-agent-po`, `bmad-code-review` and a few more stop without a network | they start with `uv run --no-cache`, which fetches a Python package each time | no setting for it; plan for a network or a package mirror |
 
 ## The optional modules
 

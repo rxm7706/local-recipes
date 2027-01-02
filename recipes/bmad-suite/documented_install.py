@@ -187,9 +187,10 @@ def configured_as_the_page_says(project: Path) -> None:
     run("pixi run bmad-loop init", project)
     assert "bmad-loop" in (project / ".claude" / "settings.local.json").read_text(encoding="utf-8")
     assert not (project / ".claude" / "settings.json").exists(), "the loop's hooks are in the shared settings"
-    run("pixi run git add -A", project)
+    # Without the ignore file of this machine, which can hide what the page forgets.
+    run("pixi run git -c core.excludesFile= add -A", project)
     run('pixi run git -c user.name=test -c user.email=test@example.invalid commit -q -m "Set up"', project)
-    assert not run("pixi run git status --porcelain", project).strip(), "the page leaves something to commit"
+    assert not run("pixi run git -c core.excludesFile= status --porcelain", project).strip(), "the page leaves something to commit"
     personal = run("pixi run git ls-files .claude/settings.local.json .bmad-loop/policy.toml", project)
     assert not personal.strip(), f"git holds what belongs to one person: {personal}"
 

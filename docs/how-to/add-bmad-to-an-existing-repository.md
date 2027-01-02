@@ -98,7 +98,7 @@ For ruff, in `pyproject.toml`:
 extend-exclude = [".agents", ".claude", "_bmad", "_bmad-output"]
 ```
 
-pre-commit gives the names of changed files to its hooks, and some tools then pass over their own exclusion. Put this at the top of `.pre-commit-config.yaml`:
+pre-commit gives the names of changed files to its hooks, and some tools then pass over their own exclusion. Put this at the top of `.pre-commit-config.yaml`. If the file has an `exclude` there already, join the two patterns with `|`, because only one counts:
 
 ```yaml
 exclude: '^(\.agents|\.claude|_bmad|_bmad-output)/'
@@ -208,12 +208,12 @@ Then go on with step 3 of this page.
 
 `_bmad-output/` stays: your plans and decisions are in it. The commands touch only the skills that `skills-lock.json` names, so your own stay. Look at that list first if you installed skills that are not BMAD's.
 
-1. End the loop's runs. `list` names them. Stop each one that is live, and save the work that you want from its worktree. `clean` leaves paused and broken runs alone, so delete those by name:
+1. End the loop's runs. `list` names them. Stop each one that is live, and save the work that you want from its worktree. `clean` leaves paused and broken runs alone, so delete those by name. Put the name in place of `RUN`:
 
    ```bash
    pixi run -e bmad bmad-loop list
-   pixi run -e bmad bmad-loop stop <run>
-   pixi run -e bmad bmad-loop delete <run>
+   pixi run -e bmad bmad-loop stop RUN
+   pixi run -e bmad bmad-loop delete RUN
    pixi run -e bmad bmad-loop clean --hard --retain 0
    pixi run -e bmad bmad-loop cleanup
    ```
@@ -227,10 +227,10 @@ Then go on with step 3 of this page.
    git rm -rq --ignore-unmatch _bmad .bmad-loop skills-lock.json
    ```
 
-   The skill folder of Claude Code holds the same names, as links or as copies. Remove those there as well.
+   The skill folder of Claude Code holds the same names, as links or as copies. Run the same `git rm` for them there: a link that stays points to nothing.
 
 3. Take the BMAD parts out of `pixi.toml`, `.gitignore`, your linters' exclusions and `AGENTS.md`, and run `pixi install`. Commit.
-4. Each person deletes what git does not hold: the hooks that end in `bmad-loop relay` in `.claude/settings.local.json`, and the folders `_bmad/` and `.bmad-loop/`. The loop's state in the home folder, `~/.local/state/bmad-loop`, serves every project on the machine.
+4. Each person deletes what git does not hold: the hooks whose command holds `bmad-loop relay` in `.claude/settings.local.json`, and the folders `_bmad/` and `.bmad-loop/`. The loop's state in the home folder, `~/.local/state/bmad-loop`, serves every project on the machine.
 
 ## Check the result
 

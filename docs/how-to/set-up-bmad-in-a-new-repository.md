@@ -219,6 +219,8 @@ atdd_enabled = false
 
 The two that are off, test design and red tests, belong before the code, and the loop runs them after it.
 
+After each change of the team's file, each person copies it again, or the loop goes on with the old one: `cp .bmad-loop/policy.team.toml .bmad-loop/policy.toml`.
+
 A misspelled key is ignored, with no message. Compare each key with the [reference](../reference/bmad-repository-configuration.md#the-loop).
 
 **Set up its builder.** The loop does not read `bmad-agent-dev.toml`. Put this in `_bmad/custom/bmad-build-auto.toml`:
