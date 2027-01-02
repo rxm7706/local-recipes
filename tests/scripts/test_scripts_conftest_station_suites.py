@@ -27,7 +27,11 @@ _LEAKY_GIT_VARS = (
 
 
 def _git_env() -> dict[str, str]:
-    env = {key: value for key, value in os.environ.items() if key not in _LEAKY_GIT_VARS and not key.startswith("GIT_")}
+    env = {
+        key: value
+        for key, value in os.environ.items()
+        if key not in _LEAKY_GIT_VARS and not key.startswith("GIT_") and not key.startswith("PYTEST_")
+    }
     env.pop("PYTHONPATH", None)
     return env
 
