@@ -4,7 +4,7 @@ type: story
 title: "a guard refuses what one of the three systems cannot hold"
 parent: epic-one-checkout-works-on-windows-macos-and-linux
 covers: [STEWRD-CAP-217, STEWRD-REQ-90]
-after: [1]
+after: [1, 10]
 refined: false
 hitl: false
 risk: medium
@@ -16,7 +16,7 @@ surface: ["scripts/checkout_portability_check.py", "scripts/spec_surface_allowli
 
 ## Description
 
-A check reads git's index and refuses each name, line ending, link or path that Windows, macOS or Linux cannot hold. It runs in `detectors-ci`, before each commit, and in the workflow of Story 211.1. A Linux machine then cannot commit a problem that only shows on another system.
+A check reads git's index and refuses each name, line ending, link or path that Windows, macOS or Linux cannot hold. Story 211.10 lands the Windows-names rule first. This Story extends that same check with the other rules. It runs in `detectors-ci`, before each commit, and in the workflow of Story 211.1. A Linux machine then cannot commit a problem that only shows on another system.
 
 ## Requirements
 

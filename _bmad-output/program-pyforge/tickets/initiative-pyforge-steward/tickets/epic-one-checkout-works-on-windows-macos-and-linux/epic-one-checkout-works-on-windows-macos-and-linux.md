@@ -45,10 +45,12 @@ The operator works on a Windows, macOS or Linux machine from the same commit wit
 | 211.7 | a push and a session from Windows say what ran | STEWRD-REQ-92 |
 | 211.8 | a new machine is ready from pixi alone | STEWRD-REQ-91, STEWRD-REQ-93, STEWRD-REQ-95 |
 | 211.9 | every shell finds the same tools on each system | STEWRD-REQ-96, STEWRD-REQ-97, STEWRD-REQ-93 |
+| 211.10 | Windows can check out every tracked name | STEWRD-REQ-90 |
 
 ## Done when
 
 - Stories 211.1 to 211.9 are done and STEWRD-CAP-217 holds.
+- Story 211.10 is done: a full Windows checkout of this repository succeeds, and the Windows-names check refuses a tracked name that holds a colon.
 - `checkout-portability` is green on `ubuntu-latest`, `macos-latest` and `windows-latest`.
 - The operator has cloned the repository once on macOS and once on Windows, and `git status` was empty.
 
@@ -67,6 +69,8 @@ The operator works on a Windows, macOS or Linux machine from the same commit wit
 - prior work — steward Story 126.1
 
 ## Notes
+
+- Decision: 2027-01-02 — operator: 'ok then lets go with that order -- first lets Pull 211.10 before four-at-once. Windows still cannot check out the 18 names.' Story 211.10 is Wave 5 step 0. Stories 211.1 to 211.9 stay unbuilt. STEWRD-CAP-217 stays ready until those nine Stories are done.
 
 A person makes REQ-96 and REQ-97 true by following `docs/how-to/set-up-macos-windows-or-linux.md`; `steward init` reports what is not so yet. Nothing in this epic writes a start-up file.
 

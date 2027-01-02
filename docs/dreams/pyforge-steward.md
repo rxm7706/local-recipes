@@ -14158,11 +14158,11 @@ This entry replaces the Wave 3 closeout board as the live resume board. A new se
 | 4b | marshal **146.1** | step 3 | A detector run at `--jobs 4` shows no ticket-store timeout. |
 | 5 | steward Epic **245** | step 4 | Every gate sits behind an on-or-off switch. The session-hook patch is prepared and the operator is asked. |
 
-- **Done:** Waves 0–3. Story 117.59. PR #100. Wave 4 step 1: steward 246.4, scribe 44.13, doctor 98.1, marshal 87.25, steward 117.61, doctor 99.1. Doctor 94.1. Doctor 95.1 landing PR #106. Doctor 95.1. Scribe 73.1 landing PR #108. Scribe 73.1. Steward 248.1 landing PR #112. Steward 248.1. STEWRD-CAP-218 shipped in PR #113. Planning PR #114. Herald 77.3 landing PR #115. Herald 77.3. Marshal 146.1 landing PR #117. Marshal 146.1. Steward 245.1 landing PR #124. Steward 245.1. Steward 245.2 landing PR #127. Steward 245.2 after this PR. STEWRD-CAP-222 shipped after this PR.
-- **Running:** this PR.
-- **Next:** the operator time for the four-at-once kit, then Wave 5 step 0 steward 211.10.
-- **Blocked:** The four-at-once repeat waits on an operator time. Wave 5 step 0 is steward 211.10 after Wave 4, including Epic 245. Stories 211.1 to 211.9 stay unbuilt. Do not mint 211.10.
-- **Open PRs:** this PR once it is opened. PR #120 stays unmerged.
+- **Done:** Waves 0–3. Story 117.59. PR #100. Wave 4 step 1: steward 246.4, scribe 44.13, doctor 98.1, marshal 87.25, steward 117.61, doctor 99.1. Doctor 94.1. Doctor 95.1 landing PR #106. Doctor 95.1. Scribe 73.1 landing PR #108. Scribe 73.1. Steward 248.1 landing PR #112. Steward 248.1. STEWRD-CAP-218 shipped in PR #113. Planning PR #114. Herald 77.3 landing PR #115. Herald 77.3. Marshal 146.1 landing PR #117. Marshal 146.1. Steward 245.1 landing PR #124. Steward 245.1. Steward 245.2 landing PR #127. Steward 245.2 done-mark PR #128. STEWRD-CAP-222 shipped 2027-01-02. Operator merged PR #120. PR #122 merged. Mason 56.3–56.6 done-mark PR #129. Mason 56.1–56.6 done.
+- **Running:** this planning PR, until required CI is green and it merges.
+- **Next:** land this PR, then build steward Story 211.10. After 211.10 is on main, the operator names a time for the four-at-once kit.
+- **Blocked:** The four-at-once repeat waits on 211.10 and an operator time. STEWRD-CAP-222 ledger mode stays `pending` on `parallel-work Q1` until the operator acts, after the kit. Stories 211.1 to 211.9 stay unbuilt. STEWRD-CAP-217 stays `(ready 2026-12-27)`.
+- **Open PRs:** this PR once it is opened.
 
 Owner `spec-pyforge-steward`. No new CAP.
 
@@ -14263,5 +14263,144 @@ WHILE `pyforge.steward.gate_flags` is on, an agent write that changes a protecte
 PR #120 stays unmerged. Do not mint 211.10.
 
 The live Wave 4 board above now names the operator time for the four-at-once kit as next, then Wave 5 step 0 steward 211.10.
+
+Owner `spec-pyforge-steward`. No new CAP.
+
+
+## 2027-01-02 — Wave 4 closeout board, and Wave 5 starts with 211.10
+
+This entry is the tracked resume board after Wave 4. A new machine, session, agent, or model reads this entry, the operating card, the Wave 4 board above as history, and PR #99. After the Wave 4 closeout planning PR merges, that PR body carries the same board in GitHub form. Do not reconstruct the plan from chat memory. Live capability markers: `docs/foundry/capability-id-map.yaml`.
+
+The operator, 2027-01-02: "ok then lets go with that order -- first lets Pull 211.10 before four-at-once. Windows still cannot check out the 18 names. then lets go with all the recommendations you had -- no work yet show me the full plan again --". And, on this planning PR: "for the Planning PR -- make sure the PR description is as detailed as possible - this is effectively wave 4 close out and setting up wave 5 and forward plan - so we need the level of detail https://github.com/rxm7706/local-recipes/pull/99  had".
+
+The effort goal stays, in the operator's words: "I want one effort - the goal is to prevent constant merge conflicts when we run things in parallel".
+
+Wave 4 is done. `origin/main` at this entry is `c6ffd09b76fd8f529fed8f9382938b9f7ddfa0ca`. Open pull requests: none. Main CI on that tip: green.
+
+Order from here:
+
+1. Land this Wave 4 closeout planning PR. It refreshes the board and mints steward Story 211.10.
+2. Build, review, land and mark done steward Story 211.10. Windows still cannot check out the 18 colon names.
+3. Operator names a time for the four-at-once kit.
+4. Operator sets STEWRD-CAP-222 ledger mode. The session does not flip it.
+5. Mint and build the rest of Wave 5.
+6. Wave 6 Epic 244 acceptance.
+
+## Capability ledger at this checkpoint
+
+Each row names the capability id, the live `shall` line, the marker after Wave 4, the wave and epic, and the covering work. Ship only with `scripts/bmad_v7_fold.py --ship` after every covering Story is `done`. Ledger mode is a separate operator act.
+
+| Id | What it is | Marker | Wave / epic | Covering work |
+| --- | --- | --- | --- | --- |
+| DOCTOR-CAP-124 | Doctor shall let the flag rule hold permanent flags, several keys per Story and one on-or-off switch per gate. | shipped 2026-12-31 | Waves 1–2 / doctor Epic 96 | doctor 96.1–96.4 done |
+| STEWRD-CAP-220 | Steward shall derive or split each shared registry that unrelated branches rewrite. | shipped 2026-12-31 | Waves 1 and 3 / steward Epic 243 | steward 243.1–243.2 done |
+| STEWRD-CAP-223 | Steward shall remove duplicate and finished gates and narrow the gates that remain. | shipped 2026-12-31 | Waves 1 and 3 / steward Epic 246 | steward 246.1–246.2 done; Wave 4 added 246.4 |
+| HERALD-CAP-69 | Herald shall render the roadmap, dossier statuses and deck facts at build time, so no branch commits them. | shipped 2026-12-31 | Waves 1 and 3 / herald Epic 77 | herald 77.1–77.2 done; Wave 4 added 77.3 |
+| MASON-CAP-39 | Mason shall drop the finished checks of its commit history against the conda-forge-expert surface and keep its seam tests. | shipped 2026-12-31 | Wave 1 / mason Epic 54 | mason 54.1 done |
+| SCRIBE-CAP-52 | Scribe shall make the instructions and team memory state that CI holds the merge gate and that each gate sits behind one on-or-off switch. | shipped 2026-12-31 | Waves 1 and 3 / scribe Epic 72 | scribe 72.1–72.3 done |
+| STEWRD-CAP-218 | Steward shall hold a pull request's merge gate in CI, with local preflight left to the agent. | shipped 2027-01-01 | Waves 1 and 3 landed Epic 241; Wave 4 held lane reuse | Epic 241 closes on 241.1–241.4. Story 248.1 done. |
+| STEWRD-CAP-222 | Steward shall put every gate behind one on-or-off switch read from the tip of main. | shipped 2027-01-02 | Wave 4 / steward Epic 245 | steward 245.1 and 245.2 done. Ledger mode stays `pending` on `parallel-work Q1`. Note still `never built`. |
+| STEWRD-CAP-217 | Steward shall keep one checkout of this repository working the same on Windows, macOS and Linux, and refuse what one of them cannot hold. | ready 2026-12-27 | Wave 5 step 0 / steward Epic 211 | Stories 211.1–211.9 stay unbuilt. This planning PR mints 211.10. `--ship` waits on 211.1–211.9. |
+| STEWRD-CAP-219 | Steward shall let several preflights and worktrees run at once on one machine without sharing their resources. | ready 2026-12-29 | Wave 5 / steward Epic 242 | Stories minted when Wave 5 remainder starts |
+| DOCTOR-CAP-122 | Doctor shall narrow its docs checks and run fleet-wide checks after the merge. | ready 2026-12-29; not met, DW-doctor-94-1-1 | Wave 5 / doctor Epic 94 | 94.1 done; remainder is Wave 5 |
+| DOCTOR-CAP-123 | Doctor shall keep planning records apart and mint collision-resistant ids without contacting origin. | ready 2026-12-29; not met, DW-doctor-95-1-1 | Wave 5 / doctor Epic 95 | 95.1 done; remainder is Wave 5 |
+| DOCTOR-CAP-125 | Doctor shall bring every live capability behind a declared flag. | ready 2026-12-29 | Wave 5 / doctor Epic 97 | Stories minted when Wave 5 remainder starts |
+| MARSHL-CAP-318 | Marshal shall land parallel branches without manual conflict repair and leave main green after the done mark. | ready 2026-12-29 | Wave 5 / marshal Epic 145 | Stories minted when Wave 5 remainder starts |
+| MARSHL-CAP-319 | Marshal shall dispatch independent Stories of one station together under a fleet-wide cap. | ready 2026-12-29; not met, DW-marshal-146-1-10 | Wave 5 / marshal Epic 146 | 146.1 done; remainder is Wave 5 |
+| MARSHL-CAP-320 | Marshal shall review protected and high-risk work before merge and let low-risk work use a light review or none. | ready 2026-12-29 | Wave 5 / marshal Epic 147 | Stories minted when Wave 5 remainder starts |
+| SCRIBE-CAP-53 | Scribe shall let parallel worktrees use its database, memory records and recall without conflict. | ready 2026-12-29; not met, DW-scribe-73-1-1 | Wave 5 / scribe Epic 73 | 73.1 done; remainder is Wave 5 |
+| STEWRD-CAP-224 | Steward shall run deferrable CI work after the merge and keep the done mark on the landing path. | ready 2026-12-29 | Wave 5 / steward Epic 247 | Stories minted when Wave 5 remainder starts; waits on Epic 245 |
+| STEWRD-CAP-221 | Steward shall keep planning records apart per entry and prove that parallel work lands without manual conflict repair. | ready 2026-12-29 | Wave 6 / steward Epic 244 | Stories minted when Wave 6 starts |
+
+## Wave 4 — landed and done
+
+| Step | Story | Title | Status |
+| --- | --- | --- | --- |
+| 1a | steward **246.4** | the cross-station fixture spells the conda-smithy pin once | done |
+| 1b | scribe **44.13** | the spec-not-behind-memlog test passes with full history | done |
+| 1c | doctor **98.1** | the orphan check treats oracle-map and contract as conventional folders | done |
+| 1d | marshal **87.25** | a preserve snapshot commit has a fixed date | done |
+| 1e | steward **117.61** | the interrupt test starts its timer after the handler is ready | done |
+| 1f | doctor **99.1** | the speed budget warns over five seconds and fails over ten | done |
+| 2a | doctor **94.1** | the spec-surface stamp is removed | done |
+| 2b | doctor **95.1** | bookkeeping memlog entries go to per-Story files | done |
+| 2c | scribe **73.1** | memory hub listings are derived from the records | done |
+| 3 | steward **248.1** | preflight reruns only the lanes that were not green | done; STEWRD-CAP-218 shipped |
+| 4a | herald **77.3** | deck facts are derived once per test run | done |
+| 4b | marshal **146.1** | the ticket store is read in process without its lock | done |
+| 5a | steward **245.1** | every remaining gate reads its switch from main | done |
+| 5b | steward **245.2** | an agent cannot change a protected gate switch | done; STEWRD-CAP-222 shipped |
+
+After Wave 4, the operator merged PR #120. PR #122 parked the cycle-research seed. PR #129 marked mason 56.3–56.6 done. Mason 56.1–56.6 are done.
+
+## Wave 5 step 0 — steward 211.10
+
+Eighteen tracked files under `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map/` hold a colon in the file name. Windows cannot check those names out. Story 211.10 renames them, makes `oracle_decision_path` write names Windows can hold, and adds a Windows-names check behind `pyforge.steward.gate.checkout_portability_check`. The capability id inside each file keeps its colon. Stories 211.1 to 211.9 stay unbuilt. STEWRD-CAP-217 stays `(ready 2026-12-27)`.
+
+The eighteen names:
+
+- `spec-feature-flag-governance:FTFLAG-CAP-5.yaml`
+- `spec-feature-flag-governance:FTFLAG-CAP-7.yaml`
+- `spec-foundry-capability-ledger:CAPBLT-CAP-1.yaml`
+- `spec-foundry-capability-ledger:CAPBLT-CAP-2.yaml`
+- `spec-foundry-regenerate-not-fold:REGEN-CAP-1.yaml`
+- `spec-pyforge-core:CORE-CAP-15.yaml`
+- `spec-pyforge-doctor:DOCTOR-CAP-102.yaml`
+- `spec-pyforge-doctor:DOCTOR-CAP-29.yaml`
+- `spec-pyforge-unifying-strategy:UNIFY-CAP-15.yaml`
+- `spec-pyforge-unifying-strategy:UNIFY-CAP-16.yaml`
+- `spec-pyforge-unifying-strategy:UNIFY-CAP-18.yaml`
+- `spec-pyforge-unifying-strategy:UNIFY-CAP-3.yaml`
+- `spec-pyforge-unifying-strategy:UNIFY-CAP-4.yaml`
+- `spec-pyforge-unifying-strategy:UNIFY-CAP-5.yaml`
+- `spec-pyforge-unifying-strategy:UNIFY-CAP-6.yaml`
+- `spec-pyforge-unifying-strategy:UNIFY-CAP-8.yaml`
+- `spec-python-foundry-cutover:CUTOVR-CAP-8.yaml`
+- `spec-python-foundry-cutover:CUTOVR-CAP-9.yaml`
+
+The operator approved Story 211.10 wording on 2027-01-02: "approved go ahead".
+
+### Wave 5 — big saves, after 211.10
+
+Stories of the remainder are minted when that step starts. Until Wave 5 lands, this machine still runs one full local `pr-preflight` at a time.
+
+| Epic | Capability | Depends on | Acceptance |
+| --- | --- | --- | --- |
+| steward **211.10** | STEWRD-CAP-217 / STEWRD-REQ-90 | this planning PR | Windows can check out the tree; the check refuses the next colon name. |
+| steward **242** | STEWRD-CAP-219 | Epic 241 CI merge gate | Four concurrent full preflights at --jobs 4 all pass; two platform-ci-local runs proceed at the same time. |
+| doctor **94** | DOCTOR-CAP-122 | doctor Epic 96 gate-flag reader | No spec-surface stamp or chain-currency sweep runs in detectors-ci. |
+| doctor **95** | DOCTOR-CAP-123 | doctor Epic 94 | Two branches that mint ids without contacting origin receive different ids. |
+| doctor **97** | DOCTOR-CAP-125 | doctor Epic 96 permanent flag class | The flag inventory lists a flag for every live capability. |
+| marshal **145** | MARSHL-CAP-318 | Epic 241 CI merge gate | Replaying the historical conflicts through the sync command leaves only genuine code conflicts. |
+| marshal **146** | MARSHL-CAP-319 | Epic 241 CI merge gate | Two independent Stories on one station dispatch together. |
+| marshal **147** | MARSHL-CAP-320 | marshal Epic 146 | A low-risk Story in lightweight or off mode merges without a before-merge review; a protected surface is reviewed before merge. |
+| scribe **73** | SCRIBE-CAP-53 | scribe Epic 72 | Two concurrent scribe live suites pass; scribe capture writes only the new record. |
+| steward **247** | STEWRD-CAP-224 | Epic 245 gate switches | The done mark stays on the existing landing path; a failed post-merge item opens exactly one issue. |
+
+### Wave 6 — effort closeout
+
+| Epic | Capability | Depends on | Acceptance |
+| --- | --- | --- | --- |
+| steward **244** | STEWRD-CAP-221 | Epics 242, 243, 246, 247; doctor 95 and 97; marshal 147; herald 77; scribe 73; mason 54 | At least 90% of the conflicted paths of the 35 replayed merges merge cleanly; four branches, two on one station, each mint a capability and a Story, build and merge with no manual conflict resolution and at most one full preflight each; detectors-ci passes on main after every finalize. |
+
+## How to resume
+
+1. Confirm this planning PR has merged and `origin/main` contains the Wave 4 closeout board and Story 211.10.
+2. Read this entry, the operating card, PR #99, `AGENTS.md`, `.agents/memory/MEMORY.md`, the steward initiative, Story 211.10, and `docs/foundry/capability-id-map.yaml`.
+3. Build 211.10 in its own worktree, review in a different session under budget (bx), land, and mark `done`.
+4. Ask the operator for a time to repeat the four-at-once kit. Do not start the kit before 211.10 is on main.
+5. Ask the operator to set STEWRD-CAP-222 ledger mode. Do not flip it from a session.
+6. Mint the rest of Wave 5 through `bmad-agent-po`. Do not build 211.1–211.9.
+7. Then Wave 6. Update this board in every later effort PR.
+
+Do not ship STEWRD-CAP-217 in this closeout. Do not flip a ledger `blocked` key. Leave `pyforge.marshal.gate.story_status` off. Leave Wave 4 deferred-work lows as deferred-work rows. Leave `~/.bmad-loops`. The cycle-research seed from PR #122 stays parked.
+
+## Board checkpoint after Wave 4
+
+- **Done:** Waves 0–4. PRs #120, #122 and #129. STEWRD-CAP-218 and STEWRD-CAP-222 shipped. Mason Epic 56 done.
+- **Running:** this planning PR, until it merges.
+- **Next:** build steward 211.10. Then the four-at-once kit, when the operator names a time.
+- **Blocked:** four-at-once waits on 211.10 and an operator time. CAP-222 ledger mode waits on the operator. Stories 211.1–211.9 stay unbuilt. Steward 168.6 stays `built` until the operator asks for the live harness runs.
+- **Open PRs:** this PR once it is opened.
 
 Owner `spec-pyforge-steward`. No new CAP.
