@@ -1,7 +1,8 @@
-"""Story 245.1 (STEWRD-CAP-222): remaining live gates have registry rows and switches.
+"""Story 245.1 and 245.2 (STEWRD-CAP-222): remaining live gates have registry rows and switches.
 
 Reads the live flag tree, overlays, gate registry, parked-loop checks and
-``PAUSE_*`` workflow variables.
+``PAUSE_*`` workflow variables. Story 245.2 also asserts the eleven named
+protected gates stay marked ``protected = true``.
 """
 
 from __future__ import annotations
@@ -61,6 +62,20 @@ PARKED = {
     "bmad_loop_baseline_drift_check": "pyforge.marshal.gate.bmad_loop_baseline_drift_check",
 }
 
+PROTECTED_NAMED = (
+    "flag_gate_check",
+    "ledger-regression",
+    "writer-lock",
+    "record_loss_check",
+    "secret_scans",
+    "lint-types",
+    "station_suites",
+    "marshal_verification",
+    "marshal_failed_review",
+    "marshal_red_ci",
+    "session_denials",
+)
+
 PARKED_PATHS = {
     "story-status": Path("src") / "shared" / "packages" / "pyforge-doctor",
     "loop_stall_check": Path("scripts") / "loop_stall_check.py",
@@ -102,6 +117,20 @@ def test_each_remaining_live_gate_has_one_well_formed_key() -> None:
         assert name in rows, f"remaining live gate {name} missing from the registry"
         assert rows[name]["key"] == key
         assert _KEY.fullmatch(key), f"{name}: {key!r} is not a well-formed gate key"
+
+
+def test_each_named_protected_gate_is_marked() -> None:
+    """STEWRD-CAP-222 protected: the live registry marks each named gate protected."""
+    rows = _registry()
+    missing: list[str] = []
+    for name in PROTECTED_NAMED:
+        row = rows.get(name)
+        if row is None:
+            missing.append(f"{name}: missing from the registry")
+            continue
+        if row.get("protected") is not True:
+            missing.append(f"{name}: protected is {row.get('protected')!r}")
+    assert missing == [], "named protected gates are not marked protected = true:\n" + "\n".join(missing)
 
 
 def test_the_named_keys_are_present_in_the_flag_tree() -> None:

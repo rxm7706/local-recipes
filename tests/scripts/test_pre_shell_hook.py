@@ -5000,6 +5000,33 @@ def test_245_the_reason_names_the_sanctioned_form() -> None:
     assert "hand" in reason or "by hand" in reason
 
 
+def test_245_an_operator_change_to_a_protected_gate_switch_is_accepted(fake_repo: Path) -> None:
+    """STEWRD-CAP-222 operator: the operator writes the switch by hand; Steward keeps that value."""
+    hook = _gate_repo_245(fake_repo)
+    flags = fake_repo / _FLAGS_REL
+    payload = json.loads(flags.read_text(encoding="utf-8"))
+    payload["flags"][_PROTECTED_GATE_KEY]["defaultVariant"] = "off"
+    flags.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    held = json.loads(flags.read_text(encoding="utf-8"))
+    assert held["flags"][_PROTECTED_GATE_KEY]["defaultVariant"] == "off"
+    kept = json.dumps(held, indent=2) + "\n"
+    _gate_allows(
+        dict(_claude_write(str(flags), fake_repo), tool_input={"file_path": str(flags), "content": kept}),
+        fake_repo,
+        hook,
+    )
+    undone = json.loads(kept)
+    undone["flags"][_PROTECTED_GATE_KEY]["defaultVariant"] = "on"
+    _gate_denies(
+        dict(
+            _claude_write(str(flags), fake_repo),
+            tool_input={"file_path": str(flags), "content": json.dumps(undone, indent=2) + "\n"},
+        ),
+        fake_repo,
+        hook,
+    )
+
+
 # --------------------------------------------------------------------------
 # Story 245.1 B2: the session-denials hook reads its switch from origin/main
 # and skips when that switch is off. Operator patch only.
