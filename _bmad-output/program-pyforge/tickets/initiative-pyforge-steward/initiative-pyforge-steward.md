@@ -731,7 +731,7 @@ pyforge-steward, converted from its v6 planning folder.
 - Where a workbench release Run Story's Description or Verify has changed since commit e39dc15a, no session shall dispatch it before a new approval (ruling 123).
 - Epic 241 closes on Stories 241.1 to 241.4. Epic 242 waits only for the CI merge gate.
 - Wave 4 starts with the small fixes, then doctor 94.1, doctor 95.1 and scribe 73.1.
-- Story 248.1 reruns only the lanes that were not green, after those conflict Stories.
+- Story 248.1 reruns only the lanes that were not green after a red run on an unchanged tree WHILE `pyforge.steward.lane_cache_producers` is off, the shipped default, and WHILE that flag is on it also reruns each green producer a rerunning selected lane depends on, after those conflict Stories.
 - Herald Story 77.3 and marshal Story 146.1 follow Story 248.1. Epic 245 follows them.
 - Wave 4 step 5 is Epic 245, after herald Story 77.3 and marshal Story 146.1.
 
@@ -978,3 +978,4 @@ pyforge-steward, converted from its v6 planning folder.
 - Decision: 2026-12-31 — operator ruling: Wave 4 starts with the small fixes, then the three conflict Stories, then 245. Story 248.1 is the smaller rerun rule. The Constraints lines follow. The memlog holds the decision.
 - Decision: 2026-12-31 — the Wave 4 order replaced the earlier ruling that Story 248.1 is the first step of Wave 4. Epic 245 is Wave 4 step 5.
 - Decision: 2027-01-01 — operator selected option flag_off: "B: add pyforge.steward.lane_cache producer-refresh flag, shipped default off. Same default speed as the ticket; turn it on when you want producers rerun. Needs flags, contract docs, and a PO amend for the on path." STEWRD-CAP-218 companion Success names Story 248.1 and pyforge.steward.lane_cache_producers, shipped default off. The capability line stays. The memlog holds the decision.
+- Decision: 2027-01-02, the ticket's Constraints line for Story 248.1 follows STEWRD-CAP-218 companion Success. STEWRD-CAP-218's capability line stays.

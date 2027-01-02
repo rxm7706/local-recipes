@@ -742,6 +742,8 @@ pyforge-marshal, converted from its v6 planning folder.
 - Epics 145 and 146 wait on steward Epic 241 only for the CI merge gate.
 - WHILE `pyforge.marshal.parallel_dispatch` is on, WHEN a caller reads the ticket store, the call shall take no exclusive lock.
 - Story 146.1 shall not edit `_bmad/method/scripts/tickets.py`.
+- WHILE `pyforge.marshal.parallel_dispatch` is off, WHEN a `live_tree` test judges CORE-CAP-17's Success, `program_status` and `status` for each of the nine initiatives shall run the script through the process seam and exit 0.
+- WHILE `pyforge.marshal.parallel_dispatch` is on, WHEN a `live_tree` test judges CORE-CAP-17's Success, `program_status` and `status` for each of the nine initiatives shall succeed in process, return the same JSON object the script prints, and take no exclusive lock.
 
 ## Boundaries
 
@@ -864,3 +866,4 @@ pyforge-marshal, converted from its v6 planning folder.
 - Decision: 2026-12-31 — Wave 4 step 4b is marshal Story 146.1. A read-only ticket-store call takes no exclusive lock. tickets.py is not edited. The Constraints lines follow. The memlog holds the decision.
 - Decision: 2027-01-01 — by the lead's reading, CORE-CAP-17, MARSHL-REQ-264, the ticket-store Constraints line and MARSHL-CAP-319's companion are amended so that marshal Story 146.1 can land. While the flag is off, read-only calls keep the process seam and the exclusive lock. The memlog holds the decisions.
 - Source conflict: 2027-01-01 — the PRD's FR-264 still says the module runs `tickets.py` for `status`, `next`, `find` and `trace`, with no flag. MARSHL-REQ-264 and CORE-CAP-17 now allow an in-process read while `pyforge.marshal.parallel_dispatch` is on. The PRD is a source and is not edited here.
+- Decision: 2027-01-02, the ticket's Constraints carry CORE-CAP-17's live_tree Success split. CORE-CAP-17's line stays.
