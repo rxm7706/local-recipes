@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: mason
-source_fingerprint: 0f0457ce531b4e04
-story_count: 164
+source_fingerprint: 3045f30f599304bb
+story_count: 165
 test_file_count: 51
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-mason`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 164
+- **Stories parsed:** 165
 - **Epics parsed:** 56
 - **Test files inventoried:** 51 under `src/shared/packages/pyforge-mason/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `0f0457ce531b4e04`
+- **Source fingerprint:** `3045f30f599304bb`
 
 ## Risk Assessment
 
@@ -318,6 +318,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 56.2 | recipes for the studio modules and sample data | none observed |
 | 56.3 | the BMAD workflow publishes to a channel | none observed |
 | 56.4 | one page sets up, installs and tests BMAD from the packages | none observed |
+| 56.5 | a new and an existing repository know what to configure for BMAD | none observed |
 
 ## Quality Gates
 

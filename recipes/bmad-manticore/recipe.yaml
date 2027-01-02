@@ -13,7 +13,7 @@ source:
   sha256: f96ed20a13cc9d21a89685af125e8661b95551dbd2c2bd7a3cf9feff0a9543ca
 
 build:
-  number: 1
+  number: 2
   noarch: generic
   python:
     # The scripts are data here: a compiled copy would land in the user's skill folders.
@@ -68,7 +68,8 @@ about:
 
         pixi run bmad-manticore-install -t claude-code,universal
 
-    Then ask your coding agent to run `bmad setup`.
+    Then ask your coding agent to run `bmad setup`, and after it `mc-setup`, which
+    configures the studio.
 
 extra:
   recipe-maintainers:

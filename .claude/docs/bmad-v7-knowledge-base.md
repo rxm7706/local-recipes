@@ -11,6 +11,7 @@ This is a dated snapshot. It is not revised in place: section 13 says how a late
 Read section 14 with the body: an addendum of 2026-12-06 that corrects or updates sections 2.2, 2.3, 7.4, 8.1,
 8.2, 8.4, 9, 10 and 11.
 Section 18 (2027-01-01) is the conda route: BMAD v7.3 in any project with pixi alone, and how to test it.
+Section 19 (2027-01-01) is the configuration of a repository, new or existing: what was run, and which lines above it corrects.
 
 ## 0. Sources, coverage and corrections to the brief
 
@@ -1447,3 +1448,37 @@ It serves other projects. This repository's own BMAD still moves only through `p
 ### 18.4 How an install is tested
 
 `recipes/bmad-method/test_skills.mjs` takes a finished project: each skill is the same in `.agents/skills` and `.claude/skills`, `bmad setup` runs with its default answers, and each skill's start script runs from both folders. It also looks for a skill that a record lists and the install did not bring, for a file that a `SKILL.md` names and its folder lacks, and for a skill with no start. Those three fail the test for a skill at a fixed release, and are a note for one from a default branch. `bmad-method status` runs last and fails on a missing module record in both cases. `recipes/bmad-suite/documented_install.py` runs the documented commands and compares the result with upstream's route. No agent runs, so a skill's conversation is not tested.
+
+## 19. Addendum of 2027-01-01: how a repository is configured
+
+The body above is not rewritten. It tells how this repository moved to v7. This addendum is for any other repository, after the install of section 18. The steps and the settings are on three pages, and are not repeated here:
+
+- `docs/how-to/set-up-bmad-in-a-new-repository.md`: from the install to a loop that builds tickets.
+- `docs/how-to/add-bmad-to-an-existing-repository.md`: the same with code, tests, a pipeline and rules in place, and from BMad v6.
+- `docs/reference/bmad-repository-configuration.md`: each file and setting, and what goes wrong. It carries the head of a knowledge guide, so a copy in `_bmad/custom/knowledge/` of any repository is found by the `bmad` skill.
+
+### 19.1 What was read, and what was run
+
+Read on 2027-01-01, at the default branches of that day: the documents and the code of BMAD-METHOD, its installer, `bmad-loop` (commit `1bb0c431b`), Test Architect 5.0.0, eval-quality 10.3.0, Skill Forge and Manticore. Run that day on linux-64, in trial repositories and without a coding agent: a new repository, one with code and rules of its own, a second person's clone, a linked worktree, and a project of BMad 6.12.4 that moved to 7.3.0.
+
+### 19.2 What the runs settled
+
+- **`bmad setup` deletes files of yours in `_bmad/scripts/` and `_bmad/method/scripts/`** when it renews the scripts. Team files go in `_bmad/custom/`.
+- **The loop and the default builder share no settings.** `bmad-loop` drives `bmad-build-auto`. With `review = "high"` and `verify_commands` in the file of `bmad-agent-dev`, `bmad-build-auto` still resolves `quick` and no commands.
+- **A misspelled key or table in `.bmad-loop/policy.toml` is ignored,** and `bmad-loop validate` exits 0. A wrong value is refused.
+- **A policy needs only what differs from the defaults,** and `bmad-loop init` leaves an existing one alone.
+- **The loop's hooks can be personal.** A copy of the loop's own profile in `.bmad-loop/profiles/claude.toml`, with `config_path` at `.claude/settings.local.json`, keeps them out of the shared settings. Without it, `init` in a second clone changes the tracked file, and leaves the `StopFailure` hook at the first person's path while `validate` passes.
+- **A clone has the skills and not the newest loop program.** That program is in `.pixi/`, so `bmad-loop-install` runs once for each clone.
+- **An environment that holds Node.js 20 gives Test Architect 4.11.0** in place of 5.0.0, without an error. BMAD gets an environment of its own in an existing repository.
+- **The skills need `uv` on the path of the agent's shell, and the build and review skills need a network.** Those start with `uv run --no-cache`; offline they stop, because they cannot fetch `jinja2`.
+- **The `bmad` skill reads team guides.** `knowledge.py --search` puts a file of `_bmad/custom/knowledge/` beside the modules' own help.
+
+### 19.3 Lines above that no longer hold
+
+- Sections that name `spec_lint.py`: v7.3.0 ships none. This repository's own linter is Doctor's.
+- Sections 8 and 10, marshal's range `<0.13` for `bmad-loop`: it is `<0.14`.
+- Section 2.2 and every line that calls a v6 installer: section 18 holds.
+
+### 19.4 Not run
+
+A conversation with an agent, a build, a run of the loop, and a verdict of Test Architect. What the pages say of these comes from the skills and the documents. Upstream differs with itself in places; the reference page follows the skill or the code.

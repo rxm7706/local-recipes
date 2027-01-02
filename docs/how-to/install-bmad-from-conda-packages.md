@@ -18,6 +18,8 @@ Use the BMAD conda packages to put BMAD Method v7.3 into any project on Linux, m
 - You want one project with every BMAD module, official and optional.
 - You changed a BMAD recipe and want to test it as a user would.
 
+This page ends with a tested install. What to configure after it is on [Set up BMAD in a new repository](set-up-bmad-in-a-new-repository.md) and [Add BMAD to an existing repository](add-bmad-to-an-existing-repository.md). In a repository with code, open the second one first: BMAD gets an environment of its own there.
+
 Do not use it on this repository. BMAD in here moves only through `pyforge steward upgrade bmad-core`; see [Upgrade BMAD core](upgrade-bmad-core.md).
 
 > [!NOTE]
@@ -95,7 +97,7 @@ Without the SelfExplainML channel, Manticore installs from its repository at a r
 pixi run bmad-method install -m "bmad-code-org/bmad-manticore/skills#v4.0.0" -t claude-code,universal -y --no-telemetry
 ```
 
-Then ask your coding agent to run `bmad setup`.
+Then start your coding agent through pixi, for example with `pixi run claude`, and tell it `/bmad setup`. Through pixi it finds `uv`, which each skill starts with. Two modules need one step more: `/skf-init-forge` for Skill Forge, and `mc-setup` for Manticore.
 
 ### 4. Test the programs
 
@@ -162,6 +164,9 @@ pixi run bmad-loop run --dry-run
 
 It reports `3 ready of 5 tickets`.
 
+> [!NOTE]
+> This is for a trial. `bmad-loop init` writes paths of this machine into `.claude/settings.json`, and git ignores the policy that you changed. For a project that other people clone, use [step 8 of the new-repository page](set-up-bmad-in-a-new-repository.md#8-add-the-loop).
+
 ### 7. Update
 
 Update the packages, then run the same install commands again. Keep `--pinned` if you installed with it.
@@ -191,7 +196,7 @@ pixi run bmad-blender-cinematographer-install -t claude-code,universal --no-tele
 
 ## Test the packages themselves
 
-One script runs the install, the official updates and the program and skill tests of this page. Given a channel that holds all ten packages, it runs the loop test as well. It needs Python, Node.js and uv as well, and a folder that does not exist yet. From the root of this repository:
+One script runs the install, the official updates and the program and skill tests of this page. Given a channel that holds all ten packages, it also runs the loop test, with the settings of the new-repository page. It needs Python, Node.js and uv as well, and a folder that does not exist yet. From the root of this repository:
 
 ```bash
 python3 recipes/bmad-suite/documented_install.py ../bmad-install-test
@@ -203,7 +208,7 @@ On Windows, use `python`. The script reads the official commands from the descri
 |---|---|
 | `pixi` | The documented install and update commands work in order |
 | `pinned` | With `--pinned`, each skill comes from a release tag and passes the skill test, and the loop runs its packaged release |
-| `everything` | All ten packages work in one project, and the loop plans the sample tickets |
+| `everything` | All ten packages work in one project, the settings of the new-repository page pass their checks, and the loop plans the sample tickets |
 | `upstream` | Upstream's own route gives the same skills and the same loop program |
 
 As shown, it tests the packages that conda-forge serves now, and leaves out `everything`. With `--channel` and the address of a channel, it takes your own builds in front of conda-forge and makes all four.

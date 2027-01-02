@@ -193,4 +193,8 @@ exempt = [
     "src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py",
     "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/refresh.py",
     "scripts/promote_sprint_status.py",
+    # The set-up pages for other repositories (mason Story 56.5). The bmad-loop program runs bmad-build-auto by that
+    # name, and its settings file carries the name too.
+    "docs/how-to/set-up-bmad-in-a-new-repository.md",
+    "docs/reference/bmad-repository-configuration.md",
 ]

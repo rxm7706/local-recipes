@@ -59,6 +59,9 @@ The recipe, pixi, CI and troubleshooting pages, plus the concurrent-activity che
 | [`how-to/pixi-tasks.md`](how-to/pixi-tasks.md) | How-to | Generated list of every pixi task and the environments that run it |
 | [`how-to/github-actions-recipe-ci.md`](how-to/github-actions-recipe-ci.md) | How-to | On-demand recipe CI workflows and the repo workflow inventory |
 | [`how-to/install-bmad-from-conda-packages.md`](how-to/install-bmad-from-conda-packages.md) | How-to | Setting up, installing, updating and testing BMAD v7.3 from the ten conda packages in any project |
+| [`how-to/set-up-bmad-in-a-new-repository.md`](how-to/set-up-bmad-in-a-new-repository.md) | How-to | Configuring a new repository after the install: rules, tickets, builds, Test Architect and the loop |
+| [`how-to/add-bmad-to-an-existing-repository.md`](how-to/add-bmad-to-an-existing-repository.md) | How-to | Adding BMAD v7.3 to a repository with code, tests and a pipeline, or moving it from BMad v6 |
+| [`reference/bmad-repository-configuration.md`](reference/bmad-repository-configuration.md) | Reference | Each file and setting of BMAD v7.3 in a repository, what to commit, and what goes wrong; also a guide for the `bmad` skill of any repository |
 | [`how-to/detect-concurrent-agent-activity.md`](how-to/detect-concurrent-agent-activity.md) | How-to | Telling whether another agent or session is already working on the files you're about to touch |
 
 ## Operator and Framework guides (2026-09-19)
@@ -192,6 +195,7 @@ marketplace mounted from `docs/foundry/marketplace/`) only with `pyforge.steward
 | Page | Owner | Kind |
 |---|---|---|
 | [`how-to/README.md`](how-to/README.md) | fleet | pointer |
+| [`how-to/add-bmad-to-an-existing-repository.md`](how-to/add-bmad-to-an-existing-repository.md) | mason | authored |
 | [`how-to/adopt-the-operating-model-with-marshal-seed.md`](how-to/adopt-the-operating-model-with-marshal-seed.md) | marshal | authored |
 | [`how-to/ai-engine-operations.md`](how-to/ai-engine-operations.md) | fleet | authored |
 | [`how-to/air-gapped-mirror-setup.md`](how-to/air-gapped-mirror-setup.md) | fleet | authored |
@@ -237,6 +241,7 @@ marketplace mounted from `docs/foundry/marketplace/`) only with `pyforge.steward
 | [`how-to/run-herald-live-backend-locally.md`](how-to/run-herald-live-backend-locally.md) | herald | authored |
 | [`how-to/scan-for-compliance-with-warden.md`](how-to/scan-for-compliance-with-warden.md) | warden | authored |
 | [`how-to/schedule-the-scribe-nightly-compile.md`](how-to/schedule-the-scribe-nightly-compile.md) | scribe | authored |
+| [`how-to/set-up-bmad-in-a-new-repository.md`](how-to/set-up-bmad-in-a-new-repository.md) | mason | authored |
 | [`how-to/set-up-macos-windows-or-linux.md`](how-to/set-up-macos-windows-or-linux.md) | steward | authored |
 | [`how-to/station-cli-operations.md`](how-to/station-cli-operations.md) | fleet | authored |
 | [`how-to/track-upstream-todos.md`](how-to/track-upstream-todos.md) | steward | authored |
@@ -260,6 +265,7 @@ marketplace mounted from `docs/foundry/marketplace/`) only with `pyforge.steward
 | [`reference/agents-md-on-trigger.md`](reference/agents-md-on-trigger.md) | scribe | authored |
 | [`reference/antigravity-developer-startup.md`](reference/antigravity-developer-startup.md) | fleet | pointer |
 | [`reference/bmad-estate-llms-full.md`](reference/bmad-estate-llms-full.md) | scribe | generated |
+| [`reference/bmad-repository-configuration.md`](reference/bmad-repository-configuration.md) | mason | authored |
 | [`reference/bmad-v7-agent-card.md`](reference/bmad-v7-agent-card.md) | scribe | authored |
 | [`reference/bmad-v7-field-guides.md`](reference/bmad-v7-field-guides.md) | scribe | authored |
 | [`reference/cfe-upstream-agent-card.md`](reference/cfe-upstream-agent-card.md) | scribe | authored |

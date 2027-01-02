@@ -49,6 +49,8 @@ Read versions from `docs/reference/bmad-estate-llms-full.md`, never from memory.
 | Change how a skill behaves | `bmad-customize`. It writes sparse files under `_bmad/custom/` |
 | Add or remove a module | Ask `bmad`. An upgrade of the estate goes through steward |
 | Put BMAD into another project with pixi, or test such an install | [Install BMAD from conda packages](../how-to/install-bmad-from-conda-packages.md) |
+| Configure another repository for BMAD: new, or with code or BMad v6 in it | [Set up BMAD in a new repository](../how-to/set-up-bmad-in-a-new-repository.md), [Add BMAD to an existing repository](../how-to/add-bmad-to-an-existing-repository.md) |
+| Know what a file or a setting of BMAD does, whether to commit it, or why the loop stops | [BMAD repository configuration](bmad-repository-configuration.md) |
 
 ## Rules that hold in v7
 
@@ -87,5 +89,5 @@ Move BMAD only through `pyforge steward upgrade bmad-core`. Never unpinned `npx 
 
 - Field guides: `docs/reference/bmad-v7-field-guides.md`
 - Snapshot addendum of 2026-12-23: `.claude/docs/bmad-v7-knowledge-base.md` section 17
-- Snapshot addendum of 2027-01-01, the conda route: the same file, section 18
+- Snapshot addenda of 2027-01-01: the same file, section 18 for the conda route and section 19 for the configuration of a repository
 - Boot how-to: `docs/how-to/configure-your-coding-agent.md`

@@ -2195,3 +2195,22 @@ So: a how-to page holds the setup, the install, the update and the tests for the
 section on the conda route, and the agent card points to the page.
 
 Owner `spec-pyforge-mason` (MASON-CAP-18; Epic 56, Story 56.4).
+
+## 2027-01-01 — A new and an existing repository know what to configure for BMAD
+
+The operator asked on 2027-01-01 whether the how-to and the knowledge pack also say how to set up the repository itself: "there is
+more than just install right -- we have to setup the repo with some configuration too right.. to use bmad-loop tickets.py connect
+the workflow to use tea etc right". They did not. The operator then said: "the knowledge pack and documentation is probably the
+most important part -- because that what agents / humans will need and use", and "we want to be comprehesnive on what a new repo and
+and brownfield repo needs should use".
+
+What was read and run that day: the install page ends at "ask your coding agent to run `bmad setup`". Trial projects showed what
+comes after it. The loop reads settings that the default builder does not, and the other way round. Its hooks hold one machine's path
+in a file that teams commit. A misspelled key in its policy passes its own check in silence. In an environment that holds Node.js 20,
+Test Architect arrives one major version too old. None of that is on a page.
+
+So: one how-to for a new repository and one for an existing repository, which covers BMad v6 as well. One reference page names each
+file and each setting, who writes it, and what to commit. That page is also a knowledge file that the `bmad` skill of any
+repository can read. The documented-install test takes its settings from the how-to, so that the page and the test cannot differ.
+
+Owner `spec-pyforge-mason` (MASON-CAP-18; Epic 56, Story 56.5).

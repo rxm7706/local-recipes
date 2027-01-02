@@ -41,3 +41,14 @@ covers = ["MASON-CAP-18"]
 after = [3]
 hitl = false
 risk = "low"
+
+[[entry]]
+id = 5
+type = "story"
+title = "a new and an existing repository know what to configure for BMAD"
+description = "Two how-to pages take a new and an existing repository from the install to planned, built and tested work, and one reference page names each file and setting. The reference is also a knowledge file for the bmad skill of any repository."
+verify = "the documented-install test takes the settings of the new-repository page, and bmad-loop validate finds nothing wrong with them but a missing coding agent"
+covers = ["MASON-CAP-18"]
+after = [4]
+hitl = false
+risk = "low"
