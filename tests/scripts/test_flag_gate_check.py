@@ -2844,11 +2844,17 @@ _LOADERS = frozenset(
 )
 
 
+#: The origin/main skip consult (Story 245.1). ``pyforge.core`` is not a station, and the gate
+#: runs in ``pyforge-guild``, so this one static import is allowed. Station packages stay forbidden.
+_CORE_GATE_READER = "pyforge.core.gate_flags"
+
+
 def test_the_gate_names_one_station_module_the_store_adapter_loaded_dynamically_and_imports_no_other():
     """The gate lives outside every station (Charter section 6) and names exactly one station module, Doctor's store
     adapter (``STORE_ADAPTER``, doctor Story 83.6), which it loads at run time and never by an import statement. No
     other station module is imported, statically or dynamically: a loader called with an argument that is not a
-    string constant of the module cannot be shown to load the adapter, so it fails too. It never reads the second
+    string constant of the module cannot be shown to load the adapter, so it fails too. The skip consult may import
+    ``pyforge.core.gate_flags`` (Story 245.1); every other ``pyforge`` import still fails. It never reads the second
     tree."""
     source = GATE.read_text(encoding="utf-8")
     tree = ast.parse(source)
@@ -2898,7 +2904,12 @@ def test_the_gate_names_one_station_module_the_store_adapter_loaded_dynamically_
     }
 
     assert flag_gate_check.STORE_ADAPTER == "pyforge.doctor.sources.store"
-    assert not [m for m in imported if m == "pyforge" or m.startswith("pyforge.")]
+    assert _CORE_GATE_READER in imported
+    assert not [
+        m
+        for m in imported
+        if (m == "pyforge" or m.startswith("pyforge.")) and m != _CORE_GATE_READER
+    ]
     assert loaded and set(loaded) == {flag_gate_check.STORE_ADAPTER}, loaded
     assert named == {flag_gate_check.STORE_ADAPTER}
     assert (
