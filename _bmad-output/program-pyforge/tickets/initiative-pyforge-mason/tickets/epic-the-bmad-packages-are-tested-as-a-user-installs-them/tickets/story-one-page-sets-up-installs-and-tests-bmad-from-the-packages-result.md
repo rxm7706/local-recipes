@@ -31,7 +31,7 @@ MASON-CAP-18. Minted 2027-01-01 on the operator's ask of that date (the mason Dr
 
 ## Measured
 
-- **The skill test notices a broken install.** An install of the official set, Skill Forge, Manticore and Animotion passed. Then one
+- **The skill test notices a broken install.** An install of the official set with `--pinned`, Skill Forge, Manticore and Animotion passed. Then one
   thing at a time was taken out: the skill `bmad-brainstorming`, a reference file of `bmad-facilitate`, the start script's name in
   `bmad-party-mode`, the record `bmod-tea`, and `scripts/resolve_party.py` of `bmad-party-mode`. The test fails each time and names
   the skill. The test on main before this Story passed the first three, which were tried on it.
@@ -61,3 +61,7 @@ Review 1, 2027-01-01, an independent agent that did not build this: SEND BACK, t
 | The page lacked the how-to shape of the style guide | low | it has it |
 | The recipe's test takes the newest of the three other packages | low | kept, and said in the recipe: a release that breaks the documented install has to show |
 | Skill Forge's notes named 14.6.6 as upstream's newest | low | corrected |
+
+Review 2, 2027-01-01, the same agent, at `bbe040d31`: PASS. All 14 are closed. Its seven new findings are low: six points of the
+page and the record are reworded. The seventh is the header of `test_skills.mjs`, which does not say that `bmad-method status` fails
+on a missing record for any skill. The page says it; the header waits for the next build, so that the file equals the feedstock's.

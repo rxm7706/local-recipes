@@ -14,7 +14,7 @@ Use the BMAD conda packages to put BMAD Method v7.3 into any project on Linux, m
 ## When to Use This
 
 - You want BMAD in a project without installing Node.js, npm or uv yourself.
-- You want the versions of BMAD's programs in a lock file.
+- You want the versions of BMAD's programs in a lock file. For the `bmad-loop` program that holds with `--pinned`; the newest one is a source copy beside the package.
 - You want one project with every BMAD module, official and optional.
 - You changed a BMAD recipe and want to test it as a user would.
 
@@ -89,7 +89,7 @@ pixi run bmad-holodeck-simulator-install -t claude-code,universal --no-telemetry
 pixi run bmad-blender-cinematographer-install -t claude-code,universal --no-telemetry
 ```
 
-Without the SelfExplainML channel, Manticore installs from its repository at a release tag. Any module that has no package does the same:
+Without the SelfExplainML channel, Manticore installs from its repository at a release tag. Any module that has no package does the same, at a full commit where it has no release:
 
 ```bash
 pixi run bmad-method install -m "bmad-code-org/bmad-manticore/skills#v4.0.0" -t claude-code,universal -y --no-telemetry
@@ -128,9 +128,9 @@ pixi run node "$RECIPES/bmad-method/test_skills.mjs"
 
 `EXPECTED_SKILLS` holds the start of a name and the least number of skills that begin with it. `SKILL_SCRIPT` names a script of each skill that has no start of its own. Leave out the entries of packages that you did not add, and keep those of the ones you did.
 
-The test fails when a skill is not the same in both folders, when `bmad setup` fails, or when a start script fails. For a skill at a fixed release it also fails when:
+The test fails when a skill is not the same in both folders, when `bmad setup` or `bmad-method status` fails, or when a start script fails. The status check looks at the module records too, so a missing record fails it for any skill. For a skill at a fixed release it also fails when:
 
-- its module's record lists it and it is not there, or the record itself is not there
+- its module's record lists it and it is not there
 - a file that its `SKILL.md` names under `references/` or `scripts/` is not there
 - it names no start script and nothing explains why
 
@@ -145,7 +145,7 @@ pixi run bmad-sample-data copy sample-initiatives/initiative-clean-field-ops
 pixi run bmad-loop init
 ```
 
-Put this at the end of `_bmad/custom/config.user.toml`:
+Add this to `_bmad/custom/config.user.toml`. If the file has a `[core]` table already, put the line in there:
 
 ```toml
 [core]
@@ -171,7 +171,7 @@ pixi update bmad-method bmad-loop bmad-eval-quality bmad-method-test-architectur
 pixi run bmad-install-all -t claude-code,universal --no-telemetry
 ```
 
-For the optional packages, name the ones you have:
+For the optional packages, name the ones you have. For a module without a package, run its install command with the newer tag or commit.
 
 ```bash
 pixi update bmad-module-skill-forge bmad-manticore bmad-animotion
@@ -185,13 +185,13 @@ pixi run bmad-blender-cinematographer-install -t claude-code,universal --no-tele
 
 ## What You Get
 
-- `.agents/skills` with 79 skills when all ten packages are in, and the same skills for Claude Code.
+- `.agents/skills` with 79 skills when all ten packages are in at their newest, 78 with `--pinned`, and the same skills for Claude Code.
 - `skills-lock.json`, which records where each skill came from. Commit it with `pixi.toml` and `pixi.lock`.
 - The `bmad-loop`, `tea-*` and `eval-quality` programs in the project's environment.
 
 ## Test the packages themselves
 
-One script runs the install, the official updates and the tests of this page. It needs Python, Node.js and uv as well, and a folder that does not exist yet. From the root of this repository:
+One script runs the install, the official updates and the program and skill tests of this page. Given a channel that holds all ten packages, it runs the loop test as well. It needs Python, Node.js and uv as well, and a folder that does not exist yet. From the root of this repository:
 
 ```bash
 python3 recipes/bmad-suite/documented_install.py ../bmad-install-test
@@ -206,7 +206,7 @@ On Windows, use `python`. The script reads the official commands from the descri
 | `everything` | All ten packages work in one project, and the loop plans the sample tickets |
 | `upstream` | Upstream's own route gives the same skills and the same loop program |
 
-Without `--channel` it tests the packages that conda-forge serves now, and leaves out `everything`. `--channel` takes a channel with your own builds in front of conda-forge.
+As shown, it tests the packages that conda-forge serves now, and leaves out `everything`. With `--channel` and the address of a channel, it takes your own builds in front of conda-forge and makes all four.
 
 The workflow `bmad-recipes.yml` builds the recipes and runs this script with `--channel` on the five platforms, for each pull request that touches them. It can also publish the packages to a channel; see [GitHub Actions recipe CI](github-actions-recipe-ci.md).
 
