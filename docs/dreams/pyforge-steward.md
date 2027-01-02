@@ -14362,6 +14362,8 @@ The operator approved Story 211.10 wording on 2027-01-02: "approved go ahead".
 
 Story 211.10 landed in PR #131 as `b9a32e176`. Independent re-review of `9996c6eec` was CLEAR. `tickets.py mark` set 211.10 `done`. Windows job `full-checkout-proof` wrote every tracked path. STEWRD-CAP-217 stays `(ready 2026-12-27)`. Stories 211.1 to 211.9 stay unbuilt. After 211.10, the operator named this machine's serial order: STEWRD-CAP-222 ledger mode, then steward 168.6, then the four-at-once kit. The operator named STEWRD-CAP-222 mode `rebuild`.
 
+STEWRD-CAP-222 ledger mode is `rebuild` with `state: planned`. The operator named that mode on 2027-01-02, after Stories 245.1 and 245.2 were `done` and the capability read `(shipped 2027-01-02)`. `pending_on` and the stale never-built note left the row. Rule 10 of `modes.md` names `rebuild` and `state: planned`.
+
 ### Wave 5 — big saves, after 211.10
 
 Stories of the remainder are minted when that step starts. Until Wave 5 lands, this machine still runs one full local `pr-preflight` at a time.
@@ -14389,7 +14391,7 @@ Stories of the remainder are minted when that step starts. Until Wave 5 lands, t
 
 1. Confirm `origin/main` contains Story 211.10 as `done` after PR #131.
 2. Read this entry, the operating card, PR #99, `AGENTS.md`, `.agents/memory/MEMORY.md`, the steward initiative, Story 211.10, and `docs/foundry/capability-id-map.yaml`.
-3. Write STEWRD-CAP-222 ledger mode `rebuild` with `state: planned`. The operator named that mode on 2027-01-02.
+3. Confirm STEWRD-CAP-222 ledger mode is `rebuild` with `state: planned`.
 4. Ask the operator for each steward 168.6 live harness run, one harness at a time.
 5. Then run the four-at-once kit on this machine.
 6. Mint the rest of Wave 5 through `bmad-agent-po`. Do not build 211.1–211.9.
@@ -14399,10 +14401,10 @@ Do not ship STEWRD-CAP-217 in this closeout. Do not flip a ledger `blocked` key.
 
 ## Board checkpoint after Wave 4
 
-- **Done:** Waves 0–4. Planning PR #130. Steward 211.10 landing PR #131. Steward 211.10 done. STEWRD-CAP-218 and STEWRD-CAP-222 shipped. Mason Epic 56 done.
-- **Running:** this done-mark, until it merges.
-- **Next:** STEWRD-CAP-222 ledger mode `rebuild`, then steward 168.6 live harness asks, then the four-at-once kit.
+- **Done:** Waves 0–4. Planning PR #130. Steward 211.10 landing PR #131. Steward 211.10 done. STEWRD-CAP-218 and STEWRD-CAP-222 shipped. Mason Epic 56 done. STEWRD-CAP-222 ledger mode `rebuild`.
+- **Running:** none.
+- **Next:** steward 168.6 live harness asks, one harness at a time, then the four-at-once kit.
 - **Blocked:** four-at-once waits on a quiet machine after 168.6. Stories 211.1–211.9 stay unbuilt. STEWRD-CAP-217 stays `(ready 2026-12-27)`. Steward 168.6 stays `built` until the operator asks for the live harness runs.
-- **Open PRs:** this done-mark once it is opened.
+- **Open PRs:** this ledger-mode pull request once it is opened.
 
 Owner `spec-pyforge-steward`. No new CAP.
