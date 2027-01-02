@@ -14158,9 +14158,9 @@ This entry replaces the Wave 3 closeout board as the live resume board. A new se
 | 4b | marshal **146.1** | step 3 | A detector run at `--jobs 4` shows no ticket-store timeout. |
 | 5 | steward Epic **245** | step 4 | Every gate sits behind an on-or-off switch. The session-hook patch is prepared and the operator is asked. |
 
-- **Done:** Waves 0–3. Story 117.59. PR #100. Wave 4 step 1: steward 246.4, scribe 44.13, doctor 98.1, marshal 87.25, steward 117.61, doctor 99.1. Doctor 94.1. Doctor 95.1 landing PR #106. Doctor 95.1. Scribe 73.1 landing PR #108. Scribe 73.1. Steward 248.1 landing PR #112. Steward 248.1. STEWRD-CAP-218 shipped in PR #113. Planning PR #114. Herald 77.3 landing PR #115. Herald 77.3 after this PR.
-- **Running:** this PR. Marshal 146.1 send-back 1 after its first review did not clear.
-- **Next:** finish marshal 146.1: re-review, land, mark `done`. Then Epic 245.
+- **Done:** Waves 0–3. Story 117.59. PR #100. Wave 4 step 1: steward 246.4, scribe 44.13, doctor 98.1, marshal 87.25, steward 117.61, doctor 99.1. Doctor 94.1. Doctor 95.1 landing PR #106. Doctor 95.1. Scribe 73.1 landing PR #108. Scribe 73.1. Steward 248.1 landing PR #112. Steward 248.1. STEWRD-CAP-218 shipped in PR #113. Planning PR #114. Herald 77.3 landing PR #115. Herald 77.3. Marshal 146.1 landing PR #117. Marshal 146.1 after this PR.
+- **Running:** this PR.
+- **Next:** Epic 245.
 - **Blocked:** Epic 245 Stories wait on step 5. The four-at-once repeat waits on an operator time. Wave 5 step 0 is steward 211.10 after Wave 4, including Epic 245. Stories 211.1 to 211.9 stay unbuilt.
 - **Open PRs:** this PR once it is opened.
 
@@ -14224,5 +14224,18 @@ WHILE `pyforge.herald.gate.roadmap` is on, a test run derives each live deck's f
 Marshal Story 146.1 is still open. Its first independent review did not clear concurrent lock-free reads. Review budget (bx) still binds: one re-review of the send-back.
 
 The live Wave 4 board above now names marshal 146.1 as the remaining step 4 Story.
+
+Owner `spec-pyforge-steward`. No new CAP.
+
+
+## 2027-01-01 — Wave 4 step 4b done: marshal 146.1
+
+Marshal Story 146.1 landed in PR #117. This entry marks that Story done. `tickets.py mark` set 146.1 `done`. The nine leftover lows of its re-review are `DW-marshal-146-1-1` through `DW-marshal-146-1-9`. MARSHL-CAP-319 stays ready with the unmet Epic 146 remainder: `(ready 2026-12-29; not met: two independent Stories on one station do not yet dispatch together under a fleet-wide cap of 4, and a Story merged moments ago still reads the primary checkout, DW-marshal-146-1-10)`.
+
+WHILE `pyforge.marshal.parallel_dispatch` is on, a read-only ticket-store call runs in process and takes no exclusive lock. WHILE the flag is off, the exclusive lock is still taken. `tickets.py` is not edited.
+
+The rest of Epic 146 stays for Wave 5.
+
+The live Wave 4 board above now names Epic 245 as next.
 
 Owner `spec-pyforge-steward`. No new CAP.
