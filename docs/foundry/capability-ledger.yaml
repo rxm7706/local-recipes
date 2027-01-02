@@ -7589,9 +7589,8 @@ capabilities:
     station: pyforge-steward
     heading: Steward shall put every gate behind one on-or-off switch read from the tip of main
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-    mode: pending
-    pending_on: "parallel-work Q1"
-    note: never built; steward Epic 245 carries it with no Story yet, so rule 7 names no mode
+    mode: rebuild
+    state: planned
   - id: STEWRD-CAP-223
     spec: pyforge-steward
     station: pyforge-steward
