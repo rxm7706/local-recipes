@@ -18,16 +18,16 @@ Put BMAD Method v7.3 into any project on Linux, macOS or Windows with pixi alone
 
 | Package | Channel | What it brings |
 |---|---|---|
-| `bmad-method` | conda-forge | The installer, `bmad-install-all`, and with them the core, method, Toolsmith, creative and founder skills |
-| `bmad-loop` | conda-forge | The loop program and `bmad-loop-install`; its 3 skills come with `bmad-install-all` |
-| `bmad-eval-quality` | conda-forge | The `eval-quality` programs, which `tea-evaluate` scores with |
-| `bmad-method-test-architecture-enterprise` | conda-forge | The 20 `tea-*` programs; the 9 Test Architect skills come with `bmad-install-all` |
-| `bmad-module-skill-forge` | conda-forge | Optional: Skill Forge, 16 skills |
-| `bmad-manticore` | SelfExplainML | Optional: video production, 15 skills |
-| `bmad-animotion` | SelfExplainML | Optional: handmade animation, 1 skill |
-| `bmad-holodeck-simulator` | SelfExplainML | Optional: an imagined world in chat, 1 skill |
-| `bmad-blender-cinematographer` | SelfExplainML | Optional: 3D animation, 1 skill; Blender itself is not on conda-forge |
-| `bmad-method-sample-data` | SelfExplainML | Optional: BMad's sample planning trees and documents |
+| bmad-method | conda-forge | The installer and `pixi run bmad-install-all`, and with them the core, method, Toolsmith, creative and founder skills |
+| bmad-loop | conda-forge | The loop program; its 3 skills come with `pixi run bmad-install-all` |
+| bmad-eval-quality | conda-forge | The `eval-quality` programs, which `tea-evaluate` scores with |
+| bmad-method-test-architecture-enterprise | conda-forge | The 20 `tea-*` programs; the 9 Test Architect skills come with `pixi run bmad-install-all` |
+| bmad-module-skill-forge | conda-forge | Optional: Skill Forge, 16 skills |
+| bmad-manticore | SelfExplainML | Optional: video production, 15 skills |
+| bmad-animotion | SelfExplainML | Optional: handmade animation, 1 skill |
+| bmad-holodeck-simulator | SelfExplainML | Optional: an imagined world in chat, 1 skill |
+| bmad-blender-cinematographer | SelfExplainML | Optional: 3D animation, 1 skill; Blender itself is not on conda-forge |
+| bmad-method-sample-data | SelfExplainML | Optional: BMad's sample planning trees and documents |
 
 The first four are the official set. Supported platforms are linux-64, linux-aarch64, osx-64, osx-arm64 and win-64.
 
