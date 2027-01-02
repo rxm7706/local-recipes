@@ -14158,10 +14158,10 @@ This entry replaces the Wave 3 closeout board as the live resume board. A new se
 | 4b | marshal **146.1** | step 3 | A detector run at `--jobs 4` shows no ticket-store timeout. |
 | 5 | steward Epic **245** | step 4 | Every gate sits behind an on-or-off switch. The session-hook patch is prepared and the operator is asked. |
 
-- **Done:** Waves 0–3. Story 117.59. PR #100. Wave 4 step 1: steward 246.4, scribe 44.13, doctor 98.1, marshal 87.25, steward 117.61, doctor 99.1. Doctor 94.1. Doctor 95.1 landing PR #106. Doctor 95.1. Scribe 73.1 landing PR #108. Scribe 73.1. Steward 248.1 landing PR #112. Steward 248.1. STEWRD-CAP-218 shipped in PR #113. Planning PR #114. Herald 77.3 landing PR #115. Herald 77.3. Marshal 146.1 landing PR #117. Marshal 146.1. Steward 245.1 landing PR #124. Steward 245.1 after this PR.
+- **Done:** Waves 0–3. Story 117.59. PR #100. Wave 4 step 1: steward 246.4, scribe 44.13, doctor 98.1, marshal 87.25, steward 117.61, doctor 99.1. Doctor 94.1. Doctor 95.1 landing PR #106. Doctor 95.1. Scribe 73.1 landing PR #108. Scribe 73.1. Steward 248.1 landing PR #112. Steward 248.1. STEWRD-CAP-218 shipped in PR #113. Planning PR #114. Herald 77.3 landing PR #115. Herald 77.3. Marshal 146.1 landing PR #117. Marshal 146.1. Steward 245.1 landing PR #124. Steward 245.1. Steward 245.2 landing PR #127. Steward 245.2 after this PR. STEWRD-CAP-222 shipped after this PR.
 - **Running:** this PR.
-- **Next:** Story 245.2.
-- **Blocked:** Story 245.2 remains. The four-at-once repeat waits on an operator time. Wave 5 step 0 is steward 211.10 after Wave 4, including Epic 245. Stories 211.1 to 211.9 stay unbuilt.
+- **Next:** the operator time for the four-at-once kit, then Wave 5 step 0 steward 211.10.
+- **Blocked:** The four-at-once repeat waits on an operator time. Wave 5 step 0 is steward 211.10 after Wave 4, including Epic 245. Stories 211.1 to 211.9 stay unbuilt. Do not mint 211.10.
 - **Open PRs:** this PR once it is opened. PR #120 stays unmerged.
 
 Owner `spec-pyforge-steward`. No new CAP.
@@ -14250,5 +14250,18 @@ WHILE `pyforge.steward.gate_flags` is on, CI, local preflight, marshal, pytest a
 Story 245.2 is still open. PR #120 stays unmerged.
 
 The live Wave 4 board above now names Story 245.2 as next.
+
+Owner `spec-pyforge-steward`. No new CAP.
+
+
+## 2027-01-02 — Wave 4 step 5b done: steward 245.2
+
+Steward Story 245.2 landed in PR #127. This entry marks that Story done. `tickets.py mark` set 245.2 `done`. The leftover lows of its full review are `DW-steward-245-2-1` through `DW-steward-245-2-3`. Both covering Stories of STEWRD-CAP-222 are `done`. The success clause, re-read on this HEAD, is met. `--ship` moved STEWRD-CAP-222 to `(shipped 2027-01-02)`. Ledger mode stays `pending` on `parallel-work Q1`.
+
+WHILE `pyforge.steward.gate_flags` is on, an agent write that changes a protected gate switch is refused. WHILE the flag is off, each remaining gate runs as Story 245.1 left it. `tickets.py` is not edited.
+
+PR #120 stays unmerged. Do not mint 211.10.
+
+The live Wave 4 board above now names the operator time for the four-at-once kit as next, then Wave 5 step 0 steward 211.10.
 
 Owner `spec-pyforge-steward`. No new CAP.

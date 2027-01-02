@@ -11912,3 +11912,33 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   origin: steward Story 245.1, written by hand
   severity: low
   status: open
+
+### DW-steward-245-2-1: `oracle-map.md` STEWRD-CAP-222 row still describes Story 245.1 only
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-gate-sits-behind-a-timing-flag/tickets/story-an-agent-cannot-change-a-protected-gate-switch-result.md`
+  summary: `oracle-map.md` STEWRD-CAP-222 row still describes Story 245.1 only
+  evidence: 2027-01-02, leftover of the full review of Story 245.2, lines read on this date. `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map.md:237` reads `Story 245.1: every remaining gate reads its switch from origin/main`. The row names `meta/test_remaining_gate_switches.py`, which now also holds `test_each_named_protected_gate_is_marked` at `src/shared/packages/pyforge-steward/tests/meta/test_remaining_gate_switches.py:122`. The derived companion `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map/STEWRD-CAP-222.yaml:12` carries the same 245.1-only notes.
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map.md:237
+  origin: steward Story 245.2, written by hand
+  severity: low
+  status: open
+
+### DW-steward-245-2-2: the 245.2 result hook row omits Cursor `preToolUse` Write
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-gate-sits-behind-a-timing-flag/tickets/story-an-agent-cannot-change-a-protected-gate-switch-result.md`
+  summary: the 245.2 result hook row names Cursor `beforeShellExecution` and Claude Write; Cursor `preToolUse` Write also denied
+  evidence: 2027-01-02, leftover of the full review of Story 245.2, lines read on this date. `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-gate-sits-behind-a-timing-flag/tickets/story-an-agent-cannot-change-a-protected-gate-switch-result.md:22` names Cursor `beforeShellExecution` write of `src/platform/config/flags.json` and Claude `PreToolUse` Write of the same file. Live `python3 .agents/hooks/pre-shell.py` on this HEAD: Cursor `preToolUse` Write of that file exited 0 with `permission: deny`. Cursor `beforeShellExecution` and Claude `PreToolUse` Write also denied. `pyforge.guild.gate.flag_gate` stayed `on`.
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-gate-sits-behind-a-timing-flag/tickets/story-an-agent-cannot-change-a-protected-gate-switch-result.md:22
+  origin: steward Story 245.2, written by hand
+  severity: low
+  status: open
+
+### DW-steward-245-2-3: the operator keep-write and undo use Claude Write only
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-gate-sits-behind-a-timing-flag/tickets/story-an-agent-cannot-change-a-protected-gate-switch-result.md`
+  summary: the operator keep-write and undo in `test_245_an_operator_change_to_a_protected_gate_switch_is_accepted` use Claude Write only
+  evidence: 2027-01-02, leftover of the full review of Story 245.2, lines read on this date. `tests/scripts/test_pre_shell_hook.py:5003` starts `test_245_an_operator_change_to_a_protected_gate_switch_is_accepted`. The keep-write at `:5013-5017` and the undo at `:5020-5027` both call `_claude_write`. Refuse tests already cover Cursor and Antigravity on the same matcher.
+  location: tests/scripts/test_pre_shell_hook.py:5003
+  origin: steward Story 245.2, written by hand
+  severity: low
+  status: open

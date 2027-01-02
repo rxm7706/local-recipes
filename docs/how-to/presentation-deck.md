@@ -25,7 +25,7 @@ sources:
   - presentations/pyforge-warden/package.json
   - presentations/pyforge-warden/scripts/extract-slides.mjs
   - pixi.toml
-verified: 2027-01-01
+verified: 2027-01-02
 ---
 
 # How to author, refresh and check a presentation deck
