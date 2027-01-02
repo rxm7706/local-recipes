@@ -11820,3 +11820,14 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   promoted: 2027-01-01 — ingested from a bullet by scripts/deferred_work_intake.py
   resolution: 2027-01-01 — fixed: Story 248.1 landed the permanent flag `pyforge.steward.lane_cache_producers` (shipped off; operator option B). WHILE it is on (with `pyforge.steward.lane_cache` on), a rerunning not-green selected lane also reruns each green selected producer it depends on, so a consumer never reads a skipped producer's stale output. The walk is `_drop_reran_producers` at src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py:857, wired at src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py:2530 and applied at src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py:850. Test `src/shared/packages/pyforge-steward/tests/unit/test_lane_cache_producers_flag.py::test_run_preflight_reruns_the_green_producer_when_the_flag_is_on` drives the full `run_preflight` entry point and passes with the producer-refresh branch in place, and fails with it reverted (the green producer is skipped); WHILE the flag is off the producer stays skipped (`::test_run_preflight_skips_the_green_producer_when_the_flag_is_off`).
   status: closed
+
+### DW-steward-245-1-1: The session-denials hook still does not consult `pyforge.guild.gate.session_denials`.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-gate-sits-behind-a-timing-flag/tickets/story-every-remaining-gate-reads-its-switch-from-main-result.md`
+  summary: The session-denials hook still does not consult `pyforge.guild.gate.session_denials`.
+  evidence: The session-denials hook still does not consult `pyforge.guild.gate.session_denials`. The consult belongs in `.agents/hooks/pre-shell.py:1`, and this Story's brief forbids editing that file. The operator patch sits at `/home/rxm7706/.cache/pyforge-preflight-tmp/w4-245-1-sb1/session-denials-gate-consult.patch`. Severity: medium
+  location: .agents/hooks/pre-shell.py:1
+  origin: spec-deferred 23293992353e — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  severity: medium
+  promoted: 2027-01-01 — ingested from a bullet by scripts/deferred_work_intake.py
+  status: open

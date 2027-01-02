@@ -1,0 +1,1 @@
+- (event) Surface reconcile 2027-01-01 (scribe/pyforge-scribe): Story 245.1 named scribe gate-switch paths. Paths: src/shared/packages/pyforge-scribe/src/pyforge/scribe/gate_flags.py src/shared/packages/pyforge-scribe/tests/conftest.py

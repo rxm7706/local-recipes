@@ -131,3 +131,5 @@ scripts/removed_gate_callers.py      # steward Story 246.1: names leftover calle
 evals/parallel-perf/results/**  # measurements, one folder per machine and day (steward Story 117.59): data, not code, so a result from another machine needs no stamp; steward's surface claims the kit that writes them
 scripts/harness_live_probe.py  # steward Story 168.6's live-run probe; governed here until the Story's closeout adds it to steward's surface
 scripts/gate_flags.toml  # doctor Story 96.4 (DOCTOR-CAP-124): the gate registry mapping each gate to one binary switch; no owning Spec surface claims this scripts/ file, same class as scripts/flag_gate_check.py
+scripts/summary_checks_consult.py  # steward Story 245.1 (STEWRD-CAP-222): CI summary jobs consult summary_checks before the bash judge; no owning Spec surface claims this scripts/ file, same class as scripts/gate_flags.toml
+scripts/station_suites_coverage_stub.py  # steward Story 245.1 (STEWRD-CAP-222): writes a stub coverage JSON when station_suites skipped the suite; no owning Spec surface claims this scripts/ file, same class as scripts/gate_flags.toml
