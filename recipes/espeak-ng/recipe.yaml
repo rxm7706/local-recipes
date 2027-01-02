@@ -140,6 +140,14 @@ extra:
 #    # real environment. That placeholder mechanism is precisely what the
 #    # wheel lacks -- which is why this package exists rather than a
 #    # binary repackage.
+#    #
+#    # macOS ON APPLE SILICON (2027-01-02): this recipe builds and passes its
+#    # tests on osx-arm64 unchanged, deployment target 11.0. Together with
+#    # this repository's espeakng-loader 0.2.4, phonemizer 3.4.0 and
+#    # kokoro-onnx 0.6.1, all noarch, it ran the narration script of
+#    # bmad-manticore 4.0.0, and parakeet-mlx transcribed the audio back word
+#    # for word. espeak-ng is the only compiled package of the chain, so it is
+#    # the only one that needs a build for each platform.
 # build:
 #    # autotools, not the CMakeLists: CMakeLists.txt in 1.52.0 is a stub
 #    # (one option, one install rule) while configure.ac is the maintained
