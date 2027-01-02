@@ -30,12 +30,15 @@ from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
-from pages_astro import build_site_dir
+from pages_astro import DECK_FACTS_ROOT_ENV, build_site_dir
 
 CACHE_ROOT_ENV = "HERALD_BUILD_CACHE_ROOT"
-#: Left out of a key: pytest's and pytest-cov's per-worker and per-test state, the cache's own location, and each
-#: process's node compile cache (Story 73.1), which changes how fast node loads a module, never what a build writes.
-ENV_IGNORE = frozenset({"PYTEST_CURRENT_TEST", "PYTEST_XDIST_WORKER", CACHE_ROOT_ENV, "NODE_COMPILE_CACHE"})
+#: Left out of a key: pytest's and pytest-cov's per-worker and per-test state, the cache's own location and that of the
+#: run's deck facts (Story 77.3), and each process's node compile cache (Story 73.1), which changes how fast node loads a
+#: module, never what a build writes.
+ENV_IGNORE = frozenset(
+    {"PYTEST_CURRENT_TEST", "PYTEST_XDIST_WORKER", CACHE_ROOT_ENV, DECK_FACTS_ROOT_ENV, "NODE_COMPILE_CACHE"}
+)
 ENV_IGNORE_PREFIXES = ("COV_CORE_",)
 #: Every path-valued variable the build helpers set; keyed by a digest of what it names.
 PATH_VALUED_BUILD_ENV = frozenset({"HERALD_PAGES_REPO_ROOT", "PAGES_BUILD_INPUTS_DIR"})

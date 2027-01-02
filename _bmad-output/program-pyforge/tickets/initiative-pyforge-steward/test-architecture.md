@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: a0e7856f5c1ac121
-story_count: 1164
-test_file_count: 241
+source_fingerprint: 1529f38b4d19ce89
+story_count: 1166
+test_file_count: 244
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 1164
+- **Stories parsed:** 1166
 - **Epics parsed:** 249
-- **Test files inventoried:** 241 under `src/shared/packages/pyforge-steward/tests/`
+- **Test files inventoried:** 244 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `a0e7856f5c1ac121`
+- **Source fingerprint:** `1529f38b4d19ce89`
 
 ## Risk Assessment
 
@@ -268,7 +268,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 243: Steward's shared registries are derived or split (STEWRD-CAP-220)
 - Epic 247: Deferrable work runs after the merge (STEWRD-CAP-224)
 - Epic 244: Planning records split, and parallel work is proven (STEWRD-CAP-221)
-- Epic 248: Preflight reruns only the lanes that were not green (STEWRD-CAP-218)
+- Epic 248: Preflight reruns only the lanes that were not green, with optional producer refresh (STEWRD-CAP-218)
 - Epic 249: A BMAD package whose repository is archived or gone leaves the suite and the estate (STEWRD-CAP-40, STEWRD-CAP-191)
 
 ### Low-risk epics
@@ -419,6 +419,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/unit/test_keys_plaintext_secret_scan.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_keys_revoke.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_keys_rotate.py` | unit | none observed |
+| `src/shared/packages/pyforge-steward/tests/unit/test_lane_cache_flag.py` | unit | none observed |
+| `src/shared/packages/pyforge-steward/tests/unit/test_lane_cache_producers_flag.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_lint_types_mypy_cache.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_lint_types_not_yet_clean.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_loop_home_root_follows_the_resolver.py` | unit | 100.14 |
@@ -460,6 +462,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_critical_path.py` | unit | 117.15, 117.22 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_docs_site_mutex.py` | unit | 117.57 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_inherited_pytest_addopts.py` | unit | none observed |
+| `src/shared/packages/pyforge-steward/tests/unit/test_preflight_lane_cache.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_lane_identity.py` | unit | 117.57 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_main_only.py` | unit | 117.48 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py` | unit | 117.52, 165.5 |
@@ -1696,10 +1699,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 241.4 | the pre-push hook honors the local preflight switch | none observed |
 | 243.1 | the capability id map and ledger stop being one shared rewrite | none observed |
 | 243.2 | oracle, pixi pages and CI config stop being one shared rewrite | none observed |
+| 245.1 | every remaining gate reads its switch from main | none observed |
+| 245.2 | an agent cannot change a protected gate switch | none observed |
 | 246.1 | duplicate and finished gates go | none observed |
 | 246.2 | remaining checks judge only what they need | `src/shared/packages/pyforge-steward/tests/meta/test_story_246_2_narrowed_checks_meta.py`, `src/shared/packages/pyforge-steward/tests/unit/test_story_246_2_remaining_checks.py` |
 | 246.4 | the cross-station fixture spells the conda-smithy pin once | none observed |
-| 248.1 | preflight reruns only the lanes that were not green | none observed |
+| 248.1 | preflight reruns only the lanes that were not green, with optional producer r... | none observed |
 | 249.1 | the estate installs skills from a repository that is gone | none observed |
 
 ## Quality Gates

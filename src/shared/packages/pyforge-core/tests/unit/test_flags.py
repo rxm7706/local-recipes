@@ -228,4 +228,6 @@ _FLAG_GATE_KEYS = (
     "pyforge.scribe.gate.instruction_parity",
     "pyforge.scribe.gate.team_memory",
     "pyforge.scribe.gate.bmad_estate",
+    "pyforge.steward.lane_cache",
+    "pyforge.steward.lane_cache_producers",
 )

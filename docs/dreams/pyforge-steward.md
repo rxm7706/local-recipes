@@ -13889,6 +13889,7 @@ Any harness reads this card. Commands are pixi, git, and `gh`. A harness-specifi
 - Refresh every effort worktree onto the latest `main` before the next wave of builds. Leave a dirty leftover tree untouched.
 - Write the test first and run it red before the fix.
 - Implementation and review stay separate. A failed review sends the Story back.
+- The operator adopted review budget (bx) on 2027-01-01 for the rest of Wave 4 and for Waves 5 and 6. Each Story gets one full review and one re-review of the fixes. After that, only a finding that shows a wrong verdict in real use sends the Story back. Every other finding becomes a deferred-work row. A CLEAR review with only citation, wording, or leftover lows does not start another send-back. A merge of `origin/main` onto a reviewed Story takes a glue review of the merge, not a new full Story review. The reviewer runs on Sonnet unless the Story is design-heavy.
 - The operator ruled on 2026-12-31: "we dont need independent reviews for everything --- especially something like Review 94.1 done-mark card. thats wasteful". A done-mark PR and a card-only update of this kind do not take a separate review session. A Story implementation still takes independent review.
 - From Wave 4, ready Stories may share one landing PR. Build stays split.
 - Brief a builder or reviewer with `docs/reference/agent-brief-template.md`. The lead fans work out. A started session starts no further writing session.
@@ -14157,10 +14158,10 @@ This entry replaces the Wave 3 closeout board as the live resume board. A new se
 | 4b | marshal **146.1** | step 3 | A detector run at `--jobs 4` shows no ticket-store timeout. |
 | 5 | steward Epic **245** | step 4 | Every gate sits behind an on-or-off switch. The session-hook patch is prepared and the operator is asked. |
 
-- **Done:** Waves 0–3. Story 117.59. PR #100. Wave 4 step 1: steward 246.4, scribe 44.13, doctor 98.1, marshal 87.25, steward 117.61, doctor 99.1. Doctor 94.1. Doctor 95.1 landing PR #106. Doctor 95.1 after this PR. Scribe 73.1 landing PR #108. Scribe 73.1 after this PR.
+- **Done:** Waves 0–3. Story 117.59. PR #100. Wave 4 step 1: steward 246.4, scribe 44.13, doctor 98.1, marshal 87.25, steward 117.61, doctor 99.1. Doctor 94.1. Doctor 95.1 landing PR #106. Doctor 95.1. Scribe 73.1 landing PR #108. Scribe 73.1. Steward 248.1 landing PR #112. Steward 248.1. STEWRD-CAP-218 shipped in PR #113. Planning PR #114. Herald 77.3 landing PR #115. Herald 77.3. Marshal 146.1 landing PR #117. Marshal 146.1 after this PR.
 - **Running:** this PR.
-- **Next:** steward 248.1.
-- **Blocked:** Epic 245 Stories wait on step 5. The four-at-once repeat waits on an operator time.
+- **Next:** Epic 245.
+- **Blocked:** Epic 245 Stories wait on step 5. The four-at-once repeat waits on an operator time. Wave 5 step 0 is steward 211.10 after Wave 4, including Epic 245. Stories 211.1 to 211.9 stay unbuilt.
 - **Open PRs:** this PR once it is opened.
 
 Owner `spec-pyforge-steward`. No new CAP.
@@ -14197,3 +14198,44 @@ capability lines that name a package that left (STEWRD-CAP-118 and STEWRD-CAP-12
 until then; they hold the estate's own launcher code.
 
 Owner `spec-pyforge-steward` (STEWRD-CAP-40, STEWRD-CAP-191; Epic 249).
+
+
+## 2027-01-01 — Wave 4 step 3 done, review budget (bx), and Wave 5 starts with 211.10
+
+Steward Story 248.1 landed in PR #112. This entry marks that Story done, ships STEWRD-CAP-218, and records two operator rulings that bind the rest of this effort.
+
+Success of STEWRD-CAP-218, read on this tree: Stories 241.1 to 241.4 are done, and Epic 241 closes on those four Stories. The live ruleset `required-checks-main` lists `detectors`, `lint-types`, and each summary check. PR #112 merged with green CI and no preflight receipt. `src/shared/packages/pyforge-steward/tests/unit/test_detectors_sweep_gate.py::test_a_planted_detector_failure_fails_the_sweep_step` and `src/shared/packages/pyforge-steward/tests/meta/test_ci_enforcement_replaces_receipt.py::test_the_detectors_job_passes_a_pull_request_with_no_receipt` both passed. Story 248.1's lane-cache, lane-cache-flag and producer-flag tests passed, 40 tests. `pyforge.steward.lane_cache` ships on. `pyforge.steward.lane_cache_producers` ships off.
+
+The operator, 2027-01-01, on the seven send-backs of Story 248.1, adopted review budget (bx): "Adopt (bx) now: one full review, one re-review; later lows become deferred-work rows; a merge of main gets a glue review only". That budget binds the remaining Wave 4 Stories and Waves 5 and 6. The operating card's Build section records it.
+
+The operator, 2027-01-01: "ok lets add this work to the start of wave 5 - and focus on finishing up wave 4". Wave 5 step 0 is steward Story 211.10, the Windows checkout names. Stories 211.1 to 211.9 stay unbuilt. Do not mint or build 211.10 during Wave 4.
+
+The live Wave 4 board above now names herald 77.3 and marshal 146.1 as next.
+
+Owner `spec-pyforge-steward`. No new CAP.
+
+
+## 2027-01-01 — Wave 4 step 4a done: herald 77.3
+
+Herald Story 77.3 landed in PR #115. This entry marks that Story done. `tickets.py mark` set 77.3 `done`. The five leftover lows of its re-review are `DW-herald-77-3-1` through `DW-herald-77-3-5`. HERALD-CAP-69 stays `(shipped 2026-12-31)`.
+
+WHILE `pyforge.herald.gate.roadmap` is on, a test run derives each live deck's facts once. The live test reads each row from its source. WHILE the flag is off, deck facts stay hand-kept.
+
+Marshal Story 146.1 is still open. Its first independent review did not clear concurrent lock-free reads. Review budget (bx) still binds: one re-review of the send-back.
+
+The live Wave 4 board above now names marshal 146.1 as the remaining step 4 Story.
+
+Owner `spec-pyforge-steward`. No new CAP.
+
+
+## 2027-01-01 — Wave 4 step 4b done: marshal 146.1
+
+Marshal Story 146.1 landed in PR #117. This entry marks that Story done. `tickets.py mark` set 146.1 `done`. The nine leftover lows of its re-review are `DW-marshal-146-1-1` through `DW-marshal-146-1-9`. MARSHL-CAP-319 stays ready with the unmet Epic 146 remainder: `(ready 2026-12-29; not met: two independent Stories on one station do not yet dispatch together under a fleet-wide cap of 4, and a Story merged moments ago still reads the primary checkout, DW-marshal-146-1-10)`.
+
+WHILE `pyforge.marshal.parallel_dispatch` is on, a read-only ticket-store call runs in process and takes no exclusive lock. WHILE the flag is off, the exclusive lock is still taken. `tickets.py` is not edited.
+
+The rest of Epic 146 stays for Wave 5.
+
+The live Wave 4 board above now names Epic 245 as next.
+
+Owner `spec-pyforge-steward`. No new CAP.

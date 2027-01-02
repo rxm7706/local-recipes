@@ -22,7 +22,6 @@ import os
 import re
 import shutil
 import subprocess
-import sys
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
@@ -30,7 +29,15 @@ from pathlib import Path
 import pytest
 import yaml
 from herald_build_cache import run_cached_build
-from pages_astro import REUSE_RENDERED_ENV, build_astro_bin, build_site_dir, needs_astro, require_astro
+from pages_astro import (
+    REUSE_RENDERED_ENV,
+    build_astro_bin,
+    build_site_dir,
+    derived_facts_file,
+    needs_astro,
+    require_astro,
+    seed_deck_facts,
+)
 from pyforge.core import planning_store
 
 # Story 52.1 (STEWRD-CAP-175): this module reads the live tree outside its package, so it runs in the
@@ -325,6 +332,7 @@ def _astro(out: Path, *, status: bool, inputs: Path) -> None:
     )
 
     def build() -> subprocess.CompletedProcess[str]:
+        seed_deck_facts(env)  # Story 77.3: the run's deck facts, as pages_astro.astro_build places them
         return subprocess.run(
             [_NODE or "node", str(build_astro_bin()), "build", "--outDir", str(out)],
             cwd=build_site_dir(),  # Story 59.1: this process's own copy, never the real docs-site/
@@ -461,16 +469,16 @@ def test_ac2_facts_json_is_one_object_per_facts_yaml(full_build: Path) -> None:
     files = sorted((_repo_root() / "presentations").glob("*/facts.yaml"))
     decks = {yaml.safe_load(f.read_text(encoding="utf-8"))["deck"]: f for f in files}
     assert sorted(document) == sorted(decks)
-    facts_py = _repo_root() / "scripts" / "deck_facts.py"
+    # Story 77.3: the run derives each ledger once, so what the site publishes is judged by the commit it names too: the
+    # one checked out, where a hand-kept facts.yaml names the commit it was last written at.
+    head = subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=_repo_root(), capture_output=True, text=True, check=True
+    ).stdout.strip()
     for deck, path in decks.items():
-        derived = subprocess.run(
-            [sys.executable, str(facts_py), path.parent.name, "--emit", "-", "--root", str(_repo_root())],
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        assert derived.returncode == 0, derived.stderr
-        assert document[deck]["facts"] == yaml.safe_load(derived.stdout)["facts"], deck
+        derived = derived_facts_file(_repo_root(), path.parent.name, gate_on=True)
+        assert isinstance(derived, str), derived
+        assert document[deck]["tree"].removesuffix("-dirty") == head, deck
+        assert document[deck]["facts"] == yaml.safe_load(Path(derived).read_text(encoding="utf-8"))["facts"], deck
 
 
 @needs_astro

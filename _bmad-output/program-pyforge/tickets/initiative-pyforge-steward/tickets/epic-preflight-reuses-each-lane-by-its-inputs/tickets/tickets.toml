@@ -1,9 +1,9 @@
 [[entry]]
 id = 1
 type = "story"
-title = "preflight reruns only the lanes that were not green"
-description = "After a red run on an unchanged tree, pr-preflight reruns only the lanes that were not green."
-verify = "rerun: only the lanes that were not green run; changed: every selected lane runs"
+title = "preflight reruns only the lanes that were not green, with optional producer refresh"
+description = "After a red run on an unchanged tree, pr-preflight reruns only the lanes that were not green. WHILE pyforge.steward.lane_cache_producers is on, it also reruns each green producer a rerunning selected lane depends on. That flag ships off."
+verify = "rerun: only the lanes that were not green run; producers on: green producers of not-green lanes rerun; changed: every selected lane runs"
 covers = ["STEWRD-CAP-218"]
 after = []
 hitl = false

@@ -2114,6 +2114,51 @@
         "on_everywhere": "2027-01-01",
         "cleanup_by": "permanent"
       }
+    },
+    "pyforge.steward.lane_cache": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "steward",
+        "story": "248-1-preflight-reuses-each-lane-by-its-inputs",
+        "created": "2027-01-01",
+        "on_everywhere": "2027-01-01",
+        "cleanup_by": "permanent"
+      }
+    },
+    "pyforge.steward.lane_cache_producers": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "steward",
+        "story": "248-1-preflight-reuses-each-lane-by-its-inputs",
+        "created": "2027-01-01",
+        "on_everywhere": "",
+        "cleanup_by": "permanent"
+      }
+    },
+    "pyforge.marshal.parallel_dispatch": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "marshal",
+        "story": "146-1-the-ticket-store-is-read-in-process-without-its-lock",
+        "created": "2027-01-01",
+        "on_everywhere": "2027-01-01",
+        "cleanup_by": "permanent"
+      }
     }
   }
 }
