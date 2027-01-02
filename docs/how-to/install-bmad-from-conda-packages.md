@@ -115,7 +115,7 @@ SKILLS_PROJECT="$PWD" EXPECTED_SKILLS="bmad-agent-:6 bmad-tea:9 bmad-loop-:3" pi
 
 - the record of the skill's module lists it and it is not there
 - a file that its `SKILL.md` names under `references/` or `scripts/` is missing
-- it differs between `.agents/skills` and `.claude/skills`
+- its copy for Claude Code differs from the one in the shared folder
 - its start script does not run
 
 **Loop.** With the sample data installed, copy a planning tree of five tickets:
