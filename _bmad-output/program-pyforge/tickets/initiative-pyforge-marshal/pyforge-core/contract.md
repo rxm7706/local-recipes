@@ -358,14 +358,43 @@ start and output that is not one JSON object raise `TicketTreeError`, each a `Py
 Public names: `RUNNER_ENV`, `TicketRow`, `TicketStoreRefused`, `TicketTreeError`, `find`, `mark`, `next_tickets`,
 `program_status`, `read_statuses`, `runner_argv`, `status`, `trace`, `v6_keys`.
 
+### `pyforge.core.gate_flags`
+
+Governed by: spec-feature-flag-governance:FTFLAG-CAP-5.
+
+The origin/main gate-switch reader every station may call. `read_gate` and `apply_gate` take a gate's switch from
+`refs/remotes/origin/main`, or from the pull request's base in CI. A missing or unreadable switch reads on. A
+present value other than `on` or `off` raises `GateSwitchError`. While `pyforge.steward.gate_flags` is off, every
+gate runs as it did before this reader. Git runs through `pyforge.core.process`.
+
+Public names: `GATE_FLAGS_FLAG`, `GateApply`, `GateSwitchError`, `ORIGIN_MAIN`, `apply_gate`, `force_gate_on`,
+`gate_flags_enabled`, `gate_on`, `list_skipped`, `read_gate`, `recorded_skips`, `reset_skips`, `skip_script_if_off`,
+`source_ref`, `validate_switch`.
+
+### `pyforge.core.gate_switch`
+
+Governed by: spec-feature-flag-governance:FTFLAG-CAP-5.
+
+The stdlib-only origin/main gate-switch reader for pre-commit, the session hook, and coverage-gate jobs that cannot
+import `pyforge.core.gate_flags`. `read_gate` takes a gate's switch from `refs/remotes/origin/main`, or from the
+pull request's base in CI, including `HEAD^1` when a depth-2 checkout has no `origin/main`. A missing or unreadable
+switch reads on. While `pyforge.steward.gate_flags` is off, every gate runs as it did before this reader. Git runs
+through the standard library.
+
+Public names: `GATE_FLAGS_FLAG`, `ORIGIN_MAIN`, `read_gate`, `skip_script_if_off`, `source_ref`.
+
 ## Environment variables
 
 A role is `read` (the leaf reads it) or `set` (the leaf sets it in its own environment, or hands it to a child).
 
 | Variable | Role | Modules | Meaning |
 |---|---|---|---|
-| `PYFORGE_FLAGS_PATH` | `read` | `pyforge.core.cutover_root` | The flag tree's path. `resolve_flags_path` reads it before walking up from the working directory for `LOCAL_DEV_RELATIVE`; `pyforge.core.flags` reaches the tree only through that function. |
-| `PYFORGE_ENVIRONMENT` | `read` | `pyforge.core.flags` | The environment the tree is rendered for: `dev` (the default when unset), `staging` or `production`; any other value raises `UnknownEnvironmentError`. |
+| `PYFORGE_FLAGS_PATH` | `read` | `pyforge.core.cutover_root` | The flag tree's path. `resolve_flags_path` reads it before walking up from the working directory for `LOCAL_DEV_RELATIVE`; `pyforge.core.flags` reaches the tree only through that function. `pyforge.core.gate_flags` treats a set value as a fixture tree and keeps that tree's switch, reaching the tree only through `ENV_FLAGS_PATH` and `resolve_flags_path`. |
+| `PYFORGE_ENVIRONMENT` | `read` | `pyforge.core.flags`, `pyforge.core.gate_switch` | The environment the tree is rendered for: `dev` (the default when unset), `staging` or `production`; any other value raises `UnknownEnvironmentError`. `pyforge.core.gate_flags` reaches it only through `current_environment`. `pyforge.core.gate_switch` reads the same overlay key. |
+| `GITHUB_EVENT_NAME` | `read` | `pyforge.core.gate_flags`, `pyforge.core.gate_switch` | `pull_request` makes a gate switch read the pull request's base; otherwise the reader takes `origin/main`. |
+| `GITHUB_BASE_SHA` | `read` | `pyforge.core.gate_flags`, `pyforge.core.gate_switch` | On a CI pull request, the base commit whose flags tree the gate switch is read from. |
+| `GITHUB_BASE_REF` | `read` | `pyforge.core.gate_flags`, `pyforge.core.gate_switch` | On a CI pull request, the base branch whose `origin/<ref>` flags tree the gate switch is read from when `GITHUB_BASE_SHA` is absent. When `origin/<base>` is also absent, the reader takes `HEAD^1`. |
+| `PYTEST_CURRENT_TEST` | `read` | `pyforge.core.gate_flags`, `pyforge.core.gate_switch` | Set by pytest. A parked-loop check's fixture test keeps that check running while its switch is off. |
 | `STATION_REMOTE` | `read` | `pyforge.core.station_port` | `1` (also `true`, `yes`) selects the HTTP path over the in-process station port. |
 | `PYFORGE_HOST` | `read` | `pyforge.core.published_loop` | The host the published plane is read from (default `http://127.0.0.1:8000`). |
 | `PYFORGE_IDP_BEARER_FILE` | `read` | `pyforge.core.published_loop` | The file holding the operator's IdP bearer, presented to the host mint. |
@@ -400,6 +429,7 @@ A role is `read` (the leaf reads it) or `set` (the leaf sets it in its own envir
 | `pyforge.marshal.front_door_environment` | `pyforge.core.dispatch` | The kill switch of the front door's environment-naming refusal (spec-pyforge-core:CORE-CAP-11): off reads an uninstalled roster station as an unknown station, and so turns off the re-run of CORE-CAP-18 too, which starts from that refusal. |
 | `pyforge.marshal.front_door_rerun` | `pyforge.core.dispatch` | The kill switch of the front door's re-run of an uninstalled roster station in its own installed environment (spec-pyforge-core:CORE-CAP-18): off refuses it as CORE-CAP-11 says. |
 | `pyforge.marshal.parallel_dispatch` | `pyforge.core.ticket_tree` | Where a read-only ticket-tree command runs (spec-pyforge-core:CORE-CAP-17): on runs it in the calling process without the store's exclusive lock, off runs the script as a process, which takes the lock. `mark` is the same in both states. |
+| `pyforge.steward.gate_flags` | `pyforge.core.gate_flags`, `pyforge.core.gate_switch` | Turns the origin/main gate-switch reader on (permanent). While it is off, each gate runs as it did before the reader. |
 
 A string in the leaf's own `pyforge.core` namespace is not a flag key: `pyforge.core.hooks` is the entry-point group,
 and `pyforge.core.example` the example hook spec's name.

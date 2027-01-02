@@ -10,7 +10,7 @@ sources:
   - .agents/skills/bmad-loop-resolve/SKILL.md
   - .agents/memory/reference/bmad-loop-escalation-and-landing-traps.md
   - .agents/memory/reference/fleet-landing-pass-liveness.md
-verified: 2026-12-27
+verified: 2027-01-01
 ---
 
 # Troubleshoot BMAD Agent Loops
@@ -19,7 +19,7 @@ This playbook is designed for Station Operators to diagnose and unblock automate
 
 ## Symptoms of a Stuck Agent
 - A continuous cycle of identical tool calls and errors.
-- A run that reads `dev-running` forever: `bmad-loop status` reports the last phase the engine *wrote*, so a session blocked on an interactive dialog in its tmux pane never advances and its log stops growing (`loop-stall-check`).
+- A run that reads `dev-running` forever: `bmad-loop status` reports the last phase the engine *wrote*, so a session blocked on an interactive dialog in its tmux pane never advances and its log stops growing (`loop-stall-check`). That parked check reads `pyforge.marshal.gate.loop_stall_check` from `origin/main` and skips when the switch is off; its own pytest fixture still runs it.
 - A story re-dispatched on every drain because its merged work never reached its status (a merged story that still reads `backlog`).
 - The agent creates new branches but never pushes or raises a PR.
 

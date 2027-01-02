@@ -11,7 +11,7 @@ sources:
   - src/shared/packages/pyforge-steward/src/pyforge/steward/deploy_nic_packs.py
   - src/shared/packages/pyforge-steward/tests/integration/nkp_probes.py
   - src/shared/packages/pyforge-steward/tests/integration/conftest.py
-verified: 2026-12-31
+verified: 2027-01-01
 ---
 
 # Host Nebari (NKP on kind)
@@ -118,7 +118,10 @@ only `nic` writes that branch, under its own deploy key. What holds before anyth
   `nic`'s own code after a failed one. The verb's summary carries `nic`'s last line only redacted.
   Run the hook by hand with `pixi run -e pyforge-guild python scripts/nic_config_secret_scan.py
   <file>`; `pre-commit install` (through `steward setup`) installs it on a machine, and `steward
-  init` reports a machine without it.
+  init` reports a machine without it. The script reads `pyforge.guild.gate.secret_scans` from
+  `origin/main` with the stdlib reader `pyforge.core.gate_switch` (the pull request's base in CI,
+  and `HEAD^1` when a depth-2 checkout has no `origin/main`). Off records the skip and exits 0.
+  A missing or unreadable switch still runs the scan.
 
 Operator-owned before `pixi run -e pyforge-steward pyforge steward deploy nic up -f src/platform/deploy/nic/my-nebari-hetzner.yaml --yes`,
 named here and in the profile's header, never in git: the domain with DNS (replace

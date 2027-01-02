@@ -82,7 +82,22 @@ def scan(path: Path, patterns: tuple[tuple[str, re.Pattern[str]], ...]) -> list[
     ]
 
 
+def _skip_secret_scans() -> int | None:
+    """Read origin/main with the stdlib reader; missing reader or source fail-opens."""
+    core_src = ROOT / "src" / "shared" / "packages" / "pyforge-core" / "src"
+    if str(core_src) not in sys.path:
+        sys.path.insert(0, str(core_src))
+    try:
+        from pyforge.core.gate_switch import skip_script_if_off
+    except ImportError:
+        return None
+    return skip_script_if_off("secret_scans", repo=ROOT)
+
+
 def main(argv: list[str] | None = None) -> int:
+    skipped = _skip_secret_scans()
+    if skipped is not None:
+        return skipped
     paths = [Path(arg) for arg in (sys.argv[1:] if argv is None else argv)]
     try:
         patterns = load_patterns(KEYS_MODULE)

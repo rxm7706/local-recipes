@@ -1,8 +1,14 @@
-sources: []
+sources:
+- gate_surfaces.py
+- summary_checks.py
+- preflight.py
 proof:
-- none
-tests: []
-notes: 'Ready, not built: Epic 245 (the steward Dream entries of 2026-12-29 and 2026-12-30)
-  carries it at epic level until its Stories are cut. Each Story that lands names
-  its modules and tests here.'
+- package
+- live-tree
+tests:
+- unit/test_gate_flags_flag.py
+- unit/test_remaining_gate_surfaces.py
+- meta/test_remaining_gate_switches.py
+notes: 'Story 245.1: every remaining gate reads its switch from origin/main. Flag
+  pyforge.steward.gate_flags.'
 id: STEWRD-CAP-222

@@ -343,6 +343,16 @@ def main(argv: list[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
 
+    if args.source == "ledger-regression":
+        try:
+            from pyforge.core.gate_flags import skip_script_if_off
+        except ImportError:
+            skip_script_if_off = None  # type: ignore[assignment]
+        if skip_script_if_off is not None:
+            skipped = skip_script_if_off("ledger-regression")
+            if skipped is not None:
+                return skipped
+
     if args.groundtruth and args.source != _GROUNDTRUTH_SOURCE:
         parser.error(f"argument --groundtruth: only valid for source {_GROUNDTRUTH_SOURCE!r}, got {args.source!r}")
 

@@ -70,7 +70,6 @@ if _CORE_SRC.is_dir() and str(_CORE_SRC) not in sys.path:
     sys.path.insert(0, str(_CORE_SRC))
 
 from pyforge.core import planning_store, ticket_tree
-from pyforge.core.flags import read_boolean
 
 GATE_ROADMAP_FLAG = "pyforge.herald.gate.roadmap"
 
@@ -397,7 +396,9 @@ def _story_table(rows: list[dict], none: str) -> list[str]:
 
 def gate_roadmap_on() -> bool:
     """``pyforge.herald.gate.roadmap``: missing or unreadable reads on (Story 77.1)."""
-    return read_boolean("pyforge.herald.gate.roadmap", default=True)
+    from pyforge.core.gate_flags import gate_on
+
+    return gate_on("roadmap", GATE_ROADMAP_FLAG, default=True)
 
 
 #: Stamp used when ``--render`` runs over a tree with no ``.git`` (built-site fixtures).

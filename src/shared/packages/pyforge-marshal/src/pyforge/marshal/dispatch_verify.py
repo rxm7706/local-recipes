@@ -834,6 +834,19 @@ def evaluate_dispatch_verification(
             findings=tuple(findings),
         )
 
+    from pyforge.core.gate_flags import apply_gate, list_skipped  # noqa: PLC0415
+
+    applied = apply_gate("marshal_verification", repo=worktree)
+    if applied.skipped:
+        data["skipped"] = applied.record
+        data["skipped_gates"] = list(list_skipped())
+        return build_envelope(
+            command="dispatch verify",
+            verdict=compute_verdict(findings),
+            data=data,
+            findings=tuple(findings),
+        )
+
     if committing_vcs is not None:
         intake_finding = run_pre_verification_deferred_work_intake(
             process=process,

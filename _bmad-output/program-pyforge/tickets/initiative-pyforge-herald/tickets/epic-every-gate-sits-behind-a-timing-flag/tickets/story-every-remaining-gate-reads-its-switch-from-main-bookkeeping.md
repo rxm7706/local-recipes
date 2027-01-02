@@ -1,0 +1,1 @@
+- (event) Surface reconcile 2027-01-01 (herald/pyforge-herald): Story 245.1 send-back named herald gate-switch paths. Paths: src/shared/packages/pyforge-herald/src/pyforge/herald/roadmap_gate.py src/shared/packages/pyforge-herald/tests/conftest.py scripts/docs_roadmap.py

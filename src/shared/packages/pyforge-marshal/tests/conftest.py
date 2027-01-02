@@ -111,6 +111,14 @@ def pytest_runtest_teardown(item: pytest.Item) -> Generator[None, Any, Any]:
 @pytest.hookimpl(trylast=True)
 def pytest_sessionstart(session: pytest.Session) -> None:
     """Name the guard on the run's header line, also under ``-q`` (an xdist worker has no terminal)."""
+    try:
+        from pyforge.core.gate_flags import skip_script_if_off
+    except ImportError:
+        skip_script_if_off = None  # type: ignore[assignment]
+    if skip_script_if_off is not None:
+        skipped = skip_script_if_off("station_suites")
+        if skipped is not None:
+            pytest.exit("skipped station_suites: switch off", returncode=0)
     if hasattr(session.config, "workerinput"):
         return
     reporter = session.config.pluginmanager.get_plugin("terminalreporter")

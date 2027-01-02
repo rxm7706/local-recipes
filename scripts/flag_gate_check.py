@@ -1488,6 +1488,14 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(list(argv) if argv is not None else None)
+    try:
+        from pyforge.core.gate_flags import skip_script_if_off
+    except ImportError:
+        skip_script_if_off = None  # type: ignore[assignment]
+    if skip_script_if_off is not None:
+        skipped = skip_script_if_off("flag_gate_check")
+        if skipped is not None:
+            return skipped
     root = Path(args.root).resolve() if args.root else _SCRIPTS_DIR.parent
     try:
         run_date = flag_rule.parse_run_date(args.run_date)

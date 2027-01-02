@@ -605,8 +605,26 @@ def _run_doctor_sources(scope: str, *, jobs: int = 1, submit=None) -> list[dict]
         for name, task in _DOCTOR_SOURCE_TASKS
         if scope in ("all", scope_for(Source(name)))
     ]
+    skipped_sources = [row for row in selected if not _detector_enabled(row[0])]
+    selected = [row for row in selected if _detector_enabled(row[0])]
+    skipped_rows = [
+        {
+            "path": f"pyforge.doctor.sources:{name}",
+            "name": name,
+            "scope": source_scope,
+            "task": task,
+            "rc": 0,
+            "status": "skipped",
+            "secs": 0.0,
+            "summary": "switch off",
+            "output": "",
+        }
+        for name, task, source_scope in skipped_sources
+    ]
     if jobs <= 1 or len(selected) <= 1:
-        return [_doctor_source_row(name, task, source_scope) for name, task, source_scope in selected]
+        return skipped_rows + [
+            _doctor_source_row(name, task, source_scope) for name, task, source_scope in selected
+        ]
     # Story 66.1: each source is gathered in a worker process while the script detectors run (a gather is CPU-bound
     # Python, so a thread would wait on the interpreter lock). ``submit`` comes from the caller's pool, which holds
     # the one job limit; a worker that dies leaves its row ``unknown``, never missing and never a pass.
@@ -624,7 +642,7 @@ def _run_doctor_sources(scope: str, *, jobs: int = 1, submit=None) -> list[dict]
                 "scope": source_scope, "task": task, "rc": EXIT_COULD_NOT_RUN, "status": "unknown",
                 "secs": 0.0, "summary": summary, "output": summary,
             })
-    return rows
+    return skipped_rows + rows
 
 
 def _doctor_source_row(name: str, task: str, source_scope: str) -> dict:

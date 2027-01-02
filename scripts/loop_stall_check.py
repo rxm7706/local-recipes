@@ -147,6 +147,14 @@ def main() -> int:
                     help=f"quiet period that counts as stalled (default {DEFAULT_MIN})")
     ap.add_argument("--verbose", action="store_true", help="show every run considered")
     args = ap.parse_args()
+    try:
+        from pyforge.core.gate_flags import skip_script_if_off
+    except ImportError:
+        skip_script_if_off = None  # type: ignore[assignment]
+    if skip_script_if_off is not None:
+        skipped = skip_script_if_off("loop_stall_check")
+        if skipped is not None:
+            return skipped
 
     if not LOOP_ROOT.is_dir():
         print(f"no loop homes at {LOOP_ROOT} — nothing to watch")

@@ -12,6 +12,7 @@ import json
 import subprocess
 import sys
 import time
+from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
@@ -27,6 +28,16 @@ from pyforge.marshal.seed.model.kit import CODEGRAPH_INDEX_RELPATH
 # the live-tree half; it finds the repository root when a test runs, never at import, so the module imports off
 # the tree (the package half collects it before the marker deselects it).
 pytestmark = pytest.mark.live_tree
+
+
+@pytest.fixture(autouse=True)
+def _force_index_freshness_on() -> Iterator[None]:
+    """Story 245.1: a fixture test of the parked index-freshness check forces it on."""
+    from pyforge.core.gate_flags import force_gate_on
+
+    with force_gate_on("index_freshness_check"):
+        yield
+
 
 _PACKAGE_FILE = pyforge.marshal.__file__
 if _PACKAGE_FILE is None:

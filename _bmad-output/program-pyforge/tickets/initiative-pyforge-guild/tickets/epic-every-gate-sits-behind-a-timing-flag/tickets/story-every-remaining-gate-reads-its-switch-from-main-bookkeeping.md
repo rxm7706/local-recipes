@@ -1,0 +1,1 @@
+- (event) Surface reconcile 2027-01-01 (guild/coverage-gate-independence): Story 245.1 send-back skips coverage-gate jobs when station_suites is off. Paths: scripts/coverage_gates_ci.py

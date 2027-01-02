@@ -1,0 +1,1 @@
+- (event) Surface reconcile 2027-01-01 (mason/pyforge-mason): Story 245.1 named mason gate-switch paths. Paths: src/shared/packages/pyforge-mason/tests/conftest.py scripts/cfe_rebuild_guard_check.py

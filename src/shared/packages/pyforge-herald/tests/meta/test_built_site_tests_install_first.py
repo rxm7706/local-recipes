@@ -157,15 +157,18 @@ def test_ci_s_herald_live_job_installs_then_runs_the_live_half_strictly_with_the
     assert {"pyforge-herald", "site"} <= _setup_environments(live)
     runs = _pixi_runs(live)
     # The install's step comes first; the variable turns a missing install into failures.
+    # Story 245.1: a skipped station_suites job still writes the coverage JSON the upload requires.
     assert [str(step["run"]).strip() for step in runs] == [
         "pixi run --frozen -e site docs-site-install",
         "pixi run --frozen -e pyforge-herald pyforge-herald-live-test",
+        "pixi run --frozen -e pyforge-herald python scripts/station_suites_coverage_stub.py .steward/coverage/herald-live-${{ matrix.group }}.json",
     ]
     assert runs[1]["env"][DOCS_SITE_REQUIRED_ENV] == "1"
     package = jobs["herald-test"]
     assert "site" not in _setup_environments(package)
     assert [str(step["run"]).strip() for step in _pixi_runs(package)] == [
-        "pixi run --frozen -e pyforge-herald pyforge-herald-test"
+        "pixi run --frozen -e pyforge-herald pyforge-herald-test",
+        "pixi run --frozen -e pyforge-herald python scripts/station_suites_coverage_stub.py .steward/coverage/herald-unit-${{ matrix.group }}.json",
     ]
 
 

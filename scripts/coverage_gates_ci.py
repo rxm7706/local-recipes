@@ -54,6 +54,18 @@ from coverage_gate import (
 )
 
 
+def _skip_station_suites() -> int | None:
+    """Skip when station_suites is off; the gate jobs run on a bare estate Python."""
+    core_src = REPO / "src" / "shared" / "packages" / "pyforge-core" / "src"
+    if str(core_src) not in sys.path:
+        sys.path.insert(0, str(core_src))
+    try:
+        from pyforge.core.gate_switch import skip_script_if_off
+    except ImportError:
+        return None
+    return skip_script_if_off("station_suites")
+
+
 def _normalize_base(base: str) -> str:
     """``refs/remotes/origin/<name>`` for a bare branch name (GITHUB_BASE_REF is
     the name only) and for ``origin/<name>`` (what the pixi tasks pass); a sha,
@@ -609,6 +621,10 @@ def main(argv: list[str] | None = None) -> int:
         help="Print the stations and suites that would run as JSON; do not invoke pytest",
     )
     args = parser.parse_args(argv)
+
+    skipped = _skip_station_suites()
+    if skipped is not None:
+        return skipped
 
     paths = _resolve_changed_paths(args.base, args.head, args.paths_file)
     stations = sorted(touched_stations(paths))
