@@ -25,7 +25,7 @@ An upload reaches everyone who uses the channel and is not undone by a revert. T
 ## Requirements
 
 - **MASON-CAP-18 — checkout:** The Windows job shall check the repository out while the repository holds names with a colon.
-- **MASON-CAP-18 — channel:** WHERE a dispatch names a channel, the Windows job shall also take dependencies from it, after conda-forge.
+- **MASON-CAP-18 — channel:** WHERE a dispatch names a channel, the Windows job shall also take the dependencies of a `recipe.yaml` from it, after conda-forge.
 - **MASON-CAP-18 — no channel:** IF a dispatch names no channel, THEN the Windows job shall build against conda-forge alone.
 
 ## Invariants & Boundaries

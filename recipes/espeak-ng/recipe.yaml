@@ -212,7 +212,9 @@ extra:
 #    # conda does not rewrite a path inside a Windows program, so the path
 #    # that the build compiled in is wrong after the install. Upstream reads
 #    # ESPEAK_DATA_PATH first, and the activation scripts set it. kokoro-onnx
-#    # gives the path itself and works without them.
+#    # gives the path itself and works without them. They cover cmd,
+#    # PowerShell and pixi; `conda activate` in Git Bash runs only .sh scripts
+#    # and leaves the variable unset. They replace a value that was set before.
 #    # --without-pcaudiolib: drops the runtime audio-output dependency.
 #    # Nothing in this chain plays audio -- phonemizer and kokoro-onnx only
 #    # ever ask espeak-ng for phonemes, and kokoro does its own synthesis

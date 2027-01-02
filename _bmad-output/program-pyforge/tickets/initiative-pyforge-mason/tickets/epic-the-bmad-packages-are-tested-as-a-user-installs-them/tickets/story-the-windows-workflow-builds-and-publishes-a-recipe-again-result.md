@@ -30,3 +30,20 @@ MASON-CAP-18. Minted 2027-01-02 on the operator's ask of that date (the mason Dr
   because the test installed `onnx-asr` and the script wants `parakeet-mlx` on a Mac. Run 53259086640 has it with `parakeet-mlx`.
 - **One project for three systems:** `kokoro-onnx`, `kokoro-onnx-models` and `pysoundfile` lock for `linux-64`, `osx-arm64` and
   `win-64`. Windows takes `phonemizer` build 1, the other two build 0.
+- **The studio's other stages**, for the note in the recipe of `bmad-manticore`: run 53259327569 has music on `linux-64` and
+  `win-64` and sound effects on `win-64` and `osx-arm64`; run 53259487291 has the transcript and the graphics on `win-64`. Sound
+  effects on `linux-64` ran on a workstation.
+
+## Review
+
+An independent agent that did not build this, 2027-01-02, at `efbef32c6`: ACCEPT, with three low findings.
+
+| Finding | Answer |
+| --- | --- |
+| The page and the Story say that a run takes dependencies from the channel; a `meta.yaml` build does not | both say `recipe.yaml` |
+| `conda activate` in Git Bash does not set `ESPEAK_DATA_PATH` | said in the recipe; `kokoro-onnx` and pixi are not affected, so the published package stays |
+| The activation scripts replace a value the user had set | said in the recipe |
+
+It also noted two things that were there before. The upload step writes the channel's name into its shell text; only a person who can
+dispatch a workflow reaches it, and such a person can read the token already. The recipe of `espeakng-loader` has no Windows build
+step; its noarch package is built on Linux.
