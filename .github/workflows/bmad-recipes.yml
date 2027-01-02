@@ -59,13 +59,12 @@ jobs:
       run:
         shell: bash
     steps:
-      # The repository holds paths Windows cannot write: some past its 260-character limit, and some with a colon. Only
-      # recipes/ and two folders of docs/ are written here, and git is told not to refuse the other names it reads.
+      # The repository holds paths Windows cannot write: some past its 260-character limit. Only
+      # recipes/ and two folders of docs/ are written here.
       - name: Let git read the repository on Windows
         if: runner.os == 'Windows'
         run: |
           git config --system core.longpaths true
-          git config --system core.protectNTFS false
 
       - uses: actions/checkout@v7
         with:

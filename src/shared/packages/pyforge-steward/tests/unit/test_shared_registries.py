@@ -1,6 +1,9 @@
 """Story 243.2 (STEWRD-CAP-220): a pixi task edit changes only pixi.toml among the pixi-derived
 pages, and two unrelated CI job edits touch different registry files.
 
+Story 211.10 (STEWRD-CAP-217): ``oracle_decision_path`` writes a file name Windows can hold.
+
+
 The trees here are fixtures under ``tmp_path``. The live-tree module covers the checkout.
 """
 
@@ -203,6 +206,13 @@ def test_flag_off_budget_write_keeps_the_shared_file(tmp_path: Path, monkeypatch
     assert '"pyforge-steward-test@pyforge-steward" = 11' in text
     loaded = load_budgets(tmp_path)
     assert loaded["lanes"]["pyforge-steward-test@pyforge-steward"] == 11
+
+
+def test_oracle_decision_path_writes_a_windows_file_name(tmp_path: Path) -> None:
+    """STEWRD-CAP-217: the helper's file name holds no colon."""
+    path = oracle_decision_path(tmp_path, "spec-pyforge-unifying-strategy:UNIFY-CAP-15")
+    assert ":" not in path.name
+    assert path.name == "spec-pyforge-unifying-strategy__UNIFY-CAP-15.yaml"
 
 
 def test_assembled_refresh_preserves_ci_order_and_budget_comments(flag_on: None, tmp_path: Path) -> None:

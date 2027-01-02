@@ -4,7 +4,7 @@ sources:
   - docs/tutorials/onboard-a-machine.md
   - .gitattributes
   - scripts/pre_push_preflight.sh
-verified: 2027-01-01
+verified: 2027-01-02
 ---
 
 # Set up a Mac, Windows or Linux machine

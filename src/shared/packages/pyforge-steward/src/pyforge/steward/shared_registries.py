@@ -77,7 +77,8 @@ def budget_decision_dir(root: Path) -> Path:
 
 
 def oracle_decision_path(root: Path, cap_id: str) -> Path:
-    return oracle_decision_dir(root) / f"{cap_id}.yaml"
+    safe = cap_id.replace(":", "__")
+    return oracle_decision_dir(root) / f"{safe}.yaml"
 
 
 def contract_decision_path(root: Path, cap_id: str) -> Path:

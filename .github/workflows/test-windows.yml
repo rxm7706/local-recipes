@@ -127,12 +127,11 @@ jobs:
 
     steps:
       # The planning store holds paths longer than Windows' 260-character limit once the runner's
-      # workspace prefix is added, and names with a colon. Without the first line the checkout fails
-      # with "Filename too long", without the second with "invalid path". A build needs two folders.
+      # workspace prefix is added. Without core.longpaths the checkout fails with "Filename too long".
+      # A build needs two folders.
       - name: Let git read the repository on Windows
         run: |
           git config --system core.longpaths true
-          git config --system core.protectNTFS false
 
       - uses: actions/checkout@v7
         with:
@@ -276,6 +275,39 @@ jobs:
             anaconda -s https://api.anaconda.org -t "${ANACONDA_API_TOKEN}" \
               upload --user "${{ inputs.upload_channel }}" "$pkg"
           done
+
+  # Story 211.10: a dispatch of this workflow writes every tracked path on windows-latest.
+  # Recipe builds stay sparse. Story 211.1 later owns a dedicated checkout-portability workflow.
+  full-checkout-proof:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Let git write long paths on Windows
+        run: git config --system core.longpaths true
+
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - uses: ./.github/actions/setup-estate-python
+
+      - name: Prove every tracked path was written
+        shell: bash
+        run: |
+          set -euo pipefail
+          missing=0
+          while IFS= read -r -d '' path; do
+            if [ ! -e "$path" ]; then
+              echo "missing: $path"
+              missing=1
+            fi
+          done < <(git ls-files -z)
+          if [ "$missing" -ne 0 ]; then
+            exit 1
+          fi
+          echo "every tracked path was written"
+          python scripts/checkout_portability_check.py
 
   summary:
     needs: [detect-recipes, build-win-64]

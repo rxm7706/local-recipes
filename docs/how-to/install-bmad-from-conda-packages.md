@@ -4,7 +4,7 @@ sources:
   - recipes/bmad-method/test_skills.mjs
   - recipes/bmad-suite/documented_install.py
   - .github/workflows/bmad-recipes.yml
-verified: 2027-01-01
+verified: 2027-01-02
 ---
 
 # Install BMAD from conda packages
