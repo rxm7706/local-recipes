@@ -185,6 +185,15 @@ def test_each_station_suite_pytest_session_consults_station_suites() -> None:
     assert missing == [], "station suite pytest does not consult station_suites:\n" + "\n".join(missing)
 
 
+def test_the_lint_types_job_checkout_keeps_the_base_parent() -> None:
+    """A CI lint-types job at default depth 1 has no HEAD^1, so an off switch cannot skip."""
+    workflow = yaml.safe_load((_repo_root() / ".github" / "workflows" / "lint-types.yml").read_text(encoding="utf-8"))
+    steps = workflow["jobs"]["lint-types"]["steps"]
+    checkout = next(step for step in steps if str(step.get("uses", "")).startswith("actions/checkout"))
+    depth = (checkout.get("with") or {}).get("fetch-depth")
+    assert depth == 2, f"lint-types job checkout fetch-depth is {depth!r}, not 2"
+
+
 def test_pause_variables_still_pause_the_matching_workflow_job() -> None:
     workflow = yaml.safe_load((_repo_root() / ".github" / "workflows" / "lint-types.yml").read_text(encoding="utf-8"))
     jobs = workflow["jobs"]

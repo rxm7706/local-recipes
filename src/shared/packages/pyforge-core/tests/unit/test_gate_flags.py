@@ -201,6 +201,60 @@ def test_a_ci_pull_request_checkout_reads_the_base_commit(tmp_path: Path, monkey
     assert read_gate(_GATE, repo=repo) is True
 
 
+def _drop_origin_main(repo: Path) -> None:
+    _git(repo, "update-ref", "-d", "refs/remotes/origin/main")
+
+
+def test_a_live_shallow_pr_checkout_without_base_sha_reads_the_parent(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A CI pull-request checkout is depth 2 with no origin/main and no GITHUB_BASE_SHA.
+
+    HEAD is the merge commit (or the two-commit tip) and HEAD^1 stands for the base.
+    """
+    repo = tmp_path / "repo"
+    _init_repo(repo)
+    _write(repo, _REGISTRY_REL, _REGISTRY)
+    _write(
+        repo,
+        _FLAGS_REL,
+        json.dumps(_flags_payload(gate_variant="off"), indent=2) + "\n",
+    )
+    _commit_all(repo, "base holds the gate off")
+    _git(repo, "checkout", "-q", "-b", "work")
+    _write(
+        repo,
+        _FLAGS_REL,
+        json.dumps(_flags_payload(gate_variant="on"), indent=2) + "\n",
+    )
+    _commit_all(repo, "pull request turns the gate on")
+    _drop_origin_main(repo)
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "pull_request")
+    monkeypatch.setenv("GITHUB_BASE_REF", "main")
+    parent = _git(repo, "rev-parse", "HEAD^1").strip()
+    assert source_ref(repo) == parent
+    assert read_gate(_GATE, repo=repo) is False
+    skipped = skip_script_if_off(_GATE, repo=repo)
+    assert skipped == 0
+
+
+def test_a_missing_pr_source_fail_opens(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """When the base commit cannot be read, the gate stays on."""
+    repo = tmp_path / "repo"
+    _init_repo(repo)
+    _write(repo, _REGISTRY_REL, _REGISTRY)
+    _write(
+        repo,
+        _FLAGS_REL,
+        json.dumps(_flags_payload(gate_variant="off"), indent=2) + "\n",
+    )
+    _commit_all(repo, "only commit, gate off on the branch")
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "pull_request")
+    monkeypatch.setenv("GITHUB_BASE_REF", "main")
+    assert read_gate(_GATE, repo=repo) is True
+    assert skip_script_if_off(_GATE, repo=repo) is None
+
+
 def test_a_missing_key_reads_on(tmp_path: Path) -> None:
     repo = tmp_path / "repo"
     _seed_main(repo, gate_variant=None)

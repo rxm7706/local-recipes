@@ -107,6 +107,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
+        with:
+          # Story 245.1: two commits so a pull-request gate can read HEAD^1 as the base when origin/main is absent.
+          fetch-depth: 2
       # Story 117.18 (STEWRD-CAP-175): a pull request restores the cache main wrote and writes none. A cache
       # written from a PR ref can be read by that PR alone, and 14.9 GB of them had filled the repository's 40 GB limit.
       - uses: prefix-dev/setup-pixi@v0.11.3

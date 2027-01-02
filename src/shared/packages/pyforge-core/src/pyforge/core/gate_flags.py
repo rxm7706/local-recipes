@@ -4,10 +4,12 @@ Stations cannot import ``pyforge.doctor``, so the reader lives in this leaf.
 ``pyforge.steward.gate_flags`` turns the reader on. While it is off, every gate
 runs as it did on that Story's start. Gate switches live in the one flag tree
 and are mapped by ``scripts/gate_flags.toml``. The reader takes those switches
-from ``refs/remotes/origin/main``, or from the pull request's base in CI. A
-missing or unreadable switch reads on. A present value other than ``on`` or
-``off`` fails validation. Workflow triggers (``pull_request``, ``push``,
-``schedule``) are not flag values.
+from ``refs/remotes/origin/main``, or from the pull request's base in CI. On a
+CI pull-request checkout, ``GITHUB_BASE_SHA`` wins when it names a commit;
+otherwise ``origin/<GITHUB_BASE_REF>``; otherwise ``HEAD^1``, which a depth-2
+checkout holds as the base tip. A missing or unreadable switch reads on. A
+present value other than ``on`` or ``off`` fails validation. Workflow triggers
+(``pull_request``, ``push``, ``schedule``) are not flag values.
 
 Stdlib-only besides ``pyforge.core.process`` for git and ``pyforge.core.flags``
 for the environment overlay. Imports no ``pyforge.<station>``.
@@ -213,6 +215,9 @@ def source_ref(repo: Path, environ: Mapping[str, str] | None = None) -> str:
         remote = f"refs/remotes/origin/{base_ref}"
         if _rev_parse(repo, remote):
             return remote
+        parent = _git(repo, "rev-parse", "-q", "--verify", "HEAD^1^{commit}")
+        if parent:
+            return parent.strip()
     return ORIGIN_MAIN
 
 
