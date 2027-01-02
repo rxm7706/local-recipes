@@ -2167,3 +2167,66 @@ Not this entry's: a submission to conda-forge, a request to upstream for a licen
 `bmad-install-all` installs.
 
 Owner `spec-pyforge-mason` (MASON-CAP-18; Epic 56, Story 56.2).
+
+## 2027-01-01 — The BMAD packages reach the operator's channel from every platform
+
+The operator said on 2027-01-01: "we want to push all the rebuild bmad related local recipes to selfexmplainml first - if we have
+the ability to push more than just linux builds we want to do that".
+
+What was read that day: SelfExplainML holds `bmad-method` 6.12.0 and `bmad-loop` 0.12.0, sent by hand from Linux. The BMAD workflow
+builds and tests the packages on five platforms, and keeps none of them.
+
+So: a dispatch of that workflow can name a channel. When the five platforms pass, each package file goes there once, and a file
+the channel holds already stays.
+
+Owner `spec-pyforge-mason` (MASON-CAP-18; Epic 56, Story 56.3).
+
+## 2027-01-01 — One page says how to set up, install and test BMAD from the packages
+
+The operator said on 2027-01-01, of the test that puts all ten packages in one project: "Test them all together in one project -
+thats a great idea", and then: "all this should be documented in our local-recipes ; and all of this is part of knowledge-pack for
+bmad 7.3+".
+
+What was read that day: the commands stand in the description of `recipes/bmad-method/recipe.yaml` for the official packages, and
+in five other recipes for the optional ones. No page brings them together or says how to test the result. The BMAD v7 knowledge
+pack (`.claude/docs/bmad-v7-knowledge-base.md`) knows three install routes, none of them conda.
+
+So: a how-to page holds the setup, the install, the update and the tests for the ten packages. The knowledge pack gains a dated
+section on the conda route, and the agent card points to the page.
+
+Owner `spec-pyforge-mason` (MASON-CAP-18; Epic 56, Story 56.4).
+
+## 2027-01-01 — A new and an existing repository know what to configure for BMAD
+
+The operator asked on 2027-01-01 whether the how-to and the knowledge pack also say how to set up the repository itself: "there is
+more than just install right -- we have to setup the repo with some configuration too right.. to use bmad-loop tickets.py connect
+the workflow to use tea etc right". They did not. The operator then said: "the knowledge pack and documentation is probably the
+most important part -- because that what agents / humans will need and use", and "we want to be comprehesnive on what a new repo and
+and brownfield repo needs should use".
+
+What was read and run that day: the install page ends at "ask your coding agent to run `bmad setup`". Trial projects showed what
+comes after it. The loop reads settings that the default builder does not, and the other way round. Its hooks hold one machine's path
+in a file that teams commit. A misspelled key in its policy passes its own check in silence. In an environment that holds Node.js 20,
+Test Architect arrives one major version too old. None of that is on a page.
+
+So: one how-to for a new repository and one for an existing repository, which covers BMad v6 as well. One reference page names each
+file and each setting, who writes it, and what to commit. That page is also a knowledge file that the `bmad` skill of any
+repository can read. The documented-install test takes its settings from the how-to, so that the page and the test cannot differ.
+
+Owner `spec-pyforge-mason` (MASON-CAP-18; Epic 56, Story 56.5).
+
+## 2027-01-02 — The Windows build workflow builds and publishes again
+
+The operator asked on 2027-01-02 what Manticore misses on Linux and Windows to make videos on the user's own machine. On Windows it
+is the voice: this repository's `espeak-ng` had no Windows build, and its `phonemizer` asked for a package that Windows cannot
+install. Both are recipes of this repository, and the operator wants them there and on the SelfExplainML channel, not on conda-forge:
+"Both recipes and the workflow repair on PR 120, then publish to SelfExplainML".
+
+What was run that day: `test-windows.yml` stops at its checkout, run 53260317032 on main. Since 2026-12-30 the planning store holds
+file names with a colon, and Git on Windows refuses them. The workflow also builds against conda-forge alone, so a package whose
+dependency is only on our channel cannot be built by the workflow that publishes to that channel.
+
+So: the workflow reads the repository the way `bmad-recipes.yml` does, and takes only the two folders that a build needs. A run that
+names a channel to publish to also takes dependencies from it.
+
+Owner `spec-pyforge-mason` (MASON-CAP-18; Epic 56, Story 56.6).

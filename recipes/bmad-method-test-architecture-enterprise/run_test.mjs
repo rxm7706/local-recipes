@@ -24,9 +24,10 @@ test('the package is the version the recipe names', () => {
 })
 
 test('every command of package.json starts', () => {
-  // Read from the package, so a command that upstream adds is tested without an edit here.
+  // Read from the package, so a command that upstream adds is tested without an edit here. The number is that of
+  // 5.0.0: with fewer, upstream dropped a command that a user may call.
   const commands = Object.keys(pkg.bin)
-  assert.ok(commands.length > 1)
+  assert.ok(commands.length >= 20, `${commands.length} commands: ${commands.join(' ')}`)
   for (const command of commands.filter((name) => name !== MIGRATE)) {
     const { status, text } = run(command, '--help')
     assert.equal(status, 0, `${command}: ${text}`)

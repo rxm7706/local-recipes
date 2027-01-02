@@ -1066,3 +1066,13 @@ surfaces:
   switch_class: pause
   state: live
   owner: pyforge-mason
+- id: bmad-recipes.publish
+  workflow: .github/workflows/bmad-recipes.yml
+  job: publish
+  kind: ci-job
+  cost: low
+  gate: false
+  switch: PAUSE_BMAD_RECIPES
+  switch_class: pause
+  state: live
+  owner: pyforge-mason

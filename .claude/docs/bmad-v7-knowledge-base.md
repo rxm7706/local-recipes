@@ -10,6 +10,8 @@ Agents on any harness: open `docs/reference/bmad-v7-agent-card.md`. Section 17 i
 This is a dated snapshot. It is not revised in place: section 13 says how a later release is recorded.
 Read section 14 with the body: an addendum of 2026-12-06 that corrects or updates sections 2.2, 2.3, 7.4, 8.1,
 8.2, 8.4, 9, 10 and 11.
+Section 18 (2027-01-01) is the conda route: BMAD v7.3 in any project with pixi alone, and how to test it.
+Section 19 (2027-01-01) is the configuration of a repository, new or existing: what was run, and which lines above it corrects.
 
 ## 0. Sources, coverage and corrections to the brief
 
@@ -1407,3 +1409,76 @@ Section 12.2 is the 7.2.0 text and is not rewritten. Five of its rows read as fo
 | Read a build's result | The frontmatter of the Story's plan, or of the result file beside its ticket (`<stem>-result.md`): `status`, `blocked_reason`, `review`, `baseline_revision` |
 | Check requirement coverage | `tickets.py trace [dir]`; Doctor's linter for EARS and wording, `pixi run -e pyforge-guild python -m pyforge.doctor.bmad_spec_lint.spec_lint <paths>` |
 | Review code | `bmad-code-review` (default level `medium`; the 7.2 names `quick` and `thorough` map to `medium` and `high`) |
+
+## 18. Addendum of 2027-01-01: the conda route, and how an install is tested
+
+The body above is not rewritten. Section 2.2 lists three install routes. This addendum records a fourth, conda packages through pixi, which was run that day on linux-64, linux-aarch64, osx-64, osx-arm64 and win-64. The commands are in `docs/how-to/install-bmad-from-conda-packages.md`.
+
+It serves other projects. This repository's own BMAD still moves only through `pyforge steward upgrade bmad-core`.
+
+### 18.1 The packages
+
+| Package | Channel | Skills | Programs |
+|---|---|---|---|
+| `bmad-method` 7.3.0 | conda-forge | none in the package: `bmad-install-all` fetches them | `bmad-method`, `bmad-install-all` |
+| `bmad-loop` 0.13.2 | conda-forge | 3, laid by `bmad-install-all` | `bmad-loop`, `bmad-loop-install` |
+| `bmad-method-test-architecture-enterprise` 5.0.0 | conda-forge | 9, laid by `bmad-install-all` | 20 `tea-*` |
+| `bmad-eval-quality` 10.3.0 | conda-forge | none | `eval-quality`, `eval-quality-gates` |
+| `bmad-module-skill-forge` 14.7.0 | conda-forge | 16, by `bmad-skill-forge-install` | its helper program |
+| `bmad-manticore`, `bmad-animotion`, `bmad-holodeck-simulator`, `bmad-blender-cinematographer` | SelfExplainML | 15, 1, 1 and 1, each by `<package>-install` | none |
+| `bmad-method-sample-data` | SelfExplainML | none | `bmad-sample-data` |
+
+`bmad-install-all` installs the official modules alone, and the five SelfExplainML packages stay out of conda-forge. Both are operator rulings of 2027-01-01, in the notes and the memlog of mason's Epic 56.
+
+### 18.2 What was measured
+
+- The result equals upstream's `npx bmad-method install` and `uv tool install` file for file: 61 skills and the 152 files of the `bmad-loop` program. Shown on the five platforms with the packages that conda-forge serves (run 53223882158).
+- The conda packages of Test Architect 5.0.0 and eval-quality 10.3.0 hold every file of the npm packages `bmad-method-test-architecture-enterprise` and `eval-quality`, byte for byte (compared on 2027-01-01 with the registry's archives).
+- All ten packages work in one project: 79 skills, and the loop plans 3 of the 5 tickets of BMad's sample initiative. Shown on the five platforms with the builds of this repository (run 53229778462).
+
+### 18.3 Facts to know
+
+- **Two halves of Test Architect.** The module `tea` is skills. The `tea-*` programs are a package of their own, and `tea-evaluate` scores with `eval-quality`.
+- **Newest or released.** Without `--pinned`, `bmad-install-all` takes the default branch of each module, and `bmad-loop-install` puts the newest loop program beside the packaged release. With `--pinned` every skill comes from a release tag. Release 0.13.2 of `bmad-loop` reads no v7 ticket tree; the newest does. `bmad-loop-install --status` says which one runs.
+- **A module's record lists its skills.** The skill whose `bmod.toml` has a `[bmod]` table is the record: `bmod-core-tools` (11 skills), `bmod-method` (12), `bmod-toolsmith` (2) and `bmod-tea` (9) at 7.3.0 and 5.0.0. The one-skill modules creative and founder carry the table in the skill itself. Each other skill names its record in its own `bmod.toml`, as `bmod = "bmod-tea"`. A test that counts names by prefix misses a skill that is gone; the record shows it. `bmad-loop` at 0.13.2, Manticore, Holodeck and Blender have no record.
+- **Skills with no start script.** `bmad-loop-resolve` and `bmad-loop-sweep` read what a running loop hands them. `blender-cinematographer` and `holodeck-simulator` name none either. The `bmod-` records are metadata.
+- **`bmad-tea-evaluate` makes its own npm install** in `evals/`. `package.json` can link to the conda packages instead, and `_bmad/custom/bmad-tea-evaluate.toml` can tell the skill to keep that. Tried on linux-64 without an agent.
+- **conda-forge serves a new build late.** The anaconda.org API shows an upload at once; the CDN that pixi reads follows later. On 2027-01-01 `bmad-method` build 3 was uploaded by 21:48Z and on the CDN by 22:49Z.
+
+### 18.4 How an install is tested
+
+`recipes/bmad-method/test_skills.mjs` takes a finished project: each skill is the same in `.agents/skills` and `.claude/skills`, `bmad setup` runs with its default answers, and each skill's start script runs from both folders. It also looks for a skill that a record lists and the install did not bring, for a file that a `SKILL.md` names and its folder lacks, and for a skill with no start. Those three fail the test for a skill at a fixed release, and are a note for one from a default branch. `bmad-method status` runs last and fails on a missing module record in both cases. `recipes/bmad-suite/documented_install.py` runs the documented commands and compares the result with upstream's route. No agent runs, so a skill's conversation is not tested.
+
+## 19. Addendum of 2027-01-01: how a repository is configured
+
+The body above is not rewritten. It tells how this repository moved to v7. This addendum is for any other repository, after the install of section 18. The steps and the settings are on three pages, and are not repeated here:
+
+- `docs/how-to/set-up-bmad-in-a-new-repository.md`: from the install to a loop that builds tickets.
+- `docs/how-to/add-bmad-to-an-existing-repository.md`: the same with code, tests, a pipeline and rules in place, and from BMad v6.
+- `docs/reference/bmad-repository-configuration.md`: each file and setting, and what goes wrong. It carries the head of a knowledge guide, so a copy in `_bmad/custom/knowledge/` of any repository is found by the `bmad` skill.
+
+### 19.1 What was read, and what was run
+
+Read on 2027-01-01, at the default branches of that day: the documents and the code of BMAD-METHOD, its installer, `bmad-loop` (commit `1bb0c431b`), Test Architect 5.0.0, eval-quality 10.3.0, Skill Forge and Manticore. Run that day on linux-64, in trial repositories and without a coding agent: a new repository, one with code and rules of its own, a second person's clone, a linked worktree, and a project of BMad 6.12.4 that moved to 7.3.0.
+
+### 19.2 What the runs settled
+
+- **`bmad setup` deletes files of yours in `_bmad/scripts/` and `_bmad/method/scripts/`** when it renews the scripts. Team files go in `_bmad/custom/`.
+- **The loop and the default builder share no settings.** `bmad-loop` drives `bmad-build-auto`. With `review = "high"` and `verify_commands` in the file of `bmad-agent-dev`, `bmad-build-auto` still resolves `quick` and no commands.
+- **A misspelled key or table in `.bmad-loop/policy.toml` is ignored,** and `bmad-loop validate` exits 0. A wrong value is refused.
+- **A policy needs only what differs from the defaults,** and `bmad-loop init` leaves an existing one alone.
+- **The loop's hooks can be personal.** A copy of the loop's own profile in `.bmad-loop/profiles/claude.toml`, with `config_path` at `.claude/settings.local.json`, keeps them out of the shared settings. Without it, `init` in a second clone changes the tracked file, and leaves the `StopFailure` hook at the first person's path while `validate` passes.
+- **A clone has the skills and not the newest loop program.** That program is in `.pixi/`, so `bmad-loop-install` runs once for each clone.
+- **An environment that holds Node.js 20 gives Test Architect 4.11.0** in place of 5.0.0, without an error. BMAD gets an environment of its own in an existing repository.
+- **The skills need `uv` on the path of the agent's shell, and the build and review skills need a network.** Those start with `uv run --no-cache`; offline they stop, because they cannot fetch `jinja2`.
+- **The `bmad` skill reads team guides.** `knowledge.py --search` puts a file of `_bmad/custom/knowledge/` beside the modules' own help.
+
+### 19.3 Lines above that no longer hold
+
+- Sections that name `spec_lint.py`: v7.3.0 ships none. This repository's own linter is Doctor's.
+- Sections 8 and 10, marshal's range `<0.13` for `bmad-loop`: it is `<0.14`.
+- Section 2.2 and every line that calls a v6 installer: section 18 holds.
+
+### 19.4 Not run
+
+A conversation with an agent, a build, a run of the loop, and a verdict of Test Architect. What the pages say of these comes from the skills and the documents. Upstream differs with itself in places; the reference page follows the skill or the code.

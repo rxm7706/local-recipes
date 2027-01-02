@@ -1,7 +1,7 @@
 ---
 title: "the BMAD recipes match conda-forge"
 ticket: 3
-status: built
+status: done
 baseline_revision: "9d469d589e00bc9eed296dbe00c2eb03f58c2a50"
 ---
 

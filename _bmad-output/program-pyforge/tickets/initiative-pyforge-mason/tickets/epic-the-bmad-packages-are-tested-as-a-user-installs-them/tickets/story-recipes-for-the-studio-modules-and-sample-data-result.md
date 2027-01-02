@@ -1,7 +1,7 @@
 ---
 title: "recipes for the studio modules and sample data"
 ticket: 2
-status: built
+status: done
 baseline_revision: "50c48d006c909ba03f8289251e1d0e6be40fcd71"
 ---
 

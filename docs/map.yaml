@@ -68,6 +68,18 @@ pages:
     quadrant: how-to
     owner: pyforge-steward
     kind: authored
+  - path: how-to/install-bmad-from-conda-packages.md
+    quadrant: how-to
+    owner: mason
+    kind: authored
+  - path: how-to/set-up-bmad-in-a-new-repository.md
+    quadrant: how-to
+    owner: mason
+    kind: authored
+  - path: how-to/add-bmad-to-an-existing-repository.md
+    quadrant: how-to
+    owner: mason
+    kind: authored
   - path: how-to/launch-a-cost-saving-interactive-session.md
     quadrant: how-to
     owner: fleet
@@ -318,6 +330,10 @@ pages:
     owner: scribe
     kind: generated
     generator: scripts/docs_bmad_estate.py
+  - path: reference/bmad-repository-configuration.md
+    quadrant: reference
+    owner: mason
+    kind: authored
   - path: reference/bmad-v7-agent-card.md
     quadrant: reference
     owner: scribe

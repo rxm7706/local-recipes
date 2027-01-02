@@ -1,12 +1,28 @@
+conda_install_tool: pixi
 conda_build_tool: rattler-build
 github:
   branch_name: main
   tooling_branch_name: main
 conda_build:
   error_overlinking: true
+  pkg_format: '2'
 conda_forge_output_validation: true
-# The package is built for each platform; these two are not built unless they are named.
+workflow_settings:
+  store_build_artifacts:
+  - platform:
+    - linux_64
+    - linux_aarch64
+    - osx_64
+    - osx_arm64
+    - win_64
+    value: true
 provider:
   linux_aarch64: default
   osx_arm64: default
 test: native_and_emulated
+bot:
+  automerge: true
+  inspection: hint
+  check_solvable: true
+shellcheck:
+  enabled: true

@@ -7,7 +7,7 @@ sources:
   - .github/workflows/test-windows.yml
   - .github/workflows/sync-pypi-mappings.yml
   - .github/workflows/platform-deploy.yml
-verified: 2027-01-01
+verified: 2027-01-02
 ---
 
 # GitHub Actions recipe CI
@@ -80,7 +80,7 @@ gh workflow run test-linux.yml -f recipes="all" -f architecture="linux-64"
 
 - **Skip keywords.** `test-all.yml` builds nothing when the head commit message contains `[skip ci]` or `[ci skip]`. `test-linux.yml` also honours `[skip linux]`, and `test-windows.yml` honours `[skip windows]`.
 - **Artifacts.** A build job uploads its packages as a workflow artifact named for the platform and the recipe, for example `linux-64-pandas`.
-- **Publishing is opt-in.** The three platform workflows take an `upload_channel` input. Left empty, a run publishes only the workflow artifact. Set, it uploads to that anaconda.org channel and needs the `ANACONDA_API_TOKEN` repository secret. `test-all.yml` has no such input.
+- **Publishing is opt-in.** The three platform workflows take an `upload_channel` input. Left empty, a run publishes only the workflow artifact. Set, it uploads to that anaconda.org channel and needs the `ANACONDA_API_TOKEN` repository secret. A Windows run that names a channel also takes the dependencies of a `recipe.yaml` from it, after conda-forge; a `meta.yaml` still builds against conda-forge alone. `bmad-recipes.yml` takes the same input and uploads the packages of its five platforms at once, when all five passed: `gh workflow run bmad-recipes.yml -f upload_channel=SelfExplainML`. `test-all.yml` has no such input.
 - **`sync-pypi-mappings.yml` is manual only.** Its weekly schedule and push trigger were removed after 32 consecutive failures, caused by a stale pixi pin in `.github/actions/sync-pypi-mappings/action.yml`. The workflow's header says the schedule stays off until one manual dispatch comes back green.
 - **Where the Linux build layout comes from.** The repository started from the layout of conda-forge's staged-recipes repository. The Linux jobs still use it: they run `.scripts/run_docker_build.sh`, or mount the checkout at the container's staged-recipes directory. No workflow inherited from upstream remains. The retired ones are recorded with `state: retired` in `docs/governance/ci-surfaces.yaml`.
 

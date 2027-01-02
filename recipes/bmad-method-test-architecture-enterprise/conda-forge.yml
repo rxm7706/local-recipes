@@ -15,14 +15,15 @@ workflow_settings:
     - linux_ppc64le
     - osx_64
     - osx_arm64
+    - win_64
     value: true
 noarch_platforms:
 - linux_64
-- win_64
-- osx_64
-- osx_arm64
 - linux_aarch64
 - linux_ppc64le
+- osx_64
+- osx_arm64
+- win_64
 build_platform:
   linux_ppc64le: linux_64
 provider:
@@ -31,9 +32,8 @@ provider:
 test: native_and_emulated
 bot:
   automerge: true
-  inspection: update
+  inspection: hint
   check_solvable: true
-  run_deps_from_wheel: true
   version_updates:
     sources:
     - githubreleases

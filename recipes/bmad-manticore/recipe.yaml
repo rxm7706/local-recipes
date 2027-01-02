@@ -13,7 +13,7 @@ source:
   sha256: f96ed20a13cc9d21a89685af125e8661b95551dbd2c2bd7a3cf9feff0a9543ca
 
 build:
-  number: 1
+  number: 2
   noarch: generic
   python:
     # The scripts are data here: a compiled copy would land in the user's skill folders.
@@ -68,7 +68,8 @@ about:
 
         pixi run bmad-manticore-install -t claude-code,universal
 
-    Then ask your coding agent to run `bmad setup`.
+    Then ask your coding agent to run `bmad setup`, and after it `mc-setup`, which
+    configures the studio.
 
 extra:
   recipe-maintainers:
@@ -142,4 +143,23 @@ extra:
 #    # bmad-method brings the Node, Python, uv and git the skills use, and
 #    # ffmpeg is the one other program the pipeline always needs. The engines
 #    # for transcription, generation and graphics are chosen in mc-setup.
+#    #
+#    # What a Mac with Apple Silicon needs beside this package (Manticore's own
+#    # scripts, run on osx-arm64 on 2027-01-02):
+#    #   transcript: parakeet-mlx, with macos = "14.5" under
+#    #     system-requirements in pixi.toml, because mlx asks for it
+#    #   graphics: hyperframes (it downloads its own Chrome) and
+#    #     playwright-python
+#    #   narration: kokoro-onnx, kokoro-onnx-models and pysoundfile; the first
+#    #     two, and the espeak-ng they need, are recipes of this repository
+#    #   music: pytorch, transformers 4.43.4, scipy
+#    #   sound effects: those, and diffusers 0.31.0 and accelerate
+#    # Linux and Windows (linux-64 and win-64, the same day) need the same, with
+#    # onnx-asr and huggingface_hub for the transcript. conda-forge has no
+#    # libvpx for Windows, so its ffmpeg there cannot write the transparent
+#    # WebM of mc-stream-pack; a full ffmpeg build from elsewhere can.
+#    # Narration and music need two environments: conda-forge's transformers
+#    # 4.43.4 asks for numpy below 2, and kokoro-onnx for numpy 2.0.2 or later.
+#    # Manticore starts most scripts with uv run, which fetches from PyPI; the
+#    # python of the environment uses the conda packages.
 ####

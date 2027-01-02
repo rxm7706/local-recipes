@@ -1,0 +1,1 @@
+@set "ESPEAK_DATA_PATH="

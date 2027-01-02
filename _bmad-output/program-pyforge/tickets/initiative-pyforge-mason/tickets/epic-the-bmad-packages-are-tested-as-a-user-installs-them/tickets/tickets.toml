@@ -19,3 +19,47 @@ covers = ["MASON-CAP-18"]
 after = [1]
 hitl = false
 risk = "low"
+
+[[entry]]
+id = 3
+type = "story"
+title = "the BMAD workflow publishes to a channel"
+description = "A dispatch of the BMAD workflow can name an anaconda.org channel, and the packages of the five platforms go there once all five passed."
+verify = "a dispatch with upload_channel SelfExplainML puts the packages in the channel, and each resolves from it on the five platforms"
+covers = ["MASON-CAP-18"]
+after = [2]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 4
+type = "story"
+title = "one page sets up, installs and tests BMAD from the packages"
+description = "A how-to page holds the setup, the install, the update and the tests for the ten BMAD packages, and the BMAD v7 knowledge pack and its agent card know the conda route."
+verify = "docs-currency-check and docs-map-hygiene-check exit 0, and each command of the page is one that the documented-install test ran"
+covers = ["MASON-CAP-18"]
+after = [3]
+hitl = false
+risk = "low"
+
+[[entry]]
+id = 5
+type = "story"
+title = "a new and an existing repository know what to configure for BMAD"
+description = "Two how-to pages take a new and an existing repository from the install to planned, built and tested work, and one reference page names each file and setting. The reference is also a knowledge file for the bmad skill of any repository."
+verify = "the documented-install test takes the settings of the new-repository page, and bmad-loop validate finds nothing wrong with them but a missing coding agent"
+covers = ["MASON-CAP-18"]
+after = [4]
+hitl = false
+risk = "low"
+
+[[entry]]
+id = 6
+type = "story"
+title = "the Windows workflow builds and publishes a recipe again"
+description = "test-windows.yml checks the repository out on Windows, and a dispatch that names a channel also takes dependencies from that channel."
+verify = "a dispatch for espeak-ng and then one for phonemizer, each with upload_channel SelfExplainML, puts both in the channel, and the narration of Manticore runs on Windows from it"
+covers = ["MASON-CAP-18"]
+after = [3]
+hitl = false
+risk = "medium"

@@ -8,6 +8,9 @@ Task-oriented documentation: "how do I do X?" operational instructions.
 |-------|-------|
 | [`recipe-testing-and-builds.md`](recipe-testing-and-builds.md) | Local builds, `test-recipes.py`, platform matrix, platform CI locally |
 | [`github-actions-recipe-ci.md`](github-actions-recipe-ci.md) | On-demand GitHub Actions recipe CI |
+| [`install-bmad-from-conda-packages.md`](install-bmad-from-conda-packages.md) | Put BMAD v7.3 into any project with pixi: set up, install, update and test the ten packages |
+| [`set-up-bmad-in-a-new-repository.md`](set-up-bmad-in-a-new-repository.md) | Configure a new repository for BMAD v7.3: rules, tickets, builds, Test Architect and the loop |
+| [`add-bmad-to-an-existing-repository.md`](add-bmad-to-an-existing-repository.md) | Add BMAD v7.3 to a repository with code, tests and a pipeline, or move it from BMad v6 |
 | [`pixi-tasks.md`](pixi-tasks.md) | Generated list of every pixi task and the environments that run it |
 | [`troubleshooting-recipe-builds.md`](troubleshooting-recipe-builds.md) | Common build failure fixes |
 | [`air-gapped-mirror-setup.md`](air-gapped-mirror-setup.md) | Offline mirror and Artifactory setup (procedural) |

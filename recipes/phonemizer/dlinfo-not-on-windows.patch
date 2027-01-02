@@ -1,0 +1,14 @@
+phonemizer/backend/espeak/api.py imports dlinfo on every system but Windows, where dlinfo does not work.
+The metadata asks for it everywhere.
+
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -42,7 +42,7 @@
+ dependencies = [
+     "joblib",
+     "attrs>=18.1",
+-    "dlinfo",
++    "dlinfo; sys_platform != 'win32'",
+     "typing-extensions"]
+ 
+ [project.optional-dependencies]

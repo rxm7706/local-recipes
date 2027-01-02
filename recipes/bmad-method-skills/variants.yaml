@@ -1,0 +1,4 @@
+# The skills' scripts declare requires-python >=3.11, so this overrides the conda-forge 3.10 floor upward. On conda-forge it
+# comes from conda-forge-pinning; the BMAD workflow builds without global pinning, so it is supplied here.
+python_min:
+  - "3.11"

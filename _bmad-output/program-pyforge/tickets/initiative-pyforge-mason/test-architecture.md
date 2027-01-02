@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: mason
-source_fingerprint: 5b1b6b5a514053df
-story_count: 162
+source_fingerprint: 69d4923b95133170
+story_count: 166
 test_file_count: 51
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-mason`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 162
+- **Stories parsed:** 166
 - **Epics parsed:** 56
 - **Test files inventoried:** 51 under `src/shared/packages/pyforge-mason/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `5b1b6b5a514053df`
+- **Source fingerprint:** `69d4923b95133170`
 
 ## Risk Assessment
 
@@ -316,6 +316,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 55.3 | the BMAD recipes match conda-forge | none observed |
 | 56.1 | the documented install commands work on three platforms | none observed |
 | 56.2 | recipes for the studio modules and sample data | none observed |
+| 56.3 | the BMAD workflow publishes to a channel | none observed |
+| 56.4 | one page sets up, installs and tests BMAD from the packages | none observed |
+| 56.5 | a new and an existing repository know what to configure for BMAD | none observed |
+| 56.6 | the Windows workflow builds and publishes a recipe again | none observed |
 
 ## Quality Gates
 

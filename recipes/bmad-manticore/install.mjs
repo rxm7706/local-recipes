@@ -45,5 +45,5 @@ if (args.includes('--dry-run')) {
 
 const child = spawnSync(process.execPath, [cli, ...command], { stdio: 'inherit' })
 if (child.error) fail(`cannot run ${cli}: ${child.error.message}`)
-if (child.status === 0) console.log('Next, ask your coding agent to run `bmad setup`.')
+if (child.status === 0) console.log('Next, ask your coding agent to run `bmad setup`, and then `mc-setup`.')
 process.exit(child.status ?? 1)

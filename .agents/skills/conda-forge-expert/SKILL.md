@@ -7,7 +7,7 @@ description: |
 
   USE THIS SKILL WHEN: creating or updating conda recipes, fixing conda-forge
   build failures, or performing any task related to conda packaging.
-version: 8.111.0
+version: 8.111.1
 allowed-tools: [conda_forge_server]
 ---
 
@@ -2603,6 +2603,8 @@ curl -s https://pypi.org/pypi/httpx/json | python -c "import sys,json; print([r 
 
 **Case study**: DB-GPT v0.8.0 multi-output spec audit (Jun 17, 2026; `docs/specs/db-gpt-conda-forge.md`). The `dbgpt-app` output depends on `dbgpt[client,cli,agent,simple_framework,framework,code,proxy_openai,proxy_tongyi,proxy_zhipuai]` + `dbgpt-ext[rag,storage_chromadb]`, where `dbgpt`/`dbgpt-ext` are *sibling outputs in the same recipe*, built without extras. The first-draft spec listed only `pin_subpackage` on the siblings + a handful of direct deps, missing ~50 of the flattened **68** external run-deps; `pip_check` would have failed at CI. Two extras-resolution traps surfaced: (a) `httpx[socks]` → the spec guessed `httpx-socks` (absent from conda-forge) when the real dep is `socksio` (present); (b) `qianfan` was listed as required but lives only in the **non-activated** `proxy_qianfan` extra — dropped. Reading every activated extra from the `dbgpt-core`/`dbgpt-ext` pyproject, deduping, and mapping to conda names produced the correct 68-dep set and caught both.
 
+**Addendum (v8.111.1, Jan 1, 2027) — the bounds of a flattened extra go stale, and the bot cannot see it.** Upstream's `[project.dependencies]` reaches the wheel as plain `Requires-Dist`; an extra's bounds stay behind a marker, so `bot.run_deps_from_wheel` and `pip check` pass over them. `onnx-asr` 0.12.0 excluded `onnxruntime` 1.24.1, 1.25.* and 1.26.0 in its `cpu` extra, flattened here to `<1.25`. Upstream dropped the exclusions; the cap stayed through 0.14.0. It gave 1.24.4, which refuses a model whose weights are a file of their own in the cache of `huggingface_hub` 1.32 or newer, and every test of the recipe stayed green, because none loads a model. So at each bump, read the extra again and copy its bounds as they are: an exclusion list stays a list, and is not widened into a cap. Note in the CFE comments which extra a line comes from.
+
 A follow-up optimizer check **`DEP-006`** ("upstream dep uses `pkg[extra]` — verify the extra's deps are flattened into `run:`, and that any sibling-output extra is expanded past its `pin_subpackage`") would catch this at gate-time alongside G10's proposed `DEP-005`. Tracked as a skill TODO; not yet shipped.
 
 ### G26. Loosening upstream `==` pins to `>=` requires patching the source pyproject when `pip_check: true` — the wheel METADATA bakes in the `==`
@@ -4826,6 +4828,7 @@ To run an off-cycle audit locally: `.agents/skills/conda-forge-expert/automation
 
 ## Version History
 
+- **v8.111.1** (Jan 1, 2027) — **The bounds of a flattened extra go stale, and the bot cannot see it (PATCH; G25 addendum).** From lifting the `onnxruntime <1.25` cap of `onnx-asr`. See `CHANGELOG.md`.
 - **v8.111.0** (Jan 1, 2027) — **The full `conda-forge.yml` page lists the `bot` keys and the lint messages, and a new compiled recipe asks for conda-forge's own ARM runners (MINOR; G82 corrected).** The retro of the Test Architect feedstock's move to 5.0.0 (mason Epic 55). It is also the first number since v8.110.4: the 33 dated entries recorded without one between 2026-12-16 and 2026-12-27 ship under it. See `CHANGELOG.md`.
 - **v8.110.4** (Dec 17, 2026) — **BMAD v7 wave 2 green-fix: eight conda-forge-expert meta tests read the converted tree (PATCH; test-only; no new gotcha).** The fleet-picture, forward-dependency, dashboard-resolver and bmad-loop-skills meta tests are restated to the v7 facts they guard: the ticket-trace probe, the archived v6 epics files, a scratch checkout for `PROJECT_SOURCES`, and the lock's record of bmad-loop's three skills. No script changed. See `CHANGELOG.md`.
 - **v8.110.3** (Dec 16, 2026) — **doctor Story 83.4 follow-up: the spec-surface stamp's meta-test reads the ticket tree (PATCH; no new gotcha).** `scripts/spec_surface_check.py` keys a Spec `<initiative>/<spec slug>`, reads its surface from the initiative's ticket and is reconciled by a `Surface reconcile` line on the initiative's `.memlog.md`; `tests/meta/test_spec_surface_check.py` now builds its fixtures with the testing kit instead of v6 `SPEC.md` folders. Test-only. See `CHANGELOG.md`.

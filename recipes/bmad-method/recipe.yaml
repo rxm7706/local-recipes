@@ -18,7 +18,7 @@ source:
   sha256: 825b62685ac2390a7e413a13cb3e165c64b9f4e2ffdd828fe660ddfb876e3e39
 
 build:
-  number: 3
+  number: 5
   noarch: generic
 
 requirements:
@@ -50,11 +50,18 @@ tests:
         EXPECTED_SKILLS: "bmad-agent-:6 bmad-build:1 bmad-toolsmith:1 bmad-founder-:1 bmad-creative-:1 bmad-tea:9 bmad-loop-:3"
       content:
         - node --test run_test.mjs
+        # Every skill of every official module, and the loop's program at its release.
         - node test_skills.mjs bmad-install-all --pinned
     files:
       recipe:
         - run_test.mjs
         - test_skills.mjs
+    requirements:
+      run:
+        # The other packages of the documented install, at their newest: a release that breaks it fails here.
+        - bmad-loop >=${{ bmad_loop_version }}
+        - bmad-eval-quality
+        - bmad-method-test-architecture-enterprise >=${{ tea_version }}
   - package_contents:
       files:
         - lib/node_modules/bmad-method/bin/bmad-method.js
@@ -101,13 +108,22 @@ about:
 
     **Installing the official BMad modules and programs**
 
-        pixi add bmad-method bmad-loop bmad-eval-quality
+        pixi add bmad-method bmad-loop bmad-eval-quality bmad-method-test-architecture-enterprise
         pixi run bmad-install-all -t claude-code,universal --no-telemetry
 
     This takes the newest of everything: the skills of each module and the
-    `bmad-loop` program, from their default branches on GitHub. Add `--pinned` for
-    released versions, the same files in every new repository. The ticket tree of BMad v7
-    needs the newest `bmad-loop`; release ${{ bmad_loop_version }} runs the plans of BMad v6.
+    `bmad-loop` program, from their default branches on GitHub. The Test Architect
+    programs (`tea-*`) and `eval-quality`, which `tea-evaluate` scores with, are the
+    releases of their packages.
+
+    **Installing released versions instead**
+
+        pixi add bmad-method bmad-loop bmad-eval-quality bmad-method-test-architecture-enterprise
+        pixi run bmad-install-all --pinned -t claude-code,universal --no-telemetry
+
+    The same package versions give the same files in every new repository. To update, run
+    the `pixi update` line below, then this `--pinned` command again. The ticket tree of
+    BMad v7 needs the newest `bmad-loop`; release ${{ bmad_loop_version }} runs the plans of BMad v6.
 
     **Installing an optional module**
 
@@ -123,7 +139,7 @@ about:
 
     **Updating the official BMad modules and programs**
 
-        pixi update bmad-method bmad-loop bmad-eval-quality
+        pixi update bmad-method bmad-loop bmad-eval-quality bmad-method-test-architecture-enterprise
         pixi run bmad-install-all -t claude-code,universal --no-telemetry
 
     **Updating an optional module**
@@ -159,7 +175,7 @@ extra:
   cfe-pip-check: "false"
   cfe-on-conda-forge-status: confirmed-on-conda-forge
   cfe-on-conda-forge-feedstock: https://github.com/conda-forge/bmad-method-feedstock
-  cfe-forge-recipe-updates-needed: [shorter-pixi-add-line-in-description]
+  cfe-forge-recipe-updates-needed: []
   cfe-forge-blocker-list: []
   cfe-last-checked: "2026-12-25T13:14:04Z"
   cfe-generated-by-version: 8.81.0
@@ -221,6 +237,16 @@ extra:
 #    # the description drops textual, pyte, rich and tomlkit: bmad-loop 0.13.2 build 1
 #    # on conda-forge requires them. The feedstock's description keeps the longer
 #    # line, which still works; the shorter one can go with its next build.
+#    # number 4 (2027-01-01): same version, new content (G113). The pixi add and
+#    # pixi update lines of the description name
+#    # bmad-method-test-architecture-enterprise, which holds the tea-* programs;
+#    # bmad-install-all lays the Test Architect skills alone. The feedstock carries it
+#    # since its build 4 (2027-01-01).
+#    # number 5 (2027-01-01): same version, new content (G113). The --pinned install has
+#    # a section with its own commands in the description. The test installs the four
+#    # official packages together, starts their programs, and takes the list of skills
+#    # from each module's record. The feedstock carries it since its build 5
+#    # (2027-01-01, commit 7b63087).
 # tests:
 #    # bmad-install-all --help and --dry-run read agents.json and modules.yaml
 #    # from the installed package and exit 0 without a network call; zero agent

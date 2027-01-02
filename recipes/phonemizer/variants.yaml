@@ -1,0 +1,3 @@
+# conda-forge's pinning gives this value there. This repository's build workflows have no pinning.
+python_min:
+  - "3.11"
