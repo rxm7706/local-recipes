@@ -27,7 +27,7 @@ MASON-CAP-18. Minted 2027-01-01 on the operator's ask of that date (the mason Dr
 | MASON-CAP-18 true | the page's last section says which commands ran where. On linux-64 its steps 1 to 6 and the `evals/` link ran from conda-forge and SelfExplainML: 79 skills, and `3 ready of 5 tickets`. |
 | MASON-CAP-18 pack | section 18 is added; above it, one pointer line at the top is new and no line changed. |
 | MASON-CAP-18 card | the row *Put BMAD into another project with pixi, or test such an install*. |
-| MASON-CAP-18 together | run 53229778462 at `f3719beaf`, each of the five platforms: 79 skills of the ten packages in one project, and the loop plans 3 of the 5 sample tickets. |
+| MASON-CAP-18 together | run 53229778462 at `f3719beaf`, and run 53233996629 at `bbe040d31` with the stricter skill test, each of the five platforms: 79 skills of the ten packages in one project, and the loop plans 3 of the 5 sample tickets. |
 
 ## Measured
 

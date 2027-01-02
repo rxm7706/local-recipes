@@ -175,7 +175,7 @@ extra:
   cfe-pip-check: "false"
   cfe-on-conda-forge-status: confirmed-on-conda-forge
   cfe-on-conda-forge-feedstock: https://github.com/conda-forge/bmad-method-feedstock
-  cfe-forge-recipe-updates-needed: [pinned-commands-in-description]
+  cfe-forge-recipe-updates-needed: []
   cfe-forge-blocker-list: []
   cfe-last-checked: "2026-12-25T13:14:04Z"
   cfe-generated-by-version: 8.81.0
@@ -245,7 +245,8 @@ extra:
 #    # number 5 (2027-01-01): same version, new content (G113). The --pinned install has
 #    # a section with its own commands in the description. The test installs the four
 #    # official packages together, starts their programs, and takes the list of skills
-#    # from each module's record.
+#    # from each module's record. The feedstock carries it since its build 5
+#    # (2027-01-01, commit 7b63087).
 # tests:
 #    # bmad-install-all --help and --dry-run read agents.json and modules.yaml
 #    # from the installed package and exit 0 without a network call; zero agent
