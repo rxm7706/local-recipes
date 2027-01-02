@@ -1,7 +1,7 @@
 ---
 title: "a new and an existing repository know what to configure for BMAD"
 ticket: 5
-status: built
+status: done
 baseline_revision: "e59f4dc51"
 ---
 
