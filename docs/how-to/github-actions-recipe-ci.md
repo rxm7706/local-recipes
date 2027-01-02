@@ -27,7 +27,7 @@ Manual recipe CI — dispatch with `gh workflow run`:
 | Test All | `gh workflow run test-all.yml -f recipes="NAME"` | All platforms (calls `test-{linux,macos,windows}.yml`) |
 | Test Linux | `gh workflow run test-linux.yml -f recipes="NAME"` | Linux builds in Docker |
 | Test macOS | `gh workflow run test-macos.yml -f recipes="NAME"` | Native macOS builds |
-| Test Windows | `gh workflow run test-windows.yml -f recipes="NAME"` | Native Windows builds |
+| Test Windows | `gh workflow run test-windows.yml -f recipes="NAME"` | Native Windows builds; a dispatch also runs `full-checkout-proof`, which writes every tracked path on `windows-latest` |
 | Sync PyPI mappings | `gh workflow run sync-pypi-mappings.yml` | Refresh conda-forge-expert PyPI mappings |
 | Platform deploy | `gh workflow run platform-deploy.yml -f ci_run_id=ID -f platform_digest=SHA -f sidecar_digest=SHA -f mcp_host_digest=SHA` | Deploy platform from a CI promotion artifact. Only `ci_run_id` is required. For a run that pushed its images, give the three `*_digest` inputs (registry manifest digests). For a run that pushed nothing, give `platform_image_id`, `sidecar_image_id` and `mcp_host_image_id` instead: the Warden verdict and the image IDs are verified, then the render step fails, since an image ID names nothing a registry serves. See [platform deployment architecture](../explanation/platform-deployment-architecture.md). |
 

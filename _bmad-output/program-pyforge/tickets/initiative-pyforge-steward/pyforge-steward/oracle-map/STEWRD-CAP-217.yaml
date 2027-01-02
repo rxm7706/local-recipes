@@ -1,8 +1,12 @@
-sources: []
+sources:
+- shared_registries.py
 proof:
-- none
-tests: []
-notes: 'Ready, not built: Epic 211 (the steward Dream entry of 2026-12-26, "One checkout
-  works the same on Windows, macOS and Linux") carries it in nine Stories. Each Story
-  that lands names its modules and tests here.'
+- package
+tests:
+- unit/test_shared_registries.py
+notes: 'Story 211.10 (Epic 211; the steward Dream entries of 2026-12-26 and 2027-01-02):
+  eighteen oracle-map file names that held a colon are renamed, `oracle_decision_path`
+  writes a name Windows can hold, and `scripts/checkout_portability_check.py` refuses
+  a tracked path whose part holds a colon, behind `pyforge.steward.gate.checkout_portability_check`.
+  Stories 211.1 to 211.9 stay unbuilt; STEWRD-CAP-217 stays ready.'
 id: STEWRD-CAP-217

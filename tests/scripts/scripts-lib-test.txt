@@ -8,6 +8,7 @@ tests/scripts/test_build_pixi_mirror.py
 tests/scripts/test_cap_citation_check.py
 tests/scripts/test_cap_citation_rewrite.py
 tests/scripts/test_cfe_rebuild_guard_check.py
+tests/scripts/test_checkout_portability_check.py
 tests/scripts/test_ci_surface_gates.py
 tests/scripts/test_deck_currency.py
 tests/scripts/test_deck_facts.py

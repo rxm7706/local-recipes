@@ -22,6 +22,7 @@ from pyforge.steward.shared_registries import (
     contract_decision_dir,
     derived_oracle_rows,
     oracle_decision_dir,
+    oracle_decision_path,
     oracle_guard_text,
 )
 
@@ -74,7 +75,7 @@ def test_the_oracle_map_matches_the_rows_derived_from_test_metadata() -> None:
     missing = []
     mismatched = []
     for cap_id, row in sorted(derived.items()):
-        path = folder / f"{cap_id}.yaml"
+        path = oracle_decision_path(root, cap_id)
         if not path.is_file():
             missing.append(cap_id)
             continue
