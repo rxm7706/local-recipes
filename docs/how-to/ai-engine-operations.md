@@ -5,7 +5,7 @@ sources:
   - src/platform/compose/dbgpt/Containerfile
   - pixi.toml
   - pixi.lock
-verified: 2026-12-30
+verified: 2027-01-02
 ---
 
 # AI Engine Operations

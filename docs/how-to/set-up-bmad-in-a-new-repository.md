@@ -3,7 +3,7 @@ sources:
   - recipes/bmad-method/recipe.yaml
   - recipes/bmad-suite/documented_install.py
   - .github/workflows/bmad-recipes.yml
-verified: 2027-01-01
+verified: 2027-01-02
 ---
 
 # Set up BMAD in a new repository
