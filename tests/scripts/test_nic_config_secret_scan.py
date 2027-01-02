@@ -8,7 +8,10 @@ source, and refuses a planted value. The tracked Hetzner profile names env-var n
 from __future__ import annotations
 
 import importlib.util
+import json
+import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -19,8 +22,20 @@ yaml = pytest.importorskip("yaml")
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "scripts" / "nic_config_secret_scan.py"
+REGISTRY = ROOT / "scripts" / "gate_flags.toml"
+KEYS_MODULE = ROOT / "src" / "shared" / "packages" / "pyforge-steward" / "src" / "pyforge" / "steward" / "keys.py"
+CORE_SRC = ROOT / "src" / "shared" / "packages" / "pyforge-core" / "src"
+SYSTEM_PYTHON = Path("/usr/bin/python3")
 NIC_DIR = ROOT / "src" / "platform" / "deploy" / "nic"
 PLANTED = "AGE-SECRET-KEY-1TEST00FAKE00PLACEHOLDER00NOTREAL00SYNTHETIC"
+_LEAKY_GIT_VARS = (
+    "GIT_DIR",
+    "GIT_WORK_TREE",
+    "GIT_INDEX_FILE",
+    "GIT_OBJECT_DIRECTORY",
+    "GIT_CEILING_DIRECTORIES",
+    "GIT_COMMON_DIR",
+)
 
 
 def _load():
@@ -154,3 +169,122 @@ def test_every_hook_type_is_named_where_a_reader_learns_the_hooks() -> None:
     tutorial = (ROOT / "docs" / "tutorials" / "onboard-a-machine.md").read_text(encoding="utf-8")
     samples = re.findall(r"git-hooks: installed in the shared hooks directory: (.+)", tutorial)
     assert samples and all(sample.split(", ") == types for sample in samples)
+
+
+def _git_env() -> dict[str, str]:
+    env = {key: value for key, value in os.environ.items() if key not in _LEAKY_GIT_VARS and not key.startswith("GIT_")}
+    env.pop("PYTHONPATH", None)
+    return env
+
+
+def _git(repo: Path, *args: str) -> str:
+    return subprocess.run(
+        ["git", *args], cwd=repo, capture_output=True, text=True, check=True, env=_git_env()
+    ).stdout
+
+
+def _system_python() -> str:
+    assert SYSTEM_PYTHON.is_file()
+    return str(SYSTEM_PYTHON)
+
+
+def _copy_stdlib_reader(repo: Path) -> None:
+    source = CORE_SRC / "pyforge" / "core" / "gate_switch.py"
+    if not source.is_file():
+        return
+    target = repo / "src" / "shared" / "packages" / "pyforge-core" / "src" / "pyforge" / "core" / "gate_switch.py"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy(source, target)
+    init = CORE_SRC / "pyforge" / "core" / "__init__.py"
+    shutil.copy(init, target.parent / "__init__.py")
+
+
+def _seed_secret_scans(repo: Path, *, variant: str, origin_main: bool) -> Path:
+    """A fixture checkout whose origin/main holds the secret_scans switch, scanned by system Python."""
+    script = repo / "scripts" / "nic_config_secret_scan.py"
+    script.parent.mkdir(parents=True)
+    shutil.copy(SCRIPT, script)
+    shutil.copy(REGISTRY, repo / "scripts" / "gate_flags.toml")
+    keys = repo / "src" / "shared" / "packages" / "pyforge-steward" / "src" / "pyforge" / "steward" / "keys.py"
+    keys.parent.mkdir(parents=True)
+    shutil.copy(KEYS_MODULE, keys)
+    _copy_stdlib_reader(repo)
+    flags = repo / "src" / "platform" / "config" / "flags.json"
+    flags.parent.mkdir(parents=True)
+    flags.write_text(
+        json.dumps(
+            {
+                "flags": {
+                    "pyforge.steward.gate_flags": {
+                        "state": "ENABLED",
+                        "variants": {"on": True, "off": False},
+                        "defaultVariant": "on",
+                    },
+                    "pyforge.guild.gate.secret_scans": {
+                        "state": "ENABLED",
+                        "variants": {"on": True, "off": False},
+                        "defaultVariant": variant,
+                    },
+                }
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    planted = repo / "leak.yaml"
+    planted.write_text(f"-----BEGIN OPENSSH PRIVATE KEY-----\n{PLANTED}\n", encoding="utf-8")
+    _git(repo, "init", "-q", "--initial-branch=main")
+    _git(repo, "config", "user.email", "scripts-test@example.com")
+    _git(repo, "config", "user.name", "Scripts Test")
+    _git(repo, "config", "commit.gpgsign", "false")
+    _git(repo, "config", "core.hooksPath", "/dev/null")
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-q", "-m", "fixture holds the secret-scan switch")
+    sha = _git(repo, "rev-parse", "HEAD").strip()
+    if origin_main:
+        _git(repo, "update-ref", "refs/remotes/origin/main", sha)
+    return planted
+
+
+def test_system_python_skips_the_scan_when_secret_scans_is_off_on_origin_main(tmp_path: Path) -> None:
+    """Pre-commit runs this hook with system Python, which cannot import pyforge."""
+    repo = tmp_path / "repo"
+    planted = _seed_secret_scans(repo, variant="off", origin_main=True)
+    python = _system_python()
+    cannot_import = subprocess.run(
+        [python, "-c", "import pyforge.core.gate_flags"],
+        capture_output=True,
+        text=True,
+        check=False,
+        env=_git_env(),
+    )
+    assert cannot_import.returncode != 0
+    proc = subprocess.run(
+        [python, str(repo / "scripts" / "nic_config_secret_scan.py"), str(planted)],
+        cwd=repo,
+        capture_output=True,
+        text=True,
+        check=False,
+        env=_git_env(),
+    )
+    assert proc.returncode == 0
+    assert "skipped secret_scans: switch off" in proc.stdout
+    assert PLANTED not in proc.stdout
+
+
+def test_system_python_scans_when_the_origin_main_source_is_missing(tmp_path: Path) -> None:
+    """A missing switch source fail-opens: the scan still refuses a planted secret."""
+    repo = tmp_path / "repo"
+    planted = _seed_secret_scans(repo, variant="off", origin_main=False)
+    proc = subprocess.run(
+        [_system_python(), str(repo / "scripts" / "nic_config_secret_scan.py"), str(planted)],
+        cwd=repo,
+        capture_output=True,
+        text=True,
+        check=False,
+        env=_git_env(),
+    )
+    assert proc.returncode == 1
+    assert "pem-private-key-header" in proc.stdout
+    assert PLANTED not in proc.stdout
