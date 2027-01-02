@@ -304,7 +304,7 @@ pixi run bmad-loop init
 
 | What | Where |
 |---|---|
-| The settings of steps 5, 6 and 8, each in its file, with the checks above and the sample tickets | the workflow `bmad-recipes.yml` takes them from this page, and runs them on the five platforms |
+| The settings of steps 5, 6 and 8, each in its file, with the checks above and the sample tickets | linux-64, linux-aarch64, osx-64, osx-arm64 and win-64: the workflow `bmad-recipes.yml` takes them from this page (run 53249097917). Nothing was missing but the coding agent, and psmux on Windows |
 | Step 1, the commands of step 8 up to the dry run, and step 10 in a second clone | linux-64, by hand |
 | Step 3 | its script, with the default answers, and not the conversation |
 | Step 9 | with a copy of the file, and not with `curl` |

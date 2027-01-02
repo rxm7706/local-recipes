@@ -23,7 +23,7 @@ MASON-CAP-18. Minted 2027-01-01 on the operator's ask of that date (the mason Dr
 
 | Case | Evidence |
 |---|---|
-| MASON-CAP-18 new | the page's settings pass their checks in a new project, and the loop plans 3 of the 5 sample tickets. |
+| MASON-CAP-18 new | run 53249097917 at `39eb2840f`, each of the five platforms: the page's settings pass their checks, and the loop plans 3 of the 5 sample tickets. |
 | MASON-CAP-18 existing | the page's `pixi.toml` gives Test Architect 5.0.0 for three platforms; with its ruff setting, ruff finds nothing in a trial repository, where it found 588 before. The loop's hooks left the shared settings as they were. |
 | MASON-CAP-18 v6 | a project of 6.12.4 took the install; the script listed what v6 left, and the clean-up kept a copy. |
 | MASON-CAP-18 reference | each file that the trial projects made has a row. |
