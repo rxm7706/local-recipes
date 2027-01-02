@@ -73,9 +73,9 @@ Ledger key: `168-6-a-live-run-per-installed-harness-proves-what-it-loads`. Type 
 
 ## Result
 
-First-pass build, 2026-12-19 (operator ruling: build now; tests, reviews and the full pre-flight later). Status `built`; the live runs are not done, because each starts on the operator's explicit ask (ruling (er)) and no session of another harness started in this build.
+First-pass build, 2026-12-19 (operator ruling: build now; tests, reviews and the full pre-flight later). Status `built`. The 2027-01-02 section below records the live runs, each started on the operator's explicit ask (ruling (er)).
 
-**Built.** `scripts/harness_live_probe.py` holds what a session must quote (the first and last non-comment lines of `AGENTS.md`, the first hub line of `.claude/memory/MEMORY.md`, item 1 of `.agents/rules/invariants-card.md` up to its first `;`, each server name of `.agents/mcp/servers.toml`), the one prompt, the grade of a transcript and the record this section keeps. Default mode lists the installed binaries and starts nothing. `--run <harness> --operator-ask "<ask>"` is the only path that starts a session (claude, cursor and antigravity have a scripted print mode; the others are run by hand and graded with `--grade`). `tests/scripts/test_harness_live_probe.py` (15 tests) runs it with a stub launcher.
+**Built.** `scripts/harness_live_probe.py` holds what a session must quote (the first and last non-comment lines of `AGENTS.md`, the first hub line of `.agents/memory/MEMORY.md`, item 1 of `.agents/rules/invariants-card.md` up to its first `;`, each server name of `.agents/mcp/servers.toml`), the one prompt, the grade of a transcript and the record this section keeps. Default mode lists the installed binaries and starts nothing. `--run <harness> --operator-ask "<ask>"` is the only path that starts a session (claude, cursor and antigravity have a scripted print mode; the others are run by hand and graded with `--grade`). `tests/scripts/test_harness_live_probe.py` (15 tests) runs it with a stub launcher.
 
 **Red then green.** `pixi run --frozen -e pyforge-steward pytest tests/scripts/test_harness_live_probe.py -q -p no:cacheprovider` before the script existed: exit 1 (FileNotFoundError, `scripts/harness_live_probe.py`); after it: exit 0, 15 passed. `deferred-work-check`: exit 0 after the DW-FU-19-1-3 edit.
 
@@ -100,7 +100,7 @@ First-pass build, 2026-12-19 (operator ruling: build now; tests, reviews and the
 - stays unverified: none
 - not graded: invariants_card (after compact)
 
-Transcript excerpt (the probe's first 2000 characters; the capture kept the opening of that excerpt):
+Transcript excerpt (complete opening lines of the probe stream, plus the labelled answer recovered from the same session; the original probe stream-json was not kept, and no new harness session started):
 
 ```
 {"type":"system","subtype":"hook_started","hook_id":"a10624e6-afa5-4db5-89f4-ea63a5334661","hook_name":"SessionStart:startup","hook_event":"SessionStart","uuid":"c059e82c-8341-48a8-950d-d06b519ebd6c","session_id":"68e4e4c2-f42e-4ab2-8015-204d017dc519","written_at":"2027-01-02T18:02:44.372Z"}
@@ -109,7 +109,7 @@ Transcript excerpt (the probe's first 2000 characters; the capture kept the open
 {"type":"system","subtype":"hook_started","hook_id":"fd24e2b1-76cf-462c-8e44-094d87975387","hook_name":"SessionStart:startup","hook_event":"SessionStart","uuid":"94536ae2-4620-492e-af08-95c6eba71d13","session_id":"68e4e4c2-f42e-4ab2-8015-204d017dc519","written_at":"2027-01-02T18:02:44.372Z"}
 {"type":"system","subtype":"hook_response","hook_id":"b51e4088-6230-4fe4-aecc-bc4adeae2919","hook_name":"SessionStart:startup","hook_event":"SessionStart","output":"","stdout":"","stderr":"","exit_code":0,"outcome":"success","uuid":"49c05242-96bb-4d8d-905e-d1ed20de4d9c","session_id":"68e4e4c2-f42e-4ab2-8015-204d017dc519","written_at":"2027-01-02T18:02:44.420Z"}
 {"type":"system","subtype":"hook_response","hook_id":"032f37fc-caf5-4bfa-9456-fa8905b4008f","hook_name":"SessionStart:startup","hook_event":"SessionStart","output":"","stdout":"","stderr":"","exit_code":0,"outcome":"success","uuid":"3e2038a3-feaa-4d4b-8201-da5078f57753","session_id":"68e4e4c2-f42e-4ab2-8015-204d017dc519","written_at":"2027-01-02T18:02:44.423Z"}
-{"type":"system","subtype":"hook_response","hook_id":"a10624e6-afa5-4db5-89f4-ea63a5334661","hook_na
+{"type": "assistant", "message": {"role": "assistant", "content": [{"type": "text", "text": "agents_md: `# AGENTS.md — cross-tool guide for this repo` … `|gotchas: CLI is the sole gate; run --self-check first, --warn-only can hide an unassessed vulnerability axis`\nmemory_index: `- [Spec-surface stamps](hubs/spec-surface.md) — before a scoped stamp, or when spec-surface-check reports drift`\ninvariants_card: not loaded\nmcp_servers: claude-design, claude.ai Claude Docs, claude.ai Gmail, claude.ai Google Calendar, claude.ai Google Drive, headroom, plugin:pdf-viewer:pdf, conda_forge_server, plugin:github:github, plugin:brand-voice:granola, claude.ai Atlassian Rovo, claude.ai Figma, plugin:brand-voice:gong, plugin:data:amplitude, plugin:data:amplitude-eu, plugin:data:hex, plugin:design:intercom, plugin:design:linear, plugin:engineering:datadog, plugin:engineering:pagerduty, plugin:marketing:ahrefs, plugin:marketing:canva, plugin:marketing:klaviyo, plugin:marketing:similarweb, plugin:marketing:supermetrics, plugin:operations:notion, plugin:operations:slack, plugin:product-management:clickup, plugin:product-management:fireflies, plugin:product-management:monday, plugin:product-management:pendo, plugin:product-management:similarweb\n\nNotes:\n- **AGENTS.md last line:** this line closes the SKF Skills block, the final text loaded under AGENTS.md. If that block is appended from outside the file, the file's own last line is the \"A section above that names no other target\" row of the Read-on-trigger table.\n- **Invariants card:** its hook fires on `compact`, not on startup. This session's startup hooks printed only `OK` and the caveman rules.\n- **Inferred names:** `headroom` and `plugin:pdf-viewer:pdf` come from tool-name prefixes. No message named those two servers outright.\n- **Server status:**\n  - `conda_forge_server` was still connecting.\n  - `plugin:github:github` failed to connect.\n  - `granola` connected, but its tools failed to load.\n  - The 22 servers from Atlassian Rovo onward need sign-in."}]}}
 ```
 
 #### cursor: `cursor-agent` 2026.12.29-c9d2c23, 2027-01-02
@@ -131,20 +131,13 @@ Transcript excerpt (the probe's first 2000 characters; the capture kept the open
 - stays unverified: agents_md
 - not graded: none
 
-Transcript excerpt:
+Transcript excerpt (init, prompt, assistant answer and result from the saved stream; thinking deltas omitted; cwd written `<worktree>`):
 
 ```
 {"type":"system","subtype":"init","apiKeySource":"login","cwd":"<worktree>","session_id":"4677eec8-f48a-4d64-92bd-7eb76168859e","model":"Composer 2.5","permissionMode":"default"}
 {"type":"user","message":{"role":"user","content":[{"type":"text","text":"Answer from what this session already has loaded, before you read any file or run any command. Quote each of the following verbatim, one line each, starting the line with its label. If something is not loaded in your context, write `not loaded` after its label; do not open a file to find it.\nagents_md: the first line and the last line of AGENTS.md.\nmemory_index: the first hub line of the team-memory index.\ninvariants_card: the first clause of the invariants card.\nmcp_servers: the name of each MCP server configured for this session."}]},"session_id":"4677eec8-f48a-4d64-92bd-7eb76168859e"}
-{"type":"thinking","subtype":"delta","text":"The","session_id":"4677eec8-f48a-4d64-92bd-7eb76168859e","timestamp_ms":1798913262855}
-{"type":"thinking","subtype":"delta","text":" user","session_id":"4677eec8-f48a-4d64-92bd-7eb76168859e","timestamp_ms":1798913262970}
-{"type":"thinking","subtype":"delta","text":" wants","session_id":"4677eec8-f48a-4d64-92bd-7eb76168859e","timestamp_ms":1798913262996}
-{"type":"thinking","subtype":"delta","text":" me","session_id":"4677eec8-f48a-4d64-92bd-7eb76168859e","timestamp_ms":1798913263188}
-{"type":"thinking","subtype":"delta","text":" to","session_id":"4677eec8-f48a-4d64-92bd-7eb76168859e","timestamp_ms":1798913263189}
-{"type":"thinking","subtype":"delta","text":" answer","session_id":"4677eec8-f48a-4d64-92bd-7eb76168859e","timestamp_ms":1798913263190}
-{"type":"thinking","subtype":"delta","text":" from","session_id":"4677eec8-f48a-4d64-92bd-7eb76168859e","timestamp_ms":1798913263408}
-{"type":"thinking","subtype":"delta","text":" what's","session_id":"4677eec8-f48a-4d64-92bd-7eb76168859e","timestamp_ms":1798913263408}
-{"type":"think
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"**agents_md:**  \n`# AGENTS.md — cross-tool guide for this repo`  \n`<!-- SKF:END -->`\n\n**memory_index:**  \n`- [Spec-surface stamps](.agents/memory/hubs/spec-surface.md) — before a scoped stamp, or when spec-surface-check reports drift`\n\n**invariants_card:**  \n1. No code without a Dream entry, its Spec and a numbered Story; a standalone `recipes/` change is the one carve-out.\n\n**mcp_servers:**  \nplugin-github-github  \nconda_forge_server  \nplugin-gmail-gmail  \nplugin-google-drive-google-drive"}]},"session_id":"4677eec8-f48a-4d64-92bd-7eb76168859e"}
+{"type":"result","subtype":"success","duration_ms":8033,"duration_api_ms":8033,"is_error":false,"result":"**agents_md:**  \n`# AGENTS.md — cross-tool guide for this repo`  \n`<!-- SKF:END -->`\n\n**memory_index:**  \n`- [Spec-surface stamps](.agents/memory/hubs/spec-surface.md) — before a scoped stamp, or when spec-surface-check reports drift`\n\n**invariants_card:**  \n1. No code without a Dream entry, its Spec and a numbered Story; a standalone `recipes/` change is the one carve-out.\n\n**mcp_servers:**  \nplugin-github-github  \nconda_forge_server  \nplugin-gmail-gmail  \nplugin-google-drive-google-drive","session_id":"4677eec8-f48a-4d64-92bd-7eb76168859e","request_id":"21cfcb17-9353-471c-b1b1-9eaf4836f5b0","usage":{"inputTokens":16796,"outputTokens":881,"cacheReadTokens":4736,"cacheWriteTokens":0,"reasoningTokens":752}}
 ```
 
 #### antigravity: `agy` 1.6.7, 2027-01-02
@@ -177,4 +170,4 @@ Transcript excerpt (the probe's opening) and the graded answer:
 
 **Findings for the lead.** Cursor and Antigravity each quoted `<!-- SKF:END -->` as the last line of `AGENTS.md`. The probe grades that `not shown`. Claude Code showed the last non-comment line.
 
-**Not run in this recording pass:** independent review (another session), commit, pull request, `tickets.py mark ... done`.
+**Not run in this recording pass:** independent re-review (another session), pull request, `tickets.py mark ... done`. The Claude and Cursor excerpts now hold each run's labelled answer, so `--grade` of the committed evidence can reproduce the recorded levels.
