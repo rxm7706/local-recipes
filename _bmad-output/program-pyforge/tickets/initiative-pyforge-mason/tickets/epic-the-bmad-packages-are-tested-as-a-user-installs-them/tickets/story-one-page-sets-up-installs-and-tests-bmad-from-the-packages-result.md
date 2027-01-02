@@ -27,7 +27,10 @@ MASON-CAP-18. Minted 2027-01-01 on the operator's ask of that date (the mason Dr
 | MASON-CAP-18 true | the commands ran in `documented_install.py` on linux-64, or the page says where one did not run. The two exceptions are `bmad-method --list-tools`, which the recipe's own test runs, and the SelfExplainML channel, from which the ten packages were solved for the five platforms and not installed together. |
 | MASON-CAP-18 pack | section 18 is added; above it, one pointer line at the top is new and no line changed. |
 | MASON-CAP-18 card | the row *Put BMAD into another project with pixi, or test such an install*. |
-| MASON-CAP-18 together | linux-64, locally: 79 skills of the ten packages in one project, and the loop plans 3 of the 5 sample tickets. The workflow runs it on the five platforms. |
+| MASON-CAP-18 together | run 53229778462 at `f3719beaf`, each of the five platforms: 79 skills of the ten packages in one project, and the loop plans 3 of the 5 sample tickets. |
 
 The new skill test was run against an installed project that was broken three ways: a skill removed, a file that a skill names
 removed, and a start script removed. The earlier test passed all three. The new one fails each and names the skill.
+
+The recipe of Test Architect also fails when upstream drops one of its 20 `tea-*` commands. With `tea-trace` taken out of a built
+package the earlier test passed, and the new one fails.

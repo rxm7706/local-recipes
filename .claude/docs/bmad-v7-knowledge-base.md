@@ -1433,7 +1433,7 @@ It serves other projects. This repository's own BMAD still moves only through `p
 
 - The result equals upstream's `npx bmad-method install` and `uv tool install` file for file: 61 skills and the 152 files of the `bmad-loop` program. Shown on the five platforms with the packages that conda-forge serves (run 53223882158).
 - The conda packages of Test Architect 5.0.0 and eval-quality 10.3.0 hold every file of the npm packages `bmad-method-test-architecture-enterprise` and `eval-quality`, byte for byte.
-- All ten packages work in one project: 79 skills, and the loop plans 3 of the 5 tickets of BMad's sample initiative. Shown on linux-64 with local builds; `bmad-recipes.yml` runs it on the five platforms.
+- All ten packages work in one project: 79 skills, and the loop plans 3 of the 5 tickets of BMad's sample initiative. Shown on the five platforms with the builds of this repository (run 53229778462).
 
 ### 18.3 Facts to know
 
