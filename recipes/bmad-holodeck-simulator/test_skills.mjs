@@ -6,7 +6,10 @@
 // tools, which bmad-method adds to each install, are the newest unless the command pins them.
 // EXPECTED_SKILLS says what the command must bring: "mc-:15" is at least 15 skills whose name
 // starts with mc-. With SKILLS_PROJECT set and no command, it tests the skills that project
-// holds. With SKILL_SCRIPT set, it also asks that script of a skill for its help.
+// holds. With SKILL_SCRIPT set, it also asks those scripts of skills for their help.
+// No skill goes untested: a module's own record lists its skills, each of them must be there,
+// and each must start. That holds for skills at a fixed release; what a default branch brings
+// today is only reported, so that a change there does not stop a build here.
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
@@ -41,7 +44,9 @@ if (command.length > 0) {
 }
 
 // Each skill is whole in both folders. .claude/skills holds links or copies, as the system allows.
-const names = Object.keys(JSON.parse(readFileSync(join(project, 'skills-lock.json'), 'utf8')).skills)
+const lock = JSON.parse(readFileSync(join(project, 'skills-lock.json'), 'utf8')).skills
+const names = Object.keys(lock)
+const fixed = (name) => lock[name].sourceType === 'local' || /^(v\d|[0-9a-f]{40}$)/.test(lock[name].ref ?? '')
 assert.ok(names.includes('bmad'), names.join(' '))
 const expected = (process.env.EXPECTED_SKILLS ?? '').split(' ').filter(Boolean).map((word) => word.split(':'))
 assert.ok(expected.length > 0, 'EXPECTED_SKILLS names no skill')
@@ -66,13 +71,36 @@ for (const name of names) {
 }
 console.log(`${names.length} skills installed for Claude Code and .agents`)
 
+// The record of a module is the skill whose bmod.toml has a [bmod] table. It lists the module's skills, or is the one skill.
+const records = new Map()
+for (const name of names) {
+  const file = join(folders[0], name, 'bmod.toml')
+  const record = existsSync(file) ? readFileSync(file, 'utf8') : ''
+  if (!/^\[bmod\]\r?$/m.test(record)) continue
+  const list = /^skills = \[([^\]]*)\]/m.exec(record)
+  records.set(name, list ? [...list[1].matchAll(/"([^"]+)"/g)].map((match) => match[1]) : [name])
+}
+const listed = new Set([...records.values()].flat())
+const problems = []
+for (const [record, skills] of records) {
+  const absent = skills.filter((name) => !names.includes(name))
+  if (absent.length > 0) problems.push([record, `its module lists ${absent.join(' ')}, which the install did not bring`])
+}
+for (const name of names) {
+  if (!records.has(name) && !listed.has(name) && !expected.some(([start]) => name.startsWith(start))) problems.push([name, 'no module record lists it'])
+  // The files of its own folder that SKILL.md names. An assets/ path can be one that the skill writes into a project.
+  const files = read(folders[0], name).matchAll(/(?<![\w/{}.~-])(?:\.\/)?((?:references|scripts)\/[\w./-]*\.\w+|(?<=\.\/)[\w-]+\.md)/g)
+  const gone = [...new Set([...files].map((match) => match[1]))].filter((path) => !existsSync(join(folders[0], name, path)))
+  if (gone.length > 0) problems.push([name, `it names ${gone.join(' ')}, which its folder lacks`])
+}
+
 // `bmad setup`, with the default answer to each question.
 const [universal, claude] = folders
 const setup = ['uv', 'run', '--no-project', join(claude, 'bmad', 'scripts', 'setup.py'), '--project-root', project]
 setup.push('--skill', join(claude, 'bmad'), '--root', claude)
-const listed = JSON.parse(must(...setup, '--list-config-questions'))
+const questions = JSON.parse(must(...setup, '--list-config-questions'))
 const answers = {}
-for (const { module, key, default: value } of listed.questions ?? listed) (answers[module] ??= {})[key] = String(value ?? '')
+for (const { module, key, default: value } of questions.questions ?? questions) (answers[module] ??= {})[key] = String(value ?? '')
 const tables = Object.entries(answers).map(
   ([module, keys]) => `[modules."${module}"]\n${Object.entries(keys).map(([key, value]) => `${key} = ${JSON.stringify(value)}\n`).join('')}`,
 )
@@ -97,18 +125,27 @@ function start(folder, name) {
   return true
 }
 const started = names.filter((name) => [universal, claude].map((folder) => start(folder, name)).every(Boolean))
+// A bmod- skill is a module's record alone. These two read what a running bmad-loop hands them, and have no script.
+const inTheLoop = ['bmad-loop-resolve', 'bmad-loop-sweep']
+const helpful = (process.env.SKILL_SCRIPT ?? '').split(' ').filter(Boolean)
 const silent = names.filter((name) => !started.includes(name))
+for (const name of silent) {
+  const explained = name.startsWith('bmod-') ? records.has(name) : inTheLoop.includes(name) || helpful.some((script) => script.startsWith(`${name}/`))
+  if (!explained) problems.push([name, 'it names no start script, so nothing here runs it'])
+}
 console.log(`${started.length} skills start, from both folders. No start script: ${silent.join(' ') || 'none'}`)
+for (const [name, problem] of problems) console.log(`${fixed(name) ? 'FAILED' : 'note, from a default branch'}: ${name}: ${problem}`)
+assert.ok(!problems.some(([name]) => fixed(name)), 'a skill at a fixed release is missing or untested')
 // SKILL_SCRIPT stands for the start of a module whose one skill names none.
-for (const [first] of process.env.SKILL_SCRIPT ? [] : expected) assert.ok(started.some((name) => name.startsWith(first)), `no ${first} skill starts`)
+for (const [first] of helpful.length > 0 ? [] : expected) assert.ok(started.some((name) => name.startsWith(first)), `no ${first} skill starts`)
 
 // Skill Forge checks its own setup with a script that setup copied.
 const preflight = join(project, '_bmad', 'skf', 'scripts', 'skf-preflight.py')
 if (names.includes('skf-forger')) assert.equal(JSON.parse(must('uv', 'run', preflight, '--project-root', project, '--config-only')).status, 'ok')
 
-if (process.env.SKILL_SCRIPT) {
-  for (const folder of [universal, claude]) assert.match(must('uv', 'run', join(folder, ...process.env.SKILL_SCRIPT.split('/')), '--help'), /usage:/i)
-  console.log(`${process.env.SKILL_SCRIPT} runs, from both folders`)
+for (const script of helpful) {
+  for (const folder of [universal, claude]) assert.match(must('uv', 'run', join(folder, ...script.split('/')), '--help'), /usage:/i)
+  console.log(`${script} runs, from both folders`)
 }
 
 must('bmad-method', 'status', '-d', project)

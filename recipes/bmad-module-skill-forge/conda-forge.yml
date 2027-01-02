@@ -29,6 +29,5 @@ shellcheck:
 
 #### CFE metadata AND comments
 # CFE comments
-#    # 2026-12-24: the keys above are the feedstock's file at 14.2.0. The mirror
-#    # had kept the text that seeded the feedstock before it existed.
+#    # 2027-01-01: the keys above are the feedstock's file, as its 14.6.6 left it.
 ####

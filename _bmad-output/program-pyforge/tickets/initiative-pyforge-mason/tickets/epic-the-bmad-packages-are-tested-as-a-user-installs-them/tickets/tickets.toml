@@ -30,3 +30,14 @@ covers = ["MASON-CAP-18"]
 after = [2]
 hitl = false
 risk = "medium"
+
+[[entry]]
+id = 4
+type = "story"
+title = "one page sets up, installs and tests BMAD from the packages"
+description = "A how-to page holds the setup, the install, the update and the tests for the ten BMAD packages, and the BMAD v7 knowledge pack and its agent card know the conda route."
+verify = "docs-currency-check and docs-map-hygiene-check exit 0, and each command of the page is one that the documented-install test ran"
+covers = ["MASON-CAP-18"]
+after = [3]
+hitl = false
+risk = "low"

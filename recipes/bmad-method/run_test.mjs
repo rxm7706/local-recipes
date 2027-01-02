@@ -2,7 +2,7 @@
 //   node --test run_test.mjs
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readdirSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { delimiter, isAbsolute, join, relative } from 'node:path'
@@ -42,6 +42,23 @@ test('both commands print their help', () => {
 test('node satisfies the engines floor of package.json', () => {
   const floor = Number(/(\d+)/.exec(pkg.engines.node)[1])
   assert.ok(Number(process.versions.node.split('.')[0]) >= floor, `node ${process.versions.node} < ${pkg.engines.node}`)
+})
+
+test('the programs of the documented install start beside this package', () => {
+  // The description installs these with bmad-method. npm puts a package in lib/node_modules on unix and in
+  // node_modules on Windows; some of the recipes use lib on both.
+  const bins = (name) => {
+    const file = [join('lib', 'node_modules'), 'node_modules'].map((dir) => join(prefix, dir, name, 'package.json')).find(existsSync)
+    assert.ok(file, `${name} is not in this environment`)
+    return Object.keys(JSON.parse(readFileSync(file, 'utf8')).bin)
+  }
+  const commands = ['bmad-loop', 'bmad-loop-install', ...bins('eval-quality'), ...bins('bmad-method-test-architecture-enterprise')]
+  // It has no --help, and its own recipe runs it.
+  for (const command of commands.filter((name) => name !== 'tea-migrate-customizations')) {
+    const { status, text } = run(command, '--help')
+    assert.equal(status, 0, `${command}: ${text}`)
+    assert.notEqual(text.trim(), '', command)
+  }
 })
 
 test('git and python come with this environment', () => {
@@ -138,12 +155,7 @@ test('bmad-install-all starts the real CLI and passes its exit status on', () =>
 })
 
 test('bmad-install-all brings the bmad-loop program when its package is there', () => {
-  // A stand-in for the command of the bmad-loop package, in front on PATH.
-  const dir = emptyDir()
-  const windows = process.platform === 'win32'
-  writeFileSync(join(dir, windows ? 'bmad-loop-install.bat' : 'bmad-loop-install'), windows ? '@echo off\r\n' : '#!/bin/sh\n', { mode: 0o755 })
-  const env = { PATH: `${dir}${delimiter}${process.env.PATH}` }
-  const plan = (...flags) => runWith(env, 'bmad-install-all', '--dry-run', ...flags).text
+  const plan = (...flags) => run('bmad-install-all', '--dry-run', ...flags).text
 
   assert.match(plan(), /then: bmad-loop-install$/m)
   assert.match(plan('--pinned'), /then: bmad-loop-install --pinned$/m)
@@ -151,5 +163,9 @@ test('bmad-install-all brings the bmad-loop program when its package is there', 
   for (const flags of [['-m', 'method'], ['-mmethod'], ['--modules=method,tea']]) {
     assert.doesNotMatch(plan(...flags), /bmad-loop-install/, flags.join(' '))
   }
-  assert.doesNotMatch(run('bmad-install-all', '--dry-run').text, /bmad-loop-install/)
+  // Without that package: the same script, with nothing on PATH.
+  const script = join(pkgDir, 'bin', 'bmad-install-all.mjs')
+  const alone = spawnSync(process.execPath, [script, '--dry-run'], { encoding: 'utf8', env: { ...process.env, PATH: emptyDir(), Path: undefined } })
+  assert.equal(alone.status, 0, alone.stderr)
+  assert.doesNotMatch(`${alone.stdout}${alone.stderr}`, /bmad-loop-install/)
 })

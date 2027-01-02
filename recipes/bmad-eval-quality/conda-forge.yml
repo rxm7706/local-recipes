@@ -75,8 +75,8 @@ shellcheck:
 #    # noarch-selector lint reds the recipe and the __win variant is never built.
 #    # 2027-01-01: linux_aarch64 and osx_arm64 run on conda-forge's own ARM runners
 #    # (mason Story 55.3; the reviewers' ask of 2026-12-30), and linux_ppc64le, which
-#    # has no runner, is cross-built. The feedstock still cross-builds all three
-#    # (commit bbd28a3ffc), so this file leads it.
+#    # has no runner, is cross-built. The feedstock does the same since its 10.3.0
+#    # build 2 (2027-01-01).
 # conda_build:
 #    # error_overlinking + pkg_format are INERT under conda_build_tool: rattler-build
 #    # (G83) — kept because they are harmless and match the operator's house shape.

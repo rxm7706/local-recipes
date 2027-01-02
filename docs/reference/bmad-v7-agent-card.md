@@ -48,6 +48,7 @@ Read versions from `docs/reference/bmad-estate-llms-full.md`, never from memory.
 | Check requirement coverage | `tickets.py trace [dir]`; Doctor's linter for EARS and wording, `pixi run -e pyforge-guild python -m pyforge.doctor.bmad_spec_lint.spec_lint <paths>` (v7.3.0 ships no `spec_lint.py`) |
 | Change how a skill behaves | `bmad-customize`. It writes sparse files under `_bmad/custom/` |
 | Add or remove a module | Ask `bmad`. An upgrade of the estate goes through steward |
+| Put BMAD into another project with pixi, or test such an install | [Install BMAD from conda packages](../how-to/install-bmad-from-conda-packages.md) |
 
 ## Rules that hold in v7
 
@@ -86,4 +87,5 @@ Move BMAD only through `pyforge steward upgrade bmad-core`. Never unpinned `npx 
 
 - Field guides: `docs/reference/bmad-v7-field-guides.md`
 - Snapshot addendum of 2026-12-23: `.claude/docs/bmad-v7-knowledge-base.md` section 17
+- Snapshot addendum of 2027-01-01, the conda route: the same file, section 18
 - Boot how-to: `docs/how-to/configure-your-coding-agent.md`

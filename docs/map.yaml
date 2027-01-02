@@ -68,6 +68,10 @@ pages:
     quadrant: how-to
     owner: pyforge-steward
     kind: authored
+  - path: how-to/install-bmad-from-conda-packages.md
+    quadrant: how-to
+    owner: mason
+    kind: authored
   - path: how-to/launch-a-cost-saving-interactive-session.md
     quadrant: how-to
     owner: fleet

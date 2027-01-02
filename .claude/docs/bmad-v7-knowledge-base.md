@@ -10,6 +10,7 @@ Agents on any harness: open `docs/reference/bmad-v7-agent-card.md`. Section 17 i
 This is a dated snapshot. It is not revised in place: section 13 says how a later release is recorded.
 Read section 14 with the body: an addendum of 2026-12-06 that corrects or updates sections 2.2, 2.3, 7.4, 8.1,
 8.2, 8.4, 9, 10 and 11.
+Section 18 (2027-01-01) is the conda route: BMAD v7.3 in any project with pixi alone, and how to test it.
 
 ## 0. Sources, coverage and corrections to the brief
 
@@ -1407,3 +1408,42 @@ Section 12.2 is the 7.2.0 text and is not rewritten. Five of its rows read as fo
 | Read a build's result | The frontmatter of the Story's plan, or of the result file beside its ticket (`<stem>-result.md`): `status`, `blocked_reason`, `review`, `baseline_revision` |
 | Check requirement coverage | `tickets.py trace [dir]`; Doctor's linter for EARS and wording, `pixi run -e pyforge-guild python -m pyforge.doctor.bmad_spec_lint.spec_lint <paths>` |
 | Review code | `bmad-code-review` (default level `medium`; the 7.2 names `quick` and `thorough` map to `medium` and `high`) |
+
+## 18. Addendum of 2027-01-01: the conda route, and how an install is tested
+
+The body above is not rewritten. Section 2.2 lists three install routes. This addendum records a fourth, conda packages through pixi, which was run that day on linux-64, linux-aarch64, osx-64, osx-arm64 and win-64. The commands are in `docs/how-to/install-bmad-from-conda-packages.md`.
+
+It serves other projects. This repository's own BMAD still moves only through `pyforge steward upgrade bmad-core`.
+
+### 18.1 The packages
+
+| Package | Channel | Skills | Programs |
+|---|---|---|---|
+| `bmad-method` 7.3.0 | conda-forge | none in the package: `bmad-install-all` fetches them | `bmad-method`, `bmad-install-all` |
+| `bmad-loop` 0.13.2 | conda-forge | 3, laid by `bmad-install-all` | `bmad-loop`, `bmad-loop-install` |
+| `bmad-method-test-architecture-enterprise` 5.0.0 | conda-forge | 9, laid by `bmad-install-all` | 20 `tea-*` |
+| `bmad-eval-quality` 10.3.0 | conda-forge | none | `eval-quality`, `eval-quality-gates` |
+| `bmad-module-skill-forge` 14.7.0 | conda-forge | 16, by `bmad-skill-forge-install` | its helper program |
+| `bmad-manticore`, `bmad-animotion`, `bmad-holodeck-simulator`, `bmad-blender-cinematographer` | SelfExplainML | 15, 1, 1 and 1, each by `<package>-install` | none |
+| `bmad-method-sample-data` | SelfExplainML | none | `bmad-sample-data` |
+
+`bmad-install-all` installs the official modules alone (operator ruling of 2027-01-01). The five SelfExplainML packages stay out of conda-forge (ruling of the same day).
+
+### 18.2 What was measured
+
+- The result equals upstream's `npx bmad-method install` and `uv tool install` file for file: 61 skills and the 152 files of the `bmad-loop` program. Shown on the five platforms with the packages that conda-forge serves (run 53223882158).
+- The conda packages of Test Architect 5.0.0 and eval-quality 10.3.0 hold every file of the npm packages `bmad-method-test-architecture-enterprise` and `eval-quality`, byte for byte.
+- All ten packages work in one project: 79 skills, and the loop plans 3 of the 5 tickets of BMad's sample initiative. Shown on linux-64 with local builds; `bmad-recipes.yml` runs it on the five platforms.
+
+### 18.3 Facts to know
+
+- **Two halves of Test Architect.** The module `tea` is skills. The `tea-*` programs are a package of their own, and `tea-evaluate` scores with `eval-quality`.
+- **Newest or released.** Without `--pinned`, `bmad-install-all` takes the default branch of each module, and `bmad-loop-install` puts the newest loop program beside the packaged release. With `--pinned` every skill comes from a release tag. Release 0.13.2 of `bmad-loop` reads no v7 ticket tree; the newest does. `bmad-loop-install --status` says which one runs.
+- **A module's record lists its skills.** The skill whose `bmod.toml` has a `[bmod]` table is the record: `bmod-core-tools` (11 skills), `bmod-method` (12), `bmod-toolsmith` (2) and `bmod-tea` (9) at 7.3.0 and 5.0.0. The one-skill modules creative and founder carry the table in the skill itself. A test that counts names by prefix misses a skill that is gone; one that reads the records does not.
+- **Skills with no start script.** `bmad-loop-resolve` and `bmad-loop-sweep` read what a running loop hands them. `blender-cinematographer` and `holodeck-simulator` name none either. The `bmod-` records are metadata.
+- **`bmad-tea-evaluate` makes its own npm install** in `evals/`. `package.json` can link to the conda packages instead, and `_bmad/custom/bmad-tea-evaluate.toml` can tell the skill to keep that. Tried on linux-64 without an agent.
+- **conda-forge serves a new build late.** The anaconda.org API shows an upload at once; the CDN that pixi reads follows one to two hours later.
+
+### 18.4 How an install is tested
+
+`recipes/bmad-method/test_skills.mjs` takes a finished project: each skill is whole and the same in `.agents/skills` and `.claude/skills`, each skill of a module's record is there, `bmad setup` runs with its default answers, and each skill's start script runs from both folders. `recipes/bmad-suite/documented_install.py` runs the documented commands and compares the result with upstream's route. No agent runs, so a skill's conversation is not tested.

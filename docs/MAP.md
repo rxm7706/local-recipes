@@ -58,6 +58,7 @@ The recipe, pixi, CI and troubleshooting pages, plus the concurrent-activity che
 | [`how-to/troubleshooting-recipe-builds.md`](how-to/troubleshooting-recipe-builds.md) | How-to | Fixes for common local recipe build failures |
 | [`how-to/pixi-tasks.md`](how-to/pixi-tasks.md) | How-to | Generated list of every pixi task and the environments that run it |
 | [`how-to/github-actions-recipe-ci.md`](how-to/github-actions-recipe-ci.md) | How-to | On-demand recipe CI workflows and the repo workflow inventory |
+| [`how-to/install-bmad-from-conda-packages.md`](how-to/install-bmad-from-conda-packages.md) | How-to | Setting up, installing, updating and testing BMAD v7.3 from the ten conda packages in any project |
 | [`how-to/detect-concurrent-agent-activity.md`](how-to/detect-concurrent-agent-activity.md) | How-to | Telling whether another agent or session is already working on the files you're about to touch |
 
 ## Operator and Framework guides (2026-09-19)

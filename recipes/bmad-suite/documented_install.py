@@ -6,6 +6,9 @@ The commands are read from the description in `recipes/bmad-method/recipe.yaml`,
 the order it is written. With --channel, `pixi init` takes that channel in front of conda-forge; without it, the published
 packages are tested. Upstream's route is the one of its README: `npx bmad-method install` and `uv tool install`.
 
+With --channel it also sets up one project with the official packages and every optional one, which are not all on
+conda-forge.
+
 It needs pixi, npx, uv and git on PATH and reads the network. `.github/workflows/bmad-recipes.yml` runs it on Linux, Windows
 and macOS.
 """
@@ -26,9 +29,26 @@ TARGETS = "-t claude-code,universal"
 LOOP_GIT = "bmad-loop[tui] @ git+https://github.com/bmad-code-org/bmad-loop.git"
 SKILL_FORGE = "armelhbobdad/bmad-module-skill-forge"
 #: The least number of skills of each module, by the start of their names. test_skills.mjs counts them.
-EXPECTED = "bmad-agent-:6 bmad-toolsmith:1 bmad-founder-:1 bmad-creative-:1 bmad-tea:9 bmad-loop-:3 skf-:16 mc-:15"
+OFFICIAL = "bmad-agent-:6 bmad-toolsmith:1 bmad-founder-:1 bmad-creative-:1 bmad-tea:9 bmad-loop-:3"
 #: The programs of Test Architect and the one that `tea-evaluate` scores with. The recipe of each package starts them all.
 PROGRAMS = ("tea-evaluate", "tea-trace", "tea-test-review", "tea-unit-check", "eval-quality")
+#: The optional packages: each one's install command, the skills that brings, and a script that stands for a skill with
+#: no start of its own. The sample data is the last of the ten packages.
+OPTIONAL = {
+    "bmad-module-skill-forge": ("bmad-skill-forge-install", "skf-:16", ""),
+    "bmad-manticore": ("bmad-manticore-install", "mc-:15", "mc-setup/scripts/check_deps.py"),
+    "bmad-animotion": ("bmad-animotion-install", "bmad-animotion:1", "bmad-animotion/scripts/help.py"),
+    "bmad-holodeck-simulator": (
+        "bmad-holodeck-simulator-install",
+        "holodeck-simulator:1",
+        "holodeck-simulator/scripts/milo.py",
+    ),
+    "bmad-blender-cinematographer": (
+        "bmad-blender-cinematographer-install",
+        "blender-cinematographer:1",
+        "blender-cinematographer/scripts/framing.py",
+    ),
+}
 SECTIONS = (
     "Installing in a new repository",
     "Installing the official BMad modules and programs",
@@ -101,7 +121,6 @@ def same_skills(ours: Path, theirs: Path, names: set[str]) -> None:
 
 def loop_reads_the_sample_tickets(project: Path) -> None:
     """The loop's program plans BMad's own sample initiative, which the sample-data package holds. It starts no agent."""
-    run("pixi add bmad-method-sample-data", project)
     run("pixi run bmad-sample-data copy sample-initiatives/initiative-clean-field-ops", project)
     with (project / "_bmad" / "custom" / "config.user.toml").open("a", encoding="utf-8") as config:
         config.write('\n[core]\nactive_initiative = "initiative-clean-field-ops"\n')
@@ -127,6 +146,37 @@ def new_project(project: Path, channel: str | None) -> None:
     run(f"{init} -c {channel} -c conda-forge" if channel else init, project)
 
 
+def start_programs(project: Path) -> None:
+    installed = project / ".pixi" / "envs" / "default" / ("Scripts" if os.name == "nt" else "bin")
+    for program in PROGRAMS:
+        # `pixi run` would find one elsewhere on the machine as well.
+        assert list(installed.glob(f"{program}*")), f"{program} is not in the project's environment"
+        assert run(f"pixi run {program} --help", project).strip(), f"{program} --help prints nothing"
+
+
+def start_skills(project: Path, expected: str, scripts: str = "") -> None:
+    """`bmad setup`, then each skill's first step, as the recipes test them."""
+    check = RECIPES / "bmad-method" / "test_skills.mjs"
+    env = {"SKILLS_PROJECT": str(project), "EXPECTED_SKILLS": expected, "SKILL_SCRIPT": scripts}
+    run(f'pixi run node "{check}"', project, **env)
+
+
+def everything_route(project: Path, channel: str) -> None:
+    """The ten packages in one project: the official ones, and each optional one with its own command."""
+    add, install = documented()[SECTIONS[1]]
+    new_project(project, channel)
+    run(" ".join([add, *OPTIONAL, "bmad-method-sample-data"]), project)
+    run(install, project)
+    flags = install.partition("bmad-install-all")[2]
+    for command, *_ in OPTIONAL.values():
+        run(f"pixi run {command}{flags}", project)
+    start_programs(project)
+    _, expected, scripts = zip(*OPTIONAL.values(), strict=True)
+    start_skills(project, " ".join([OFFICIAL, *expected]), " ".join(filter(None, scripts)))
+    loop_reads_the_sample_tickets(project)
+    print(f"{len(skills(project))} skills of the ten packages in one project")
+
+
 def pinned_route(project: Path, channel: str | None) -> None:
     """The released versions, in a project of their own: each skill comes from a release tag, and so does the loop."""
     new_project(project, channel)
@@ -146,8 +196,7 @@ def pixi_route(project: Path, channel: str | None) -> None:
         run(command, project)
     official = set(skills(project))
     assert "bmad-loop runs the source copy" in run("pixi run bmad-loop-install --status", project)
-    for program in PROGRAMS:
-        assert run(f"pixi run {program} --help", project).strip(), f"{program} --help prints nothing"
+    start_programs(project)
     for command in commands[SECTIONS[3]]:
         run(command, project)
     optional = set(skills(project)) - official
@@ -159,11 +208,7 @@ def pixi_route(project: Path, channel: str | None) -> None:
     assert set(skills(project)) == official | optional
     assert "bmad-loop runs the source copy" in run("pixi run bmad-loop-install --status", project)
 
-    # `bmad setup`, then each skill's first step, as the recipes test them.
-    check = RECIPES / "bmad-method" / "test_skills.mjs"
-    run(f'pixi run node "{check}"', project, SKILLS_PROJECT=str(project), EXPECTED_SKILLS=EXPECTED)
-    if channel:  # the sample-data package is not on conda-forge
-        loop_reads_the_sample_tickets(project)
+    start_skills(project, f"{OFFICIAL} skf-:16 mc-:15")
 
 
 def upstream_route(project: Path, skill_forge: str) -> Path:
@@ -198,6 +243,8 @@ def main() -> None:
     ours, theirs = folder / "pixi", folder / "upstream"
     pixi_route(ours, options.channel)
     pinned_route(folder / "pinned", options.channel)
+    if options.channel:
+        everything_route(folder / "everything", options.channel)
 
     locked = skills(ours)
     loop = upstream_route(theirs, locked["skf-forger"]["ref"])

@@ -50,11 +50,18 @@ tests:
         EXPECTED_SKILLS: "bmad-agent-:6 bmad-build:1 bmad-toolsmith:1 bmad-founder-:1 bmad-creative-:1 bmad-tea:9 bmad-loop-:3"
       content:
         - node --test run_test.mjs
+        # Every skill of every official module, and the loop's program at its release.
         - node test_skills.mjs bmad-install-all --pinned
     files:
       recipe:
         - run_test.mjs
         - test_skills.mjs
+    requirements:
+      run:
+        # The other packages of the documented install.
+        - bmad-loop >=${{ bmad_loop_version }}
+        - bmad-eval-quality
+        - bmad-method-test-architecture-enterprise >=${{ tea_version }}
   - package_contents:
       files:
         - lib/node_modules/bmad-method/bin/bmad-method.js
@@ -236,7 +243,9 @@ extra:
 #    # bmad-install-all lays the Test Architect skills alone. The feedstock carries it
 #    # since its build 4 (2027-01-01).
 #    # number 5 (2027-01-01): same version, new content (G113). The --pinned install has
-#    # a section with its own commands in the description.
+#    # a section with its own commands in the description. The test installs the four
+#    # official packages together, starts their programs, and takes the list of skills
+#    # from each module's record.
 # tests:
 #    # bmad-install-all --help and --dry-run read agents.json and modules.yaml
 #    # from the installed package and exit 0 without a network call; zero agent

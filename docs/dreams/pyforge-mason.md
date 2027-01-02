@@ -2180,3 +2180,18 @@ So: a dispatch of that workflow can name a channel. When the five platforms pass
 the channel holds already stays.
 
 Owner `spec-pyforge-mason` (MASON-CAP-18; Epic 56, Story 56.3).
+
+## 2027-01-01 — One page says how to set up, install and test BMAD from the packages
+
+The operator said on 2027-01-01, of the test that puts all ten packages in one project: "Test them all together in one project -
+thats a great idea", and then: "all this should be documented in our local-recipes ; and all of this is part of knowledge-pack for
+bmad 7.3+".
+
+What was read that day: the commands stand in the description of `recipes/bmad-method/recipe.yaml` for the official packages, and
+in five other recipes for the optional ones. No page brings them together or says how to test the result. The BMAD v7 knowledge
+pack (`.claude/docs/bmad-v7-knowledge-base.md`) knows three install routes, none of them conda.
+
+So: a how-to page holds the setup, the install, the update and the tests for the ten packages. The knowledge pack gains a dated
+section on the conda route, and the agent card points to the page.
+
+Owner `spec-pyforge-mason` (MASON-CAP-18; Epic 56, Story 56.4).
