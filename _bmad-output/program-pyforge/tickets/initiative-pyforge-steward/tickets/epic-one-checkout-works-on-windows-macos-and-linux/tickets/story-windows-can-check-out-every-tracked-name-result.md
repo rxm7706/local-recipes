@@ -79,15 +79,17 @@ Exit code: 0.
 
 ## Operator patch
 
-The session hook refused agent writes to `scripts/gate_flags.toml`, `src/platform/config/flags.json` and `src/platform/config/flag-overlays.json`. The registration of `pyforge.steward.gate.checkout_portability_check` (permanent, default on, overlays on in dev, staging and production) is an operator patch left in this build's scratch folder.
+The session hook refused agent writes to `scripts/gate_flags.toml`, `src/platform/config/flags.json` and `src/platform/config/flag-overlays.json`. The operator registered `pyforge.steward.gate.checkout_portability_check` in commit `1673d76aa`: unprotected gate row, permanent, default on, overlays on in dev, staging and production.
 
-Until that patch lands, a missing key reads on, so the check still runs. Flag-gate for a built Story needs the key in the tree.
+`pixi run --frozen -e pyforge-guild flag-gate-check` exit 0. `python scripts/flag_gate_check.py --spec` on this Story exit 0, verdict pass.
 
 ## Suites
 
 - `pixi run --frozen -e pyforge-steward pyforge-steward-test` exit 0. 3370 passed, 4 skipped; then 33 passed. Re-run after the detector registration also exit 0, same counts.
 - `pixi run --frozen -e pyforge-steward pyforge-steward-live-test` exit 0. 2740 passed, 4 skipped; then 75 passed. Re-run also exit 0, same counts.
 - `pixi run --frozen -e pyforge-steward python -m pytest src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py -q` exit 0. 72 passed. Re-run also exit 0.
+- After the operator flag commit: `pixi run --frozen -e pyforge-core python -m pytest src/shared/packages/pyforge-core/tests/unit/test_flags.py -q -p no:cacheprovider` exit 0. 4 passed.
+- After the operator flag commit: `pixi run --frozen -e platform-ci-test python -m pytest src/platform/tests/test_openfeature_file_flags.py -q -p no:cacheprovider` exit 0. 60 passed.
 
 ## Closeout gates
 
@@ -96,7 +98,9 @@ Until that patch lands, a missing key reads on, so the check still runs. Flag-ga
 - `pixi run --frozen -e pyforge-guild spec-surface-check` exit 0 after the allowlist line. Warnings only.
 - `pixi run --frozen -e pyforge-guild docs-currency-check` exit 0 after re-verify.
 - WHILE `pyforge.doctor.narrowed_docs_checks` is on, the spec-surface stamp writes nothing.
-- `pixi run --frozen -e pyforge-guild detectors-ci` first exited 1 on four findings of this Story: the flag key missing from the tree, `full-checkout-proof` running python before the estate Python setup, the result file naming no covered id, and home-folder citations in the result file. The last three are fixed on this tree. Flag-gate stays red until the operator registers the key.
+- `pixi run --frozen -e pyforge-guild detectors-ci` first exited 1 on four findings of this Story: the flag key missing from the tree, `full-checkout-proof` running python before the estate Python setup, the result file naming no covered id, and home-folder citations in the result file. The last three are fixed on this tree.
+- After the operator flag commit, `detectors-ci` exited 1 on docs-currency: three authored pages that list `src/platform/config/flag-overlays.json` still read `verified: 2027-01-01`. Those pages were re-read against the overlay diff, which only adds `pyforge.steward.gate.checkout_portability_check: "on"` in each environment, and their `verified:` dates moved to 2027-01-02.
+- After that re-verify, `pixi run --frozen -e pyforge-guild docs-currency-check` exit 0 and `pixi run --frozen -e pyforge-guild detectors-ci` exit 0.
 
 ## Windows checkout
 
