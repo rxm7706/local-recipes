@@ -32,6 +32,7 @@ PROGRAMS = ("tea-evaluate", "tea-trace", "tea-test-review", "tea-unit-check", "e
 SECTIONS = (
     "Installing in a new repository",
     "Installing the official BMad modules and programs",
+    "Installing released versions instead",
     "Installing an optional module",
     "Updating the official BMad modules and programs",
     "Updating an optional module",
@@ -117,27 +118,42 @@ def loop_reads_the_sample_tickets(project: Path) -> None:
     assert "3 ready of 5 tickets" in plan and "bmad-build-auto ticket 1.2" in plan
 
 
-def pixi_route(project: Path, channel: str | None) -> None:
-    commands = documented()
+def new_project(project: Path, channel: str | None) -> None:
     project.mkdir()
     run("git init --quiet", project)
     (project / ".gitignore").write_text(".pixi/\n")
-
-    (init,) = commands[SECTIONS[0]]
+    (init,) = documented()[SECTIONS[0]]
     assert init == "pixi init"
     run(f"{init} -c {channel} -c conda-forge" if channel else init, project)
+
+
+def pinned_route(project: Path, channel: str | None) -> None:
+    """The released versions, in a project of their own: each skill comes from a release tag, and so does the loop."""
+    new_project(project, channel)
+    for command in documented()[SECTIONS[2]]:
+        run(command, project)
+    unpinned = sorted(
+        name for name, skill in skills(project).items() if not re.fullmatch(r"v\d+\.\d+\.\d+", skill.get("ref", ""))
+    )
+    assert not unpinned, f"these skills come from no release tag: {unpinned}"
+    assert "bmad-loop runs the packaged release" in run("pixi run bmad-loop-install --status", project)
+
+
+def pixi_route(project: Path, channel: str | None) -> None:
+    commands = documented()
+    new_project(project, channel)
     for command in commands[SECTIONS[1]]:
         run(command, project)
     official = set(skills(project))
     assert "bmad-loop runs the source copy" in run("pixi run bmad-loop-install --status", project)
     for program in PROGRAMS:
         assert run(f"pixi run {program} --help", project).strip(), f"{program} --help prints nothing"
-    for command in commands[SECTIONS[2]]:
+    for command in commands[SECTIONS[3]]:
         run(command, project)
     optional = set(skills(project)) - official
     assert {"skf-forger", "mc-agent"} <= optional, sorted(optional)
 
-    for section in SECTIONS[3:]:
+    for section in SECTIONS[4:]:
         for command in commands[section]:
             run(command, project)
     assert set(skills(project)) == official | optional
@@ -181,6 +197,7 @@ def main() -> None:
     folder.mkdir(parents=True)
     ours, theirs = folder / "pixi", folder / "upstream"
     pixi_route(ours, options.channel)
+    pinned_route(folder / "pinned", options.channel)
 
     locked = skills(ours)
     loop = upstream_route(theirs, locked["skf-forger"]["ref"])
