@@ -8,8 +8,8 @@ companions: []
 after: []
 risk: medium
 refined: true
-surface: ["recipes/bmad-*/**", ".github/workflows/bmad-recipes.yml", "docs/governance/ci-surfaces/bmad-recipes.yaml", "docs/governance/ci-surfaces.yaml", "docs/how-to/github-actions-recipe-ci.md", "docs/how-to/install-bmad-from-conda-packages.md", "docs/how-to/set-up-bmad-in-a-new-repository.md", "docs/how-to/add-bmad-to-an-existing-repository.md", "docs/reference/bmad-repository-configuration.md", "docs/how-to/README.md", "docs/map.yaml", "docs/MAP.md", "docs/reference/bmad-v7-agent-card.md", ".claude/docs/bmad-v7-knowledge-base.md", "docs/dreams/pyforge-mason.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/**"]
-updated: 2027-01-01
+surface: ["recipes/bmad-*/**", ".github/workflows/bmad-recipes.yml", ".github/workflows/test-windows.yml", "docs/governance/ci-surfaces/bmad-recipes.yaml", "docs/governance/ci-surfaces.yaml", "docs/how-to/github-actions-recipe-ci.md", "docs/how-to/install-bmad-from-conda-packages.md", "docs/how-to/set-up-bmad-in-a-new-repository.md", "docs/how-to/add-bmad-to-an-existing-repository.md", "docs/reference/bmad-repository-configuration.md", "docs/how-to/README.md", "docs/map.yaml", "docs/MAP.md", "docs/reference/bmad-v7-agent-card.md", ".claude/docs/bmad-v7-knowledge-base.md", "docs/dreams/pyforge-mason.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/**"]
+updated: 2027-01-02
 ---
 
 # The BMAD packages are tested as a user installs them (MASON-CAP-18)
@@ -35,6 +35,7 @@ A user on Linux, Windows or macOS who types the commands of the `bmad-method` pa
 | 56.3 | the workflow uploads the packages of the five platforms to a channel its dispatch names | MASON-CAP-18 |
 | 56.4 | a how-to page, and the conda route in the BMAD v7 knowledge pack | MASON-CAP-18 |
 | 56.5 | what a new and an existing repository configure, as two how-to pages and a reference that agents read | MASON-CAP-18 |
+| 56.6 | the Windows workflow builds and publishes a recipe that the studio needs | MASON-CAP-18 |
 
 ## Done when
 

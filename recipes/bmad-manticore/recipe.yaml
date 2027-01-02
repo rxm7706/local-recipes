@@ -154,9 +154,12 @@ extra:
 #    #     two, and the espeak-ng they need, are recipes of this repository
 #    #   music: pytorch, transformers 4.43.4, scipy
 #    #   sound effects: those, and diffusers 0.31.0 and accelerate
+#    # Linux and Windows (linux-64 and win-64, the same day) need the same, with
+#    # onnx-asr and huggingface_hub for the transcript. conda-forge has no
+#    # libvpx for Windows, so its ffmpeg there cannot write the transparent
+#    # WebM of mc-stream-pack; a full ffmpeg build from elsewhere can.
 #    # Narration and music need two environments: conda-forge's transformers
 #    # 4.43.4 asks for numpy below 2, and kokoro-onnx for numpy 2.0.2 or later.
-#    # Sound effects ran on linux-64 only. Manticore starts most scripts with
-#    # uv run, which fetches from PyPI; the python of the environment uses the
-#    # conda packages.
+#    # Manticore starts most scripts with uv run, which fetches from PyPI; the
+#    # python of the environment uses the conda packages.
 ####

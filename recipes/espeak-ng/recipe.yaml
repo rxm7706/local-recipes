@@ -34,16 +34,60 @@ build:
           --without-mbrola
         make -j"${CPU_COUNT}"
         make install
+      else: |
+        @echo on
+
+        :: The data path goes into a buffer of fixed size (N_PATH_HOME); give it room.
+        set "CFLAGS=%CFLAGS% -DN_PATH_HOME=1024"
+
+        :: No libsonic, as in the Unix build. CMake fetches it with git unless these two are set.
+        cmake -S . -B build %CMAKE_ARGS% -G Ninja ^
+          -DCMAKE_BUILD_TYPE=Release ^
+          -DBUILD_SHARED_LIBS=ON ^
+          -DBUILD_TESTING=OFF ^
+          -DSONIC_LIB=none -DSONIC_INC=none -DUSE_LIBSONIC=OFF ^
+          -DUSE_LIBPCAUDIO=OFF ^
+          -DUSE_MBROLA=OFF
+        if errorlevel 1 exit 1
+
+        cmake --build build
+        if errorlevel 1 exit 1
+
+        cmake --install build
+        if errorlevel 1 exit 1
+
+        :: This header is a symlink upstream; a Windows package needs the file.
+        del "%LIBRARY_INC%\espeak\speak_lib.h"
+        copy "%LIBRARY_INC%\espeak-ng\speak_lib.h" "%LIBRARY_INC%\espeak\speak_lib.h"
+        if errorlevel 1 exit 1
+
+        :: Windows builds look for the data in ESPEAK_DATA_PATH, then in the registry, then where they were built.
+        if not exist "%PREFIX%\etc\conda\activate.d" mkdir "%PREFIX%\etc\conda\activate.d"
+        if not exist "%PREFIX%\etc\conda\deactivate.d" mkdir "%PREFIX%\etc\conda\deactivate.d"
+        copy "%RECIPE_DIR%\activate.bat" "%PREFIX%\etc\conda\activate.d\espeak-ng.bat"
+        if errorlevel 1 exit 1
+        copy "%RECIPE_DIR%\activate.ps1" "%PREFIX%\etc\conda\activate.d\espeak-ng.ps1"
+        if errorlevel 1 exit 1
+        copy "%RECIPE_DIR%\deactivate.bat" "%PREFIX%\etc\conda\deactivate.d\espeak-ng.bat"
+        if errorlevel 1 exit 1
+        copy "%RECIPE_DIR%\deactivate.ps1" "%PREFIX%\etc\conda\deactivate.d\espeak-ng.ps1"
+        if errorlevel 1 exit 1
 
 requirements:
   build:
     - ${{ compiler('c') }}
     - ${{ stdlib('c') }}
-    - make
-    - autoconf
-    - automake
-    - libtool
-    - pkg-config
+    - if: unix
+      then:
+        - make
+        - autoconf
+        - automake
+        - libtool
+        - pkg-config
+      else:
+        - ${{ compiler('cxx') }}
+        - cmake
+        - ninja
 
 tests:
   - script:
@@ -51,15 +95,24 @@ tests:
       # The real capability this package exists for: text -> IPA phonemes.
       # `--version` alone would pass on a binary that cannot find its data.
       - espeak-ng -q -x --ipa "hello world"
-      - 'espeak-ng -q -x --ipa "hello world" | grep -q "h"'
+      - if: unix
+        then: 'espeak-ng -q -x --ipa "hello world" | grep -q "h"'
+        else: 'espeak-ng -q -x "hello world" | findstr "h"'
   - package_contents:
       bin:
         - espeak-ng
       lib:
         - espeak-ng
       files:
-        - share/espeak-ng-data/phontab
-        - share/espeak-ng-data/en_dict
+        - if: unix
+          then:
+            - share/espeak-ng-data/phontab
+            - share/espeak-ng-data/en_dict
+          else:
+            - Library/share/espeak-ng-data/phontab
+            - Library/share/espeak-ng-data/en_dict
+            - etc/conda/activate.d/espeak-ng.bat
+            - etc/conda/activate.d/espeak-ng.ps1
 
 about:
   homepage: https://github.com/espeak-ng/espeak-ng
@@ -149,11 +202,17 @@ extra:
 #    # for word. espeak-ng is the only compiled package of the chain, so it is
 #    # the only one that needs a build for each platform.
 # build:
-#    # autotools, not the CMakeLists: CMakeLists.txt in 1.52.0 is a stub
-#    # (one option, one install rule) while configure.ac is the maintained
-#    # build. `make` also COMPILES the dictionaries in dictsource/ into
+#    # autotools on Linux and macOS. `make` also COMPILES the dictionaries in dictsource/ into
 #    # espeak-ng-data/*_dict using the freshly built binary, so the data
 #    # this package ships is built here, not vendored.
+#    # Windows (2027-01-02) uses upstream's CMake build, which compiles the
+#    # dictionaries as well. CMake fetches libsonic with git whenever it finds
+#    # none, even with USE_LIBSONIC=OFF, so SONIC_LIB and SONIC_INC are set to
+#    # a name that is never used; the Unix build has no libsonic either.
+#    # conda does not rewrite a path inside a Windows program, so the path
+#    # that the build compiled in is wrong after the install. Upstream reads
+#    # ESPEAK_DATA_PATH first, and the activation scripts set it. kokoro-onnx
+#    # gives the path itself and works without them.
 #    # --without-pcaudiolib: drops the runtime audio-output dependency.
 #    # Nothing in this chain plays audio -- phonemizer and kokoro-onnx only
 #    # ever ask espeak-ng for phonemes, and kokoro does its own synthesis

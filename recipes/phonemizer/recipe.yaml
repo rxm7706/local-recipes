@@ -9,11 +9,13 @@ package:
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/p/phonemizer/phonemizer-${{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/p/phonemizer/phonemizer-${{ version }}.tar.gz
   sha256: e13231980c50bc671ec0466379ba027260ad9d61929952d8ae9665b3d0f251eb
+  patches:
+    - dlinfo-not-on-windows.patch
 
 build:
-  number: 0
+  number: 1
   noarch: python
   script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
@@ -25,8 +27,12 @@ requirements:
   run:
     - python >=${{ python_min }}
     - attrs >=18.1
-    - dlinfo
     - joblib
+    - if: unix
+      then:
+        - __unix
+        - dlinfo
+      else: __win
     - typing_extensions
     # The espeak backend needs the engine itself. Upstream cannot declare it
     # (it is not a Python distribution), which is exactly why a stock pip
@@ -49,7 +55,7 @@ tests:
       # to prevent.
       - python -c "from phonemizer.backend import EspeakBackend; print('espeak available:', EspeakBackend.is_available())"
       - python -c "from phonemizer.backend import EspeakBackend; assert EspeakBackend.is_available()"
-      - python -c "from phonemizer.backend import EspeakBackend; out=EspeakBackend('en-us').phonemize(['hello world']); print('phonemized:', out); assert out and out[0].strip()"
+      - python -c "from phonemizer.backend import EspeakBackend; out=EspeakBackend('en-us').phonemize(['hello world']); print('phonemized:', ascii(out)); assert out and out[0].strip()"
     requirements:
       run:
         - python ${{ python_min }}.*
@@ -122,10 +128,16 @@ extra:
 #    # a Python package, which is why `pip install phonemizer` silently
 #    # yields a phonemizer that cannot phonemize on a machine without a
 #    # system espeak-ng.
+#    # Two noarch packages since build 1 (2027-01-02), one guarded with __unix
+#    # and one with __win. phonemizer does not import dlinfo on Windows, and
+#    # conda-forge's dlinfo does not install there, yet the metadata asks for
+#    # it everywhere; the patch adds the marker that pip check needs.
 #    # `dlinfo` is how the backend locates that library at runtime -- it is a
 #    # real runtime dep, not a build-time helper, and dropping it produces a
 #    # backend that reports itself unavailable.
 # tests:
+#    # The phonemes are printed with ascii(): a Windows console cannot print
+#    # them, and the test failed on its own print there.
 #    # EspeakBackend.is_available() is asserted, then an actual phonemize()
 #    # call is made. Import-only testing would pass on an installation whose
 #    # espeak backend is dead, which is precisely the state this recipe adds

@@ -2214,3 +2214,19 @@ file and each setting, who writes it, and what to commit. That page is also a kn
 repository can read. The documented-install test takes its settings from the how-to, so that the page and the test cannot differ.
 
 Owner `spec-pyforge-mason` (MASON-CAP-18; Epic 56, Story 56.5).
+
+## 2027-01-02 — The Windows build workflow builds and publishes again
+
+The operator asked on 2027-01-02 what Manticore misses on Linux and Windows to make videos on the user's own machine. On Windows it
+is the voice: this repository's `espeak-ng` had no Windows build, and its `phonemizer` asked for a package that Windows cannot
+install. Both are recipes of this repository, and the operator wants them there and on the SelfExplainML channel, not on conda-forge:
+"Both recipes and the workflow repair on PR 120, then publish to SelfExplainML".
+
+What was run that day: `test-windows.yml` stops at its checkout, run 53260317032 on main. Since 2026-12-30 the planning store holds
+file names with a colon, and Git on Windows refuses them. The workflow also builds against conda-forge alone, so a package whose
+dependency is only on our channel cannot be built by the workflow that publishes to that channel.
+
+So: the workflow reads the repository the way `bmad-recipes.yml` does, and takes only the two folders that a build needs. A run that
+names a channel to publish to also takes dependencies from it.
+
+Owner `spec-pyforge-mason` (MASON-CAP-18; Epic 56, Story 56.6).

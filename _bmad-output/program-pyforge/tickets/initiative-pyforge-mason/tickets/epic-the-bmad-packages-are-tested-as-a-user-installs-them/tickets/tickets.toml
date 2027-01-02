@@ -52,3 +52,14 @@ covers = ["MASON-CAP-18"]
 after = [4]
 hitl = false
 risk = "low"
+
+[[entry]]
+id = 6
+type = "story"
+title = "the Windows workflow builds and publishes a recipe again"
+description = "test-windows.yml checks the repository out on Windows, and a dispatch that names a channel also takes dependencies from that channel."
+verify = "a dispatch for espeak-ng and then one for phonemizer, each with upload_channel SelfExplainML, puts both in the channel, and the narration of Manticore runs on Windows from it"
+covers = ["MASON-CAP-18"]
+after = [3]
+hitl = false
+risk = "medium"
