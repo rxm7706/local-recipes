@@ -27,6 +27,8 @@ LOOP_GIT = "bmad-loop[tui] @ git+https://github.com/bmad-code-org/bmad-loop.git"
 SKILL_FORGE = "armelhbobdad/bmad-module-skill-forge"
 #: The least number of skills of each module, by the start of their names. test_skills.mjs counts them.
 EXPECTED = "bmad-agent-:6 bmad-toolsmith:1 bmad-founder-:1 bmad-creative-:1 bmad-tea:9 bmad-loop-:3 skf-:16 mc-:15"
+#: The programs of Test Architect and the one that `tea-evaluate` scores with. The recipe of each package starts them all.
+PROGRAMS = ("tea-evaluate", "tea-trace", "tea-test-review", "tea-unit-check", "eval-quality")
 SECTIONS = (
     "Installing in a new repository",
     "Installing the official BMad modules and programs",
@@ -128,6 +130,8 @@ def pixi_route(project: Path, channel: str | None) -> None:
         run(command, project)
     official = set(skills(project))
     assert "bmad-loop runs the source copy" in run("pixi run bmad-loop-install --status", project)
+    for program in PROGRAMS:
+        assert run(f"pixi run {program} --help", project).strip(), f"{program} --help prints nothing"
     for command in commands[SECTIONS[2]]:
         run(command, project)
     optional = set(skills(project)) - official
