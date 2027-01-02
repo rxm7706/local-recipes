@@ -150,7 +150,7 @@ def start_programs(project: Path) -> None:
     installed = project / ".pixi" / "envs" / "default" / ("Scripts" if os.name == "nt" else "bin")
     for program in PROGRAMS:
         # `pixi run` would find one elsewhere on the machine as well.
-        assert list(installed.glob(f"{program}*")), f"{program} is not in the project's environment"
+        assert (installed / (f"{program}.bat" if os.name == "nt" else program)).is_file(), f"{program} is not installed"
         assert run(f"pixi run {program} --help", project).strip(), f"{program} --help prints nothing"
 
 
@@ -187,6 +187,8 @@ def pinned_route(project: Path, channel: str | None) -> None:
     )
     assert not unpinned, f"these skills come from no release tag: {unpinned}"
     assert "bmad-loop runs the packaged release" in run("pixi run bmad-loop-install --status", project)
+    start_programs(project)
+    start_skills(project, OFFICIAL)
 
 
 def pixi_route(project: Path, channel: str | None) -> None:

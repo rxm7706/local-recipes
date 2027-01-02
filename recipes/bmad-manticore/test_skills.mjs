@@ -7,9 +7,10 @@
 // EXPECTED_SKILLS says what the command must bring: "mc-:15" is at least 15 skills whose name
 // starts with mc-. With SKILLS_PROJECT set and no command, it tests the skills that project
 // holds. With SKILL_SCRIPT set, it also asks those scripts of skills for their help.
-// No skill goes untested: a module's own record lists its skills, each of them must be there,
-// and each must start. That holds for skills at a fixed release; what a default branch brings
-// today is only reported, so that a change there does not stop a build here.
+// No skill goes untested: a module's own record lists its skills, each of them must be there
+// with the files it names, and each must start. Where a skill at a fixed release fails that,
+// the test fails; for one from a default branch it is only reported, so that a new skill there
+// does not stop a build here. A start script that fails stops the test in both cases.
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
@@ -87,9 +88,13 @@ for (const [record, skills] of records) {
   if (absent.length > 0) problems.push([record, `its module lists ${absent.join(' ')}, which the install did not bring`])
 }
 for (const name of names) {
-  if (!records.has(name) && !listed.has(name) && !expected.some(([start]) => name.startsWith(start))) problems.push([name, 'no module record lists it'])
+  // A skill names its record: bmod = "bmod-tea" in the [skill] table. bmad-loop's and the studio modules' name none.
+  const file = join(folders[0], name, 'bmod.toml')
+  const own = existsSync(file) ? /^bmod = "([^"]+)"/m.exec(readFileSync(file, 'utf8'))?.[1] : undefined
+  if (own && !records.has(own)) problems.push([name, `its module's record ${own} is not there`])
+  else if (!records.has(name) && !listed.has(name) && !expected.some(([start]) => name.startsWith(start))) problems.push([name, 'no module record lists it'])
   // The files of its own folder that SKILL.md names. An assets/ path can be one that the skill writes into a project.
-  const files = read(folders[0], name).matchAll(/(?<![\w/{}.~-])(?:\.\/)?((?:references|scripts)\/[\w./-]*\.\w+|(?<=\.\/)[\w-]+\.md)/g)
+  const files = read(folders[0], name).matchAll(/(?<![\w/{}.~-])(?:\.\/|\{skill-root\}\/)?((?:references|scripts)\/[\w./-]*\.\w+|(?<=\.\/|\{skill-root\}\/)[\w-]+\.md)/g)
   const gone = [...new Set([...files].map((match) => match[1]))].filter((path) => !existsSync(join(folders[0], name, path)))
   if (gone.length > 0) problems.push([name, `it names ${gone.join(' ')}, which its folder lacks`])
 }
@@ -137,7 +142,7 @@ console.log(`${started.length} skills start, from both folders. No start script:
 for (const [name, problem] of problems) console.log(`${fixed(name) ? 'FAILED' : 'note, from a default branch'}: ${name}: ${problem}`)
 assert.ok(!problems.some(([name]) => fixed(name)), 'a skill at a fixed release is missing or untested')
 // SKILL_SCRIPT stands for the start of a module whose one skill names none.
-for (const [first] of helpful.length > 0 ? [] : expected) assert.ok(started.some((name) => name.startsWith(first)), `no ${first} skill starts`)
+for (const [first] of expected) assert.ok([...started, ...helpful].some((name) => name.startsWith(first)), `no ${first} skill starts`)
 
 // Skill Forge checks its own setup with a script that setup copied.
 const preflight = join(project, '_bmad', 'skf', 'scripts', 'skf-preflight.py')

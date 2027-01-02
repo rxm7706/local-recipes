@@ -1427,23 +1427,23 @@ It serves other projects. This repository's own BMAD still moves only through `p
 | `bmad-manticore`, `bmad-animotion`, `bmad-holodeck-simulator`, `bmad-blender-cinematographer` | SelfExplainML | 15, 1, 1 and 1, each by `<package>-install` | none |
 | `bmad-method-sample-data` | SelfExplainML | none | `bmad-sample-data` |
 
-`bmad-install-all` installs the official modules alone (operator ruling of 2027-01-01). The five SelfExplainML packages stay out of conda-forge (ruling of the same day).
+`bmad-install-all` installs the official modules alone, and the five SelfExplainML packages stay out of conda-forge. Both are operator rulings of 2027-01-01, in the notes and the memlog of mason's Epic 56.
 
 ### 18.2 What was measured
 
 - The result equals upstream's `npx bmad-method install` and `uv tool install` file for file: 61 skills and the 152 files of the `bmad-loop` program. Shown on the five platforms with the packages that conda-forge serves (run 53223882158).
-- The conda packages of Test Architect 5.0.0 and eval-quality 10.3.0 hold every file of the npm packages `bmad-method-test-architecture-enterprise` and `eval-quality`, byte for byte.
+- The conda packages of Test Architect 5.0.0 and eval-quality 10.3.0 hold every file of the npm packages `bmad-method-test-architecture-enterprise` and `eval-quality`, byte for byte (compared on 2027-01-01 with the registry's archives).
 - All ten packages work in one project: 79 skills, and the loop plans 3 of the 5 tickets of BMad's sample initiative. Shown on the five platforms with the builds of this repository (run 53229778462).
 
 ### 18.3 Facts to know
 
 - **Two halves of Test Architect.** The module `tea` is skills. The `tea-*` programs are a package of their own, and `tea-evaluate` scores with `eval-quality`.
 - **Newest or released.** Without `--pinned`, `bmad-install-all` takes the default branch of each module, and `bmad-loop-install` puts the newest loop program beside the packaged release. With `--pinned` every skill comes from a release tag. Release 0.13.2 of `bmad-loop` reads no v7 ticket tree; the newest does. `bmad-loop-install --status` says which one runs.
-- **A module's record lists its skills.** The skill whose `bmod.toml` has a `[bmod]` table is the record: `bmod-core-tools` (11 skills), `bmod-method` (12), `bmod-toolsmith` (2) and `bmod-tea` (9) at 7.3.0 and 5.0.0. The one-skill modules creative and founder carry the table in the skill itself. A test that counts names by prefix misses a skill that is gone; one that reads the records does not.
+- **A module's record lists its skills.** The skill whose `bmod.toml` has a `[bmod]` table is the record: `bmod-core-tools` (11 skills), `bmod-method` (12), `bmod-toolsmith` (2) and `bmod-tea` (9) at 7.3.0 and 5.0.0. The one-skill modules creative and founder carry the table in the skill itself. Each other skill names its record in its own `bmod.toml`, as `bmod = "bmod-tea"`. A test that counts names by prefix misses a skill that is gone; the record shows it. `bmad-loop` at 0.13.2, Manticore, Holodeck and Blender have no record.
 - **Skills with no start script.** `bmad-loop-resolve` and `bmad-loop-sweep` read what a running loop hands them. `blender-cinematographer` and `holodeck-simulator` name none either. The `bmod-` records are metadata.
 - **`bmad-tea-evaluate` makes its own npm install** in `evals/`. `package.json` can link to the conda packages instead, and `_bmad/custom/bmad-tea-evaluate.toml` can tell the skill to keep that. Tried on linux-64 without an agent.
-- **conda-forge serves a new build late.** The anaconda.org API shows an upload at once; the CDN that pixi reads follows one to two hours later.
+- **conda-forge serves a new build late.** The anaconda.org API shows an upload at once; the CDN that pixi reads follows later. On 2027-01-01 `bmad-method` build 3 was uploaded by 21:48Z and on the CDN by 22:49Z.
 
 ### 18.4 How an install is tested
 
-`recipes/bmad-method/test_skills.mjs` takes a finished project: each skill is whole and the same in `.agents/skills` and `.claude/skills`, each skill of a module's record is there, `bmad setup` runs with its default answers, and each skill's start script runs from both folders. `recipes/bmad-suite/documented_install.py` runs the documented commands and compares the result with upstream's route. No agent runs, so a skill's conversation is not tested.
+`recipes/bmad-method/test_skills.mjs` takes a finished project: each skill is the same in `.agents/skills` and `.claude/skills`, `bmad setup` runs with its default answers, and each skill's start script runs from both folders. It also looks for a skill that a record lists and the install did not bring, for a file that a `SKILL.md` names and its folder lacks, and for a skill with no start. Those three fail the test for a skill at a fixed release, and are a note for one from a default branch. `recipes/bmad-suite/documented_install.py` runs the documented commands and compares the result with upstream's route. No agent runs, so a skill's conversation is not tested.

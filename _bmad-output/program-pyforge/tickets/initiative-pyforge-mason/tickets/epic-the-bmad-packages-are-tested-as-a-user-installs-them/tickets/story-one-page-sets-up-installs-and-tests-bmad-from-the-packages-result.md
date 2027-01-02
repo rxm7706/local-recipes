@@ -24,13 +24,40 @@ MASON-CAP-18. Minted 2027-01-01 on the operator's ask of that date (the mason Dr
 | MASON-CAP-18 page | a section each for the setup, the official set, the optional packages, the update and the tests. |
 | MASON-CAP-18 versions | `bmad-install-all` without and with `--pinned`. |
 | MASON-CAP-18 optional | five commands, and the sample data's own. |
-| MASON-CAP-18 true | the commands ran in `documented_install.py` on linux-64, or the page says where one did not run. The two exceptions are `bmad-method --list-tools`, which the recipe's own test runs, and the SelfExplainML channel, from which the ten packages were solved for the five platforms and not installed together. |
+| MASON-CAP-18 true | the page's last section says which commands ran where. On linux-64 its steps 1 to 6 and the `evals/` link ran from conda-forge and SelfExplainML: 79 skills, and `3 ready of 5 tickets`. |
 | MASON-CAP-18 pack | section 18 is added; above it, one pointer line at the top is new and no line changed. |
 | MASON-CAP-18 card | the row *Put BMAD into another project with pixi, or test such an install*. |
 | MASON-CAP-18 together | run 53229778462 at `f3719beaf`, each of the five platforms: 79 skills of the ten packages in one project, and the loop plans 3 of the 5 sample tickets. |
 
-The new skill test was run against an installed project that was broken three ways: a skill removed, a file that a skill names
-removed, and a start script removed. The earlier test passed all three. The new one fails each and names the skill.
+## Measured
 
-The recipe of Test Architect also fails when upstream drops one of its 20 `tea-*` commands. With `tea-trace` taken out of a built
-package the earlier test passed, and the new one fails.
+- **The skill test notices a broken install.** An install of the official set, Skill Forge, Manticore and Animotion passed. Then one
+  thing at a time was taken out: the skill `bmad-brainstorming`, a reference file of `bmad-facilitate`, the start script's name in
+  `bmad-party-mode`, the record `bmod-tea`, and `scripts/resolve_party.py` of `bmad-party-mode`. The test fails each time and names
+  the skill. The test on main before this Story passed the first three, which were tried on it.
+- **The conda packages hold the npm packages.** Every file of the registry's archives of `bmad-method-test-architecture-enterprise`
+  5.0.0 (480 files) and `eval-quality` 10.3.0 has the same bytes in the conda package.
+- **The `evals/` link needs no download.** `npm install --prefix evals` ran with the registry set to an address that answers nothing.
+- **Test Architect's commands are counted.** With `tea-trace` taken out of a built package the earlier test passed, and the new one
+  fails.
+
+## Review
+
+Review 1, 2027-01-01, an independent agent that did not build this: SEND BACK, three high findings.
+
+| Finding | Severity | Answer |
+| --- | --- | --- |
+| The page's skill test fails on a healthy project that has Holodeck or Blender | high | the page gives the whole command for the ten packages, and says what to leave out |
+| The page did not say which commands had not run as written | high | a last section says it, and the page was run from the public channels |
+| The file check passed over `{skill-root}/references/` and `{skill-root}/scripts/` | high | it reads them |
+| A missing module record was not named | medium | each skill names its record, and the test requires it; `bmad-method status` had failed on it already, without saying why |
+| Official skills from a default branch cannot fail the three release checks | medium | the pinned project runs the skill test as well; the header, the page and the knowledge pack say what is a note |
+| A later dispatch without an upload still cancelled a run that uploads | medium | such a run is a concurrency group of its own |
+| Two sentences of the page said more than the package's description | medium | reworded |
+| The update left out the optional packages | medium | added |
+| Linux paths, `python3`, `~` and "pixi alone" mislead on Windows and macOS | low | `pixi info` names the cache; git and Git Bash are prerequisites |
+| The program check took `tea-trace-runner` for `tea-trace` | low | it looks for the exact name |
+| Claims without a record | low | *Measured* above; the two rulings are in the epic's notes and memlog |
+| The page lacked the how-to shape of the style guide | low | it has it |
+| The recipe's test takes the newest of the three other packages | low | kept, and said in the recipe: a release that breaks the documented install has to show |
+| Skill Forge's notes named 14.6.6 as upstream's newest | low | corrected |

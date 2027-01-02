@@ -58,7 +58,7 @@ tests:
         - test_skills.mjs
     requirements:
       run:
-        # The other packages of the documented install.
+        # The other packages of the documented install, at their newest: a release that breaks it fails here.
         - bmad-loop >=${{ bmad_loop_version }}
         - bmad-eval-quality
         - bmad-method-test-architecture-enterprise >=${{ tea_version }}

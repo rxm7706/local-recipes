@@ -26,8 +26,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: bmad-recipes-${{ github.event_name }}-${{ github.ref }}
-  # A run that uploads is left to finish, so that the channel never holds half of it.
+  # A run that uploads is a group of its own and is left to finish, so that the channel never holds half of it.
+  group: bmad-recipes-${{ github.event_name }}-${{ github.ref }}-${{ inputs.upload_channel }}
   cancel-in-progress: ${{ !inputs.upload_channel }}
 
 jobs:
