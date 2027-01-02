@@ -1,7 +1,7 @@
 ---
 title: "the estate installs skills from a repository that is gone"
 ticket: 1
-status: built
+status: done
 baseline_revision: "e53bac80e"
 ---
 

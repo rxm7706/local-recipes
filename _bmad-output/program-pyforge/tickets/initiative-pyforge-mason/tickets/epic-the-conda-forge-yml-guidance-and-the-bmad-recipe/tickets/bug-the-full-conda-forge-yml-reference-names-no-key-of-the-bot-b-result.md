@@ -1,7 +1,7 @@
 ---
 title: "the full conda-forge.yml reference names no key of the bot block"
 ticket: 1
-status: built
+status: done
 baseline_revision: "9d469d589e00bc9eed296dbe00c2eb03f58c2a50"
 ---
 
