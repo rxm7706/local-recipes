@@ -2055,6 +2055,10 @@ jobs:
     needs: [changes, core-test, core-live-test, testing-kit-test, testing-kit-live-test, atlas-test, atlas-live-test, atlas-gate, doctor-test, doctor-live-test, doctor-gate, herald-test, herald-live-test, herald-gate, marshal-test, marshal-live-test, marshal-gate, mason-test, mason-live-test, mason-gate, scribe-test, scribe-live-test, scribe-gate, steward-test, steward-live-test, steward-gate, warden-test, warden-live-test, warden-gate, guild-container]
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2  # Story 245.1: HEAD^1 stands for the PR base when origin/main is absent
+      - uses: ./.github/actions/setup-estate-python
       - name: Report the workflow summary check
         env:
           SUMMARY_RESULT_CHANGES: ${{ needs.changes.result }}
@@ -2089,6 +2093,13 @@ jobs:
           SUMMARY_RESULT_GUILD_CONTAINER: ${{ needs.guild-container.result }}
         run: |
           set -euo pipefail
+          set +e
+          python scripts/summary_checks_consult.py
+          consult=$?
+          set -e
+          if [ "$consult" -eq 0 ]; then
+            exit 0
+          fi
           failed=0
           for name in ${!SUMMARY_RESULT_@}; do
             result="${!name}"

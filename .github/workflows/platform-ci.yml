@@ -2249,6 +2249,10 @@ jobs:
     needs: [changes, test, checks, build-platform-image, container, golden-path-promotion, golden-path-gate, container-dbgpt, gke-portability-smoke, ocp-portability-smoke, air-gap-parity]
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2  # Story 245.1: HEAD^1 stands for the PR base when origin/main is absent
+      - uses: ./.github/actions/setup-estate-python
       - name: Report the workflow summary check
         env:
           SUMMARY_RESULT_CHANGES: ${{ needs.changes.result }}
@@ -2264,6 +2268,13 @@ jobs:
           SUMMARY_RESULT_AIR_GAP_PARITY: ${{ needs.air-gap-parity.result }}
         run: |
           set -euo pipefail
+          set +e
+          python scripts/summary_checks_consult.py
+          consult=$?
+          set -e
+          if [ "$consult" -eq 0 ]; then
+            exit 0
+          fi
           failed=0
           for name in ${!SUMMARY_RESULT_@}; do
             result="${!name}"
