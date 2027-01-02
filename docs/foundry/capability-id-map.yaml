@@ -8716,7 +8716,7 @@ capabilities:
     ledger: "pyforge-marshal:CAP-319"
     cited_as: ["spec-pyforge-marshal CAP-319", "spec-pyforge-marshal:CAP-319", "pyforge-marshal:CAP-319"]
     handle: "Marshal shall dispatch independent Stories of one station together under a fleet-wide cap"
-    marker: "(ready 2026-12-29)"
+    marker: "(ready 2026-12-29; not met: two independent Stories on one station do not yet dispatch together under a fleet-wide cap of 4, and a Story merged moments ago still reads the primary checkout, DW-marshal-146-1-10)"
     provenance: ""
   - id: "MARSHL-CAP-320"
     spec: "pyforge-marshal"

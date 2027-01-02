@@ -137,6 +137,6 @@ Leftover lows are deferred under review budget (bx). No deferred-work id is mint
 - F2 leftover: concurrent `move` window, recorded in `contract.md:349-350`.
 - An 8 s provider timeout still reads the default (`flags.py:424-435`).
 
-Done mark, 2027-01-01: `tickets.py mark` set this Story `done`, and L1 to L7, the F2 leftover and the 8 s provider timeout are now `DW-marshal-146-1-1` through `DW-marshal-146-1-9` in the marshal `deferred-work-ledger.md`.
+Done mark, 2027-01-01: `tickets.py mark` set this Story `done`, and L1 to L7, the F2 leftover and the 8 s provider timeout are now `DW-marshal-146-1-1` through `DW-marshal-146-1-9` in the marshal `deferred-work-ledger.md`. MARSHL-CAP-319 stays ready with the unmet Epic 146 remainder as `DW-marshal-146-1-10`.
 
 - Verdict: PASS

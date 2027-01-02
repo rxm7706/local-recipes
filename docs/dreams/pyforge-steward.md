@@ -14230,7 +14230,7 @@ Owner `spec-pyforge-steward`. No new CAP.
 
 ## 2027-01-01 — Wave 4 step 4b done: marshal 146.1
 
-Marshal Story 146.1 landed in PR #117. This entry marks that Story done. `tickets.py mark` set 146.1 `done`. The nine leftover lows of its re-review are `DW-marshal-146-1-1` through `DW-marshal-146-1-9`. MARSHL-CAP-319 stays `(ready 2026-12-29)` until Epic 146 Success.
+Marshal Story 146.1 landed in PR #117. This entry marks that Story done. `tickets.py mark` set 146.1 `done`. The nine leftover lows of its re-review are `DW-marshal-146-1-1` through `DW-marshal-146-1-9`. MARSHL-CAP-319 stays ready with the unmet Epic 146 remainder: `(ready 2026-12-29; not met: two independent Stories on one station do not yet dispatch together under a fleet-wide cap of 4, and a Story merged moments ago still reads the primary checkout, DW-marshal-146-1-10)`.
 
 WHILE `pyforge.marshal.parallel_dispatch` is on, a read-only ticket-store call runs in process and takes no exclusive lock. WHILE the flag is off, the exclusive lock is still taken. `tickets.py` is not edited.
 

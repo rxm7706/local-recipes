@@ -12336,3 +12336,13 @@ status: open
   origin: marshal Story 146.1, written by hand
   severity: low
   status: open
+
+### DW-marshal-146-1-10: Epic 146 still carries the unmet remainder of MARSHL-CAP-319 for Wave 5
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-dispatches-independent-stories-together/tickets/story-the-ticket-store-is-read-in-process-without-its-lock-result.md`
+  summary: Story 146.1 is done and is the only live covering Story of MARSHL-CAP-319, but the capability Success is not fully met. Wave 5 still carries the remaining Epic 146 work.
+  evidence: 2027-01-01. Success of MARSHL-CAP-319 (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/capabilities-pyforge-marshal/capabilities-pyforge-marshal.md:1317`): "Two independent Stories on one station dispatch together. A detector run at --jobs 4 shows no ticket-store timeouts. A Story merged moments ago dispatches without updating the primary checkout." Story 146.1 made a read-only ticket-store call run in process without the exclusive lock WHILE `pyforge.marshal.parallel_dispatch` is on (`src/platform/config/flags.json:2148-2153`; result `status: done` at `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-dispatches-independent-stories-together/tickets/story-the-ticket-store-is-read-in-process-without-its-lock-result.md:4`). Epic 146 Done when keeps the rest for Wave 5 (`epic-marshal-dispatches-independent-stories-together.md:37-39`, `:70`). Unmet remainder, read this session: (1) `pyforge.marshal.one_in_flight_per_station` is still on by default (`src/platform/config/flags.json:1083-1089`), and a second live Story on a station is still refused unless `dispatch.max_parallel` is above 1 (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:2530-2535`, `:6394`). Steward's station policy still sets `max_parallel = 1` (`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/marshal-policy.toml:2903`); marshal's sets `2` (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml:1440`), not the fleet-wide cap of 4. (2) `resolve_dispatch_ticket` still reads the canonical checkout as `--project-root` (`dispatch.py:5717-5718`). `--ship MARSHL-CAP-319` was not run.
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/capabilities-pyforge-marshal/capabilities-pyforge-marshal.md:1317
+  origin: marshal Story 146.1, written by hand
+  severity: medium
+  status: open
