@@ -18,6 +18,8 @@ Covers STEWRD-CAP-217 and STEWRD-REQ-90. Context is the Story ticket.
 - 2027-01-02: status moved to `in-progress`. Tests written and run red before the fix.
 - 2027-01-02: status moved to `in-review`. The eighteen names are renamed, the helper writes Windows names, and `checkout-portability-check` exits 0 on this tree.
 - 2027-01-02: status moved to `built`. The check is a repo detector (`DETECTOR = {"scope": "repo"}`) so `detectors-ci` can invoke it. Spec-surface allowlists `scripts/checkout_portability_check.py`. Docs pages whose sources moved were re-verified.
+- 2027-01-02: independent review of `47e608b13` was NOT CLEAR. One blocker: `.agents/memory/feedback/a-new-scripts-check-py-file-declares-detector-scope-repo-or.md` named detector `scripts/detectors.py`, which `test_live_team_memory_is_current` does not accept. Status moved to `in-progress` for that send-back.
+- 2027-01-02: send-back 1 names `tests/scripts/test_detectors_doctor_sources.py` on that Enforcement line. `test_live_team_memory_is_current` exit 0. `pyforge-scribe-test` exit 0. `pyforge-scribe-live-test` exit 0. `detectors-ci` exit 0. Status moved back to `built`.
 
 ## Uniqueness
 
@@ -104,4 +106,4 @@ The session hook refused agent writes to `scripts/gate_flags.toml`, `src/platfor
 
 ## Windows checkout
 
-`.github/workflows/test-windows.yml` gains job `full-checkout-proof` on `workflow_dispatch`. `core.protectNTFS false` left `test-windows.yml` and `bmad-recipes.yml`. `core.longpaths` stays. The pull request links the real Windows run after dispatch. No fake run is recorded here.
+`.github/workflows/test-windows.yml` gains job `full-checkout-proof` on `workflow_dispatch`. `core.protectNTFS false` left `test-windows.yml` and `bmad-recipes.yml`. `core.longpaths` stays. Job `full-checkout-proof` passed at https://github.com/rxm7706/local-recipes/actions/runs/53326340725/job/165146416610: checkout of `47e608b13` wrote every tracked path. The workflow run concluded failure because sibling job `detect-recipes` exited 1 on an empty recipe list. No fake run is recorded here.
