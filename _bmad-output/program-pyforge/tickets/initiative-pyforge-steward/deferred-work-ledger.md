@@ -11825,9 +11825,9 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-gate-sits-behind-a-timing-flag/tickets/story-every-remaining-gate-reads-its-switch-from-main-result.md`
   summary: The session-denials hook still does not consult `pyforge.guild.gate.session_denials`.
-  evidence: The session-denials hook still does not consult `pyforge.guild.gate.session_denials`. The consult belongs in `.agents/hooks/pre-shell.py:1`, and this Story's brief forbids editing that file. The operator patch sits at `/home/rxm7706/.cache/pyforge-preflight-tmp/w4-245-1-sb1/session-denials-gate-consult.patch`. Severity: medium
+  evidence: The session-denials hook still does not consult `pyforge.guild.gate.session_denials`. The consult belongs in `.agents/hooks/pre-shell.py:1`, and this Story's brief forbids editing that file. The operator patch `session-denials-gate-consult.patch` is in this send-back's scratch folder. Severity: medium
   location: .agents/hooks/pre-shell.py:1
-  origin: spec-deferred 23293992353e — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
+  origin: spec-deferred 5be62bf44d4a — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
   severity: medium
   promoted: 2027-01-01 — ingested from a bullet by scripts/deferred_work_intake.py
   status: open

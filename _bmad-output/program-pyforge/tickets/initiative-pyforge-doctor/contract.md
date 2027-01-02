@@ -397,7 +397,7 @@ The one computed environment read:
 
 Every import that leaves the package and the standard library. `pyproject.toml` declares `jsonschema`, `mcp`,
 `PyYAML` and `pyforge-core`; `pyforge-warden` is the optional `gate` extra (AD-1); `prometheus_client` and
-`django_pyforge` are undeclared and guarded. Fifteen `pyforge.core` modules are imported, two of them through the
+`django_pyforge` are undeclared and guarded. Sixteen `pyforge.core` modules are imported, two of them through the
 `pyforge.core` package itself; no other station's package is,
 except warden's engines through the one declared relay (`tests/meta/test_source_independence.py`).
 
@@ -418,6 +418,7 @@ except warden's engines through the one declared relay (`tests/meta/test_source_
 | `pyforge.core.planning_store` | required | `sources/ledger.py`, `sources/marshal.py`, `bare_merge.py` (function-local) | `PlanningStoreError`: an initiative the resolver does not know, met through the store adapter's handed paths (doctor Story 83.5) |
 | `pyforge.core.errors` | required | `gate_flag_reader.py`, `sources/deck_currency.py`, `sources/id_mint_collision.py`, `sources/store.py`, `sources/ticket_trace.py` | `PyforgeError`: the root of `gate_flag_reader`'s `GateSwitchError`, of `deck_currency`'s `_Unavailable`, of `id_mint_collision`'s `_Unevaluable`, of the store adapter's `StoreUnavailable` and of `ticket_trace`'s `_Unreadable` (spec-pyforge-core:CORE-CAP-5, one exception root) |
 | `pyforge.core.atomic_write` | required | `actuators/flag_kill_switch.py` | `atomic_write_text`: the flag tree replaced in one step at its resolved path, its mode kept (DOCTOR-CAP-96; spec-pyforge-core:CORE-CAP-2) |
+| `pyforge.core.gate_flags` | required, function-local | `sources/__main__.py` | `skip_script_if_off`: the blocking `ledger-regression` source skips when that switch is off on origin/main (steward Story 245.1, STEWRD-CAP-222) |
 | `pyforge.warden.engines` | optional (`gate` extra), function-local | `sources/warden.py` | `run_doctor_checks` and its `DoctorCheck` rows; absent, one FAIL `pyforge-warden` |
 | `django_pyforge.flags` | optional, function-local | `__main__.py` | `resolve_tree_path` for `doctor flags kill-switch` without `--flags-path` |
 | `prometheus_client` | optional, guarded | `actuators/flag_kill_switch.py` | the `pyforge_doctor_flag_kill_switch_total{flag, reason}` counter |
