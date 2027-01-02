@@ -11830,4 +11830,5 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   origin: spec-deferred 5be62bf44d4a — ingested from a bullet under `## Follow-ups` (marshal Story 142.2)
   severity: medium
   promoted: 2027-01-01 — ingested from a bullet by scripts/deferred_work_intake.py
-  status: open
+  resolution: 2027-01-01 — already fixed: Story 245.1. The session-denials hook consults origin/main's `session_denials` switch in `_session_denials_skipped` at `.agents/hooks/pre-shell.py:3958` and calls it at `.agents/hooks/pre-shell.py:4020`. The off, on and missing-origin/main cases are `tests/scripts/test_pre_shell_hook.py:5037`, `tests/scripts/test_pre_shell_hook.py:5045` and `tests/scripts/test_pre_shell_hook.py:5052`.
+  status: closed
