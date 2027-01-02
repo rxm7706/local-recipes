@@ -4560,3 +4560,12 @@ The operator ruled on 2026-12-31: "Let's do the same for CI, let's use 10s and w
 
 Owner `spec-pyforge-doctor` (DOCTOR-CAP-1, NFR-4; Epic 99, Story 99.1).
 
+
+
+## 2027-01-01 — Doctor later names both Story merge-subject forms
+
+This is doctor's part of the marshal Dream entry of the same date, "Marshal later owns one BMAD Story cycle across harnesses". The operator parked that work and asked that it be recorded now.
+
+`ledger-direction` fills the default merge-subject template with `pyforge-<station>`. A Story merge whose subject is `Merge <station>/<E-S> into main` is unnamed, so a plan left at `built` after that merge does not enter the FAIL half. A later doctor Story, minted through `bmad-agent-po`, would make `ledger-direction` name both forms. This seed does not mint that Story and does not join Waves 4, 5 or 6.
+
+Owner `spec-pyforge-doctor`. No new CAP. Parked.

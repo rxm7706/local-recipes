@@ -16399,3 +16399,24 @@ Owner `spec-pyforge-marshal` (MARSHL-CAP-318 and MARSHL-CAP-320; Epics 145 and 1
 ## 2026-12-31 — Marshal should adopt the orchestrator operating card
 
 The operator, 2026-12-31: "ideally these become rules or standards for marshal itself to adopt and guide any operator / harness and large initiative". The operator also named the record: "orchestrator operating card is a good choice for the name of what we are recording !" The card is the steward Dream entry of the same date, "The orchestrator operating card". Marshal sequences on verdicts it never authors. A later Story, minted through `bmad-agent-po`, would make marshal read that card and brief any harness from it. This seed does not mint that Story and does not change marshal's non-goal against claiming to be the engine orchestrator.
+
+
+## 2027-01-01 — Marshal later owns one BMAD Story cycle across harnesses
+
+The operator, 2027-01-01: "for me a full cycle is - what BMAD is -- not just built to done -- its BMAD statuses run draft → ready-for-dev → in-progress → in-review → built → done." The operator also said: "not planning to pull anything into waves / parallel work - but what can we initiate run in parallel for later - we can part for now, but atleast getting the work recorded / put into backlog or put out planning work now and raising a draft PR is something we can do -- in the end we we will use marshal to orcehstrate over BMAD and harnesses like claude, cursor, agy etc.. so we have a layer to always add automation, parallelism, speed to market layers"
+
+This seed is parked. It does not join Waves 4, 5 or 6 of the parallel-work effort. It does not mint a capability, an Epic or a Story. A later Story, minted through `bmad-agent-po`, would carry it.
+
+The live BMAD cycle is those six plan statuses on one Story. A Story PR lands at `built`. Marshal already marks `done` after the merge on the measured land path. The Wave 4 hand path merged with `gh pr merge` and then opened a second done-mark PR, because a session cannot push `main` and that path skipped `dispatch_land_finalize`. The roster already names the hand chain: `gh pr merge --merge && python -m pyforge.marshal.dispatch_land_finalize`.
+
+Later marshal work, when this seed is taken up:
+
+- One Story cycle is draft through done on the plan or result file. The six statuses are not six pull requests.
+- A hand merge of a Story PR chains marshal finalize, so `done` lands on the existing landing path.
+- Marshal corroboration and doctor's `ledger-direction` name a Story landing whether the merge subject is `Merge pyforge-<station>/<E-S> into main` or `Merge <station>/<E-S> into main`. Wave 4 used the station form. Doctor named none of those seven Story merges.
+- After the done mark, generated pages that list `built` Stories stay current, so `main` stays green.
+- Marshal is the layer that runs this cycle over BMAD and over harnesses such as Claude, Cursor and agy, so later automation, parallelism and speed-to-market sit on that layer.
+
+Out of scope for this seed: changing Waves 4 to 6; minting into steward Epic 247 or marshal Epic 145; editing `_bmad/method/scripts/tickets.py`.
+
+Owner `spec-pyforge-marshal`. No new CAP. Parked.
