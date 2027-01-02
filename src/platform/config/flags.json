@@ -2055,6 +2055,21 @@
         "cleanup_by": "permanent"
       }
     },
+    "pyforge.steward.gate.checkout_portability_check": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "steward",
+        "story": "211-10-windows-can-check-out-every-tracked-name",
+        "created": "2027-01-02",
+        "on_everywhere": "2027-01-02",
+        "cleanup_by": "permanent"
+      }
+    },
     "pyforge.steward.parallel_perf_kit": {
       "state": "ENABLED",
       "variants": {

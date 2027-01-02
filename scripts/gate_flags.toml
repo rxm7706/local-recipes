@@ -127,3 +127,8 @@ protected = false
 name = "bmad_loop_baseline_drift_check"
 key = "pyforge.marshal.gate.bmad_loop_baseline_drift_check"
 protected = false
+
+[[gate]]
+name = "checkout_portability_check"
+key = "pyforge.steward.gate.checkout_portability_check"
+protected = false
