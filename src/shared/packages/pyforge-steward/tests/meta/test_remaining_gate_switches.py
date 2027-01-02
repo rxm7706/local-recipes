@@ -185,6 +185,37 @@ def test_each_station_suite_pytest_session_consults_station_suites() -> None:
     assert missing == [], "station suite pytest does not consult station_suites:\n" + "\n".join(missing)
 
 
+def test_the_scripts_suite_pytest_session_consults_station_suites() -> None:
+    """Detectors CI runs tests/scripts, which must skip when station_suites is off."""
+    path = _repo_root() / "tests" / "scripts" / "conftest.py"
+    text = path.read_text(encoding="utf-8")
+    assert "station_suites" in text and "skip_script_if_off" in text
+
+
+def test_each_coverage_upload_writes_a_stub_when_station_suites_skips() -> None:
+    """A skipped suite writes no coverage JSON; upload-artifact error would red the job."""
+    workflow = yaml.safe_load(
+        (_repo_root() / ".github" / "workflows" / "pyforge-station-tests.yml").read_text(encoding="utf-8")
+    )
+    missing: list[str] = []
+    for job_id, job in workflow["jobs"].items():
+        if not isinstance(job, dict):
+            continue
+        steps = job.get("steps") or []
+        uploads = [
+            index
+            for index, step in enumerate(steps)
+            if str(step.get("uses", "")).startswith("actions/upload-artifact")
+            and (step.get("with") or {}).get("if-no-files-found") == "error"
+        ]
+        if not uploads:
+            continue
+        runs = "\n".join(str(step.get("run", "")) for step in steps)
+        if "station_suites_coverage_stub" not in runs:
+            missing.append(job_id)
+    assert missing == [], "coverage upload jobs do not stub a skipped station_suites report:\n" + "\n".join(missing)
+
+
 def test_the_lint_types_job_checkout_keeps_the_base_parent() -> None:
     """A CI lint-types job at default depth 1 has no HEAD^1, so an off switch cannot skip."""
     workflow = yaml.safe_load((_repo_root() / ".github" / "workflows" / "lint-types.yml").read_text(encoding="utf-8"))

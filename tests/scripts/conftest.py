@@ -21,6 +21,18 @@ _PARKED_SCRIPT_GATES = {
 }
 
 
+def pytest_sessionstart(session: pytest.Session) -> None:
+    """Story 245.1: skip the scripts suite when ``station_suites`` is off on origin/main."""
+    del session
+    try:
+        from pyforge.core.gate_flags import skip_script_if_off
+    except ImportError:
+        return
+    skipped = skip_script_if_off("station_suites")
+    if skipped is not None:
+        pytest.exit("skipped station_suites: switch off", returncode=0)
+
+
 @pytest.fixture(autouse=True)
 def _force_parked_loop_checks_on(request: pytest.FixtureRequest) -> Iterator[None]:
     """Story 245.1: a fixture test of a parked-loop check forces that gate on."""

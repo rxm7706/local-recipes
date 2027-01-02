@@ -614,3 +614,62 @@ def test_the_driver_imports_only_the_standard_library():
     )
     done = subprocess.run([sys.executable, "-I", "-S", "-c", code], capture_output=True, text=True, check=True)
     assert done.stdout.split() == []
+
+
+def test_the_coverage_driver_skips_when_station_suites_is_off(
+    driver, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Coverage-gate jobs run this driver, not pytest, so an off station_suites switch must skip it."""
+    import os
+
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+
+    def git(*args: str) -> str:
+        return subprocess.run(
+            ["git", *args], cwd=repo, capture_output=True, text=True, check=True, env=env
+        ).stdout
+
+    git("init", "-q", "--initial-branch=main")
+    git("config", "user.email", "scripts-test@example.com")
+    git("config", "user.name", "Scripts Test")
+    git("config", "commit.gpgsign", "false")
+    git("config", "core.hooksPath", "/dev/null")
+    registry = repo / "scripts" / "gate_flags.toml"
+    registry.parent.mkdir(parents=True)
+    registry.write_text(
+        '[[gate]]\nname = "station_suites"\nkey = "pyforge.guild.gate.station_suites"\nprotected = true\n',
+        encoding="utf-8",
+    )
+    flags = repo / "src" / "platform" / "config" / "flags.json"
+    flags.parent.mkdir(parents=True)
+    flags.write_text(
+        json.dumps(
+            {
+                "flags": {
+                    "pyforge.steward.gate_flags": {
+                        "state": "ENABLED",
+                        "variants": {"on": True, "off": False},
+                        "defaultVariant": "on",
+                    },
+                    "pyforge.guild.gate.station_suites": {
+                        "state": "ENABLED",
+                        "variants": {"on": True, "off": False},
+                        "defaultVariant": "off",
+                    },
+                }
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    git("add", "-A")
+    git("commit", "-q", "-m", "fixture holds station_suites off")
+    sha = git("rev-parse", "HEAD").strip()
+    git("update-ref", "refs/remotes/origin/main", sha)
+    monkeypatch.chdir(repo)
+    assert driver.main(["--plan"]) == 0
+    captured = capsys.readouterr()
+    assert "skipped station_suites: switch off" in captured.out
