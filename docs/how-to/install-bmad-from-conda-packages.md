@@ -14,11 +14,11 @@ Use the BMAD conda packages to put BMAD Method v7.3 into any project on Linux, m
 ## When to Use This
 
 - You want BMAD in a project without installing Node.js, npm or uv yourself.
-- You want the versions of BMAD's programs in a lock file. For the `bmad-loop` program that holds with `--pinned`; the newest one is a source copy beside the package.
+- You want the versions of BMAD's programs in a lock file. The `bmad-loop` program is in it with `--pinned` only. Without `--pinned`, its newest source is copied beside the package.
 - You want one project with every BMAD module, official and optional.
 - You changed a BMAD recipe and want to test it as a user would.
 
-This page ends with a tested install. What to configure after it is on [Set up BMAD in a new repository](set-up-bmad-in-a-new-repository.md) and [Add BMAD to an existing repository](add-bmad-to-an-existing-repository.md). In a repository with code, open the second one first: BMAD gets an environment of its own there.
+For a project that you keep, do steps 1 to 3 here. Steps 4 to 6 are tests: they run `bmad setup` with its default answers and copy sample tickets, so do them in a folder that you throw away. What to configure after step 3 is on [Set up BMAD in a new repository](set-up-bmad-in-a-new-repository.md) and [Add BMAD to an existing repository](add-bmad-to-an-existing-repository.md). In a repository with code, open the second one first: BMAD gets an environment of its own there.
 
 Do not use it on this repository. BMAD in here moves only through `pyforge steward upgrade bmad-core`; see [Upgrade BMAD core](upgrade-bmad-core.md).
 
@@ -51,6 +51,12 @@ In a new, empty folder:
 ```bash
 git init
 pixi init -c conda-forge -c SelfExplainML
+```
+
+`pixi init` names only the platform of this machine. When others work on the project too, name theirs in `pixi.toml`:
+
+```toml
+platforms = ["linux-64", "osx-arm64", "win-64"]
 ```
 
 Leave out both `-c` flags when you need only the packages from conda-forge. With both channels, pixi takes a package from conda-forge when conda-forge has it.
@@ -117,7 +123,7 @@ This says which loop program runs, the source copy with its commit or the packag
 pixi run bmad-loop-install --status
 ```
 
-### 5. Test the skills
+### 5. Test the skills, in a trial project
 
 The test that the recipes use also takes a finished project. It runs `bmad setup` with the default answers, so use it on a trial project. Set `RECIPES` to the `recipes/` folder of a checkout of this repository. For all ten packages:
 
@@ -138,7 +144,7 @@ The test fails when a skill is not the same in both folders, when `bmad setup` o
 
 For a skill from a default branch it prints those three as a note. Install with `--pinned` to have the official skills held to them.
 
-### 6. Test the loop
+### 6. Test the loop, in a trial project
 
 With the sample data installed, copy a planning tree of five tickets and set up the loop:
 

@@ -13,7 +13,7 @@ Use this page to put BMAD v7.3 into a repository that already has code, tests, a
 
 - The repository has years of code, its own environment and its own pipeline.
 - It may have an `AGENTS.md`, a `CLAUDE.md`, hooks or skills of its own.
-- It may hold a BMad v6 project: go through steps 1 and 2, then [From BMad v6](#from-bmad-v6).
+- It may hold a BMad v6 project: read [From BMad v6](#from-bmad-v6) before step 1.
 
 For an empty repository, use [Set up BMAD in a new repository](set-up-bmad-in-a-new-repository.md). Do not use this page on this repository; see [Upgrade BMAD core](upgrade-bmad-core.md).
 
@@ -24,11 +24,11 @@ For an empty repository, use [Set up BMAD in a new repository](set-up-bmad-in-a-
 
 | Path | What happens |
 |---|---|
-| `_bmad/`, `_bmad-output/`, `skills-lock.json` | new. If the repository has a `_bmad/` already, it is a BMad project: see [From BMad v6](#from-bmad-v6) |
+| `_bmad/`, `_bmad-output/`, `skills-lock.json` | new. A `_bmad/` that is there already is a BMad project. With a folder `bmm` or `core` in it, it is v6: see [From BMad v6](#from-bmad-v6). With `method` in it, it is v7: ask `/bmad status`, and go on with step 3 |
 | The skill folders of the agents | new skills beside yours. Your own skills stay as they are |
 | `pixi.toml`, `pixi.lock` | new, or a new environment in the one you have |
 | `AGENTS.md`, `CLAUDE.md` | nothing, until you ask for `bmad-project-context` and approve its diff |
-| `.gitignore` | `bmad-loop init` adds four lines |
+| `.gitignore`, `.gitattributes` | `pixi init` and `bmad-loop init` add lines |
 | `.claude/settings.json` | `bmad-loop init` adds hooks, keeps yours, and writes the file out again. Step 8 keeps it out |
 | Your pipeline | nothing, until you ask for `bmad-tea-framework`. Choose its `update`, never `replace` |
 
@@ -40,7 +40,7 @@ For an empty repository, use [Set up BMAD in a new repository](set-up-bmad-in-a-
 git switch -c add-bmad
 ```
 
-Every step ends in a commit, so `git diff main` shows all of it, and deleting the branch takes all of it back.
+Commit after each step. Then the difference to your trunk shows all of it. To undo more than the files in git, see [Take BMAD out again](#take-bmad-out-again).
 
 ### 2. Give BMAD an environment of its own
 
@@ -52,7 +52,7 @@ Without a `pixi.toml`, make one. `--format pixi` keeps pixi out of your `pyproje
 pixi init --format pixi
 ```
 
-Then put this in `pixi.toml`. If the repository uses pixi already, add the last two tables to what you have:
+Then replace the whole text of the new `pixi.toml` with this. If the repository uses pixi already, keep your file: add the table `[feature.bmad.dependencies]`, and the line `bmad = …` to your `[environments]`:
 
 ```toml
 [workspace]
@@ -71,6 +71,7 @@ bmad = { features = ["bmad"], no-default-feature = true }
 ```
 
 - Name each platform that somebody works on. `pixi init` writes only the one of this machine.
+- This environment has no tools of your product, and its `python` and `node` come first. So a check has to bring its own environment: `./mvnw verify`, `uv run pytest -q`, or `pixi run -e default pytest -q`. Plain `pixi run` stays in the environment of BMAD.
 - From here on, each BMAD command is `pixi run -e bmad …`, and each path `.pixi/envs/default/` in the other pages is `.pixi/envs/bmad/`.
 
 ```bash
@@ -97,13 +98,19 @@ For ruff, in `pyproject.toml`:
 extend-exclude = [".agents", ".claude", "_bmad", "_bmad-output"]
 ```
 
-Look at your packaging and your container build too: none of the folders belongs in a release.
+pre-commit gives the names of changed files to its hooks, and some tools then pass over their own exclusion. Put this at the top of `.pre-commit-config.yaml`:
+
+```yaml
+exclude: '^(\.agents|\.claude|_bmad|_bmad-output)/'
+```
+
+It leaves out your own files in those folders as well. Look at your packaging and your container build too: none of the folders belongs in a release.
 
 Add the three lines of [step 1 of the new-repository page](set-up-bmad-in-a-new-repository.md#1-ignore-what-belongs-to-one-person) to `.gitignore`.
 
-### 4. Run `bmad setup`
+### 4. Run the setup
 
-Start the agent with `pixi run -e bmad claude`, and tell it `/bmad setup`. The five questions are in [step 3 of the new-repository page](set-up-bmad-in-a-new-repository.md#3-run-bmad-setup). Two of them have another answer here:
+Start the agent with `pixi run -e bmad claude`, and tell it `/bmad setup`. The five questions are in [step 3 of the new-repository page](set-up-bmad-in-a-new-repository.md#3-run-the-setup). Two of them have another answer here:
 
 - **Design system:** give the path of the guide that you have.
 - **Repository layout:** say so if the product lives in several repositories.
@@ -138,12 +145,18 @@ Set Test Architect to your stack: [step 6 of the new-repository page](set-up-bma
 1. `bmad-tea-trace` on what exists. Give it requirements or an API description. Without them it guesses the journeys from the code, and decides `CONCERNS` at best unless it is very sure.
 2. `bmad-tea-test-review`, one folder of tests at a time.
 3. `bmad-tea-test-design` for the areas with the most regressions, then `bmad-tea-automate` for the gaps with the highest risk.
-4. `bmad-tea-framework` for the pipeline. Ask for "CI only". Asked for a framework alone, it stops, because you have one.
+4. `bmad-tea-framework` for the pipeline. Ask for "CI only". Asked for a framework alone, it stops where it finds a browser test set-up or a full backend suite. It finds GitHub, GitLab, Jenkins, Azure DevOps, Harness and CircleCI by their files; `ci_platform` under `[workflow.ci]` in `_bmad/custom/bmad-tea-framework.toml` says it for the others.
 
 Make no gate required before this baseline exists, or old findings block new work. For a check on pull requests, `tea-test-review` looks only at what the change brings:
 
 ```bash
 pixi run -e bmad tea-test-review --github --pr "$PR_NUMBER" --agent claude --output test-review.md --json test-review.json
+```
+
+Jenkins and other servers give it the branch and the result file in place of GitHub, and post the comment themselves:
+
+```bash
+pixi run -e bmad tea-test-review --base origin/main --agent claude --output test-review.md --json test-review.json --comment-out comment.md
 ```
 
 It calls a model for each pull request, and passes when no test changed, unless you add `--fail-on-skip`.
@@ -155,6 +168,7 @@ It calls a model for each pull request, and passes when no test changed, unless 
 
 - **Plans that you have:** give Sofia, `bmad-agent-po`, the PRD, brief or notes that exist. She makes tickets from them. She publishes to GitHub issues, Jira or Linear, but does not take over an existing tracker as a whole.
 - **Tickets and the loop:** steps 7 and 8 of the [new-repository page](set-up-bmad-in-a-new-repository.md#7-plan-the-work-as-tickets), with the environment's name in the commands and in the path of the profile.
+- **Your agents and your colleagues:** [step 9](set-up-bmad-in-a-new-repository.md#9-let-your-agents-know-this-setup) and [step 10](set-up-bmad-in-a-new-repository.md#10-what-a-colleague-does-after-a-clone) of that page. The first command of step 10 is `pixi install -e bmad` here.
 
 The loop meets more in an old repository. Before the first run:
 
@@ -165,37 +179,74 @@ The loop meets more in an old repository. Before the first run:
 | Files that a test run leaves behind | ignore them first. The loop refuses to start with an untracked file, and commits what a session leaves |
 | A slow test suite | raise `command_timeout_min` under `[verify]` and `session_timeout_min` under `[limits]` |
 | Tests that need a database or a service | name a health check in `probes` under `[environment]`, so that a service that is down is not counted against the ticket |
-| An `.env` or another ignored file that the tests need | name it in `worktree_seed` under `[scm]`; a worktree has only what git tracks |
+| An `.env`, a virtual environment or a `node_modules` that the tests need | name a file in `worktree_seed` under `[scm]`, and let the check install the rest, as in `npm ci && npm test`. A worktree has only what git tracks |
 | Commits that must have a form | set `commit_message_template` under `[scm]` |
 
 ## From BMad v6
 
-BMad v7 is not an update in place: other skills, other files, another way to plan. Finish the epic that is open first, or plan to move it.
+BMad v7 is not an update in place: other skills, other files, another way to plan.
 
-1. Go through steps 1 and 2. In the branch, commit `_bmad/` and `_bmad-output/` as they are. That commit is the way back.
-2. The install of step 2 works over v6: it replaces the skills. `bmad-method install` and `bmad-method status` warn or stop, and say that they found v6.
-3. `/bmad setup` lists what v6 left: old files, old settings, and overrides for skills that are gone. It asks before it deletes, and keeps a copy in a folder whose name starts with `.v6-v7-migration-backup`.
-4. With Test Architect before version 5, run `bmad migrate tea` before you agree to that clean-up. It moves the settings that the clean-up calls unused.
-5. `/bmad migrate method` turns the old plans into a ticket tree. It writes a plan first and waits for your yes. Check its report, then `tickets.py status`.
-6. Move your settings by hand. `bmad-agent-dev` does not read the files of the old build skills, and words have changed: review is `low`, `medium` or `high` there.
-7. Look for the old paths in your scripts and your pipeline. The migration lists them and changes none.
-8. In the loop's policy, set `source = "tickets"`.
+| Your project | Do |
+|---|---|
+| v6.5 to v6.12, with plans to keep | go on below |
+| v6.0 to v6.4 | start new at the end of an epic, and give the old documents to Sofia. Two migrations are not worth it |
+| In the middle of an epic | finish it first |
+| Game Dev Studio | stay on v6: it has no module for v7 |
+
+1. **Save the old state.** On the branch of step 1, commit `_bmad/` and `_bmad-output/` as they are, before any install. That commit is the way back.
+2. **Install.** Step 2 works over v6 and replaces its skills. Before it, `bmad-method install` and `bmad-method status` say that they found v6.
+3. **Run the setup.** `/bmad setup` writes the new files. Then it lists what v6 left: old files, old settings, and overrides for skills that are gone. Do not agree to the clean-up yet.
+4. **Move the settings of Test Architect, then clean up.** With a version before 5, run `/bmad migrate tea` first: the clean-up calls those settings unused. The clean-up asks before it deletes, and keeps a copy in a folder whose name starts with `.v6-v7-migration-backup`.
+5. **Move the plans.** `/bmad migrate method` turns them into a ticket tree. It writes a plan first and waits for your yes. Check its report, then `tickets.py status`.
+6. **Move the settings of the build skills by hand.** `bmad-agent-dev` does not read the files of the old ones, and words have changed: review is `low`, `medium` or `high` there.
+7. **Look for the old paths** in your scripts and your pipeline. The migration lists them and changes none.
+8. **Point the loop at the tickets:** `source = "tickets"` in its policy.
 
 Then go on with step 3 of this page.
+
+## Take BMAD out again
+
+`_bmad-output/` stays: your plans and decisions are in it. The commands touch only the skills that `skills-lock.json` names, so your own stay. Look at that list first if you installed skills that are not BMAD's.
+
+1. End the loop's runs. `list` names them. Stop each one that is live, and save the work that you want from its worktree. `clean` leaves paused and broken runs alone, so delete those by name:
+
+   ```bash
+   pixi run -e bmad bmad-loop list
+   pixi run -e bmad bmad-loop stop <run>
+   pixi run -e bmad bmad-loop delete <run>
+   pixi run -e bmad bmad-loop clean --hard --retain 0
+   pixi run -e bmad bmad-loop cleanup
+   ```
+
+2. Remove the skills and the files:
+
+   ```bash
+   for skill in $(pixi run -e bmad python -c 'import json; print(*json.load(open("skills-lock.json"))["skills"])'); do
+     git rm -rq --ignore-unmatch ".agents/skills/$skill"
+   done
+   git rm -rq --ignore-unmatch _bmad .bmad-loop skills-lock.json
+   ```
+
+   The skill folder of Claude Code holds the same names, as links or as copies. Remove those there as well.
+
+3. Take the BMAD parts out of `pixi.toml`, `.gitignore`, your linters' exclusions and `AGENTS.md`, and run `pixi install`. Commit.
+4. Each person deletes what git does not hold: the hooks that end in `bmad-loop relay` in `.claude/settings.local.json`, and the folders `_bmad/` and `.bmad-loop/`. The loop's state in the home folder, `~/.local/state/bmad-loop`, serves every project on the machine.
 
 ## Check the result
 
 The checks are those of the [new-repository page](set-up-bmad-in-a-new-repository.md#check-the-result), with `-e bmad`. And two more:
 
-- Your own tests, linters and pipeline give the same result as on `main`.
-- `git diff main --stat`, without the folders of step 3, shows only what you chose.
+- Your own tests, linters and pipeline give the same result as before.
+- The difference to your trunk, without the folders of step 3, shows only what you chose.
 
 ## What was run, and what was not
 
 | What | Where |
 |---|---|
-| Steps 1 to 4 and the files of step 8 in a trial repository with a Python package, tests, `AGENTS.md`, `CLAUDE.md`, a skill and hooks of its own. Its skill, its two rule files and its hooks stayed | linux-64, by hand |
+| Steps 1 to 3 and the loop's files of step 8 in a trial repository with a Python package, tests, `AGENTS.md`, `CLAUDE.md`, a skill and hooks of its own. Its skill, its two rule files and its shared settings did not change | linux-64, by hand |
+| The setup of step 4 | its script, with the default answers, and not the conversation |
 | Test Architect 4.11 beside Node.js 20, and 5.0 in an environment of its own | linux-64, by hand |
 | From v6: a project made with 6.12.4, the install over it, the list of leftovers and the clean-up with its copy | linux-64, by hand |
+| Step 2 of the removal, in a clone with a skill of its own, which stayed | linux-64, by hand |
 | Every conversation with an agent: `bmad-project-context`, the builds, Test Architect, `bmad migrate` | not run; taken from the skills and the documents of each project |
 | A real repository with years of code, and the loop in one | not run |

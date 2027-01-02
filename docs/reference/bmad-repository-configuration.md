@@ -8,11 +8,9 @@ sources:
 verified: 2027-01-01
 ---
 
-# BMAD repository configuration
-
 Each file and setting that makes BMAD v7.3 work in a repository: who writes it, what belongs in git, which values matter, and what goes wrong. It holds for the modules at 7.3.0, Test Architect 5.0.0 and `bmad-loop` at its default branch of 2027-01-01.
 
-The order of work is in two how-to pages: [a new repository](https://github.com/rxm7706/local-recipes/blob/main/docs/how-to/set-up-bmad-in-a-new-repository.md) and [an existing one](https://github.com/rxm7706/local-recipes/blob/main/docs/how-to/add-bmad-to-an-existing-repository.md).
+The order of work is in two how-to pages: [a new repository](https://rxm7706.github.io/local-recipes/how-to/set-up-bmad-in-a-new-repository/) and [an existing one](https://rxm7706.github.io/local-recipes/how-to/add-bmad-to-an-existing-repository/).
 
 This page is also a guide for agents. In `_bmad/custom/knowledge/` of any repository, the `bmad` skill finds it and answers from it.
 
@@ -20,11 +18,44 @@ This page is also a guide for agents. In `_bmad/custom/knowledge/` of any reposi
 
 1. Look first, and change nothing. Is there a `_bmad/` folder, a `skills-lock.json`, an `AGENTS.md` or `CLAUDE.md`, a `pixi.toml`, hooks, tests, a pipeline? Is the working tree clean, and on which branch are you?
 2. Choose the page: no code is a new repository, code is an existing one. A `_bmad/` folder with a `bmm` or `core` folder in it is BMad v6: read *From BMad v6* in the second page before any install.
-3. Work on a branch. Commit after each step.
+3. Work on a branch. Install as [below](#install). Commit after each step.
 4. Ask the person each question of `bmad setup`. Never accept a default for them.
-5. Ask before you delete a file, run a migration, write a hook, replace a pipeline, or start the loop.
+5. Ask before you delete a file, run a migration, write a hook, replace a pipeline, or start the loop. The loop runs its agent with every permission prompt off, as the person who starts it.
 6. Write settings in `_bmad/custom/`, in the smallest file that says it. Run the check after each change.
 7. End with the checks: [Commands that check](#commands-that-check). Say what you did not run.
+
+## Install
+
+With pixi, from conda-forge, in an environment of its own. Without a `pixi.toml`, `pixi init --format pixi` makes one; name each platform that somebody works on under `platforms`. Then add:
+
+```toml
+[feature.bmad.dependencies]
+bmad-method = ">=7.3"
+bmad-loop = "*"
+bmad-eval-quality = "*"
+bmad-method-test-architecture-enterprise = ">=5"
+
+[environments]
+bmad = { features = ["bmad"], no-default-feature = true }
+```
+
+```bash
+pixi run -e bmad bmad-install-all -t claude-code,universal --no-telemetry
+```
+
+`--pinned` takes released versions, and its loop reads no v7 tickets. `--copy` writes files in place of links, for colleagues on Windows. Start the agent with `pixi run -e bmad claude`, then run `/bmad setup`. In a new repository, the four packages can stand under `[dependencies]`, and every command is without `-e bmad`. Without pixi, upstream's way gives the same skills: `npx bmad-method install`, with Node.js 22 and uv on the machine.
+
+## Before the first commit
+
+What one person owns stays out of git. `bmad setup` and `bmad-loop init` add the other lines themselves:
+
+```gitignore
+.pixi/
+.claude/settings.local.json
+.bmad-loop/archive/
+```
+
+Linters, formatters, type checks, pre-commit hooks and secret scans leave out `.agents/`, `.claude/`, `_bmad/` and `_bmad-output/`. In one trial the new folders gave ruff 588 findings.
 
 ## Files
 
@@ -72,7 +103,7 @@ For the settings of the modules, such as `[modules.tea]`: `_bmad/custom/config.u
 
 - A single value replaces the weaker one. A list is added to it, so you cannot take an entry away.
 - Write only what differs. A copy of a whole `customize.toml` keeps old defaults after an update.
-- A key that the skill does not know stops the skill, with `HALT` and the name of the key. In `rules.toml` it is passed over in silence.
+- A key that the skill does not know stops the skills that plan, build and review, with `HALT` and the name of the key. Other skills, all of Test Architect's among them, pass over it in silence, and so does every skill with a key of `rules.toml`. Only the check finds it, so run it after each change.
 - Agents such as `bmad-agent-dev` take `persistent_facts` under `[agent]`. Workflows such as `bmad-code-review` and **bmad-build-auto** take it under `[workflow]`. A rule for all of them needs `[rules.agent]` and `[rules.workflow]`.
 
 ## Setup
@@ -116,7 +147,7 @@ Three skills build, and each reads only its own file:
 | Your checks | `verify_commands` | the loop's `[verify] commands` | `verify_commands`, after it changed something |
 | Facts to read each time | `[agent] persistent_facts` | `[workflow] persistent_facts` | `[workflow] persistent_facts` |
 
-Other keys of `bmad-agent-dev` under `[workflow]`: `commit` (`local` or `none`), `interactive`, `review_model`, `extra_review_lenses`, `on_complete`. Of `bmad-code-review`: `fixes`, which is `apply` by default. Set `handoff` for a review that changes nothing.
+Other keys of `bmad-agent-dev` under `[workflow]`: `commit` (`local` or `none`), `interactive`, `orchestrator`, `review_model`, `review_levels`, `extra_review_lenses`, `on_complete`. Of `bmad-code-review`: `fixes`, which is `apply` by default. Set `handoff` for a review that changes nothing.
 
 **bmad-build** and **bmad-build-auto** are deprecated upstream, and the loop still uses the second one. The builders commit and never push. Only `main` and `master` are guarded against a build.
 
@@ -130,7 +161,7 @@ Other keys of `bmad-agent-dev` under `[workflow]`: `commit` (`local` or `none`),
 | `bmad-retrospective` | the epic's retrospective |
 | The loop | `done`, after its checks pass |
 
-A result file goes from `ready-for-dev` to `in-progress`, `built` and `done`; or to `blocked`, or `dropped`. A story at `built` already frees the stories that wait for it.
+A result file goes from `ready-for-dev` to `in-progress`, `built` and `done`; or to `blocked`, or `dropped`. The deprecated builders also write `draft` and `in-review`. A story at `built` already frees the stories that wait for it.
 
 `_bmad/method/scripts/tickets.py` reads and writes the tree: `next`, `status`, `trace`, `find`, `add`, `pull`, `move`, `note`, `mark`, `mirror`, `body`. Never write a status by hand; use `mark`.
 
@@ -144,7 +175,7 @@ The keys stand under `[modules.tea]` in `_bmad/custom/config.toml`. Each value i
 | Key | Default | Change it |
 |---|---|---|
 | `test_stack_type` | `auto` | `backend` for a service, `frontend`, `fullstack`, `mobile` |
-| `test_framework` | `auto` | name yours: `playwright`, `cypress`, `jest`, `vitest`, `pytest`, `junit`, `go-test`, `dotnet-test`, `rspec` |
+| `test_framework` | `auto` | name yours: `playwright`, `cypress`, `jest`, `vitest`, `pytest`, `junit`, `go-test`, `dotnet-test`, `rspec`, `mobilewright`, `other` |
 | `tea_browser_automation` | `auto` | `none` without a browser interface |
 | `tea_use_playwright_utils` | `true` | `false` without Playwright, or to keep that library out |
 | `tea_use_pactjs_utils` | `true` | `false` without contract tests |
@@ -159,22 +190,33 @@ The keys stand under `[modules.tea]` in `_bmad/custom/config.toml`. Each value i
 | Node.js service | `backend`, your framework, `tea_browser_automation = "none"` | |
 | Python service | as above with `pytest`, and the three Playwright and Pact keys off | with `tea_use_playwright_utils` on, it advises that library for tests that call an HTTP API |
 | Java or Kotlin | as above with `junit` | |
-| Go, .NET, Ruby | as above with `go-test`, `dotnet-test` or `rspec` | Playwright Utils does not exist for them. Red mode has no written way to mark a skipped test |
+| Go, .NET, Ruby | as above with `go-test`, `dotnet-test` or `rspec` | Playwright Utils does not exist for them. Red mode writes failing tests as skipped ones, and its text does not say how to do that in these languages |
 | Rust | as above with `other` | plans, traces and reviews work; the framework skill writes folders only |
 
 Settings of one workflow are in its own file: `p0_required`, `p1_target`, `p1_minimum` and `overall_minimum` under `[workflow.gate]` in `bmad-tea-trace.toml`, `ci_platform` under `[workflow.ci]` in `bmad-tea-framework.toml`, and `evaluations_folder` under `[workflow]` in `bmad-tea-evaluate.toml`.
 
 What a verdict means:
 
-- **Trace `PASS`:** each requirement has a test. It runs none, and it is not line coverage. A waiver file changes no verdict.
+- **Trace `PASS`:** enough requirements have a test: by default all of priority P0, 90 % of P1, and 80 % in all. It runs no test, and it is not line coverage. A waiver file changes no verdict.
 - **NFR `N/A`:** nobody declared a requirement, so nothing was judged. Write the limits down first.
 - **Test review:** a skipped test without a reason is critical, and a fixed wait is high.
 
-Programs that a pipeline can use: `tea-test-review`, `tea-trace`, `tea-nfr` and `tea-evaluate`. All but `tea-evaluate ci --tier pr` call a model and need its key. They exit 0 for a pass, 1 for a failed verdict, 2 for a wrong setup and 3 when the agent failed; `tea-evaluate` has codes of its own.
+Programs that a pipeline can use: `tea-test-review`, `tea-trace`, `tea-nfr` and `tea-evaluate`. The first three call a model and need its key. `tea-evaluate` calls one only for a live run: its `check`, `status`, `compare`, `estimate` and `ci --tier pr` do not. They exit 0 for a pass, 1 for a failed verdict, 2 for a wrong setup and 3 when the agent failed; `tea-evaluate` has codes of its own.
 
 To write failing tests before the code without a request each time, upstream has one way: `implementation_handoff` with `route = "full"` in the file of **bmad-build** or **bmad-build-auto**. Its text is in Test Architect's guide to `run-automate`. `bmad-agent-dev` has no such key.
 
 ## The loop
+
+> [!WARNING]
+> By default the loop starts the coding agent with all permission prompts off, with the files, the network and the logins of the person who runs it. Use a container, a virtual machine or an account that holds nothing else.
+
+Its hooks hold a path of one machine. Without this, `bmad-loop init` writes them into `.claude/settings.json`, which a team commits. Run it before `init`, and again after an update of the loop:
+
+```bash
+profile="$(find .pixi/envs/*/share/bmad-loop -path '*/profiles/claude.toml')"
+mkdir -p .bmad-loop/profiles
+sed 's#^config_path = ".claude/settings.json"#config_path = ".claude/settings.local.json"#' "$profile" > .bmad-loop/profiles/claude.toml
+```
 
 `.bmad-loop/policy.toml` holds only what differs from the defaults. **A key or a table that the loop does not know is ignored, and `validate` says nothing.** A wrong value is an error.
 
@@ -233,13 +275,14 @@ Each runs no agent. In a repository where BMAD has its own environment, add `-e 
 | The loop reads no tickets after a clone or an update | the newest program is in `.pixi/`, and the release runs | `pixi run bmad-loop-install` |
 | ``no `[core] active_initiative` is set`` | the line is personal | ask `bmad` to set it |
 | `git worktree is not clean` | an untracked file is enough | commit, or ignore it |
-| A session waits until its time is over | the agent asks something at its first start | start it once by hand in the folder |
+| A session waits until its time is over | the agent asks something at its first start | start it once by hand in the folder, as the loop does: `claude --permission-mode bypassPermissions` |
+| A check finds no `pytest`, or the wrong `python` | the agent runs in the environment of BMAD | a check that brings its own: `pixi run -e default pytest -q`, `uv run pytest -q`, `./mvnw verify` |
 | A change to `bmad-agent-dev.toml` has no effect in the loop | the loop uses **bmad-build-auto** | change `bmad-build-auto.toml` |
 | Tickets are `done`, and the tests are red | `[verify] commands` is empty or its name is misspelled | compare it with the table above |
-| Each `bmad-loop init` changes `.claude/settings.json` | its hooks hold the path of one machine | the profile of step 8 in the new-repository page |
+| Each `bmad-loop init` changes `.claude/settings.json` | its hooks hold the path of one machine | the profile under [The loop](#the-loop) |
 | Test Architect is at 4.11 | the environment holds an older Node.js | an environment of its own |
 | A skill works for one person and not for another | a skill in the home folder hides the one of the project | keep BMAD in one of the two places |
-| On Windows, Claude Code finds no skills in a clone | its skill folder holds links, and git for Windows can write a link as a text file | turn on Developer Mode and `core.symlinks`, or run the install again |
+| On Windows, Claude Code finds no skills in a clone | its skill folder holds links, and git for Windows can write a link as a text file | commit the skills of an install with `--copy`, or turn on Developer Mode and `core.symlinks` before the clone |
 | The skills that plan, build and review stop without a network | they start with `uv run --no-cache`, which fetches a Python package each time | no setting for it; plan for a network or a package mirror |
 
 ## The optional modules

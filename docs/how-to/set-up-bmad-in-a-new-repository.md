@@ -12,7 +12,7 @@ Use this page after the install to make BMAD v7.3 work in a new repository: agen
 
 ## When to Use This
 
-- You ran [Install BMAD from conda packages](install-bmad-from-conda-packages.md), steps 1 and 2, in a new project.
+- You ran steps 1 to 3 of [Install BMAD from conda packages](install-bmad-from-conda-packages.md) in a new project, and not its tests.
 - You ask what to commit, what to ignore, and which settings matter.
 
 The repository has code already? Start with [Add BMAD to an existing repository](add-bmad-to-an-existing-repository.md). It sends you to the steps of this page that hold there as well.
@@ -34,8 +34,8 @@ Each part works without the ones below it. Start with the first two rows and add
 | Tickets | the work has more than one part, or more than one person | one clear change: ask `bmad-agent-dev` for it directly | 7 |
 | Test Architect | a failure is expensive, or nobody decided how to test | a small tool whose own tests are enough | 6 |
 | The loop | tickets are refined and your tests find a bad change | the tests are thin: a green loop then proves nothing | 8 |
-| Evaluations with `bmad-tea-evaluate` | you ship an agent, a skill or an AI feature | the code is deterministic: write tests | later |
-| Skill Forge | agents guess the API of a library that you depend on | the library is well known | later |
+| Evaluations with `bmad-tea-evaluate` | you ship an agent, a skill or an AI feature | the code is deterministic: write tests | [the install page](install-bmad-from-conda-packages.md#keep-test-architects-evaluations-on-these-programs) |
+| Skill Forge | agents guess the API of a library that you depend on | the library is well known | [the reference](../reference/bmad-repository-configuration.md#the-optional-modules) |
 
 ## Steps
 
@@ -63,7 +63,7 @@ Any other agent works the same way, for example `pixi run codex`. The skills cal
 pixi global install uv
 ```
 
-### 3. Run `bmad setup`
+### 3. Run the setup
 
 Tell the agent: `/bmad setup`. It asks these questions of the official modules, and writes `_bmad/`:
 
@@ -105,6 +105,7 @@ review = "medium"
 commit = "local"
 ```
 
+- The project needs the program and one test first: `pixi add pytest`, and a test of the first thing that works. With no test at all, pytest exits 5, and the check fails.
 - `verify_commands` replaces the builder's own search. Write every check that has to pass, such as the linter.
 - `review` is `none`, `low`, `medium` or `high`. `high` uses more agents and costs more.
 - `commit = "local"` commits and never pushes. `"none"` leaves the change for you.
@@ -137,10 +138,10 @@ Then connect it to the work. Nothing in `bmad-agent-dev` calls Test Architect, s
 
 | When | Ask for | You get |
 |---|---|---|
-| once | `bmad-tea-test-design`, system level | the risks, and what the architecture needs for testing |
-| once | `bmad-tea-framework`, "framework and CI" | the test folders, a first test and a pipeline |
+| once, when the architecture is written | `bmad-tea-test-design`, system level | the risks, and what the architecture needs for testing |
+| once, when the stack is chosen | `bmad-tea-framework`, "framework and CI" | the test folders, a first test and a pipeline |
 | each epic with risk | `bmad-tea-test-design` for the epic | which tests, at which level, in which order |
-| before a risky story | `bmad-tea-automate` in red mode | failing tests to hand to the builder |
+| before a risky story | `bmad-tea-automate` in red mode | tests that fail until the story is built. They are written as skipped ones: tell the builder to switch each one on, or the checks pass without them |
 | after a story | `bmad-tea-automate` | the tests that the build left out |
 | the end of an epic | `bmad-tea-trace` | which requirements have a test, and a gate decision |
 | a release | `bmad-tea-test-review`, `bmad-tea-nfr`, then `bmad-tea-trace` | the quality of the tests, the evidence, the decision |
@@ -148,11 +149,13 @@ Then connect it to the work. Nothing in `bmad-agent-dev` calls Test Architect, s
 Add the test command of the framework to `verify_commands` of step 5. That is the connection that holds on every build.
 
 > [!WARNING]
-> A trace `PASS` means that each requirement has a test. It does not run the tests. Your pipeline does.
+> A trace `PASS` means that enough requirements have a test: by default all of priority P0, 90 % of P1, and 80 % in all. It does not run the tests. Your pipeline does.
 
 ### 7. Plan the work as tickets
 
-Ask Sofia, `bmad-agent-po`, to write an initiative or an epic from your idea, brief or PRD, and to slice it into stories. She writes the tickets under `_bmad-output/` and sets the active initiative in `_bmad/custom/config.user.toml`, which is yours alone. Commit the tickets; the files hold the status too.
+For a product, write the documents first, each in a chat of its own: the requirements with John, `bmad-agent-pm`, the screens with Sally, `bmad-agent-ux-designer`, and the architecture with Winston, `bmad-agent-architect`. One feature needs none of them.
+
+Then ask Sofia, `bmad-agent-po`, to write an initiative or an epic from your idea, brief or PRD, and to slice it into stories. She writes the tickets under `_bmad-output/` and sets the active initiative in `_bmad/custom/config.user.toml`, which is yours alone. Commit the tickets; the files hold the status too.
 
 ```bash
 pixi run uv run _bmad/method/scripts/tickets.py next
@@ -164,11 +167,13 @@ pixi run uv run _bmad/method/scripts/tickets.py trace
 
 Then build one story in a fresh chat, on a branch: `bmad-agent-dev 1.1`. It stops at `built`. You check it, and tell Sofia to mark it `done`. At the end of an epic, run `bmad-retrospective`.
 
-To see a tree before you have one, copy BMad's sample: step 6 of the install page.
+To see a tree before you have one, try BMad's sample in a throwaway project: step 6 of the install page, with the package bmad-method-sample-data.
 
 ### 8. Add the loop
 
 The loop runs **bmad-build-auto** for each ready ticket, runs your checks, has the change reviewed and commits it. It needs the newest `bmad-loop`, which the install without `--pinned` gives.
+
+On Windows it also needs psmux and PowerShell 7, which are not in the package, and upstream calls Windows experimental.
 
 > [!WARNING]
 > The loop starts your coding agent with all permission prompts off, as you, with your files, your network and your logins. Run it in a container, a virtual machine or an account that holds nothing else.
@@ -194,6 +199,15 @@ commands = ["pytest -q"]
 
 [scm]
 isolation = "worktree"
+```
+
+- `source = "tickets"` reads the ticket tree. The default reads the plans of BMad v6.
+- `commands` is empty by default, and then the loop marks a ticket `done` without a check of its own. Nothing warns you.
+- `isolation = "worktree"` builds each ticket in a worktree, not in your checkout.
+
+Later, when the loop builds well, you can let it run Test Architect on each ticket as well. Each step is a session that you pay for, four for each ticket here. Add this to `.bmad-loop/policy.team.toml`:
+
+```toml
 
 [plugins]
 enabled = ["tea"]
@@ -203,10 +217,7 @@ td_enabled = false
 atdd_enabled = false
 ```
 
-- `source = "tickets"` reads the ticket tree. The default reads the plans of BMad v6.
-- `commands` is empty by default, and then a ticket is marked `done` with no check run. Nothing warns you.
-- `isolation = "worktree"` builds each ticket in a worktree, not in your checkout.
-- `enabled = ["tea"]` runs Test Architect's steps on each ticket. Each one is a session that you pay for, so leave it out at first. The two that are off, test design and red tests, belong before the code, and the loop runs them after it.
+The two that are off, test design and red tests, belong before the code, and the loop runs them after it.
 
 A misspelled key is ignored, with no message. Compare each key with the [reference](../reference/bmad-repository-configuration.md#the-loop).
 
@@ -233,7 +244,11 @@ pixi run bmad-loop run --dry-run
 
 `validate` names each thing that is missing and exits 0 when nothing is. The dry run prints the order of the tickets and the command of each session, and starts none.
 
-**Start the agent once by hand** in this folder, and accept the trust question, the hooks and the warning about skipped permissions. A session of the loop cannot answer them, and waits until its time is over.
+**Start the agent once by hand, the way the loop does.** Accept the trust question, the hooks and the warning about skipped permissions, and leave. A session of the loop cannot answer them, and waits until its time is over. An ordinary start does not show the warning.
+
+```bash
+pixi run claude --permission-mode bypassPermissions
+```
 
 **Then build one ticket,** on a branch that is not `main`:
 
@@ -255,7 +270,7 @@ git add _bmad/custom/knowledge
 git commit -m "Tell the agents how BMAD is configured"
 ```
 
-Add a guide of your own for what is special here. It needs `title`, `when` and `tags` at its top; `when` says which question it answers.
+Add a guide of your own for what is special here. Give it a `title`, `when` and `tags` at its top; `when` says which question it answers.
 
 ### 10. What a colleague does after a clone
 
@@ -267,6 +282,8 @@ pixi run bmad-loop init
 ```
 
 - The skills came with the clone. The newest loop program did not: it lives in `.pixi/`, so the second command gets it again.
+- Each colleague starts the agent once by hand, as in step 8.
+- For colleagues on Windows, install the skills with `--copy` at the end of the install command, and commit them so. Otherwise the folder for Claude Code holds links, and git for Windows writes links as text files unless Developer Mode and `core.symlinks` are on before the clone.
 - Then run `/bmad setup` in the agent, for the questions that are personal, and ask `bmad` to set your active initiative. The loop refuses to run without one.
 - Without the loop, the first command and `/bmad setup` are enough.
 
@@ -285,7 +302,9 @@ pixi run bmad-loop init
 
 | What | Where |
 |---|---|
-| The settings of steps 5, 6 and 8, each in its file, with the checks above | the workflow `bmad-recipes.yml` takes them from this page and runs them on the five platforms |
-| Steps 1, 3 and 8 to 10 by hand, with the sample tickets and a second clone | linux-64 |
-| A conversation with an agent: `bmad-project-context`, Sofia, a build, a run of the loop, Test Architect | not run; taken from the skills and the documents of each project |
+| The settings of steps 5, 6 and 8, each in its file, with the checks above and the sample tickets | the workflow `bmad-recipes.yml` takes them from this page, and runs them on the five platforms |
+| Step 1, the commands of step 8 up to the dry run, and step 10 in a second clone | linux-64, by hand |
+| Step 3 | its script, with the default answers, and not the conversation |
+| Step 9 | with a copy of the file, and not with `curl` |
+| A conversation with an agent: `bmad-project-context`, Sofia, a build, Test Architect; and the loop itself | not run; taken from the skills and the documents of each project |
 | The loop with `permission_mode = "sandboxed"` | only its dry run. This mode denies the network, and the build skill fetches a Python package at its start, so a session may stop there |

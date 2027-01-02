@@ -21,6 +21,7 @@ import os
 import re
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 
 RECIPES = Path(__file__).resolve().parents[1]
@@ -57,6 +58,14 @@ OPTIONAL = {
         "blender-cinematographer/scripts/framing.py",
     ),
 }
+#: Prints the policy as the loop reads it. It runs in the project, with the project's Python.
+READ_POLICY = """
+import dataclasses, json, pathlib, sys
+(source,) = pathlib.Path(".pixi/envs/default/share/bmad-loop").rglob("bmad_loop/policy.py")
+sys.path.insert(0, str(source.parents[1]))
+from bmad_loop import policy
+print(json.dumps(dataclasses.asdict(policy.load(pathlib.Path(".bmad-loop/policy.toml"))), default=str))
+"""
 SECTIONS = (
     "Installing in a new repository",
     "Installing the official BMad modules and programs",
@@ -130,7 +139,9 @@ def same_skills(ours: Path, theirs: Path, names: set[str]) -> None:
 def page_settings() -> dict[str, str]:
     """`{path: text}` of each file that the how-to for a new repository tells its reader to write."""
     page = (HOW_TO / "set-up-bmad-in-a-new-repository.md").read_text(encoding="utf-8")
-    found = dict(re.findall(r"Put this in `([^`]+)`[^`\n]*:\n\n```toml\n(.*?)```", page, re.DOTALL))
+    found: dict[str, str] = {}
+    for name, text in re.findall(r"(?:Put this in|Add this to) `([^`]+)`[^`\n]*:\n\n```toml\n(.*?)```", page, re.DOTALL):
+        found[name] = found.get(name, "") + text
     assert set(found) == SETTINGS, f"the page gives the text of {sorted(found)}"
     (ignored,) = re.findall(r"```gitignore\n(.*?)```", page, re.DOTALL)
     return {**found, ".gitignore": ignored}
@@ -187,6 +198,18 @@ def configured_as_the_page_says(project: Path) -> None:
     assert all(any(name in line for name in missing) for line in refused), refused
     plan = run("pixi run bmad-loop run --dry-run", project)
     assert "3 ready of 5 tickets" in plan and "bmad-build-auto ticket 1.2" in plan
+    # The loop passes over a key that it does not know, and no command of it says so.
+    reader = project.parent / "read_policy.py"
+    reader.write_text(READ_POLICY, encoding="utf-8")
+    read = json.loads(run(f'pixi run python "{reader}"', project).strip().splitlines()[-1])
+    asked = tomllib.loads((project / ".bmad-loop" / "policy.team.toml").read_text(encoding="utf-8"))
+    asked["plugins"] = {"enabled": asked["plugins"].pop("enabled"), "settings": asked["plugins"]}
+    for table, keys in asked.items():
+        assert {key: read.get(table, {}).get(key) for key in keys} == keys, f"the loop reads [{table}] in another way"
+    (manifest,) = (project / ".pixi/envs/default/share/bmad-loop").rglob("plugins/tea/plugin.toml")
+    known = manifest.read_text(encoding="utf-8")
+    unknown = [key for key in asked["plugins"]["settings"]["tea"] if not re.search(rf"\b{key}\b", known)]
+    assert not unknown, f"the loop's Test Architect plugin has no setting {unknown}"
     knowledge = ".agents/skills/bmad/scripts/knowledge.py --project-root . --root .agents/skills"
     found = run(f'pixi run uv run {knowledge} --search "configure an existing repository for the loop"', project)
     assert "custom/bmad-repository-configuration" in found, "the `bmad` skill does not find the reference page"
