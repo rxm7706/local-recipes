@@ -1,7 +1,7 @@
 ---
 title: "the Windows workflow builds and publishes a recipe again"
 ticket: 6
-status: in-progress
+status: built
 baseline_revision: "07f065241"
 ---
 
@@ -21,3 +21,12 @@ MASON-CAP-18. Minted 2027-01-02 on the operator's ask of that date (the mason Dr
 |---|---|
 | MASON-CAP-18 checkout | red: run 53260317032 on main stops at the checkout with "invalid path". Green: run 53261229192 builds `espeak-ng` from a branch that holds the same names. |
 | MASON-CAP-18 no channel | run 53261229192 named no channel; its variant table says `channel_sources` is `conda-forge`. |
+| MASON-CAP-18 channel | run 53262263497 named SelfExplainML: `channel_sources` is `conda-forge` and then the channel, `phonemizer` 3.4.0 build 1 finds `espeak-ng` there, passes its tests and is uploaded. Run 53261835742 uploaded `espeak-ng` 1.52.0 for Windows before it. |
+
+## Measured
+
+- **From the public channels alone**, run 53262682897: on `win-64` and `linux-64` the narration script of bmad-manticore 4.0.0 speaks,
+  and its transcription script gives the sentence back. On `osx-arm64` the narration speaks; the transcript step of that job fails,
+  because the test installed `onnx-asr` and the script wants `parakeet-mlx` on a Mac. Run 53259086640 has it with `parakeet-mlx`.
+- **One project for three systems:** `kokoro-onnx`, `kokoro-onnx-models` and `pysoundfile` lock for `linux-64`, `osx-arm64` and
+  `win-64`. Windows takes `phonemizer` build 1, the other two build 0.
