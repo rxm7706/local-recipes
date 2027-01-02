@@ -632,6 +632,17 @@
       "reason": "The session guard (`.agents/hooks/pre-shell.py`), its denial rows (`docs/governance/guild-roster.json`'s session_denials) and the settings and hook files that register it change only by a patch the operator applies, in every session: make the change and its tests on a scratch clone (`git clone`, never a worktree of this repository) and hand the operator the patch file, or the operator edits the file by hand. When a cd target is a variable the line does not assign, write by absolute path or with `git -C <clone>`."
     },
     {
+      "id": "protected-gate-switch-write",
+      "applies_to": ["edit_write", "bash"],
+      "trigger": "in every session, an edit or a shell write that changes a protected gate switch (`protected = true` in scripts/gate_flags.toml; the switch is the key in src/platform/config/flags.json, and an overlay write in src/platform/config/flag-overlays.json that changes a protected gate key is the same denial), or a write to scripts/gate_flags.toml that clears or removes a protected mark or removes a protected row; a shell write to those three files is judged as one that changes a protected switch, because the hook cannot see the result; reading those files, changing an unprotected gate switch or an ordinary non-gate flag, and a write on a scratch clone stay allowed (Epic 245, STEWRD-CAP-222; Dream 2026-12-29 decision 2)",
+      "paths": [
+        "src/platform/config/flags.json",
+        "src/platform/config/flag-overlays.json",
+        "scripts/gate_flags.toml"
+      ],
+      "reason": "A protected gate's switch changes only by the operator, by hand or by applying a patch: an agent hands the operator the edit. Protected means protected = true in scripts/gate_flags.toml; the switch lives in src/platform/config/flags.json, and an overlay write in src/platform/config/flag-overlays.json that changes a protected gate key is the same denial. Reading those files, changing an unprotected gate switch or an ordinary non-gate flag, and edits on a scratch clone stay allowed."
+    },
+    {
       "id": "gh-pr-merge-finalize-unchained",
       "applies_to": "bash",
       "trigger": "gh pr merge followed on the same line by marshal's landing finalize (python -m pyforge.marshal.dispatch_land_finalize, behind any runner) with an operator other than && between them: ;, a new line, ||, | or & (a new line right after an operator continues the line; a bash -c payload read too) (steward Story 168.4)",

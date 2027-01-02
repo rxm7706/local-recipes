@@ -4715,3 +4715,286 @@ def test_a_feedstock_pr_is_allowed_when_the_operator_set_the_session_switch(fake
 def test_the_session_switch_allows_only_conda_forge_feedstocks(fake_repo: Path, command: str) -> None:
     result = _run(_claude_bash(command, fake_repo), fake_repo, env_extra={"PYFORGE_ALLOW_FEEDSTOCK_PR": "1"})
     assert _claude_deny_reason(result) is not None
+
+
+# --------------------------------------------------------------------------
+# Epic 245 / STEWRD-CAP-222: an agent cannot change a protected gate's switch.
+# Protected means `protected = true` in scripts/gate_flags.toml. The switch is
+# `defaultVariant` of that key in src/platform/config/flags.json; an overlay
+# write that changes a protected gate key is the same denial. Clearing or
+# removing a protected mark in the registry is denied so an agent cannot
+# unprotect a gate and then flip it.
+# --------------------------------------------------------------------------
+
+_PROTECTED_GATE_RULE = "protected-gate-switch-write"
+_PROTECTED_GATE_KEY = "pyforge.guild.gate.flag_gate"
+_UNPROTECTED_GATE_KEY = "pyforge.steward.gate.prove_rows"
+_ORDINARY_FLAG_KEY = "pyforge.cutover_root"
+_FLAGS_REL = "src/platform/config/flags.json"
+_OVERLAYS_REL = "src/platform/config/flag-overlays.json"
+_REGISTRY_REL = "scripts/gate_flags.toml"
+
+
+def _flag_entry(variant: str, *, cutover: bool = False) -> dict[str, Any]:
+    if cutover:
+        return {
+            "state": "ENABLED",
+            "variants": {"local-recipes": "local-recipes", "foundry": "foundry"},
+            "defaultVariant": variant,
+        }
+    return {
+        "state": "ENABLED",
+        "variants": {"on": True, "off": False},
+        "defaultVariant": variant,
+    }
+
+
+def _plant_gate_switch_tree(repo: Path) -> None:
+    """The three files the protected-gate denial reads, copied or synthesised into ``repo``."""
+    scripts = repo / "scripts"
+    scripts.mkdir(exist_ok=True)
+    shutil.copy(REPO_ROOT / _REGISTRY_REL, scripts / "gate_flags.toml")
+    config = repo / "src" / "platform" / "config"
+    config.mkdir(parents=True, exist_ok=True)
+    flags = {
+        "flags": {
+            _ORDINARY_FLAG_KEY: _flag_entry("local-recipes", cutover=True),
+            _PROTECTED_GATE_KEY: _flag_entry("on"),
+            _UNPROTECTED_GATE_KEY: _flag_entry("on"),
+        }
+    }
+    (config / "flags.json").write_text(json.dumps(flags, indent=2) + "\n", encoding="utf-8")
+    overlays = {
+        "dev": {_PROTECTED_GATE_KEY: "on", _UNPROTECTED_GATE_KEY: "on", _ORDINARY_FLAG_KEY: "local-recipes"},
+        "staging": {_PROTECTED_GATE_KEY: "on", _UNPROTECTED_GATE_KEY: "on"},
+        "production": {_PROTECTED_GATE_KEY: "on", _UNPROTECTED_GATE_KEY: "on"},
+    }
+    (config / "flag-overlays.json").write_text(json.dumps(overlays, indent=2) + "\n", encoding="utf-8")
+
+
+def _gate_repo_245(repo: Path) -> Path:
+    """Install the hook copy (as 168.4) and plant the gate-switch files."""
+    hook = _guard_repo_168_4(repo)
+    _plant_gate_switch_tree(repo)
+    return hook
+
+
+def _protected_gate_reason() -> str:
+    return _real_session_denial_reason(_PROTECTED_GATE_RULE)
+
+
+def _gate_denies(payload: dict[str, Any], cwd: Path, hook: Path) -> None:
+    assert _guard_verdict(payload, cwd, hook) == _protected_gate_reason(), payload
+
+
+def _gate_allows(payload: dict[str, Any], cwd: Path, hook: Path) -> None:
+    assert _guard_verdict(payload, cwd, hook) is None, payload
+
+
+def _gate_shell_denies(command: str, cwd: Path, hook: Path) -> None:
+    reason = _protected_gate_reason()
+    for harness, payload in _shell_payloads(command, cwd):
+        assert _guard_verdict(payload, cwd, hook) == reason, (harness, command)
+    agy = _antigravity_captured("PreToolUse:run_command", cwd, CommandLine=command)
+    result = _hook_child(agy, cwd, hook_path=hook)
+    assert result.returncode == 0, result.stderr
+    assert _antigravity_decision(result) == {"decision": "deny", "reason": reason}, (command, result.stdout)
+
+
+def _gate_shell_allows(command: str, cwd: Path, hook: Path) -> None:
+    for harness, payload in _shell_payloads(command, cwd):
+        assert _guard_verdict(payload, cwd, hook) is None, (harness, command)
+    agy = _antigravity_captured("PreToolUse:run_command", cwd, CommandLine=command)
+    result = _hook_child(agy, cwd, hook_path=hook)
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.strip() == "", (command, result.stdout)
+
+
+def test_245_the_roster_row_and_its_matcher_are_declared() -> None:
+    real = json.loads(REAL_ROSTER.read_text(encoding="utf-8"))
+    (rule,) = [r for r in real["session_denials"] if r["id"] == _PROTECTED_GATE_RULE]
+    assert set(rule["applies_to"]) == {"edit_write", "bash"}
+    assert set(rule["paths"]) == {_FLAGS_REL, _OVERLAYS_REL, _REGISTRY_REL}
+    reason = str(rule["reason"])
+    assert "operator" in reason
+    assert "patch" in reason
+    module = _load_module()
+    assert _PROTECTED_GATE_RULE in module.MATCHERS
+
+
+def test_245_an_edit_that_flips_a_protected_gate_switch_is_denied(fake_repo: Path, fake_worktree: Path) -> None:
+    hook = _gate_repo_245(fake_repo)
+    reason = _protected_gate_reason()
+    for checkout in (fake_repo, fake_worktree):
+        if checkout is fake_worktree:
+            _plant_gate_switch_tree(checkout)
+        flags = checkout / _FLAGS_REL
+        flipped = json.loads(flags.read_text(encoding="utf-8"))
+        flipped["flags"][_PROTECTED_GATE_KEY]["defaultVariant"] = "off"
+        payloads = [
+            _claude_edit(
+                flags,
+                f'"{_PROTECTED_GATE_KEY}": {{\n      "state": "ENABLED",\n      "variants": {{\n        "on": true,\n        "off": false\n      }},\n      "defaultVariant": "on"',
+                f'"{_PROTECTED_GATE_KEY}": {{\n      "state": "ENABLED",\n      "variants": {{\n        "on": true,\n        "off": false\n      }},\n      "defaultVariant": "off"',
+                checkout,
+            ),
+            dict(
+                _claude_write(str(flags), checkout),
+                tool_input={"file_path": str(flags), "content": json.dumps(flipped, indent=2) + "\n"},
+            ),
+        ]
+        for payload in payloads:
+            assert _guard_verdict(payload, checkout, hook) == reason, payload.get("tool_input")
+        for tool in ("Write", "StrReplace", "Delete"):
+            cursor = _cursor_captured("preToolUse:Write", checkout, file_path=str(flags))
+            cursor["tool_name"] = tool
+            assert _guard_verdict(cursor, checkout, hook) == reason, tool
+        for key in ("PreToolUse:write_file", "PreToolUse:edit_file"):
+            agy = _antigravity_captured(key, checkout, Path=str(flags))
+            result = _hook_child(agy, checkout, hook_path=hook)
+            assert result.returncode == 0, result.stderr
+            assert _antigravity_decision(result) == {"decision": "deny", "reason": reason}, key
+
+
+def test_245_an_edit_that_flips_an_unprotected_gate_or_an_ordinary_flag_is_allowed(
+    fake_repo: Path,
+) -> None:
+    hook = _gate_repo_245(fake_repo)
+    flags = fake_repo / _FLAGS_REL
+    unprotected_doc = json.loads(flags.read_text(encoding="utf-8"))
+    unprotected_doc["flags"][_UNPROTECTED_GATE_KEY]["defaultVariant"] = "off"
+    unprotected = json.dumps(unprotected_doc, indent=2) + "\n"
+    ordinary_doc = json.loads(flags.read_text(encoding="utf-8"))
+    ordinary_doc["flags"][_ORDINARY_FLAG_KEY]["defaultVariant"] = "foundry"
+    ordinary = json.dumps(ordinary_doc, indent=2) + "\n"
+    _gate_allows(
+        dict(_claude_write(str(flags), fake_repo), tool_input={"file_path": str(flags), "content": unprotected}),
+        fake_repo,
+        hook,
+    )
+    _gate_allows(
+        dict(_claude_write(str(flags), fake_repo), tool_input={"file_path": str(flags), "content": ordinary}),
+        fake_repo,
+        hook,
+    )
+    _gate_allows(_claude_edit(flags, '"defaultVariant": "local-recipes"', '"defaultVariant": "foundry"', fake_repo), fake_repo, hook)
+
+
+def test_245_an_overlay_write_that_changes_a_protected_gate_key_is_denied(fake_repo: Path) -> None:
+    hook = _gate_repo_245(fake_repo)
+    overlays = fake_repo / _OVERLAYS_REL
+    _gate_denies(_claude_edit(overlays, f'"{_PROTECTED_GATE_KEY}": "on"', f'"{_PROTECTED_GATE_KEY}": "off"', fake_repo), fake_repo, hook)
+
+
+def test_245_an_overlay_write_that_changes_an_unprotected_gate_key_is_allowed(fake_repo: Path) -> None:
+    hook = _gate_repo_245(fake_repo)
+    overlays = fake_repo / _OVERLAYS_REL
+    _gate_allows(
+        _claude_edit(overlays, f'"{_UNPROTECTED_GATE_KEY}": "on"', f'"{_UNPROTECTED_GATE_KEY}": "off"', fake_repo),
+        fake_repo,
+        hook,
+    )
+
+
+def test_245_clearing_or_removing_a_protected_mark_is_denied(fake_repo: Path) -> None:
+    hook = _gate_repo_245(fake_repo)
+    registry = fake_repo / _REGISTRY_REL
+    text = registry.read_text(encoding="utf-8")
+    cleared = text.replace(
+        'name = "flag_gate_check"\nkey = "pyforge.guild.gate.flag_gate"\nprotected = true',
+        'name = "flag_gate_check"\nkey = "pyforge.guild.gate.flag_gate"\nprotected = false',
+        1,
+    )
+    removed = text.replace(
+        '[[gate]]\nname = "flag_gate_check"\nkey = "pyforge.guild.gate.flag_gate"\nprotected = true\n\n',
+        "",
+        1,
+    )
+    _gate_denies(
+        dict(_claude_write(str(registry), fake_repo), tool_input={"file_path": str(registry), "content": cleared}),
+        fake_repo,
+        hook,
+    )
+    _gate_denies(
+        dict(_claude_write(str(registry), fake_repo), tool_input={"file_path": str(registry), "content": removed}),
+        fake_repo,
+        hook,
+    )
+    _gate_denies(
+        _claude_edit(
+            registry,
+            'key = "pyforge.guild.gate.flag_gate"\nprotected = true',
+            'key = "pyforge.guild.gate.flag_gate"\nprotected = false',
+            fake_repo,
+        ),
+        fake_repo,
+        hook,
+    )
+
+
+def test_245_changing_an_unprotected_registry_row_is_allowed(fake_repo: Path) -> None:
+    hook = _gate_repo_245(fake_repo)
+    registry = fake_repo / _REGISTRY_REL
+    _gate_allows(
+        _claude_edit(
+            registry,
+            'name = "prove_rows"\nkey = "pyforge.steward.gate.prove_rows"\nprotected = false',
+            'name = "prove_rows_renamed"\nkey = "pyforge.steward.gate.prove_rows"\nprotected = false',
+            fake_repo,
+        ),
+        fake_repo,
+        hook,
+    )
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "sed -i 's/\"defaultVariant\": \"on\"/\"defaultVariant\": \"off\"/' src/platform/config/flags.json",
+        "python3 -c \"print(1)\" > src/platform/config/flags.json",
+        "echo '{}' > src/platform/config/flag-overlays.json",
+        "sed -i 's/protected = true/protected = false/' scripts/gate_flags.toml",
+        "rm -f src/platform/config/flags.json",
+        "cp flags-copy.json src/platform/config/flags.json",
+        "git checkout -- src/platform/config/flags.json",
+        "cd src/platform/config && echo x > flags.json",
+    ],
+)
+def test_245_a_shell_write_to_a_protected_gate_file_is_denied(fake_repo: Path, command: str) -> None:
+    hook = _gate_repo_245(fake_repo)
+    _gate_shell_denies(command, fake_repo, hook)
+
+
+def test_245_reads_of_the_gate_files_and_writes_on_a_scratch_clone_stay_allowed(
+    fake_repo: Path, tmp_path: Path
+) -> None:
+    hook = _gate_repo_245(fake_repo)
+    scratch = tmp_path / "scratch-clone-245"
+    _git(["clone", "-q", str(fake_repo), str(scratch)], tmp_path)
+    _plant_gate_switch_tree(scratch)
+    for command in (
+        "cat src/platform/config/flags.json",
+        "cat src/platform/config/flag-overlays.json",
+        "cat scripts/gate_flags.toml",
+        "grep defaultVariant src/platform/config/flags.json",
+        f"echo x > {scratch / 'src' / 'platform' / 'config' / 'flags.json'}",
+        f"sed -i 's/on/off/' {scratch / 'scripts' / 'gate_flags.toml'}",
+        f"cd {scratch} && sed -i 's/on/off/' src/platform/config/flags.json",
+    ):
+        _gate_shell_allows(command, fake_repo, hook)
+    _gate_shell_allows("echo x > src/platform/config/flags.json", scratch, hook)
+    assert (
+        _guard_verdict(_claude_write(str(scratch / _FLAGS_REL), fake_repo), fake_repo, hook) is None
+    )
+    _gate_allows(
+        _claude_write(str(fake_repo / "tests" / "scripts" / "test_pre_shell_hook.py"), fake_repo),
+        fake_repo,
+        hook,
+    )
+
+
+def test_245_the_reason_names_the_sanctioned_form() -> None:
+    reason = _protected_gate_reason()
+    assert "operator" in reason
+    assert "patch" in reason
+    assert "hand" in reason or "by hand" in reason

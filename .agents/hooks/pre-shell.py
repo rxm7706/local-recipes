@@ -3597,6 +3597,148 @@ def match_session_guard_write(ctx: Context, rule: dict[str, Any]) -> Optional[st
     return None
 
 
+#: Epic 245: the gate registry, the flag tree and its overlays.
+_GATE_REGISTRY = "scripts/gate_flags.toml"
+_FLAGS_JSON = "src/platform/config/flags.json"
+_FLAG_OVERLAYS = "src/platform/config/flag-overlays.json"
+
+
+def _read_text(path: Path) -> Optional[str]:
+    try:
+        return path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return None
+
+
+def _protected_gate_keys(registry_text: Optional[str]) -> Optional[frozenset[str]]:
+    """Keys of rows with ``protected = true`` in ``scripts/gate_flags.toml``, or None when the registry cannot be read."""
+    if registry_text is None:
+        return None
+    try:
+        payload = tomllib.loads(registry_text)
+    except tomllib.TOMLDecodeError:
+        return None
+    rows = payload.get("gate")
+    if not isinstance(rows, list):
+        return None
+    keys: set[str] = set()
+    for row in rows:
+        if not isinstance(row, dict) or row.get("protected") is not True:
+            continue
+        key = row.get("key")
+        if isinstance(key, str) and key:
+            keys.add(key)
+    return frozenset(keys)
+
+
+def _flag_switches(text: Optional[str], keys: frozenset[str]) -> Optional[dict[str, Optional[str]]]:
+    """Each protected key's ``defaultVariant`` in flags.json, None when the key is absent; None when the file cannot be read."""
+    if text is None:
+        return None
+    try:
+        payload = json.loads(text)
+    except json.JSONDecodeError:
+        return None
+    flags = payload.get("flags") if isinstance(payload, dict) else None
+    if not isinstance(flags, dict):
+        return None
+    switches: dict[str, Optional[str]] = {}
+    for key in keys:
+        entry = flags.get(key)
+        if not isinstance(entry, dict):
+            switches[key] = None
+            continue
+        variant = entry.get("defaultVariant")
+        switches[key] = variant if isinstance(variant, str) else None
+    return switches
+
+
+def _overlay_protected(text: Optional[str], keys: frozenset[str]) -> Optional[dict[str, dict[str, Any]]]:
+    """Each environment's protected-key overlay values; None when the file cannot be read."""
+    if text is None:
+        return {"": {}}
+    try:
+        payload = json.loads(text)
+    except json.JSONDecodeError:
+        return None
+    if not isinstance(payload, dict):
+        return None
+    found: dict[str, dict[str, Any]] = {}
+    for env, named in payload.items():
+        if not isinstance(env, str) or not isinstance(named, dict):
+            return None
+        found[env] = {key: named[key] for key in keys if key in named}
+    return found
+
+
+def _registry_clears_protected(before: Optional[str], after: Optional[str]) -> bool:
+    """True when a registry write clears or removes a protected mark, or cannot be read (fail closed)."""
+    old, new = _protected_gate_keys(before), _protected_gate_keys(after)
+    if old is None or new is None:
+        return True
+    return not old <= new
+
+
+def _flags_change_protected(before: Optional[str], after: Optional[str], keys: Optional[frozenset[str]]) -> bool:
+    if keys is None:
+        return True
+    old, new = _flag_switches(before, keys), _flag_switches(after, keys)
+    if old is None or new is None:
+        return True
+    return old != new
+
+
+def _overlays_change_protected(before: Optional[str], after: Optional[str], keys: Optional[frozenset[str]]) -> bool:
+    if keys is None:
+        return True
+    old, new = _overlay_protected(before, keys), _overlay_protected(after, keys)
+    if old is None or new is None:
+        return True
+    return old != new
+
+
+def _edit_changes_protected_gate(rel: str, path: Path, checkout: Path, edit: dict[str, Any]) -> bool:
+    """Whether this edit of a gate-switch file changes a protected switch or a protected mark."""
+    before = _read_text(path)
+    after = None if before is None else _text_after_edit(edit, before)
+    if rel == _GATE_REGISTRY:
+        return _registry_clears_protected(before, after)
+    keys = _protected_gate_keys(_read_text(checkout / _GATE_REGISTRY))
+    if rel == _FLAGS_JSON:
+        return _flags_change_protected(before, after, keys)
+    if rel == _FLAG_OVERLAYS:
+        return _overlays_change_protected(before, after, keys)
+    return True
+
+
+def match_protected_gate_switch_write(ctx: Context, rule: dict[str, Any]) -> Optional[str]:
+    """Epic 245 / STEWRD-CAP-222 / Dream 2026-12-29 decision 2: only the operator changes a protected gate's switch.
+    An edit is judged by comparing the protected keys before and after; a shell write to the flag tree, its overlays
+    or the registry is judged as one that changes them (fail closed), the same posture as a shell write to the roster."""
+    reason = str(rule["reason"])
+    guarded = _rule_names(rule, "paths")
+    if ctx.kind == "edit_write":
+        if ctx.file_path is None:
+            return None
+        rel = _guarded_target(ctx, ctx.file_path, ctx.cwd, guarded, tree=False)
+        if rel is None:
+            return None
+        path = Path(os.path.realpath(_resolve_against_cwd(ctx.cwd, ctx.file_path)))
+        top = _git(["rev-parse", "--show-toplevel"], str(path.parent if path.parent.exists() else path.parent.parent))
+        if not top:
+            return reason
+        checkout = Path(os.path.realpath(top))
+        return reason if _edit_changes_protected_gate(rel, path, checkout, ctx.edit_input) else None
+    if not ctx.command:
+        return None
+    for subcommands, cwd, env in _parts_with_cwd(_without_heredoc_bodies(ctx.command)[0], ctx.cwd):
+        for tokens in subcommands:
+            for word, word_cwd, tree in _shell_write_words([_expand_known(token, env) for token in tokens], cwd):
+                if _guarded_target(ctx, word, word_cwd, guarded, tree=tree) is not None:
+                    return reason
+    return None
+
+
 def _finalize_call(text: str) -> bool:
     """A command part that runs marshal's landing finalize (`python -m pyforge.marshal.dispatch_land_finalize`, or the
     package's `__main__.py`), behind any runner."""
@@ -3721,6 +3863,7 @@ MATCHERS: dict[str, Callable[[Context, dict[str, Any]], Optional[str]]] = {
     "chain-write-off-the-writer": match_chain_write_off_the_writer,
     "outside-model-session": match_outside_model_session,
     "session-guard-write": match_session_guard_write,
+    "protected-gate-switch-write": match_protected_gate_switch_write,
     "gh-pr-merge-finalize-unchained": match_gh_pr_merge_finalize_unchained,
     "child-session-spawn": match_child_session_spawn,
 }
