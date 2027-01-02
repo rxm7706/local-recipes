@@ -593,6 +593,9 @@ jobs:
             scripts/claude_instruction_mode_check.py
             scripts/ad_citation_check.py
             scripts/coverage_gates_ci.py
+            scripts/gate_flags.toml
+            scripts/station_suites_coverage_stub.py
+            scripts/summary_checks_consult.py
             scripts/detectors.py
             scripts/lint_types.py
             scripts/mcp_manifest.py
@@ -620,6 +623,7 @@ jobs:
             tests/scripts/fixtures/cursor_hooks/live-payloads-158-7-2026.12.02-8b70b6c-probe.json
             tests/scripts/test_deck_facts.py
             tests/scripts/test_pre_shell_hook.py
+            tests/scripts/conftest.py
           )
           warden_paths=(
             src/shared/packages/pyforge-warden
