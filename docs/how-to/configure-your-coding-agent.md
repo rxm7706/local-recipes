@@ -22,7 +22,7 @@ sources:
   - src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py
   - docs/reference/bmad-v7-agent-card.md
   - docs/reference/bmad-v7-field-guides.md
-verified: 2027-01-01
+verified: 2027-01-02
 ---
 
 # How to Configure Your Coding Agent for This Repo
@@ -136,15 +136,15 @@ The checked-in `.claude/settings.json` switches the same attribution off for thi
 
 | Harness | What it loads | Level |
 |---|---|---|
-| Claude Code | the bare `@.agents/memory/MEMORY.md` line of `CLAUDE.md` | live-verified by hand: interactive sessions list the index among their project instructions; no probe run is recorded, so `DW-FU-19-1-3` keeps it unverified until one is |
+| Claude Code | the bare `@.agents/memory/MEMORY.md` line of `CLAUDE.md` | live-verified: steward Story 168.6 probe on 2027-01-02 quoted the first hub line |
 | Gemini CLI | the bare `@./.agents/memory/MEMORY.md` line of `GEMINI.md` | documented |
-| Antigravity | the `@[Team memory index](.agents/memory/MEMORY.md)` line of `GEMINI.md`; a bare `@path` there is only rewritten to a path reference, so it needs this include form | documented |
-| Cursor | `.cursor/rules/team-memory-index.mdc`, a rule with `alwaysApply: true` | documented |
+| Antigravity | the `@[Team memory index](.agents/memory/MEMORY.md)` line of `GEMINI.md`; a bare `@path` there is only rewritten to a path reference, so it needs this include form | live-verified: steward Story 168.6 probe on 2027-01-02 quoted the first hub line |
+| Cursor | `.cursor/rules/team-memory-index.mdc`, a rule with `alwaysApply: true` | live-verified: steward Story 168.6 probe on 2027-01-02 quoted the first hub line |
 | Devin | the same rule: its command-line agent reads `.cursor/rules/*.mdc` | documented |
 | GitHub Copilot | the generated block of `.github/copilot-instructions.md`, the repository-wide file the cloud agent, the CLI and VS Code chat load for every request (a path-specific `.github/instructions/*.instructions.md` file loads only for files its glob matches) | documented |
 | Codex | none: it reads one `AGENTS.md` for each directory and has no import, and `AGENTS.md` has no room for the index, so it is told to read the file | documented |
 
-Only Claude Code's row has been seen working on this repository; the others rest on the vendor's documentation, read on 2026-12-19. To check a harness, ask it which hubs the team-memory index lists before it has read any file: a harness that answers has the index in context.
+Claude Code, Cursor and Antigravity quoted the first hub line in the steward Story 168.6 runs of 2027-01-02. Gemini CLI, Devin, GitHub Copilot and Codex still rest on the vendor's documentation, read on 2026-12-19. To check a harness, ask it which hubs the team-memory index lists before it has read any file: a harness that answers has the index in context.
 
 The two rendered copies are generated, never edited. After a change to the index, run `pixi run -e pyforge-guild python scripts/harness_projection.py --write`, then `git add -f` the two copies (`.cursor/` is ignored). The same script without `--write` is the check: it exits 1 on a copy that is missing, differs from a fresh render or is untracked, and on an import line that `CLAUDE.md` or `GEMINI.md` lacks; scribe's parity meta-test holds the same table. A rendered copy has its links rewritten to repository-root paths; the imported copies inline the index as written, so its links are relative to the memory folder, which its first line names.
 
@@ -156,9 +156,9 @@ Two rules keep a grade honest. A quote counts as `shown` only when the session's
 
 | Harness | Binary on 2026-12-19 | Level a run proved | Run date |
 |---|---|---|---|
-| Claude Code | installed | none recorded under steward Story 168.6 | not yet run |
-| Cursor | installed (`cursor-agent`) | none recorded | not yet run |
-| Antigravity | installed (`agy`) | none recorded | not yet run |
+| Claude Code | installed | shown: AGENTS.md, team-memory index, MCP `conda_forge_server`; invariants card after compact, not graded | 2027-01-02 |
+| Cursor | installed (`cursor-agent`) | shown: team-memory index, invariants card, MCP `conda_forge_server`; AGENTS.md not shown | 2027-01-02 |
+| Antigravity | installed (`agy`) | shown: team-memory index, invariants card, MCP `conda_forge_server`; AGENTS.md not shown | 2027-01-02 |
 | Codex | absent | none recorded | not yet run |
 | Gemini CLI | absent | none recorded | not yet run |
 | GitHub Copilot | absent | none recorded | not yet run |
