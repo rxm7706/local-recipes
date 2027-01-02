@@ -1,7 +1,7 @@
 ---
 title: "Windows can check out every tracked name"
 ticket: 10
-status: built
+status: done
 interactive: false
 review: none
 baseline_revision: "bdafeb4ddfec58ca102ee228c81450613c5a72ff"
@@ -20,6 +20,7 @@ Covers STEWRD-CAP-217 and STEWRD-REQ-90. Context is the Story ticket.
 - 2027-01-02: status moved to `built`. The check is a repo detector (`DETECTOR = {"scope": "repo"}`) so `detectors-ci` can invoke it. Spec-surface allowlists `scripts/checkout_portability_check.py`. Docs pages whose sources moved were re-verified.
 - 2027-01-02: independent review of `47e608b13` was NOT CLEAR. One blocker: `.agents/memory/feedback/a-new-scripts-check-py-file-declares-detector-scope-repo-or.md` named detector `scripts/detectors.py`, which `test_live_team_memory_is_current` does not accept. Status moved to `in-progress` for that send-back.
 - 2027-01-02: send-back 1 names `tests/scripts/test_detectors_doctor_sources.py` on that Enforcement line. `test_live_team_memory_is_current` exit 0. `pyforge-scribe-test` exit 0. `pyforge-scribe-live-test` exit 0. `detectors-ci` exit 0. Status moved back to `built`.
+- 2027-01-02: independent re-review of `9996c6eec` was CLEAR. PR #131 merged as `b9a32e176`. `tickets.py mark` set this Story `done`. STEWRD-CAP-217 stays `(ready 2026-12-27)`.
 
 ## Uniqueness
 

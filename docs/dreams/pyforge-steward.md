@@ -14360,13 +14360,15 @@ The eighteen names:
 
 The operator approved Story 211.10 wording on 2027-01-02: "approved go ahead".
 
+Story 211.10 landed in PR #131 as `b9a32e176`. Independent re-review of `9996c6eec` was CLEAR. `tickets.py mark` set 211.10 `done`. Windows job `full-checkout-proof` wrote every tracked path. STEWRD-CAP-217 stays `(ready 2026-12-27)`. Stories 211.1 to 211.9 stay unbuilt. After 211.10, the operator named this machine's serial order: STEWRD-CAP-222 ledger mode, then steward 168.6, then the four-at-once kit. The operator named STEWRD-CAP-222 mode `rebuild`.
+
 ### Wave 5 — big saves, after 211.10
 
 Stories of the remainder are minted when that step starts. Until Wave 5 lands, this machine still runs one full local `pr-preflight` at a time.
 
 | Epic | Capability | Depends on | Acceptance |
 | --- | --- | --- | --- |
-| steward **211.10** | STEWRD-CAP-217 / STEWRD-REQ-90 | this planning PR | Windows can check out the tree; the check refuses the next colon name. |
+| steward **211.10** | STEWRD-CAP-217 / STEWRD-REQ-90 | this planning PR | done. Windows can check out the tree; the check refuses the next colon name. STEWRD-CAP-217 stays ready. |
 | steward **242** | STEWRD-CAP-219 | Epic 241 CI merge gate | Four concurrent full preflights at --jobs 4 all pass; two platform-ci-local runs proceed at the same time. |
 | doctor **94** | DOCTOR-CAP-122 | doctor Epic 96 gate-flag reader | No spec-surface stamp or chain-currency sweep runs in detectors-ci. |
 | doctor **95** | DOCTOR-CAP-123 | doctor Epic 94 | Two branches that mint ids without contacting origin receive different ids. |
@@ -14385,11 +14387,11 @@ Stories of the remainder are minted when that step starts. Until Wave 5 lands, t
 
 ## How to resume
 
-1. Confirm this planning PR has merged and `origin/main` contains the Wave 4 closeout board and Story 211.10.
+1. Confirm `origin/main` contains Story 211.10 as `done` after PR #131.
 2. Read this entry, the operating card, PR #99, `AGENTS.md`, `.agents/memory/MEMORY.md`, the steward initiative, Story 211.10, and `docs/foundry/capability-id-map.yaml`.
-3. Build 211.10 in its own worktree, review in a different session under budget (bx), land, and mark `done`.
-4. Ask the operator for a time to repeat the four-at-once kit. Do not start the kit before 211.10 is on main.
-5. Ask the operator to set STEWRD-CAP-222 ledger mode. Do not flip it from a session.
+3. Write STEWRD-CAP-222 ledger mode `rebuild` with `state: planned`. The operator named that mode on 2027-01-02.
+4. Ask the operator for each steward 168.6 live harness run, one harness at a time.
+5. Then run the four-at-once kit on this machine.
 6. Mint the rest of Wave 5 through `bmad-agent-po`. Do not build 211.1–211.9.
 7. Then Wave 6. Update this board in every later effort PR.
 
@@ -14397,10 +14399,10 @@ Do not ship STEWRD-CAP-217 in this closeout. Do not flip a ledger `blocked` key.
 
 ## Board checkpoint after Wave 4
 
-- **Done:** Waves 0–4. PRs #120, #122 and #129. STEWRD-CAP-218 and STEWRD-CAP-222 shipped. Mason Epic 56 done.
-- **Running:** this planning PR, until it merges.
-- **Next:** build steward 211.10. Then the four-at-once kit, when the operator names a time.
-- **Blocked:** four-at-once waits on 211.10 and an operator time. CAP-222 ledger mode waits on the operator. Stories 211.1–211.9 stay unbuilt. Steward 168.6 stays `built` until the operator asks for the live harness runs.
-- **Open PRs:** this PR once it is opened.
+- **Done:** Waves 0–4. Planning PR #130. Steward 211.10 landing PR #131. Steward 211.10 done. STEWRD-CAP-218 and STEWRD-CAP-222 shipped. Mason Epic 56 done.
+- **Running:** this done-mark, until it merges.
+- **Next:** STEWRD-CAP-222 ledger mode `rebuild`, then steward 168.6 live harness asks, then the four-at-once kit.
+- **Blocked:** four-at-once waits on a quiet machine after 168.6. Stories 211.1–211.9 stay unbuilt. STEWRD-CAP-217 stays `(ready 2026-12-27)`. Steward 168.6 stays `built` until the operator asks for the live harness runs.
+- **Open PRs:** this done-mark once it is opened.
 
 Owner `spec-pyforge-steward`. No new CAP.
