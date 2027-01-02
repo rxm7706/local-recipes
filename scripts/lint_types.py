@@ -278,6 +278,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("verb", choices=["ruff", "ruff-format", "mypy"])
     parser.add_argument("--fix", action="store_true", help="ruff-format only: rewrite in place")
     args = parser.parse_args(argv)
+    try:
+        from pyforge.core.gate_flags import skip_script_if_off
+    except ImportError:
+        skip_script_if_off = None  # type: ignore[assignment]
+    if skip_script_if_off is not None:
+        skipped = skip_script_if_off("lint-types")
+        if skipped is not None:
+            return skipped
 
     tool = "ruff" if args.verb.startswith("ruff") else "mypy"
     if shutil.which(tool) is None:

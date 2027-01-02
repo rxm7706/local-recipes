@@ -862,13 +862,25 @@ def run_land(
     # excluded from `label_only_rules` above and the required-check path
     # never collected labels). The gate below (after the PR write) reuses
     # these SAME results -- never a second poll.
-    (
-        required_report,
-        required_errors,
-        required_warnings,
-        required_fired_labels,
-    ) = _evaluate_required_checks(landing_rules, changed_paths, forge, repo_ref, head_sha, slug)
-    data["required_checks"] = required_report
+    from pyforge.core.gate_flags import apply_gate, list_skipped
+
+    red_ci = apply_gate("marshal_red_ci")
+    if red_ci.skipped:
+        required_report: list[dict[str, object]] = []
+        required_errors: list[Finding] = []
+        required_warnings: list[Finding] = []
+        required_fired_labels: tuple[str, ...] = ()
+        data["required_checks"] = required_report
+        data["skipped_gates"] = list(list_skipped())
+        print(red_ci.record)
+    else:
+        (
+            required_report,
+            required_errors,
+            required_warnings,
+            required_fired_labels,
+        ) = _evaluate_required_checks(landing_rules, changed_paths, forge, repo_ref, head_sha, slug)
+        data["required_checks"] = required_report
     fired_labels = hygiene_fired_labels + required_fired_labels
 
     gate_verdicts = _gather_gate_verdicts(fs, root, slug)

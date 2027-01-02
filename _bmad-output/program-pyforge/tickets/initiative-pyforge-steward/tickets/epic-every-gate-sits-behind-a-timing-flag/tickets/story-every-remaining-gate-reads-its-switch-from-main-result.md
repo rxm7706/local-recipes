@@ -1,0 +1,40 @@
+---
+title: "every remaining gate reads its switch from main"
+ticket: 1
+status: built
+baseline_revision: "0f8ea0784775639ea30ab4ed13e9b9b0c53312e3"
+---
+
+# 245.1 result
+
+## Verification & AC Proof
+
+The entry covers `STEWRD-CAP-222`. Runs below are of 2027-01-01 on branch `w4-245-1`. Independent review is a later session. Full `pr-preflight` was not run.
+
+| ID | Implementation (file:line) | Executed Test / Command | Observed Result |
+| --- | --- | --- | --- |
+| STEWRD-CAP-222 registry | `scripts/gate_flags.toml:76` | `src/shared/packages/pyforge-steward/tests/meta/test_remaining_gate_switches.py::test_each_remaining_live_gate_has_one_well_formed_key` | exit 0 |
+| STEWRD-CAP-222 keys | `src/platform/config/flags.json:2163` | `src/shared/packages/pyforge-steward/tests/meta/test_remaining_gate_switches.py::test_the_named_keys_are_present_in_the_flag_tree` | exit 0 |
+| STEWRD-CAP-222 overlays | `src/platform/config/flag-overlays.json:138` | `src/shared/packages/pyforge-steward/tests/meta/test_remaining_gate_switches.py::test_each_environment_overlay_holds_detectors_sweep_and_pre_push` | exit 0 |
+| STEWRD-CAP-222 binary | `src/shared/packages/pyforge-core/src/pyforge/core/gate_flags.py:72` | `src/shared/packages/pyforge-core/tests/unit/test_gate_flags.py::test_a_gate_switch_with_another_value_fails_validation` | exit 0 |
+| STEWRD-CAP-222 trigger | `src/shared/packages/pyforge-core/src/pyforge/core/gate_flags.py:9`; `src/shared/packages/pyforge-core/src/pyforge/core/gate_flags.py:72` | `src/shared/packages/pyforge-core/tests/unit/test_gate_flags.py::test_the_reader_does_not_treat_schedule_as_a_switch_value` | exit 0 |
+| STEWRD-CAP-222 main | `src/shared/packages/pyforge-core/src/pyforge/core/gate_flags.py:125`; `src/shared/packages/pyforge-steward/src/pyforge/steward/gate_surfaces.py:15` | `src/shared/packages/pyforge-steward/tests/unit/test_remaining_gate_surfaces.py::test_a_branch_off_while_main_on_still_runs_every_surface` | exit 0 |
+| STEWRD-CAP-222 base | `src/shared/packages/pyforge-core/src/pyforge/core/gate_flags.py:205` | `src/shared/packages/pyforge-core/tests/unit/test_gate_flags.py::test_a_ci_pull_request_checkout_reads_the_base_commit` | exit 0 |
+| STEWRD-CAP-222 skip | `src/shared/packages/pyforge-core/src/pyforge/core/gate_flags.py:149`; `scripts/flag_gate_check.py:1496`; `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py:2256`; `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py:839`; `src/shared/packages/pyforge-steward/tests/conftest.py:150` | `src/shared/packages/pyforge-steward/tests/unit/test_remaining_gate_surfaces.py::test_main_off_skips_records_and_exits_zero_on_every_surface` | exit 0 |
+| STEWRD-CAP-222 list | `src/shared/packages/pyforge-core/src/pyforge/core/gate_flags.py:84` | `src/shared/packages/pyforge-core/tests/unit/test_gate_flags.py::test_a_run_that_skipped_two_gates_lists_both` | exit 0 |
+| STEWRD-CAP-222 branch | `src/shared/packages/pyforge-core/src/pyforge/core/gate_flags.py:205` | `src/shared/packages/pyforge-core/tests/unit/test_gate_flags.py::test_a_branch_that_turns_a_gate_off_while_main_has_it_on_reads_on` | exit 0 |
+| STEWRD-CAP-222 parked | `src/platform/config/flags.json:2178`; `src/shared/packages/pyforge-core/src/pyforge/core/gate_flags.py:191` | `src/shared/packages/pyforge-steward/tests/meta/test_remaining_gate_switches.py::test_the_five_parked_loop_checks_stay_in_the_tree_with_switches_off` | exit 0 |
+| STEWRD-CAP-222 pause | `.github/workflows/lint-types.yml:53` | `src/shared/packages/pyforge-steward/tests/meta/test_remaining_gate_switches.py::test_pause_variables_still_pause_the_matching_workflow_job` | exit 0 |
+| STEWRD-CAP-222 flag states | `src/platform/config/flags.json:2163`; `src/shared/packages/pyforge-core/src/pyforge/core/gate_flags.py:104` | `src/shared/packages/pyforge-steward/tests/unit/test_gate_flags_flag.py` | exit 0, on and off |
+
+Ruling: the shared origin/main reader lives in `pyforge.core.gate_flags`, because stations cannot import `pyforge.doctor`. Cost if wrong: doctor and core readers could drift; missing or unreadable still reads on.
+
+Ruling: a fixture that sets `PYFORGE_FLAGS_PATH` keeps that tree's switch, reached through `ENV_FLAGS_PATH` so core keeps one tree resolver. Cost if wrong: a fixture that forgets the env var reads origin/main.
+
+Ruling: a parked-loop check's own pytest fixture still runs the check while its switch is off, because CFE skill tests cannot be edited. Cost if wrong: a parked check stays on during pytest even after main turns it off.
+
+Ruling: each station suite's pytest `conftest.py` and preflight lane map consult `station_suites`. Cost if wrong: turning that switch off on main would skip local preflight and pytest and leave a CI job that bypasses conftest still running.
+
+## Follow-ups
+
+- The session-denials hook still does not consult `pyforge.guild.gate.session_denials`. The consult belongs in `.agents/hooks/pre-shell.py:1`, and this Story's brief forbids editing that file. Severity: medium

@@ -1741,10 +1741,20 @@ def execute_dispatch_land(
         story_spec_text = ""
     # Marshal bug 142.7 (MARSHL-REQ-267): a file whose own review did not pass is refused at the end of its run, as
     # it is at a relaunch.
-    review_gate = evaluate_landing_review_gate(
-        spec_text=story_spec_text, spec_status=parse_spec_status(story_spec_text)
-    )
-    if not review_gate.permitted:
+    from pyforge.core.gate_flags import apply_gate, list_skipped
+
+    failed_review = apply_gate("marshal_failed_review")
+    if failed_review.skipped:
+        data["skipped_gates"] = list(list_skipped())
+        review_permitted = True
+        review_gate = None
+    else:
+        review_gate = evaluate_landing_review_gate(
+            spec_text=story_spec_text, spec_status=parse_spec_status(story_spec_text)
+        )
+        review_permitted = review_gate.permitted
+    if not review_permitted:
+        assert review_gate is not None
         findings.append(
             Finding(
                 code=review_gate.refusal_code,

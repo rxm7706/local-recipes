@@ -2159,6 +2159,96 @@
         "on_everywhere": "2027-01-01",
         "cleanup_by": "permanent"
       }
+    },
+    "pyforge.steward.gate_flags": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "steward",
+        "story": "245-1-every-remaining-gate-reads-its-switch-from-main",
+        "created": "2027-01-01",
+        "on_everywhere": "2027-01-01",
+        "cleanup_by": "permanent"
+      }
+    },
+    "pyforge.marshal.gate.story_status": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "marshal",
+        "story": "245-1-every-remaining-gate-reads-its-switch-from-main",
+        "created": "2027-01-01",
+        "on_everywhere": "",
+        "cleanup_by": "permanent"
+      }
+    },
+    "pyforge.marshal.gate.loop_stall_check": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "marshal",
+        "story": "245-1-every-remaining-gate-reads-its-switch-from-main",
+        "created": "2027-01-01",
+        "on_everywhere": "",
+        "cleanup_by": "permanent"
+      }
+    },
+    "pyforge.marshal.gate.index_freshness_check": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "marshal",
+        "story": "245-1-every-remaining-gate-reads-its-switch-from-main",
+        "created": "2027-01-01",
+        "on_everywhere": "",
+        "cleanup_by": "permanent"
+      }
+    },
+    "pyforge.marshal.gate.missing_preserve_check": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "marshal",
+        "story": "245-1-every-remaining-gate-reads-its-switch-from-main",
+        "created": "2027-01-01",
+        "on_everywhere": "",
+        "cleanup_by": "permanent"
+      }
+    },
+    "pyforge.marshal.gate.bmad_loop_baseline_drift_check": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "off",
+      "metadata": {
+        "owner": "marshal",
+        "story": "245-1-every-remaining-gate-reads-its-switch-from-main",
+        "created": "2027-01-01",
+        "on_everywhere": "",
+        "cleanup_by": "permanent"
+      }
     }
   }
 }

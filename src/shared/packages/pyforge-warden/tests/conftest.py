@@ -417,3 +417,15 @@ def _currency_ambient_feed_env(_feed_cache_root: Path) -> None:
 def _no_ambient_optional_scanner(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("WARDEN_OPTIONAL_SCANNERS", raising=False)
     monkeypatch.delenv("WARDEN_TEA_REVIEW_RUNNER", raising=False)
+
+
+def pytest_sessionstart(session: pytest.Session) -> None:
+    """Story 245.1: skip the suite when ``station_suites`` is off on origin/main."""
+    del session
+    try:
+        from pyforge.core.gate_flags import skip_script_if_off
+    except ImportError:
+        return
+    skipped = skip_script_if_off("station_suites")
+    if skipped is not None:
+        pytest.exit("skipped station_suites: switch off", returncode=0)

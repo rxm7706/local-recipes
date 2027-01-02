@@ -72,3 +72,58 @@ protected = false
 name = "pre_push"
 key = "pyforge.steward.gate.pre_push"
 protected = false
+
+[[gate]]
+name = "roadmap"
+key = "pyforge.herald.gate.roadmap"
+protected = false
+
+[[gate]]
+name = "cfe_seam"
+key = "pyforge.mason.gate.cfe_seam"
+protected = false
+
+[[gate]]
+name = "bmad_estate"
+key = "pyforge.scribe.gate.bmad_estate"
+protected = false
+
+[[gate]]
+name = "instruction_parity"
+key = "pyforge.scribe.gate.instruction_parity"
+protected = false
+
+[[gate]]
+name = "team_memory"
+key = "pyforge.scribe.gate.team_memory"
+protected = false
+
+[[gate]]
+name = "summary_checks"
+key = "pyforge.steward.gate.summary_checks"
+protected = false
+
+[[gate]]
+name = "story-status"
+key = "pyforge.marshal.gate.story_status"
+protected = false
+
+[[gate]]
+name = "loop_stall_check"
+key = "pyforge.marshal.gate.loop_stall_check"
+protected = false
+
+[[gate]]
+name = "index_freshness_check"
+key = "pyforge.marshal.gate.index_freshness_check"
+protected = false
+
+[[gate]]
+name = "missing_preserve_check"
+key = "pyforge.marshal.gate.missing_preserve_check"
+protected = false
+
+[[gate]]
+name = "bmad_loop_baseline_drift_check"
+key = "pyforge.marshal.gate.bmad_loop_baseline_drift_check"
+protected = false

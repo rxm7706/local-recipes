@@ -285,6 +285,14 @@ def main(argv: list[str] | None = None) -> int:
     # Default [] so programmatic callers (tests, importlib) never inherit
     # the parent process's argv (e.g. pytest). CLI passes sys.argv[1:].
     args = ap.parse_args([] if argv is None else argv)
+    try:
+        from pyforge.core.gate_flags import skip_script_if_off
+    except ImportError:
+        skip_script_if_off = None  # type: ignore[assignment]
+    if skip_script_if_off is not None:
+        skipped = skip_script_if_off("bmad_loop_baseline_drift_check")
+        if skipped is not None:
+            return skipped
 
     findings, obs = collect_findings()
 

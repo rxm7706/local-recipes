@@ -230,4 +230,10 @@ _FLAG_GATE_KEYS = (
     "pyforge.scribe.gate.bmad_estate",
     "pyforge.steward.lane_cache",
     "pyforge.steward.lane_cache_producers",
+    "pyforge.steward.gate_flags",
+    "pyforge.marshal.gate.story_status",
+    "pyforge.marshal.gate.loop_stall_check",
+    "pyforge.marshal.gate.index_freshness_check",
+    "pyforge.marshal.gate.missing_preserve_check",
+    "pyforge.marshal.gate.bmad_loop_baseline_drift_check",
 )

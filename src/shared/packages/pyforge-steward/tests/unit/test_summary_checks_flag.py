@@ -15,8 +15,8 @@ def test_summary_checks_flag_states(flag_provider: dict[str, bool], monkeypatch)
     flag_on = flag_provider["pyforge.steward.gate.summary_checks"]
     assert FLAG_KEY == "pyforge.steward.gate.summary_checks"
     monkeypatch.setattr(
-        "pyforge.core.flags.read_boolean",
-        lambda key, default=False, **_: flag_on if key == FLAG_KEY else default,
+        "pyforge.core.gate_flags.gate_on",
+        lambda name, key, default=True, **_: flag_on if key == FLAG_KEY else default,
     )
     assert enabled() is flag_on
     skipped = judge({"suite": "skipped"}, flag_on=flag_on)

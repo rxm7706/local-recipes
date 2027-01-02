@@ -83,6 +83,14 @@ def scan(path: Path, patterns: tuple[tuple[str, re.Pattern[str]], ...]) -> list[
 
 
 def main(argv: list[str] | None = None) -> int:
+    try:
+        from pyforge.core.gate_flags import skip_script_if_off
+    except ImportError:
+        skip_script_if_off = None  # type: ignore[assignment]
+    if skip_script_if_off is not None:
+        skipped = skip_script_if_off("secret_scans")
+        if skipped is not None:
+            return skipped
     paths = [Path(arg) for arg in (sys.argv[1:] if argv is None else argv)]
     try:
         patterns = load_patterns(KEYS_MODULE)

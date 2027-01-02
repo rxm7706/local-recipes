@@ -68,10 +68,10 @@ def _cfe_seam_on() -> bool:
     A missing flag reader is the fallback, so the finished check still runs.
     """
     try:
-        from pyforge.core.flags import read_boolean
+        from pyforge.core.gate_flags import gate_on
     except ImportError:
         return False
-    return read_boolean(CFE_SEAM_FLAG, True)
+    return gate_on("cfe_seam", CFE_SEAM_FLAG, default=True)
 
 
 def _skip_finished_check(as_json: bool) -> int:

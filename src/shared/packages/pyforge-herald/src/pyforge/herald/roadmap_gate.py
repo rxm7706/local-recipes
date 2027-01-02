@@ -10,10 +10,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from pyforge.core.flags import read_boolean
+from pyforge.core.gate_flags import gate_on
 
 GATE_ROADMAP_FLAG = "pyforge.herald.gate.roadmap"
 
 
 def gate_roadmap_enabled(*, flags_path: Path | str | None = None) -> bool:
-    return read_boolean(GATE_ROADMAP_FLAG, default=True, flags_path=flags_path)
+    return gate_on("roadmap", GATE_ROADMAP_FLAG, flags_path=flags_path, default=True)

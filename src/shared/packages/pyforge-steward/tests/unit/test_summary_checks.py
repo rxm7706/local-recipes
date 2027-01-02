@@ -41,15 +41,23 @@ def test_judge_reads_the_flag_when_flag_on_is_omitted(monkeypatch: pytest.Monkey
 def test_enabled_reads_the_flag_tree(monkeypatch: pytest.MonkeyPatch) -> None:
     seen: dict[str, object] = {}
 
-    def fake_read(key: str, default: bool = False, flags_path: object = None) -> bool:
+    def fake_gate_on(
+        name: str, key: str, *, flags_path: object = None, default: bool = True, repo: object = None
+    ) -> bool:
+        seen["name"] = name
         seen["key"] = key
         seen["default"] = default
         seen["flags_path"] = flags_path
         return False
 
-    monkeypatch.setattr("pyforge.core.flags.read_boolean", fake_read)
+    monkeypatch.setattr("pyforge.core.gate_flags.gate_on", fake_gate_on)
     assert enabled() is False
-    assert seen == {"key": "pyforge.steward.gate.summary_checks", "default": True, "flags_path": None}
+    assert seen == {
+        "name": "summary_checks",
+        "key": "pyforge.steward.gate.summary_checks",
+        "default": True,
+        "flags_path": None,
+    }
     assert enabled(flags_path="flags.json") is False
     assert seen["flags_path"] == "flags.json"
 

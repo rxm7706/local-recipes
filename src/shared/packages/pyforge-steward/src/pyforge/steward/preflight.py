@@ -101,6 +101,38 @@ LANE_TARGET_FRACTION = 0.5
 #: its exit code; since Story 117.15 the run itself reads the ``[lanes]`` table (seconds) and the ``[work]`` table
 #: (seconds times workers, for the xdist lanes), and only to order and size lanes its journal has no green run of.
 BUDGETS_RELATIVE = Path("docs/governance/preflight-budgets.toml")
+#: Story 245.1: preflight lanes that consult an origin/main gate switch.
+_LANE_GATES = {
+    "flag-gate-check": "flag_gate_check",
+    "lint-types": "lint-types",
+    "ledger-regression-check": "ledger-regression",
+    "record-loss-check": "record_loss_check",
+    "story-status-check": "story-status",
+    "detectors-ci": "detectors_sweep",
+    "preflight-prove-rows": "prove_rows",
+    "pyforge-core-test": "station_suites",
+    "pyforge-core-package-test": "station_suites",
+    "pyforge-core-live-test": "station_suites",
+    "pyforge-testing-kit-test": "station_suites",
+    "pyforge-testing-kit-package-test": "station_suites",
+    "pyforge-testing-kit-live-test": "station_suites",
+    "pyforge-atlas-test": "station_suites",
+    "pyforge-atlas-live-test": "station_suites",
+    "pyforge-doctor-test": "station_suites",
+    "pyforge-doctor-live-test": "station_suites",
+    "pyforge-herald-test": "station_suites",
+    "pyforge-herald-live-test": "station_suites",
+    "pyforge-marshal-test": "station_suites",
+    "pyforge-marshal-live-test": "station_suites",
+    "pyforge-mason-test": "station_suites",
+    "pyforge-mason-live-test": "station_suites",
+    "pyforge-scribe-test": "station_suites",
+    "pyforge-scribe-live-test": "station_suites",
+    "pyforge-steward-test": "station_suites",
+    "pyforge-steward-live-test": "station_suites",
+    "pyforge-warden-test": "station_suites",
+    "pyforge-warden-live-test": "station_suites",
+}
 DEFERRED_REASON = "CI arbitrates"
 # The cheap planning detectors a touched run keeps, each a guild task of its own, in place of the
 # detectors-ci lane that runs them among the rest.
@@ -2219,6 +2251,27 @@ def _run_lane_in_pool(
                     "ok",
                     start_offset,
                     {"skip": skipped.record},
+                )
+
+        gate_name = _LANE_GATES.get(lane.task)
+        if gate_name is not None and lane.task != "preflight-prove-rows":
+            from pyforge.core.gate_flags import apply_gate, list_skipped  # noqa: PLC0415
+
+            applied = apply_gate(gate_name, repo=coord.repo_root)
+            if applied.skipped:
+                print(applied.record)
+                for row in list_skipped():
+                    if row != applied.record:
+                        print(row)
+                elapsed = time.monotonic() - lane_start
+                return LaneResult(
+                    lane.task,
+                    lane.environment,
+                    elapsed,
+                    0,
+                    "ok",
+                    start_offset,
+                    {"skip": applied.record},
                 )
 
         if use_subprocess:

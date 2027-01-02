@@ -28,11 +28,9 @@ class Verdict:
 
 
 def enabled(*, flags_path: Path | str | None = None) -> bool:
-    from pyforge.core.flags import read_boolean
+    from pyforge.core.gate_flags import gate_on
 
-    if flags_path is None:
-        return read_boolean(FLAG_KEY, default=True)
-    return read_boolean(FLAG_KEY, default=True, flags_path=flags_path)
+    return gate_on("summary_checks", FLAG_KEY, flags_path=flags_path, default=True)
 
 
 def judge(results: Mapping[str, str], *, flag_on: bool | None = None) -> Verdict:
@@ -57,8 +55,20 @@ def results_from_environ(environ: Mapping[str, str] | None = None) -> dict[str, 
 
 def main(argv: list[str] | None = None) -> int:
     del argv
-    # Story 241.1 starts without the CI gate reader: the workflow step always applies the ON rule.
-    verdict = judge(results_from_environ(), flag_on=True)
+    from pyforge.core.gate_flags import apply_gate, gate_flags_enabled, list_skipped
+
+    if gate_flags_enabled():
+        applied = apply_gate("summary_checks")
+        if applied.skipped:
+            print(applied.record)
+            for row in list_skipped():
+                if row != applied.record:
+                    print(row)
+            return 0
+        verdict = judge(results_from_environ(), flag_on=True)
+    else:
+        # Story 241.1 starts without the CI gate reader: the workflow step always applies the ON rule.
+        verdict = judge(results_from_environ(), flag_on=True)
     stream = sys.stdout if verdict.ok else sys.stderr
     print(verdict.reason, file=stream)
     return verdict.exit_code
