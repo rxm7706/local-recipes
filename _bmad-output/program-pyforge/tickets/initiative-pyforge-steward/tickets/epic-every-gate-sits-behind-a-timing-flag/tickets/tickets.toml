@@ -1,0 +1,25 @@
+next_id = 3
+
+[[entry]]
+id = 1
+type = "story"
+title = "every remaining gate reads its switch from main"
+description = "Turning one gate's switch off on main skips that gate in CI, preflight, marshal, pytest and its hook. A branch that edits a switch does not change the gates that judge it."
+verify = "off: the gate skips, records the skip and exits 0; branch: a switch edit on the branch leaves the judging gates on main's values"
+covers = ["STEWRD-CAP-222"]
+after = ["241.3"]
+hitl = false
+risk = "high"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "an agent cannot change a protected gate switch"
+description = "An agent cannot change a protected gate's switch. The operator lands the session-hook patch that refuses that change."
+verify = "refuse: an agent write to a protected gate switch is refused; operator: the session-hook patch is applied"
+covers = ["STEWRD-CAP-222"]
+after = [1]
+hitl = true
+risk = "high"
+refine = true

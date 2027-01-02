@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: cacd1d58410db79e
-story_count: 1164
+source_fingerprint: 1529f38b4d19ce89
+story_count: 1166
 test_file_count: 244
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 1164
+- **Stories parsed:** 1166
 - **Epics parsed:** 249
 - **Test files inventoried:** 244 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `cacd1d58410db79e`
+- **Source fingerprint:** `1529f38b4d19ce89`
 
 ## Risk Assessment
 
@@ -1699,6 +1699,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 241.4 | the pre-push hook honors the local preflight switch | none observed |
 | 243.1 | the capability id map and ledger stop being one shared rewrite | none observed |
 | 243.2 | oracle, pixi pages and CI config stop being one shared rewrite | none observed |
+| 245.1 | every remaining gate reads its switch from main | none observed |
+| 245.2 | an agent cannot change a protected gate switch | none observed |
 | 246.1 | duplicate and finished gates go | none observed |
 | 246.2 | remaining checks judge only what they need | `src/shared/packages/pyforge-steward/tests/meta/test_story_246_2_narrowed_checks_meta.py`, `src/shared/packages/pyforge-steward/tests/unit/test_story_246_2_remaining_checks.py` |
 | 246.4 | the cross-station fixture spells the conda-smithy pin once | none observed |
