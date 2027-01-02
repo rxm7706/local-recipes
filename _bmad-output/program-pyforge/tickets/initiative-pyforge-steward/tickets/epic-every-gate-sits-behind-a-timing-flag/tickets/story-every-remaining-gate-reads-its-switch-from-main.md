@@ -5,7 +5,7 @@ title: "every remaining gate reads its switch from main"
 parent: epic-every-gate-sits-behind-a-timing-flag
 covers: [STEWRD-CAP-222]
 after: ["241.3"]
-refined: false
+refined: true
 hitl: false
 risk: high
 flag:

@@ -5,7 +5,7 @@ title: "an agent cannot change a protected gate switch"
 parent: epic-every-gate-sits-behind-a-timing-flag
 covers: [STEWRD-CAP-222]
 after: [1]
-refined: false
+refined: true
 hitl: true
 risk: high
 flag:

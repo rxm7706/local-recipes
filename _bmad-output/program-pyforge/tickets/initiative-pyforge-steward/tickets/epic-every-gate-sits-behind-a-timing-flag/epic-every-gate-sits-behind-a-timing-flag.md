@@ -70,6 +70,7 @@ The operator turns any gate on or off with one switch read from main.
 - Decision: 2027-01-01 — no arch-epic companion. Doctor Story 96.4 already landed the gate registry and the origin/main reader.
 - Decision: 2027-01-01 — two Stories. The lead pick's first slice (registry, remaining keys, overlays and the epic flag) is setup-only, so that work folds into Story 245.1, which also wires every remaining gate. Story 245.2 carries the protected-set refusal; the operator lands the session-hook patch. Stories 245.3, 245.4 and 245.5 are not minted.
 - Decision: 2027-01-01 — Stories stay refined: false until the operator approves their wording. The 2027-01-01 approval starts the epic; it does not approve Story wording that was not shown.
+- Decision: 2027-01-01 — operator approved Story wording by selecting "Approve 245.1 and 245.2 wording as drafted (Recommended)". Stories 245.1 and 245.2 are refined. The 245.1 keys clause stays as drafted.
 - Decision: 2027-01-01 — Story 245.1 waits on Story 241.3, the CI merge gate. The 2026-12-31 ruling dropped the summary-check wait. Stories 241.1 to 241.4 are done.
 - Decision: 2027-01-01 — the skip requirement is shortened so it meets ASD-STE100. The later memlog line supersedes the 26-word line.
 
