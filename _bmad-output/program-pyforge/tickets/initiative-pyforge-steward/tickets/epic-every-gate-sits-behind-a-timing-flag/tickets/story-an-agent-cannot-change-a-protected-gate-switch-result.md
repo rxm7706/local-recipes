@@ -1,7 +1,7 @@
 ---
 title: "an agent cannot change a protected gate switch"
 ticket: 2
-status: built
+status: done
 interactive: false
 review: none
 baseline_revision: "3f5a980efee089586830fcb40702e2c822c41fd7"
