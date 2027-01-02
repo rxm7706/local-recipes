@@ -290,6 +290,8 @@ jobs:
         with:
           fetch-depth: 1
 
+      - uses: ./.github/actions/setup-estate-python
+
       - name: Prove every tracked path was written
         shell: bash
         run: |
