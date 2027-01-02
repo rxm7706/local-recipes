@@ -225,6 +225,22 @@ def test_the_lint_types_job_checkout_keeps_the_base_parent() -> None:
     assert depth == 2, f"lint-types job checkout fetch-depth is {depth!r}, not 2"
 
 
+def test_the_core_and_testing_kit_job_checkouts_keep_the_base_parent() -> None:
+    """Default depth 1 has no HEAD^1, so an off station_suites switch cannot skip."""
+    workflow = yaml.safe_load(
+        (_repo_root() / ".github" / "workflows" / "pyforge-station-tests.yml").read_text(encoding="utf-8")
+    )
+    jobs = ("core-test", "core-live-test", "testing-kit-test", "testing-kit-live-test")
+    missing: list[str] = []
+    for job_id in jobs:
+        steps = workflow["jobs"][job_id]["steps"]
+        checkout = next(step for step in steps if str(step.get("uses", "")).startswith("actions/checkout"))
+        depth = (checkout.get("with") or {}).get("fetch-depth")
+        if depth != 2:
+            missing.append(f"{job_id}: fetch-depth is {depth!r}, not 2")
+    assert missing == [], "core and testing-kit CI jobs do not keep the base parent:\n" + "\n".join(missing)
+
+
 def test_pause_variables_still_pause_the_matching_workflow_job() -> None:
     workflow = yaml.safe_load((_repo_root() / ".github" / "workflows" / "lint-types.yml").read_text(encoding="utf-8"))
     jobs = workflow["jobs"]
