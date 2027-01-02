@@ -8,7 +8,7 @@ sources:
   - scripts/platform-ci-local.sh
   - .github/workflows/platform-ci.yml
   - .github/workflows/pyforge-station-tests.yml
-verified: 2027-01-01
+verified: 2027-01-02
 ---
 
 # Recipe testing and builds
