@@ -127,8 +127,10 @@ def test_run_doctor_sources_filters_by_scope_like_a_scanned_detector(monkeypatch
     live tree: when this test called them twice it spent 684.59 s of the 691.89 s that the two-file
     `pyforge-doctor-aggregate-scripts-test` task (59 tests) took, and ran the Detectors `scripts-suite` job past its
     timeout. `detectors-ci` in the `detectors` job already runs every one of them for real. Every
-    `_DOCTOR_SOURCE_TASKS` name gets a stub, so a gather that ran anyway would read `unknown` (KeyError), not `pass`."""
+    `_DOCTOR_SOURCE_TASKS` name gets a stub, so a gather that ran anyway would read `unknown` (KeyError), not `pass`.
+    Isolated from the live parked `story-status` switch so gather order stays independent of skip listing."""
     _doctor_dispatch()
+    _enable_every_doctor_source(monkeypatch)
     from pyforge.doctor import sources
     from pyforge.doctor.models import Source
 
@@ -417,6 +419,13 @@ def test_doctor_source_tasks_include_bmad_output_hygiene_and_a_matching_pixi_tas
     manifest = tomllib.loads((REPO_ROOT / "pixi.toml").read_text(encoding="utf-8"))
     declared = manifest["feature"]["guild-tasks"]["tasks"]["bmad-output-hygiene-check"]
     assert declared["cmd"] == "python -m pyforge.doctor.sources bmad-output-hygiene"
+
+
+def _enable_every_doctor_source(monkeypatch) -> None:
+    """Gather-order and row-building tests measure sources that ran, not skip listing. Story 245.1 parked `story-status`
+    off on origin/main, and `_run_doctor_sources` lists a skipped source first, so a live-ROOT call prepends that row
+    unless this stub turns every switch on. Same isolation `test_detectors_skipped_switch.py` uses."""
+    monkeypatch.setattr(detectors, "_detector_enabled", lambda _name: True)
 
 
 def _doctor_dispatch():
@@ -926,10 +935,12 @@ def _repo_scope_source_names() -> list[str]:
     ]
 
 
-def test_sources_gathered_by_workers_keep_every_row_in_order_and_a_failed_worker_reads_unknown():
-    """The caller's pool gathers each source; whatever a worker does, its source keeps its row and its place."""
+def test_sources_gathered_by_workers_keep_every_row_in_order_and_a_failed_worker_reads_unknown(monkeypatch):
+    """The caller's pool gathers each source; whatever a worker does, its source keeps its row and its place.
+    Isolated from the live parked `story-status` switch so gather order stays independent of skip listing."""
     from concurrent.futures import Future
 
+    _enable_every_doctor_source(monkeypatch)
     names = _repo_scope_source_names()
     assert len(names) >= 3
     submitted: list[str] = []
@@ -967,6 +978,8 @@ def test_sources_gathered_by_workers_keep_every_row_in_order_and_a_failed_worker
 
 
 def test_jobs_one_gathers_in_this_process_and_asks_no_pool(monkeypatch):
+    """Isolated from the live parked `story-status` switch so gather order stays independent of skip listing."""
+    _enable_every_doctor_source(monkeypatch)
     names = _repo_scope_source_names()
     gathered: list[str] = []
 
@@ -982,6 +995,26 @@ def test_jobs_one_gathers_in_this_process_and_asks_no_pool(monkeypatch):
     rows = detectors._run_doctor_sources("repo", jobs=1, submit=no_pool)
 
     assert [r["name"] for r in rows] == names == gathered
+
+
+def test_a_disabled_story_status_source_is_listed_as_skipped(monkeypatch):
+    """Story 245.1 parked `story-status` off. `_run_doctor_sources` still returns its row, with status `skipped` and
+    summary `switch off`. Gather-order tests stub `_detector_enabled`; this one drives the live parked switch and the
+    real skip path. Dropping skip handling would gather `story-status` and this test would fail."""
+    _doctor_dispatch()
+    names = [name for name, _task in detectors._DOCTOR_SOURCE_TASKS]
+    monkeypatch.setattr(
+        "pyforge.doctor.sources.__main__.DISPATCH", {name: (lambda root: []) for name in names}
+    )
+    assert detectors._detector_enabled("story-status") is False
+
+    rows = detectors._run_doctor_sources("all")
+
+    skipped = [row for row in rows if row["name"] == "story-status"]
+    assert len(skipped) == 1, rows
+    assert skipped[0]["status"] == "skipped"
+    assert skipped[0]["summary"] == "switch off"
+    assert skipped[0]["rc"] == 0
 
 
 def test_a_source_row_gathered_in_a_worker_process_equals_the_row_gathered_here():
